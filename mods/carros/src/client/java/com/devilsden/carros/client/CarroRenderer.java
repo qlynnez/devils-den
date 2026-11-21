@@ -1,6 +1,8 @@
 package com.devilsden.carros.client;
 
+import com.devilsden.carros.DevilsDenCarros;
 import com.devilsden.carros.Mecanismo;
+import com.devilsden.carros.OrdemDasPassadas;
 import com.devilsden.carros.PinturasDeAviao;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
@@ -11,6 +13,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,6 +34,10 @@ import net.minecraft.world.phys.Vec3;
  * 4. a FERRUGEM (se tiver), por cima da pintura; nos aviões, a 4 (o destroço, o &lt;tipo&gt;_ferrugem_4.png) e a 5 (o queimado, o
  *    &lt;tipo&gt;_ferrugem_5.png: a fuligem com a regra dela) são camadas em tons de cinza, tingidas com a ferrugem pesada ou com a
  *    fuligem (PinturasDeAviao.tinta); a camada que falta cai na de baixo (PinturasDeAviao.camada).
+ * A camada de cima ganha da de baixo só por vir DEPOIS, na mesma profundidade. ⛑ A G0b da Alpha (20/11/2026): com o Iris (mesmo sem shader),
+ * a fila de desenho dele devolvia os tipos de um block entity na ordem INVERSA (a pintura por último, cobrindo a ferrugem, os faróis, as
+ * linhas e a pintura 2); as passadas de cada veículo vão agora num GRUPO da fila do Iris, como as entidades (OrdemDasPassadas; sem o Iris,
+ * nada muda; -Ddevilsden.semOrdemNoIris=true desliga).
  * Os acessórios (o giroflex, a escada, o baú da moto) aparecem pelo bit de cada um.
  * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
  * mesma conta da colisão (Postura); cada zona mostra a forma dela, a normal ou uma amassada (Amassado). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
@@ -46,7 +53,7 @@ import net.minecraft.world.phys.Vec3;
  * até DISTANCIA_DO_AVIAO (256; os outros, 128): o avião aparece inteiro de uma vez (até onde os chunks estão carregados: o bloco com a
  * ficha só existe no cliente com o chunk; com o alcance padrão de 12 chunks, ~192 blocos: a crítica, 9). A GUARDA DO QUADRO das Ruínas
  * só nos aviões, atrás da chave (a crítica, 17; -Ddevilsden.semGuardaNosAvioes=true desliga): um desenho por quadro e só no campo de
- * visão. ⚠ Com um mod de sombras que desenhe o mundo duas vezes por quadro, a guarda pula o segundo (o javadoc da GuardaDoQuadro). A
+ * visão; desde a G0 da Alpha (20/11/2026), uma vez por PASSADA (a sombra do Iris e a imagem são duas: a ContaDaGuarda das Ruínas). A
  * LUZ do meio do avião (LUZ_DO_GRUPO) fica desligada até a foto mostrar o degrau de luz entre as seções. O modelo em meia escala (as
  * asas, a deriva) é desenhado x2 (TipoDeCarro.escala); o vidro vem do grupo da ficha ("vidro_inteiro", "vidro_trincado"); as rodas de
  * cada trem ("rodas_*", "aros_*") seguem as rodas da ficha; os grupos "perto_*" somem a mais de DE_PERTO blocos; a pintura 2 é a
@@ -62,6 +69,18 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 	public static final boolean GUARDA_NOS_AVIOES = !Boolean.getBoolean("devilsden.semGuardaNosAvioes");
 	/** A luz do meio do avião em todas as seções (desligada: liga se a foto mostrar o degrau de luz). */
 	public static final boolean LUZ_DO_GRUPO = Boolean.getBoolean("devilsden.luzDoGrupo");
+	/**
+	 * A ordem das passadas com o Iris (a G0b da Alpha, 20/11/2026): o grupo da fila de desenho dele em volta das passadas de cada veículo
+	 * (OrdemDasPassadas). -Ddevilsden.semOrdemNoIris=true desliga: o desenho de antes (o "antes" da prova).
+	 */
+	public static final boolean ORDEM_NO_IRIS = !Boolean.getBoolean("devilsden.semOrdemNoIris");
+	private static final OrdemDasPassadas ORDEM = new OrdemDasPassadas(ORDEM_NO_IRIS ? OrdemDasPassadas.GRUPO_DO_IRIS : null,
+			CarroRenderer.class.getClassLoader());
+
+	static {
+		DevilsDenCarros.LOGGER.info("[{}] a ordem das passadas no Iris: {}", DevilsDenCarros.MOD_ID,
+				ORDEM.ativa() ? "o grupo ligado (o Iris no jogo)" : ORDEM_NO_IRIS ? "nada a agrupar (sem o Iris)" : "desligada pela chave devilsden.semOrdemNoIris");
+	}
 
 	private final BlockEntityRenderDispatcher despachante;
 
@@ -197,8 +216,26 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		pose.popPose();
 	}
 
-	/** As passadas: a pintura, a pintura 2 (a da ficha, ou a variante k do avião), os detalhes do vidro e a ferrugem (a do avião, tingida). */
+	/**
+	 * As passadas do veículo dentro do grupo da fila do Iris (a G0b): aberto antes da 1ª e fechado depois da última, mesmo com erro. Sem o
+	 * Iris, o abrir devolve nulo e nada muda.
+	 */
 	private static void desenhar(ModeloDoCarro m, CarroBlockEntity be, PoseStack pose, MultiBufferSource buffers, int luz, int overlay) {
+		Object grupo = ORDEM.abrir(buffers, CarroRenderer::filaPrincipal);
+		try {
+			passadas(m, be, pose, buffers, luz, overlay);
+		} finally {
+			ORDEM.fechar(grupo);
+		}
+	}
+
+	/** A fila principal do jogo (com o Iris, a dele durante o quadro): a que recebe os pedidos da função da rachadura do bloco quebrando. */
+	private static Object filaPrincipal() {
+		return Minecraft.getInstance().renderBuffers().bufferSource();
+	}
+
+	/** As passadas: a pintura, a pintura 2 (a da ficha, ou a variante k do avião), os detalhes do vidro e a ferrugem (a do avião, tingida). */
+	private static void passadas(ModeloDoCarro m, CarroBlockEntity be, PoseStack pose, MultiBufferSource buffers, int luz, int overlay) {
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
 		float g = ((cor >> 8) & 255) / 255.0F;
