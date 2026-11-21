@@ -20,6 +20,8 @@ import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.MetaDaInvestida;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
+import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.mojang.authlib.GameProfile;
 
@@ -904,6 +906,57 @@ public class GameTestsV4 implements FabricGameTest {
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o sol: ao ar livre, o grito e o ENTERRANDO %d tiques depois de posta e fora do "
 					+ "mundo em %d; a coberta de pé e calada por 60 tiques", enterrou[0] - inicio, saiu[0] - inicio));
 			fim.run();
+		});
+	}
+
+	/**
+	 * NA GRAÇA, NINGUÉM O ESCOLHE (o pedido do integrador, 21/11/2026 ~03:30, com o conserto da graça da V5-p1, {@code a95df887}): o jogador P pego
+	 * nesta noite ({@code DiretorDaNoite.emGraca}) e uma criatura rondando a 5 blocos dele, que o vê; o jogador Q, fora da graça, a 40 blocos,
+	 * com outra criatura a 5 blocos (o controle: a percepção funciona aqui). As duas paradas no lugar (a velocidade 0: a ronda não as leva
+	 * para longe). Em 60 tiques, a de P nunca o escolhe como alvo nem caça; a de Q o escolhe. Antes do conserto, a de P o escolhia no 1º
+	 * tique de percepção (a cada 4).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_graca", timeoutTicks = 200)
+	public void naGracaNinguemOEscolheComoAlvo(GameTestHelper ajudante) {
+		limpar(ajudante);
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		GameTestsV5.relogio(level, GameTestsV5.diaNovo(level) + 18_000L);
+		GameTestsV4Abrigo.chao(ajudante, -2, -2, 6, 50);
+		ServerPlayer p = GameTestsV5.jogador(ajudante, new BlockPos(2, 0, 2));
+		ServerPlayer q = GameTestsV5.jogador(ajudante, new BlockPos(2, 0, 42));
+		TesteDoDiretor.abrirNoite(level, p);
+		TesteDoDiretor.pego(level, p);
+		ajudante.assertTrue(DiretorDaNoite.emGraca(level, p.getUUID()), "P pego e fora da graça");
+		ajudante.assertFalse(DiretorDaNoite.emGraca(level, q.getUUID()), "Q na graça sem ter sido pego");
+		CriaturaDoVirus deP = GameTestsV0.criatura(ajudante, new BlockPos(2, 0, 7), sementeQueAtaca(0x6A10L, 0, false));
+		CriaturaDoVirus deQ = GameTestsV0.criatura(ajudante, new BlockPos(2, 0, 47), sementeQueAtaca(0x6A20L, 0, false));
+		limpar(ajudante, deP, deQ);
+		for (CriaturaDoVirus c : new CriaturaDoVirus[] {deP, deQ}) {
+			c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		}
+		Runnable fim = () -> {
+			for (CriaturaDoVirus c : new CriaturaDoVirus[] {deP, deQ}) {
+				if (!c.isRemoved()) {
+					c.discard();
+				}
+			}
+			GameTestsV5.sair(ajudante, p);
+			GameTestsV5.sair(ajudante, q);
+			GameTestsV5.relogio(level, relogioAntes);
+		};
+		ajudante.runAfterDelay(198, fim);
+		ajudante.onEachTick(() -> {
+			if (!deP.isRemoved()) {
+				ajudante.assertFalse(deP.getTarget() == p, "a criatura escolheu de novo quem está na graça (a fase " + deP.fase() + ")");
+			}
+		});
+		ajudante.runAfterDelay(60, () -> {
+			ajudante.assertTrue(Percepcao.ve(deP, p), "a de P não o vê: o teste não prova nada");
+			ajudante.assertTrue(deP.getTarget() == null && deP.fase() == Fase.ESPREITA, "a de P caça: " + deP.fase() + ", o alvo " + deP.getTarget());
+			ajudante.assertTrue(deQ.getTarget() == q, "o controle: a de Q, a 5 blocos dele, não o escolheu (a fase " + deQ.fase() + ")");
+			fim.run();
+			ajudante.succeed();
 		});
 	}
 }

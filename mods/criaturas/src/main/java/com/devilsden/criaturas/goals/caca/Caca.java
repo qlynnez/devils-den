@@ -19,6 +19,7 @@ import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
@@ -330,14 +331,20 @@ public final class Caca {
 		return (this.velDoAlvo.x * dx + this.velDoAlvo.z * dz) / d >= FOGE_DESDE;
 	}
 
-	/** O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. */
+	/**
+	 * O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. Quem está na graça (uma criatura o pegou nesta noite: a V5,
+	 * {@code DiretorDaNoite.emGraca}) não é escolhido: em grupo, a caçadora de outro jogador não volta a caçá-lo até o amanhecer (a revisão
+	 * independente, 21/11/2026).
+	 */
 	@Nullable
 	private Player acharQuemVe(double ate) {
 		Player melhor = null;
 		double melhorD = ate * ate;
+		ServerLevel mundo = this.c.level() instanceof ServerLevel s ? s : null;
 		for (Player p : this.c.level().players()) {
 			double d = p.distanceToSqr(this.c);
-			if (d < melhorD && d <= Percepcao.CLARO_MAX * Percepcao.CLARO_MAX && Percepcao.ve(this.c, p)) {
+			if (d < melhorD && d <= Percepcao.CLARO_MAX * Percepcao.CLARO_MAX && (mundo == null || !DiretorDaNoite.emGraca(mundo, p.getUUID()))
+					&& Percepcao.ve(this.c, p)) {
 				melhor = p;
 				melhorD = d;
 			}

@@ -15,13 +15,22 @@ import net.minecraft.world.phys.Vec3;
  * a ~130 no Ultra. A criatura troca isso por 96 blocos fixos: o terror não muda com o degrau gráfico. O rastreio do servidor (6 chunks =
  * 96 blocos) é o mesmo.</li>
  * <li><b>O "viu":</b> o jogador viu o ponto se ele está a até 96 blocos do olho, no cone do olhar ({@link #COS_DO_CONE}: 60° para cada lado)
- * e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). A V2 o usa na memória do jogador; a V5, nos vultos e no nascer fora da vista.</li>
+ * e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). É o "ele a viu de fato": a memória do jogador (a V2, {@code vistaPor}), o
+ * lugar da encenação que ele precisa ver (a V5) e o que a caça faz quando é vista (a presença, a que espreita, a paciente: a V4). Os lugares
+ * "fora da vista" da V4 (o rondar, o reaparecer depois de enterrada) e a saída de emergência do abrigo também usam estes 60°.</li>
+ * <li><b>Fora da TELA</b> (desde 21/11/2026, a revisão independente): para tirar do mundo (o vulto que sai andando, o fim da saída, o
+ * encerrar) e para o nascer da caçada fora da vista, a V5 usa o cone largo de 80° ({@code LugarDeNascer.naTela},
+ * {@code ParametrosDaNoite.CONE_DA_TELA_GRAUS}): o campo de visão do jogo é vertical, e a borda da tela larga passa dos 60° (a 16:9 fica a
+ * ~61° no FOV 90 e a ~69° no 110; a 21:9 passa dos 60° já no FOV ~73).</li>
  * </ul>
  */
 public final class Visao {
 	public static final double DISTANCIA = 96.0;
 	public static final double DISTANCIA_QUADRADA = DISTANCIA * DISTANCIA;
-	/** O cosseno do meio cone do olhar: 0,5 = 60° para cada lado do centro (a tela larga com o campo de visão 70 a 110). */
+	/**
+	 * O cosseno do meio cone do olhar: 0,5 = 60° para cada lado do centro, o "viu de fato". Não é a borda da tela: com o campo de visão
+	 * vertical do jogo, a borda da tela larga passa dos 60° (a 16:9 no FOV 90; o cone da tela, de 80°, é o {@code LugarDeNascer.naTela}).
+	 */
 	public static final double COS_DO_CONE = 0.5;
 
 	private Visao() {
