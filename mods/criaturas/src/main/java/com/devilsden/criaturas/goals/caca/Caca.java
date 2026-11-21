@@ -618,7 +618,8 @@ public final class Caca {
 
 	/**
 	 * Ela voltou a andar depois de um atordoado ou de um enterrar: a imunidade pela classe do degrau (de 8 a 15 s) e o alvo de volta (o
-	 * último, se vivo e a até 64 blocos: a CACA; senão a PROCURA no último ponto).
+	 * último, se vivo, a até 64 blocos e fora da graça: a CACA; senão a PROCURA no último ponto). Quem está na graça
+	 * ({@code DiretorDaNoite.emGraca}) não volta a ser alvo, nem o de agora nem o último (a reverificação, 21/11/2026, N24).
 	 */
 	public void aoVoltar(MaquinaDaCriatura.Degrau degrau) {
 		RandomSource r = this.c.getRandom();
