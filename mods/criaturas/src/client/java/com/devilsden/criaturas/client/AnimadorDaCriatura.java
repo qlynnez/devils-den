@@ -224,7 +224,9 @@ public final class AnimadorDaCriatura {
 				}
 				float volta = (p.acao().duracao() + PAUSA_DA_VITRINE) * 20.0F;
 				float inicio = s.desdeVitrine + volta * (float) Math.floor((agora - s.desdeVitrine) / volta);
-				boolean esp = p.espelho() != null && List.of(vit).contains("espelho");
+				// a ação presa à fase toca do LADO da criatura, como no jogo (o atordoado, o levantar); a de evento, só com o ":espelho"
+				boolean daFase = p.acao().gatilhos().stream().anyMatch(g -> g.startsWith("fase:"));
+				boolean esp = p.espelho() != null && (List.of(vit).contains("espelho") || daFase && JeitoDasAcoes.espelhoNaFase(semente, p.acao()));
 				return new Tocando(p, esp, inicio, 1.0F);
 			}
 		}
