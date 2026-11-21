@@ -486,6 +486,11 @@ public final class DiretorDaNoite {
 		for (Map.Entry<UUID, EstadoDaNoite.Jogador> e : estado.jogadores().entrySet()) {
 			EstadoDaNoite.Jogador ej = e.getValue();
 			if (EstadoDaNoite.mantemNaVolta(ej, noite, dentroDaNoite)) {
+				// a noite segue: os prazos da mente andam com o relógio (o aviso de 5 a 12 s, o ensino de 15 a 25 s; a 2ª reverificação, D9)
+				MenteDaNoite mente = m.mentes.get(e.getKey());
+				if (mente != null) {
+					mente.relogioVoltou((int) Math.min(antes - dt, (long) JanelaDaNoite.DIA));
+				}
 				ficam++;
 				continue;
 			}

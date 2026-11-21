@@ -1386,7 +1386,11 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   repetia. ⚑ A reverificação (21/11/2026): a volta DENTRO da noite aberta (o /time set 13.000 às 14.000) não fecha nem reabre a conta (a
   noite segue, sem contar, com as noites abertas, a atração, a graça e as sementes de antes); e a volta para fora da noite esquece a marca
   do salto, e a noite que vem, jogada do começo, conta (antes, depois de um /time set night e de um /time set day, toda noite 0 nascia
-  como salto).
+  como salto). ⚑ A 2ª reverificação (21/11/2026, D9): na volta dentro da noite aberta, a mente fica, e os prazos dela andam com o relógio
+  (o `MenteDaNoite.relogioVoltou`, chamado pelo diretor com o tamanho exato da volta): o que faltava de cada um fica. O aviso segue nos 5
+  a 12 s (a V5-09) e a caçada de ensino nos 15 a 25 s (a V5-08); a volta da ausente, a pista, o Medo segurado e os intervalos também
+  andam. O plano não muda: o que já passou não se repete, e o que ainda vem chega na hora dele. (Refazer a mente pelo plano, como antes da
+  V5-AA-18, tocaria de novo os sinais e os vultos já tocados.)
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).

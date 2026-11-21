@@ -1,6 +1,7 @@
 package com.devilsden.dev.gametest;
 
 import java.util.List;
+import java.util.Locale;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -761,5 +762,38 @@ public class GameTestsV5 implements FabricGameTest {
 		sair(ajudante, j);
 		relogio(level, relogioAntes);
 		ajudante.succeed();
+	}
+
+	// ---------------------------------------------------------------- a 2ª reverificação (21/11/2026, a 3ª onda)
+
+	/**
+	 * A volta do relógio DENTRO da noite aberta não estica o aviso (a 2ª reverificação, D9): o diretor anda os prazos da mente com o relógio,
+	 * e o que faltava do aviso fica. O aviso forçado (5 s) às 15.000; 1 s depois, o /time set leva o relógio às 13.000 (sem o esquecerRelogio);
+	 * o prazo do nascer fica a menos de 5 s do relógio novo (antes, ficava nas 15.100: ~100 s). O GameTest tem o doMobSpawning desligado: a
+	 * mente não pede o nascer, e o teste lê o prazo dela.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_volta_aviso", timeoutTicks = 120)
+	public void aVoltaDentroDaNoiteNaoEsticaOAviso(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 15_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		TesteDoDiretor.abrirNoite(level, j);
+		String feito = DiretorDaNoite.encenarAgora(level, j, "caca");
+		ajudante.assertTrue(feito.startsWith("o aviso"), "o aviso não começou: " + feito);
+		ajudante.assertTrue("AVISO".equals(TesteDoDiretor.estadoDaVaga(level, j.getUUID(), Vaga.PRINCIPAL)), "a vaga não está no aviso");
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(20, () -> level.setDayTime(dia + 13_000L));
+		ajudante.runAfterDelay(30, () -> {
+			int agora = JanelaDaNoite.relogio(level.getDayTime());
+			Integer prazo = TesteDoDiretor.prazoDaVaga(level, j.getUUID(), Vaga.PRINCIPAL);
+			ajudante.assertTrue("AVISO".equals(TesteDoDiretor.estadoDaVaga(level, j.getUUID(), Vaga.PRINCIPAL)), "a volta tirou a vaga do aviso");
+			ajudante.assertTrue(prazo != null && prazo - agora <= ParametrosDaNoite.AVISO_MIN, String.format(Locale.ROOT,
+					"o aviso ficou para %s com o relógio em %d: a volta o esticou", prazo, agora));
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
 	}
 }

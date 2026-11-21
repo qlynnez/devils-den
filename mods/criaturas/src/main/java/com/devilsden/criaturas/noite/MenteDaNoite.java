@@ -637,6 +637,43 @@ public final class MenteDaNoite {
 	}
 
 	/**
+	 * O relógio VOLTOU {@code delta} tiques DENTRO da noite aberta (o /time set; a conta fica, a V5-AA-18): os prazos da mente andam junto
+	 * com ele, e o que faltava de cada um fica (a 2ª reverificação, 21/11/2026, D9: com os prazos na hora velha, a de aviso nascia minutos
+	 * depois do aviso, sem aviso novo, e a de ensino caçava minutos). Andam: o aviso e o nascer (o {@code ate}), a volta da ausente, a pista,
+	 * o fim do ensino, o Medo segurado, o presságio, a queda do vento, os intervalos (o último alarme falso, a última queda, as esperas da
+	 * intensidade e da Escuridão) e a hora em que cada uma ficou ativa. O plano não muda: o que já passou não se repete (os índices), e o que
+	 * ainda vem chega na hora dele.
+	 */
+	public void relogioVoltou(int delta) {
+		if (delta <= 0) {
+			return;
+		}
+		for (int i = 0; i < this.n; i++) {
+			this.ate[i] -= delta;
+			this.desde[i] -= delta;
+			if (this.pistaEm[i] != 0) {
+				this.pistaEm[i] = Math.max(1, this.pistaEm[i] - delta);
+			}
+			this.medoAvisoAte[i] = antes(this.medoAvisoAte[i], delta);
+		}
+		this.ensinoAte = antes(this.ensinoAte, delta);
+		this.ultimoFalso = antes(this.ultimoFalso, delta);
+		this.ultimaQueda = antes(this.ultimaQueda, delta);
+		this.vistaCooldown -= delta;
+		this.quaseCooldown -= delta;
+		this.escuridaoCooldown -= delta;
+		this.medoSegurarAte = antes(this.medoSegurarAte, delta);
+		this.pressagioAte = antes(this.pressagioAte, delta);
+		this.quedaAte = antes(this.quedaAte, delta);
+		this.ultimoRelogio = antes(this.ultimoRelogio, delta);
+	}
+
+	/** O prazo {@code delta} tiques antes (o "sem prazo" fica). */
+	private static int antes(int prazo, int delta) {
+		return prazo == PlanoDaNoite.SEM ? prazo : prazo - delta;
+	}
+
+	/**
 	 * A que sumiu do mundo no meio de um tempo dela (a SUMIDA da V4, o atordoado: o chunk descarregou) volta quando o tempo dela acabaria, e
 	 * não depois do intervalo de sempre.
 	 */
@@ -912,6 +949,11 @@ public final class MenteDaNoite {
 
 	public Estado estado(Vaga v) {
 		return this.estado[v.ordinal()];
+	}
+
+	/** O prazo da vaga no relógio do dia (o fim do aviso, a hora de nascer de novo, a volta da ausente): o GameTest confere a volta. */
+	public int prazo(Vaga v) {
+		return this.ate[v.ordinal()];
 	}
 
 	public Papel papel(Vaga v) {
