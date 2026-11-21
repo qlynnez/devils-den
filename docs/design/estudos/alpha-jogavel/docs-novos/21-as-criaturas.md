@@ -1583,8 +1583,8 @@ mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado 
 lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
 0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta do FUNDO da parte do tremor (o `"tremor"` do JSON: o
 atordoado e o recuo na parte em laço, o levantar no começo). O fundo (`JeitoDasAcoes.media`) é a reta entre as pontas da parte mais a
-média do resto: na parte parada (o atordoado), é a média; no recuo, a reta segue o corpo que se afasta das mãos plantadas (essa deriva
-fica inteira, só o tremor escala). No jogo, o fundo × (1 − f) mais a ação × f, no mesmo tempo: a pose da queda inteira, a borda de 0,08 s
+média do resto: na parte que fecha nas pontas (o atordoado e o recuo), é a média; numa parte com deriva, a reta a segue e a deriva fica
+inteira (só o tremor escala). No jogo, o fundo × (1 − f) mais a ação × f, no mesmo tempo: a pose da queda inteira, a borda de 0,08 s
 na entrada (e na saída, fora do laço), e a volta do laço pula só o que a ação assada pula; os alvos do IK, do mesmo jeito. A espera
 escolhida a cada parada (`espera` ou `espera_baixa`); o balanço dos braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene
 da V2 (a ordem, o tempo no chão, o passo, a altura, a cadência, o manco).
@@ -1649,10 +1649,16 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   A emenda do fim do levantar no rastejar (o que o cético pediu para conferir), pela conta sobre os JSON: 0,00° com os dois do mesmo lado
   (a base espelha junto), contra 53,6° na cabeça se o levantar espelhasse e a base não. A vitrine (o roteiro `alpha-aa-v3`) ficou pronta e
   não rodou: a fila do cliente estava atrás do build do trem (21/11/2026, 04:42).
-- **21/11/2026, um achado de antes do conserto, não mexido:** a parte em laço do recuo tem a deriva do corpo (as mãos e os pés plantados
-  andam ~6 px do modelo em relação à raiz em 1,17 s). Se a marca RECUANDO (20 a 40 tiques) passar da 1ª volta do laço (~1,3 a 1,7 s, pela
-  velocidade), os alvos pulam ~6 px na volta e, quando a marca acaba, de novo até ~6 px (o `Acao.tempo` sem segurar vai ao fim da ação; a
-  saída leva 0,25 s). Com a marca mais curta, nada pula. O conserto do tremor não aumenta esse pulo (o fundo segue a deriva).
+- **21/11/2026, o laço do recuo que fecha nas pontas** (o achado do conserto acima; o pedido do integrador, no mesmo ramo): a parte em
+  laço do recuo tinha a deriva do corpo (as mãos e os pés andavam 6 px do modelo em relação à raiz em 1,17 s: o corpo que se afastava das
+  mãos plantadas, uma vez só no trailer). Com a marca RECUANDO (20 a 40 tiques) além da 1ª volta (~1,3 a 1,7 s, pela velocidade), os alvos
+  pulavam 6 px na volta e, quando a marca acabava, de novo (o `Acao.tempo` sem segurar vai ao fim da ação). FEITO no gerador
+  (`lab/criaturas/acoes.py`): o `laco_fechado` tira dos alvos a deriva da parte em laço (a reta do começo ao fim dela) e o `cortar` prende as
+  pontas da parte como quadros-chave; os ossos já fechavam no assado e ficam como estão (a reta desfaria um Euler equivalente). Os JSON do
+  recuo e do atordoado mudaram: a volta do laço pulava 5,985 px no recuo e 0,322° na mandíbula do atordoado (o corte), e agora 0; as mãos
+  e os pés do recuo ficam a ≤ 0,015 px do fim no laço. No jogo a entidade foge sozinha na velocidade da caça: as mãos não ficavam plantadas
+  de todo jeito. A prova: o `oLacoDoRecuoFechaNasPontas` (o `JeitoDasAcoesTest`) falhou com os JSON de antes e passa com os novos; o
+  `test_a_parte_em_laco_fecha_nas_pontas` do lab.
 
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o

@@ -56,8 +56,8 @@ class JeitoDasAcoesTest {
 
 	/**
 	 * Só o desvio do tremor em torno do FUNDO escala: a queda fica inteira; na volta do laço, o escalado pula só o que a ação assada pula
-	 * (nenhum pulo próprio); a deriva do recuo (o corpo que se afasta das mãos plantadas: os alvos, sem tremor) fica inteira; o tremor muda de
-	 * verdade; e a borda do levantar vai a 1.
+	 * (nenhum pulo próprio); os alvos do recuo (as mãos e os pés, sem tremor) ficam inteiros; o tremor muda de verdade; e a borda do levantar
+	 * vai a 1.
 	 */
 	@Test
 	void soODesvioDoTremorEscalaEmVoltaDoFundo() throws Exception {
@@ -102,7 +102,7 @@ class JeitoDasAcoesTest {
 						for (int k = 0; k < 3; k++) {
 							double d = Math.abs(es[k] - cru[k]);
 							if (alvo && a == rec) {
-								assertTrue(d < 0.1, "a deriva do recuo fica inteira: " + e.getKey() + " " + d + " px");
+								assertTrue(d < 0.1, "os alvos do recuo ficam inteiros: " + e.getKey() + " " + d + " px");
 							} else if (!alvo) {
 								efeito = Math.max(efeito, d);
 							}

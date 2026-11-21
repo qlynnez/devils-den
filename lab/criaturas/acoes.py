@@ -499,12 +499,13 @@ def avaliar(chaves, g):
     return tuple(catmullrom(k, p0[e], p1[e], p2[e], p3[e]) for e in range(3))
 
 
-def cortar(valores, tol, qps=QPS, t0=0.0):
-    """Os quadros-chave que ficam: o 1º e o último e, um a um, o quadro de maior erro enquanto ele passar de tol (o erro de cada componente
-    contra o valor assado em cada quadro). Devolve [(t, (x, y, z))]."""
+def cortar(valores, tol, qps=QPS, t0=0.0, fixos=()):
+    """Os quadros-chave que ficam: o 1º e o último, os fixos (as pontas da parte em laço: a volta fecha no quadro exato, sem o erro do
+    corte) e, um a um, o quadro de maior erro enquanto ele passar de tol (o erro de cada componente contra o valor assado em cada quadro).
+    Devolve [(t, (x, y, z))]."""
     n = len(valores)
     ts = [t0 + i / qps for i in range(n)]
-    ficam = {0, n - 1}
+    ficam = {0, n - 1} | {i for i in fixos if 0 <= i < n}
     while True:
         chaves = [(ts[i], tuple(valores[i])) for i in sorted(ficam)]
         pior, onde = 0.0, None
@@ -518,6 +519,23 @@ def cortar(valores, tol, qps=QPS, t0=0.0):
         if onde is None or pior <= tol:
             return chaves
         ficam.add(onde)
+
+
+def laco_fechado(valores, i0, i1):
+    """A PARTE EM LAÇO QUE FECHA NAS PONTAS (o pedido do integrador, 21/11/2026): tira de um alvo a deriva da parte em laço (a reta do quadro
+    i0 ao i1), para o fim ser igual ao começo. No recuo, as mãos e os pés andavam 6 px em relação à raiz no laço (o corpo que se afastava
+    das mãos plantadas, uma vez só no trailer); no jogo o laço volta, e eles pulavam 6 px na volta e outra vez quando a marca acabava depois
+    de uma volta (o tempo vai ao fim da ação). No jogo a entidade foge sozinha na velocidade da caça: as mãos não ficavam plantadas de todo
+    jeito. Os quadros depois do laço seguem com a mesma diferença (nada pula). Só os alvos: a rotação desenrolada de um osso pode fechar num
+    Euler equivalente (o test_as_pontas_das_acoes_novas), e a reta a desfaria; os ossos do recuo e do atordoado já fecham no assado."""
+    if i0 is None or not 0 <= i0 < i1 < len(valores):
+        return valores
+    d = [b - a for a, b in zip(valores[i0], valores[i1])]
+    saida = [list(v) for v in valores[:i0]]
+    for i in range(i0, len(valores)):
+        u = min(1.0, (i - i0) / (i1 - i0))
+        saida.append([x - dx * u for x, dx in zip(valores[i], d)])
+    return saida
 
 
 def _mexe(valores, zero, tol):
@@ -539,6 +557,11 @@ def json_da_acao(a, assada, tr):
     if a.camada == "soma":                     # a camada somada: a diferença para a pose de base (o 1º quadro)
         base_rot = {o: v[0] for o, v in assada["rotacao"].items()}
         base_pos = {o: v[0] for o, v in assada["posicao"].items()}
+    # a parte em laço (o recuo, o atordoado): as pontas são quadros-chave e os alvos fecham nelas (laco_fechado: a volta não pula)
+    i0 = i1 = None
+    if a.de is not None and not a.laco:
+        i0, i1 = int(round(a.de * QPS)), int(round(a.ate * QPS))
+    fixos = () if i0 is None else (i0, i1)
     for o, _p, _c in CP.ossos_do_trailer(tr):
         if o == "raiz" or ((a.sem_ik or a.ik_alvos) and o in ik):
             continue
@@ -549,15 +572,16 @@ def json_da_acao(a, assada, tr):
             rot = [[x - y for x, y in zip(v, base_rot[o])] for v in rot]
             pos = [[x - y for x, y in zip(v, base_pos[o])] for v in pos]
         if _mexe(rot, (0.0, 0.0, 0.0), 1e-3):
-            canais["rotacao"] = [[_r(t, 5)] + [_r(x, 3) for x in v] for t, v in cortar(rot, TOL_ROT)]
+            canais["rotacao"] = [[_r(t, 5)] + [_r(x, 3) for x in v] for t, v in cortar(rot, TOL_ROT, fixos=fixos)]
         if _mexe(pos, (0.0, 0.0, 0.0), 1e-4):
-            canais["posicao"] = [[_r(t, 5)] + [_r(x, 4) for x in v] for t, v in cortar(pos, TOL_POS)]
+            canais["posicao"] = [[_r(t, 5)] + [_r(x, 4) for x in v] for t, v in cortar(pos, TOL_POS, fixos=fixos)]
         if canais:
             ossos[o] = canais
     alvos = {}
     if not a.sem_ik or a.ik_alvos:
         for k in APOIOS:
-            alvos[k] = [[_r(t, 5)] + [_r(x, 3) for x in v] for t, v in cortar(assada["alvos"][k], TOL_POS * 4)]
+            alvos[k] = [[_r(t, 5)] + [_r(x, 3) for x in v]
+                        for t, v in cortar(laco_fechado(assada["alvos"][k], i0, i1), TOL_POS * 4, fixos=fixos)]
     duracao = (n - 1) / QPS
     laco = True if a.laco else ({"de": _r(a.de, 5), "ate": _r(a.ate, 5)} if a.de is not None else False)
     dado = {
