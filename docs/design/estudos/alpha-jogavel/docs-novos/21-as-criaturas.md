@@ -1141,7 +1141,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   mas só caça quem chega a 6 blocos; o barulho a manda procurar.
 - **Quem está na graça** (21/11/2026, com o conserto da graça da V5-p1): o jogador que uma criatura pegou nesta noite
   (`DiretorDaNoite.emGraca`) não é escolhido como alvo novo (`Caca.acharQuemVe`) até o amanhecer: em grupo, a caçadora de outro jogador,
-  que volta em 10 a 30 s, não o caça de novo. O GameTest `naGracaNinguemOEscolheComoAlvo` (o lote `v4_graca`).
+  que volta em 10 a 30 s, não o caça de novo. O GameTest `naGracaNinguemOEscolheComoAlvo` (o lote `v4_graca`). Nem na volta (21/11/2026,
+  a reverificação, N11 e N24): depois de um atordoado ou de um enterrar, o `Caca.aoVoltar` e o `alvoParaAVolta` não retomam quem está na
+  graça, nem o alvo de agora nem o último visto. O GameTest `aGracaValeNaVolta` (o lote `v4_graca_volta`).
 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
@@ -1438,8 +1440,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem
   um degrau abaixo. As outras mortes de noite (a queda longe dela, a fome, o fogo dele, o /kill) não dão a graça: a caçada segue, o degrau
   não desce, a noite não é sobrevivida e a sequência zera. Até 21/11/2026 qualquer morte de noite dava a graça (a lista V5-17 tinha
-  alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça (a V4 o pula ao escolher alvo novo: a linha do
-  `Caca.acharQuemVe` é da V-e).
+  alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça: a V4 o pula ao escolher alvo novo (o
+  `Caca.acharQuemVe`, desde o `1a9999e3`) e na volta de um atordoado ou de um enterrar (o `aoVoltar` e o `alvoParaAVolta`, desde
+  21/11/2026; a seção 5.2).
 - **Quem sai do jogo de noite** (o `DISCONNECT`, 21/11/2026) leva as dele: se enterram (fora da janela, saem na hora), e as buscas e as
   encenações dele saem. A mente fica até a noite fechar: quem volta acha a vaga vazia, e a criatura volta pelo aviso de volta (a caçada
   não para). Antes, a caçadora seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo.
@@ -1469,7 +1472,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 
 | com | o que | os nomes |
 |---|---|---|
-| a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)` para o `Caca.acharQuemVe` pular quem está na graça (a linha é da V-e: o integrador) |
+| a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)`: a V4 pula quem está na graça no `Caca.acharQuemVe` (o `1a9999e3`) e na volta (o `aoVoltar` e o `alvoParaAVolta`, a reverificação) |
 | a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
 | a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
 | a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics |
@@ -1543,9 +1546,6 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
 
 ### 6.11 O que ainda não está aqui
 
-- **A linha da V4 na graça** (21/11/2026; a V5 não mexe na família V-e): o `Caca.acharQuemVe` pular quem está na graça pelo
-  `DiretorDaNoite.emGraca(level, uuid)`. Sem ela, em grupo, a mente do outro jogador traz a caçadora de volta em 10 a 30 s e ela pode caçar
-  de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
 - **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
   pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração

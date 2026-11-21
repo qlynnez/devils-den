@@ -997,4 +997,52 @@ public class GameTestsV4 implements FabricGameTest {
 		fim(ajudante, j);
 		ajudante.succeed();
 	}
+
+	/**
+	 * A GRAÇA NA VOLTA (a reverificação, 21/11/2026, N11 e N24): a criatura viu P (o último alvo dela), ficou sem alvo, e P foi pego nesta
+	 * noite (a graça; sem alvo nele, o pego não a enterra). Na volta de um atordoado ou de um enterrar ({@code Caca.aoVoltar} e
+	 * {@code alvoParaAVolta}), ela não o retoma, nem caça depois. Antes da graça, o mesmo último alvo volta (o controle). Antes do conserto, a
+	 * volta o retomava pelo {@code Percepcao.alvoValido}, que não olha a graça.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_graca_volta", timeoutTicks = 100)
+	public void aGracaValeNaVolta(GameTestHelper ajudante) {
+		limpar(ajudante);
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		GameTestsV5.relogio(level, GameTestsV5.diaNovo(level) + 18_000L);
+		GameTestsV4Abrigo.chao(ajudante, -2, -2, 6, 10);
+		ServerPlayer p = GameTestsV5.jogador(ajudante, new BlockPos(2, 0, 2));
+		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(2, 0, 7), sementeQueAtaca(0x6B10L, 0, false));
+		limpar(ajudante, c);
+		c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		c.setTarget(p);
+		c.ordenar(Ordem.CACAR);
+		Runnable fim = () -> {
+			if (!c.isRemoved()) {
+				c.discard();
+			}
+			GameTestsV5.sair(ajudante, p);
+			GameTestsV5.relogio(level, relogioAntes);
+		};
+		ajudante.runAfterDelay(98, fim);
+		ajudante.runAfterDelay(10, () -> {
+			// ela o viu (o último alvo dela é P); sem alvo e antes da graça, a volta o retoma (o controle)
+			ajudante.assertTrue(Percepcao.ve(c, p), "ela não o vê");
+			c.setTarget(null);
+			c.ordenar(Ordem.RONDAR);
+			ajudante.assertTrue(c.caca().alvoParaAVolta() == p, "o controle: sem a graça, a volta não retoma o último alvo");
+			TesteDoDiretor.abrirNoite(level, p);
+			TesteDoDiretor.pego(level, p);
+			ajudante.assertTrue(DiretorDaNoite.emGraca(level, p.getUUID()), "P pego e fora da graça");
+			ajudante.assertFalse(c.isRemoved(), "o pego a tirou do mundo sem alvo nele");
+			ajudante.assertTrue(c.caca().alvoParaAVolta() == null, "a volta retomaria quem está na graça: " + c.caca().alvoParaAVolta());
+			c.caca().aoVoltar(MaquinaDaCriatura.Degrau.ACUMULADO);
+			ajudante.assertFalse(c.getTarget() == p, "a volta do atordoado retomou quem está na graça");
+		});
+		ajudante.runAfterDelay(40, () -> {
+			ajudante.assertFalse(c.getTarget() == p, "depois da volta, ela o caçou de novo (a fase " + c.fase() + ")");
+			fim.run();
+			ajudante.succeed();
+		});
+	}
 }
