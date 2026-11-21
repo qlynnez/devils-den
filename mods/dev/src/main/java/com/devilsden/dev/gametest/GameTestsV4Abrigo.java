@@ -1,7 +1,13 @@
 package com.devilsden.dev.gametest;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
+
+import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -18,6 +24,8 @@ import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
 import com.devilsden.criaturas.goals.abrigo.TempoDeRoer;
+import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
+import com.devilsden.criaturas.goals.caca.NumerosDaCaca;
 import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
@@ -26,6 +34,7 @@ import com.devilsden.criaturas.navegacao.NavegacaoDoChao;
 import com.devilsden.criaturas.navegacao.NavegacaoQueEscala;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
+import com.mojang.authlib.GameProfile;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -37,9 +46,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
+import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -51,9 +68,11 @@ import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -496,6 +515,148 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 4))).is(Blocks.TORCH), "a tocha de dentro saiu");
 			medida("a tocha na brecha: rachou " + rachada[0].toShortString() + ", trocou para " + outra.toShortString());
 			tirar(a, c, j);
+		});
+	}
+
+	// ---------------------------------------------------------------- a silenciosa: a porta que ela abre e o bloco que ela rói
+
+	/**
+	 * Um jogador de teste em sobrevivência (o molde do {@code GameTestsV0.jogadorEmSobrevivencia}) que GUARDA os pacotes de som, de evento e de
+	 * partícula que o servidor lhe manda: o que ele "ouviria". As mãos vazias (o kit da V5 no cliente), olhando para o sul.
+	 */
+	static ServerPlayer ouvinte(GameTestHelper a, double x, double y, double z, List<Packet<?>> recebidos) {
+		ServerLevel level = a.getLevel();
+		ServerPlayer j = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "teste-ouvinte")) {
+			@Override
+			public boolean isSpectator() {
+				return false;
+			}
+
+			@Override
+			public boolean isCreative() {
+				return false;
+			}
+		};
+		Connection conexao = new Connection(PacketFlow.SERVERBOUND) {
+			@Override
+			public void send(Packet<?> pacote, @Nullable PacketSendListener ouvinte) {
+				if (pacote instanceof ClientboundSoundPacket || pacote instanceof ClientboundLevelEventPacket
+						|| pacote instanceof ClientboundLevelParticlesPacket) {
+					recebidos.add(pacote);
+				}
+			}
+		};
+		level.getServer().getPlayerList().placeNewPlayer(conexao, j);
+		j.setGameMode(GameType.SURVIVAL);
+		j.getInventory().clearContent();
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
+		j.setYHeadRot(0.0F);
+		return j;
+	}
+
+	/** A 1ª semente de {@code base} em diante da SILENCIOSA (o jeito da caça), de 1 coluna e sem o gene de escalar. */
+	static long sementeSilenciosa(long base, double larguraMax) {
+		for (long s = base; ; s++) {
+			Genoma g = Genomas.sortear(s);
+			if (g.largura() < larguraMax && !g.escalador() && NumerosDaCaca.de(g).jeito() == JeitoDaCaca.SILENCIOSA) {
+				return s;
+			}
+		}
+	}
+
+	/** Ele recebeu o som (o pacote de som do jogo) em até 1,5 bloco do lugar? */
+	static boolean ouviuOSom(List<Packet<?>> recebidos, net.minecraft.sounds.SoundEvent som, BlockPos onde) {
+		synchronized (recebidos) {
+			for (Packet<?> p : recebidos) {
+				if (p instanceof ClientboundSoundPacket sp && sp.getSound().value() == som
+						&& Vec3.atCenterOf(onde).distanceToSqr(sp.getX(), sp.getY(), sp.getZ()) <= 2.25) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Ele recebeu o evento de nível do tipo dado no lugar? */
+	static boolean recebeuOEvento(List<Packet<?>> recebidos, int tipo, BlockPos onde) {
+		synchronized (recebidos) {
+			for (Packet<?> p : recebidos) {
+				if (p instanceof ClientboundLevelEventPacket ev && ev.getType() == tipo && ev.getPos().equals(onde)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A PORTA QUE A SILENCIOSA ABRE SÓ SE OUVE DE PERTO (o pedido do integrador, 21/11/2026, achado pela V6: a regra da silenciosa é "só a menos
+	 * de 8 blocos"): a porta de madeira posta no cômodo de pedra, na N2, aberta pela silenciosa. O jogador de dentro (a ~2 blocos) ouve a porta
+	 * abrir; o outro, numa caixa a ~12 blocos, não (antes, o {@code setOpen} do jogo tocava a 16 blocos). A porta abre igual.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_porta", timeoutTicks = 600)
+	public void aPortaQueASilenciosaAbreSoSeOuveDePerto(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDRA, false);
+		porta(a, 4, 6, true);
+		caixa(a, 4, 18, 2, PEDRA, false);
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		ServerPlayer j = ouvinte(a, 4.5, 0, 4.5, perto);
+		ServerPlayer outro = ouvinte(a, 4.5, 0, 18.5, longe);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, sementeSilenciosa(0x4A17L, 0.98), 2);
+		aoFim(a, 600, c, j, outro);
+		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
+		cacar(c, j);
+		BlockPos p = a.absolutePos(new BlockPos(4, 0, 6));
+		a.succeedWhen(() -> {
+			BlockState s = a.getLevel().getBlockState(p);
+			a.assertTrue(s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN), "a porta ainda não abriu (a fase " + c.fase() + "; " + MetasDoAbrigo.estado(c).motivo() + ")");
+			double d = Math.sqrt(outro.distanceToSqr(Vec3.atCenterOf(p)));
+			a.assertTrue(d >= 8.0 && d <= 16.0, "o jogador de longe fora de 8 a 16 blocos da porta: " + d);
+			a.assertTrue(ouviuOSom(perto, SoundEvents.WOODEN_DOOR_OPEN, p), "o jogador de perto não ouviu a porta abrir");
+			a.assertFalse(ouviuOSom(longe, SoundEvents.WOODEN_DOOR_OPEN, p), String.format(Locale.ROOT,
+					"a %.1f blocos, ele ouviu a porta que a silenciosa abriu", d));
+			medida(String.format(Locale.ROOT, "a porta da silenciosa: abriu; ouvida a ~2 blocos, não a %.1f", d));
+			tirar(a, c, j, outro);
+		});
+	}
+
+	/**
+	 * O BLOCO QUE A SILENCIOSA RÓI SÓ SE OUVE DE PERTO (o mesmo pedido): o cômodo de terra posta, na N2, roído pela silenciosa. O jogador de
+	 * dentro recebe o evento do bloco que quebra (o 2001: as partículas e o som); o outro, a ~12 blocos, não recebe o evento (antes ia a 64
+	 * blocos e soava a 16), mas vê as partículas do bloco: o bloco quebra igual, só o som muda.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_bloco", timeoutTicks = 600)
+	public void oBlocoQueASilenciosaRoiSoSeOuveDePerto(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, TERRA, true);
+		caixa(a, 4, 18, 2, PEDRA, false);
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		ServerPlayer j = ouvinte(a, 4.5, 0, 4.5, perto);
+		ServerPlayer outro = ouvinte(a, 4.5, 0, 18.5, longe);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, sementeSilenciosa(0x4A18L, 0.98), 2);
+		aoFim(a, 600, c, j, outro);
+		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (a fase " + c.fase() + "; " + e.motivo() + ")");
+			BlockPos onde = e.roidosOnde.get(0);
+			double d = Math.sqrt(outro.distanceToSqr(Vec3.atCenterOf(onde)));
+			a.assertTrue(d >= 8.0, "o jogador de longe a menos de 8 blocos do bloco roído: " + d);
+			a.assertTrue(recebeuOEvento(perto, LevelEvent.PARTICLES_DESTROY_BLOCK, onde), "o jogador de perto não ouviu o bloco quebrar");
+			a.assertFalse(recebeuOEvento(longe, LevelEvent.PARTICLES_DESTROY_BLOCK, onde), String.format(Locale.ROOT,
+					"a %.1f blocos, ele ouviu o bloco que a silenciosa roeu", d));
+			boolean particulas;
+			synchronized (longe) {
+				particulas = longe.stream().anyMatch(x -> x instanceof ClientboundLevelParticlesPacket);
+			}
+			a.assertTrue(particulas, "o jogador de longe não viu as partículas do bloco que quebrou");
+			medida(String.format(Locale.ROOT, "o bloco roído pela silenciosa: o evento só de perto; a %.1f blocos, as partículas sem o som", d));
+			tirar(a, c, j, outro);
 		});
 	}
 
