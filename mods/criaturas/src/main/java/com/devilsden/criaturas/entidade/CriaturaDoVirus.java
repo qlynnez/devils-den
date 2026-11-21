@@ -226,8 +226,8 @@ public class CriaturaDoVirus extends Monster {
 	}
 
 	/**
-	 * Aplica o genoma: a caixa (os dois lados); a navegação e o modificador da velocidade (só no servidor). Chamado no {@link #setSemente},
-	 * no {@link #readAdditionalSaveData} e, no cliente, quando a semente chega.
+	 * Aplica o genoma: a caixa (os dois lados); a navegação, o modificador da velocidade e o do golpe (o dano de 3 a 6 pela semente, a V4)
+	 * (só no servidor). Chamado no {@link #setSemente}, no {@link #readAdditionalSaveData} e, no cliente, quando a semente chega.
 	 */
 	public void aplicarGenoma() {
 		this.genoma = Genomas.sortear(this.getSemente());

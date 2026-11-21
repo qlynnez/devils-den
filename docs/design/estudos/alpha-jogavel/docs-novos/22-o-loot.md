@@ -326,8 +326,10 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
   de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
   caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
-  guichê posto sobre um gerado). O `GameTestsL3` prova pelo caminho do item (o clique com o item e o `BlockItem.place`) a caixa
-  militar, a banca de jornal, a caçamba de entulho e o guichê sobre um guichê; e a porta do contêiner: a com um bloco quebrado não solta
+  guichê posto sobre um gerado). O `GameTestsL3` prova pelo caminho do item (o clique com o item e o `BlockItem.place`) a banca
+  de jornal, a caçamba de entulho e o guichê sobre um guichê; a caixa militar, só pelo clique com o item (o gancho da L0 marca o lugar)
+  e o bloco posto em seguida pelo próprio teste (`oBlocoPostoPeloJogadorNasceMarcado`; a junção 18 corrigiu esta frase, que dizia que
+  ela também ia pelo `BlockItem.place`); e a porta do contêiner: a com um bloco quebrado não solta
   (`aPortaComUmBlocoQuebradoNaoSolta`), e a de cima da pilha com o de baixo aberto e o bloco mais baixo quebrado sorteia uma vez só
   (`aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
