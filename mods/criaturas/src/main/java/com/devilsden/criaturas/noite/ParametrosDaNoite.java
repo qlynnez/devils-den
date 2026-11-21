@@ -93,6 +93,21 @@ public final class ParametrosDaNoite {
 	public static final double SAIDA_VELOCIDADE = 0.6;
 	/** A busca do lugar da encenação: até tantos tiques. */
 	public static final int ENCENAR_BUSCA = 3 * SEGUNDO;
+	/**
+	 * O cone da TELA para tirar do mundo (o vulto que sai andando, o fim da saída, o encerrar) e para o nascer fora da vista da caçada: 80°
+	 * para cada lado do olhar (a revisão independente, 21/11/2026: o FOV do Minecraft é vertical; a borda da tela 16:9 fica a 60,6° no FOV
+	 * 90, a 68,6° no 110, e o canto, correndo no 110, a ~76°; o 21:9 no 110, a ~75°). O "viu" da memória da V2 segue com os 60° da
+	 * {@code Visao}.
+	 */
+	public static final double CONE_DA_TELA_GRAUS = 80.0;
+	public static final double COS_DO_CONE_DA_TELA = Math.cos(Math.toRadians(CONE_DA_TELA_GRAUS));
+	/**
+	 * A encenação NUNCA na luz nem no fogo (o padrão em vigor do plano 1.2, as Q12 e Q19, até o dono responder: "a luz de bloco ≥ 8 impede o
+	 * nascer ali"; a fogueira acesa afasta num raio de 4 a 6, o {@code CustosDoCaminho.RAIO_MAX}; o fogo do chão a ≤ 4): a revisão
+	 * independente, 21/11/2026. A "silhueta contra o fogo" só com o sim do dono.
+	 */
+	public static final int LUZ_QUE_IMPEDE_A_ENCENACAO = 8;
+	public static final int FOGO_DO_CHAO_PERTO = 4;
 
 	// ---------------------------------------------------------------- a caçada
 	/** O lugar de nascer: a 24 a 64 blocos, fora da vista; nunca a menos de 16 (a regra), e a ≥ 24 do ponto de nascer do mundo. */
