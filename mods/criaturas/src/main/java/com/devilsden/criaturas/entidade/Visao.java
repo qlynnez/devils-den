@@ -1,5 +1,7 @@
 package com.devilsden.criaturas.entidade;
 
+import com.devilsden.criaturas.noite.LugarDeNascer;
+
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
@@ -16,12 +18,13 @@ import net.minecraft.world.phys.Vec3;
  * 96 blocos) é o mesmo.</li>
  * <li><b>O "viu":</b> o jogador viu o ponto se ele está a até 96 blocos do olho, no cone do olhar ({@link #COS_DO_CONE}: 60° para cada lado)
  * e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). É o "ele a viu de fato": a memória do jogador (a V2, {@code vistaPor}), o
- * lugar da encenação que ele precisa ver (a V5) e o que a caça faz quando é vista (a presença, a que espreita, a paciente: a V4). Os lugares
- * "fora da vista" da V4 (o rondar, o reaparecer depois de enterrada) e a saída de emergência do abrigo também usam estes 60°.</li>
+ * lugar da encenação que ele precisa ver (a V5) e o que a caça faz quando é vista (a presença, a que espreita, a paciente: a V4).</li>
  * <li><b>Fora da TELA</b> (desde 21/11/2026, a revisão independente): para tirar do mundo (o vulto que sai andando, o fim da saída, o
  * encerrar) e para o nascer da caçada fora da vista, a V5 usa o cone largo de 80° ({@code LugarDeNascer.naTela},
  * {@code ParametrosDaNoite.CONE_DA_TELA_GRAUS}): o campo de visão do jogo é vertical, e a borda da tela larga passa dos 60° (a 16:9 fica a
- * ~61° no FOV 90 e a ~69° no 110; a 21:9 passa dos 60° já no FOV ~73).</li>
+ * ~61° no FOV 90 e a ~69° no 110; a 21:9 passa dos 60° já no FOV ~73). Desde 21/11/2026 (o integrador), os lugares "fora da vista" da
+ * caça também usam este cone, pela {@link #naTela}: o rondar ({@code MetaDeRondar.vistoPorAlguem}) e o reaparecer depois de enterrada
+ * ({@code CriaturaDoVirus.pesNaTela}). O desenho: ela nunca some nem aparece no campo de visão.</li>
  * </ul>
  */
 public final class Visao {
@@ -55,6 +58,20 @@ public final class Visao {
 	public static boolean viu(ServerPlayer jogador, Vec3 ponto) {
 		Vec3 olho = jogador.getEyePosition();
 		if (olho.distanceToSqr(ponto) > DISTANCIA_QUADRADA || !noCone(olho, jogador.getViewVector(1.0F), ponto)) {
+			return false;
+		}
+		return jogador.level().clip(new ClipContext(olho, ponto, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType()
+				== HitResult.Type.MISS;
+	}
+
+	/**
+	 * O jogador pode ter o ponto na TELA: a até 96 blocos do olho, no cone largo de 80° da V5 ({@code LugarDeNascer.naTela}) e sem bloco no
+	 * caminho (a forma VISUAL). Para escolher um lugar FORA da vista (o rondar, o reaparecer): um lugar a 70° do olhar não serve, embora o
+	 * "viu de fato" ({@link #viu}, 60°) não o conte.
+	 */
+	public static boolean naTela(ServerPlayer jogador, Vec3 ponto) {
+		Vec3 olho = jogador.getEyePosition();
+		if (olho.distanceToSqr(ponto) > DISTANCIA_QUADRADA || !LugarDeNascer.naTela(olho, jogador.getViewVector(1.0F), ponto)) {
 			return false;
 		}
 		return jogador.level().clip(new ClipContext(olho, ponto, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType()

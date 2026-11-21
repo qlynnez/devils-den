@@ -742,6 +742,14 @@ public class CriaturaDoVirus extends Monster {
 
 	/** O lugar da volta perto do alvo: a 12 a 24 blocos, fora da vista dele, o escuro primeiro; null se nenhum serve. */
 	@Nullable
+	/**
+	 * (a V4) O jogador pode ter o lugar da volta (os pés, + 0,6 e + 1,2) na TELA? O cone largo de 80° ({@code Visao.naTela}): ela nunca
+	 * reaparece no campo de visão (o integrador, 21/11/2026; antes, os 60° do "viu de fato", que caem dentro da tela no FOV de 90 a 110).
+	 */
+	public static boolean pesNaTela(ServerPlayer jogador, Vec3 pes) {
+		return Visao.naTela(jogador, pes.add(0.0, 0.6, 0.0)) || Visao.naTela(jogador, pes.add(0.0, 1.2, 0.0));
+	}
+
 	private Vec3 lugarDaVolta(ServerLevel s, LivingEntity alvo) {
 		RandomSource r = this.random;
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -762,7 +770,7 @@ public class CriaturaDoVirus extends Monster {
 					continue;
 				}
 				Vec3 pes = Vec3.atBottomCenterOf(p);
-				if (alvo instanceof ServerPlayer sp && (Visao.viu(sp, pes.add(0.0, 0.6, 0.0)) || Visao.viu(sp, pes.add(0.0, 1.2, 0.0)))) {
+				if (alvo instanceof ServerPlayer sp && pesNaTela(sp, pes)) {
 					break;
 				}
 				if (s.getBrightness(LightLayer.BLOCK, p) <= 7) {

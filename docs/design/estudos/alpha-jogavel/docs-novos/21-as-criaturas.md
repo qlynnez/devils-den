@@ -1102,7 +1102,8 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   da aranha se apaga, para a que escala não seguir reto para dentro). O bote para no tique em que o próximo passo entraria no raio; o
   flanco escolhe pontos fora dele; de dentro do raio, nenhum golpe (`Caca.fogueiraSegura`, `noRaioDaFogueira`, `foraDoRaio`).
 - **A busca** (a PROCURA): vai à pista e procura em volta, em pontos a 4 a 10 blocos, de 3 a 6 s cada, na velocidade de 3,5 a 4,0.
-- **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador, o escuro primeiro, as poses de espera de 3 a 8 s (a pose
+- **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador (desde 21/11/2026, fora da TELA: o cone de 80° da V5,
+  `Visao.naTela`, e não os 60° do "viu de fato": ela nunca aparece no campo de visão), o escuro primeiro, as poses de espera de 3 a 8 s (a pose
   é da V3), a 2,5 a 3,0 blocos/s.
 - **A fuga do fogo** (a FUGINDO): corre para longe de quem a queimou até se enterrar.
 
@@ -1111,7 +1112,7 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 | o degrau | quando | o que acontece |
 |---|---|---|
 | o acumulado | a barra (40) no piso com menos de 40 de dano nos últimos 100 tiques | caída de 4 a 8 s, o levantar de 1 s (o evento 103), volta |
-| o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele; tudo em 15 a 30 s |
+| o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele (desde 21/11/2026, fora da TELA: o cone de 80°, `CriaturaDoVirus.pesNaTela`); tudo em 15 a 30 s |
 | o fogo e o calor | qualquer dano de fogo (o fogo, o queimar, a lava, o magma, a bola de fogo), sem esperar a barra; vale até sobre a caída | grita (101), foge (1,5 a 3 s), se enterra (o fogo apaga), some de 45 a 120 s × 0,75 a cada vez na mesma noite (mínimo 20 s), sai da terra perto do alvo; a marca QUEIMADA |
 | o sol | em qualquer mundo com o dia (a entidade não depende do mundo Devils Den): o relógio fora da faixa da noite (12.600 a 23.459) e o céu à vista dos olhos, conferidos a cada 20 tiques | grita e se enterra (sai do mundo) |
 
