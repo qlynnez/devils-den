@@ -890,7 +890,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (25 testes desde 21/11/2026: 22 com criatura, cada um num lote próprio; 3 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (26 testes desde 21/11/2026: 23 com criatura, cada um num lote próprio; 3 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -961,9 +961,10 @@ depois da 1ª rachadura (ou batida) daquele plano, a reação do jogador. A rach
 **A luz parada não para o roer:** a que já estava lá quando ela começou não conta, perto ou longe da brecha; a casa 5 × 5 com as 4 tochas
 do kit se rói pela coluna ao lado da que segura cada tocha. Até 21/11/2026 qualquer luz no cubo a fazia largar, e as tochas de parede de
 dentro protegiam a casa para sempre: a opção (b) da Q12, que o dono não escolheu ("sem zona segura eterna" é a (a)). **O pilar:** roída a
-célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo; se um bloco que sai ou muda
-ao afundar segura uma luz (a tocha de parede no lado do topo), ela troca de parede antes de a base sair: o pilar com a luz presa no topo
-fica de pé enquanto a luz estiver lá.
+célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo. A luz presa na coluna DESCE
+junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma face, uma altura abaixo, e a luz em pé fica em cima do bloco
+novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. O pilar com a luz não
+fica de pé (sem zona segura eterna), e ela não apaga nada.
 
 ### 4.6 As trapaças e a saída de emergência
 
@@ -1065,7 +1066,7 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 |---|---|---|
 | a tocha de parede por dentro protegia a casa para sempre (gravidade alta) | a luz na brecha só em três casos e a luz parada não conta; a célula que segura a luz não se rói (4.5) | GameTest `aCasaComAsTochasDoKitSeRoi` (a casa 5 × 5 com as 4 tochas do kit, N2) |
 | na PROCURA o abrigo sabia onde ele estava (média) | o abrigo, o cavar e a saída sobre o `ondeEle` (4.5) | GameTest `naProcuraElaNaoSabeOndeEleEsta` (a caixa a 25 blocos, a pista a 20 do outro lado, 600 tiques) |
-| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa num bloco que sai ou muda ao afundar está na brecha (4.5) | GameTest `oPilarComTochaNoTopoNaoAfunda` |
+| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa na coluna DESCE junto ao afundar; sem lugar novo, fica no lugar de antes, sem cair (4.5; a decisão do integrador, no ramo `alpha-aa-v4p2b`: no 1º conserto, o `449c80e6`, ela trocava de parede e o pilar ficava de pé, a zona segura que a Q12 (a) proíbe) | GameTests `oPilarComTochaNoTopoAfundaComALuz` (a coluna afunda e a tocha desce acesa) e `oPilarComTochaSemLugarNovoAfundaEATochaFica` |
 | as fontes de calor se refaziam ~1 vez por tique na caça (baixa) | um centro do alvo em todas as chamadas (`NavegacaoDaCriatura.centroDoAlvo`) | GameTest `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques, e o `[medida]`) |
 | duas asserções do GameTest não podiam falhar (baixa) | a bandeira do chunk limpa antes de cada mudança de marca sem mudança de bloco; a meta de 200 nós no corredor | `oAnexoGravaOPostoEApagaOQuebrado` e `oCorredorComFogueira` |
 | o vidro da decoração (o VIDRO da S0) não contava como vidro (baixa) | o `TempoDeRoer.vidro` aceita o VIDRO da S0 | GameTest `oVidroDaDecoracaoEVidro` |
