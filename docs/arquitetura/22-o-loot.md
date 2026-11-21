@@ -501,4 +501,5 @@ L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
 
 Vizinhos: [[00-mapa]] · [[14-a-decoracao]] (os móveis que guardam, a L1) · [[09-os-carros]] (o loot nos veículos, a L2) ·
 [[08-cidades-e-estradas]] (os baús das Ruínas e o vasculhar) · [[06-o-chao-do-mundo]] (o mod Terra; as receitas do baú fora estão aqui,
-em "Nenhum baú do jogo") · [[05-ferramentas-de-teste]] (o mod dev; o censo está aqui, em "O censo e as medidas")   Origem: [[pedido-alpha-jogavel]] · [[loot-overhaul-futuro]] · [[agua-nao-gerada]]
+em "Nenhum baú do jogo") · [[05-ferramentas-de-teste]] (o mod dev; o censo está aqui, em "O censo e as medidas") · [[23-o-som]] (o som
+do vasculhar das Ruínas, o `RuinasQueGuardam.tocarSom`, e os auxiliares de som da S0)   Origem: [[pedido-alpha-jogavel]] · [[loot-overhaul-futuro]] · [[agua-nao-gerada]]

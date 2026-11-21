@@ -1,6 +1,6 @@
 ---
 title: Modpack — a porta de entrada
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: os mods que estão no pack Devils Den, suas dependências, e os conflitos conhecidos entre eles
 ---
 
@@ -13,23 +13,20 @@ Comece aqui quando a pergunta for:
 
 São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
-## Estado em 20/11/2026
-
 ## Estado em 03/10/2026 (e a Alpha, desde 20/11/2026)
 
 > Desde 20/11/2026 a Alpha jogável põe os primeiros mods de fora, cada um com a ficha (o sim do dono para baixar, a Q1).
 
 O pack tem **um mod nosso** (o jar único com os 8 módulos) e **uma dependência obrigatória** (o Fabric API). Os mods de fora
-baixados com o sim do dono em 20/11/2026 (o Sodium, o Iris, o Sound Physics Remastered e o YOSBR) só estão no zip de teste da
-fumaça ([[../curseforge/01-o-pacote]]): a ficha de cada um vem com a frente que o põe no pack (os gráficos, o som e a P1). O mod de
+da Alpha, baixados com o sim do dono em 20/11/2026 (o Sodium, o Iris, o Sound Physics Remastered e o YOSBR), entram no pack pelo
+manifesto da CurseForge (a seção abaixo): o pack da Alpha é da P1, ainda não montado, e hoje eles estão nos zips de teste da fumaça
+([[../curseforge/01-o-pacote]]). As fichas do Sodium e do Iris (a G0) e a do Sound Physics (a S1) estão feitas; a do YOSBR vem com a P1. O mod de
 `lab/mod-teste/` serve para provar o ambiente e **não** entra no pack (ver [[../arquitetura/02-anatomia-de-um-mod]]).
 
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
 | Devils Den (o jar único: núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos) | 0.1.0+1.20.1 | ambos (o gráficos só no cliente) | Fabric API | nenhum medido; o Sodium e o Iris na frente dos gráficos | [[devils-den]] |
 | Fabric API | 0.92.12+1.20.1 (CurseForge 306612, arquivo 8784061) | ambos | Fabric Loader | nenhum | [[fabric-api]] |
-
-| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026); o custo no FPS medido: nenhum (20/11/2026) | [[sound-physics-remastered]] |
 
 ## Os mods de fora da Alpha jogável (desde 20/11/2026)
 
@@ -40,7 +37,8 @@ manifesto da CurseForge, nunca o jar no zip.
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
 | Sodium | `mc1.20.1-0.5.13-fabric` (PolyForm Shield 1.0.0) | cliente | o Loader ≥ 0.12.0; 2 módulos da Fabric API | nenhum com os nossos mods (a G0, 20/11/2026: o FPS e as regressões na ficha) | [[sodium]] |
-| Iris | `1.7.6+1.20.1` (LGPL-3.0) | cliente | o Sodium 0.5.x; o Loader ≥ 0.12.3 | a sombra dele apagava a cancela, os fios e os aviões (a guarda do quadro): consertado na G0, 20/11/2026; ⚠ com ele (mesmo sem shader) os veículos perdem as camadas de cima (a ferrugem, a pintura 2, os detalhes): a consertar no desenhista do Carros (a G0, 20/11/2026) | [[iris]] |
+| Iris | `1.7.6+1.20.1` (LGPL-3.0) | cliente | o Sodium 0.5.x; o Loader ≥ 0.12.3 | a sombra dele apagava a cancela, os fios e os aviões (a guarda do quadro): consertado na G0, 20/11/2026; com ele (mesmo sem shader) os veículos perdiam as camadas de cima (a ferrugem, a pintura 2, os detalhes): consertado na G0b, 20/11/2026 (a `OrdemDasPassadas` do Carros; a lição [[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]]) | [[iris]] |
+| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026); o custo no FPS medido: nenhum (20/11/2026) | [[sound-physics-remastered]] |
 
 ## Como se faz uma ficha de mod
 
