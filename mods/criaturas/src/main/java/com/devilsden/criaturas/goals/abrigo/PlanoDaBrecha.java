@@ -49,6 +49,8 @@ public final class PlanoDaBrecha {
 		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
 		long agora = level.getGameTime();
 		avaliador.definirEvitada(p -> estado.evitado(p, agora));
+		// o pilar debaixo de onde ela acha que ele está afunda mesmo com a luz presa na base (a decisão do integrador, 21/11/2026)
+		avaliador.definirAbertura((lv, pos, s) -> TempoDeRoer.segundosParaAbrir(lv, pos, s, RoerOAbrigo.doPilar(lv, pos, ponto)));
 		BlockPos onde = BlockPos.containing(ponto);
 		avaliador.fontes().atualizar(level, c.blockPosition(), onde);
 		BlockPos alvoPos = chao(level, onde);
@@ -70,7 +72,7 @@ public final class PlanoDaBrecha {
 				if (n.type != BlockPathTypes.BREACH && n.type != BlockPathTypes.TRAPDOOR) {
 					continue;
 				}
-				List<BlockPos> celulas = celulas(level, n, largura, altura);
+				List<BlockPos> celulas = celulas(level, n, largura, altura, ponto);
 				if (!celulas.isEmpty()) {
 					estado.motivo = "";
 					return new Plano(caminho.getNode(i - 1).asBlockPos(), celulas, caminho.canReach(), alvoPos);
@@ -113,13 +115,13 @@ public final class PlanoDaBrecha {
 	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}); a criatura larga (o genoma da V2: a largura até 1,26) abre a
 	 * brecha de 2 de largura.
 	 */
-	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura) {
+	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura, Vec3 ponto) {
 		List<BlockPos> celulas = new ArrayList<>(largura * largura * altura);
 		for (int dy = 0; dy < altura; dy++) {
 			for (int dx = 0; dx < largura; dx++) {
 				for (int dz = 0; dz < largura; dz++) {
 					BlockPos p = new BlockPos(n.x + dx, n.y + dy, n.z + dz);
-					if (TempoDeRoer.tipo(level, p, level.getBlockState(p)) != null) {
+					if (TempoDeRoer.tipo(level, p, level.getBlockState(p), RoerOAbrigo.doPilar(level, p, ponto)) != null) {
 						celulas.add(p);
 					}
 				}

@@ -66,6 +66,10 @@ public final class SonsDoDiretor {
 			return false;
 		}
 		float v = VolumeDoDiretor.naDistancia(volume, jogador.getEyePosition().distanceTo(onde));
+		if (v <= 0.0F) {
+			// além do alcance do desenho, com o Sound Physics: o som não sairia (o volume 0); nada a mandar
+			return true;
+		}
 		jogador.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(e), SoundSource.HOSTILE, onde.x, onde.y, onde.z,
 				v, tom, jogador.getRandom().nextLong()));
 		return true;

@@ -902,7 +902,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (25 testes desde 21/11/2026: 22 com criatura, cada um num lote próprio; 3 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (29 testes desde 21/11/2026: 25 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -973,9 +973,14 @@ depois da 1ª rachadura (ou batida) daquele plano, a reação do jogador. A rach
 **A luz parada não para o roer:** a que já estava lá quando ela começou não conta, perto ou longe da brecha; a casa 5 × 5 com as 4 tochas
 do kit se rói pela coluna ao lado da que segura cada tocha. Até 21/11/2026 qualquer luz no cubo a fazia largar, e as tochas de parede de
 dentro protegiam a casa para sempre: a opção (b) da Q12, que o dono não escolheu ("sem zona segura eterna" é a (a)). **O pilar:** roída a
-célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo; se um bloco que sai ou muda
-ao afundar segura uma luz (a tocha de parede no lado do topo), ela troca de parede antes de a base sair: o pilar com a luz presa no topo
-fica de pé enquanto a luz estiver lá.
+célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo. A luz presa na coluna DESCE
+junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma face, uma altura abaixo, e a luz em pé fica em cima do bloco
+novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. A luz presa na BASE
+também não o deixa de pé (a 2ª decisão, 21/11/2026): no pilar que afunda (`RoerOAbrigo.doPilar`: a célula debaixo de onde ela acha que ele
+está, com a coluna posta em cima), a base que segura a luz se rói, inclusive no planejador, e a luz fica no mesmo lugar, presa no bloco que
+desce para a altura da base; sem apoio ali, desce junto. Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
+de bloco descem com a luz (a fogueira acesa no topo desce acesa, com a mesma lenha). O pilar com a luz não fica de pé (sem zona segura
+eterna), e ela não apaga nada.
 
 ### 4.6 As trapaças e a saída de emergência
 
@@ -985,7 +990,8 @@ fica de pé enquanto a luz estiver lá.
 - **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
 - **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
   fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (4.5), fora da
-  vista dele, de preferência no escuro. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
+  TELA dele (o cone de 80° do `LugarDeNascer.naTela`, o mesmo da V5 e da V4-p1, desde 21/11/2026; os 60° da `Visao.viu` caíam dentro da
+  tela com o FOV de 90 a 110 ou numa 21:9), de preferência no escuro. As flechas do alto preferem o lugar fora da tela pelo mesmo cone. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
 - **A queda, o sufocar e o cacto:** imune (a V0). **A emboscada no teto:** a parte 2 (declarada).
 
 O enterrar é o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1: o ENTERRANDO, a SUMIDA invisível e invulnerável, e o
@@ -1077,10 +1083,13 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 |---|---|---|
 | a tocha de parede por dentro protegia a casa para sempre (gravidade alta) | a luz na brecha só em três casos e a luz parada não conta; a célula que segura a luz não se rói (4.5) | GameTest `aCasaComAsTochasDoKitSeRoi` (a casa 5 × 5 com as 4 tochas do kit, N2) |
 | na PROCURA o abrigo sabia onde ele estava (média) | o abrigo, o cavar e a saída sobre o `ondeEle` (4.5) | GameTest `naProcuraElaNaoSabeOndeEleEsta` (a caixa a 25 blocos, a pista a 20 do outro lado, 600 tiques) |
-| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa num bloco que sai ou muda ao afundar está na brecha (4.5) | GameTest `oPilarComTochaNoTopoNaoAfunda` |
+| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa na coluna DESCE junto ao afundar; sem lugar novo, fica no lugar de antes, sem cair (4.5; a decisão do integrador, no ramo `alpha-aa-v4p2b`: no 1º conserto, o `449c80e6`, ela trocava de parede e o pilar ficava de pé, a zona segura que a Q12 (a) proíbe) | GameTests `oPilarComTochaNoTopoAfundaComALuz` (a coluna afunda e a tocha desce acesa) e `oPilarComTochaSemLugarNovoAfundaEATochaFica` |
+| a luz presa na BASE mantinha o pilar de pé (a 2ª decisão do integrador, no ramo `alpha-aa-v4p2c`) | no pilar que afunda (`doPilar`), a base que segura a luz se rói, também no planejador; a luz fica no mesmo lugar, presa no bloco que desce (sem apoio, desce junto) | GameTest `oPilarComTochaNaBaseAfunda` |
+| a fogueira em cima do topo descia com os dados, sem teste (a cobertura) | — | GameTest `oPilarComAFogueiraNoTopoAfundaComALenha` (a coluna de 8 afunda; a fogueira desce acesa, com a mesma lenha) |
 | as fontes de calor se refaziam ~1 vez por tique na caça (baixa) | um centro do alvo em todas as chamadas (`NavegacaoDaCriatura.centroDoAlvo`) | GameTest `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques, e o `[medida]`) |
 | duas asserções do GameTest não podiam falhar (baixa) | a bandeira do chunk limpa antes de cada mudança de marca sem mudança de bloco; a meta de 200 nós no corredor | `oAnexoGravaOPostoEApagaOQuebrado` e `oCorredorComFogueira` |
 | o vidro da decoração (o VIDRO da S0) não contava como vidro (baixa) | o `TempoDeRoer.vidro` aceita o VIDRO da S0 | GameTest `oVidroDaDecoracaoEVidro` |
+| o "fora da vista" da saída de emergência pelos 60° da `Visao` (o pedido do integrador, no ramo `alpha-aa-v4p2b`) | o `LugaresDeSair.visto` pelo cone de 80° do `LugarDeNascer.naTela` (o fora da TELA, o mesmo da V5 e da V4-p1) | GameTest `oForaDaVistaDaSaidaEOForaDaTela` (a ~70° do olhar conta como visto; a ~84°, não) |
 | as mensagens da fogueira sem a chave nas duas línguas (baixa) | o `Component.translatable` e as chaves no `en_us.json` e no `pt_br.json` | JUnit `LinguasDasCriaturasTest` (o módulo inteiro: o pedido do integrador, da proposta da V4-p1; antes do conserto, só as duas da fogueira faltavam) |
 
 O que muda fora daqui: na PROCURA, a caixa (o ENCAIXOTADO da calibração da V5-p2) só cai quando ela o percebe (a vista, o faro, o som) ou
@@ -1361,7 +1370,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   vem pode ser o de uma conta que já fechou. O diretor trata a volta antes de tudo: as contas abertas fecham sem contar, as contas e as
   sementes das vagas daquela noite em diante se esquecem (a noite que vem abre, conta e sorteia criaturas novas pela escolha da V2, com a
   memória), as mentes e as buscas saem. Antes, a noite seguinte do mesmo número não abria, a mente velha voltava e a criatura já vista se
-  repetia.
+  repetia. ⚑ A reverificação (21/11/2026): a volta DENTRO da noite aberta (o /time set 13.000 às 14.000) não fecha nem reabre a conta (a
+  noite segue, sem contar, com as noites abertas, a atração, a graça e as sementes de antes); e a volta para fora da noite esquece a marca
+  do salto, e a noite que vem, jogada do começo, conta (antes, depois de um /time set night e de um /time set day, toda noite 0 nascia
+  como salto).
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1463,7 +1475,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 | a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)` para o `Caca.acharQuemVe` pular quem está na graça (a linha é da V-e: o integrador) |
 | a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
 | a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
-| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics |
+| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics, pelo nível que sai (o `nivelQueSai`: o produto do volume pelo fator da distância cortado em 1, a medida do WAV da V6; a lista V5, a V5-AA-16) |
 | a S2 (o vento) | o nível do medo | o `Medo.enviar` do núcleo; a S2 lê o `MedoNoCliente.nivel()`. ⚑ 21/11/2026: o Medo da caçada só nas ~80% e nunca na silenciosa, nem no aviso dela (a tabela 1.9 do doc 23 é da S2: o integrador) |
 | a S0 (o som dos materiais) | o vidro nos sinais | ⚑ 21/11/2026: o `SinaisDaNoite.toque` lê o `SonsDosMateriais.tipo(Material.VIDRO)` como os cacos (a linha da V5 nos contratos da S0 do doc 23: o integrador) |
 | o pacote 2 (a calibração) | os números e o CSV | o `ParametrosDaNoite` (a tabela vira dado), o CSV do `RegistroDaNoite`, os comandos abaixo |
@@ -1477,7 +1489,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v5` (uma noite natural) e `alpha-v5-encenar` (as encenações forçadas, a N5, a
   N8, o Pacífico, o dia); depois, `python lab/entidades_no_save.py <save> devilsden_criaturas`.
 - **Os comandos:** `/dd criatura registrar NOME` (o CSV `saida/NOME/noite.csv`), `/dd criatura registrar parar`, `/dd criatura diretor` (o
-  que ele decidiu e por quê), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
+  que ele decidiu e por quê; o degrau, o desta noite e a noite do calendário, desde 21/11/2026), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
 
 ### 6.10 O que o medido mostrou
 
@@ -1539,7 +1551,8 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
 - **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
-  pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
+  pela lei do jogo do núcleo; vale no mundo de um jogador. Além do alcance do desenho, mudo também com o mod (com o fator abaixo de 1, o
+  alcance dele passa do desenho; a reverificação, N28). No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
   final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
   e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
   alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai

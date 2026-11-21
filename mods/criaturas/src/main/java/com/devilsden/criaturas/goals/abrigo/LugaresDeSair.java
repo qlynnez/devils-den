@@ -11,6 +11,7 @@ import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
+import com.devilsden.criaturas.noite.LugarDeNascer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -18,9 +19,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -30,7 +33,8 @@ import net.minecraft.world.phys.Vec3;
  * <li>{@link #pertoDoAlvo}: o buraco e o túnel: a célula livre mais perto do jogador (a ≤ 2 blocos, onde o corpo dela cabe e não pega o
  * dele); senão o chão mole a ≤ 2 blocos dele (ela sai de dentro da terra, imune a sufocar: nada do mundo muda); no túnel, qualquer chão
  * que se pode roer;</li>
- * <li>{@link #longeForaDaVista}: a saída de emergência: a 16 a 24 blocos do alvo, no chão, fora da vista dele, de preferência no escuro;</li>
+ * <li>{@link #longeForaDaVista}: a saída de emergência: a 16 a 24 blocos do alvo, no chão, fora da TELA dele ({@link #visto}: o cone de 80°),
+ * de preferência no escuro;</li>
  * <li>{@link #doOutroLado}: as flechas do alto: a 4 a 8 blocos do alvo, do lado oposto ao dela.</li>
  * </ul>
  */
@@ -165,8 +169,24 @@ public final class LugaresDeSair {
 		return null;
 	}
 
-	/** O alvo (um jogador) vê o lugar? (o "viu" do servidor: o cone e a linha de visão até 96 blocos) */
-	static boolean visto(LivingEntity alvo, BlockPos p) {
-		return alvo instanceof ServerPlayer jogador && Visao.viu(jogador, Vec3.atCenterOf(p).add(0.0, 0.1, 0.0));
+	/**
+	 * O alvo (um jogador) pode ter o lugar na TELA? A até 96 blocos do olho (a {@code Visao}), no cone de 80° do
+	 * {@link LugarDeNascer#naTela} e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). A revisão independente (21/11/2026), o pedido
+	 * do integrador: o "fora da vista" da saída de emergência e das flechas do alto é o fora da TELA, o mesmo cone da V5 no tirar do mundo e no
+	 * nascer (e da V4-p1 no rondar e no reaparecer); os 60° da {@code Visao.viu} de antes caíam dentro da tela com o FOV de 90 a 110 ou numa
+	 * tela 21:9.
+	 */
+	public static boolean visto(LivingEntity alvo, BlockPos p) {
+		if (!(alvo instanceof ServerPlayer jogador)) {
+			return false;
+		}
+		Vec3 ponto = Vec3.atCenterOf(p).add(0.0, 0.1, 0.0);
+		Vec3 olho = jogador.getEyePosition();
+		if (olho.distanceToSqr(ponto) > Visao.DISTANCIA_QUADRADA || !LugarDeNascer.naTela(olho, jogador.getViewVector(1.0F), ponto)) {
+			return false;
+		}
+		// o ClipContext do 1.20.1 pede a entidade (a nula derrubou o servidor na rodada 1 da V5)
+		return jogador.level().clip(new ClipContext(olho, ponto, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType()
+				== HitResult.Type.MISS;
 	}
 }
