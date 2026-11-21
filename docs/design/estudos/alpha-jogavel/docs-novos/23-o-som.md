@@ -740,10 +740,13 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
   pedido: 60 a 80%; a Q27), o guincho curto do grito que o jogador aprende; **o só dela** nas outras: a entrada é o gene `alarme` (0 a 15),
   16 receitas distintas (os rosnados das tomadas ao contrário: crescem e param de golpe).
 - **A silenciosa** (o temperamento, 7,9%, nunca nas noites 1 e 2): nenhum som a 8 blocos ou mais de quem ouve: nem a voz, nem os eventos,
-  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que o servidor manda por causa dela
-  (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` acha a criatura que faz o
-  som e, se é a silenciosa, manda só a quem está a menos de 8 blocos (`VozDaCriatura.ouveNoMundo`). O sinal do diretor que toca a voz
-  dela é da V5.
+  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que passam pelo tocador (o roer,
+  o arranhar, a batida e o rangido extra da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` olha as criaturas que podem ter
+  feito o som (a até 3 blocos da célula; na terra, as que se enterram) e, se TODAS são a silenciosa (`VozDaCriatura.caladoNoAbrigo`, a 2ª
+  onda: antes, a mais perto decidia por todas e calava a comum junto), manda só a quem está a menos de 8 blocos
+  (`VozDaCriatura.ouveNoMundo`). Não passam pelo tocador e ainda chegam a 16 blocos: a porta que ela abre (o som do próprio bloco, no
+  `setOpen` do `RoerOAbrigo`) e o bloco roído que quebra (o `levelEvent` 2001), que são da V4, pacote 2. O sinal do diretor que tocaria a
+  voz dela é da V5 (o `algumaQueSoa` a pula).
 
 ### V6.5 Os passos com o material do chão
 
@@ -839,7 +842,7 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
 | a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado)`, `arranhar(level, pos, estado)`; a costura abaixo |
 | a V5 (o diretor) | os 4 sons do diretor (a atenuação 16: o volume que ela manda já cobre a distância) | `SonsDaCriatura.evento(Som.DIRETOR_CHAMADO, Camada.LONGE)`, e o `DIRETOR_LONGE`, o `DIRETOR_AVISO`, o `DIRETOR_PRESSAGIO`; a costura abaixo |
 | a S0 (o material) | o passo dela lê o `SoundType` do bloco | quando o `getSoundType(BlockState)` do `BlocoMovel` der o material, o passo dela soa certo sem mudar nada aqui |
-| a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
+| a S1 (o eco) | todo som dela tem posição e a atenuação linear | o Sound Physics troca a lei da distância (a referência em M'/2: o fator 2·(1 − d/M'), +6 dB em toda distância; o AL_MAX_GAIN corta o produto com o volume); a V6 desconta pela conta do núcleo, o `AtenuacaoDoJogo` (a V6.3; a 2ª onda, 21/11/2026) |
 | a S2 (o vento) | — | o silêncio antes da caçada é dela (pelo `Medo`) |
 
 **A costura com o abrigo e o diretor** (FEITA em 20/11/2026, depois do merge do 7º expresso, `394d241e`, que trouxe a V4, pacote 2, e a
@@ -1196,7 +1199,7 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 |---|---|
 | a S0 (os materiais) | as 15 tags `#devilsden_nucleo:som/*` são a chave das linhas da refletividade e da oclusão. Um material novo no fim do enum pede a linha nos dois arquivos do preset (senão cai no padrão do mod, 0,5 e 1,0). O bloco que muda de tag muda de eco sem tocar no preset |
 | a S2 (o vento) | os fundos com o `ambient.` (a cama, a gêmea, o assobio) ficam fora do mod; a rajada nova e o `ruina.humor`, sem o prefixo, ganham o eco e o abafado da sala. O prefixo é o contrato: um fundo novo sem ele passa a ecoar |
-| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente: a referência em M/2 que o mod põe dobra o ganho além de M/2; a V6 compensa, a V6.3) |
+| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente e a 2ª onda: a referência em M'/2 que o mod põe dobra o fator da distância em toda distância, +6 dB, e o AL_MAX_GAIN corta o produto com o volume, medido no WAV; a V6 desconta pela conta do núcleo, a V6.3) |
 | a P1 (o pacote) | o manifesto declara o Sound Physics Remastered (a CurseForge 535489, o arquivo 7032237 do 1.5.1; o Modrinth `qyVF9oeo`, a versão `sCsWXt85`) e o pack leva os 3 arquivos do preset em `config/yosbr/config/sound_physics_remastered/`; a página leva o aviso do Linux com o JACK (o contorno: a variável ALSOFT_DRIVERS valendo pulse) |
 | a G0 e a G1 (os gráficos) | o Sound Physics não foi testado junto do Sodium e do Iris (nenhuma issue achada no Windows); o custo dele no FPS soma ao deles |
 | a família build | o bloco "a S1" no fim do `mods/dev/build.gradle` (o diff na passagem); a G0 põe um bloco irmão para o Sodium e o Iris |

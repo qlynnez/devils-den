@@ -128,7 +128,8 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 
 	/**
 	 * O ganho da atenuação linear que o OpenAL aplica ao som com posição, na distância, com o volume ≤ 1 (o alcance M = a {@code atenuacao}):
-	 * 1 − d/M no jogo puro; com o Sound Physics Remastered, 2·(1 − d/M') cortado em 1 (a referência em M'/2 que ele põe: +6 dB além dela).
+	 * 1 − d/M no jogo puro; com o Sound Physics Remastered, o fator 2·(1 − d/M') (a referência em M'/2 que ele põe: +6 dB em toda distância,
+	 * acima de 1 antes de M'/2), e o AL_MAX_GAIN corta o produto com o volume, não o fator sozinho (medido no WAV do jogo, 21/11/2026).
 	 * A conta mora no núcleo ({@link AtenuacaoDoJogo}: a V5 e a S2 usam a mesma), desde 21/11/2026.
 	 */
 	public static double ganhoDoJogo(double distancia, int atenuacao) {
@@ -150,10 +151,19 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 
 	/**
 	 * O som do abrigo fica calado (só a menos de 8 blocos)? O contrato do abrigo não diz quem chamou; a lista é o "é a silenciosa?" das
-	 * criaturas perto da célula, a mais perto primeiro. (ANTES: a mais perto decidia por todas)
+	 * criaturas perto da célula (a reverificação, 21/11/2026, o N6). Só quando TODAS são a silenciosa: com uma comum junto, o som pode ser
+	 * dela, e o som de uma comum nunca se cala (antes, a mais perto decidia por todas).
 	 */
 	public static boolean caladoNoAbrigo(List<Boolean> silenciosasPerto) {
-		return !silenciosasPerto.isEmpty() && silenciosasPerto.get(0);
+		if (silenciosasPerto.isEmpty()) {
+			return false;
+		}
+		for (boolean silenciosa : silenciosasPerto) {
+			if (!silenciosa) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

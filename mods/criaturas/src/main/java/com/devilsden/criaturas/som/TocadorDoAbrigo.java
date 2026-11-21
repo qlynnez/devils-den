@@ -1,5 +1,7 @@
 package com.devilsden.criaturas.som;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -15,19 +17,20 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-
 /**
  * Os sons do ABRIGO com os da V6 (a costura de 20/11/2026; o contrato da V4, pacote 2: {@code SonsDoAbrigo.trocar}, sem mexer nas metas).
  * O que é da criatura (o roer, o estalo molhado; o arranhar) sai das tomadas gravadas ({@link SonsDaCriatura#roer},
  * {@link SonsDaCriatura#arranhar}, com o golpe no material do bloco por referência por baixo); o que é do mundo (a batida e o rangido da porta,
  * a terra, o cavar, a fogueira) fica o som do jogo do {@link SonsDoAbrigo#PROVISORIO}, que é dele.
  * <p>
- * <b>A silenciosa</b> (o conserto da revisão independente, 21/11/2026): o contrato não passa a criatura, então o tocador acha a que faz o
- * som (a mais perto da célula, a até {@link #PERTO_DO_SOM} blocos; na terra, a que se enterra agora, a até {@link #LONGE_DA_VOLTA} do
- * destino). Se ela é a silenciosa, tudo o que soa por causa dela (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela
- * sair, o cavar) vai só a quem está a menos de 8 blocos ({@link VozDaCriatura#ouveNoMundo}): os mesmos sons do jogo do PROVISORIO, pelo
- * pacote direto. A fogueira que apaga ou ganha lenha não é dela: fica como está.
+ * <b>A silenciosa</b> (o conserto da revisão independente, 21/11/2026; a regra de todas, a 2ª onda, o N6): o contrato não passa a
+ * criatura, então o tocador olha as que podem ter feito o som (as vivas a até {@link #PERTO_DO_SOM} blocos da célula; na terra, as que se
+ * enterram agora, a até {@link #LONGE_DA_VOLTA} do destino). Se TODAS são a silenciosa ({@link VozDaCriatura#caladoNoAbrigo}), os sons que
+ * passam por este tocador (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela sair, o cavar) vão só a quem está a menos
+ * de 8 blocos ({@link VozDaCriatura#ouveNoMundo}): os mesmos sons do jogo do PROVISORIO, pelo pacote direto. Com uma comum junto, o som sai
+ * como sempre (pode ser dela). A fogueira que apaga ou ganha lenha não é dela: fica como está. Não passam por aqui (e ainda chegam a 16
+ * blocos): a porta que ela abre (o som do próprio bloco, no {@code setOpen} do RoerOAbrigo) e o bloco roído que quebra (o
+ * {@code levelEvent} 2001), que são da V4, pacote 2.
  */
 final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 	private static final SonsDoAbrigo.Tocador MUNDO = SonsDoAbrigo.PROVISORIO;
@@ -36,28 +39,22 @@ final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 	/** A terra antes de ela sair: a que se enterra agora, a até tantos blocos do destino (o destino fica a 12 a 24 blocos do alvo dela). */
 	static final double LONGE_DA_VOLTA = 64.0;
 
-	/** A criatura mais perto do lugar, a até {@code raio} blocos (só a que se enterra, se pedido), ou null. */
-	@Nullable
-	static CriaturaDoVirus quem(Level level, BlockPos pos, double raio, boolean soEnterrando) {
+	/** O "é a silenciosa?" das criaturas vivas a até {@code raio} blocos do lugar (só as que se enterram, se pedido), a mais perto primeiro. */
+	static List<Boolean> silenciosasPerto(Level level, BlockPos pos, double raio, boolean soEnterrando) {
 		Vec3 c = Vec3.atCenterOf(pos);
-		List<CriaturaDoVirus> l = level.getEntitiesOfClass(CriaturaDoVirus.class, new AABB(pos).inflate(raio),
-				x -> x.isAlive() && (!soEnterrando || x.fase() == Fase.ENTERRANDO));
-		CriaturaDoVirus melhor = null;
-		double d = Double.MAX_VALUE;
+		List<CriaturaDoVirus> l = new ArrayList<>(level.getEntitiesOfClass(CriaturaDoVirus.class, new AABB(pos).inflate(raio),
+				x -> x.isAlive() && x.distanceToSqr(c) <= raio * raio && (!soEnterrando || x.fase() == Fase.ENTERRANDO)));
+		l.sort(Comparator.comparingDouble(x -> x.distanceToSqr(c)));
+		List<Boolean> s = new ArrayList<>(l.size());
 		for (CriaturaDoVirus x : l) {
-			double dx = x.distanceToSqr(c);
-			if (dx < d) {
-				d = dx;
-				melhor = x;
-			}
+			s.add(x.silenciosa());
 		}
-		return melhor;
+		return s;
 	}
 
-	/** A criatura que faz o som perto da célula é a silenciosa? */
+	/** O som perto da célula fica calado? Só se todas as criaturas que podem tê-lo feito são a silenciosa. */
 	static boolean calada(Level level, BlockPos pos) {
-		CriaturaDoVirus c = quem(level, pos, PERTO_DO_SOM, false);
-		return c != null && c.silenciosa();
+		return VozDaCriatura.caladoNoAbrigo(silenciosasPerto(level, pos, PERTO_DO_SOM, false));
 	}
 
 	@Override
@@ -92,8 +89,7 @@ final class TocadorDoAbrigo implements SonsDoAbrigo.Tocador {
 
 	@Override
 	public void terra(Level level, BlockPos pos) {
-		CriaturaDoVirus c = quem(level, pos, LONGE_DA_VOLTA, true);
-		if (c != null && c.silenciosa()) {
+		if (VozDaCriatura.caladoNoAbrigo(silenciosasPerto(level, pos, LONGE_DA_VOLTA, true))) {
 			SonsDaCriatura.tocarNoMundo(level, pos, SoundEvents.ROOTED_DIRT_BREAK, 1.0F, 0.6F, true);
 			SonsDaCriatura.tocarNoMundo(level, pos, SoundEvents.GRAVEL_BREAK, 0.8F, 0.5F, true);
 		} else {
