@@ -1,5 +1,14 @@
 package com.devilsden.criaturas.noite;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 /**
  * OS PARÂMETROS DO DIRETOR DA NOITE (a V5, pacote 1, 20/11/2026; a família V-d): todos os números do diretor num lugar só, cada um uma
  * PROPOSTA (o plano da Alpha, 2.1, a tabela "Os números PROPOSTOS"; a lista {@code lista-v5.md}). O pacote 2 (a calibração) os ajusta pelo CSV
@@ -164,7 +173,14 @@ public final class ParametrosDaNoite {
 	public static final int QUEDAS_ENTRE = 180 * SEGUNDO;
 	public static final float MEDO_CACADA_BASE = 0.4F;
 	public static final float MEDO_CACADA_INTENSIDADE = 0.6F;
-	public static final int MEDO_CACADA_SEGURA = 2 * SEGUNDO;
+	/**
+	 * O Medo da caçada a &lt; 32 segura isto no cliente (a V5, pacote 2, a revisão pedida pelo pacote 1): com 2 s, a meia-vida de 5 s do cliente
+	 * o deixava cair 0,05 em ~0,5 s depois do segurar, e a mente (1 passo por segundo) mandava de novo: ~1 envio a cada 3 s, o vento subindo e
+	 * descendo em degraus de 0,05. Com 8 s, a conta dá 1 envio a cada ~9 s com a caçadora parada perto (e a subida da intensidade manda antes,
+	 * quando passa de 0,05); quando ela se afasta para além de 32 ou cai atordoada, o vento volta depois de 8 s mais a meia-vida: o medo fica um
+	 * pouco depois do perigo, que é o jeito do terror. A conta: o {@code MenteDaNoiteTest} e o {@code DegrausDaNoiteTest}.
+	 */
+	public static final int MEDO_CACADA_SEGURA = 8 * SEGUNDO;
 	/** Só se manda a subida de pelo menos isto; a descida é a queda do próprio cliente. */
 	public static final float MEDO_SUBIDA = 0.05F;
 
@@ -226,21 +242,108 @@ public final class ParametrosDaNoite {
 			int cacadaMin, int cacadaMax, int cacadoras, boolean espreita) {
 	}
 
+	/** O arquivo de dados dos degraus (uma linha por degrau), no jar do mod. */
+	public static final String ARQUIVO_DOS_DEGRAUS = "/devilsden_criaturas/noite/degraus.csv";
+	/** As colunas do arquivo, na ordem. */
+	public static final String COLUNAS_DOS_DEGRAUS = "n,primeira_pista_min,primeira_pista_max,vultos_min,vultos_max,chance_de_cacada,cacada_min,"
+			+ "cacada_max,cacadoras,espreita";
+
 	/**
 	 * A tabela dos degraus (o plano, 2.1, "as caçadas"): N1 a de ensino (100%) e a revelação; N2 com caçada em ~70%; da N3, uma por noite; da
-	 * N4, a noite pesada (1 em 5 a 9: 2 caçando); da N5, +1 espreitando; da N8, 2 caçando. Acima da N8, a da N8.
+	 * N4, a noite pesada (1 em 5 a 9: 2 caçando); da N5, +1 espreitando; da N8, 2 caçando. Acima da N8, a da N8. Desde o pacote 2 (a calibração,
+	 * 20/11/2026) a tabela é DADO: o arquivo {@link #ARQUIVO_DOS_DEGRAUS} (uma linha por degrau), lido uma vez ao carregar a classe. O arquivo
+	 * quebrado não sobe calado: a classe falha ao carregar com a linha e o porquê (o {@code DegrausDaNoiteTest} o confere antes do build).
 	 */
-	static final Degrau[] DEGRAUS = {
-			new Degrau(1, 60, 150, 1, 2, 0.0, 0, 0, 0, false),
-			new Degrau(2, 60, 150, 1, 3, 0.70, 240, 360, 1, false),
-			new Degrau(3, 30, 90, 1, 3, 1.0, 180, 300, 1, false),
-			new Degrau(4, 30, 90, 1, 3, 1.0, 150, 300, 1, false),
-			new Degrau(5, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(6, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(7, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(8, 30, 90, 1, 3, 1.0, 150, 300, 2, true) };
+	static final Degrau[] DEGRAUS = lerDegraus();
 
 	private ParametrosDaNoite() {
+	}
+
+	/** Lê o arquivo dos degraus do jar; o erro diz a linha e o porquê. */
+	static Degrau[] lerDegraus() {
+		try (InputStream in = ParametrosDaNoite.class.getResourceAsStream(ARQUIVO_DOS_DEGRAUS)) {
+			if (in == null) {
+				throw new IllegalStateException("o arquivo dos degraus da noite não está no jar: " + ARQUIVO_DOS_DEGRAUS);
+			}
+			List<String> linhas = new ArrayList<>();
+			try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+				for (String l = r.readLine(); l != null; l = r.readLine()) {
+					linhas.add(l);
+				}
+			}
+			return degrausDe(linhas);
+		} catch (IOException e) {
+			throw new IllegalStateException("o arquivo dos degraus da noite não abriu: " + e, e);
+		}
+	}
+
+	/**
+	 * A tabela das linhas do arquivo: o {@code #} comenta, a 1ª linha de dados é o cabeçalho ({@link #COLUNAS_DOS_DEGRAUS}), depois um degrau
+	 * por linha, de 1 em diante, sem pular. Confere: o mínimo ≤ o máximo, a chance entre 0 e 1, as caçadoras de 0 ao teto, a espreita "sim" ou
+	 * "nao", a caçada antes das 22.500 (o fim das caçadas da {@link JanelaDaNoite}).
+	 */
+	public static Degrau[] degrausDe(List<String> linhas) {
+		List<Degrau> l = new ArrayList<>();
+		boolean cabecalho = false;
+		int numero = 0;
+		for (String bruta : linhas) {
+			numero++;
+			String linha = bruta.strip();
+			if (linha.isEmpty() || linha.startsWith("#")) {
+				continue;
+			}
+			if (!cabecalho) {
+				if (!linha.replace(" ", "").equals(COLUNAS_DOS_DEGRAUS)) {
+					throw new IllegalStateException("degraus.csv, linha " + numero + ": o cabeçalho devia ser " + COLUNAS_DOS_DEGRAUS);
+				}
+				cabecalho = true;
+				continue;
+			}
+			String[] c = linha.split(",");
+			if (c.length != 10) {
+				throw new IllegalStateException("degraus.csv, linha " + numero + ": 10 colunas, achou " + c.length);
+			}
+			try {
+				int n = Integer.parseInt(c[0].strip());
+				String esp = c[9].strip().toLowerCase(Locale.ROOT);
+				if (!esp.equals("sim") && !esp.equals("nao")) {
+					throw new IllegalStateException("a espreita é sim ou nao: " + c[9]);
+				}
+				Degrau d = new Degrau(n, inteiro(c[1]), inteiro(c[2]), inteiro(c[3]), inteiro(c[4]), Double.parseDouble(c[5].strip()), inteiro(c[6]),
+						inteiro(c[7]), inteiro(c[8]), esp.equals("sim"));
+				conferir(d, l.size() + 1);
+				l.add(d);
+			} catch (RuntimeException e) {
+				throw new IllegalStateException("degraus.csv, linha " + numero + ": " + e.getMessage(), e);
+			}
+		}
+		if (l.isEmpty()) {
+			throw new IllegalStateException("degraus.csv: nenhum degrau");
+		}
+		return l.toArray(new Degrau[0]);
+	}
+
+	private static int inteiro(String s) {
+		return Integer.parseInt(s.strip());
+	}
+
+	private static void conferir(Degrau d, int esperado) {
+		if (d.n() != esperado) {
+			throw new IllegalStateException("o degrau " + d.n() + " fora da ordem (esperava " + esperado + ")");
+		}
+		if (d.primeiraPistaMin() < 0 || d.primeiraPistaMin() > d.primeiraPistaMax() || d.vultosMin() < 0 || d.vultosMin() > d.vultosMax()
+				|| d.cacadaMin() < 0 || d.cacadaMin() > d.cacadaMax()) {
+			throw new IllegalStateException("um mínimo acima do máximo (ou negativo)");
+		}
+		if (d.chanceDeCacada() < 0.0 || d.chanceDeCacada() > 1.0) {
+			throw new IllegalStateException("a chance de caçada fora de 0 a 1: " + d.chanceDeCacada());
+		}
+		if (d.cacadoras() < 0 || d.cacadoras() > CACADORAS_TETO) {
+			throw new IllegalStateException("as caçadoras fora de 0 a " + CACADORAS_TETO + ": " + d.cacadoras());
+		}
+		if (JanelaDaNoite.CACADAS_INICIO + d.cacadaMax() * SEGUNDO > JanelaDaNoite.CACADAS_FIM) {
+			throw new IllegalStateException("a caçada depois do fim das caçadas: " + d.cacadaMax() + " s");
+		}
 	}
 
 	/** O degrau n (abaixo de 1, o 1; acima do último, o último). */

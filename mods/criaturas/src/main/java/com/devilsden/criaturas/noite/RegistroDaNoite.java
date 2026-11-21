@@ -23,16 +23,18 @@ import org.jetbrains.annotations.Nullable;
  * ({@code [noite] ...}, sempre) e, com o {@code /dd criatura registrar NOME} ligado, uma linha do CSV {@code saida/NOME/noite.csv} (o
  * pacote 2 calibra por ele). As colunas ({@link #CABECALHO}): a hora do relógio da máquina, o tique do jogo, o relógio do dia, o dia, o
  * degrau da noite, o jogador, o evento, a distância (da criatura ao jogador), a luz de bloco e a do céu nos pés do jogador, a fome, a vida, a
- * intensidade e o detalhe.
+ * intensidade e o detalhe; e, desde o pacote 2 (20/11/2026), o lugar do jogador (x, y, z: as arenas do jogador sintético e as noites
+ * medidas se separam por ele).
  * <p>
  * Os eventos: {@code plano}, {@code chamado}, {@code pressagio}, {@code sinal}, {@code alarme_falso}, {@code aviso}, {@code revelacao},
  * {@code vulto}, {@code vulto_saiu}, {@code nascimento}, {@code contato}, {@code sumiu}, {@code pista}, {@code contida}, {@code solta},
  * {@code enterrar}, {@code atordoamento}, {@code volta}, {@code brecha} (a V4 chama {@link DiretorDaNoite#brechaAberta}), {@code medo},
  * {@code escuridao}, {@code queda_do_vento}, {@code morte}, {@code titulo}, {@code fim_da_noite}, {@code kit}, {@code conquista},
- * {@code sem_lugar}, {@code memoria}.
+ * {@code sem_lugar}, {@code memoria}. O modo de medida (o pacote 2, {@link ModoDeMedida}) acrescenta {@code golpe_virtual},
+ * {@code morte_virtual}, {@code morte_cancelada} e {@code presa}; com ele ligado, a vida é a que vale (a do jogo menos o dano virtual).
  */
 public final class RegistroDaNoite {
-	public static final String CABECALHO = "hora,tique,relogio,dia,degrau,jogador,evento,distancia,luz_bloco,luz_ceu,fome,vida,intensidade,detalhe";
+	public static final String CABECALHO = "hora,tique,relogio,dia,degrau,jogador,evento,distancia,luz_bloco,luz_ceu,fome,vida,intensidade,detalhe,x,y,z";
 	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
 
 	@Nullable
@@ -78,7 +80,7 @@ public final class RegistroDaNoite {
 			luzBloco = level.getBrightness(LightLayer.BLOCK, p);
 			luzCeu = level.getBrightness(LightLayer.SKY, p);
 			fome = jogador.getFoodData().getFoodLevel();
-			vida = jogador.getHealth();
+			vida = ModoDeMedida.vida(jogador);
 		}
 		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[noite] %s %s (relógio %d, N%d, dist %s, luz %d/%d, intensidade %.0f): %s",
 				evento, nome, JanelaDaNoite.relogio(dt), degrau, dist.isEmpty() ? "-" : dist, luzBloco, luzCeu, intensidade, detalhe));
@@ -86,9 +88,10 @@ public final class RegistroDaNoite {
 		if (p == null) {
 			return;
 		}
-		String linha = String.format(Locale.ROOT, "%s,%d,%d,%d,%d,%s,%s,%s,%d,%d,%d,%.1f,%.1f,\"%s\"%n", LocalTime.now().format(HORA),
+		String onde = jogador == null ? ",," : String.format(Locale.ROOT, "%.1f,%.1f,%.1f", jogador.getX(), jogador.getY(), jogador.getZ());
+		String linha = String.format(Locale.ROOT, "%s,%d,%d,%d,%d,%s,%s,%s,%d,%d,%d,%.1f,%.1f,\"%s\",%s%n", LocalTime.now().format(HORA),
 				level.getGameTime(), JanelaDaNoite.relogio(dt), JanelaDaNoite.noite(dt), degrau, nome, evento, dist, luzBloco, luzCeu, fome, vida,
-				intensidade, detalhe.replace('"', '\''));
+				intensidade, detalhe.replace('"', '\''), onde);
 		try {
 			Files.writeString(p, linha, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 		} catch (IOException e) {
