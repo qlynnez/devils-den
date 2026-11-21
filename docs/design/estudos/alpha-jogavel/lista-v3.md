@@ -39,7 +39,9 @@ cobre: a 1ª tarefa da frente V3 (as ações da criatura da Alpha jogável): o r
   a 4ª ondas): o roteiro `alpha-aa-v3` com o de pé entre duas bases (o passo 6) e o sair da terra gravado depois da troca seca da vitrine;
   o JUnit vê só a rotação dos ossos, e o IK das cadeias nas emendas das canhotas se julga no olho, na rodada (o doc 21, 7.10). A rodada
   de 21/11/2026 17:10: nas 7 emendas com a base, nenhuma troca de lado nem salto de um quadro nas canhotas (as pranchas
-  `v3-emendas-fase.jpg` e `v3-emendas-evento-de-pe.jpg`, nesta pasta).
+  `v3-emendas-fase.jpg` e `v3-emendas-evento-de-pe.jpg`, nesta pasta). A rodada DE PERTO de 21/11/2026 20:21 (`alpha-aa-v3-perto`, uma
+  criatura por vez a ~3,4 blocos, a tela de 1920 × 1200): os braços um a um e as pernas passam as 7 emendas sem pulo, sem atravessar o
+  corpo e sem o cotovelo virar, nos dois lados (as pranchas `v3-perto-fase.jpg` e `v3-perto-bote-de-pe.jpg`): o N13 fecha.
 - **Os sais:** `0xA1FA_0300L` a `0xA1FA_033FL` (o `SaisTest`); toda semente em `long`.
 - **Nenhuma geração muda:** nenhuma digital.
 
