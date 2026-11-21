@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 11/10/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
+atualizado: 21/11/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -232,6 +232,16 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   quarto delas é toco.
 - **SemMobsComunsMixin:** desliga phantom, patrulha, gato, cerco e mercador nos mundos com este
   terreno ([[sem-mobs-comuns]]). Medido: 0 mobs nas rodadas M1d e M1e.
+- **SemArmadilhaDoRaioMixin** (21/11/2026, a revisão da Alpha): o 6º canal, que o de cima não cobria. Na
+  trovoada com chuva, o raio natural do `ServerLevel.tickChunk` punha um cavalo-esqueleto armadilha (que
+  vira 4 esqueletos montados com o jogador a 10 blocos) quando o `doMobSpawning` está ligado, e ele fica
+  ligado (o diretor da noite das criaturas precisa dele); chove na Floresta Morta e no Leito Seco. O mixin
+  faz só a leitura do `doMobSpawning` desse ponto dar falso no mundo do Devils Den: o raio cai como o do
+  jogo, sem armadilha; fora dele, nada muda. A prova é o roteiro `alpha-aa-v0` (o `/dd criatura chuva` e o
+  `/dd criatura trovoada`, a trovoada acelerada que conta os raios e os cavalos). Os outros canais de mob
+  do jogo foram conferidos no mesmo dia e não têm caminho natural aqui; o golem de ferro só sai por
+  construção deliberada do jogador, como o `/summon`, e fica (a tabela 1.1 de
+  `docs/design/estudos/alpha-jogavel/levantamento-entidades.md`).
 
 ## Onde quebra, e como se percebe
 

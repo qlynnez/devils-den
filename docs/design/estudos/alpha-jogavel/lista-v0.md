@@ -1,6 +1,6 @@
 # A lista da V0: o tronco da criatura
 
-atualizado: 19/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente V0 (o tronco da criatura da Alpha jogável): cada peça do tronco (a entidade sem disco, o "não morre", o desenho a 96 blocos, a noite por faixa, o sono, o Pacífico, o tipo de dano, o diretor mínimo, os contratos e os encaixes, o desenho provisório, o `/dd criatura` e o GameTest), onde mora, o número de partida e o mínimo e o teto que o teste confere
 
 > O que está aqui é **PROPOSTA do agente** (os números, os nomes, os textos), salvo as palavras do dono citadas no pedido
@@ -50,6 +50,7 @@ cobre: a 1ª tarefa da frente V0 (o tronco da criatura da Alpha jogável): cada 
 | V0-28 | o desenho provisório | `client/ModeloDaCriatura`, `client/DesenhistaDaCriatura` | as caixas com os ossos do contrato, a escala 0,9375, a pele quase preta de 64 × 64; as chamadas vazias `AplicaFenotipo` (a V2) e `AnimadorDaCriatura` (a V3) | no jogo: nenhum "Failed to load model"; a vitrine fotografada |
 | V0-29 | o `/dd criatura` | `dev/ComandosCriatura` | `invocar SEMENTE ESTADO DIST`, `vitrine N [SEMENTE]` (sem IA, no tablado de concreto), `contar RAIO` (por estado, por semente e os outros mobs), `desligar`, `ligar` | GameTest: os 5 debaixo da raiz; no jogo: as linhas `[dd] criatura` no log |
 | V0-30 | o GameTest | `dev/gametest/GameTestsV0` | o jogador de teste em sobrevivência dentro do mundo; os 4 primeiros | os 4 verdes (atordoa e volta; o `/kill` remove; a cama; o barco) e os da linha acima |
+| V0-31 | nenhum mob do jogo pelo raio (21/11/2026, a revisão independente da Alpha) | `mods/terra/.../mixin/SemArmadilhaDoRaioMixin` (a família T); a prova: `/dd criatura chuva` e `/dd criatura trovoada VEZES` (dev-v0) e o roteiro `alpha-aa-v0` | o raio natural da trovoada sem o cavalo-esqueleto armadilha no mundo Devils Den (a leitura do `doMobSpawning` do `tickChunk` dá falso); fora dele, nada muda | no jogo: a trovoada acelerada no bioma com chuva, no Difícil, com raios (≥ 100) e 0 cavalos-esqueleto (antes do conserto, ≥ 1) |
 
 ## 3. O que não entra (e quem faz)
 

@@ -5,6 +5,7 @@
 	"mixins": [
 		"MundoEstavelMixin",
 		"SemMobsComunsMixin",
+		"SemArmadilhaDoRaioMixin",
 		"GarrafaNaoPotavelMixin",
 		"NetherDesligadoMixin",
 		"ServidorSemNetherMixin"
