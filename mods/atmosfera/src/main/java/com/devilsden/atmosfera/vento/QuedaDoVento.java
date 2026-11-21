@@ -18,9 +18,12 @@ import java.util.Random;
  * entardecer cai de 4 a 8 dB a partir de 11.740, fica 6 a 10 s e volta em 5 s; a profundidade e a duração mudam por dia. O diretor não
  * manda o Medo no chamado: a calmaria é pelo relógio.</li>
  * </ul>
- * Os sinais do diretor (a V5, o {@code ParametrosDaNoite}, 20/11/2026): 0,85 no aviso (em ~80% das caçadas), 0,9 por 30 s no presságio,
- * 0,7 por 4 a 8 s na queda sem caçada (≤ 1 a cada 3 min), 0,4 + 0,6 × a intensidade/100 na caçada a menos de 32 blocos. Se a V5 mudar as
- * horas do presságio ou do chamado, as constantes daqui mudam junto (o contrato no doc 23).
+ * Os sinais do diretor (a V5, o {@code ParametrosDaNoite}, 20/11/2026): 0,85 no aviso (em ~80% das caçadas; nunca na silenciosa), 0,9 por
+ * 30 s no presságio, 0,7 por 4 a 8 s na queda sem caçada (≤ 1 a cada 3 min), 0,4 + 0,6 × a intensidade/100 na caçada a menos de 32 blocos
+ * SÓ nas ~80% que tiraram o Medo do aviso, e NUNCA na silenciosa (a V5-p1, a revisão independente de 21/11/2026: o
+ * {@code MenteDaNoite.cacadoraComVentoPerto}; o diretor diz qual vaga é a silenciosa antes do aviso). Nas outras ~20% e na silenciosa, o
+ * vento não cai na caçada: o "às vezes sem ela, para não virar radar" do pedido S2. Se a V5 mudar as horas do presságio ou do chamado, ou
+ * os níveis, as constantes daqui mudam junto (o contrato no doc 23, a 1.9).
  */
 public final class QuedaDoVento {
 	public static final float SEM_EFEITO = 0.15F;

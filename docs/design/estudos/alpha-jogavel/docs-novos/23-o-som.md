@@ -464,9 +464,9 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 | o que chega | o nível | o que o vento faz |
 |---|---|---|
 | nada | 0 | 0 dB |
-| a caçada perto (a < 32 blocos) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0) |
+| a caçada perto (a < 32 blocos), SÓ nas ~80% que tiraram o Medo do aviso e NUNCA na silenciosa (a V5-p1, 21/11/2026) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0); nas outras ~20% e na silenciosa, o vento não cai |
 | a queda sem caçada (o alarme falso, ≤ 1 a cada 3 min) | 0,7 por 4 a 8 s | ~8 a 10 dB, e volta com a queda do Medo |
-| o aviso da caçada (em ~80% delas; a silenciosa vem sem) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
+| o aviso da caçada (em ~80% delas; a silenciosa vem sem, nem o aviso nem a caçada perto) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
 | o presságio da noite pesada | 0,9 por 30 s às 12.000 | o vento MORRE de todo (o ganho 0) em 3 a 5 s, e nenhuma rajada |
 | o chamado do crepúsculo (o som da V6, às 11.800) | nada (pelo relógio) | a calmaria do entardecer: 4 a 8 dB de 11.740 a 11.800, 6 a 10 s, a volta em 5 s |
 
@@ -478,7 +478,7 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 - **O chamado** sai pelo relógio porque o diretor não manda o Medo nele: a profundidade e a duração mudam por dia (nada com cara de
   padrão). Na noite pesada, o chamado (11.800) e o presságio (12.000) se emendam: a calmaria vira a morte do vento.
 - **O contrato:** as horas e os níveis vêm do `ParametrosDaNoite` da V5 (o ramo `alpha-v5p1`, 20/11/2026: `CHAMADO` 11.800,
-  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade). Se a V5
+  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade, só com o Medo do aviso e nunca na silenciosa: o `MenteDaNoite.cacadoraComVentoPerto`). Se a V5
   mudar uma hora ou um nível, as constantes da `QuedaDoVento` mudam junto (a Atmosfera não depende das Criaturas). O som do chamado é da
   V6; o motor só abre espaço.
 
@@ -635,32 +635,47 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
 S1), todo som com posição sobe até ~6 dB, porque o mod troca a lei da distância do jogo. As rajadas do vento sobem junto, e o equilíbrio
 medido sem o mod (a rodada e a gravação de 20/11/2026, a 1.12) muda.
 
-**A lei** (a conta do núcleo, `com.devilsden.nucleo.som.AtenuacaoDoJogo`): o jogo puro dá ao som com posição o ganho 1 − d/M; com o mod,
-M' = M / o `attenuation_factor` e o ganho 2·(1 − d/M'), cortado em 1. A rajada tem M = 48 (o `attenuation_distance` de todo
-`vento.rajada.*`) e toca de 2 a 26 blocos do ouvinte (a 8 a 20 contra o vento; 3 a 10 na tempestade; na abertura, 2 a 6 além dela). Com
-o fator 1, o mod a deixa no ganho cheio até 24 blocos: +1,6 dB a 8, +3,0 dB a 14, +4,7 dB a 20 e +6,0 dB de 24 em diante.
+**A lei** (a conta do núcleo, `com.devilsden.nucleo.som.AtenuacaoDoJogo`, corrigida pela V6 em 21/11/2026, o `676f7e65`): o jogo puro dá
+ao som com posição o fator 1 − d/M; com o mod, M' = M / o `attenuation_factor` e o fator da distância 2·(1 − d/M'), cortado só em 0
+(acima de 1 antes de M'/2); quem corta em 1 é o AL_MAX_GAIN, no PRODUTO com o volume, não no fator sozinho (o `nivelQueSai`; a V6 mediu
+no WAV do jogo). A rajada tem M = 48 (o `attenuation_distance` de todo `vento.rajada.*`) e toca de 2 a 26 blocos do ouvinte (a 8 a 20
+contra o vento; 3 a 10 na tempestade; na abertura, 2 a 6 além dela). Com o fator 1, o mod DOBRA o fator do jogo puro em toda distância:
++6,02 dB de 2 a 26 blocos, onde o produto com o volume não passa de 1.
 
 **A conta nas rajadas** (`Rajadas.volumeDaRajada`, chamado pelo `MotorDoVento` em cada rajada):
 - o nível desenhado é o do jogo puro, o que se mediu: o volume da rajada (a força, a presença, `a`, a queda, a abertura) × (1 − d/48);
-- o volume tocado é o `AtenuacaoDoJogo.volumePara(o nível, d, 48)`: o que chega ao mesmo nível na lei em uso. Sem o mod, ele volta igual
-  ao desenhado; com o fator 1, ele desce (nunca sobe) e o nível fica o mesmo;
+- o volume tocado é o `AtenuacaoDoJogo.volumePara(o nível, d, 48)`: o que chega ao mesmo nível na lei em uso (o nível que sai é o
+  `nivelQueSai` dele). Sem o mod, ele volta igual ao desenhado; com o fator 1, ele é a METADE do desenhado em toda distância (−6,02 dB),
+  e o nível fica o mesmo. O código só chama o `volumePara`; o nível desenhado é a lei do jogo puro por definição (o
+  `ganhoSemSoundPhysics`, o produto cortado em 1);
 - a distância é a do ouvinte do OpenAL: a câmera (`mc.gameRenderer.getMainCamera().getPosition()`), não os olhos;
-- com o fator acima de 1 (o alcance do mod menor que 48), além de M'/2 o mod abaixa mais que o jogo puro: o volume que faltaria passa de 1
-  e fica em 1, o mais perto que dá; a rajada que cairia além do alcance não toca;
-- o registro (`ddc som registro liga`) escreve o volume desenhado e o tocado de cada rajada ("volume 0,62 (tocado 0,44, o Sound
-  Physics)"), e o `ddc som` diz se o mod está no jogo e o fator.
+- com o fator acima de 1 (o alcance do mod menor que 48), a partir de 48/(2·fator − 1) blocos (24 com o fator 1,5) o mod abaixa mais que
+  o jogo puro: o volume que faltaria passa de 1 e fica em 1, o mais perto que dá; a rajada que cairia além do alcance não toca;
+- o registro (`ddc som registro liga`) escreve o volume desenhado e o tocado de cada rajada ("volume 0,62 (tocado 0,31, o Sound
+  Physics)", com o fator 1), e o `ddc som` diz se o mod está no jogo e o fator.
 
 **O que não muda:** a cama, a gêmea e o assobio. Eles não têm posição (relativos, sem atenuação) e levam o prefixo `ambient.`, que o
 mod pula (a S1.4): o nível deles é o mesmo com e sem o mod.
 
-**A prova** (o `RajadasTest`, 21/11/2026; a vaga leve 2 às 05:32, `:atmosfera:compileClientJava :atmosfera:test --tests 'com.devilsden.atmosfera.*'`: BUILD SUCCESSFUL, o cliente compila, os 53 casos da Atmosfera passam, 4 deles novos):
+**A correção de 21/11/2026 ~09:10** (o ramo `alpha-aa-s2p2b`, com o `676f7e65` da V6): a conta do núcleo de antes cortava o fator da
+distância em 1 ANTES do volume, e o jogo só corta o produto. Nas rajadas, onde o fator do mod passa de 1 (a menos de 24 blocos), o volume
+tocado não descia o bastante, e o nível que saía ficava alto: **+5,65 dB a 2 blocos, +4,44 a 8, +3,03 a 14, +1,34 a 20, 0 de 24 em
+diante** (o 20·log10(2·(1 − d/48))). Com a conta corrigida, o volume tocado desce esses mesmos dB (a metade do desenhado em toda
+distância), e o nível que sai é o desenhado (0,0000 dB). O código das rajadas não mudou (o `volumePara` já era o caminho; o javadoc e o
+corte explícito do produto no nível desenhado, sem mudar número); os testes passaram a medir o nível que sai pelo `nivelQueSai`.
+
+**A prova** (o `RajadasTest`; a vaga leve 2 às 05:32 de 21/11/2026 para o `f2640aba`: os 53 casos da Atmosfera; e, para a correção, às
+~09:10, com a vaga leve fechada pela medida da máquina sozinha da G3, PELA REFLEXÃO e sem o Gradle: o javac 17 e um corredor que chama
+cada `@Test` com o `@AfterEach`. A fase B, com o núcleo de agora: os 9 do `RajadasTest` e os 6 do `CatalogoDoVentoTest` passam. A fase A,
+com a conta de antes no mundo que o WAV mediu (o produto cortado em 1): 3 dos 9 falham, o nível a 2 blocos 0,184 em vez de 0,096):
 
 | o teste | o que confere | o medido |
 |---|---|---|
 | `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | passa: 48 em todas as entradas (as 36 rajadas e a família) |
 | `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | passa: o volume igual (± 0,00001) nos 245 casos (5 volumes × 49 distâncias) |
-| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o volume tocado × o ganho do mod = o nível do jogo puro; a conta nunca sobe o volume | passa: sem a conta, a rajada subia até +6,02 dB (de 24 blocos em diante); com a conta, 0,0000 dB |
-| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível igual onde dá, e o volume em 1 onde não dá | passa: os dois casos aparecem (o nível igual e o volume preso em 1) |
+| `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o nível que sai (o `nivelQueSai` do volume tocado) = o nível do jogo puro; o volume tocado é a metade do desenhado | passa: sem a conta, a rajada subia +6,02 dB em toda distância; com a conta, 0,0000 dB |
+| `oRestoDaTravaDeAntes` | o que a conta de antes deixava (o fator cortado em 1 antes do volume) e o que a de agora deixa, em CADA bloco de 2 a 26 (a reverificação de 21/11/2026, os N42, N43 e N45: "de 2 a 23 blocos") | passa: antes +5,65 dB a 2, +5,46 a 3, +4,44 a 8, +3,03 a 14, +2,50 a 16, +1,34 a 20, +0,35 a 23 e 0 de 24 em diante; agora 0,0000 em todos (o `alpha-aa-s2p2c`, pela reflexão: os 22 do `RajadasTest`, do `QuedaDoVentoTest` e do `CatalogoDoVentoTest` passam) |
+| `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível que sai igual onde dá, e o volume em 1 (o nível abaixo) onde não dá, a partir de 24 blocos | passa: os dois casos aparecem |
 
 **O que não foi feito:** o humor das ruínas (o `ruina.humor`, a 1.11) também tem posição e sobe com o mod (o alcance 24: a 3 a 12 blocos,
 de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): não há volume nosso para descontar sem um mixin no
