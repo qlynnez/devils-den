@@ -67,6 +67,11 @@ public final class MenteDaNoite {
 		LIVRE, AVISO, NASCENDO, ATIVA, AUSENTE, ENCERRADA
 	}
 
+	/** O que a busca de lugar do nascer de uma vaga faz neste tique ({@link #daBusca}). */
+	public enum DaBusca {
+		SEGUE, ESPERA, SAI
+	}
+
 	/** O que a mente pede ao diretor do mundo. */
 	public enum Tipo {
 		CHAMADO, PRESSAGIO, SINAL, SINAL_FALSO, REAVISO, REVELACAO, VULTO, NASCER, NASCEU, CONTATO, SUMIU, PISTA, CONTER, SOLTAR, ENTERRAR, MEDO,
@@ -128,6 +133,7 @@ public final class MenteDaNoite {
 	private final Estado[] estado = new Estado[this.n];
 	private final Papel[] papel = new Papel[this.n];
 	private final int[] ate = new int[this.n];
+	/** A hora em que a vaga ficou ativa; no aviso, a hora em que o aviso (ou o reaviso) começou. */
 	private final int[] desde = new int[this.n];
 	private final int[] pistaEm = new int[this.n];
 	private final boolean[] contato = new boolean[this.n];
@@ -141,6 +147,12 @@ public final class MenteDaNoite {
 	private Predicate<Vaga> qualSilenciosa = v -> false;
 	private final boolean[] contida = new boolean[this.n];
 	private final boolean[] adiada = new boolean[this.n];
+	/**
+	 * A vaga que o relógio encerrou (o amanhecer, ou a desistência depois das 22.500): o estado de antes, e o relógio abaixo do qual a volta
+	 * do relógio a devolve ({@link #reabrirNaVolta}). Nulo: nenhum.
+	 */
+	private final Estado[] antesDoFim = new Estado[this.n];
+	private final int[] voltaAbaixoDe = new int[this.n];
 	private VagaVista[] vistas;
 
 	private boolean chamado;
@@ -224,12 +236,14 @@ public final class MenteDaNoite {
 		}
 		boolean amanhecer = r >= JanelaDaNoite.CAVAR_INICIO;
 		boolean podeNascer = o.nascerLigado() && !this.graca && !amanhecer;
+		this.reabrirNaVolta(r);
 		for (Vaga v : Vaga.TODAS) {
 			this.olharVaga(v, r, out);
 		}
 		if (amanhecer) {
 			for (int i = 0; i < this.n; i++) {
 				if (this.estado[i] != Estado.ENCERRADA) {
+					this.guardarOFim(i, JanelaDaNoite.CAVAR_INICIO);
 					this.estado[i] = Estado.ENCERRADA;
 				}
 			}
@@ -347,6 +361,34 @@ public final class MenteDaNoite {
 		}
 	}
 
+	/**
+	 * A busca de lugar do nascer de uma vaga (o diretor pergunta a cada tique; a 3ª reverificação, 21/11/2026): segue só se a mente ainda
+	 * espera o nascer dessa vaga e o relógio está nas caçadas. Antes das 13.000 (a busca que já rodava na volta para o crepúsculo), espera.
+	 * Se a vaga não espera mais o nascer (virou ausente na volta, desistiu, a graça), sai: nada põe no mundo a criatura de uma vaga ausente.
+	 */
+	public DaBusca daBusca(Vaga v, int r) {
+		if (this.estado[v.ordinal()] != Estado.NASCENDO) {
+			return DaBusca.SAI;
+		}
+		return r < JanelaDaNoite.CACADAS_INICIO ? DaBusca.ESPERA : DaBusca.SEGUE;
+	}
+
+	/**
+	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
+	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
+	 */
+	public static int nascerDoForcado(int r) {
+		if (r + AVISO_MIN >= JanelaDaNoite.CACADAS_INICIO) {
+			return r + AVISO_MIN;
+		}
+		return cabeAteAsCacadas(r) ? JanelaDaNoite.CACADAS_INICIO : JanelaDaNoite.CACADAS_INICIO + REAVISO;
+	}
+
+	/** O aviso começado em {@code comeco} ainda cabe nos 12 s se a criatura nascer às 13.000? */
+	private static boolean cabeAteAsCacadas(int comeco) {
+		return JanelaDaNoite.CACADAS_INICIO - comeco <= AVISO_MAX;
+	}
+
 	/** A vaga está em uso (o aviso, o nascer, a criatura viva)? */
 	public boolean ocupada(Vaga v) {
 		int i = v.ordinal();
@@ -366,6 +408,7 @@ public final class MenteDaNoite {
 		this.estado[i] = Estado.AVISO;
 		this.papel[i] = p;
 		this.ate[i] = ate;
+		this.desde[i] = r;
 		this.medoDoAviso[i] = comMedo;
 		this.medoAvisoAte[i] = comMedo ? ate + AVISO_SEGURA_DEPOIS : PlanoDaNoite.SEM;
 		this.adiada[i] = false;
@@ -381,7 +424,7 @@ public final class MenteDaNoite {
 		this.estado[i] = Estado.NASCENDO;
 		this.ate[i] = r + NASCER_ESPERA;
 		this.contagem.pedidosDeNascer++;
-		if (r < JanelaDaNoite.REVELACAO_INICIO || r > JanelaDaNoite.CACADAS_FIM) {
+		if (r < JanelaDaNoite.CACADAS_INICIO || r > JanelaDaNoite.CACADAS_FIM) {
 			this.contagem.nascerForaDaJanela++;
 		}
 		int golpe = this.papel[i] == Papel.ENSINO ? (this.plano.ensinoGolpe > 0 ? this.plano.ensinoGolpe : ENSINO_GOLPE_MIN) : 0;
@@ -503,22 +546,28 @@ public final class MenteDaNoite {
 
 	/**
 	 * O caminho de toda vaga, depois de começada: o aviso vira o nascer; sem lugar em 15 s, o nascer de novo; a caçadora ativa recebe a pista
-	 * dosada; a que sumiu do mundo volta depois do intervalo (a caçadora com o aviso curto; a espreitadora direto). Depois de 22.500, nada
-	 * nasce.
+	 * dosada; a que sumiu do mundo volta depois do intervalo (a caçadora com o aviso curto; a espreitadora direto). Antes das 13.000 (a volta
+	 * do relógio para o crepúsculo) e depois de 22.500, nada nasce.
 	 */
 	private void progredir(int i, int r, boolean podeNascer, List<Pedido> out) {
 		switch (this.estado[i]) {
 			case AVISO -> {
 				if (r >= this.ate[i] && podeNascer && r <= JanelaDaNoite.CACADAS_FIM) {
-					this.pedirNascer(i, r, out);
+					if (r >= JanelaDaNoite.CACADAS_INICIO) {
+						this.pedirNascer(i, r, out);
+					} else {
+						this.esperarAsCacadas(i, true);
+					}
 				} else if (r > JanelaDaNoite.CACADAS_FIM) {
-					this.desistir(i);
+					this.desistir(i, r);
 				}
 			}
 			case NASCENDO -> {
 				if (r >= this.ate[i]) {
 					if (r > JanelaDaNoite.CACADAS_FIM || !podeNascer) {
-						this.desistir(i);
+						this.desistir(i, r);
+					} else if (r < JanelaDaNoite.CACADAS_INICIO) {
+						this.esperarAsCacadas(i, false);
 					} else {
 						this.pedirNascer(i, r, out);
 					}
@@ -530,12 +579,13 @@ public final class MenteDaNoite {
 				}
 			}
 			case AUSENTE -> {
-				if (podeNascer && r >= this.ate[i] && r <= JanelaDaNoite.CACADAS_FIM) {
+				if (podeNascer && r >= this.ate[i] && r >= JanelaDaNoite.CACADAS_INICIO && r <= JanelaDaNoite.CACADAS_FIM) {
 					if (this.papel[i] == Papel.ESPREITADORA) {
 						this.pedirNascer(i, r, out);
 					} else {
 						this.estado[i] = Estado.AVISO;
 						this.ate[i] = r + REAVISO;
+						this.desde[i] = r;
 						this.medoDoAviso[i] = false;
 						this.medoAvisoAte[i] = PlanoDaNoite.SEM;
 						this.contagem.reavisos++;
@@ -548,11 +598,56 @@ public final class MenteDaNoite {
 		}
 	}
 
+	/**
+	 * A volta do relógio para o crepúsculo (12.600 a 12.999, ainda a noite aberta) com o prazo vencido (a 3ª reverificação, 21/11/2026):
+	 * nada nasce antes das 13.000. O aviso que ainda cabe nos 12 s espera e ela nasce às 13.000; o que não cabe, e o nascer que não achou
+	 * lugar, esperam ausentes, e às 13.000 vem o reaviso curto (5 s, a V5-09) e o nascer (a espreitadora, direto).
+	 */
+	private void esperarAsCacadas(int i, boolean noAviso) {
+		if (!noAviso || !cabeAteAsCacadas(this.desde[i])) {
+			this.estado[i] = Estado.AUSENTE;
+		}
+		this.ate[i] = JanelaDaNoite.CACADAS_INICIO;
+	}
+
 	/** Sem lugar nem tempo: a vaga encerra a noite (o ensino conta como feito). */
-	private void desistir(int i) {
+	private void desistir(int i, int r) {
+		if (r > JanelaDaNoite.CACADAS_FIM) {
+			this.guardarOFim(i, JanelaDaNoite.CACADAS_FIM + 1);
+		}
 		this.estado[i] = Estado.ENCERRADA;
 		if (this.papel[i] == Papel.ENSINO) {
 			this.ensinoFeito = true;
+		}
+	}
+
+	/** Guarda o estado da vaga que o relógio encerra, para a volta do relógio (fora da graça; a de ensino não volta). */
+	private void guardarOFim(int i, int voltaAbaixoDe) {
+		if (!this.graca && this.papel[i] != Papel.ENSINO) {
+			this.antesDoFim[i] = this.estado[i];
+			this.voltaAbaixoDe[i] = voltaAbaixoDe;
+		}
+	}
+
+	/**
+	 * A volta do relógio que tira a noite do fim (a 3ª reverificação, 21/11/2026: antes, as vagas que o amanhecer ou a desistência depois das
+	 * 22.500 encerraram ficavam encerradas, e a noite seguia minutos sem caçada): fora da graça, a vaga que estava livre volta livre (a caçada
+	 * do plano começa na hora dela), e a que estava em uso volta ausente, pelo reaviso curto depois do intervalo de sempre (a que ainda está
+	 * no mundo, a meio de se enterrar, fica como estava).
+	 */
+	private void reabrirNaVolta(int r) {
+		for (int i = 0; i < this.n; i++) {
+			Estado antes = this.antesDoFim[i];
+			if (antes == null || this.graca || this.estado[i] != Estado.ENCERRADA || r >= this.voltaAbaixoDe[i]) {
+				continue;
+			}
+			this.antesDoFim[i] = null;
+			if (antes == Estado.LIVRE || this.vistas[i].viva()) {
+				this.estado[i] = antes;
+			} else {
+				this.estado[i] = Estado.AUSENTE;
+				this.ate[i] = r + this.intervalo(VOLTA_MIN, VOLTA_MAX);
+			}
 		}
 	}
 
@@ -642,7 +737,8 @@ public final class MenteDaNoite {
 	 * depois do aviso, sem aviso novo, e a de ensino caçava minutos). Andam: o aviso e o nascer (o {@code ate}), a volta da ausente, a pista,
 	 * o fim do ensino, o Medo segurado, o presságio, a queda do vento, os intervalos (o último alarme falso, a última queda, as esperas da
 	 * intensidade e da Escuridão) e a hora em que cada uma ficou ativa. O plano não muda: o que já passou não se repete (os índices), e o que
-	 * ainda vem chega na hora dele.
+	 * ainda vem chega na hora dele. No passo seguinte (a 3ª reverificação): a volta para o crepúsculo não põe criatura antes das 13.000
+	 * ({@link #esperarAsCacadas}), e a volta que sai do fim devolve as vagas que o relógio encerrou ({@link #reabrirNaVolta}).
 	 */
 	public void relogioVoltou(int delta) {
 		if (delta <= 0) {

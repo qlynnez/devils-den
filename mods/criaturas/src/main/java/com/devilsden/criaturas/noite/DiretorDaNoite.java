@@ -676,6 +676,19 @@ public final class DiretorDaNoite {
 				it.remove();
 				continue;
 			}
+			if (b.tipo == TipoDeBusca.CACADA) {
+				// a 3ª reverificação (21/11/2026): a mente diz se a busca segue (a vaga ainda espera o nascer, nas caçadas), espera (a busca que
+				// já rodava na volta para o crepúsculo: nada nasce antes das 13.000) ou sai (a vaga virou ausente: nada põe a criatura nela)
+				MenteDaNoite mente = m.mentes.get(b.jogador);
+				MenteDaNoite.DaBusca d = mente == null ? MenteDaNoite.DaBusca.SAI : mente.daBusca(b.vaga, JanelaDaNoite.relogio(dt));
+				if (d == MenteDaNoite.DaBusca.SAI) {
+					it.remove();
+					continue;
+				}
+				if (d == MenteDaNoite.DaBusca.ESPERA) {
+					continue;
+				}
+			}
 			if (b.tipo == TipoDeBusca.CACADA && b.vaga == Vaga.PRINCIPAL && encerrarEncenacoes(level, m, b.jogador, "a caçada vai nascer")) {
 				// a criatura da noite ainda está no palco (o vulto): o nascer espera ela sair
 				continue;
@@ -1249,7 +1262,14 @@ public final class DiretorDaNoite {
 				for (Pedido x : l) {
 					cumprir(level, estado, m, ej, mente, j, x);
 				}
-				return "o aviso da " + (p == Papel.ENSINO ? "caçada de ensino" : "caçada") + " (nasce em 5 s)";
+				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000
+				int r = JanelaDaNoite.relogio(dt);
+				int nasce = MenteDaNoite.nascerDoForcado(r);
+				String quando = nasce == r + AVISO_MIN ? "nasce em 5 s"
+						: nasce == JanelaDaNoite.CACADAS_INICIO ? "no crepúsculo: nasce às 13.000, quando as caçadas começam"
+								: "no crepúsculo: o reaviso às 13.000, quando as caçadas começam, e o nascer às "
+										+ String.format(Locale.ROOT, "%,d", nasce).replace(',', '.');
+				return "o aviso da " + (p == Papel.ENSINO ? "caçada de ensino" : "caçada") + " (" + quando + ")";
 			}
 			default -> {
 				return "o tipo é um de: sinal, vulto, revelacao, caca, ensino";
