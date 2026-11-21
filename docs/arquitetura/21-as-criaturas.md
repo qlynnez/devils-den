@@ -1395,6 +1395,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   a 12 s (a V5-09) e a caçada de ensino nos 15 a 25 s (a V5-08); a volta da ausente, a pista, o Medo segurado e os intervalos também
   andam. O plano não muda: o que já passou não se repete, e o que ainda vem chega na hora dele. (Refazer a mente pelo plano, como antes da
   V5-AA-18, tocaria de novo os sinais e os vultos já tocados.)
+  ⚑ A 3ª reverificação (21/11/2026): a volta para o crepúsculo (12.600 a 12.999, ainda a noite aberta) não põe criatura antes das
+  13.000: o aviso, o nascer e a volta da ausente esperam as caçadas (o `progredir`). O aviso que ainda cabe nos 12 s nasce às 13.000; o
+  que não cabe, e o nascer que não achou lugar, ganham às 13.000 o reaviso curto (5 s) e nascem depois dele. O `nascerForaDaJanela`
+  conta todo nascer antes das 13.000. A busca que já rodava na hora da volta segue no tempo do jogo (o `gameTime`), como antes.
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1450,6 +1454,11 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - A mente nunca enterra nem recolhe uma caçadora antes das 23.000: só o amanhecer, o relógio fora da faixa, a regra desligada, o Pacífico e
   a graça. A que some do mundo (o chunk descarregou, a saída de emergência da V4) volta depois de 10 a 30 s × (1 + intensidade/100), com o
   aviso curto.
+  ⚑ A 3ª reverificação (21/11/2026): a volta do relógio que sai do fim da noite (o /time set night às 23.100, com a conta aberta)
+  devolve as vagas que o amanhecer (das 23.000) ou a desistência (depois das 22.500) encerrou, se o relógio cai antes desse limite e
+  fora da graça (o `MenteDaNoite.reabrirNaVolta`): a livre volta livre (a caçada do plano começa na hora dela), a que estava em uso
+  volta ausente, pelo reaviso curto depois dos 10 a 30 s, e a que ainda está no mundo, a meio de se enterrar, fica como estava. A de
+  ensino não volta. Os sinais, os vultos e as quedas que já passaram não voltam (a 6.3). Antes, a noite seguia ~8,7 min sem caçada.
 - **A intensidade** (0 a 100): +2 por ponto de vida perdido, +10 ao vê-la a < 16 (1 a cada 10 s), +1/s em caçada, +15 no quase-golpe (1 a
   cada 5 s), −1,5/s sem criatura a < 32.
 - **A pista:** a caçadora na PROCURA (a V4 a põe lá) recebe, depois de 8 a 20 s × (1 + intensidade/100), a REGIÃO a 12 + 12 × intensidade/100

@@ -587,8 +587,8 @@ public class GameTestsV5 implements FabricGameTest {
 
 	/**
 	 * O vidro da S0 (o {@code SonsDosMateriais.VIDRO}: os cacos de vidro, as garrafas, o balcão de vidro, o box, os espelhos) soa como "os
-	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas (a porta
-	 * range pelo que é, antes do som).
+	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas das tags
+	 * do jogo (elas rangem pelo que são, antes do som); a porta giratória da 4R não está nelas e entra.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oVidroDaS0SoaComoOsCacos(GameTestHelper ajudante) {
@@ -596,7 +596,8 @@ public class GameTestsV5 implements FabricGameTest {
 		int vidros = 0;
 		for (Block bloco : BuiltInRegistries.BLOCK) {
 			for (BlockState estado : bloco.getStateDefinition().getPossibleStates()) {
-				// a porta (a giratória de vidro também) range pelo que ela é, antes do som: fica de fora
+				// as portas, os alçapões e os portões das tags do jogo (#minecraft:doors, #trapdoors, #fence_gates) rangem pelo que são, antes do
+				// som: ficam de fora; a porta giratória da 4R não está na tag (é uma PecaDaRua3, com o vidro da S0): soa os cacos e entra no teste
 				if (estado.is(BlockTags.DOORS) || estado.is(BlockTags.TRAPDOORS) || estado.is(BlockTags.FENCE_GATES)) {
 					continue;
 				}
@@ -791,6 +792,9 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue("AVISO".equals(TesteDoDiretor.estadoDaVaga(level, j.getUUID(), Vaga.PRINCIPAL)), "a volta tirou a vaga do aviso");
 			ajudante.assertTrue(prazo != null && prazo - agora <= ParametrosDaNoite.AVISO_MIN, String.format(Locale.ROOT,
 					"o aviso ficou para %s com o relógio em %d: a volta o esticou", prazo, agora));
+			// o piso (a 3ª reverificação): o que faltava do aviso fica; um salto grande demais (o relógio inteiro no lugar da volta) o cortaria
+			ajudante.assertTrue(prazo - agora >= ParametrosDaNoite.AVISO_MIN - 2 * ParametrosDaNoite.SEGUNDO, String.format(Locale.ROOT,
+					"o aviso ficou para %s com o relógio em %d: a volta o cortou", prazo, agora));
 			sair(ajudante, j);
 			relogio(level, relogioAntes);
 			ajudante.succeed();
