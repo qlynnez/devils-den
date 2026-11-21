@@ -111,6 +111,10 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
 - **Os sais:** `0xA1FA_1101` a `0xA1FA_1105` (a faixa do pacote 1: `0xA1FA_1100` a `117F`; o pacote 2, `1180` a `11FF`).
 ## Os móveis da decoração que guardam, vasculham e marcam o renascer (a L1, o pacote 2, 20/11/2026)
 
+- ⛑ **21/11/2026, o de dois blocos posto à mão** (o conserto da revisão independente da Alpha): o gancho do "posto à mão" marca o lugar
+  clicado, que no móvel de dois blocos é o dos PÉS, e o vasculhar da decoração sorteia e marca na CABECEIRA. O `BlocoMovelDuplo.setPlacedBy`
+  marca agora também a cabeceira do vasculhável (a esteira de raio-x, o único de dois blocos que vasculha); o conserto fica na decoração,
+  que conhece o de dois blocos (as Ruínas não). A prova: o `GameTestsL1.aEsteiraPostaAMaoNasceReviradaNaCabeceira`, que reprovava antes.
 - **Quem guarda, e como** (a lista: `docs/design/estudos/alpha-jogavel/lista-l1p2.md`; o código: o `GuardaDaMobilia` da decoração; a
   arquitetura: a seção "Os móveis que guardam" do doc 14 da decoração): 23 GUARDADOS (a tela, com o tamanho pelo móvel: 5, 9, 18 ou 27; o
   loot `chests/<papel>_<nivel>` gravado pelo pacote 1), 75 VASCULHAM (`vasculhar/<papel>` ou `vasculhar/lixo`, pelo `Vasculhar.usar`, com

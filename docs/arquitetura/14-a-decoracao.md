@@ -1365,7 +1365,11 @@ que o `Interiores` põe é do pacote 1 (o `Mobiliar` e os `Interiores*`); aqui, 
   ABERTO); sem animação (a troca do estado é a marca); os outros marcam no anexo do chunk. Toda forma aberta é vazia (senão soltaria de
   novo). O de dois blocos (a esteira de raio-x) marca na cabeceira e nunca troca de forma. Os 75 estão na tag
   `devilsden_ruinas:vasculhaveis` da decoração (`data/devilsden_ruinas/tags/blocks/vasculhaveis.json`): o posto à mão nasce "já revirado"
-  (o gancho da L0) e o censo os conta.
+  (o gancho da L0) e o censo os conta. ⛑ 21/11/2026 (o conserto da revisão independente da Alpha): o gancho marca o lugar CLICADO, que no
+  de dois blocos é o dos PÉS, e o sorteio é na cabeceira; o `BlocoMovelDuplo.setPlacedBy` marca também a cabeceira do vasculhável posto à
+  mão (o `Mobiliar` não passa por ali: o do mundo não muda). A prova: o `GameTestsL1.aEsteiraPostaAMaoNasceReviradaNaCabeceira` (o
+  `UseBlockCallback` e o `BlockItem.place`), que reprovava antes do conserto. A esteira posta à mão também nasce na variante 0, vazia pelo
+  desenho.
 - **A cama** (as 6 do pedido e a rede de dormir, PROPOSTA; a Q22): o clique grava o renascer FORÇADO do jogador no bloco livre ao lado
   mais perto de quem clicou (o caminho do `/spawnpoint`: o bloco e o de cima sem nada sólido nem líquido, o `Player.findRespawnPositionAndUseSpawnBlock` do jogo, as linhas 1361 a 1368, e o chão
   firme embaixo; nos de dois blocos, em volta das duas metades). A mensagem PROPOSTA "Você vai acordar aqui."; sem lugar, "Não há lugar
