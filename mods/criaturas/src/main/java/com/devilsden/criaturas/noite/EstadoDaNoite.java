@@ -72,9 +72,9 @@ public class EstadoDaNoite extends SavedData {
 		public int degrau = 1;
 		public int noitesContadas;
 		/**
-		 * As noites ABERTAS (o anoitecer com ele no mundo): a noite do calendário dele, a 1ª é a 1 ({@link #noiteDoCalendario}). A silenciosa
-		 * (a Q26 no padrão: "nunca nas 2 primeiras noites") se filtra por ela, não pelo degrau, que o Difícil e a atração adiantam (a revisão
-		 * independente, 21/11/2026). Os mundos de antes dela começam nas noites contadas.
+		 * As noites ABERTAS (ele no mundo em algum segundo das 11.700 às 23.459): a noite do calendário dele, a 1ª é a 1
+		 * ({@link #noiteDoCalendario}). A silenciosa (a Q26 no padrão: "nunca nas 2 primeiras noites") se filtra por ela, não pelo degrau, que o
+		 * Difícil e a atração adiantam (a revisão independente, 21/11/2026). Os mundos de antes dela começam nas noites contadas.
 		 */
 		public int noitesAbertas;
 		/** As noites sobrevividas seguidas (a do título; a morte zera) e o recorde. */

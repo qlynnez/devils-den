@@ -1291,9 +1291,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   sementes das vagas daquela noite em diante se esquecem (a noite que vem abre, conta e sorteia criaturas novas pela escolha da V2, com a
   memória), as mentes e as buscas saem. Antes, a noite seguinte do mesmo número não abria, a mente velha voltava e a criatura já vista se
   repetia.
-- **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (o anoitecer com ele no mundo), salvas no
-  `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do degrau, no
-  guia da Q23, é do dono).
+- **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
+  salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
+  degrau, no guia da Q23, é do dono).
 - **A sequência** (as noites sobrevividas seguidas; a do título) sobe na noite contada e não pega; a morte, de dia ou de noite, a zera, e a
   noite em que ele morreu não é sobrevivida (o `morreu`, 21/11/2026). O recorde é a maior.
 - **A tabela dos degraus** (o `DEGRAUS` do `ParametrosDaNoite`): a N1 com a revelação e o ensino; a N2 com caçada em 70%; da N3, uma por

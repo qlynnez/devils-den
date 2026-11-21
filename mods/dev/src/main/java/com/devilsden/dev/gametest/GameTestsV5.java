@@ -28,6 +28,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -426,10 +427,9 @@ public class GameTestsV5 implements FabricGameTest {
 		ajudante.assertTrue(c != null, "o diretor não pôs a criatura");
 		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
 		ajudante.runAfterDelay(60, () -> {
+			// ela o caça (depois de sair da terra): a ordem e o alvo no mesmo tique da morte, sem depender da percepção da V4
 			c.setTarget(j);
 			c.ordenar(Ordem.CACAR);
-		});
-		ajudante.runAfterDelay(62, () -> {
 			ajudante.assertTrue(c.fase() == Fase.CACA && c.getTarget() == j && c.distanceTo(j) < 16.0, "ela não estava caçando por perto: " + c.fase()
 					+ " a " + c.distanceTo(j));
 			TesteDoDiretor.morreu(level, j, level.damageSources().fall());
@@ -567,7 +567,8 @@ public class GameTestsV5 implements FabricGameTest {
 
 	/**
 	 * O vidro da S0 (o {@code SonsDosMateriais.VIDRO}: os cacos de vidro, as garrafas, o balcão de vidro, o box, os espelhos) soa como "os
-	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som").
+	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas (a porta
+	 * range pelo que é, antes do som).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oVidroDaS0SoaComoOsCacos(GameTestHelper ajudante) {
@@ -575,6 +576,10 @@ public class GameTestsV5 implements FabricGameTest {
 		int vidros = 0;
 		for (Block bloco : BuiltInRegistries.BLOCK) {
 			for (BlockState estado : bloco.getStateDefinition().getPossibleStates()) {
+				// a porta (a giratória de vidro também) range pelo que ela é, antes do som: fica de fora
+				if (estado.is(BlockTags.DOORS) || estado.is(BlockTags.TRAPDOORS) || estado.is(BlockTags.FENCE_GATES)) {
+					continue;
+				}
 				if (estado.getSoundType() == SonsDosMateriais.tipo(Material.VIDRO)) {
 					vidros++;
 					String t = TesteDoDiretor.toque(estado);
