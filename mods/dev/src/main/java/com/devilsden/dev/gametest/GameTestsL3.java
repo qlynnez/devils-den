@@ -3,6 +3,7 @@ package com.devilsden.dev.gametest;
 import java.util.List;
 
 import com.devilsden.ruinas.DevilsDenRuinas;
+import com.devilsden.ruinas.bloco.PecaDaRua3;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Candidato;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Forma;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * Os GameTests da L3 (as Ruínas guardam, 20/11/2026; a lista em docs/design/estudos/alpha-jogavel/lista-l3.md): os candidatos existem no jogo
@@ -366,6 +368,37 @@ public class GameTestsL3 implements FabricGameTest {
 		t.assertTrue(r2 == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o resto da mesma porta deu " + r2 + " (um 2º sorteio)");
 		int soltou = itensPerto(t, centro) - antes;
 		t.assertTrue(soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS, "a porta quebrada soltou " + soltou + " pilhas");
+		t.succeed();
+	}
+
+	/**
+	 * O CACHE DAS FORMAS DA PecaDaRua3 (a revisão independente de 21/11/2026, o achado 1 confirmado pelo cético): em toda PecaDaRua3 do
+	 * registro (o porta_objetos e as outras), 1.000 getShape do mesmo estado guardam no máximo uma forma nova, e o cache nunca passa do
+	 * número de estados da peça. Antes, nas 15 peças cuja forma faz a caixa na hora, eram 1.000 formas novas (o PecaDaRua3CacheTest mostra o
+	 * mecanismo sem o jogo).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oCacheDasFormasNaoCresce(GameTestHelper t) {
+		ServerLevel level = t.getLevel();
+		int pecas = 0;
+		for (Block b : BuiltInRegistries.BLOCK) {
+			if (!(b instanceof PecaDaRua3 peca)) {
+				continue;
+			}
+			pecas++;
+			BlockState estado = peca.defaultBlockState();
+			int antes = peca.formasGuardadas();
+			for (int i = 0; i < 1000; i++) {
+				peca.getShape(estado, level, BlockPos.ZERO, CollisionContext.empty());
+			}
+			int depois = peca.formasGuardadas();
+			t.assertTrue(depois - antes <= 1, BuiltInRegistries.BLOCK.getKey(b) + ": 1.000 getShape do mesmo estado puseram " + (depois - antes)
+					+ " formas no cache (o vazamento)");
+			t.assertTrue(depois <= peca.getStateDefinition().getPossibleStates().size(), BuiltInRegistries.BLOCK.getKey(b) + ": " + depois
+					+ " formas no cache, mais que os estados");
+		}
+		t.assertTrue(pecas >= 60, "poucas PecaDaRua3 no registro: " + pecas);
+		t.assertTrue(bloco("porta_objetos") instanceof PecaDaRua3, "o porta_objetos não é uma PecaDaRua3");
 		t.succeed();
 	}
 }

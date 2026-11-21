@@ -782,7 +782,7 @@ ampliada): a `sirene_de_alerta` e a `caixa_de_comando`, a `banca_de_jornal` (as 
 `catraca`, o `portao_de_servico`, a `maquina_de_bilhetes`, o `guiche`, o `portao_sanfonado`, a `calcada_do_lote` e a
 `laje_da_calcada_do_lote`. As formas do `PecaDaRua3` guardadas por estado: desde 21/11/2026 (a revisão independente da Alpha), a
 cache é pelo `BlockState`, no máximo uma forma girada por estado (antes era pela forma do norte, uma `VoxelShape` sem `equals`: nas 15 peças
-sem o `memo`, como o `porta_objetos`, crescia a cada `getShape`, para sempre; o `PecaDaRua3CacheTest`).
+sem o `memo`, como o `porta_objetos`, crescia a cada `getShape`, para sempre; o `PecaDaRua3CacheTest` mostra o mecanismo sem o jogo; o `GameTestsL3.oCacheDasFormasNaoCresce`, a peça de verdade, no trem).
 
 ### A cerca e a porteira da rodovia (CercaDaRodovia; a decoração parte 3, a frente 3O, 31/10/2026)
 O pedido do dono (a lista executável, a §3.17: `cerca_e_porteira`, a ficha LA 18). ⚑ Os números são proposta do agente, para o dono julgar
