@@ -121,30 +121,59 @@ class RajadasTest {
 
 	@Test
 	void comOSoundPhysicsONivelFicaOMesmo() {
+		// o nível que sai é o do núcleo (o nivelQueSai: o volume × o fator da distância, o PRODUTO cortado em 1 pelo AL_MAX_GAIN; a V6 mediu no
+		// WAV, o 676f7e65): com o fator 1, o mod dobra o fator do jogo puro em toda distância, e o volume tocado é a metade do desenhado
+		AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
 		double maiorSubida = 0;
 		double maiorErro = 0;
 		for (float v : new float[] {0.1F, 0.25F, 0.5F, 0.8F, 1.0F}) {
 			for (double d = PERTO; d <= LONGE; d += 0.5) {
 				double desenhado = v * (1.0 - d / Rajadas.ALCANCE);
-				AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
-				double semConta = v * AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.0);
-				double comConta = Rajadas.volumeDaRajada(v, d) * AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.0);
+				float tocado = Rajadas.volumeDaRajada(v, d);
+				double semConta = AtenuacaoDoJogo.nivelQueSai(v, d, Rajadas.ALCANCE);
+				double comConta = AtenuacaoDoJogo.nivelQueSai(tocado, d, Rajadas.ALCANCE);
 				maiorSubida = Math.max(maiorSubida, 20.0 * Math.log10(semConta / desenhado));
 				maiorErro = Math.max(maiorErro, Math.abs(20.0 * Math.log10(comConta / desenhado)));
 				assertEquals(desenhado, comConta, 1e-5, "o nível com o mod e a conta, o volume " + v + " a " + d + " blocos");
-				assertTrue(Rajadas.volumeDaRajada(v, d) <= v + 1e-6, "a conta nunca sobe o volume com o fator 1");
+				assertEquals(v / 2.0, tocado, 1e-5, "com o fator 1, o volume tocado é a metade, o volume " + v + " a " + d + " blocos");
 			}
 		}
 		System.out.printf(java.util.Locale.ROOT,
 				"[medida] o Sound Physics (o fator 1), de %.0f a %.0f blocos: sem a conta, a rajada subia até %.2f dB; com a conta, %.4f dB%n",
 				PERTO, LONGE, maiorSubida, maiorErro);
-		assertTrue(maiorSubida > 4.0, "a lei do mod sobe a rajada até +6 dB (de 24 blocos em diante): " + maiorSubida);
+		assertEquals(6.02, maiorSubida, 0.01, "a lei do mod dobra o fator do jogo puro (+6,02 dB, onde o produto não passa de 1)");
 		assertTrue(maiorErro < 0.01, "o nível com a conta: " + maiorErro + " dB");
+	}
+
+	/**
+	 * O resto da conta do núcleo de ANTES do 676f7e65 (o fator da distância cortado em 1 antes do volume): onde o fator do mod passa de 1
+	 * (a rajada a menos de 24 blocos), o volume tocado não descia o bastante, e o nível que sai ficava alto: 20·log10(2·(1 − d/48)). Com a
+	 * conta de agora, 0 dB em toda distância.
+	 */
+	@Test
+	void oRestoDaTravaDeAntes() {
+		AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
+		double[] distancias = {2, 8, 14, 20, 24, 26};
+		double[] esperados = {5.65, 4.44, 3.03, 1.34, 0.0, 0.0};
+		StringBuilder medida = new StringBuilder("[medida] o resto da trava de antes (o volume 0,5):");
+		for (int i = 0; i < distancias.length; i++) {
+			double d = distancias[i];
+			double v = 0.5;
+			double desenhado = v * (1.0 - d / Rajadas.ALCANCE);
+			double fator = AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.0);
+			double volumeAntes = Math.min(1.0, desenhado / Math.min(1.0, fator));
+			double dBAntes = 20.0 * Math.log10(Math.min(1.0, volumeAntes * fator) / desenhado);
+			double dBAgora = 20.0 * Math.log10(AtenuacaoDoJogo.nivelQueSai(Rajadas.volumeDaRajada((float) v, d), d, Rajadas.ALCANCE) / desenhado);
+			medida.append(String.format(java.util.Locale.ROOT, " a %.0f blocos, +%.2f dB (agora %.4f);", d, dBAntes, dBAgora));
+			assertEquals(esperados[i], dBAntes, 0.01, "o resto de antes a " + d + " blocos");
+			assertEquals(0.0, dBAgora, 0.001, "o resto de agora a " + d + " blocos");
+		}
+		System.out.println(medida);
 	}
 
 	@Test
 	void comOFatorAltoOVolumeParaEmUm() {
-		// o fator 1,5 (o alcance 32): o nível cheio até 16 blocos e, depois, o mod abaixa mais que o jogo puro; o volume que faltaria passa
+		// o fator 1,5 (o alcance 32): a partir de 48/(2·1,5 − 1) = 24 blocos, o mod abaixa mais que o jogo puro; o volume que faltaria passa
 		// de 1 e fica em 1 (o mais perto que dá); antes disso, o nível é o mesmo
 		AtenuacaoDoJogo.usarSoundPhysics(true, 1.5);
 		int iguais = 0;
@@ -152,13 +181,15 @@ class RajadasTest {
 		for (float v : new float[] {0.25F, 0.5F, 1.0F}) {
 			for (double d = PERTO; d <= LONGE; d += 0.5) {
 				double desenhado = v * (1.0 - d / Rajadas.ALCANCE);
-				double ganho = AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.5);
+				double fator = AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.5);
 				float tocado = Rajadas.volumeDaRajada(v, d);
-				if (desenhado / ganho <= 1.0) {
-					assertEquals(desenhado, tocado * ganho, 1e-5, "o volume " + v + " a " + d + " blocos");
+				double sai = AtenuacaoDoJogo.nivelQueSai(tocado, d, Rajadas.ALCANCE);
+				if (desenhado / fator <= 1.0) {
+					assertEquals(desenhado, sai, 1e-5, "o volume " + v + " a " + d + " blocos");
 					iguais++;
 				} else {
 					assertEquals(1.0F, tocado, 1e-6, "o volume preso em 1, " + v + " a " + d + " blocos");
+					assertTrue(sai < desenhado, "o nível abaixo do desenhado, " + v + " a " + d + " blocos");
 					presos++;
 				}
 			}

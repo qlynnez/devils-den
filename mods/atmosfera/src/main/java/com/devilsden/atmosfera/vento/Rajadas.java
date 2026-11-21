@@ -91,13 +91,16 @@ public final class Rajadas {
 	/**
 	 * O volume do toque para a rajada soar O MESMO com e sem o Sound Physics Remastered (a revisão independente da Alpha, 21/11/2026; a
 	 * conta é a do núcleo, {@link AtenuacaoDoJogo}). O nível desenhado é o do jogo puro, o que a rodada e a gravação de 20/11/2026 mediram:
-	 * o volume × (1 − d/{@link #ALCANCE}). Com o mod, o ganho vira 2·(1 − d/M'), cortado em 1 (o cheio até M'/2: a 14 blocos, +3 dB; a
-	 * 20, +4,7 dB; além de 24, +6 dB), e o {@link AtenuacaoDoJogo#volumePara} dá o volume que chega ao mesmo nível na lei em uso. Sem o
-	 * mod, o volume volta igual. Com o fator do mod acima de 1 (o alcance menor), o volume que faltaria passa de 1 e fica em 1 (o mais
-	 * perto que dá); 0 quando a rajada cairia além do alcance (não toca).
+	 * o volume × (1 − d/{@link #ALCANCE}) (a lei do jogo sem o mod, por definição; o volume e o fator ≤ 1, o produto também). O volume
+	 * tocado é o {@link AtenuacaoDoJogo#volumePara} desse nível na lei em uso, e o nível que sai é o {@link AtenuacaoDoJogo#nivelQueSai}
+	 * dele: com o mod (o fator 1), o fator da distância vira 2·(1 − d/48), o dobro do jogo puro em TODA distância (+6,02 dB; acima de 1
+	 * antes de 24 blocos), e o AL_MAX_GAIN corta o produto com o volume em 1, não o fator sozinho (a V6 mediu no WAV, 21/11/2026, o
+	 * 676f7e65): o volume tocado é a metade do desenhado. Sem o mod, o volume volta igual. Com o fator do mod acima de 1, a partir de
+	 * 48/(2·fator − 1) blocos o mod abaixa mais que o jogo puro: o volume que faltaria passa de 1 e fica em 1 (o mais perto que dá); 0
+	 * quando a rajada cairia além do alcance (não toca).
 	 */
 	public static float volumeDaRajada(float volumeDesenhado, double distancia) {
-		double nivel = volumeDesenhado * Math.max(0.0, AtenuacaoDoJogo.ganhoSemSoundPhysics(distancia, ALCANCE));
+		double nivel = Math.min(1.0, volumeDesenhado * Math.max(0.0, AtenuacaoDoJogo.ganhoSemSoundPhysics(distancia, ALCANCE)));
 		return AtenuacaoDoJogo.volumePara(nivel, distancia, ALCANCE);
 	}
 
