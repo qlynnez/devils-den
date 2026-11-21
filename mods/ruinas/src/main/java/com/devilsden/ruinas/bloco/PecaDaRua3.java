@@ -1,7 +1,6 @@
 package com.devilsden.ruinas.bloco;
 
 import java.util.List;
-import java.util.Map;
 
 import com.devilsden.nucleo.som.SomDoEstado;
 
@@ -34,15 +33,11 @@ public class PecaDaRua3 extends Letreiro {
 
 	private final List<Property<?>> extras;
 	private final Forma forma;
-	private final Map<Direction, Map<VoxelShape, VoxelShape>> giradas = new java.util.EnumMap<>(Direction.class);
 	/**
-	 * A forma girada de cada estado (a revisão independente da Alpha, 21/11/2026, o achado confirmado pelo cético): o estado é um objeto
-	 * único e o número de estados é fixo, então o mapa tem no máximo uma forma por estado. Antes, a forma girada era guardada só pela forma
-	 * do norte, uma VoxelShape sem equals nem hashCode: a peça cuja forma faz o Block.box na hora (sem o memo: o porta_objetos e mais 14)
-	 * punha uma entrada nova a cada getShape, para sempre. As giradas continuam (a mesma forma do norte, a mesma girada), mas só se
-	 * consultam uma vez por estado.
+	 * A forma girada de cada estado, guardada pelo estado (a revisão independente da Alpha, 21/11/2026): no máximo uma forma por estado. A
+	 * lógica está no CacheDeFormas, à parte, para o teste sem o jogo (o CacheDeFormasTest); null quando a peça é o cubo inteiro.
 	 */
-	private final Map<BlockState, VoxelShape> porEstado = new java.util.concurrent.ConcurrentHashMap<>();
+	private final CacheDeFormas<BlockState> formas;
 	/** O material pelo estado (a S0); null: o som do Properties. Posto uma vez, no registro, antes do mundo. */
 	private SomDoEstado som;
 
@@ -50,6 +45,7 @@ public class PecaDaRua3 extends Letreiro {
 		super(propriedades);
 		this.extras = PROPRIEDADES.get();
 		this.forma = forma;
+		this.formas = forma == null ? null : new CacheDeFormas<>(forma::de, e -> e.getValue(FACING));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
@@ -79,22 +75,7 @@ public class PecaDaRua3 extends Letreiro {
 
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
-		if (this.forma == null) {
-			return Shapes.block();
-		}
-		return this.porEstado.computeIfAbsent(estado, this::girada);
-	}
-
-	/** A forma do estado, girada pela FACING (a mesma conta de antes; chamada uma vez por estado). */
-	private VoxelShape girada(BlockState estado) {
-		VoxelShape norte = this.forma.de(estado);
-		if (norte == null) {
-			return Shapes.block();
-		}
-		Direction d = estado.getValue(FACING);
-		synchronized (this.giradas) {
-			return this.giradas.computeIfAbsent(d, k -> new java.util.HashMap<>()).computeIfAbsent(norte, n -> Formas.girar(n, d));
-		}
+		return this.formas == null ? Shapes.block() : this.formas.forma(estado);
 	}
 
 	/** O som pelo material do estado (a S0): chamado no registro, logo depois do {@link #de}. */
@@ -111,11 +92,9 @@ public class PecaDaRua3 extends Letreiro {
 		return this.som != null ? this.som.tipo(estado) : super.getSoundType(estado);
 	}
 
-	/** Quantas formas giradas o cache guarda (o teste do vazamento: no máximo uma por estado), a maior das duas contas. */
+	/** Quantas formas giradas o cache guarda (o teste do vazamento: no máximo uma por estado). */
 	public int formasGuardadas() {
-		synchronized (this.giradas) {
-			return Math.max(this.porEstado.size(), this.giradas.values().stream().mapToInt(Map::size).sum());
-		}
+		return this.formas == null ? 0 : this.formas.guardadas();
 	}
 
 	/** As propriedades extras, na ordem do registro. */

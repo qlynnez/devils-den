@@ -375,33 +375,48 @@ public class GameTestsL3 implements FabricGameTest {
 	}
 
 	/**
-	 * O CACHE DAS FORMAS DA PecaDaRua3 (a revisão independente de 21/11/2026, o achado 1 confirmado pelo cético): em toda PecaDaRua3 do
-	 * registro (o porta_objetos e as outras), 1.000 getShape do mesmo estado guardam no máximo uma forma nova, e o cache nunca passa do
-	 * número de estados da peça. Antes, nas 15 peças cuja forma faz a caixa na hora, eram 1.000 formas novas (o PecaDaRua3CacheTest mostra o
-	 * mecanismo sem o jogo).
+	 * O CACHE DAS FORMAS DA PecaDaRua3 (a revisão independente de 21/11/2026, o achado 1 confirmado pelo cético; a reverificação: em TODOS
+	 * os estados): em toda PecaDaRua3 do registro (o porta_objetos e as outras), cada estado guarda no máximo uma forma (a 1ª chamada põe uma;
+	 * as outras 9, nenhuma), o estado padrão aguenta 1.000 chamadas sem pôr outra, e o cache nunca passa do número de estados da peça. Antes,
+	 * nas 15 peças cuja forma faz a caixa na hora, cada chamada punha uma forma nova (a lógica de agora, sem o jogo, é o CacheDeFormasTest).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oCacheDasFormasNaoCresce(GameTestHelper t) {
 		ServerLevel level = t.getLevel();
 		int pecas = 0;
+		int estados = 0;
 		for (Block b : BuiltInRegistries.BLOCK) {
 			if (!(b instanceof PecaDaRua3 peca)) {
 				continue;
 			}
 			pecas++;
-			BlockState estado = peca.defaultBlockState();
+			ResourceLocation id = BuiltInRegistries.BLOCK.getKey(b);
+			for (BlockState estado : peca.getStateDefinition().getPossibleStates()) {
+				estados++;
+				int antes = peca.formasGuardadas();
+				peca.getShape(estado, level, BlockPos.ZERO, CollisionContext.empty());
+				int depoisDaPrimeira = peca.formasGuardadas();
+				for (int i = 0; i < 9; i++) {
+					peca.getShape(estado, level, BlockPos.ZERO, CollisionContext.empty());
+				}
+				int depois = peca.formasGuardadas();
+				t.assertTrue(depoisDaPrimeira - antes <= 1, id + " " + estado + ": a 1ª chamada pôs " + (depoisDaPrimeira - antes) + " formas");
+				t.assertTrue(depois == depoisDaPrimeira, id + " " + estado + ": as chamadas seguintes puseram " + (depois - depoisDaPrimeira)
+						+ " formas no cache (o vazamento)");
+			}
+			BlockState padrao = peca.defaultBlockState();
 			int antes = peca.formasGuardadas();
 			for (int i = 0; i < 1000; i++) {
-				peca.getShape(estado, level, BlockPos.ZERO, CollisionContext.empty());
+				peca.getShape(padrao, level, BlockPos.ZERO, CollisionContext.empty());
 			}
-			int depois = peca.formasGuardadas();
-			t.assertTrue(depois - antes <= 1, BuiltInRegistries.BLOCK.getKey(b) + ": 1.000 getShape do mesmo estado puseram " + (depois - antes)
-					+ " formas no cache (o vazamento)");
-			t.assertTrue(depois <= peca.getStateDefinition().getPossibleStates().size(), BuiltInRegistries.BLOCK.getKey(b) + ": " + depois
+			t.assertTrue(peca.formasGuardadas() == antes, id + ": 1.000 getShape do estado padrão puseram " + (peca.formasGuardadas() - antes)
+					+ " formas no cache");
+			t.assertTrue(peca.formasGuardadas() <= peca.getStateDefinition().getPossibleStates().size(), id + ": " + peca.formasGuardadas()
 					+ " formas no cache, mais que os estados");
 		}
 		t.assertTrue(pecas >= 60, "poucas PecaDaRua3 no registro: " + pecas);
 		t.assertTrue(bloco("porta_objetos") instanceof PecaDaRua3, "o porta_objetos não é uma PecaDaRua3");
+		DevilsDenRuinas.LOGGER.info("[medida] o cache das formas: {} PecaDaRua3, {} estados, cada um com no máximo uma forma", pecas, estados);
 		t.succeed();
 	}
 }
