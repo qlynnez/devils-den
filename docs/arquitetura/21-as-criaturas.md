@@ -1839,6 +1839,16 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   duas bases (o integrador o roda nas pranchas da autoauditoria). **O N14:** a javadoc do `AnimadorDaCriatura` conta o lado em toda ação e a
   amplitude do tremor; na vitrine, a ação toca do lado da criatura e o `:espelho` mostra o outro lado (antes, numa canhota, a de fase não
   tinha como tocar sem espelho).
+- **21/11/2026, a 3ª e a 4ª ondas** (as reverificações `wf_07a119d2-20a` sobre a junção 18 e `wf_51adc9e5-f10` sobre a 19; o ramo
+  `alpha-aa-v3c`, os commits `fafd9248` e o seguinte). O roteiro `alpha-aa-v3` cobre também **o de pé entre duas bases** (o passo 6, a
+  gravação `v3aa_rastejar_de_pe`: o de pé passou a espelhar nas canhotas na 2ª onda). **O que o JUnit garante e o que fica para o olho:** o
+  `asEmendasComABaseFicamDoMesmoLado` compara só a ROTAÇÃO dos ossos que a ação e o rastejar têm (0° nas 4 transições de fase; nas outras, a
+  canhota igual à destra); o IK das cadeias nas emendas (os braços a e b pelos alvos espelhados, os c pela trilha do b, as pernas pelos
+  alvos sem espelho) nenhum teste vê, e se julga na vitrine. O fim do bote fica a 46,2° do rastejar(0) nos dois lados (o broto_1; o do
+  aviso a 134,7°, o do recuo a 98,8°) e o de pé é outra pose: a mistura mostra esse giro, que é da própria ação. O roteiro manda o nome do
+  sair da terra ANTES de gravar (a troca seca da vitrine, o "entra" 0, fica de fora) e conta o tempo de cada passo como o executor roda (um
+  passo por tique; o 1º quadro no 3º tique do gravar); no passo 1, os 6 s pegam dois recomeços da vitrine (a queda de novo), que o jogo não
+  tem. As javadocs da `VITRINE` (o `:espelho` inverte o lado) e do `canhota` (as 16 ações) acertadas com o código.
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).

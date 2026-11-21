@@ -35,7 +35,9 @@ cobre: a 1ª tarefa da frente V3 (as ações da criatura da Alpha jogável): o r
   `oLacoDoRecuoFechaNasPontas` (falhou antes, passa depois). ⚑ **21/11/2026** (a 2ª onda, o N12): o LADO vale para TODA ação espelhável (o
   sair da terra, o enterrar e o de pé passaram a espelhar; as de evento deixaram o espelho por evento): toda ação sai da base e volta a ela
   do mesmo lado, e nenhuma emenda abre o espelho (antes, a canhota abria 53,6° no fim do sair da terra e no começo do enterrar, e metade
-  dos eventos abria na entrada). A prova: o `asEmendasComABaseFicamDoMesmoLado` (falhou antes, passa depois).
+  dos eventos abria na entrada). A prova: o `asEmendasComABaseFicamDoMesmoLado` (falhou antes, passa depois). ⚑ **21/11/2026** (a 3ª e
+  a 4ª ondas): o roteiro `alpha-aa-v3` com o de pé entre duas bases (o passo 6) e o sair da terra gravado depois da troca seca da vitrine;
+  o JUnit vê só a rotação dos ossos, e o IK das cadeias nas emendas das canhotas se julga no olho, na rodada (o doc 21, 7.10).
 - **Os sais:** `0xA1FA_0300L` a `0xA1FA_033FL` (o `SaisTest`); toda semente em `long`.
 - **Nenhuma geração muda:** nenhuma digital.
 
