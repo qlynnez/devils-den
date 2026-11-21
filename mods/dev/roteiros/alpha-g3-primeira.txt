@@ -5,6 +5,8 @@
 # (o Baixo, a sugestão da 680M) liga o perfil BAIXO, grava o graficos.json e põe o Desenho; o "Personalizado" depois de mexer à mão; a tela
 # de opções com o botão "Qualidade gráfica..." e a tela dos 5 degraus.
 limite 25
+# 5 s no título antes de criar o mundo: a tela da 1ª abertura abre sobre ele (o log diz a placa e a sugestão); o mundo a substitui
+esperar 100
 mundo teste_alpha_g3_primeira 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false

@@ -235,3 +235,103 @@ mundo. A comparação é foto contra foto
   o `alpha-g0-sombra` com o Photon e a sombra dos BEs ligada.
 - **Nenhum log com erro:** nas 4 rodadas do FPS, nenhum ERROR nem FATAL além da autenticação do dev (o 401 de sempre), nenhum erro de
   mixin, nenhum "Invalid rotation" nem "Failed to load model".
+
+## 7. O menu "Qualidade gráfica" (a G3, 21/11/2026)
+
+O pedido do dono: "o jogador consiga configurar a qualidade dos gráficos que ele quer dentro do jogo, do mais realista ao mais básico", como
+"qualquer jogo que você baixa hoje na Steam" (`:91-94`). A G3 é o mod `devilsden_graficos` (`mods/graficos`, só cliente): o botão e a tela,
+os 5 degraus, a 1ª abertura, as pontes do Sodium e do Iris, a entrega do shader e os padrões pelo YOSBR. A lista executável é a
+`docs/design/estudos/alpha-jogavel/lista-g3.md`; o pedido, `pedidos/G3.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+### 7.1 Os 5 degraus
+
+Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` confere a tabela):
+
+| | Mínimo | Baixo | Médio | Alto | Ultra |
+|---|---|---|---|---|---|
+| o shader (o perfil da G1) | desligado (só o Sodium) | `BAIXO` | `MEDIO` | `ALTO` | `ULTRA` (a sombra dos veículos) |
+| a distância de desenho | 6 chunks | 8 | 10 | 12 | 16 |
+| os gráficos / as partículas / as nuvens | Rápidos / mínimas / não | Detalhados / reduzidas / rápidas | Detalhados / todas / rápidas | Detalhados / todas / detalhadas | idem |
+| as sombras das entidades / a transição de biomas | não / 0 | não / 1 | sim / 2 | sim / 2 | sim / 3 |
+| o Sodium: a chuva / as folhas / a vinheta | rápida / rápidas / não | detalhada / rápidas / sim | detalhada / detalhadas / sim | idem | idem |
+| o `Desenho`: os veículos / os aviões / os fios / a cancela (blocos) | 64 / 128 / 64 / 48 | 96 / 160 / 96 / 72 | 128 / 256 / 128 / 96 | idem | 160 / 256 / 256 / 120 |
+
+- **O terror igual para todos** (Q44, Q49): o degrau nunca escreve a distância de simulação, a distância das entidades nem o brilho (o
+  `TerrorIgualTest` lê o código do cliente do mod). A noite é a do alvo medido (a G1).
+- **O Mínimo não desce de 6 chunks** (FATO): o servidor só manda uma entidade ao jogador até `viewDistance × 16` blocos (`ChunkMap.java:1390`),
+  e no mundo de um jogador a `viewDistance` é a distância de desenho do cliente (`IntegratedServer.java:96-100`); com 6, a criatura é vista a
+  96 blocos (o `Visao.DISTANCIA` da V0), como nos outros degraus.
+- **A cancela** (fora da tabela do plano) segue o fator dos veículos. **O mipmap fica de fora** (o jogo só o aplica ao sair da tela de vídeo,
+  `VideoSettingsScreen.java:119-124`). **Os gráficos nunca Fabulosos** (o Iris os recusa com shader).
+- **A pergunta que vai ao integrador (FATO no código, a decidir):** a criatura só tiquetea nos chunks que estão dentro da distância de desenho
+  E da de simulação (o ingresso do jogador vai até a `viewDistance`, `DistanceManager.java:500-501`; o tique da entidade pede a simulação,
+  `ServerLevel.java:374`). Dentro dos 96 blocos (o nascer a 24-64, a vista a 96) tudo é igual nos 5 degraus; a criatura que se afastar além
+  de 96 blocos para no Mínimo (6 chunks) e anda nos outros (até 8 a 12 chunks, com a simulação de 12 do jogo). Os caminhos: fixar a
+  simulação em 6 em todos os degraus (o terror igual até no longe), ou deixar como está.
+
+### 7.2 O botão, a tela e o "Personalizado"
+
+- **O botão "Qualidade gráfica..."** na tela de opções (a do título e a da pausa), sem mixin: o `ScreenEvents.AFTER_INIT` e o
+  `Screens.getButtons` da Fabric API 0.92.12 (`BotaoNasOpcoes`). A grade do 1.20.1 não tem lugar vago (`OptionsScreen.java:60-84`): o
+  "Concluído" vira dois na mesma linha (o nosso à esquerda, o "Concluído" à direita, 150 cada).
+- **A tela** (`TelaQualidadeGrafica`): os 5 degraus em botões grandes, o atual marcado (» Médio «) ou "Personalizado (a partir do X)", o FPS
+  do momento, a dica de cada degrau (o que liga e a distância; o Ultra com "Pede placa forte"), a frase "A noite e as criaturas são iguais em
+  todos os degraus", "Mais opções de vídeo..." (a tela do Sodium, `SodiumOptionsGUI.createScreen`; sem ele, a do jogo), "Ajustes finos do
+  shader..." (a do Iris, `IrisApi.openMainIrisScreenObj`; sem ele, apagado) e "Concluído". O clique pede o degrau; a tela desenha
+  "Aplicando..." e aplica no tique seguinte (o Iris recompila: alguns segundos de tela parada). **Aplica sem reiniciar.**
+- **O "Personalizado"** (`EstadoAtual`): o degrau guardado vale enquanto as opções que ele escreve continuam como ele as deixou: as do jogo,
+  as do Sodium, o shader ligado e o pacote, e as opções do shader do `.zip.txt` contra as que o Iris deixou logo depois da escolha (a tecla K,
+  a tela do Iris e a de vídeo mexem nelas).
+- **A escolha guardada:** `config/devilsden/graficos.json` (o degrau, as opções do shader, a hora; a `Preferencias`). Na abertura, o fator do
+  `Desenho` volta ao do degrau guardado; **sem o arquivo, todos 1,0**: o jogo de teste das outras frentes não muda.
+- **O comando de cliente** `ddc graficos` (a raiz `ddc`, nunca a `dd`): `ddc graficos` (o estado), `ddc graficos degrau NOME` (o mesmo caminho
+  do botão), `ddc graficos tela`, `ddc graficos primeira`, `ddc graficos opcoes`. O roteiro o chama pelo passo `comando` (a Fabric intercepta o
+  `sendCommand` do jogador).
+
+### 7.3 O aplicar
+
+O `AplicaDegrau`, no fio do cliente:
+1. **as opções do jogo:** a distância, os gráficos, as partículas, as nuvens, as sombras das entidades, a transição de biomas; FATO: o
+   `graphicsMode().set` não chama o `allChanged()` (`Options.java:182-195`), então ele é chamado à mão; o `save()` grava o `options.txt`;
+2. **o Sodium** pela `PonteSodium` (só com o Sodium; FATO pelo `javap` no jar do cache): `SodiumClientMod.options().quality` (a chuva, as folhas,
+   a vinheta) e o `writeToDisk`; a configuração só de leitura (o `isReadOnly()`, o `IllegalStateException`) vira aviso na tela, sem cair;
+3. **o `Desenho`** do núcleo: o fator dos 4 tipos;
+4. **o Iris** pela `PonteIris` (só com o Iris): as opções do perfil escritas no `shaderpacks/DevilsDenShaders.zip.txt` (só as chaves do
+   perfil; as outras do jogador ficam), o pacote apontado para o nosso pelo código interno (`Iris.getIrisConfig().setShaderPackName`, o 1.7.6:
+   a API pública não troca o pacote nem o perfil) e o `setShadersEnabledAndApply(true)` da API pública, que grava o `iris.properties` e
+   recarrega (o reload lê o `.zip.txt`, o regrava com os valores em uso e refaz os chunks); o Mínimo desliga;
+5. **a escolha** no `graficos.json`.
+
+As pontes (`PonteSodium`, `PonteIris`) compilam contra os jars do cache (o `modCompileOnly` do `mods/graficos/build.gradle`, o commit do
+integrador) e só se tocam com o mod carregado (o flag mora em `ModsDeFora`, fora delas: a classe-ponte nunca se carrega sem o mod). Sem os
+dois, o menu, os degraus do jogo, o `Desenho` e a 1ª abertura funcionam.
+
+### 7.4 A 1ª abertura
+
+Sem o `graficos.json`, no 1º tique com o título à vista (e sem a tela de carregar por cima), "Escolha a qualidade gráfica" abre sobre o
+título (`PrimeiraAbertura`, `TelaPrimeiraAbertura`): a placa e a sugestão (`SugestaoDaPlaca`, pelo `GlUtil.getRenderer()` e o `getVendor()`:
+a integrada o Baixo, a dedicada o Alto, a de software o Mínimo, na dúvida o Baixo), o "use fones" com o botão do áudio direcional (ligado
+pelo padrão do YOSBR) e os 5 degraus. **MEDIDO:** a Radeon 680M diz "AMD Radeon(TM) Graphics" (o `latest.log` das rodadas da G0) → integrada
+→ Baixo. A tela não fecha com o Esc; o clique aplica o degrau inteiro, grava o áudio direcional e volta ao título. **Até a escolha, sem
+shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique).
+
+### 7.5 A entrega do shader no `preLaunch`
+
+- **O zip dentro do jar:** o `mods/graficos/build.gradle` monta o `pack/shaderpacks/DevilsDenShaders/` (a G1) num zip reprodutível (sem as
+  datas, na ordem do nome: o mesmo shader dá o mesmo hash) em `devilsden_graficos/DevilsDenShaders.zip` do jar (o `processClientResources`).
+- **A cópia** (`EntregaNoPreLaunch`, a `EntregaDoShader`): no `preLaunch` (antes do jogo e do Iris; o YOSBR copia antes, no adaptador de
+  linguagem dele), o zip vai para `shaderpacks/`: copiado se falta, **regravado se o SHA-256 difere**, intocado se igual; pelo arquivo
+  temporário e o `move` atômico. **O `DevilsDenShaders.zip.txt` nunca é tocado.** Por que no `preLaunch`: o Iris segura o zip aberto num
+  `FileSystem` até recarregar, e no Windows o arquivo aberto não se regrava. O zip do jar sem `shaders/` não se copia; nenhum erro derruba o
+  jogo.
+- **O pacote configurado existe?** (`PropriedadesDoIris`, só com o Iris): o `shaderPack` que não existe em `shaderpacks/` passa a ser o nosso
+  (com o `enableShaders=false` se ainda não há escolha); sem o `iris.properties` (o jogo sem o YOSBR), ele nasce com o nosso, desligado e o
+  aviso de atualização calado; o pacote que existe (o Photon, a pasta da G1) e o nome vazio não se tocam.
+
+### 7.6 Os padrões pelo YOSBR (`pack/config/yosbr/`)
+
+- `options.txt`: `version:3465` (a versão de dados do 1.20.1; sem ela, o conversor roda desde a versão 0), as opções do jogo do Baixo (o padrão
+  até a escolha) e `directionalAudio:true`; nada da simulação e nenhum brilho (o padrão do jogo, 0,5).
+- `config/iris.properties`: `shaderPack=DevilsDenShaders.zip`, `enableShaders=false`, `disableUpdateMessage=true`.
+- A configuração do Sound Physics da S1 continua na mesma pasta, intocada. **A prova do YOSBR de verdade fica para a instalação limpa da P1**
+  (o jogo de teste não o tem); na rodada da pasta nova, a cópia é feita à mão, como ele faz.

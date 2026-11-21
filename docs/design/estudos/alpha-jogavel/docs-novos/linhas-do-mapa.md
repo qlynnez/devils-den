@@ -1,6 +1,6 @@
 # As linhas do 00-mapa.md que esperam a Q8
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: as linhas da porta `docs/arquitetura/00-mapa.md` que as frentes da Alpha escreveram para os docs novos (21 a 24); elas entram no mapa, e os docs vão para `docs/arquitetura/`, depois que o dono responder a Q8 (a porta da CurseForge de 30/10/2026 tem o `00-mapa.md` modificado e fora do Git)
 
 ## A V1, o pacote 1 (19/11/2026)
@@ -141,4 +141,14 @@ A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a 
 - "como pôr o Sodium e o Iris no jogo de teste (a chave -Pdevilsden.render, o cache local, as bibliotecas que o Loom tira), quanto FPS
   eles dão nas 3 cenas da E1 e o que quebra com eles (a neblina, a Atmosfera, os nossos desenhistas)?" → [[24-os-graficos]] (as seções 2 a 5).
 | [[24-os-graficos]] | os gráficos da Alpha jogável (desde 20/11/2026): nesta versão, a base da G0 (a guarda do quadro consertada para a sombra do Iris, com a `ContaDaGuarda` pura e o teste, e a prova antes e depois; a chave `-Pdevilsden.render` do dev, que põe o Sodium 0.5.13 e o Iris 1.7.6 do cache local no `runClient`; o FPS das 3 cenas da E1 com cada um contra a base; as regressões lado a lado e o como medir de novo); a G1 (o shader) e a G3 (os degraus) escrevem as seções delas |
+```
+
+## A G3, os gráficos: o menu Qualidade gráfica (21/11/2026)
+
+```
+- "como o jogador escolhe a qualidade gráfica (os 5 degraus do Mínimo ao Ultra, o que cada um muda, o Personalizado), o que a 1ª abertura
+  sugere pela placa, e por que nenhum degrau mexe na simulação, nas entidades ou no brilho?" → [[24-os-graficos]] (a seção 7, de 7.1 a 7.4).
+- "como o Devils Den Shaders chega ao jogador e se atualiza (o zip dentro do jar do devilsden_graficos, o preLaunch, o hash, o .zip.txt
+  intocado), e quais padrões o YOSBR põe na 1ª abertura?" → [[24-os-graficos]] (a seção 7, 7.5 e 7.6).
+| [[24-os-graficos]] | (a mesma linha, com a G3) os gráficos da Alpha: o menu Qualidade gráfica do mod devilsden_graficos (os 5 degraus, a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, as pontes do Sodium e do Iris, a entrega do shader no preLaunch com o hash, os padrões do YOSBR, o ddc graficos, o FPS dos degraus nas 3 cenas) |
 ```
