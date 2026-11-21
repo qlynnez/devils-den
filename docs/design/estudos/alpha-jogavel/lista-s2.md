@@ -135,7 +135,7 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
 
 ### 7.2 O medido de 21/11/2026 (as rajadas com o Sound Physics, a S2.21)
 
-- **O JUnit** (a vaga leve 2, 21/11/2026 às 05:32; o cliente compila): os 53 casos da Atmosfera passam, 4 novos no `RajadasTest` (o alcance 48 no sounds.json, o volume igual sem o mod, o nível igual com o mod no fator 1, o volume preso em 1 no fator 1,5). Com o mod (o fator 1), sem a conta a rajada subia até +6,02 dB de 24 blocos em diante (+1,6 dB a 8, +3,0 a 14, +4,7 a 20); com a conta, 0,0000 dB de 2 a 26 blocos.
+- **O JUnit** (a vaga leve 2, 21/11/2026 às 05:32; o cliente compila): os 53 casos da Atmosfera passam, 4 novos no `RajadasTest` (o alcance 48 no sounds.json, o volume igual sem o mod, o nível igual com o mod no fator 1, o volume preso em 1 no fator 1,5). ⚑ Os números desta linha saíram da conta de antes (o fator cortado em 1 sozinho, até o `676f7e65`): o "sem a conta, +1,6 dB a 8, +3,0 a 14, +4,7 a 20" e o "com a conta, 0,0000 dB" valiam só naquele modelo. O certo (o produto cortado em 1, o que o WAV da V6 mediu) está na correção abaixo: sem a conta, +6,02 dB em toda distância; com a conta de antes, +5,65 dB a 2 blocos até 0 de 24 em diante; com a de agora, 0,0000 dB.
 - **O que fica:** a cama, a gêmea e o assobio não mudam (sem posição e `ambient.`); o humor das ruínas sobe com o mod (+1,2 a +6 dB a 3 a 12 blocos) e fica sem desconto: quem o toca é o jogo (o `mood_sound`). A rodada com o mod no jogo (as rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar.
 - **A correção de 21/11/2026 ~09:10** (o ramo `alpha-aa-s2p2b`: o main `15c04011` com o `676f7e65` da V6, o AL_MAX_GAIN cortando o
   produto do volume pelo fator, não o fator sozinho): com a conta de antes, a rajada com o mod ficava alta a menos de 24 blocos, **+5,65
@@ -143,3 +143,9 @@ Tudo junto abaixo de 10 MB (o pedido); o medido vai no manifesto, e o teste conf
   O código das rajadas não mudou de número; os testes medem o nível que sai pelo `nivelQueSai` e ganharam o `oRestoDaTravaDeAntes`. A
   vaga leve fechada (a máquina sozinha da G3): PELA REFLEXÃO e sem o Gradle, a fase B (o núcleo de agora) passa os 9 do `RajadasTest` e os
   6 do `CatalogoDoVentoTest`; a fase A (a conta de antes, no mundo que o WAV mediu) falha 3 dos 9.
+- **A reverificação de 21/11/2026 ~10:00** (os N42, N43 e N45 sobre a junção 17 `4437c628`, que não tinha o `676f7e65` nem o `e63a956e`;
+  o ramo `alpha-aa-s2p2c`): os números de 2 a 23 blocos, os testes pelo produto cortado, o doc 23 (a 1.15) e a javadoc do `Rajadas` já
+  fechavam no `e63a956e`; faltava esta 7.2 (o 1º item com os números da conta de antes, agora marcados). O `oRestoDaTravaDeAntes` mede
+  agora CADA bloco de 2 a 26: antes de +5,65 dB (2) a +0,35 dB (23) e 0 de 24 em diante; agora 0,0000 em todos. O N37 também: a javadoc
+  da `QuedaDoVento` e o contrato no doc 23 (a 1.9) dizem que o vento da caçada perto é só nas ~80% com o Medo do aviso e nunca na
+  silenciosa. Pela reflexão (a vaga leve fechada pela máquina sozinha da G3): 22 casos, 0 falha.

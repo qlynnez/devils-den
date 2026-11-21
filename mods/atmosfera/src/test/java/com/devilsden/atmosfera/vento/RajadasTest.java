@@ -152,23 +152,28 @@ class RajadasTest {
 	 */
 	@Test
 	void oRestoDaTravaDeAntes() {
+		// cada bloco de 2 a 26 (a reverificação de 21/11/2026, os N42 a N45: "de 2 a 23 blocos"); o resto de antes é 20·log10(2·(1 − d/48))
+		// onde o fator do mod passa de 1 (até 24 blocos) e 0 depois; o de agora, 0 em todo bloco
 		AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
-		double[] distancias = {2, 8, 14, 20, 24, 26};
-		double[] esperados = {5.65, 4.44, 3.03, 1.34, 0.0, 0.0};
 		StringBuilder medida = new StringBuilder("[medida] o resto da trava de antes (o volume 0,5):");
-		for (int i = 0; i < distancias.length; i++) {
-			double d = distancias[i];
+		double maiorAgora = 0;
+		for (int d = 2; d <= 26; d++) {
 			double v = 0.5;
 			double desenhado = v * (1.0 - d / Rajadas.ALCANCE);
 			double fator = AtenuacaoDoJogo.ganhoComSoundPhysics(d, Rajadas.ALCANCE, 1.0);
 			double volumeAntes = Math.min(1.0, desenhado / Math.min(1.0, fator));
 			double dBAntes = 20.0 * Math.log10(Math.min(1.0, volumeAntes * fator) / desenhado);
 			double dBAgora = 20.0 * Math.log10(AtenuacaoDoJogo.nivelQueSai(Rajadas.volumeDaRajada((float) v, d), d, Rajadas.ALCANCE) / desenhado);
-			medida.append(String.format(java.util.Locale.ROOT, " a %.0f blocos, +%.2f dB (agora %.4f);", d, dBAntes, dBAgora));
-			assertEquals(esperados[i], dBAntes, 0.01, "o resto de antes a " + d + " blocos");
+			double esperado = d < 24 ? 20.0 * Math.log10(2.0 * (1.0 - d / Rajadas.ALCANCE)) : 0.0;
+			medida.append(String.format(java.util.Locale.ROOT, " %d:+%.2f", d, dBAntes));
+			maiorAgora = Math.max(maiorAgora, Math.abs(dBAgora));
+			assertEquals(esperado, dBAntes, 0.001, "o resto de antes a " + d + " blocos");
 			assertEquals(0.0, dBAgora, 0.001, "o resto de agora a " + d + " blocos");
 		}
+		medida.append(String.format(java.util.Locale.ROOT, " dB; agora, o maior %.4f dB", maiorAgora));
 		System.out.println(medida);
+		assertEquals(5.65, 20.0 * Math.log10(2.0 * (1.0 - 2.0 / Rajadas.ALCANCE)), 0.01, "a 2 blocos");
+		assertEquals(4.44, 20.0 * Math.log10(2.0 * (1.0 - 8.0 / Rajadas.ALCANCE)), 0.01, "a 8 blocos");
 	}
 
 	@Test

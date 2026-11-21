@@ -464,9 +464,9 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 | o que chega | o nível | o que o vento faz |
 |---|---|---|
 | nada | 0 | 0 dB |
-| a caçada perto (a < 32 blocos) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0) |
+| a caçada perto (a < 32 blocos), SÓ nas ~80% que tiraram o Medo do aviso e NUNCA na silenciosa (a V5-p1, 21/11/2026) | 0,4 + 0,6 × a intensidade/100 | de 6 a 12 dB (no máximo 12, mesmo no 1,0); nas outras ~20% e na silenciosa, o vento não cai |
 | a queda sem caçada (o alarme falso, ≤ 1 a cada 3 min) | 0,7 por 4 a 8 s | ~8 a 10 dB, e volta com a queda do Medo |
-| o aviso da caçada (em ~80% delas; a silenciosa vem sem) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
+| o aviso da caçada (em ~80% delas; a silenciosa vem sem, nem o aviso nem a caçada perto) | 0,85, segurado até 12 s depois do aviso | de 9,6 a 12 dB |
 | o presságio da noite pesada | 0,9 por 30 s às 12.000 | o vento MORRE de todo (o ganho 0) em 3 a 5 s, e nenhuma rajada |
 | o chamado do crepúsculo (o som da V6, às 11.800) | nada (pelo relógio) | a calmaria do entardecer: 4 a 8 dB de 11.740 a 11.800, 6 a 10 s, a volta em 5 s |
 
@@ -478,7 +478,7 @@ vale para TODO o vento (a cama, a gêmea, o assobio e as rajadas).
 - **O chamado** sai pelo relógio porque o diretor não manda o Medo nele: a profundidade e a duração mudam por dia (nada com cara de
   padrão). Na noite pesada, o chamado (11.800) e o presságio (12.000) se emendam: a calmaria vira a morte do vento.
 - **O contrato:** as horas e os níveis vêm do `ParametrosDaNoite` da V5 (o ramo `alpha-v5p1`, 20/11/2026: `CHAMADO` 11.800,
-  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade). Se a V5
+  `PRESSAGIO` 12.000 por 30 s, `MEDO_AVISO` 0,85, `MEDO_PRESSAGIO` 0,9, `MEDO_QUEDA` 0,7, a caçada 0,4 + 0,6 × a intensidade, só com o Medo do aviso e nunca na silenciosa: o `MenteDaNoite.cacadoraComVentoPerto`). Se a V5
   mudar uma hora ou um nível, as constantes da `QuedaDoVento` mudam junto (a Atmosfera não depende das Criaturas). O som do chamado é da
   V6; o motor só abre espaço.
 
@@ -674,7 +674,7 @@ com a conta de antes no mundo que o WAV mediu (o produto cortado em 1): 3 dos 9 
 | `oAlcanceEODoSoundsJson` | todo `vento.rajada.*` do sounds.json tem o `attenuation_distance` igual ao `Rajadas.ALCANCE` (48) | passa: 48 em todas as entradas (as 36 rajadas e a família) |
 | `semOSoundPhysicsOVolumeNaoMuda` | sem o mod, o volume tocado é o desenhado (os volumes de 0,1 a 1, de 2 a 26 blocos) | passa: o volume igual (± 0,00001) nos 245 casos (5 volumes × 49 distâncias) |
 | `comOSoundPhysicsONivelFicaOMesmo` | com o mod (o fator 1), o nível que sai (o `nivelQueSai` do volume tocado) = o nível do jogo puro; o volume tocado é a metade do desenhado | passa: sem a conta, a rajada subia +6,02 dB em toda distância; com a conta, 0,0000 dB |
-| `oRestoDaTravaDeAntes` | o que a conta de antes deixava (o fator cortado em 1 antes do volume) e o que a de agora deixa, a 2, 8, 14, 20, 24 e 26 blocos | passa: antes +5,65, +4,44, +3,03, +1,34, 0 e 0 dB; agora 0,0000 em todas |
+| `oRestoDaTravaDeAntes` | o que a conta de antes deixava (o fator cortado em 1 antes do volume) e o que a de agora deixa, em CADA bloco de 2 a 26 (a reverificação de 21/11/2026, os N42, N43 e N45: "de 2 a 23 blocos") | passa: antes +5,65 dB a 2, +5,46 a 3, +4,44 a 8, +3,03 a 14, +2,50 a 16, +1,34 a 20, +0,35 a 23 e 0 de 24 em diante; agora 0,0000 em todos (o `alpha-aa-s2p2c`, pela reflexão: os 22 do `RajadasTest`, do `QuedaDoVentoTest` e do `CatalogoDoVentoTest` passam) |
 | `comOFatorAltoOVolumeParaEmUm` | com o fator 1,5: o nível que sai igual onde dá, e o volume em 1 (o nível abaixo) onde não dá, a partir de 24 blocos | passa: os dois casos aparecem |
 
 **O que não foi feito:** o humor das ruínas (o `ruina.humor`, a 1.11) também tem posição e sobe com o mod (o alcance 24: a 3 a 12 blocos,
