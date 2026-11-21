@@ -902,7 +902,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (30 testes desde 21/11/2026: 26 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (32 testes desde 21/11/2026: 28 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -967,7 +967,10 @@ O vidro é o das tags da convenção, o do som de vidro do jogo (`SoundType.GLAS
 outro objeto: o balcão, o box e as garrafas da decoração; desde 21/11/2026). Na N1 ela troca de lugar a cada 15 a 30 s. A noite pesada:
 tudo 30% mais rápido (÷ 1,3). O que dá luz não se rói, e a célula que SEGURA uma luz também não (`TempoDeRoer.seguraLuz`: a tocha de
 parede presa nela, a luz em pé em cima, a lanterna pendurada embaixo; ela nunca apaga nada). A rachadura é o `destroyBlockProgress` (os
-dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1).
+dois lados, a 32 blocos); o estalo molhado a cada 1 s desde o 1º, a 16 blocos (o volume 1). Da silenciosa (a regra da V6, "só a menos
+de 8 blocos"; desde 21/11/2026), a porta que ela abre e o bloco que ela rói também: o som da porta e o evento do bloco que quebra (o
+2001: as partículas e o som juntos) vão pelo pacote direto, só a quem está a menos de 8 blocos, e quem está mais longe vê as partículas do
+bloco, sem o som; a porta abre e o bloco quebra igual.
 
 **A luz na brecha** (reescrita em 21/11/2026) a faz largar em só três casos, como o pedido (V4:134, "a luz na mão ou o fogo NA BRECHA"): o
 fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão; a luz que APARECEU no cubo
@@ -1089,6 +1092,7 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 | a luz presa na BASE mantinha o pilar de pé (a 2ª decisão do integrador, no ramo `alpha-aa-v4p2c`) | no pilar que afunda (`doPilar`), a base que segura a luz se rói, também no planejador; a luz fica no mesmo lugar, presa no bloco que desce (sem apoio, desce junto) | GameTest `oPilarComTochaNaBaseAfunda` |
 | a fogueira em cima do topo descia com os dados, sem teste (a cobertura) | — | GameTest `oPilarComAFogueiraNoTopoAfundaComALenha` (a coluna de 8 afunda; a fogueira desce acesa, com a mesma lenha) |
 | a 2ª onda, N1 (a regressão do centro único): o caminho até um destino longe dela e do jogador não enxergava a fogueira acesa perto do destino | no `medir`, o cubo do destino também é varrido quando ele está longe (`FontesDeCalor.incluirDestino`), sem mudar o centro nem o relógio | GameTest `oCaminhoLongeEnxergaAFogueiraDoDestino` |
+| a silenciosa: a porta que ela abre (o `setOpen`) e o bloco que ela rói (o `levelEvent` 2001) chegavam a 16 blocos (o pedido do integrador, achado pela V6) | da silenciosa, o som da porta e o evento do bloco pelo pacote direto, só a quem está a menos de 8 blocos (o caminho do `TocadorDoAbrigo`); mais longe, as partículas sem o som | GameTests `aPortaQueASilenciosaAbreSoSeOuveDePerto` e `oBlocoQueASilenciosaRoiSoSeOuveDePerto` (dois jogadores que guardam os pacotes, a ~2 e a ~12 blocos) |
 | a 2ª onda, N2: a meta de 200 nós do corredor não podia falhar (~44 lugares) | a meta (500 nós, PROPOSTA) vai para o campo aberto, onde a busca pode ir ao teto; o corredor fica sem meta, e a javadoc corrigida | GameTests `oCaminhoLongeEnxergaAFogueiraDoDestino` e `oCorredorComFogueira` |
 | as fontes de calor se refaziam ~1 vez por tique na caça (baixa) | um centro do alvo em todas as chamadas (`NavegacaoDaCriatura.centroDoAlvo`) | GameTest `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques, e o `[medida]`) |
 | duas asserções do GameTest não podiam falhar (baixa) | a bandeira do chunk limpa antes de cada mudança de marca sem mudança de bloco; a meta de 200 nós no corredor | `oAnexoGravaOPostoEApagaOQuebrado` e `oCorredorComFogueira` |

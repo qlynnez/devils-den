@@ -12,11 +12,16 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.som.SonsDaCriatura;
+import com.devilsden.criaturas.som.VozDaCriatura;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -318,7 +323,7 @@ public class RoerOAbrigo extends Goal {
 			return;
 		}
 		if (s.getBlock() instanceof DoorBlock porta) {
-			porta.setOpen(this.c, level, s, cel, true);
+			this.abrirAPorta(level, cel, s, porta);
 		} else if (s.hasProperty(BlockStateProperties.OPEN)) {
 			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
 			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
@@ -328,6 +333,49 @@ public class RoerOAbrigo extends Goal {
 		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.PORTA, cel, this.progresso);
 		this.celula = null;
 		this.indice++;
+	}
+
+	/** Até onde o jogo manda o evento do bloco que quebra ({@code ServerLevel.levelEvent}: 64 blocos). */
+	static final double EVENTO_ATE = 64.0;
+
+	/**
+	 * Abre a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
+	 * só a quem está a menos de 8 blocos; o pedido do integrador, 21/11/2026), a porta abre igual (o mesmo estado, a mesma outra metade e o
+	 * mesmo evento de jogo), e o som de abrir vai pelo pacote direto do {@code SonsDaCriatura.tocarNoMundo}, o caminho do
+	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos.
+	 */
+	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta) {
+		if (!this.c.silenciosa()) {
+			porta.setOpen(this.c, level, s, cel, true);
+			return;
+		}
+		if (!s.getValue(DoorBlock.OPEN)) {
+			level.setBlock(cel, s.setValue(DoorBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			SonsDaCriatura.tocarNoMundo(level, cel, porta.type().doorOpen(), 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F, true);
+			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+		}
+	}
+
+	/**
+	 * O bloco roído quebra: as partículas e o som do jogo juntos (o {@code levelEvent} 2001, que vai a quem está a até 64 blocos e soa a 16).
+	 * Da SILENCIOSA (a regra da V6, o pedido do integrador, 21/11/2026), o evento vai pelo pacote direto só a quem está a menos de 8 blocos
+	 * (o {@code SonsDaCriatura.eventoNoMundo}, o caminho do {@code TocadorDoAbrigo}), e quem está mais longe vê as partículas do bloco, sem o
+	 * som: o bloco quebra igual, só o som muda.
+	 */
+	private void quebrar(ServerLevel level, BlockPos cel, BlockState s) {
+		if (!this.c.silenciosa()) {
+			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s));
+			return;
+		}
+		SonsDaCriatura.eventoNoMundo(level, LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s), true);
+		Vec3 m = Vec3.atCenterOf(cel);
+		BlockParticleOption particula = new BlockParticleOption(ParticleTypes.BLOCK, s);
+		for (ServerPlayer j : level.players()) {
+			double d = Math.sqrt(j.distanceToSqr(m));
+			if (!VozDaCriatura.ouveNoMundo(true, d) && d <= EVENTO_ATE) {
+				level.sendParticles(j, particula, false, m.x, m.y, m.z, 24, 0.25, 0.25, 0.25, 0.05);
+			}
+		}
 	}
 
 	/** Da N2: o vidro e o resto, pela dureza, com a rachadura e o estalo. */
@@ -356,7 +404,7 @@ public class RoerOAbrigo extends Goal {
 			return;
 		}
 		this.limparRachadura();
-		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s));
+		this.quebrar(level, cel, s);
 		// o pilar: a luz presa na base sai antes, sem soltar item, e volta presa no bloco que desce para o lugar da base (o afundarColuna)
 		boolean pilar = doPilar(level, cel, ponto);
 		List<LuzPresa> daBase = pilar ? tirarSemSoltar(level, luzesPresas(level, List.of(cel))) : List.of();
