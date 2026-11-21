@@ -31,7 +31,10 @@ public enum Material {
 	TECIDO,
 	/** A cerâmica e a louça: a privada, a pia, os cacos de louça, a telha, o azulejo, o isolador (DECORATED_POT). */
 	CERAMICA,
-	/** O vidro: o box, o balcão de vidro, as garrafas, o espelho, a vidraça (GLASS). */
+	/**
+	 * O vidro: o box, o balcão de vidro, as garrafas, o espelho, os cacos (o SonsDosMateriais.VIDRO, o nosso: o GLASS do jogo com o passo que
+	 * estilhaça, porque o passo do GLASS é o da pedra). A vidraça das Ruínas fica no GLASS do jogo (nela não se pisa).
+	 */
 	VIDRO,
 	/** O plástico: a cadeira de plástico, os engradados, a lixeira de poste, os capacetes, as malas rígidas, o cone, a TV (o nosso). */
 	PLASTICO,
