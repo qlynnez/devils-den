@@ -1,5 +1,7 @@
 package com.devilsden.criaturas.goals.abrigo;
 
+import java.util.function.Supplier;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -98,7 +100,21 @@ public final class MetasDoAbrigo {
 	 * caminho de agora até o alvo da sonda, o lugar de verdade do jogador. A sonda guarda tudo isso antes da busca e repõe depois.
 	 */
 	@Nullable
-	static Path sondar(PathNavigation navegacao, LivingEntity alvo) {
+	public static Path sondar(PathNavigation navegacao, LivingEntity alvo) {
+		return sondar(navegacao, () -> navegacao.createPath(alvo, 0));
+	}
+
+	/**
+	 * A sonda até um bloco, com o alcance dado (o {@code createPath(BlockPos, int)} do jogo, sem deixar nada na navegação). A V5 a usa na
+	 * saída da encenação ({@code LugarDeNascer.saida}: até 10 lugares sondados antes de escolher um).
+	 */
+	@Nullable
+	public static Path sondar(PathNavigation navegacao, BlockPos alvo, int alcance) {
+		return sondar(navegacao, () -> navegacao.createPath(alvo, alcance));
+	}
+
+	@Nullable
+	private static Path sondar(PathNavigation navegacao, Supplier<Path> busca) {
 		EstadoDoCaminhoAcessor estado = (EstadoDoCaminhoAcessor) navegacao;
 		BlockPos alvoAntes = navegacao.getTargetPos();
 		int alcanceAntes = estado.devilsden$getReachRange();
@@ -109,7 +125,7 @@ public final class MetasDoAbrigo {
 		AlvoDaAranhaAcessor aranha = navegacao instanceof WallClimberNavigation w ? (AlvoDaAranhaAcessor) w : null;
 		BlockPos destinoAntes = aranha != null ? aranha.devilsden$getPathToPosition() : null;
 		try {
-			return navegacao.createPath(alvo, 0);
+			return busca.get();
 		} finally {
 			estado.devilsden$setTargetPos(alvoAntes);
 			estado.devilsden$setReachRange(alcanceAntes);

@@ -1034,7 +1034,7 @@ Desde 21/11/2026 a busca é a `MetasDoAbrigo.sondar`: lê antes o destino da ara
 a navegação fica como estava.** A lista das fontes de calor do avaliador, que a busca refaz em volta dela e do alvo da sonda, fica: é
 um cache que sempre cobre o lugar dela, e o tick da navegação o refaz quando o alvo do caminho de agora está a mais de 4 blocos do da sonda
 (`FontesDeCalor.atualizar`). A caça segue apagando o destino da aranha onde assume o movimento (o aviso parado, cada tique do
-bote, o recobrar: a seção 5.9), para qualquer outra busca que o deixe.
+bote, o recobrar: a seção 5.9), para qualquer outra busca que o deixe. A mesma sonda serve à saída da encenação da V5 (a seção 6.4).
 
 ## 5. A caça (a V4, pacote 1)
 
@@ -1306,7 +1306,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2).
 - **O vulto e a revelação** (a `Encenacao`): a criatura da noite sai da terra À VISTA, a 24 a 64 (a revelação, 32 a 48), num lugar onde se
   lê (o céu atrás, o crepúsculo, o fogo, a borda da luz, o chão mole); olha o jogador e vai embora: se enterra no chão mole ou anda para fora
-  da vista e para o escuro, e sai do mundo só fora da vista de todos; à vista por 10 s, se enterra ali.
+  da vista e para o escuro, e sai do mundo só fora da vista de todos; à vista por 10 s, se enterra ali. Os até 10 lugares da saída
+  (`LugarDeNascer.saida`) se sondam pela sonda sem efeito colateral do abrigo (`MetasDoAbrigo.sondar`, a seção 4.12; desde 21/11/2026):
+  nenhum lugar sondado e não escolhido fica na navegação dela.
 - **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
   120 s do outro): a porta que range, os cacos, o metal, o móvel que cai. Sem nada que soe ali, o som longe da V6 (mudo até ela).
 
