@@ -60,21 +60,30 @@ class JanelaDaNoiteTest {
 	}
 
 	/**
-	 * Os saltos do relógio: por qualquer caminho, o que vale é a faixa de agora, sem memória de antes. O /time set day (1.000) no meio da
-	 * caçada (18.000) recolhe; o /time add que pula a noite inteira também; o /time set midnight de dia abre a caçada na hora.
+	 * Os saltos do relógio: por qualquer caminho, o que vale é a faixa de agora, sem memória de antes. ⚑ O {@code /time set} do 1.20.1 é
+	 * ABSOLUTO (o {@code TimeCommand.setTime} chama o {@code setDayTime(t)}; o day é 1.000, o noon 6.000, o night 13.000 e o midnight 18.000:
+	 * todos no dia 0), e não "o dia seguinte mais 1.000", como este teste dizia até a revisão independente (21/11/2026). O /time set day no
+	 * meio da caçada recolhe e volta o número da noite ao 0 (o diretor trata a volta: o {@code DiretorDaNoite.marcarSalto}); o /time add que
+	 * pula a noite inteira também recolhe; o /time set midnight de dia abre a caçada na hora, no dia 0.
 	 */
 	@Test
 	void osSaltosDoRelogio() {
 		long antes = 5L * JanelaDaNoite.DIA + 18_000;
 		assertTrue(JanelaDaNoite.cacadas(antes));
-		long timeSetDay = 6L * JanelaDaNoite.DIA + 1_000;
+		long timeSetDay = 1_000L;
 		assertFalse(JanelaDaNoite.podeHaver(timeSetDay), "o /time set day no meio da caçada recolhe");
-		long timeSetNoon = 5L * JanelaDaNoite.DIA + 6_000;
-		assertFalse(JanelaDaNoite.podeHaver(timeSetNoon), "voltar o relógio para o meio-dia do mesmo dia recolhe");
+		assertEquals(0, JanelaDaNoite.noite(timeSetDay), "o /time set day leva ao dia 0");
+		assertTrue(JanelaDaNoite.noite(timeSetDay) < JanelaDaNoite.noite(antes), "o número da noite volta (o diretor esquece as contas de lá)");
+		long timeSetNoon = 6_000L;
+		assertFalse(JanelaDaNoite.podeHaver(timeSetNoon), "o /time set noon recolhe");
+		assertEquals(0, JanelaDaNoite.noite(timeSetNoon));
 		assertTrue(JanelaDaNoite.cacadas(antes + 24_000), "/time add 24000: a mesma hora da noite seguinte");
 		assertFalse(JanelaDaNoite.podeHaver(antes + 6_000), "/time add 6000: amanheceu (24.000 = 0)");
-		long meiaNoite = 7L * JanelaDaNoite.DIA + 18_000;
-		assertTrue(JanelaDaNoite.cacadas(meiaNoite));
-		assertEquals(7, JanelaDaNoite.noite(meiaNoite), "a noite nova tem o número novo (a semente nova)");
+		long timeSetMidnight = 18_000L;
+		assertTrue(JanelaDaNoite.cacadas(timeSetMidnight), "o /time set midnight abre a caçada na hora");
+		assertEquals(0, JanelaDaNoite.noite(timeSetMidnight), "o /time set midnight é a noite 0 (o número de uma noite que pode já ter passado)");
+		long timeSetNight = 13_000L;
+		assertTrue(JanelaDaNoite.cacadas(timeSetNight));
+		assertEquals(0, JanelaDaNoite.noite(timeSetNight));
 	}
 }

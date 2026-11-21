@@ -85,7 +85,12 @@ class DegrausDaNoiteTest {
 
 	@Test
 	void oMedoDaCacadaPertoNaoMandaACada3s() {
-		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(77L), 3, ParametrosDaNoite.NORMAL, false);
+		// a caçadora que tirou o Medo do aviso (as ~80% do plano): desde a revisão independente (21/11/2026) só ela tem o vento da caçada perto
+		// (a semente 77 é das ~20% sem ele; a 1ª com ele a partir dela)
+		PlanoDaNoite plano = null;
+		for (long k = 77L; plano == null || !plano.cacadas.get(0).comMedo(); k++) {
+			plano = PlanoDaNoite.gerar(Genomas.mistura(k), 3, ParametrosDaNoite.NORMAL, false);
+		}
 		MenteDaNoite m = new MenteDaNoite(plano, false);
 		int r0 = 13_500;
 		m.adotar(Vaga.PRINCIPAL, Papel.CACADORA, r0);

@@ -31,10 +31,23 @@ import java.util.Map;
  * @param ikDosAlvos as cadeias desta ação vão TODAS pelo IK do jogo até os alvos ({@code "ik": "alvos"}): o JSON não traz a rotação assada
  *                   delas (o IK do Blender sem polo virava a dobra nas chaves novas); com {@code "ik": "assado"}, a rotação do Blender vale
  *                   nas cadeias do trailer
+ * @param tremorDe   o começo da parte do TREMOR (s; o {@code "tremor"} do JSON: o atordoado, o recuo, o levantar), ou −1: a amplitude dela
+ *                   varia pela semente ({@link JeitoDasAcoes})
+ * @param tremorAte  o fim da parte do tremor (s), ou −1
  */
 public record Acao(String nome, float duracao, boolean laco, float lacoDe, float lacoAte, List<String> gatilhos, float entra, float sai,
 		boolean cabecaLivre, boolean apoios, boolean espelhavel, boolean soma, Map<String, Canais> ossos, Map<String, float[][]> alvos,
-		boolean ikDosAlvos) {
+		boolean ikDosAlvos, float tremorDe, float tremorAte) {
+
+	/** Tem a parte do tremor. */
+	public boolean temTremor() {
+		return this.tremorDe >= 0.0F && this.tremorAte > this.tremorDe;
+	}
+
+	/** A parte do tremor é a parte em laço (o tremor que repete: o atordoado, o recuo). */
+	public boolean tremorEmLaco() {
+		return this.temTremor() && this.temLacoNoFim() && Math.abs(this.tremorDe - this.lacoDe) < 1e-4F && Math.abs(this.tremorAte - this.lacoAte) < 1e-4F;
+	}
 
 	/** Os canais de um osso (null: o canal não mexe); cada linha {@code [t, x, y, z]}. */
 	public record Canais(float[][] rotacao, float[][] posicao) {
@@ -96,7 +109,7 @@ public record Acao(String nome, float duracao, boolean laco, float lacoDe, float
 			ik = true;
 		}
 		return new Acao(this.nome + "#espelho", this.duracao, this.laco, this.lacoDe, this.lacoAte, this.gatilhos, this.entra, this.sai,
-				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos, ik);
+				this.cabecaLivre, this.apoios, this.espelhavel, this.soma, ossos, alvos, ik, this.tremorDe, this.tremorAte);
 	}
 
 	/** O osso é da cadeia do encaixe ({@code a_e}: {@code braco_a_e_<n>} e {@code mao_a_e}; {@code pe_e}: a coxa, a canela e o pé). */

@@ -1,0 +1,42 @@
+# O conserto da revisão independente da V3 (21/11/2026): o LADO fixo da criatura no atordoado e no levantar, e o fim do levantar emendando
+# no rastejar do mesmo lado (a conferência que o cético pediu), com a amplitude do tremor de cada uma. A vitrine das sementes 20261140 a
+# 20261142: canhota, canhota e destra (as amplitudes do tremor 0,947, 0,960 e 1,168), vista de frente e do alto (o lado se lê na cabeça e
+# nos braços). Um mundo novo, a semente 20261003, à meia-noite, o chão plano aceso (o roteiro alpha-v3).
+limite 15
+mundo teste_alpha_aa_v3 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando difficulty normal
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 8
+brilho 0.5
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando fill ~-15 ~-1 ~-5 ~15 ~-1 ~25 minecraft:smooth_stone
+comando fill ~-15 ~ ~-5 ~15 ~7 ~25 minecraft:air
+comando fill ~-15 ~8 ~-5 ~15 ~8 ~25 minecraft:light[level=15]
+comando time set midnight
+esperar 20
+comando dd criatura vitrine 3 20261140
+comando gamemode spectator
+comando tp @s ~4.5 ~4.5 ~-1 0 32
+esperar 60
+# 1. o atordoado: as duas canhotas caem para um lado, a destra para o outro; o tremor de cada uma na amplitude dela
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:atordoado"'}
+esperar 2
+gravar 6 v3aa_atordoado 10
+foto v3aa_atordoado_foto
+# 2. o levantar emendando no rastejar do mesmo lado: o levantar (1 s) e, logo depois do fim dele, o rastejar na esteira
+gravar 5 v3aa_levantar_rastejar 20 fundo
+esperar 4
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:levantar"'}
+esperar 21
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+sincronizar 100
