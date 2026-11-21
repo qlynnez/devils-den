@@ -101,3 +101,24 @@ tem; a G3 não mexe no `mods/dev/build.gradle`): na rodada da pasta nova, a cóp
 - **A V5** (o diretor da noite): a criatura só tiquetea nos chunks dentro da distância de desenho E da de simulação (`DistanceManager.java:500-501`,
   `ServerLevel.java:374`): no Mínimo (6 chunks), a que se afastar além de 96 blocos para; nos outros, anda até 8 a 12 chunks. Dentro dos 96
   blocos (o nascer a 24-64, a vista a 96), igual em todos. A pergunta vai ao integrador (fixar a simulação em 6 em todos os degraus, ou deixar).
+
+## 10. O julgamento (21/11/2026, ~10:45)
+
+| id | o resultado |
+|---|---|
+| G3.1 | ✔ o botão "Graphics Quality..." / "Qualidade gráfica..." ao lado do "Concluído" (a foto da tela de opções, `g3-telas.jpg`); nenhum mixin |
+| G3.2 | ✔ a tela: os 5 degraus, o atual marcado (» Low «), o FPS do momento, "Mais opções de vídeo..." e "Ajustes finos do shader..." (as fotos); o aplicar sem reiniciar (o log: 4 trocas de cada degrau por rodada) |
+| G3.3 | ✔ o "Personalizado": a distância mexida à mão (10) → "PERSONALIZADO: distância 10" e "Custom (based on Low)"; o Baixo de novo → "» Low «" |
+| G3.4 | ✔ o `graficos.json` gravado na escolha; na abertura, o `Desenho` volta ao do degrau guardado (o log "o degrau guardado: minimo") |
+| G3.5 | ✔ o `ddc graficos` (estado, degrau, tela, primeira, opcoes) pelo passo `comando` do roteiro |
+| G3.6 a G3.9 | ✔ as opções do jogo, o Sodium, o Iris (o perfil no `.zip.txt`, 19 opções no BAIXO) e o `Desenho` (0,75 / 0,625 / 0,75 / 0,75 no Baixo; 0,5 no Mínimo) no log de cada troca; o "só leitura" do Sodium e o código interno que mudar viram aviso (não exercitados no jogo: a 0.5.13 e o 1.7.6 do cache não os dão) |
+| G3.10 | ✔ a simulação (12), as entidades (1,0) e o brilho (0,5) iguais em todas as 30 medidas e no estado; o `TerrorIgualTest` |
+| G3.11 a G3.14 | ✔ a 1ª abertura numa pasta nova: a tela sobre o título (a 3ª rodada; nas duas primeiras, a tela de acessibilidade do jogo vinha antes), a placa "AMD Radeon(TM) Graphics" INTEGRADA → o Baixo, o "use fones" com o áudio direcional ligado, o shader desligado até a escolha |
+| G3.15 a G3.17 | ✔ o zip no jar (o SHA-256 `3599704e...`, o mesmo nas 3 rodadas: reprodutível); COPIADO na pasta nova, REGRAVADO na troca, IGUAL na 2ª abertura; o `.zip.txt` byte a byte o mesmo; o `iris.properties` NADA (o do YOSBR já aponta o nosso) |
+| G3.18, G3.19 | ✔ os padrões (o `PadroesDoYosbrTest`); a cópia à mão na pasta nova abriu sem o conversor; ⏳ o YOSBR de verdade na instalação limpa da P1 |
+| G3.20 | ✔ 30 de 30 na vaga leve (8 classes) |
+| G3.21 | ✔ com ressalva: as 3 cenas × 5 degraus, livre e jogador, com a máquina sozinha, **na janela de 1.920 × 1.175** (a tela cheia não pegou nesta manhã; a 1ª rodada, 854 × 480, também guardada): o FPS cai do Mínimo ao Ultra (o livre na avenida 444 / 47 / 33 / 30 / 18); ⏳ refazer na tela cheia com a sessão do dono aberta |
+| G3.22 | ✔ a prancha `g3-degraus.jpg`; a noite: o Baixo +2,2% contra o Mínimo, o Médio +7,5%, o Alto +8,1%, o Ultra +12,0% (o alvo é da G1) |
+| G3.23 | ✔ (as 3 rodadas da pasta nova; o log e as fotos) |
+| G3.24 | ✔ a troca (REGRAVADO; o zip igual ao do jar; o `.zip.txt` intacto) e a 2ª abertura (IGUAL) |
+| G3.25 | ✔ nenhum ERROR do `devilsden_graficos`, nenhuma exceção do Sodium ou do Iris nas 7 rodadas; só o Realms do dev (o de sempre) e as linhas INFO do pré-processador do Iris (o shader da G1; o Photon cru da G0 também as dá) |

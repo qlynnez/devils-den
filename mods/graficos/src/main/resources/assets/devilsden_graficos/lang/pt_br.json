@@ -29,7 +29,7 @@
 	"devilsden_graficos.placa.software": "sem aceleração",
 	"devilsden_graficos.placa.desconhecida": "não reconhecida",
 	"devilsden_graficos.primeira.sugestao": "Sugerimos o %s.",
-	"devilsden_graficos.primeira.medida": "Medido numa Radeon 680M (integrada), na cidade: o Baixo a ~60 FPS.",
+	"devilsden_graficos.primeira.medida": "Medido numa Radeon 680M (integrada), em 1920 × 1200, na cidade: o Baixo a ~45 FPS; o Mínimo, acima de 400.",
 	"devilsden_graficos.primeira.fones": "Use fones de ouvido: o som vem da direção certa, e você ouve de onde a criatura vem.",
 	"devilsden_graficos.primeira.depois": "Dá para mudar depois em Opções > Qualidade gráfica.",
 	"devilsden_graficos.aviso.sodium": "Sodium: %s",

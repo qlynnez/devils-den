@@ -29,7 +29,7 @@
 	"devilsden_graficos.placa.software": "no hardware acceleration",
 	"devilsden_graficos.placa.desconhecida": "not recognized",
 	"devilsden_graficos.primeira.sugestao": "We suggest %s.",
-	"devilsden_graficos.primeira.medida": "Measured on a Radeon 680M (integrated), in the city: Low at ~60 FPS.",
+	"devilsden_graficos.primeira.medida": "Measured on a Radeon 680M (integrated) at 1920 × 1200, in the city: Low at ~45 FPS; Minimum above 400.",
 	"devilsden_graficos.primeira.fones": "Use headphones: sound comes from the right direction, so you can hear where the creature is.",
 	"devilsden_graficos.primeira.depois": "You can change it later in Options > Graphics Quality.",
 	"devilsden_graficos.aviso.sodium": "Sodium: %s",

@@ -498,9 +498,49 @@ shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique
 - A configuração do Sound Physics da S1 continua na mesma pasta, intocada. **A prova do YOSBR de verdade fica para a instalação limpa da P1**
   (o jogo de teste não o tem); na rodada da pasta nova, a cópia é feita à mão, como ele faz.
 
-### 8.7 O FPS dos degraus (a medir: a rodada espera a vez na máquina sozinha)
+### 8.7 O FPS dos degraus
 
-O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 s como o jogador, cada degrau aplicado pelo `ddc graficos degrau` sem reiniciar) está pronto; a medida, com a trava `maquina-sozinha`, entra aqui.
+**A medida** (21/11/2026, das 09:51 às 10:33; o roteiro `alpha-g3-degraus`: as 3 cenas da E1, 60 s livre e 60 s como o jogador; **cada degrau
+aplicado pelo `ddc graficos degrau NOME` sem reiniciar**, do Ultra ao Mínimo em cada cena; o Sodium e o Iris pela chave da G0, o Devils Den
+Shaders da G1 no WIP 3/4 entregue pelo `preLaunch`; a criatura desligada; **com a trava `maquina-sozinha`**; a 680M). ⚠ **A janela de
+1.920 × 1.175, não a tela cheia:** o `fullscreen:true` do `options.txt` da base da E1 não pegou nesta manhã (as duas rodadas: a sessão do
+Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve a tela cheia); a 2ª rodada abriu a janela do tamanho da tela
+(`overrideWidth:1920`, `overrideHeight:1200`; a barra de título come 25 linhas): 2% menos pixels que a tela cheia da G0 e da G1. O FPS médio
+(o livre: sem VSync e sem teto; o jogador: o VSync e o teto de 120 da E1):
+
+| a cena | | Mínimo | Baixo | Médio | Alto | Ultra | a G0, o Photon cru (tela cheia) |
+|---|---|---|---|---|---|---|---|
+| (a) o ermo ao meio-dia | livre | 530,1 | 63,5 | 41,6 | 33,7 | 16,6 | 44,9 |
+| (a) | jogador | 59,8 | 47,2 | 34,9 | 27,6 | 13,1 | 38,1 |
+| (b) a avenida com veículos, ao meio-dia | livre | 444,1 | 46,6 | 32,9 | 29,5 | 17,5 | 28,3 |
+| (b) | jogador | 59,9 | 30,4 | 13,3 | 17,2 | 9,9 | 18,4 |
+| (c) a avenida à meia-noite, com a tempestade | livre | 423,6 | 52,2 | 32,2 | 28,7 | 16,2 | 29,1 |
+| (c) | jogador | 59,8 | 31,7 | 21,5 | 18,7 | 9,3 | 18,4 |
+| a placa no quadro (o livre, a avenida) | | 72% | 95% | 98% | 97% | 94% | 96% |
+| os chunks desenhados (a avenida) | | 97 | 192 | 296 | 438 | 778 | 405 |
+
+- **O que os números dizem:** o Mínimo (o Sodium sem shader, 6 chunks) dá os 60 da tela em todas as cenas, com mais de 400 FPS de folga. **Com
+  o shader, a 680M fica abaixo dos 60 em 1.920 × 1.200:** o Baixo dá de 47 a 64 no livre (de 30 a 47 com o VSync), o Médio de 32 a 42, o Alto
+  de 29 a 34 e o Ultra de 16 a 18 (a sombra dos veículos e o mapa de sombra de 4.096: "pede placa forte", medido). A placa é o gargalo em
+  todo degrau com shader (de 94% a 99% do quadro). No jogador, o VSync em 60 Hz prende o quadro em múltiplos de 16,7 ms: com o livre entre 30 e 50, o
+  jogador vê de 13 a 47.
+- **A sugestão da 1ª abertura** para as integradas continua o Baixo (o único degrau com shader perto dos 60 no ermo); o texto da tela diz o
+  medido ("o Baixo a ~45 FPS na cidade; o Mínimo, acima de 400"). O Baixo e o Médio pesados para a 680M são da G1 (o BAIXO já desenha em meia
+  resolução, `TAAU_RENDER_SCALE=0.50`).
+- **A 1ª rodada, na janela de 854 × 480** (08:53 a 09:41, a mesma ordem; guardada fora do Git): livre, o ermo 1.487 / 215 / 111 / 71 / 29, a
+  avenida 723 / 90 / 59 / 53 / 20, a noite 430 / 63 / 53 / 53 / 23 (do Mínimo ao Ultra). Com 5,6 vezes menos pixels, o Ultra só sobe de 17 para
+  20 a 29: o que pesa nele é a sombra (o mapa de 4.096 e os 16 chunks na passada da sombra), que não depende da janela.
+- **O degrau aplica sem reiniciar** (o `AplicaDegrau` no log; 4 trocas por degrau em cada rodada): o Mínimo em 36 a 66 ms (só desliga o
+  shader); os degraus com shader em 1,9 a 4,3 s (o Iris recarrega o pacote e refaz os chunks); a 1ª troca para o Ultra, 12,7 s e 34,8 s (o
+  pacote com o mapa de 4.096 compilado a frio).
+- **A noite em cada degrau** (a rua à meia-noite sem a tempestade, no brilho 0,5, sem a visão noturna: a luma média da foto, de 0 a 255; a
+  janela de 1.920 × 1.175): o Mínimo 20,90; o Baixo 21,37 (+2,2%); o Médio 22,47 (+7,5%); o Alto 22,59 (+8,1%); o Ultra 23,41 (+12,0%) (a G0,
+  sem nada, 21,57). O Baixo casa com o Mínimo (a G1 o acertou); **o Médio, o Alto e o Ultra clareiam a noite de 7,5% a 12%**: o alvo da noite
+  é da G1 (o `DD_NOITE_*` de cada perfil). A 1ª rodada (854 × 480) deu o mesmo (+1,9%, +7,0%, +7,5%, +11,4%).
+- **As fotos lado a lado:** `docs/design/estudos/alpha-jogavel/g3-degraus.jpg` (as 3 cenas e a rua à meia-noite × os 5 degraus, a 2ª rodada);
+  as inteiras e os CSV, fora do Git, em `C:\Users\pedro\.devilsden-build-alpha-g3\resultados\fps-tela\` (e `fps\`, a de 854 × 480).
+- **A refazer com a tela cheia** (quando a sessão do dono estiver aberta): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree>
+  <BD> fps` (o `options.txt` da E1, sem o override).
 
 ### 8.8 As provas
 
@@ -527,30 +567,32 @@ O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 
   **A tela da 1ª abertura sobre o título:** nas duas rodadas ela não abriu, porque a pasta nova mostra antes a tela de acessibilidade do
   próprio jogo (o `onboardAccessibility`, padrão true na 1ª abertura de qualquer 1.20.1: `Minecraft.java:603-604`), e o roteiro cria o mundo
   com ela à vista; a nossa espera o título (para o jogador, ela vem depois do "Continuar" da tela de acessibilidade).
+  **A 3ª rodada** (09:41, a pasta nova de novo, com a linha `onboardAccessibility:false` só no teste): "a 1ª abertura: sem o config/devilsden/graficos.json; a tela "Escolha a qualidade gráfica" aberta (a placa "AMD Radeon(TM) Graphics", INTEGRADA: a sugestão é o baixo); o Iris carregado, o shader desligado" (o log, 09:43:30, sobre o título), e o resto como nas duas primeiras.
 - **A troca de versão do shader** (o roteiro `alpha-g3-troca`): numa pasta com um `DevilsDenShaders.zip` de OUTRA versão (o Photon cru `b7a37418` com o nome do nosso: 9.410.863 bytes, o SHA-256
   `2889b789...`) e um `DevilsDenShaders.zip.txt` de teste (87 bytes, `9885a0f7...`), o shader desligado: na abertura (21/11/2026, 04:38),
   "a entrega do shader: REGRAVADO"; depois, o zip em `shaderpacks/` é o do jar (3.507.582 bytes, `3599704e...`, o mesmo SHA-256) e o `.zip.txt`
-  está **byte a byte o mesmo** (o SHA-256 `9885a0f7...` e a data de antes, 01:55:20).
+  está **byte a byte o mesmo** (o SHA-256 `9885a0f7...` e a data de antes, 01:55:20). **A 2ª abertura sem mudança** (08:51, a mesma pasta): "a entrega do shader: IGUAL"; o zip com a data de antes (04:38:51), o `.zip.txt` o mesmo.
 - **O log** das rodadas: nenhum ERROR do `devilsden_graficos`, nenhuma exceção do Sodium ou do Iris, nenhum erro de mixin. As linhas
   `DefaultPreprocessorListener ... error: #endif without #if` (INFO) são do pré-processador do Iris lendo o shader; o Photon cru da G0 também
   as dá (3 no `latest.log` da G0): da G1, se valer olhar.
 
 ### 8.9 O que fica para as outras frentes
 
-- **A G1** (o shader): os perfis com estes nomes (o `PerfisDoShaderTest`); a noite de cada degrau pelo alvo do Mínimo (a luminância de cada
-  degrau na 8.7); a Atmosfera debaixo do shader.
+- **A G1** (o shader): os perfis com estes nomes (o `PerfisDoShaderTest`); **a noite do MEDIO, do ALTO e do ULTRA, de 7,5% a 12% mais clara que
+  a do Mínimo** (a 8.7; o BAIXO casa); **o FPS dos perfis na 680M** (de 16 a 64 no livre em 1.920 × 1.200: nenhum perto dos 60 na cidade);
+  a Atmosfera debaixo do shader (na prancha, o céu azul onde o Mínimo mostra a névoa).
 - **A V5 / o integrador** (a pergunta da 8.1): fixar ou não a simulação em 6 chunks em todos os degraus.
 - **A P1** (o pacote): o YOSBR (0.1.2), o Sodium e o Iris no manifesto; o `pack/config/yosbr/` no `overrides`; a prova do YOSBR de verdade na
   instalação limpa (que o `options.txt` e o `iris.properties` cheguem e que a 1ª abertura pergunte); o `devilsden_graficos` no pacote (o
   zip do shader vai dentro dele: o `overrides/shaderpacks/` não é preciso).
 - **A G0b** (os veículos com o Iris): o `CarroRenderer`; a G3 só escreve o fator do `Desenho`.
-- **O texto da medida na 1ª abertura** (`devilsden_graficos.primeira.medida`, o en_us e o pt_br) diz o FPS medido aqui na 680M; a medida
-  nova muda o texto.
+- **O texto da medida na 1ª abertura** (`devilsden_graficos.primeira.medida`, o en_us e o pt_br) diz o FPS medido aqui na 680M ("o Baixo a
+  ~45 FPS na cidade; o Mínimo, acima de 400"); a medida nova (a tela cheia, o shader otimizado pela G1) muda o texto.
 
 ### 8.10 Como medir de novo
 
 - **O lote da G3** (fora do Git): `C:\Users\pedro\.devilsden-build-alpha-g3\g3_lote.sh <worktree> <BD> primeira|troca|igual|fps` (prepara o
   `run/`, a vigia da G0, o `rodada_em.sh` com `-Pdevilsden.render=iris`, as saídas em `<BD>\resultados\<tipo>\`); o `g3_tudo.sh` roda o igual,
-  o fps e a 3ª 1ª abertura numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
+  o fps, a 3ª 1ª abertura (o `g3_primeira3.sh`) e o fps na janela do tamanho da tela (o `g3_fps_tela.sh`) numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
 - **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
   `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
