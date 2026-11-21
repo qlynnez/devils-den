@@ -755,10 +755,15 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
   pedido: 60 a 80%; a Q27), o guincho curto do grito que o jogador aprende; **o só dela** nas outras: a entrada é o gene `alarme` (0 a 15),
   16 receitas distintas (os rosnados das tomadas ao contrário: crescem e param de golpe).
 - **A silenciosa** (o temperamento, 7,9%, nunca nas noites 1 e 2): nenhum som a 8 blocos ou mais de quem ouve: nem a voz, nem os eventos,
-  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que o servidor manda por causa dela
-  (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` acha a criatura que faz o
-  som e, se é a silenciosa, manda só a quem está a menos de 8 blocos (`VozDaCriatura.ouveNoMundo`). O sinal do diretor que toca a voz
-  dela é da V5.
+  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que passam pelo tocador (o roer,
+  o arranhar, a batida e o rangido extra da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` olha as criaturas que podem ter
+  feito o som (a até 3 blocos da célula; na terra, as que se enterram) e, se TODAS são a silenciosa (`VozDaCriatura.caladoNoAbrigo`, a 2ª
+  onda: antes, a mais perto decidia por todas e calava a comum junto), manda só a quem está a menos de 8 blocos
+  (`VozDaCriatura.ouveNoMundo`). Não passam pelo tocador e ainda chegam a 16 blocos: a porta que ela abre (o som do próprio bloco, no
+  `setOpen` do `RoerOAbrigo`) e o bloco roído que quebra (o `levelEvent` 2001), que são da V4, pacote 2. O sinal do diretor que tocaria a
+  voz dela é da V5 (o `algumaQueSoa` a pula). O caminho inteiro (o contrato que o `RoerOAbrigo` chama → o `calada` com as criaturas de
+  verdade → o pacote a cada jogador) tem o GameTest `GameTestsV6.aSilenciosaNaPortaSoChegaAQuemEstaPerto` (21/11/2026): a silenciosa e
+  a comum na mesma porta, e só a silenciosa, com 2 jogadores de teste a 5 e a 12 blocos.
 
 ### V6.5 Os passos com o material do chão
 
@@ -854,7 +859,7 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
 | a V4, pacote 2 (o abrigo) | o roer e o arranhar nossos, no servidor | `SonsDaCriatura.roer(level, pos, estado)`, `arranhar(level, pos, estado)`; a costura abaixo |
 | a V5 (o diretor) | os 4 sons do diretor (a atenuação 16: o volume que ela manda já cobre a distância) | `SonsDaCriatura.evento(Som.DIRETOR_CHAMADO, Camada.LONGE)`, e o `DIRETOR_LONGE`, o `DIRETOR_AVISO`, o `DIRETOR_PRESSAGIO`; a costura abaixo |
 | a S0 (o material) | o passo dela lê o `SoundType` do bloco | quando o `getSoundType(BlockState)` do `BlocoMovel` der o material, o passo dela soa certo sem mudar nada aqui |
-| a S1 (o eco) | todo som dela tem posição e a atenuação linear | nada a fazer: o Sound Physics trata |
+| a S1 (o eco) | todo som dela tem posição e a atenuação linear | o Sound Physics troca a lei da distância (a referência em M'/2: o fator 2·(1 − d/M'), +6 dB em toda distância; o AL_MAX_GAIN corta o produto com o volume); a V6 desconta pela conta do núcleo, o `AtenuacaoDoJogo` (a V6.3; a 2ª onda, 21/11/2026) |
 | a S2 (o vento) | — | o silêncio antes da caçada é dela (pelo `Medo`) |
 
 **A costura com o abrigo e o diretor** (FEITA em 20/11/2026, depois do merge do 7º expresso, `394d241e`, que trouxe a V4, pacote 2, e a
@@ -914,6 +919,8 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 - `python lab/sons_da_criatura.py` (gera tudo, ~10 s; `--prancha X.png`, `--kit PASTA`, `--fontes PASTA`, `--zip ZIP`) e
   `python lab/sons_da_criatura.py --portao`.
 - O teste: `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest` (e `:criaturas:compileClientJava`, o cliente).
+- O GameTest (o caminho do som do abrigo da silenciosa): `gradlew.bat :dev:runGametest`, no trem, com a `GameTestsV6` no `fabric-gametest`
+  do dev (o integrador a põe; a família dev-gt-v6 é da V6).
 - No jogo de teste, cada toque escreve a linha `[som]` no log (o som, o porquê, a camada, a distância, o volume, o tom, a entrada, a
   semente, a fase; o passo com o bloco e o som do material): só com o mod do dev carregado.
 
@@ -926,6 +933,7 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 | o `--portao` desde o `51d0d00c` (o P0, 20/11/2026; conferido em 21/11/2026) | sai com 0: o portão aberto (a origem `elevenlabs` com o `"publica": true`); a Q15 em revisão pelo dono |
 | os consertos da revisão independente (21/11/2026, o ramo `alpha-aa-v6`) | o `RevisaoDosSonsTest`: os 4 testes (a silenciosa no abrigo, o Sound Physics, o portão no doc 23, a lista-v6) FALHAM no código de antes (`e1311927`, o esqueleto da API no comportamento de antes) e passam no conserto; o `:criaturas:compileClientJava :criaturas:test` inteiro, 127 de 127 nas 24 classes (a vaga leve, 03:16) |
 | o WAV do jogo com e sem o Sound Physics (o roteiro `alpha-aa-v6`, a voz da 20261143 a 8, 16, 32 e 64 blocos, só os hostis; 21/11/2026, das 08:40 às 08:48, a máquina sozinha; o código de `fe79cbc6`, com o "[som] o Sound Physics Remastered no jogo ... (o fator 1.00)" no log) | sem o mod: −32,2, −38,7, −45,1 e −50,1 dBFS ativos; com o mod: −29,7, −36,2, −42,6 e −50,1. Os 6 dB de antes do conserto sumiram, mas sobravam +2,5 dB a 8, 16 e 32 blocos e 0 a 64: exatamente 20·log10(1,33), o fator 2·(1 − d/M) onde ele passa de 1 (8 no alcance 24, 16 no 48, 32 no 96; a 64 no 96 ele é 0,67). A conta cortava o fator em 1 antes do volume; o jogo corta o produto. Corrigido no núcleo (`AtenuacaoDoJogo`: o fator só cortado em 0 e o `nivelQueSai`), com o teste `oQueOWavMediu`; a rodada de confirmação está na fila |
+| o N6, a silenciosa e a comum na mesma porta (a 2ª onda, 21/11/2026, o ramo `alpha-aa-v6b`) | o teste da regra (`RevisaoDosSonsTest.aSilenciosaNaoCalaAComumNaMesmaPorta`) FALHA na regra de antes (`6f46c6a7`: "a silenciosa mais perto e a comum na mesma porta: o som sai ==> expected false but was true") e passa no `0fb1d869`; o GameTest do caminho inteiro (`GameTestsV6.aSilenciosaNaPortaSoChegaAQuemEstaPerto`: do contrato ao pacote, com 2 jogadores de teste a 5 e a 12 blocos) compila; roda no trem do 18º expresso |
 | o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
 | a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37, e de novo às 12:18, depois do `creditos.txt` em minúsculas e dos merges: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
@@ -1211,7 +1219,7 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 |---|---|
 | a S0 (os materiais) | as 15 tags `#devilsden_nucleo:som/*` são a chave das linhas da refletividade e da oclusão. Um material novo no fim do enum pede a linha nos dois arquivos do preset (senão cai no padrão do mod, 0,5 e 1,0). O bloco que muda de tag muda de eco sem tocar no preset |
 | a S2 (o vento) | os fundos com o `ambient.` (a cama, a gêmea, o assobio) ficam fora do mod; a rajada nova e o `ruina.humor`, sem o prefixo, ganham o eco e o abafado da sala. O prefixo é o contrato: um fundo novo sem ele passa a ecoar |
-| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente: a referência em M/2 que o mod põe dobra o ganho além de M/2; a V6 compensa, a V6.3) |
+| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente e a 2ª onda: a referência em M'/2 que o mod põe dobra o fator da distância em toda distância, +6 dB, e o AL_MAX_GAIN corta o produto com o volume, medido no WAV; a V6 desconta pela conta do núcleo, a V6.3) |
 | a P1 (o pacote) | o manifesto declara o Sound Physics Remastered (a CurseForge 535489, o arquivo 7032237 do 1.5.1; o Modrinth `qyVF9oeo`, a versão `sCsWXt85`) e o pack leva os 3 arquivos do preset em `config/yosbr/config/sound_physics_remastered/`; a página leva o aviso do Linux com o JACK (o contorno: a variável ALSOFT_DRIVERS valendo pulse) |
 | a G0 e a G1 (os gráficos) | o Sound Physics não foi testado junto do Sodium e do Iris (nenhuma issue achada no Windows); o custo dele no FPS soma ao deles |
 | a família build | o bloco "a S1" no fim do `mods/dev/build.gradle` (o diff na passagem); a G0 põe um bloco irmão para o Sodium e o Iris |

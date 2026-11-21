@@ -53,6 +53,21 @@ class RevisaoDosSonsTest {
 		assertFalse(VozDaCriatura.ouveNoMundo(false, 16.0));
 	}
 
+	/**
+	 * A 2ª onda (a reverificação, 21/11/2026, o N6): com duas criaturas na mesma porta, a mais perto decidia pelas duas, e a comum que bate
+	 * com a silenciosa mais perto ficava muda além de 8 blocos. O som do abrigo só se cala quando TODAS as criaturas perto da célula são a
+	 * silenciosa (o contrato não diz quem chamou: com uma comum junto, o som pode ser dela).
+	 */
+	@Test
+	void aSilenciosaNaoCalaAComumNaMesmaPorta() {
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, false)), "a silenciosa mais perto e a comum na mesma porta: o som sai");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(false, true)), "a comum mais perto: o som sai");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true, false)), "uma comum no grupo: o som sai");
+		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true)), "só a silenciosa: calado além de 8 blocos");
+		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true)), "só silenciosas: calado");
+		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of()), "ninguém perto: o som do mundo como sempre");
+	}
+
 	// ---------------------------------------------------------------- 2. o Sound Physics Remastered
 
 	/**
