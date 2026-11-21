@@ -80,7 +80,7 @@ Também se olham, nas mesmas fotos: a cancela, os fios e o avião ao meio-dia (o
 |---|---|
 | G0.1 | ✔ o `ContaDaGuardaTest`: 5 de 5 (a vaga leve, 16:32) |
 | G0.2 | ✔ antes: o avião, a lança e a cruz da cancela e o fio somem (só as sombras); depois: à vista e com a sombra (a prancha `g0-sombra-antes-depois.jpg`) |
-| G0.3 | ✔ o Sodium e o Iris abrem do cache, `--offline`; nenhum ERROR além do 401 do dev, nenhum erro de mixin nas 13 rodadas |
+| G0.3 | ✔ o Sodium e o Iris abrem do cache, `--offline`; nenhum ERROR além do 401 do dev, nenhum erro de mixin nas 11 rodadas que abriram o mundo |
 | G0.3b | ✔ depois do conserto, a vigia confirmou a propriedade em todas as rodadas com a chave; ✘ as 2 janelas de 16:54 e 16:55 (antes da trava) |
 | G0.4 a G0.7 | ✔ as 24 medidas (a tela cheia, a máquina sozinha); a 1ª base (a janela de 854 × 480) descartada |
 | G0.8 a G0.15, G0.17, G0.18 | ✔ iguais com o Sodium e com o Iris sem shader; o Photon cru apaga a neblina, a areia e o céu fechado e clareia a noite (a G1) |
