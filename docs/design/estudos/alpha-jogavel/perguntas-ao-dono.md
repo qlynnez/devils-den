@@ -1,7 +1,7 @@
 # As perguntas da Alpha ao dono
 
 atualizado: 21/11/2026
-cobre: todas as perguntas abertas da Alpha jogável (a mensagem 1, Q1 a Q9; a mensagem 2, Q10 a Q45; o disco; as da revisão independente de 21/11/2026, Q46 a Q51; a da G3, Q52; a da G1, Q53), cada uma com o padrão que vale até a resposta; os estados da obra no main `71ad5ffc` (o 13º expresso, 21/11/2026 01:19, refeitos às 02:01) e, na Q46 a Q51, no main `15c04011` (o 16º, 08:52); as linhas com ⚑ trazem a data e o expresso delas, mais novos que a base; responde-se por voz, em qualquer ordem ("segue o padrão em todas, menos...")
+cobre: todas as perguntas abertas da Alpha jogável (a mensagem 1, Q1 a Q9; a mensagem 2, Q10 a Q45; o disco; as da revisão independente de 21/11/2026, Q46 a Q51; a da G3, Q52; a da G1, Q53), cada uma com o padrão que vale até a resposta; os estados da obra no main `71ad5ffc` (o 13º expresso, 21/11/2026 01:19, refeitos às 02:01) e, na Q46 a Q51, no main `15c04011` (o 16º, 08:52); os ⚑ "consertado em" trazem a data e o expresso do conserto, mais novos que a base; os outros ⚑ remetem à Q46 e à Q48 (são da própria base) ou dão só a data (a Q8); responde-se por voz, em qualquer ordem ("segue o padrão em todas, menos...")
 
 Nada trava esperando a resposta: toda pergunta tem o padrão, e as frentes seguem com ele. Onde a obra já foi feita com o padrão, trocar custa
 pouco (cada padrão está numa linha do código). O plano completo de cada pergunta está no `plano.md`, seção 5.
