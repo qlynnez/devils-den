@@ -70,8 +70,9 @@ import net.minecraft.world.phys.Vec3;
  *                                   o máximo de pilhas e o fogo nas espadas de ferro
  * /dd loot censo RAIO NOME          o censo do MUNDO (a L0): chunk a chunk, gerando o que faltar (até 40 ms por tique), os baús, os baús com
  *                                   armadilha e os barris do jogo (a meta é 0), os guardados por tipo (com tabela e sem), os veículos (com
- *                                   tabela e sem), os vasculháveis (a tag devilsden_ruinas:vasculhaveis) e os lugares já vasculhados; em
- *                                   saida/NOME/censo.csv (um chunk por linha), censo_baus.csv, censo.json e PRONTO
+ *                                   tabela e sem), os vasculháveis (os BLOCOS da tag devilsden_ruinas:vasculhaveis) e as POSIÇÕES já
+ *                                   vasculhadas (o anexo: um grupo das Ruínas marca todas as posições dele); em saida/NOME/censo.csv (um
+ *                                   chunk por linha), censo_baus.csv, censo.json e PRONTO
  * /dd loot vasculhar CHANCE TABELA  vasculha o bloco que o jogador olha (até 6 blocos), como o clique (CHANCE em %; TABELA: o papel, comida, ou
  *                                   o caminho, vasculhar/lixo): a prova do Vasculhar no jogo
  * /dd loot chunk 1 X                diz se o chunk do último vasculhar está carregado (a prova do sair e voltar)
@@ -480,7 +481,8 @@ final class ComandosLoot {
 		final int lado;
 		final long inicio = System.currentTimeMillis();
 		final StringBuilder csv = new StringBuilder(
-				"cx,cz,baus,baus_com_armadilha,barris,guardados_com_tabela,guardados_sem_tabela,veiculos,veiculos_com_tabela,vasculhaveis,vasculhados\n");
+				"cx,cz,baus,baus_com_armadilha,barris,guardados_com_tabela,guardados_sem_tabela,veiculos,veiculos_com_tabela,vasculhaveis,"
+						+ "posicoes_vasculhadas\n");
 		final StringBuilder baus = new StringBuilder("x,y,z,bloco,tabela\n");
 		/** Por tipo de ficha (os contêineres que não são do jogo): com tabela, sem tabela. */
 		final Map<String, int[]> guardados = new TreeMap<>();
@@ -555,13 +557,14 @@ final class ComandosLoot {
 			json.put("veiculos", this.total[5]);
 			json.put("veiculos_com_tabela", this.total[6]);
 			json.put("vasculhaveis", this.total[7]);
-			json.put("vasculhados", this.total[8]);
+			// as POSIÇÕES vasculhadas (um grupo das Ruínas marca todas as dele: a banca 12, a caçamba 6, a porta 4, o guichê 2), não os lugares
+			json.put("posicoes_vasculhadas", this.total[8]);
 			json.put("segundos", (System.currentTimeMillis() - this.inicio) / 1000.0);
 			Files.writeString(this.pasta.resolve("censo.json"), new GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
 			Files.writeString(this.pasta.resolve("PRONTO"), "ok");
 			String texto = String.format(Locale.ROOT,
 					"[dd] censo '%s': %d chunks; baús do jogo %d, com armadilha %d, barris %d; guardados com tabela %d, sem %d; veículos %d (com tabela"
-							+ " %d); vasculháveis %d, vasculhados %d; %.0f s",
+							+ " %d); vasculháveis %d (blocos), posições vasculhadas %d (o grupo marca todas as posições dele); %.0f s",
 					this.nome, this.lado * this.lado, this.total[0], this.total[1], this.total[2], this.total[3], this.total[4], this.total[5],
 					this.total[6], this.total[7], this.total[8], (System.currentTimeMillis() - this.inicio) / 1000.0);
 			DevilsDenDev.LOGGER.info(texto);

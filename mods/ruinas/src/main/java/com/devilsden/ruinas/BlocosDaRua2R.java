@@ -207,8 +207,9 @@ public final class BlocosDaRua2R {
 	}
 
 	/**
-	 * A forma guardada por estado: a PecaDaRua3 guarda as giradas pela forma do norte (a chave é o objeto), e a forma feita na hora seria uma
-	 * chave nova a cada chamada (o mapa cresceria sem fim).
+	 * A forma guardada por estado. Desde 21/11/2026 (a revisão independente), a PecaDaRua3 também guarda a forma girada por estado, no máximo
+	 * uma por estado: o memo ficou redundante, um 2º mapa por estado, que não faz mal. Antes, ela guardava as giradas só pela forma do norte (a
+	 * chave era o objeto), e a forma feita na hora, sem o memo, era uma chave nova a cada chamada (o mapa crescia sem fim).
 	 */
 	private static PecaDaRua3.Forma memo(PecaDaRua3.Forma f) {
 		java.util.Map<net.minecraft.world.level.block.state.BlockState, VoxelShape> m = new java.util.concurrent.ConcurrentHashMap<>();

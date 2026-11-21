@@ -80,6 +80,20 @@ public final class Escalada {
 		return perto ? Math.min(ATRACAO_TETO, ficou + 1) : 0;
 	}
 
+	/**
+	 * O "salto no dia" (o dia da noite em que o relógio pulou: a noite que abre nele não conta) depois de um pulo do relógio (a reverificação,
+	 * 21/11/2026, N17): o pulo que cai DENTRO da noite marca a noite de agora; o relógio que VOLTA para fora da noite esquece a marca (a noite
+	 * que vem é jogada do começo, e conta: antes, depois de um /time set night e de um /time set day, toda noite 0 nascia como salto); o pulo
+	 * para a frente fora da noite não mexe.
+	 */
+	public static long saltoNoDia(long saltoNoDia, long antes, long dt) {
+		int r = JanelaDaNoite.relogio(dt);
+		if (r >= NOITE_DE && r <= NOITE_ATE) {
+			return JanelaDaNoite.noite(dt);
+		}
+		return dt < antes ? Long.MIN_VALUE : saltoNoDia;
+	}
+
 	/** A chance de caçada da noite (o Fácil × 0,7); a noite pesada sempre tem. */
 	public static double chanceDeCacada(int degrauDaNoite, int dificuldade, boolean pesada) {
 		if (dificuldade == PACIFICO) {

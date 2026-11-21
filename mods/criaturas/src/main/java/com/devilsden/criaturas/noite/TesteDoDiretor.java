@@ -102,6 +102,15 @@ public final class TesteDoDiretor {
 		return DiretorDaNoite.sinal(level, estado, m, mente, jogador, MenteDaNoite.Pedido.de(MenteDaNoite.Tipo.SINAL, "o GameTest"));
 	}
 
+	/**
+	 * A escolha da semente que o diretor faria agora para a vaga (o porquê, com o contexto: "N{degrau} (a noite {n} do jogador)"): a linha
+	 * que liga a noite do calendário do jogador à escolha da V2 (a reverificação, 21/11/2026, N9).
+	 */
+	public static String escolha(ServerLevel level, ServerPlayer jogador, Vaga vaga) {
+		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogador(jogador.getUUID());
+		return DiretorDaNoite.escolher(level, ej, jogador, vaga, JanelaDaNoite.noite(level.getDayTime())).porque();
+	}
+
 	/** O sinal que o bloco daria (o nome do toque: "os cacos", "o metal"...), ou null se ele não soa. */
 	@Nullable
 	public static String toque(BlockState estado) {

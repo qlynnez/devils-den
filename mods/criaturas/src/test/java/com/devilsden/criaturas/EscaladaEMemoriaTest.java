@@ -17,6 +17,7 @@ import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
 import com.devilsden.criaturas.noite.Escalada;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
+import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import com.devilsden.criaturas.noite.ParametrosDaNoite;
 import com.devilsden.criaturas.noite.SelecaoPeloContexto;
@@ -220,5 +221,59 @@ class EscaladaEMemoriaTest {
 		jc.fechada = true;
 		estado.voltouORelogio(3L);
 		assertEquals(2L, jc.diaDaConta, "a conta de antes do dia do relógio mudou");
+	}
+
+	/**
+	 * O relógio que volta DENTRO da noite aberta (o /time set night às 18.000 da noite aberta; a reverificação, 21/11/2026, N8 e N18) não
+	 * fecha nem reabre a conta: ela segue, marcada pelo salto, com as noites abertas, a atração, a graça e as sementes de antes. A volta para
+	 * a manhã do mesmo dia (o /time set day), sim, esquece a conta e as sementes (a V5-AA-03).
+	 */
+	@Test
+	void aVoltaDentroDaNoiteAbertaNaoReabreAConta() {
+		EstadoDaNoite estado = new EstadoDaNoite();
+		UUID a = new UUID(7L, 8L);
+		EstadoDaNoite.Jogador ja = estado.jogador(a);
+		ja.abrirNoite(false, ParametrosDaNoite.NORMAL);
+		ja.diaDaConta = 4L;
+		ja.fechada = false;
+		ja.pego = true;
+		int abertas = ja.noitesAbertas;
+		int ficou = ja.ficou;
+		assertEquals(4040L, estado.registroDaVaga(a, Vaga.PRINCIPAL, 4L, () -> 4040L).semente);
+		// a volta dentro da noite 4 aberta: fica
+		Set<UUID> esquecidos = estado.voltouORelogio(4L, true);
+		assertTrue(esquecidos.isEmpty(), "a volta dentro da noite aberta esqueceu o jogador");
+		assertEquals(4L, ja.diaDaConta, "a conta aberta se esqueceu: o passo a reabriria (+1 às noites abertas e à atração)");
+		assertFalse(ja.fechada, "a conta aberta fechou");
+		assertTrue(ja.salto, "a noite da volta conta (devia vir com o salto)");
+		assertTrue(ja.pego, "a graça se apagou");
+		assertEquals(abertas, ja.noitesAbertas);
+		assertEquals(ficou, ja.ficou);
+		assertEquals(4040L, estado.registroDaVaga(a, Vaga.PRINCIPAL, 4L, () -> 9999L).semente, "a semente da noite trocou no meio dela");
+		// duas voltas dentro da 1ª noite não a levam à noite 3 do calendário
+		estado.voltouORelogio(4L, true);
+		assertEquals(abertas, ja.noitesAbertas, "duas voltas somaram às noites abertas");
+		// a volta para a manhã do mesmo dia (fora da noite): esquece
+		Set<UUID> fora = estado.voltouORelogio(4L, false);
+		assertTrue(fora.contains(a), "a volta para o dia não esqueceu o jogador");
+		assertEquals(Long.MIN_VALUE, ja.diaDaConta);
+		assertEquals(5555L, estado.registroDaVaga(a, Vaga.PRINCIPAL, 4L, () -> 5555L).semente);
+	}
+
+	/**
+	 * O salto no dia se esquece quando o relógio volta para fora da noite (a reverificação, 21/11/2026, N17): o /time set night marca a noite
+	 * 0 (ela não conta); o /time set day depois volta ao dia e esquece a marca, e a noite 0 que vem, jogada do começo, conta. O pulo que cai
+	 * dentro da noite marca o dia dela; o pulo para a frente fora da noite não mexe.
+	 */
+	@Test
+	void oSaltoSeEsqueceQuandoORelogioVoltaParaODia() {
+		long dia = 0L;
+		long noite = dia * JanelaDaNoite.DIA + 13_000;
+		long manha = dia * JanelaDaNoite.DIA + 1_000;
+		assertEquals(0L, Escalada.saltoNoDia(Long.MIN_VALUE, 30_000L, noite), "o /time set night não marcou a noite 0");
+		assertEquals(Long.MIN_VALUE, Escalada.saltoNoDia(0L, 30_000L, manha), "o /time set day não esqueceu a marca: a noite 0 que vem nasceria sem contar");
+		assertEquals(Long.MIN_VALUE, Escalada.saltoNoDia(0L, noite + 5_000, manha), "a volta da noite para a manhã do mesmo dia não esqueceu");
+		assertEquals(3L, Escalada.saltoNoDia(3L, 3L * JanelaDaNoite.DIA + 2_000, 3L * JanelaDaNoite.DIA + 9_000), "o pulo para a frente no dia mexeu");
+		assertEquals(5L, Escalada.saltoNoDia(Long.MIN_VALUE, 5L * JanelaDaNoite.DIA + 2_000, 5L * JanelaDaNoite.DIA + 18_000));
 	}
 }

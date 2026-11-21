@@ -1,0 +1,123 @@
+# A G3 da Alpha (21/11/2026): os 5 degraus do menu "Qualidade gráfica" nas 3 cenas da E1 (as do e1-fps-base e do alpha-g0-fps: os mesmos
+# lugares e os mesmos 60 s, livre e como o jogador). Cada degrau é aplicado pelo comando de cliente da G3 (ddc graficos degrau NOME), SEM
+# REINICIAR o jogo: a prova do "aplica sem reiniciar". O Sodium e o Iris pela chave da G0 (-Pdevilsden.render=iris), o Devils Den Shaders da
+# G1 entregue pelo preLaunch da G3; a criatura desligada (a medida é só dos gráficos). Em cada cena, do Ultra ao Mínimo: o Ultra gera os
+# 16 chunks primeiro (a espera longa) e os degraus de baixo só descarregam (nada se gera durante as medidas de baixo).
+# Depois da cena (c), a rua à meia-noite sem a tempestade, no brilho padrão (0,5), sem a visão noturna, em cada degrau: a noite igual (a G1).
+# ⚑ SÓ COM A MÁQUINA SOZINHA: bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh G3 bash <o lote da G3> <worktree> <BD> fps
+limite 85
+mundo teste_alpha_g3 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+# (a) o ermo ao meio-dia
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+comando ddc graficos degrau ultra
+esperar 2400
+foto g3_ermo_ultra
+medir_fps 60 g3_ermo_ultra
+medir_fps 60 g3_ermo_ultra_jogador jogador
+comando ddc graficos degrau alto
+esperar 600
+foto g3_ermo_alto
+medir_fps 60 g3_ermo_alto
+medir_fps 60 g3_ermo_alto_jogador jogador
+comando ddc graficos degrau medio
+esperar 600
+foto g3_ermo_medio
+medir_fps 60 g3_ermo_medio
+medir_fps 60 g3_ermo_medio_jogador jogador
+comando ddc graficos degrau baixo
+esperar 600
+foto g3_ermo_baixo
+medir_fps 60 g3_ermo_baixo
+medir_fps 60 g3_ermo_baixo_jogador jogador
+comando ddc graficos degrau minimo
+esperar 600
+foto g3_ermo_minimo
+medir_fps 60 g3_ermo_minimo
+medir_fps 60 g3_ermo_minimo_jogador jogador
+# (b) a avenida da metrópole com veículos, ao meio-dia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+comando ddc graficos degrau ultra
+esperar 2400
+foto g3_avenida_ultra
+medir_fps 60 g3_avenida_ultra
+medir_fps 60 g3_avenida_ultra_jogador jogador
+comando ddc graficos degrau alto
+esperar 600
+foto g3_avenida_alto
+medir_fps 60 g3_avenida_alto
+medir_fps 60 g3_avenida_alto_jogador jogador
+comando ddc graficos degrau medio
+esperar 600
+foto g3_avenida_medio
+medir_fps 60 g3_avenida_medio
+medir_fps 60 g3_avenida_medio_jogador jogador
+comando ddc graficos degrau baixo
+esperar 600
+foto g3_avenida_baixo
+medir_fps 60 g3_avenida_baixo
+medir_fps 60 g3_avenida_baixo_jogador jogador
+comando ddc graficos degrau minimo
+esperar 600
+foto g3_avenida_minimo
+medir_fps 60 g3_avenida_minimo
+medir_fps 60 g3_avenida_minimo_jogador jogador
+# (c) a mesma avenida à meia-noite com a tempestade (30 min de tempestade: cobre os 5 degraus)
+comando time set midnight
+comando clima evento tempestade_de_poeira 1800
+comando clima evento tempestade_de_areia 1800
+comando ddc graficos degrau ultra
+esperar 900
+foto g3_noite_ultra
+medir_fps 60 g3_noite_ultra
+medir_fps 60 g3_noite_ultra_jogador jogador
+comando ddc graficos degrau alto
+esperar 600
+foto g3_noite_alto
+medir_fps 60 g3_noite_alto
+medir_fps 60 g3_noite_alto_jogador jogador
+comando ddc graficos degrau medio
+esperar 600
+foto g3_noite_medio
+medir_fps 60 g3_noite_medio
+medir_fps 60 g3_noite_medio_jogador jogador
+comando ddc graficos degrau baixo
+esperar 600
+foto g3_noite_baixo
+medir_fps 60 g3_noite_baixo
+medir_fps 60 g3_noite_baixo_jogador jogador
+comando ddc graficos degrau minimo
+esperar 600
+foto g3_noite_minimo
+medir_fps 60 g3_noite_minimo
+medir_fps 60 g3_noite_minimo_jogador jogador
+comando clima parar tempestade_de_poeira
+comando clima parar tempestade_de_areia
+# a noite igual: a mesma vista, sem a tempestade, no brilho padrão, em cada degrau (a luminância de cada foto vai ao doc 24)
+brilho 0.5
+comando ddc graficos degrau ultra
+esperar 500
+foto g3_noite_rua_ultra
+comando ddc graficos degrau alto
+esperar 500
+foto g3_noite_rua_alto
+comando ddc graficos degrau medio
+esperar 500
+foto g3_noite_rua_medio
+comando ddc graficos degrau baixo
+esperar 500
+foto g3_noite_rua_baixo
+comando ddc graficos degrau minimo
+esperar 500
+foto g3_noite_rua_minimo
+comando ddc graficos
+sair
