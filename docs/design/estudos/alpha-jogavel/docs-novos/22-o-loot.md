@@ -322,14 +322,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
   de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
   caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
-  guichê posto sobre um gerado e a porta de um contêiner sozinho no chão com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item
-  (o clique com o item e o `BlockItem.place`) a banca de jornal, a caçamba de entulho e o guichê sobre um guichê; a caixa militar, pelo
-  clique com o item (a marca), com o bloco posto pelo `setBlock`; a porta com um bloco quebrado, com os blocos postos pelo `setBlock` e o
-  `revirar` chamado direto (um contêiner sozinho). ⚑ Nas PILHAS de contêineres, não (a reverificação, 21/11/2026): o par de cima e de
-  baixo conta todo bloco de contêiner da coluna, e dois deles nunca guardam nem se marcam, o contêiner de baixo ABERTO (o do pátio) e a
-  chapa LADO (a da indústria); quebrado o bloco mais baixo da coluna, os pares se deslocam, e a porta FECHADA de cima vira dois grupos sem
-  marca: 2 sorteios em vez de 1, um a mais por pilha (o mesmo no par do lado, com a porta aberta à esquerda na mesma fileira e na mesma
-  face). Antes do conserto também eram 2; a decisão do conserto é do integrador.
+  guichê posto sobre um gerado e a porta do contêiner com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item (o clique com o
+  item e o `BlockItem.place`) a caixa militar, a banca de jornal, a caçamba de entulho, o guichê sobre um guichê e a porta com um bloco
+  quebrado.
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
