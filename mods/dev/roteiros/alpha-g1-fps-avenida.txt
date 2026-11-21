@@ -1,0 +1,21 @@
+# A G1 da Alpha (21/11/2026): o FPS so da avenida (b) ao meio-dia, 30 s livre e 30 s como o jogador, para escolher depressa o que o
+# perfil BAIXO corta (o alpha-g1-fps completo mede os perfis prontos). O mesmo lugar e a mesma camera do alpha-g0-fps; 12 chunks; o
+# mundo novo de nome unico; a criatura desligada. SO COM A MAQUINA SOZINHA (o lote da G1, o tipo avenida).
+limite 20
+mundo teste_alpha_g1_avenida 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 900
+foto g1_cena_avenida
+medir_fps 30 g1_avenida
+medir_fps 30 g1_avenida_jogador jogador
+sair
