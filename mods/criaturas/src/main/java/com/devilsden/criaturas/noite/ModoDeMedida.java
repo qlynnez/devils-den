@@ -43,11 +43,16 @@ import org.jetbrains.annotations.Nullable;
  * perdido"; o quase-golpe) e que o registro escreve;</li>
  * <li><b>a cura roda:</b> o dano virtual sara pelas regras do {@code FoodData.tick} (a fome ≥ 18 a cada 80 tiques; a saturação com a fome
  * cheia a cada 10), e cada ponto curado gasta a exaustão de verdade (6 por ponto): a fome cai como cairia;</li>
- * <li><b>a morte virtual:</b> a vida que vale chega a 0: conta no CSV ({@code morte_virtual}, com a causa), a graça do diretor (de noite, como o
- * {@link MorteNaNoite} faria) e a vida e a fome voltam cheias (o renascer), sem sair do lugar;</li>
- * <li><b>o resto do dano é real</b> (a fome, a queda, o fogo), com a morte CANCELADA pelo {@code ALLOW_DEATH}: a vida e a fome devolvidas e a
- * "morte" contada no CSV ({@code morte_cancelada}).</li>
+ * <li><b>a morte virtual:</b> a vida que vale chega a 0: conta no CSV ({@code morte_virtual}, com a causa), a vida e a fome voltam cheias (o
+ * renascer), sem sair do lugar, e <b>a morte é a do jogo</b> ({@link #comoNoJogo}: o {@code MorteNaNoite.depois} com a fonte do golpe);</li>
+ * <li><b>o resto do dano é real</b> (a fome, a queda, o fogo), com a morte CANCELADA pelo {@code ALLOW_DEATH}: a vida e a fome devolvidas, a
+ * "morte" contada no CSV ({@code morte_cancelada}) e, também, a morte do jogo com a fonte dela.</li>
  * </ul>
+ * <b>A morte do jogo</b> (desde 21/11/2026: a regra nova da V5-p1, a revisão independente): a sequência zera e, de noite, o diretor decide pelo
+ * {@code DiretorDaNoite.morteDeNoite}: a graça SÓ quando ela o pegou (a fonte é a criatura, ou uma caçadora na CAÇA atrás dele a &lt; 16
+ * blocos); nas outras mortes, a noite fica marcada ({@code morreu}: não sai como sobrevivida), a caçada segue e o degrau não desce. Antes, o
+ * modo dava a graça em toda morte virtual de noite, e a morte cancelada não marcava nada: a medida não era a do jogo. No modo IMORTAL nada
+ * disso: a morte só se conta, e a caçada segue (o tempo presa, o custo do tique).
  * O que o modo não reproduz: o empurrão do golpe e o desgaste da armadura (o golpe virtual não chega ao {@code hurt}); o tranco vermelho na
  * tela. <b>O tempo presa</b> também mora aqui: com o modo ligado, a cada segundo, cada criatura do diretor em caça ou procura que QUER andar (o
  * caminho com o fim a mais de 1,5 bloco, ou o passo pedido ao corpo: a mesma regra da saída de emergência da V4) e não sai do lugar conta 1 s
@@ -171,7 +176,7 @@ public final class ModoDeMedida {
 			return true;
 		}
 		float efetivo = depoisDaArmadura(j, fonte, quanto);
-		golpe(j, c, efetivo);
+		golpe(j, c, efetivo, fonte);
 		return false;
 	}
 
@@ -189,8 +194,13 @@ public final class ModoDeMedida {
 		return d;
 	}
 
-	/** Um golpe virtual de {@code dano} (já com a armadura) da criatura no jogador. */
+	/** Um golpe virtual de {@code dano} (já com a armadura) da criatura no jogador (a fonte: o tipo de dano dela, ou o genérico sem ela). */
 	public static void golpe(ServerPlayer j, @Nullable CriaturaDoVirus c, float dano) {
+		golpe(j, c, dano, c == null ? j.damageSources().generic() : j.damageSources().source(DanoDaCriatura.CHAVE, c));
+	}
+
+	/** O golpe virtual com a fonte de verdade dele (a do {@code doHurtTarget} da criatura): a morte do jogo a recebe igual. */
+	static void golpe(ServerPlayer j, @Nullable CriaturaDoVirus c, float dano, DamageSource fonte) {
 		DoJogador d = JOGADORES.computeIfAbsent(j.getUUID(), u -> new DoJogador());
 		d.dano += dano;
 		d.golpes++;
@@ -202,34 +212,39 @@ public final class ModoDeMedida {
 				"%.1f de dano (já com a armadura); a vida que vale %.1f; golpe %d%s", dano, vale, d.golpes,
 				c == null ? "" : String.format(Locale.ROOT, "; a semente %d", c.getSemente())));
 		if (vale <= 0F) {
-			morteVirtual(j, d, c == null ? "o golpe virtual" : "o golpe virtual da criatura");
+			morteVirtual(j, d, fonte, c == null ? "o golpe virtual" : "o golpe virtual da criatura");
 		}
 	}
 
-	static void morteVirtual(ServerPlayer j, DoJogador d, String causa) {
+	static void morteVirtual(ServerPlayer j, DoJogador d, DamageSource fonte, String causa) {
 		ServerLevel level = j.serverLevel();
-		ServerLevel mundo = level.getServer().overworld();
 		d.mortesVirtuais++;
 		d.ultimaMorte = level.getGameTime();
 		d.dano = 0F;
 		d.timerDaCura = 0;
-		EstadoDaNoite estado = EstadoDaNoite.de(mundo);
-		EstadoDaNoite.Jogador ej = estado.jogador(j.getUUID());
-		int r = JanelaDaNoite.relogio(mundo.getDayTime());
-		boolean deNoite = level == mundo && r >= ParametrosDaNoite.NOITE_DE && r <= ParametrosDaNoite.NOITE_ATE;
-		int sequencia = ej.sequencia;
-		if (graca) {
-			ej.sequencia = 0;
-			estado.setDirty();
-		}
+		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level.getServer().overworld()).jogador(j.getUUID());
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "morte_virtual", -1.0, String.format(Locale.ROOT,
-				"%s%s; a %dª morte virtual; %s; a vida e a fome voltam cheias (o renascer, no lugar)", causa,
-				!graca ? " (imortal: sem a graça)" : deNoite ? ", de noite: a graça" : ", de dia", d.mortesVirtuais,
-				graca ? "a sequência " + sequencia + " → 0" : "a sequência fica"));
+				"%s; a %dª morte virtual; %s; a vida e a fome voltam cheias (o renascer, no lugar)", causa, d.mortesVirtuais, comoTrata()));
 		renascer(j);
-		if (deNoite && graca) {
-			DiretorDaNoite.pego(mundo, j, "a morte virtual (o modo de medida)");
+		comoNoJogo(j, fonte);
+	}
+
+	/** O que a morte do modo faz no jogo, em palavras (o CSV). */
+	static String comoTrata() {
+		return graca ? "a morte do jogo (o MorteNaNoite: a sequência zera; de noite, a graça só se ela o pegou)"
+				: "imortal: só se conta, a caçada segue e a sequência fica";
+	}
+
+	/**
+	 * Com a graça ligada, a morte do modo É a morte do jogo: o {@code MorteNaNoite.depois} com a fonte dela (a sequência zera; de noite, o
+	 * {@code DiretorDaNoite.morteDeNoite} decide a graça pela regra da V5-p1 e marca a noite). No modo imortal, nada. Nenhum atalho da graça
+	 * aqui (o {@code MorteDoModoTest} confere): a regra mora num lugar só.
+	 */
+	static void comoNoJogo(ServerPlayer j, DamageSource fonte) {
+		if (!graca) {
+			return;
 		}
+		MorteNaNoite.depois(j.server.overworld(), j, fonte);
 	}
 
 	/** A vida e a fome cheias, sem sair do lugar (o renascer do modo). */
@@ -255,7 +270,9 @@ public final class ModoDeMedida {
 		ServerLevel level = j.serverLevel();
 		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level.getServer().overworld()).jogador(j.getUUID());
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "morte_cancelada", -1.0, String.format(Locale.ROOT,
-				"por %s (o dano de verdade: %.1f); a %dª cancelada; a vida e a fome voltam cheias", fonte.getMsgId(), quanto, d.mortesCanceladas));
+				"por %s (o dano de verdade: %.1f); a %dª cancelada; a vida e a fome voltam cheias; %s", fonte.getMsgId(), quanto,
+				d.mortesCanceladas, comoTrata()));
+		comoNoJogo(j, fonte);
 		return false;
 	}
 
