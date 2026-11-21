@@ -644,25 +644,123 @@ class MenteDaNoiteTest {
 	/**
 	 * O aviso forçado (o /dd criatura encenar caca) diz a hora de verdade do nascer: 5 s depois, nas caçadas; no crepúsculo, às 13.000 ou
 	 * depois do reaviso das 13.000 (o {@code nascerDoForcado}, que a mensagem usa, bate com a mente). Antes, a mensagem dizia "nasce em 5 s"
-	 * também no crepúsculo.
+	 * também no crepúsculo. E (a 4ª reverificação) no fim da noite: de 22.382 em diante, o fim do aviso pode cair depois das 22.500, quando
+	 * nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da mente).
 	 */
 	@Test
 	void oEncenarNoCrepusculoDizAHoraDoNascer() {
-		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_920, 15_000 }) {
-			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8200L + r), 3, ParametrosDaNoite.NORMAL, false);
+		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_380, 22_390, 22_450, 23_100 }) {
+			int dito = MenteDaNoite.nascerDoForcado(r);
+			boolean algumaSemNascer = false;
+			for (int fase = 1; fase <= 20; fase++) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8200L + r), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, r).isEmpty(), "o aviso forçado não veio às " + r);
+				int nasceu = -1;
+				for (int t = r + fase; t <= r + 60 * 20 && nasceu < 0; t += 20) {
+					for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL) {
+							nasceu = t;
+						}
+					}
+				}
+				if (dito == PlanoDaNoite.SEM) {
+					algumaSemNascer |= nasceu < 0;
+				} else {
+					assertTrue(nasceu >= dito && nasceu < dito + 20, String.format(Locale.ROOT,
+							"forçada às %d (a fase %d do segundo): a mensagem diz o nascer às %d, e ela nasceu às %d", r, fase, dito, nasceu));
+				}
+			}
+			assertTrue(dito != PlanoDaNoite.SEM || algumaSemNascer, "forçada às " + r + ": a mensagem diz que é tarde, e ela nasce em toda fase");
+		}
+	}
+
+	/**
+	 * A busca de lugar sai depois das 22.500 (a 4ª reverificação): a vaga que pediu o nascer até as 22.500 não ganha a criatura na madrugada
+	 * (de 22.501 a 22.999 nada nasce); ela segue NASCENDO e desiste no fim do prazo dela. Antes, o portão só tinha o piso das 13.000.
+	 */
+	@Test
+	void aBuscaSaiDepoisDas22500() {
+		for (int k = 0; k < 10; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8300L + k), 3, ParametrosDaNoite.NORMAL, false);
 			MenteDaNoite m = new MenteDaNoite(plano, false);
-			assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, r).isEmpty(), "o aviso forçado não veio às " + r);
-			int nasceu = -1;
-			for (int t = r + 20; t <= r + 60 * 20 && nasceu < 0; t += 20) {
+			int forcado = 22_380 - 20 * k;
+			assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, forcado).isEmpty(), "o aviso forçado não veio: " + plano.resumo());
+			int pedido = -1;
+			for (int t = forcado + 20; t <= JanelaDaNoite.CACADAS_FIM && pedido < 0; t += 20) {
 				for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
 					if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL) {
-						nasceu = t;
+						pedido = t;
 					}
 				}
 			}
-			int dito = MenteDaNoite.nascerDoForcado(r);
-			assertTrue(nasceu >= dito && nasceu < dito + 20, String.format(Locale.ROOT,
-					"forçada às %d: a mensagem diz o nascer às %d, e ela nasceu às %d", r, dito, nasceu));
+			assertTrue(pedido > 0, "o nascer não veio até as 22.500: " + plano.resumo());
+			assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBusca(Vaga.PRINCIPAL, JanelaDaNoite.CACADAS_FIM), "a busca não segue às 22.500");
+			assertEquals(MenteDaNoite.DaBusca.SAI, m.daBusca(Vaga.PRINCIPAL, JanelaDaNoite.CACADAS_FIM + 1), String.format(Locale.ROOT,
+					"a busca do nascer pedido às %d seguiria às 22.501, na madrugada; %s", pedido, plano.resumo()));
+			assertEquals(Estado.NASCENDO, m.estado(Vaga.PRINCIPAL), "a vaga não espera mais o nascer: " + plano.resumo());
+		}
+	}
+
+	/**
+	 * O aviso que o encenar põe numa vaga encerrada apaga o fim guardado dela (a 4ª reverificação): o encenar ensino na vaga da caçadora que
+	 * o amanhecer encerrou (ou que desistiu depois das 22.500) não a faz voltar como a de ensino depois da volta do relógio, e a de ensino
+	 * forçada que atravessa a volta nasce uma vez só. Antes, o fim guardado da caçadora a reabria com o papel ENSINO.
+	 */
+	@Test
+	void oEncenarNaVagaEncerradaApagaOFimGuardado() {
+		for (int k = 0; k < 8; k++) {
+			for (String caso : new String[] { "o amanhecer", "a desistência", "a volta antes do passo" }) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8400L + k), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				VagaVista[] v = nenhuma();
+				boolean desiste = caso.equals("a desistência");
+				int fim = desiste ? 22_820 : 23_100;
+				boolean nasceu = false;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= fim; r += 20) {
+					for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL && !nasceu) {
+							nasceu = true;
+							if (!desiste) {
+								v[0] = new VagaVista(true, Fase.CACA, 60.0, false, false, false);
+							}
+						}
+					}
+				}
+				assertTrue(nasceu, "a caçada da principal não veio: " + plano.resumo());
+				assertEquals(Estado.ENCERRADA, m.estado(Vaga.PRINCIPAL), caso + ": a principal não encerrou; " + plano.resumo());
+				// ela se enterrou; o /dd criatura encenar ensino na vaga encerrada
+				v = nenhuma();
+				m.passo(olhar(fim + 20, v, 0F, false, false));
+				assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.ENSINO, fim + 30).isEmpty(), caso + ": o encenar ensino não começou");
+				int volta = fim + 30;
+				if (!caso.equals("a volta antes do passo")) {
+					m.passo(olhar(fim + 40, v, 0F, false, false));
+					volta = fim + 40;
+				}
+				m.relogioVoltou(volta - JanelaDaNoite.CACADAS_INICIO);
+				int ensinos = 0;
+				int reavisos = 0;
+				for (int t = JanelaDaNoite.CACADAS_INICIO + 20; t <= JanelaDaNoite.CACADAS_FIM; t += 20) {
+					for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+						if (p.vaga() != Vaga.PRINCIPAL) {
+							continue;
+						}
+						if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO) {
+							ensinos++;
+							v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+						}
+						if (p.tipo() == Tipo.ENTERRAR) {
+							v[0] = VagaVista.NENHUMA;
+						}
+						reavisos += p.tipo() == Tipo.REAVISO ? 1 : 0;
+					}
+				}
+				int esperados = caso.equals("a volta antes do passo") ? 1 : 0;
+				assertTrue(ensinos == esperados && reavisos == 0, String.format(Locale.ROOT,
+						"%s: depois da volta, %d nasceres de ensino (esperado %d) e %d reavisos na principal; %s", caso, ensinos, esperados, reavisos,
+						plano.resumo()));
+			}
 		}
 	}
 }
