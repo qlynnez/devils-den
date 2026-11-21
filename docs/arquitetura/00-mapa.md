@@ -130,7 +130,9 @@ Esta porta diz onde está o "como funciona". A situação de cada marco (o que o
 - **A Alpha jogável** (o pedido do dono de 19/11/2026, [[../design/03-alpha-jogavel]]): as criaturas da noite ([[21-as-criaturas]]), o
   loot ([[22-o-loot]]), o som ([[23-o-som]]) e os gráficos ([[24-os-graficos]]). Desde a L0 e a L1 (19 e 20/11/2026), nenhum baú do
   jogo: os baús e os barris do desenho das Ruínas (o loot do M3d) viram móveis no `Mobiliar`, e a rede de segurança troca o que sobrar.
-- **O pack:** o jar único nosso (os 8 módulos) e o Fabric API, desde 20/11/2026: [[../modpack/00-catalogo]].
+- **O pack:** os obrigatórios, o jar único nosso (os 8 módulos) e o Fabric API, desde 20/11/2026; os mods de fora da Alpha (o Sodium, o
+  Iris, o Sound Physics Remastered e o YOSBR) entram pelo manifesto da CurseForge no pack da P1, ainda não montado (hoje estão nos zips
+  de teste da fumaça: o completo leva os 4, o mínimo só o YOSBR), com a config em `pack/config/yosbr/`: [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 
 ## Os outros acervos
