@@ -263,7 +263,7 @@ lista é a `lista-g1.md`; o pedido, `pedidos/G1.md`. Tudo além das palavras do 
 - **O nome:** o Iris mostra "Devils Den Shaders" e "baseado no Photon, de SixthSurge" (o `option.INFO` do `shaders/lang/*.lang`). Os
   idiomas: o `en_us.lang` (o `en_US.lang` do Photon renomeado; o `LanguageMap` do Iris 1.7.6 põe o nome do arquivo em minúsculas, lido
   no jar) e o `pt_br.lang` novo (os perfis, as telas principais e as opções do Devils Den em português; o resto em inglês).
-- **O viés da sombra do Complementary** (`shaders/include/lighting/distortion.glsl`, o `get_shadow_bias`): três linhas de conta, com o
+- **O viés da sombra do Complementary** (`shaders/include/lighting/distortion.glsl`, a função get_shadow_bias): três linhas de conta, com o
   comentário do Photon "Many thanks to Emin for letting me use it", escritas com os nomes, as constantes e as funções do próprio Photon.
   **A leitura: reimplementação do método, com a permissão do autor dada ao Photon; NÃO conferida letra a letra contra o código do
   Complementary** (baixar outro pacote não fazia parte da frente). O achado está no `CREDITOS.txt`; se um dia se provar cópia, a licença
@@ -272,8 +272,8 @@ lista é a `lista-g1.md`; o pedido, `pedidos/G1.md`. Tudo além das palavras do 
   `world0/gbuffers_skybasic` (a sonda), o `program/c14_color_grading` (o vértice e o fragmento), o `settings.glsl` (as opções `DD_*`, a
   luz da mão, a fase da lua), o `shaders.properties` (os perfis, a tela `[devilsden]`, o mapa de luz, sem o Nether) e o
   `include/sky/sky.glsl` (as estrelas sem a sombra, a seção 7.5).
-- **Um defeito do próprio Photon** (FATO, o log do Iris, 21/11/2026 12:16): com a sombra desligada (`SHADOW=false`) e as estrelas ligadas, o
-  `deferred4` não compila (`'celestial_dir' : undeclared identifier`: o `draw_sky` só declarava a direção das estrelas dentro do
+- **Um defeito do próprio Photon** (FATO, o log do Iris, 21/11/2026 12:16): com a sombra desligada (`!SHADOW`) e as estrelas ligadas, o
+  `deferred4` não compila (`'celestial_dir' : undeclared identifier`: a função draw_sky só declarava a direção das estrelas dentro do
   `#if defined SHADOW`), e o Iris desliga o pacote inteiro ("Failed to create shader rendering pipeline, disabling shaders!"). O conserto
   (o commit `4d0a17da`) tira a guarda: o `shadowModelViewInverse` vem do ângulo do sol e o Iris o passa a todo programa, com ou sem a
   passada da sombra (FATO, o `javap` do `MatrixUniforms` do jar 1.7.6: o `addShadowMatrix` é chamado sem condição, com o
@@ -286,9 +286,9 @@ medida da seção 7.5):
 
 | o perfil | a base | o que muda |
 |---|---|---|
-| BAIXO | `low` | o upscaling temporal (`TAAU`) a 0,5; sem a oclusão (`SHADER_AO_NONE`: no Photon, o `!GTAO` do `low` ainda calculava o GTAO no `d3_ao` e o jogava fora); **desde a parte 2, o mínimo do Photon:** sem a sombra do sol (`!SHADOW`), sem as nuvens volumétricas (as cúmulus, as congestus, as altocúmulus, as cirrus, as noctilucentes e a sombra delas), sem o bloom, sem o FXAA e sem o CAS (a seção 7.5: nenhuma variante chegou aos 60 no jogador; ficou a que chegou mais perto, e a escolha vai ao dono) |
+| BAIXO | `low` | o upscaling temporal (`TAAU`) a 0,5; sem a oclusão (`SHADER_AO_NONE`: no Photon, o `!GTAO` do `low` ainda calculava o GTAO no `program/d3_ao.fsh` e o jogava fora); **desde a parte 2, o mínimo do Photon:** sem a sombra do sol (`!SHADOW`), sem as nuvens volumétricas (as cúmulus, as congestus, as altocúmulus, as cirrus, as noctilucentes e a sombra delas), sem o bloom, sem o FXAA e sem o CAS (a seção 7.5: nenhuma variante chegou aos 60 no jogador; ficou a que chegou mais perto, e a escolha vai ao dono) |
 | MEDIO | `medium` | o upscaling a 0,75; sem a oclusão |
-| ALTO | `high` | o do Photon (a sombra das entidades, os reflexos, o GTAO, a luz volumétrica), **sem a sombra dos BEs** (`shadowBlockEntities=false`) |
+| ALTO | `high` | o do Photon (a sombra das entidades, os reflexos, o GTAO, a luz volumétrica), **sem a sombra dos BEs** (`shadowBlockEntities = false`) |
 | ULTRA | `ultra` | **a sombra dos BEs** (os veículos, a cancela, os fios, os aviões: a Q43), as luzes coloridas, a sombra de 4096 |
 
 - **Em todos:** a luz da mão (`HANDHELD_LIGHTING`, pelo `heldBlockLightValue`; no Photon vinha desligada); a fase da lua não muda o escuro
@@ -305,7 +305,7 @@ medida da seção 7.5):
 ### 7.3 A Atmosfera debaixo do shader
 
 **O problema (FATO, lido no jar do Iris 1.7.6):** o Iris só passa o `fogStart`, o `fogEnd` e o `fogColor` aos programas `gbuffers` (o
-`FogUniforms.addFogUniforms` só os registra com o `FogMode.PER_VERTEX` ou `PER_FRAGMENT`); os composites e o final recebem o `FogMode.OFF`
+`FogUniforms.addFogUniforms` só os registra com o `FogMode.PER_VERTEX` ou o `FogMode.PER_FRAGMENT`); os composites e o final recebem o `FogMode.OFF`
 (o `CompositeRenderer`, o `FinalPassRenderer` e o `IrisRenderingPipeline`). E o Photon desenha a própria névoa: a da Atmosfera some (a
 G0.12 a G0.14).
 
@@ -313,12 +313,12 @@ G0.12 a G0.14).
 céu do jogo (o disco, o leque do pôr do sol, o horizonte do Iris) vira um triângulo de 12 × 3 pixels no canto de baixo à esquerda, e o
 fragmento grava o `fogStart`, o `fogEnd` e o `fogColor` nos pixels (0..4, 0) do `colortex15` (o buffer da profundidade do Distant
 Horizons, que está fora do pack pela Q45; com o Distant Horizons a sonda e a Atmosfera se desligam). O céu do jogo se desenha com a
-neblina `FOG_SKY`: o fim e a cor são os mesmos do terreno (o `NeblinaMixin` muda os dois modos; o começo do céu ao ar livre é 0, o do
+neblina `FogMode.FOG_SKY`: o fim e a cor são os mesmos do terreno (o `NeblinaMixin` muda os dois modos; o começo do céu ao ar livre é 0, o do
 terreno 5% do fim; debaixo de teto, os dois começam no céu aberto mais perto). **As estrelas não contam:** o jogo as desenha com o
-`FogRenderer.setupNoFog()` (o começo em `Float.MAX_VALUE`); na 1ª rodada, o desenho delas apagava a neblina da madrugada.
+`FogRenderer.setupNoFog` (o começo em `Float.MAX_VALUE`); na 1ª rodada, o desenho delas apagava a neblina da madrugada.
 
 **A neblina por cima** (`program/c14_color_grading`, depois do tom, na tela): o vértice lê a sonda uma vez por quadro; o fragmento faz
-a conta do `fog.glsl` do jogo (o `linear_fog` com o `smoothstep`, a distância cilíndrica do `FogShape.CYLINDER`), mistura em sRGB até a
+a conta do `fog.glsl` do jogo (a função linear_fog com o `smoothstep`, a distância cilíndrica do `FogShape.CYLINDER`), mistura em sRGB até a
 cor da neblina, como o jogo. Só quando o fim fica bem antes do alcance (a força sobe de 0 a 1 entre 95% e 80% do `far`: o jogo sem efeito
 fecha a neblina no alcance) e fora da água e da lava. **A profundidade sem os translúcidos** (`depthtex1`): com o `depthtex0`, cada
 partícula da tempestade virava um buraco para o céu limpo atrás dela (a 1ª rodada); com o `depthtex1`, a partícula perto some na
@@ -330,13 +330,13 @@ nuvens. O shader lê a força (0 a 1) no **mapa de luz do jogo** (`customTexture
 `LightTexture.updateLightTexture` do 1.20.1, e a razão vermelho/azul antes da curva do brilho é `0,65 f + 0,35`, o `getSkyDarken` de
 verdade (o clarão do raio some na razão). A conta do jogo dá o esperado sem o efeito (a hora pelo `sunAngle`, a chuva e a trovoada); a
 diferença é o céu fechado (a zona morta cresce à noite, onde o 8 bits do texel erra mais). Com ele: os pixels do céu vão 85% para o céu
-do jogo (o `skyColor` no alto, a cor da neblina perto do horizonte, como o disco do céu a 16 blocos com a neblina `FOG_SKY`), e o mundo
+do jogo (o `skyColor` no alto, a cor da neblina perto do horizonte, como o disco do céu a 16 blocos com a neblina `FogMode.FOG_SKY`), e o mundo
 escurece pela mesma conta do mapa de luz (o dia mais escuro).
 
 ### 7.4 A noite
 
 **O alvo** (o Mínimo: o Sodium sem shader; a rua da avenida à meia-noite, sem tempestade, sem a visão noturna; a luma de 0 a 255, a
-régua da G0; 1.920 × 1.200; o roteiro `alpha-g1-fotos`, o mundo `medida_alpha_g1_1`, a semente 20261003, 21/11/2026 01:22):
+régua da G0; 1.920 × 1.200; o roteiro `alpha-g1-fotos`, o mundo medida_alpha_g1_1, a semente 20261003, 21/11/2026 01:22):
 
 | o brilho | a imagem inteira | a rua (a metade de baixo) | o céu e os prédios (a de cima) | o céu sozinho (a câmera para cima) |
 |---|---|---|---|---|
@@ -360,13 +360,14 @@ A medida (o mesmo roteiro e o mesmo mundo; a diferença contra o Mínimo na imag
 | ALTO (0,90; 0,20), o FPS das 12:58 | 22,51 (+3,4%); 27,40 (+2,0%) | 32,75 (+3,2%); 40,55 (+2,6%) | — |
 | ULTRA (0,90; 0,20), o FPS das 13:10 | ⚠ na janela de 854 × 498: +7,5%; +7,6% | +7,3%; +8,0% | — |
 
-A noite do BAIXO se repetiu idêntica no roteiro do FPS (o mundo `teste_alpha_g1`, depois da cena com a tempestade): 21,40 e 26,51; 31,06
+A noite do BAIXO se repetiu idêntica no roteiro do FPS (o mundo teste_alpha_g1, depois da cena com a tempestade): 21,40 e 26,51; 31,06
 e 39,30. A 1ª rodada do Mínimo saiu em 1.920 × 1.080 (a tela trocou sozinha naquela hora); foi refeita em 1.920 × 1.200.
 
 **A noite final (a parte 2, 21/11/2026, das 16:47 às 17:05; o roteiro `alpha-g1-noite` e o `alpha-g1-fotos` no ULTRA, o mundo
-`medida_alpha_g1_1`):** o Mínimo medido de novo às 16:47 (1.920 × 1.200: 21,47 e 26,85 no 0,5; 31,40 e 39,53 no 1,0; contra a parte 1,
-−1,4% e 0,0% na imagem inteira e na rua: o céu do Mínimo varia com as nuvens do jogo); os perfis na janela de 1.920 × 1.175 (o 2º monitor,
-a seção 7.5; a mesma conta da imagem, 25 linhas a menos). O BAIXO novo (o mínimo do Photon, sem a sombra) clareava a noite com os valores
+medida_alpha_g1_1):** o Mínimo medido de novo às 16:47 (1.920 × 1.200: 21,47 e 26,85 no 0,5; 31,40 e 39,53 no 1,0; contra a parte 1,
+−1,4% e 0,0% na imagem inteira e na rua: o céu do Mínimo varia com as nuvens do jogo); os perfis na janela de 1.920 × 1.175 (a janela do
+tamanho da tela, a seção 7.5; a mesma conta da imagem, 25 linhas a menos). O BAIXO novo (o mínimo do Photon, sem a sombra) clareava a
+noite com os valores
 de antes (o FPS das 15:2x, 0,90 e 0,25: a imagem inteira +7,8%, a rua +3,8%; sem as nuvens, o alto da imagem +13%), e o MEDIO e o ALTO
 ficavam de +2% a +5% (na régua da G3, perto dos 8%: o parágrafo das duas réguas, abaixo):
 
@@ -434,24 +435,26 @@ a placa no quadro no livre):
   vale. A memória livre ficou baixa em todas as rodadas (a mediana de 1,2 a 2,4 GB de 22,7; o ALTO a mais baixa).
 
 **⚑ A 1ª rodada das variantes do BAIXO NÃO mediu o shader** (21/11/2026, das 12:02 às 12:38; a trava de coerência: o que se leu na fila
-era "sem a sombra, 59,9 livre e 50,4 no jogador"). Com `SHADOW=false`, o `deferred4` não compilava (a seção 7.1) e o Iris desligou o
+era "sem a sombra, 59,9 livre e 50,4 no jogador"). Com a sombra desligada (`!SHADOW`), o `deferred4` não compilava (a seção 7.1) e o Iris desligou o
 pacote nas 5 rodadas sem a sombra e no FPS completo do "BAIXO escolhido": o `latest.log` de cada uma tem "Failed to create shader
 rendering pipeline, disabling shaders!". As marcas: o livre preso em 60 com a placa a 33-66% do quadro, e a noite do "BAIXO" a +0,2% do
 Mínimo (a mesma imagem sem shader). Só a base (42,2 livre e 24,0 no jogador, 12:05) valeu. O `g1_escolhe.py` não lia o log; o
 `g1_escolhe2.py` lê (a seção 7.7), e a parte 2 refez as variantes com o conserto.
 
 **As variantes da parte 2** (21/11/2026, das 14:47 às 15:16, a máquina sozinha, o shader em uso em todas: "Using shaderpack" no log e
-nenhuma falha do pipeline). ⚠ **A tela:** às ~13:09 um 2º monitor foi ligado (o DISPLAY2, 1.920 × 1.080 com a escala de 125%); com ele, a
-tela cheia não pegou às 14:34 (o jogo abriu em 854 × 480 e o lote parou na 1ª rodada), e a parte 2 mediu na janela do tamanho da tela
-(o `overrideWidth:1920`, `overrideHeight:1200` do `options.txt`, o mesmo da G3: 1.920 × 1.175), com a base medida de novo nela. Uma rodada
-(a sombra curta sem as nuvens) saiu na tela cheia sozinha, sem mudança no `options.txt`. A avenida ao meio-dia, 30 s livre e 30 s como o
-jogador; a ordem é a do que menos corta (o `g1_p2_fps.sh`: a 8 chunks, o degrau Baixo da G3, até a 1ª que passasse):
+nenhuma falha do pipeline). ⚠ **A tela:** com o 2º monitor ligado (o DISPLAY2, 1.920 × 1.080 com a escala de 125%, visto às 14:40) e a
+sessão sem log, a tela cheia não pegou às 14:34 (o jogo abriu em 854 × 480 e o lote parou na 1ª rodada); às 14:56 uma rodada com o
+monitor ligado (a sombra curta sem as nuvens) saiu na tela cheia, sem mudança no `options.txt`; a causa não se separou (a lição
+[[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]]). Às 13:09 o ULTRA já tinha saído da tela cheia (a causa também não ficou em
+log). A parte 2 mediu na janela do tamanho da tela (o `overrideWidth:1920`, `overrideHeight:1200` do `options.txt`, o mesmo da G3:
+1.920 × 1.175), com a base medida de novo nela. A avenida ao meio-dia, 30 s livre e 30 s como o jogador; a ordem é a do que menos corta
+(o `g1_p2_fps.sh`: a 8 chunks, o degrau Baixo da G3, até a 1ª que passasse):
 
 | o BAIXO na avenida | a tela | os chunks desenhados | livre (a placa no quadro) | jogador |
 |---|---|---|---|---|
 | a base, **12 chunks** | janela | 410 | 34,7 (96%, ~27,5 ms) | 21,7 |
-| a base, 12 chunks, a tela cheia (12:05, sem o 2º monitor) | cheia | 405 | 42,2 (96%, ~22,5 ms) | 24,0 |
-| a sombra curta (`shadowDistance=64`), 8 chunks | janela | 182 | 43,7 (96%, ~22,0 ms) | 22,1 |
+| a base, 12 chunks, a tela cheia (12:05) | cheia | 405 | 42,2 (96%, ~22,5 ms) | 24,0 |
+| a sombra curta (o `shadowDistance` em 64), 8 chunks | janela | 182 | 43,7 (96%, ~22,0 ms) | 22,1 |
 | a sombra curta, sem as nuvens volumétricas | **cheia** | 177 | 48,9 (92%, ~18,4 ms) | 28,4 |
 | sem a sombra | janela | 182 | 50,9 (97%, ~18,9 ms) | 31,3 |
 | sem a sombra, sem as nuvens | janela | 182 | 57,4 (91%, ~16,1 ms) | 34,8 |
@@ -464,11 +467,12 @@ jogador; a ordem é a do que menos corta (o `g1_p2_fps.sh`: a 8 chunks, o degrau
   bloom 13,5; sem o FXAA e o CAS 11,7. A sombra inteira a 8 chunks não foi medida nesta rodada (o Baixo da G3, de manhã, 46,6 livre na
   mesma janela, num mundo já aberto; aqui cada rodada cria o mundo de novo). No mínimo do Photon, a placa já não enche o quadro (82%): o
   resto é o processador.
-- **A janela e o 2º monitor custam** ~18% na 680M: a mesma base, 34,7 na janela com os dois monitores contra 42,2 na tela cheia sem o
-  2º (12:05). Na tela do jogador sem o 2º monitor, o mínimo do Photon a 8 chunks iria a ~80 livre pela mesma razão (CONTA, não medida).
+- **A base ficou ~18% abaixo da tela cheia:** 42,2 na tela cheia às 12:05 e 34,7 na janela às 14:51, com o 2º monitor ligado. É uma
+  medida de cada, com a janela, o monitor e a hora mudando juntos: a causa não se separou. Se os ~18% valerem também para o mínimo do
+  Photon, ele iria a ~80 livre a 8 chunks na tela cheia (CONTA, não medida).
 
-**O BAIXO da parte 2 (o mínimo do Photon) nas 3 cenas** (o `alpha-g1-fps`, 12 chunks, 21/11/2026 15:16 a 15:27, a janela de 1.920 × 1.175
-com o 2º monitor; o shader em uso, nenhuma falha no log):
+**O BAIXO da parte 2 (o mínimo do Photon) nas 3 cenas** (o `alpha-g1-fps`, 12 chunks, 21/11/2026 15:16 a 15:27, a janela de 1.920 × 1.175,
+o 2º monitor ligado; o shader em uso, nenhuma falha no log):
 
 | a cena | o modo | o BAIXO da parte 2 | o BAIXO de partida (tela cheia, 03:0x) |
 |---|---|---|---|
@@ -505,11 +509,11 @@ com o 2º monitor; o shader em uso, nenhuma falha no log):
 ### 7.7 Como medir de novo
 
 - O lote da G1 fica fora do Git, em `C:\Users\pedro\.devilsden-build-alpha-g1\` (o molde do da G0): o `g1_lote.sh <worktree> <pasta de
-  build> <fotos|fps> <config...>` (as configs: `minimo`, `BAIXO`, `MEDIO`, `ALTO`, `ULTRA`; o `G1_EXTRA="CHAVE=valor"` por cima do
+  build> <fotos|fps> <config...>` (as configs: `minimo`, `BAIXO`, `MEDIO`, `ALTO`, `ULTRA`; o G1_EXTRA com CHAVE=valor por cima do
   perfil), o `g1_perfil.py` (o `.txt` do Iris a partir do `profile.<NOME>`), o `g1_analise.py` (a noite, o FPS, as pranchas) e a vigia da
   G0 (o jogo com o Sodium só abre com o `-Dsodium.checks.issue2561=false`).
 - **O FPS só com a máquina sozinha:** `bash .../maquina_sozinha.sh G1 bash g1_lote.sh <worktree> <pasta> fps BAIXO MEDIO ALTO ULTRA`.
-- **As fotos:** `bash g1_lote.sh <worktree> <pasta> fotos minimo BAIXO MEDIO ALTO ULTRA` (o mundo `medida_alpha_g1_1`, apagado antes da
+- **As fotos:** `bash g1_lote.sh <worktree> <pasta> fotos minimo BAIXO MEDIO ALTO ULTRA` (o mundo medida_alpha_g1_1, apagado antes da
   1ª config). Conferir que todas saem na mesma tela (a 1ª rodada do Mínimo saiu em 1.920 × 1.080, as outras em 1.920 × 1.200: o lote
   agora escreve a tela de cada rodada).
 - **Nenhum erro de shader:** o Iris registra os erros de compilação no `latest.log`; os avisos "Unable to resolve shader pack option menu
@@ -519,8 +523,10 @@ com o 2º monitor; o shader em uso, nenhuma falha no log):
   "Failed to create shader rendering pipeline, disabling shaders!" e o jogo segue sem shader, com o FPS e a noite do Mínimo. Foi o que
   aconteceu com as variantes do BAIXO sem a sombra na 1ª rodada (a seção 7.5). O `g1_escolhe2.py` (fora do Git, ao lado do lote) só aceita
   a rodada com "Using shaderpack: DevilsDenShaders" no log, sem a falha do pipeline, e com as duas medidas na mesma tela (1.920 × 1.200
-  na tela cheia, ou a janela do tamanho da tela, 1.920 × 1.175, quando um 2º monitor impede a tela cheia); o lote da parte 2 para na 1ª
-  rodada que não vale. O resumo de cada medida (o `resumo.csv`) diz a largura, a altura e a tela cheia: comparar só rodadas da mesma tela.
+  na tela cheia, ou a janela do tamanho da tela, 1.920 × 1.175, quando a tela cheia não pega: com o 2º monitor ligado e a sessão sem
+  log, a tela cheia não pegou às 14:34; às 14:56 uma rodada com o monitor ligado saiu na tela cheia; a causa não se separou, a lição
+  [[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]]); o lote da parte 2 para na 1ª rodada que não vale. O resumo de cada
+  medida (o `resumo.csv`) diz a largura, a altura e a tela cheia: comparar só rodadas da mesma tela.
 - **A parte 2** (fora do Git, em `C:\Users\pedro\.devilsden-build-alpha-g1\`): o `g1_p2.sh` roda o `g1_p2_fps.sh` dentro da máquina
   sozinha (as variantes do BAIXO a 8 e a 12 chunks, da que menos corta à que mais corta, até a 1ª que passa; o FPS completo da escolhida)
   e depois o `g1_p2_noite.sh` em rodadas comuns (a noite de cada perfil e as fotos do ULTRA); o `g1_chao.py` lê a noite de uma rodada
@@ -534,8 +540,9 @@ com o 2º monitor; o shader em uso, nenhuma falha no log):
   fica assim (o Baixo é o shader mais leve, abaixo dos 60 na cidade, e o Mínimo, sem shader, é o degrau de quem quer 60); (b) o MakeUp
   Ultra Fast (LGPL-3.0) no Baixo, com o download pelo sim do dono e a neblina e a noite refeitas nele; (c) o Baixo sem shader, só o
   Sodium e as opções do jogo. O plano B não foi baixado (nenhum download nesta frente).
-- **A medir de novo na tela cheia, sem o 2º monitor** (quando a tela do dono estiver só a do notebook): o BAIXO novo nas 3 cenas e a 8
-  chunks (a parte 2 mediu na janela com o 2º monitor ligado, ~18% mais pesado), com o `g1_p2_fps.sh` ou o lote da G3.
+- **A medir de novo na TELA CHEIA** (só a tela do notebook, se der): o BAIXO novo nas 3 cenas e a 8 chunks. A parte 2 mediu na janela,
+  com o 2º monitor ligado, e a base ficou ~18% abaixo da tela cheia das 12:05 (a causa não se separou). O `g1_p2_fps.sh` ou o lote da G3;
+  conferir no `resumo.csv` de cada medida que a tela cheia pegou.
 - **A cor do Devils Den** (os céus de poeira dos biomas, que o Photon troca pelo azul): a G2. **O `.txt` do perfil e a entrega no
   `preLaunch`:** a G3. **As camadas de cima dos veículos com o Iris** (a G0.16): o Carros.
 - **As partículas da tempestade** somem na neblina do fundo (o `depthtex1`); no jogo quase somem também.
