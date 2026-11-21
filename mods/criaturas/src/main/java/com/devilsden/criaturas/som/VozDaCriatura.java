@@ -127,6 +127,20 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 		return (float) Math.min(1.0, alvo(distancia) / linear);
 	}
 
+	// ---------------------------------------------------------------- (o esqueleto do conserto da revisão: o comportamento de antes)
+
+	/** O alcance dos sons do abrigo no mundo (o do evento do jogo com o volume ≤ 1). */
+	public static final double ALCANCE_NO_MUNDO = 16.0;
+
+	/** Quem está a esta distância ouve o som do abrigo dela? (ANTES: todos a menos de 16 blocos) */
+	public static boolean ouveNoMundo(boolean silenciosa, double distancia) {
+		return distancia < ALCANCE_NO_MUNDO;
+	}
+
+	/** O Sound Physics Remastered está no jogo? (ANTES: guardado e não usado) */
+	public static void usarSoundPhysics(boolean ligado, double fator) {
+	}
+
 	/** O ganho de cada som em relação à voz (PROPOSTA). */
 	public static float ganho(Som som) {
 		return switch (som) {
