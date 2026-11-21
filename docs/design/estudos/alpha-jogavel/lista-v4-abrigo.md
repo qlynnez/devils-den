@@ -89,7 +89,7 @@ Os casos de borda (o que não se marca não se rói: o erro a favor do jogador):
 | V4F-03 | o túnel de 1 de altura | a caixa dela (1,25) não cabe: ela se enterra e sai ao lado do jogador (o mesmo cavar) | GameTest `oTunelDeUmDeAltura` |
 | V4F-04 | as flechas do alto | ferida por flecha do alvo que ela não alcança: se enterra e sai do outro lado do alvo | GameTest `asFlechasDoAlto` |
 | V4F-05 | a queda, o sufocar, o cacto | imune (a V0) | `GameTestsV0.asImunidades` |
-| V4F-06 | a saída de emergência | presa por mais de 2 s (40 tiques) com o caminho andando e sem chegar 0,5 bloco mais perto do alvo: se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (D-02; 21/11/2026: antes, do lugar de verdade), fora da vista dele; o tempo presa fica medido para a V5 | GameTest `aSaidaDeEmergencia` |
+| V4F-06 | a saída de emergência | presa por mais de 2 s (40 tiques) com o caminho andando e sem chegar 0,5 bloco mais perto do alvo: se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (D-02; 21/11/2026: antes, do lugar de verdade), fora da TELA dele (o cone de 80° do `LugarDeNascer.naTela`, o mesmo da V5 e da V4-p1; 21/11/2026, o pedido do integrador: os 60° da `Visao.viu` caíam dentro da tela com o FOV de 90 a 110 ou numa 21:9); o tempo presa fica medido para a V5 | GameTests `aSaidaDeEmergencia` e `oForaDaVistaDaSaidaEOForaDaTela` (a ~70° do olhar conta como visto; a ~84°, não) |
 | V4F-07 | a emboscada no teto | PARTE 2 (declarada no pedido): presa sob um bloco, sem gravidade, cai quando o jogador passa embaixo | — |
 
 O cavar, as flechas e a saída usam o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1, no ramo desde o merge do `ccf842f4`),
