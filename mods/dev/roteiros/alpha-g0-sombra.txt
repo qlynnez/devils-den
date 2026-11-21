@@ -1,0 +1,40 @@
+# A G0 da Alpha (20/11/2026): A PROVA DA GUARDA COM A SOMBRA (a lista-g0.md, a G0.2). Só com o Iris e o Photon cru b7a37418 com a sombra
+# dos BEs ligada (o shaderpacks/photon-b7a37418.zip.txt com BLOCK_ENTITY_SHADOWS=true; o Photon só a liga no perfil ULTRA). Roda duas
+# vezes, no mesmo mundo novo e com os mesmos passos: ANTES do conserto (o worktree congelado sem ele) e DEPOIS (o ramo da G0). Antes, a
+# sombra do Iris desenha a cancela, os fios e o avião primeiro, a guarda os marca, e a passada principal os recusa: na imagem, só as
+# sombras. Depois, os três na imagem e na sombra. Às 9h (o relógio 3000): o sol mais baixo, as sombras compridas no chão.
+limite 40
+mundo teste_alpha_g0_sombra 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set 3000
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# a cancela da passagem de nível: de lado e de longe na diagonal
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ferrovia ir passagem 0 lado 10 3
+sincronizar 4000
+esperar 400
+foto g0s_cancela
+comando dd ferrovia ir passagem 0 diagonal 16 7
+sincronizar 4000
+esperar 300
+foto g0s_cancela_longe
+# os fios do poste de metal
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd energia ir poste 100 lado 16 4
+sincronizar 4000
+esperar 400
+foto g0s_fios
+# um avião na posição
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 400
+foto g0s_aviao
+sair
