@@ -37,6 +37,8 @@ public final class FontesDeCalor {
 	private int varreduras;
 	private long nanosDeVarrer;
 	private int varredurasDoDestino;
+	/** Os destinos varridos desde a última varredura (os cubos deles estão na lista até ela se refazer). */
+	private final List<BlockPos> destinosVarridos = new ArrayList<>();
 
 	/** As fogueiras acesas da última varredura (não mexa na lista). */
 	public List<BlockPos> fogueiras() {
@@ -75,12 +77,42 @@ public final class FontesDeCalor {
 		this.centroDela = dela.immutable();
 		this.centroDoAlvo = alvo == null ? null : alvo.immutable();
 		this.fogueiras.clear();
+		this.destinosVarridos.clear();
 		varrer(level, dela, this.fogueiras);
 		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
 			varrer(level, alvo, this.fogueiras);
 		}
 		this.varreduras++;
 		this.nanosDeVarrer += System.nanoTime() - t0;
+	}
+
+	/**
+	 * O DESTINO de uma busca longe dela e do alvo (a pista da PROCURA, o recuo, o rondar; a 2ª onda da revisão independente, 21/11/2026, a
+	 * regressão do centro único): a lista ganha também as fogueiras acesas do cubo do destino, sem mudar o centro nem o relógio (a lista se
+	 * refaz pelo tempo, como antes, e os cubos dos destinos saem com ela; a busca seguinte os pede de novo). Nada a fazer se o cubo dela, o do
+	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio (a fogueira que fecha o caminho perto dele).
+	 */
+	public void incluirDestino(ServerLevel level, @Nullable BlockPos destino) {
+		if (destino == null || cobre(this.centroDela, destino) || cobre(this.centroDoAlvo, destino)) {
+			return;
+		}
+		for (BlockPos d : this.destinosVarridos) {
+			if (cobre(d, destino)) {
+				return;
+			}
+		}
+		varrer(level, destino, this.fogueiras);
+		this.destinosVarridos.add(destino.immutable());
+		this.varredurasDoDestino++;
+	}
+
+	/** O cubo de {@code centro} cobre as fogueiras que fecham o caminho perto de {@code p} (a ≤ o maior raio dele)? */
+	static boolean cobre(@Nullable BlockPos centro, BlockPos p) {
+		if (centro == null) {
+			return false;
+		}
+		int d = Math.max(Math.abs(p.getX() - centro.getX()), Math.max(Math.abs(p.getY() - centro.getY()), Math.abs(p.getZ() - centro.getZ())));
+		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX;
 	}
 
 	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */

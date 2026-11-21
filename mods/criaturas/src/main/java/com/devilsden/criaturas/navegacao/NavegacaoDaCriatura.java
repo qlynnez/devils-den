@@ -96,7 +96,10 @@ public final class NavegacaoDaCriatura {
 	@Nullable
 	static Path medir(Mob mob, AvaliadorDaCriatura avaliador, Set<BlockPos> alvos, Supplier<Path> busca) {
 		if (mob.level() instanceof ServerLevel level && !alvos.isEmpty()) {
-			avaliador.fontes().atualizar(level, mob.blockPosition(), centroDoAlvo(mob, alvos.iterator().next()));
+			BlockPos destino = alvos.iterator().next();
+			avaliador.fontes().atualizar(level, mob.blockPosition(), centroDoAlvo(mob, destino));
+			// o destino longe dela e do alvo: as fogueiras do cubo dele também, sem mudar o centro nem o relógio (a 2ª onda, 21/11/2026)
+			avaliador.fontes().incluirDestino(level, destino);
 		}
 		int antes = avaliador.buscasFeitas();
 		long t0 = System.nanoTime();
