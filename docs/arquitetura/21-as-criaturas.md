@@ -901,10 +901,11 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
+| o som da silenciosa no abrigo (a V6, desde a 3ª onda da revisão) | `som/TocadorDoAbrigo`, `som/QuebraCalada`; o mixin `mixin/QuebraCaladaMixin` (o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent`: só desvia o 2001 dentro da zona da silenciosa; o doc 23, V6.1 e V6.4) | V-som |
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (32 testes desde 21/11/2026: 28 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -989,7 +990,10 @@ junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma fa
 novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. A luz presa na BASE
 também não o deixa de pé (a 2ª decisão, 21/11/2026): no pilar que afunda (`RoerOAbrigo.doPilar`: a célula debaixo de onde ela acha que ele
 está, com a coluna posta em cima), a base que segura a luz se rói, inclusive no planejador, e a luz fica no mesmo lugar, presa no bloco que
-desce para a altura da base; sem apoio ali, desce junto. Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
+desce para a altura da base; sem apoio ali, desce junto. O pendurado preso na base (a moldura, o quadro, o nó da guia) fica preso no
+bloco que desce, se ele o segura (o vaso de flor, por exemplo, não segura a moldura; o nó só fica se o que desce é outra cerca), com a
+comum e com a silenciosa; senão, cai como no jogo (com a silenciosa, na hora, depois de a coluna descer). A zona calada da base não o
+procura antes de a coluna descer (a 4ª onda da revisão, 21/11/2026; a 5ª, a condição; o doc 23, V6.4). Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
 de bloco descem com a luz (a fogueira acesa no topo desce acesa, com a mesma lenha). O pilar com a luz não fica de pé (sem zona segura
 eterna), e ela não apaga nada.
 
@@ -1395,6 +1399,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   a 12 s (a V5-09) e a caçada de ensino nos 15 a 25 s (a V5-08); a volta da ausente, a pista, o Medo segurado e os intervalos também
   andam. O plano não muda: o que já passou não se repete, e o que ainda vem chega na hora dele. (Refazer a mente pelo plano, como antes da
   V5-AA-18, tocaria de novo os sinais e os vultos já tocados.)
+  ⚑ A 3ª reverificação (21/11/2026): a volta para o crepúsculo (12.600 a 12.999, ainda a noite aberta) não põe criatura antes das
+  13.000: o aviso, o nascer e a volta da ausente esperam as caçadas (o `progredir`). O aviso que ainda cabe nos 12 s nasce às 13.000; o
+  que não cabe, e o nascer que não achou lugar, ganham às 13.000 o reaviso curto (5 s) e nascem depois dele. O `nascerForaDaJanela`
+  conta todo nascer antes das 13.000. A busca de lugar que já rodava na hora da volta também espera: a cada tique, o diretor pergunta à
+  mente (o `daBusca`), e a busca segue só se a vaga ainda espera o nascer e o relógio está nas caçadas; antes das 13.000 ela espera, e
+  sai se a vaga virou ausente (nada põe a criatura numa vaga ausente). O `/dd criatura encenar caca` no crepúsculo diz a hora de
+  verdade (às 13.000, ou o reaviso das 13.000 e o nascer às 13.100), pelo `MenteDaNoite.nascerDoForcado`. ⚑ A 4ª reverificação
+  (21/11/2026): a busca também sai depois das 22.500 (na madrugada nada nasce; a vaga desiste no fim do prazo dela); na volta para
+  o crepúsculo, a busca do vulto que rodava sai (o vulto já passou e não se repete); e de 22.382 em diante, quando o fim do aviso pode
+  cair depois das 22.500 (o passo é a cada segundo), o encenar não começa o aviso e diz que é tarde.
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1450,6 +1464,14 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - A mente nunca enterra nem recolhe uma caçadora antes das 23.000: só o amanhecer, o relógio fora da faixa, a regra desligada, o Pacífico e
   a graça. A que some do mundo (o chunk descarregou, a saída de emergência da V4) volta depois de 10 a 30 s × (1 + intensidade/100), com o
   aviso curto.
+  ⚑ A 3ª reverificação (21/11/2026): a volta do relógio que sai do fim da noite (o /time set night às 23.100, com a conta aberta)
+  devolve as vagas que o amanhecer (das 23.000) ou a desistência (depois das 22.500) encerrou, se o relógio cai antes desse limite e
+  fora da graça (o `MenteDaNoite.reabrirNaVolta`): a livre volta livre (a caçada do plano começa na hora dela), a que estava em uso
+  volta ausente, pelo reaviso curto depois dos 10 a 30 s, e a que ainda está no mundo, a meio de se enterrar, fica como estava. A de
+  ensino não volta. Os sinais, os vultos e as quedas que já passaram não voltam (a 6.3). Antes, a noite seguia ~8,7 min sem caçada.
+  ⚑ A 4ª reverificação (21/11/2026): o aviso que o `/dd criatura encenar` põe numa vaga encerrada apaga o fim guardado dela (o
+  `iniciarAviso`): a volta do relógio não a reabre com o papel novo (o encenar ensino na vaga da caçadora encerrada a fazia voltar
+  como a de ensino).
 - **A intensidade** (0 a 100): +2 por ponto de vida perdido, +10 ao vê-la a < 16 (1 a cada 10 s), +1/s em caçada, +15 no quase-golpe (1 a
   cada 5 s), −1,5/s sem criatura a < 32.
 - **A pista:** a caçadora na PROCURA (a V4 a põe lá) recebe, depois de 8 a 20 s × (1 + intensidade/100), a REGIÃO a 12 + 12 × intensidade/100
@@ -1586,9 +1608,9 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   acima).
 - **"A porta posta que range":** o sinal range qualquer porta perto (a gerada também); separar a posta pede a marca do posto da V4 (o pacote 2
   dela).
-- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado). O modo de medida do pacote 2
-  (`ModoDeMedida.morteVirtual`) ainda chama a graça em toda morte virtual de noite (a regra de 21/11/2026 é só quando ela o pega): é do
-  pacote 2.
+- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado). O modo de medida do pacote 2 segue
+  a regra desde 21/11/2026 (o `ecf3c62b` da V5-p2): a morte virtual e a cancelada passam pelo `MorteNaNoite.depois`, e a graça só vem quando
+  ela o pegou (a seção 8.2).
 - **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2: a
   seção 8.
 
@@ -1847,6 +1869,27 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   duas bases (o integrador o roda nas pranchas da autoauditoria). **O N14:** a javadoc do `AnimadorDaCriatura` conta o lado em toda ação e a
   amplitude do tremor; na vitrine, a ação toca do lado da criatura e o `:espelho` mostra o outro lado (antes, numa canhota, a de fase não
   tinha como tocar sem espelho).
+- **21/11/2026, a 3ª e a 4ª ondas** (as reverificações `wf_07a119d2-20a` sobre a junção 18 e `wf_51adc9e5-f10` sobre a 19; o ramo
+  `alpha-aa-v3c`, os commits `fafd9248` e o seguinte). O roteiro `alpha-aa-v3` cobre também **o de pé entre duas bases** (o passo 6, a
+  gravação `v3aa_rastejar_de_pe`: o de pé passou a espelhar nas canhotas na 2ª onda). **O que o JUnit garante e o que fica para o olho:** o
+  `asEmendasComABaseFicamDoMesmoLado` compara só a ROTAÇÃO dos ossos que a ação e o rastejar têm (0° nas 4 transições de fase; nas outras, a
+  canhota igual à destra); o IK das cadeias nas emendas (os braços a e b pelos alvos espelhados, os c pela trilha do b, as pernas pelos
+  alvos sem espelho) nenhum teste vê, e se julga na vitrine. O fim do bote fica a 46,2° do rastejar(0) nos dois lados (o broto_1; o do
+  aviso a 134,7°, o do recuo a 98,8°) e o de pé é outra pose: a mistura mostra esse giro, que é da própria ação. O roteiro manda o nome do
+  sair da terra ANTES de gravar (a troca seca da vitrine, o "entra" 0, fica de fora) e conta o tempo de cada passo como o executor roda (um
+  passo por tique; o 1º quadro no 3º tique do gravar); no passo 1, os 6 s pegam dois recomeços da vitrine (a queda de novo), que o jogo não
+  tem. As javadocs da `VITRINE` (o `:espelho` inverte o lado) e do `canhota` (as 16 ações) acertadas com o código.
+- **21/11/2026 17:10, a rodada da vitrine `alpha-aa-v3`** (o ramo `alpha-aa-v3c`, o roteiro de `8ac699a5`; na fila do cliente desde as
+  12:45): o mundo criado, 0 erros, as 16 ações lidas e 0 recusadas, as 6 gravações e a foto (o vídeo e a folha fora do Git:
+  `C:\Users\pedro\.devilsden-build-alpha-v3\run\saida\v3aa_*\`). **O olho**, nas pranchas `docs/design/estudos/alpha-jogavel/v3-emendas-fase.jpg`
+  e `v3-emendas-evento-de-pe.jpg` (os quadros seguidos, a 20/s, de cada troca; a destra 20261142 e as canhotas 20261141 e 20261140): as
+  canhotas caem no atordoado com os braços para o lado delas, espelhadas da destra; nas 7 emendas com a base (o fim do levantar, o fim do
+  sair da terra, o começo do enterrar, as duas pontas do bote e as do de pé), NENHUMA troca de lado e nenhum salto de um quadro: a pose passa
+  na mistura do JSON, do mesmo lado, e os braços longos da 20261141 varrem do plantado (o IK dos alvos espelhados) ao passo do rastejar em
+  4 a 5 quadros. As trocas curtas (o começo do enterrar, 0,12 s, e o do bote, 0,06 s) são rápidas nos DOIS lados: é o `"entra"` do JSON,
+  não o lado. A medida da mudança da silhueta quadro a quadro confirma: o maior pico de cada canhota cai dentro da própria mistura, espalhado
+  em 2 a 5 quadros, como o da destra. O que o olho não alcança: a ~10 blocos e a 854 × 480, as criaturas pretas são silhuetas de ~50 px;
+  o lado e o salto se leem, cada braço (a, b ou c) não. Para ver braço a braço, uma câmera a ~3 blocos de uma criatura por vez.
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).

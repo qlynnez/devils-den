@@ -1,6 +1,6 @@
 ---
 title: A Alpha jogável — o que o dono pediu (19/11/2026)
-atualizado: 19/11/2026
+atualizado: 21/11/2026
 cobre: o pedido do dono de 19/11/2026 para a Alpha jogável (os inimigos da noite, o fim dos baús com o loot nos móveis e nos veículos, o som, os gráficos com a qualidade configurável), a ambientação guardada para depois e o jeito de trabalhar (planejar, implementar já, sem se preocupar com a cota)
 ---
 
@@ -127,6 +127,8 @@ O planejamento da ambientação (a rota nova, o plano antigo e a semana dupla) f
 
 O plano executável (a frota de planejamento de 19/11/2026) e os relatórios ficam em `docs/design/estudos/alpha-jogavel/`. A porta
 é o `LEIA.md` dessa pasta. Tudo além das palavras do dono é **proposta do agente**.
+
+Como funciona o que a Alpha já fez (21/11/2026): as criaturas em [[../arquitetura/21-as-criaturas]], o loot em [[../arquitetura/22-o-loot]], o som em [[../arquitetura/23-o-som]] e os gráficos em [[../arquitetura/24-os-graficos]].
 
 - **19/11/2026, ~23:05:** o plano final está no main (`d2e2ae61`): 24 frentes em 3 anéis, na ordem do dono (1º as criaturas, 2º o
   loot, 3º o som, 4º os gráficos). O custo previsto vai de ~186 a ~430 pontos da semanal, ~275 no esperado. A frota de planejamento

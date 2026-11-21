@@ -128,8 +128,11 @@ public final class ExecutorRoteiro {
 			Path emExecucao = dir.resolve("roteiro.em_execucao.txt");
 			Files.move(arquivo, emExecucao, StandardCopyOption.REPLACE_EXISTING);
 			Files.createDirectories(dir.resolve("saida"));
-			// Sem isto o roteiro trava: a tela de acessibilidade da 1ª vez, e a pausa automática quando
-			// a janela perde o foco (o dono pode estar usando outra janela; o mundo pararia junto).
+			// A pausa automática quando a janela perde o foco: sem o false, o mundo de um jogador para (o dono pode estar usando outra
+			// janela) e o roteiro trava. O false do onboardAccessibility chega tarde para a 1ª tela: o construtor do jogo já a escolheu,
+			// e o CLIENT_STARTED dispara depois, no run. Numa pasta nova, o que evita a tela de acessibilidade é a linha
+			// onboardAccessibility:false no options.txt antes de abrir; com ela à vista, o roteiro cria o mundo do mesmo jeito (a lição
+			// a-tela-de-acessibilidade-vem-antes-do-titulo e o doc 05, "Tela de acessibilidade e pausa automática").
 			mc.options.onboardAccessibility = false;
 			mc.options.pauseOnLostFocus = false;
 			atual = new ExecutorRoteiro(passos, dir, emExecucao);

@@ -51,10 +51,10 @@ public class GameTestsL3 implements FabricGameTest {
 		return BuiltInRegistries.BLOCK.get(new ResourceLocation(DevilsDenRuinas.MOD_ID, id));
 	}
 
-	/** O chão de pedra sob o canto (0..4, 0, 0..4) do teste: a coluna do contêiner conta de cima do chão. */
+	/** O chão de pedra em y = 0 no teste inteiro (0..7, 0, 0..7): o contêiner de 6, de z = 1 a z = 6, fica todo em cima dele. */
 	private static void chao(GameTestHelper t) {
-		for (int x = 0; x < 5; x++) {
-			for (int z = 0; z < 5; z++) {
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
 				t.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
 			}
 		}
@@ -260,8 +260,8 @@ public class GameTestsL3 implements FabricGameTest {
 	// O achado 0 (confirmado pelo cético): no bloco de vários (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a
 	// chave do grupo cai fora do lugar que o gancho de colocação marcou; o revirar agora confere e marca o grupo inteiro. Os testes da banca,
 	// da caçamba e do guichê vão pelo caminho do item: o clique com o item na mão (o UseBlockCallback inteiro: o gancho da L0 e o clique da
-	// L3) e o BlockItem.place. Os da porta do contêiner (a quebrada, as pilhas, as lado a lado e a atravessada; a 3ª onda: a porta pela
-	// geometria do PortaDoConteiner) montam o contêiner pelo setBlock e clicam pelo alvo e pelo revirar, como o clique faz.
+	// L3) e o BlockItem.place. Os da porta do contêiner (a quebrada, as pilhas, as lado a lado e a atravessada; a 3ª onda e a 4ª: a porta
+	// pela votação do PortaDoConteiner) montam o contêiner pelo setBlock e clicam pelo alvo e pelo revirar, como o clique faz.
 
 	/** Põe o bloco pelo caminho do item, contra a face 'face' do bloco em 'contraRel'; devolve o lugar posto (absoluto). */
 	private static BlockPos porPelaMao(GameTestHelper t, Player jogador, Block bloco, BlockPos contraRel, Direction face) {
@@ -375,8 +375,9 @@ public class GameTestsL3 implements FabricGameTest {
 
 	/**
 	 * A PILHA de 2 contêineres (o pátio): o de baixo com a porta ABERTA (18% por nível), o de cima FECHADA, e o bloco mais baixo da coluna
-	 * da esquerda quebrado (a paridade da coluna se desloca nela). Clicando nos 4 blocos da porta de cima, ela sorteia UMA vez (pela coluna
-	 * da direita, onde os pares estão certos) e abre; a coluna deslocada não rende sorteio a mais.
+	 * da esquerda quebrado. A porta sai da votação do próprio contêiner (o PortaDoConteiner: a fatia da porta, só com as portas fechadas, e a
+	 * do corpo, intacta), e o bloco quebrado não desloca nada: o 1º clique, em (1, 3), já sorteia UMA vez, com a chave (1, 3), e abre as 4;
+	 * os outros 3 cliques acham a porta já aberta.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez(GameTestHelper t) {
@@ -420,16 +421,22 @@ public class GameTestsL3 implements FabricGameTest {
 
 	// ---------------------------------------------------------------------------------------------- a 3ª onda (21/11/2026): a porta pela geometria
 	// O D16 e o D24: o grupo da porta saía da paridade no plano da porta, e o bloco de porta quebrado embaixo (ou ao lado) deslocava os pares:
-	// a porta INTEIRA ficava sem sorteio. Agora a porta sai das âncoras no corpo atrás dela (o PortaDoConteiner; o PortaDoConteinerTest, sem o
-	// jogo). E a atravessada (o caso do integrador): meia porta de um contêiner e meia do vizinho nunca sorteia.
+	// a porta INTEIRA ficava sem sorteio. Desde a 4ª onda, a porta sai da votação do próprio contêiner, a fatia da porta e as do corpo (o
+	// PortaDoConteiner; o PortaDoConteinerTest, sem o jogo). E a atravessada (o caso do integrador): meia porta de um contêiner e meia do
+	// vizinho nunca sorteia.
 
-	/** Um contêiner de porta ao norte: a porta 'parte' de x0 a x0+1 e de y0 a y0+1 em z = 1, o corpo (o lado) em z = 2, a cor 'cor'. */
+	/**
+	 * Um contêiner de 6 de porta ao norte, como o da geração: a porta 'parte' de x0 a x0+1 e de y0 a y0+1 em z = 1, o corpo (o lado) de
+	 * z = 2 a z = 6, a cor 'cor'.
+	 */
 	private static void conteiner(GameTestHelper t, int x0, int y0, String parte, String cor) {
 		BlockState base = com(com(com(bloco("conteiner").defaultBlockState(), "facing", "north"), "cor", cor), "parte", parte);
 		for (int x = x0; x <= x0 + 1; x++) {
 			for (int y = y0; y <= y0 + 1; y++) {
 				t.setBlock(new BlockPos(x, y, 1), base);
-				t.setBlock(new BlockPos(x, y, 2), com(base, "parte", "lado"));
+				for (int z = 2; z <= 6; z++) {
+					t.setBlock(new BlockPos(x, y, z), com(base, "parte", "lado"));
+				}
 			}
 		}
 	}
@@ -545,6 +552,228 @@ public class GameTestsL3 implements FabricGameTest {
 			t.assertTrue("porta".equals(RuinasQueGuardam.valor(t.getLevel().getBlockState(t.absolutePos(new BlockPos(3, y, 1))), "parte")),
 					"o resto de B abriu (a porta atravessada)");
 		}
+		t.succeed();
+	}
+
+	// ---------------------------------------------------------------------------------------------- a 4ª onda (21/11/2026): a votação
+	// Os cenários de borda da 3ª reverificação (o corpo do vizinho quebrado, os blocos postos encostados no corpo, o chão cavado debaixo
+	// dele), em que a porta intacta da 3ª onda morria ou sorteava atravessada; e o pedido do integrador, o pátio inteiro da mesma cor. Cada um
+	// é o caso do PortaDoConteinerTest no jogo: o Level, a marca do bloco posto (o gancho da L0) e o revirar.
+
+	/**
+	 * O item 0 (a) e o 101 (2): A (x 1-2) e B (x 3-4) lado a lado, da mesma cor; a coluna de FORA do corpo de A quebrada logo atrás da porta,
+	 * (1, 1, 2) e (1, 2, 2). Na 3ª onda, B (intacto) dava "já revirado" para sempre; agora B sorteia UMA vez e abre os 4 dele, e A também.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oCorpoDeForaDeAQuebradoNaoMataB(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.setBlock(new BlockPos(1, 1, 2), Blocks.AIR);
+		t.setBlock(new BlockPos(1, 2, 2), Blocks.AIR);
+		int b = sorteios(t, new int[][] {{3, 1}, {4, 1}, {3, 2}, {4, 2}});
+		t.assertTrue(b == 1, "B, intacto, sorteou " + b + " vezes (a 3ª onda: 0)");
+		abertas(t, 3, 1, true, "B");
+		int a = sorteios(t, new int[][] {{1, 1}, {2, 1}, {1, 2}, {2, 2}});
+		t.assertTrue(a == 1, "A sorteou " + a + " vezes");
+		abertas(t, 1, 1, true, "A");
+		t.succeed();
+	}
+
+	/** O item 0 (a'): o D16 de lado com o túnel de 1 × 2 na coluna x = 1 de A (a porta e a fatia do corpo): B, intacto, sorteia UMA vez. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oTunelNaColunaDeANaoMataB(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.assertTrue(sorteios(t, new int[][] {{1, 1}}) == 1, "a porta de A não sorteou");
+		for (int y = 1; y <= 2; y++) {
+			t.setBlock(new BlockPos(1, y, 1), Blocks.AIR);
+			t.setBlock(new BlockPos(1, y, 2), Blocks.AIR);
+		}
+		int n = sorteios(t, new int[][] {{3, 1}, {4, 1}, {3, 2}, {4, 2}});
+		t.assertTrue(n == 1, "B, intacto, sorteou " + n + " vezes (a 3ª onda: 0)");
+		abertas(t, 3, 1, true, "B");
+		t.succeed();
+	}
+
+	/** O jogador de teste virado para o sul: o bloco de contêiner que ele põe fica virado para o norte (o Conteiner), a frente de A e B. */
+	private static Player jogadorParaOSul(GameTestHelper t) {
+		Player jogador = t.makeMockPlayer();
+		jogador.setYRot(0.0F);
+		return jogador;
+	}
+
+	/**
+	 * O item 0 (b) e o item 3 (a): o jogador põe 2 blocos de contêiner encostados no corpo de A, sozinho, nas 2 alturas, pelo caminho do item
+	 * (o lado azul virado para o norte: a mesma classe de A, o pior caso). Na 3ª onda, A dava "já revirado" nos 4 blocos; agora sorteia UMA vez.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void doisBlocosPostosEncostadosNaoMatamAPorta(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		Player jogador = jogadorParaOSul(t);
+		Block conteiner = bloco("conteiner");
+		for (int y = 1; y <= 2; y++) {
+			BlockPos posto = porPelaMao(t, jogador, conteiner, new BlockPos(2, y, 2), Direction.EAST);
+			t.assertTrue(Vasculhar.jaVasculhado(t.getLevel(), posto), "o bloco posto em " + posto + " não nasceu marcado");
+			t.assertTrue(t.getLevel().getBlockState(posto).getValue(HorizontalDirectionalBlock.FACING) == Direction.NORTH, "o bloco posto em "
+					+ posto + " não ficou virado para o norte");
+		}
+		int n = sorteios(t, new int[][] {{1, 1}, {2, 1}, {1, 2}, {2, 2}});
+		t.assertTrue(n == 1, "A sorteou " + n + " vezes com os 2 blocos postos (a 3ª onda: 0)");
+		abertas(t, 1, 1, true, "A");
+		t.succeed();
+	}
+
+	/**
+	 * Os blocos postos NÃO VOTAM (a marca): A sozinho, e o jogador põe blocos de contêiner da mesma classe nas DUAS pontas de cada fatia do
+	 * corpo, nas 2 alturas (x = 0 e x = 3, z de 2 a 6: 20 blocos). Sem a marca, as 10 leituras do corpo votariam contra a porta de A (o trecho
+	 * de 4, deslocado de 1) e ela daria "já revirado"; com a marca, eles nem entram, e A sorteia UMA vez.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void osBlocosPostosNaoVotam(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		Player jogador = jogadorParaOSul(t);
+		Block conteiner = bloco("conteiner");
+		for (int z = 2; z <= 6; z++) {
+			for (int y = 1; y <= 2; y++) {
+				porPelaMao(t, jogador, conteiner, new BlockPos(1, y, z), Direction.WEST);
+				porPelaMao(t, jogador, conteiner, new BlockPos(2, y, z), Direction.EAST);
+			}
+		}
+		int n = sorteios(t, new int[][] {{2, 2}, {1, 1}, {2, 1}, {1, 2}});
+		t.assertTrue(n == 1, "A sorteou " + n + " vezes com os 20 blocos postos");
+		abertas(t, 1, 1, true, "A");
+		t.succeed();
+	}
+
+	/**
+	 * O item 3 (a): A e B lado a lado; a coluna de FORA do corpo de B quebrada logo atrás da porta, (4, 1, 2) e (4, 2, 2). A, intacto, sorteia
+	 * UMA vez (a 3ª onda: 0); B também.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oCorpoDeForaDeBQuebradoNaoMataA(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.setBlock(new BlockPos(4, 1, 2), Blocks.AIR);
+		t.setBlock(new BlockPos(4, 2, 2), Blocks.AIR);
+		int a = sorteios(t, new int[][] {{1, 1}, {2, 1}, {1, 2}, {2, 2}});
+		t.assertTrue(a == 1, "A, intacto, sorteou " + a + " vezes (a 3ª onda: 0)");
+		abertas(t, 1, 1, true, "A");
+		int b = sorteios(t, new int[][] {{3, 1}, {4, 1}, {3, 2}, {4, 2}});
+		t.assertTrue(b == 1, "B sorteou " + b + " vezes");
+		abertas(t, 3, 1, true, "B");
+		t.succeed();
+	}
+
+	/** Os 8 blocos de A (x 1-2) e B (x 3-4), lado a lado em y 1-2, a começar pelos 2 do meio de baixo, onde o atravessado {2-3} cairia. */
+	private static final int[][] A_E_B_PELO_MEIO = {{2, 1}, {3, 1}, {1, 1}, {4, 1}, {1, 2}, {2, 2}, {3, 2}, {4, 2}};
+
+	/**
+	 * O item 3 (b) e o 101 (1), a atravessada pelo corpo: A e B da mesma cor; as duas colunas de fora do corpo quebradas na MESMA altura,
+	 * (1, 1, 2) e (4, 1, 2). Na 3ª onda o 1º clique, em (2, 1), sorteava o quadrado {2-3}; agora cada porta sorteia UMA vez, pelo seu
+	 * quadrado, e nenhuma fica aberta pela metade.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void osDoisCorposDeForaNaMesmaAlturaNuncaAtravessam(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.setBlock(new BlockPos(1, 1, 2), Blocks.AIR);
+		t.setBlock(new BlockPos(4, 1, 2), Blocks.AIR);
+		int n = sorteios(t, A_E_B_PELO_MEIO);
+		t.assertTrue(n == 2, "as duas portas sortearam " + n + " vezes, e não 2 (a 3ª onda: o atravessado)");
+		abertas(t, 1, 1, true, "A");
+		abertas(t, 3, 1, true, "B");
+		t.succeed();
+	}
+
+	/** O mesmo, com dois blocos postos pelo jogador nas pontas da fileira do corpo, (0, 1, 2) e (5, 1, 2): cada porta sorteia UMA vez. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void osDoisPostosNasPontasNuncaAtravessam(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		Player jogador = jogadorParaOSul(t);
+		porPelaMao(t, jogador, bloco("conteiner"), new BlockPos(1, 1, 2), Direction.WEST);
+		porPelaMao(t, jogador, bloco("conteiner"), new BlockPos(4, 1, 2), Direction.EAST);
+		int n = sorteios(t, A_E_B_PELO_MEIO);
+		t.assertTrue(n == 2, "as duas portas sortearam " + n + " vezes, e não 2 (a 3ª onda: o atravessado)");
+		abertas(t, 1, 1, true, "A");
+		abertas(t, 3, 1, true, "B");
+		t.succeed();
+	}
+
+	/**
+	 * Os itens 1 (c), 4 e 5: o CHÃO cavado debaixo do corpo. O chão tem 2 de fundo (a pedra em y = 0 e y = 1) e os contêineres começam em
+	 * y = 2; o buraco é o (x, 1, 2), logo debaixo da 1ª fatia do corpo. O contêiner sozinho (x 1-2), com as 2 colunas cavadas, sorteia UMA vez
+	 * (a 3ª onda: 0, a base caía no buraco). A pilha de 2 da mesma cor (x 4-5), com a coluna x = 4 cavada e o 1º clique em (4, 3), sorteia 2
+	 * vezes, uma por porta (a 3ª onda: 1, o quadrado {y 3-4} atravessado).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oChaoCavadoDebaixoDoCorpoNaoMudaNada(GameTestHelper t) {
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
+				t.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+				t.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+			}
+		}
+		conteiner(t, 1, 2, "porta", "azul");
+		t.setBlock(new BlockPos(1, 1, 2), Blocks.AIR);
+		t.setBlock(new BlockPos(2, 1, 2), Blocks.AIR);
+		int sozinho = sorteios(t, new int[][] {{1, 2}, {2, 2}, {1, 3}, {2, 3}});
+		t.assertTrue(sozinho == 1, "o contêiner sozinho, com o chão cavado, sorteou " + sozinho + " vezes (a 3ª onda: 0)");
+		abertas(t, 1, 2, true, "o sozinho");
+		conteiner(t, 4, 2, "porta", "azul");
+		conteiner(t, 4, 4, "porta", "azul");
+		t.setBlock(new BlockPos(4, 1, 2), Blocks.AIR);
+		int pilha = sorteios(t, new int[][] {{4, 3}, {5, 3}, {4, 4}, {5, 4}, {4, 2}, {5, 2}, {4, 5}, {5, 5}});
+		t.assertTrue(pilha == 2, "a pilha, com o chão cavado, sorteou " + pilha + " vezes, e não 2 (a 3ª onda: 1, o atravessado)");
+		abertas(t, 4, 2, true, "a pilha, a de baixo");
+		abertas(t, 4, 4, true, "a pilha, a de cima");
+		t.succeed();
+	}
+
+	/**
+	 * A variante do item 5: a pilha de 2 da mesma cor com o corpo de baixo trocado por terra logo atrás da porta, (1, 1, 2) e (2, 1, 2). Com o
+	 * 1º clique em (1, 2), cada porta sorteia UMA vez (a 3ª onda: a base parava na terra, e o {y 2-3} atravessado sorteava).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPilhaComOCorpoDeBaixoTrocadoPorTerraNuncaAtravessa(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 1, 3, "porta", "azul");
+		t.setBlock(new BlockPos(1, 1, 2), Blocks.DIRT);
+		t.setBlock(new BlockPos(2, 1, 2), Blocks.DIRT);
+		int n = sorteios(t, new int[][] {{1, 2}, {2, 2}, {1, 3}, {2, 3}, {1, 1}, {2, 1}, {1, 4}, {2, 4}});
+		t.assertTrue(n == 2, "a pilha com a terra sorteou " + n + " vezes, e não 2 (a 3ª onda: 1, o atravessado)");
+		abertas(t, 1, 1, true, "a de baixo");
+		abertas(t, 1, 3, true, "a de cima");
+		t.succeed();
+	}
+
+	/**
+	 * O pedido do integrador (a 4ª onda): o PÁTIO inteiro, como a geração o faz, as 2 fileiras da mesma cor encostadas, em pilhas de 2, nada
+	 * quebrado (a votação não pode matar o caso comum). Os 16 blocos clicados a partir dos 4 do meio, onde as 4 portas se encostam: 4
+	 * sorteios, um por porta, e cada uma abre só os seus 4.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oPatioInteiroDaMesmaCorSorteiaUmaVezCadaPorta(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		conteiner(t, 1, 3, "porta", "azul");
+		conteiner(t, 3, 3, "porta", "azul");
+		int n = sorteios(t, new int[][] {{2, 2}, {3, 2}, {2, 3}, {3, 3}, {1, 1}, {4, 1}, {1, 4}, {4, 4}, {2, 1}, {3, 1}, {1, 2}, {4, 2}, {1, 3},
+				{4, 3}, {2, 4}, {3, 4}});
+		t.assertTrue(n == 4, "o pátio da mesma cor sorteou " + n + " vezes, e não 4 (uma por porta)");
+		abertas(t, 1, 1, true, "embaixo à esquerda");
+		abertas(t, 3, 1, true, "embaixo à direita");
+		abertas(t, 1, 3, true, "em cima à esquerda");
+		abertas(t, 3, 3, true, "em cima à direita");
 		t.succeed();
 	}
 

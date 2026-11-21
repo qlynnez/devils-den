@@ -6,7 +6,10 @@
 # nas outras, só que a canhota emenda IGUAL à destra. O fim do bote fica a 46,2° do rastejar(0) nos dois lados (o broto_1; o do aviso a
 # 134,7°, o do recuo a 98,8°), e o de pé é outra pose (a 61,6° no tronco_a): a mistura mostra esse giro, que é da própria ação e não do
 # lado. O JUnit compara só a rotação dos ossos das duas: o IK das cadeias (os braços a e b pelos alvos espelhados, os c pela trilha do b)
-# se julga aqui, no olho. Cada passo grava antes da vitrine recomeçar a ação (a volta: a duração + 0,75 s). A vitrine das sementes 20261140 a
+# se julga aqui, no olho. Os passos 2 a 6 gravam antes da vitrine recomeçar a ação (a volta: a duração + 0,75 s); no 1, os 6 s pegam
+# dois recomeços do atordoado (a 2,7 s e a 5,4 s do nome), em que a deitada volta ao começo (o rastejar(0)) em 0,08 s e cai de novo:
+# coisa da vitrine (a criatura sem IA fica na ESPREITA, e a ação presa à fase toca uma vez e para no fim), não do lado nem do tremor. Cada
+# passo manda o nome antes de gravar quando a troca da vitrine é seca (o "entra" 0 do sair da terra). A vitrine das sementes 20261140 a
 # 20261142: canhota, canhota e destra (as amplitudes do tremor 0,947, 0,960 e 1,168), vista de frente e do alto (o lado se lê na cabeça e
 # nos braços). Um mundo novo, a semente 20261003, à meia-noite, o chão plano aceso (o roteiro alpha-v3).
 limite 15
@@ -33,7 +36,8 @@ comando dd criatura vitrine 3 20261140
 comando gamemode spectator
 comando tp @s ~4.5 ~4.5 ~-1 0 32
 esperar 60
-# 1. o atordoado: as duas canhotas caem para um lado, a destra para o outro; o tremor de cada uma na amplitude dela
+# 1. o atordoado: as duas canhotas caem para um lado, a destra para o outro; o tremor de cada uma na amplitude dela. Os 6 s pegam dois
+#    recomeços da vitrine (a 2,7 s e a 5,4 s do nome: a queda de novo), que o jogo não tem
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:atordoado"'}
 esperar 2
 gravar 6 v3aa_atordoado 10
@@ -46,16 +50,19 @@ esperar 21
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
 esperar 80
 # 3. o EMERGINDO emendando na base: o sair da terra (2,46 s) e, logo depois do fim dele, o rastejar na esteira; as canhotas saem da terra
-#    espelhadas (as cadeias pelo IK dos alvos espelhados) e chegam ao rastejar do mesmo lado, sem a cabeça trocar de lado
-gravar 5 v3aa_sair_rastejar 20 fundo
-esperar 4
+#    espelhadas (as cadeias pelo IK dos alvos espelhados) e chegam ao rastejar do mesmo lado, sem a cabeça trocar de lado. O nome vai ANTES
+#    de gravar: o "entra" do sair da terra é 0, e a vitrine troca seco do rastejar para o começo dele (o quadril 22 px abaixo), o que o jogo
+#    não tem (o EMERGINDO sai do nada ou do fim do enterrar). Contando do nome (S): a gravação de S+9 a ~S+109; o sair da terra acaba em
+#    ~S+50; o rastejar sai em S+53, antes do recomeço da vitrine (~S+65: a volta de 64 tiques)
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:sair_da_terra"'}
-esperar 50
+esperar 4
+gravar 5 v3aa_sair_rastejar 20 fundo
+esperar 45
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
 esperar 50
 # 4. a base emendando no ENTERRANDO (e na SUMIDA): o rastejar na esteira e, logo depois, o enterrar (2 s), do mesmo lado. A volta da
-#    vitrine do enterrar é (2,0 + 0,75) s = 55 tiques: a gravação (60 tiques, o enterrar em T0+10) acaba em T0+60 e o passo 5 troca o
-#    nome em T0+60, antes do recomeço (T0+65)
+#    vitrine do enterrar é (2,0 + 0,75) s = 55 tiques. Contando do gravar (T): a gravação de T+3 a ~T+62; o enterrar sai em T+12 (o
+#    cliente o vê em ~T+13) e acaba em ~T+53; o passo 5 troca o nome em T+64, antes do recomeço (~T+67 a T+69)
 gravar 3 v3aa_rastejar_enterrar 20 fundo
 esperar 10
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:enterrar"'}

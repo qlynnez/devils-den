@@ -169,4 +169,27 @@ if (project.hasProperty('devilsden.som')) {
 	dependencies {
 		modLocalRuntime files(jarsDaS1)
 	}
+	// O PRESET DO ECO NO JOGO DE TESTE (o A-03 da AA-1a, 21/11/2026; feito pela V6): o jogador recebe o preset do pack pelo YOSBR (o
+	// pack/config/yosbr/config/: o arquivo só é copiado se ele ainda não o tem), e o jogo de teste não tem o YOSBR: sem isto, o Sound
+	// Physics da rodada escrevia os padrões dele, sem as 15 tags de material da S0 (a refletividade e a oclusão dos nossos blocos no
+	// padrão do mod, 0,5 e 1,0). Antes de o cliente abrir, o build faz o que o YOSBR faz no run/config/ da pasta de build: copia o arquivo
+	// que falta e troca o que o mod escreveu sozinho numa rodada de antes (o que não tem as tags e o preset tem). O arquivo com as tags fica
+	// (o kit da S1, trocado entre as aberturas). A prova no log do jogo: a linha "[som] o Sound Physics Remastered no jogo" diz quantas
+	// tags de material estão na refletividade e na oclusão.
+	def presetDoPack = new File(rootProject.projectDir.parentFile, 'pack/config/yosbr/config/sound_physics_remastered')
+	def presetNoRun = new File(rootProject.foraDoOneDrive, 'run/config/sound_physics_remastered')
+	tasks.named('runClient') {
+		doFirst { tarefa ->
+			presetNoRun.mkdirs()
+			(presetDoPack.listFiles() ?: new File[0]).findAll { it.name.endsWith('.properties') }.each { origem ->
+				def alvo = new File(presetNoRun, origem.name)
+				def semAsTags = alvo.isFile() && origem.text.contains('devilsden_nucleo') && !alvo.text.contains('devilsden_nucleo')
+				if (!alvo.isFile() || semAsTags) {
+					alvo.bytes = origem.bytes
+					tarefa.logger.lifecycle("a S1: o preset do pack no run/config/sound_physics_remastered/${origem.name}"
+							+ (semAsTags ? ' (o que o mod escreveu sem as tags de material foi trocado)' : ''))
+				}
+			}
+		}
+	}
 }

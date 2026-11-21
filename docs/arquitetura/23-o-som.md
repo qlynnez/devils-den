@@ -219,7 +219,7 @@ prova no ar (o `setblock`) e o `execute if block ... run say`, que só fala se o
 - **A V4** (a escuta) acha o material pelo SoundType com `==`: o `tipo` devolve sempre o mesmo objeto por material. O GLASS do jogo (a
   vidraça das Ruínas) não é o tipo de nenhum material: a escuta o lê como OUTRO, como antes da S0.
 - **A V6** (os passos da criatura) soma o passo do material do chão: o SoundType do estado já é o do material.
-- **A V5** (os sinais do mundo, o `SinaisDaNoite.toque`) também acha o vidro pelo SoundType com `==`: o `GLASS` do jogo e o `SonsDosMateriais.tipo(Material.VIDRO)` da S0 (os cacos, as garrafas, o balcão de vidro) soam como os cacos; as portas rangem pelo bloco, não pelo material. A prova é o GameTest `oVidroDaS0SoaComoOsCacos` (a V5-AA-12; o integrador escreveu esta linha em 21/11/2026).
+- **A V5** (os sinais do mundo, o `SinaisDaNoite.toque`) também acha o vidro pelo SoundType com `==`: o `GLASS` do jogo e o `SonsDosMateriais.tipo(Material.VIDRO)` da S0 (os cacos, as garrafas, o balcão de vidro) soam como os cacos. As portas, os alçapões e os portões das tags do jogo (`#minecraft:doors`, `#minecraft:trapdoors`, `#minecraft:fence_gates`) rangem pelo bloco, antes do material; a porta giratória da 4R não está em nenhuma dessas três (é uma `PecaDaRua3` com o VIDRO da S0; está na `#devilsden_nucleo:som/vidro`, como todo bloco nosso no material dele) e soa os cacos, como o resto do vidro. A prova é o GameTest `oVidroDaS0SoaComoOsCacos` (a V5-AA-12; o integrador escreveu esta linha em 21/11/2026 e a precisou na 4ª onda, depois da 3ª reverificação).
 - **A S1** cita as tags `#devilsden_nucleo:som/*` no Sound Physics (a refletividade e a oclusão dos materiais nossos).
 
 ### Onde quebra, e como se percebe
@@ -684,8 +684,6 @@ de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): n�
 ouvido. A rodada no jogo com o mod (a medida das rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar: a conta é
 a mesma da voz da V6, que o `RevisaoDosSonsTest` cobre.
 
-Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
-
 ## Os sons da criatura (a V6)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`.
@@ -700,6 +698,7 @@ O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/desi
 | o catálogo (os nomes dos eventos e as camadas: o que o Java toca) | `mods/criaturas/src/main/java/com/devilsden/criaturas/som/CatalogoDosSons.java` |
 | a voz pelo genoma, as camadas pela distância, a curva, a silenciosa (conta pura) | `som/VozDaCriatura.java` |
 | o registro, os ganchos da V0 e os de fora (o roer, o arranhar) | `som/SonsDaCriatura.java`; o lado do cliente se põe pelo `som/OuvinteDoSom.java` |
+| o abrigo da silenciosa: o tocador, a quebra calada e o mixin dela (a V6.4 e a V6.10) | `som/TocadorDoAbrigo.java`, `som/QuebraCalada.java`; o mixin `mixin/QuebraCaladaMixin.java` (no `devilsden_criaturas.mixins.json`: o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent(Player, int, BlockPos, int)`, o caminho de todo evento de nível do servidor; fora da zona da silenciosa, sai na 1ª linha, e só desvia o 2001) |
 | quem toca, no cliente (o relógio da voz, as fases, os passos, os eventos) | `mods/criaturas/src/client/java/com/devilsden/criaturas/client/som/TocadorDaCriatura.java`, `SomDaCriatura.java` (o som que anda com ela e a entrada escolhida), `SonsDaCriaturaClient.java` (a 2ª entrada "client" do `fabric.mod.json`) |
 | as legendas | os `lang/pt_br.json` e `lang/en_us.json` do mod (as chaves `subtitles.devilsden_criaturas.*`, no fim) |
 | o teste | `mods/criaturas/src/test/java/com/devilsden/criaturas/SonsDaCriaturaTest.java` |
@@ -772,12 +771,20 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
     som (o `QuebraCalada.blocoQueQuebra`: o limite das partículas desligado, o D15; com ele, o `sendParticles` só mandava a 32);
   - **o que quebra por tabela com o bloco dela** (o `QuebraCalada.tirar`, a zona em volta do `removeBlock` e do pilar que afunda; o mixin do
     `ServerLevel.levelEvent`; a 3ª onda, o FALTA do acréscimo da porta): a outra metade da porta de ferro, a escada, a placa, o botão e a
-    alavanca presos (o 2001 do `Level.destroyBlock`) só a menos de 8, com as partículas de 8 a 64; a moldura, o quadro e o nó da guia sem
-    apoio caem na hora (o jogo os derrubava no tique deles, com o som a 16 blocos), com o item igual e o som só a menos de 8. Fica de fora o
-    que quebra num tique depois (a planta, o bloco que cai): no abrigo, raro.
+    alavanca presos e a planta comum em cima dele (a flor, a grama, a muda, a plantação: o `BushBlock.updateShape` dá o ar no mesmo tique),
+    pelo 2001 do `Level.destroyBlock`, só a menos de 8, com as partículas de 8 a 64; a moldura, o quadro e o nó da guia que ficam sem apoio
+    caem na hora (o jogo os derrubava no tique deles, com o som a 16 blocos), com o item igual e o som só a menos de 8, nas mesmas condições
+    do jogo (o quadro só soa com o `doEntityDrops` ligado; o pendurado que já era calado cai mudo). No pilar que afunda (a 4ª onda), a base
+    tirada vai sem a procura dos pendurados: a coluna a enche de novo no mesmo tique, e o pendurado preso nela fica, no bloco que desceu, como
+    no jogo; só cai o que continuou sem apoio (a moldura no lado do topo). Fica de fora o que quebra num tique depois, pelo tique agendado
+    (o `updateShape` agenda, e o `destroyBlock` vem no tique, fora da zona; a lista inteira da 1.20.1, a 5ª onda): a cana-de-açúcar, o cacto,
+    o bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a planta e a flor do coro, o caule da plantaforma grande, o
+    andaime, o espeleotema pontiagudo em pé e o bloco que cai. A muda de bambu e a trepadeira comum quebram na hora e já saem caladas. No
+    abrigo, raro.
   O sinal do diretor que tocaria a voz dela é da V5 (o `algumaQueSoa` a pula). Os GameTests: a mesma porta (a comum e a silenciosa) na
   `GameTestsV6`; a porta que ela abre (separada do rangido pelo tom, o D13), o bloco roído, a borda da brecha de cima, a terra com a comum se
-  enterrando, a porta de ferro e o que cai por tabela na `GameTestsV4Abrigo` (V6.13).
+  enterrando, a porta de ferro, o que cai por tabela (com a papoula), o pendurado que soa como no jogo e os pendurados na base do pilar na
+  `GameTestsV4Abrigo` (V6.13).
 
 ### V6.5 Os passos com o material do chão
 
@@ -961,7 +968,7 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 | o `--portao` | sai com 1: "PORTÃO FECHADO: 159 .ogg de origem sem o sim do dono para o zip publicado (elevenlabs; a Q15)" |
 | o `--portao` desde o `51d0d00c` (o P0, 20/11/2026; conferido em 21/11/2026) | sai com 0: o portão aberto (a origem `elevenlabs` com o `"publica": true`); a Q15 em revisão pelo dono |
 | os consertos da revisão independente (21/11/2026, o ramo `alpha-aa-v6`) | o `RevisaoDosSonsTest`: os 4 testes (a silenciosa no abrigo, o Sound Physics, o portão no doc 23, a lista-v6) FALHAM no código de antes (`e1311927`, o esqueleto da API no comportamento de antes) e passam no conserto; o `:criaturas:compileClientJava :criaturas:test` inteiro, 127 de 127 nas 24 classes (a vaga leve, 03:16) |
-| o WAV do jogo com e sem o Sound Physics (o roteiro `alpha-aa-v6`, a voz da 20261143 a 8, 16, 32 e 64 blocos, só os hostis; 21/11/2026, das 08:40 às 08:48, a máquina sozinha; o código de `fe79cbc6`, com o "[som] o Sound Physics Remastered no jogo ... (o fator 1.00)" no log) | sem o mod: −32,2, −38,7, −45,1 e −50,1 dBFS ativos; com o mod: −29,7, −36,2, −42,6 e −50,1. Os 6 dB de antes do conserto sumiram, mas sobravam +2,5 dB a 8, 16 e 32 blocos e 0 a 64: exatamente 20·log10(1,33), o fator 2·(1 − d/M) onde ele passa de 1 (8 no alcance 24, 16 no 48, 32 no 96; a 64 no 96 ele é 0,67). A conta cortava o fator em 1 antes do volume; o jogo corta o produto. Corrigido no núcleo (`AtenuacaoDoJogo`: o fator só cortado em 0 e o `nivelQueSai`), com o teste `oQueOWavMediu`; a rodada de confirmação está na fila |
+| o WAV do jogo com e sem o Sound Physics (o roteiro `alpha-aa-v6`, a voz da 20261143 a 8, 16, 32 e 64 blocos, só os hostis; 21/11/2026, das 08:40 às 08:48, a máquina sozinha; o código de `fe79cbc6`, com o "[som] o Sound Physics Remastered no jogo ... (o fator 1.00)" no log) | sem o mod: −32,2, −38,7, −45,1 e −50,1 dBFS ativos; com o mod: −29,7, −36,2, −42,6 e −50,1. Os 6 dB de antes do conserto sumiram, mas sobravam +2,5 dB a 8, 16 e 32 blocos e 0 a 64: exatamente 20·log10(1,33), o fator 2·(1 − d/M) onde ele passa de 1 (8 no alcance 24, 16 no 48, 32 no 96; a 64 no 96 ele é 0,67). A conta cortava o fator em 1 antes do volume; o jogo corta o produto. Corrigido no núcleo (`AtenuacaoDoJogo`: o fator só cortado em 0 e o `nivelQueSai`), com o teste `oQueOWavMediu`. A rodada de confirmação, com o mod e o código corrigido (o `19d3df6c`, com o `676f7e65`; 21/11/2026, das 17:05 às 17:09, a máquina sozinha; o "[som] o Sound Physics Remastered no jogo ... (o fator 1.00)" no log; a voz a 8 blocos tocada com o volume 0,42, a conta 0,563 ÷ 1,333): −32,2, −38,7, −45,1 e −50,1 dBFS ativos, os MESMOS de sem o mod, em todos os quatro (0,0 dB; antes do conserto, +2,5 a 8, 16 e 32) |
 | o N6, a silenciosa e a comum na mesma porta (a 2ª onda, 21/11/2026, o ramo `alpha-aa-v6b`) | o teste da regra (`RevisaoDosSonsTest.aSilenciosaNaoCalaAComumNaMesmaPorta`) FALHA na regra de antes (`6f46c6a7`: "a silenciosa mais perto e a comum na mesma porta: o som sai ==> expected false but was true") e passa no `0fb1d869`; o GameTest do caminho inteiro (`GameTestsV6.aSilenciosaNaPortaSoChegaAQuemEstaPerto`: do contrato ao pacote, com 2 jogadores de teste a 5 e a 12 blocos) compila; roda no trem do 18º expresso |
 | o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
@@ -1030,7 +1037,14 @@ do caminho e de onde ele parece vir.
   baixa: o build segue `--offline`. Sem a chave, nada muda. O jar falta, o Gradle para com "a S1: falta ... no cache".
 - O `rodada_em.sh` passa a chave ao Gradle (o B0): `bash rodada_em.sh <worktree> <BD> -Pdevilsden.som <roteiro>`.
 - **A config no jogo de teste** é a do `run/config/sound_physics_remastered/` da pasta de build (a `DEVILSDEN_BUILD`): o mod não lê o
-  `pack/`. Para medir com o preset, copie os 3 arquivos do `pack/config/yosbr/config/sound_physics_remastered/` para lá antes da rodada.
+  `pack/`. Desde 21/11/2026 (o A-03 da AA-1a; feito pela V6), o build a põe sozinho, com a chave: antes de o cliente abrir, o
+  `:dev:runClient` faz o que o YOSBR faz no jogador, copiando do `pack/config/yosbr/config/sound_physics_remastered/` o arquivo que falta, e
+  troca o que o mod escreveu sozinho numa rodada de antes (o que não tem as 15 tags de material e o preset tem). O arquivo com as tags fica
+  (o kit da S1, trocado entre as aberturas). A prova no log do jogo: "[som] o Sound Physics Remastered no jogo: ... (o fator 1.00); o preset
+  do Devils Den: 15 tags de material na refletividade e 15 na oclusão" (sem o preset: 0 e 0, com o aviso). Antes, as rodadas com a chave que
+  não copiavam à mão rodavam sem as tags: o eco dos nossos blocos no padrão do mod (0,5 e 1,0). O `soundphysics.properties` do preset tem os
+  padrões do mod, os mesmos que ele escreve sozinho (conferido no da rodada do WAV das 17:05: os mesmos valores): a lei da distância, o
+  reverb e os raios não mudavam.
 
 ### S1.3 O preset do Devils Den (`pack/config/yosbr/config/sound_physics_remastered/`)
 
@@ -1277,7 +1291,8 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 
 Os roteiros: `alpha-s1-ensaio` (o 1º olhar: as fotos, a rota, os lugares), `alpha-s1-medida` (o custo de 5 min e o kit), `alpha-s1-kit`
 (só o kit: um preset por abertura), `alpha-s1-custo` (só o custo de 5 min) e `alpha-s1-custo-curto` (o custo de 2 min, as variantes).
-O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`; o `performance_logging`
+O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`, desde 21/11/2026 pelo build: a
+S1.2; o `performance_logging`
 ligado só lá).
 
 ### S1.13 O que não foi feito
@@ -1298,5 +1313,6 @@ ligado só lá).
   da P1.
 
 Vizinhos: [[00-mapa]] · [[07-a-atmosfera]] (o motor do vento) · [[21-as-criaturas]] (a criatura e o diretor, que tocam os sons) ·
-[[14-a-decoracao]] (o material de cada móvel) · [[08-cidades-e-estradas]] e [[09-os-carros]] (o material das Ruínas e do Carro) ·
-[[../modpack/sound-physics-remastered]] (o eco)   Origem: [[pedido-alpha-jogavel]] · [[narracao-pelo-elevenlabs]]
+[[14-a-decoracao]] (o material de cada móvel) · [[09-os-carros]] (o material do Carro) · [[08-cidades-e-estradas]] (os blocos das Ruínas)
+· [[22-o-loot]] · [[01-ambiente]] (os scripts do lab) · [[../modpack/sound-physics-remastered]] (o eco)   Origem: [[pedido-alpha-jogavel]] ·
+[[narracao-pelo-elevenlabs]]

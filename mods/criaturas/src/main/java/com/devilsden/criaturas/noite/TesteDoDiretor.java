@@ -118,6 +118,17 @@ public final class TesteDoDiretor {
 		return m == null ? null : m.estado(vaga).name();
 	}
 
+	/** Quantas buscas de lugar do tipo ("CACADA", "VULTO", "REVELACAO") o jogador tem agora (a 4ª reverificação: a volta tira as do vulto). */
+	public static int buscas(ServerLevel level, UUID jogador, String tipo) {
+		int n = 0;
+		for (DiretorDaNoite.Busca b : DiretorDaNoite.mundo(level).buscas) {
+			if (b.jogador.equals(jogador) && b.tipo.name().equals(tipo)) {
+				n++;
+			}
+		}
+		return n;
+	}
+
 	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
 	@Nullable
 	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
