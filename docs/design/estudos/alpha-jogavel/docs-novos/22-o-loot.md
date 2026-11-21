@@ -314,7 +314,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
 - **O vasculhar** é o `Vasculhar` da L0, no bloco-chave do lugar: no bloco de um só com a forma aberta, o `Vasculhar` a põe; no grupo, a chave
   fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta.
 - **Os grupos (um sorteio só, no bloco-chave):** a porta do contêiner (2 × 2; o par de cima e de baixo pela coluna desde o chão da pilha, o
-  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
+  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda; ⚑ desde 21/11/2026, a decisão do
+  integrador, só sorteia INTEIRA: as 4 posições a porta FECHADA virada para o mesmo lado, senão "já revirado", para a pilha com o de baixo
+  aberto e o bloco mais baixo quebrado não render dois sorteios); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
   chave é o de baixo).
 - **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
@@ -322,9 +324,10 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
   de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
   caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
-  guichê posto sobre um gerado e a porta do contêiner com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item (o clique com o
-  item e o `BlockItem.place`) a caixa militar, a banca de jornal, a caçamba de entulho, o guichê sobre um guichê e a porta com um bloco
-  quebrado.
+  guichê posto sobre um gerado). O `GameTestsL3` prova pelo caminho do item (o clique com o item e o `BlockItem.place`) a caixa
+  militar, a banca de jornal, a caçamba de entulho e o guichê sobre um guichê; e a porta do contêiner: a com um bloco quebrado não solta
+  (`aPortaComUmBlocoQuebradoNaoSolta`), e a de cima da pilha com o de baixo aberto e o bloco mais baixo quebrado sorteia uma vez só
+  (`aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).

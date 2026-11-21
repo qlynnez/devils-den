@@ -343,15 +343,14 @@ public class GameTestsL3 implements FabricGameTest {
 	}
 
 	/**
-	 * A porta do contêiner com o bloco de baixo à esquerda quebrado (a paridade da coluna muda: cada bloco que sobra vira a chave de uma
-	 * porta própria) solta uma vez só.
+	 * A porta do contêiner com o bloco de baixo à esquerda quebrado: a porta só sorteia INTEIRA (as 4 posições fechadas; a decisão do
+	 * integrador de 21/11/2026), então o que sobra dela não solta nada, por nenhum dos blocos, e nada muda de forma.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
-	public void aPortaComUmBlocoQuebradoSoltaUmaVez(GameTestHelper t) {
+	public void aPortaComUmBlocoQuebradoNaoSolta(GameTestHelper t) {
 		chao(t);
 		ServerLevel level = t.getLevel();
-		Block conteiner = bloco("conteiner");
-		BlockState porta = com(com(conteiner.defaultBlockState(), "parte", "porta"), "facing", "north");
+		BlockState porta = com(com(bloco("conteiner").defaultBlockState(), "parte", "porta"), "facing", "north");
 		for (int y = 1; y <= 2; y++) {
 			for (int x = 1; x <= 2; x++) {
 				t.setBlock(new BlockPos(x, y, 1), porta);
@@ -361,16 +360,59 @@ public class GameTestsL3 implements FabricGameTest {
 		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
 		BlockPos centro = t.absolutePos(new BlockPos(1, 1, 1));
 		int antes = itensPerto(t, centro);
-		RuinasQueGuardam.Alvo deCima = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(1, 2, 1)), Direction.NORTH);
-		t.assertTrue(deCima != null, "a porta de cima à esquerda não é um lugar");
-		RuinasQueGuardam.Resultado r1 = RuinasQueGuardam.revirar(level, deCima, null, 1.0);
-		t.assertTrue(r1 == RuinasQueGuardam.Resultado.ACHOU, "a carga a 100% deu " + r1);
-		RuinasQueGuardam.Alvo deBaixo = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(2, 1, 1)), Direction.NORTH);
-		t.assertTrue(deBaixo != null, "a porta de baixo à direita, ainda fechada, não é um lugar");
-		RuinasQueGuardam.Resultado r2 = RuinasQueGuardam.revirar(level, deBaixo, null, 1.0);
-		t.assertTrue(r2 == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o resto da mesma porta deu " + r2 + " (um 2º sorteio)");
+		for (BlockPos rel : List.of(new BlockPos(1, 2, 1), new BlockPos(2, 1, 1), new BlockPos(2, 2, 1))) {
+			RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, t.absolutePos(rel), Direction.NORTH);
+			t.assertTrue(alvo != null, "o bloco fechado " + rel + " da porta quebrada não é um lugar");
+			RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+			t.assertTrue(r == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o bloco " + rel + " da porta quebrada deu " + r);
+			t.assertTrue("porta".equals(RuinasQueGuardam.valor(level.getBlockState(t.absolutePos(rel)), "parte")), "o bloco " + rel + " abriu");
+		}
+		t.assertTrue(itensPerto(t, centro) == antes, "a porta quebrada soltou");
+		t.succeed();
+	}
+
+	/**
+	 * A PILHA de 2 contêineres (o pátio): o de baixo com a porta ABERTA (18% por nível), o de cima FECHADA, e o bloco mais baixo da coluna
+	 * da esquerda quebrado (a paridade da coluna se desloca nela). Clicando nos 4 blocos da porta de cima, ela sorteia UMA vez (pela coluna
+	 * da direita, onde os pares estão certos) e abre; a coluna deslocada não rende sorteio a mais.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		BlockState porta = com(com(bloco("conteiner").defaultBlockState(), "parte", "porta"), "facing", "north");
+		BlockState aberta = com(porta, "parte", "aberta");
+		for (int y = 1; y <= 4; y++) {
+			for (int x = 1; x <= 2; x++) {
+				t.setBlock(new BlockPos(x, y, 1), y <= 2 ? aberta : porta);
+				t.setBlock(new BlockPos(x, y, 2), com(porta, "parte", "lado"));
+			}
+		}
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		BlockPos centro = t.absolutePos(new BlockPos(1, 3, 1));
+		int antes = itensPerto(t, centro);
+		int sorteios = 0;
+		for (BlockPos rel : List.of(new BlockPos(1, 3, 1), new BlockPos(1, 4, 1), new BlockPos(2, 3, 1), new BlockPos(2, 4, 1))) {
+			RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, t.absolutePos(rel), Direction.NORTH);
+			if (alvo == null) {
+				// já aberto pelo sorteio da mesma porta
+				t.assertTrue("aberta".equals(RuinasQueGuardam.valor(level.getBlockState(t.absolutePos(rel)), "parte")), "o bloco " + rel
+						+ " não guarda e não está aberto");
+				continue;
+			}
+			RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+			t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o bloco " + rel + " deu " + r);
+			sorteios += r == RuinasQueGuardam.Resultado.ACHOU ? 1 : 0;
+		}
+		t.assertTrue(sorteios == 1, "a porta de cima da pilha sorteou " + sorteios + " vezes");
 		int soltou = itensPerto(t, centro) - antes;
-		t.assertTrue(soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS, "a porta quebrada soltou " + soltou + " pilhas");
+		t.assertTrue(soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS, "a porta de cima soltou " + soltou + " pilhas");
+		for (int x = 1; x <= 2; x++) {
+			for (int y = 3; y <= 4; y++) {
+				t.assertTrue("aberta".equals(RuinasQueGuardam.valor(level.getBlockState(t.absolutePos(new BlockPos(x, y, 1))), "parte")),
+						"a porta de cima não abriu em (" + x + ", " + y + ")");
+			}
+		}
 		t.succeed();
 	}
 
