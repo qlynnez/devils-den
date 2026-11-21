@@ -78,13 +78,17 @@ ROUPA.
   mesma frente e da mesma cor, sem a marca (o bloco posto pelo jogador e a porta já revirada ficam fora); o trecho par vota a favor ou
   contra, o ímpar não vota; passa com 3 votos a mais a favor do que contra nas duas direções. Qualquer outra coisa é "já revirado", que não
   marca nada: a porta quebrada ou aberta, e a dúvida (nenhum ou dois quadrados, sem o corpo atrás). Assim a porta intacta de um contêiner
-  gerado sorteia uma vez mesmo com o jogador mexendo em volta (o chão cavado debaixo do corpo, os blocos de contêiner encostados no corpo,
-  o corpo do vizinho quebrado; e o D16 e o D24 da 3ª onda), a quebrada nunca, e na dúvida vem o "já revirado", nunca o quadrado atravessado.
-  O limite, que nenhuma regra sem um dado no próprio bloco fecha: as colunas de fora dos vizinhos da mesma cor destruídas no comprimento
-  inteiro, a porta inclusive, deixam o que sobra igual a contêineres inteiros deslocados de 1 (dos dois lados, os deslocados sorteiam; de
-  um lado só, "já revirado"); o mesmo vale para o pátio muito destruído (com 15% ou mais de todo bloco em volta, de 0,03 a 1,05% das portas
-  intactas ficam sem sortear enquanto o estrago ficar como está; a medida no doc 22). Nunca sai loot a mais: cada sorteio gasta 4 portas
-  fechadas sem marca.
+  gerado sorteia uma vez mesmo com o jogador mexendo em volta (o chão cavado debaixo do corpo, os blocos de contêiner encostados no corpo, o
+  corpo do vizinho quebrado em parte do comprimento; e o D16 e o D24 da 3ª onda), a quebrada nunca, e na dúvida vem o "já revirado", nunca o
+  quadrado atravessado. O limite, que nenhuma regra sem um dado no próprio bloco fecha, tem duas formas. Dos dois lados: as colunas de fora
+  dos vizinhos da mesma cor destruídas no comprimento inteiro, a porta inclusive, deixam o que sobra igual a contêineres inteiros deslocados
+  de 1, e os deslocados sorteiam. De um lado só, e sem precisar da porta (a 4ª reverificação): a camada de fora do CORPO do contêiner da
+  ponta do trecho, tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna
+  de fora do último da fileira), cala todas as fatias do corpo, e TODA porta intacta da mesma classe nesse trecho (a pilha inteira da mesma
+  cor, ou a fileira da mesma cor, mesmo as que nem encostam no estrago) dá "já revirado" enquanto o estrago ficar; com um bloco de volta, ou
+  com a camada seguinte também tirada, elas voltam a sortear. É com essa ressalva que vale a garantia "com o corpo do vizinho quebrado". O
+  mesmo preço aparece no pátio muito destruído (com 15% ou mais de todo bloco em volta, de 0,03 a 1,05% das portas intactas ficam sem
+  sortear enquanto o estrago ficar como está; a medida no doc 22). Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas sem marca.
 - **A banca de jornal (3 × 2 por 2 de alto):** as partes 0 a 2 na frente, da esquerda (o anti-horário da FACING) para a direita, e 3 a 5
   atrás (`Sinalizacao.java:1599-1601`); o bloco-chave é a parte 1 de baixo; o loot sai pela frente.
 - **A caçamba de entulho (3 × 2):** as partes como a banca (`PontosDeColeta.java:121-147`); o bloco-chave é a parte 1; o loot sai por cima.
@@ -101,8 +105,8 @@ ROUPA.
   abre as 12; o bloco posto pelo jogador nasce marcado. Desde a 4ª onda (21/11/2026), a porta do contêiner em cada cenário de borda da 3ª
   reverificação (o corpo de fora do vizinho quebrado, o túnel, os blocos postos encostados e os que nem votam, os corpos de fora na mesma
   altura, o chão cavado, o corpo de baixo trocado por terra) e o pátio inteiro da mesma cor, 4 sorteios, um por porta.
-- `PortaDoConteinerTest` e `VarreduraDaPortaTest` (as Ruínas, sem o jogo): a escolha da porta pela votação, os mesmos cenários e o limite
-  (22 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a tabela no doc 22).
+- `PortaDoConteinerTest` e `VarreduraDaPortaTest` (as Ruínas, sem o jogo): a escolha da porta pela votação, os mesmos cenários e as duas
+  formas do limite (24 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a tabela no doc 22).
 - A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar numa base, a lixeira cheia numa calçada, a banca da
   feira e a porta de um contêiner do pátio (a foto antes e depois, de perto, a 3 blocos); o contêiner sobrevive ao chunk descarregar e
   voltar; o `/dd loot censo` da L0 e o `/dd loot ruinas contar` numa metrópole.

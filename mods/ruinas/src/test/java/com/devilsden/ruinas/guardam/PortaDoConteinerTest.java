@@ -368,4 +368,59 @@ class PortaDoConteinerTest {
 		todos(destruido, 2, 1, "o limite");
 		todos(destruido, 4, 1, "o limite");
 	}
+
+	/**
+	 * O LIMITE DE UM LADO SÓ, na pilha (a 4ª reverificação, 21/11/2026): não precisa da porta e alcança a pilha inteira da mesma cor. A pilha
+	 * de 3 azul, intacta, e o jogador tira só a camada de cima do CORPO do contêiner do topo (y = 6, x 1-2, z 2-6: 10 blocos). Em cada fatia
+	 * do corpo, a coluna vira um trecho de 5, ímpar, que não vota; sobra a fatia da porta, +2, abaixo da VANTAGEM: as 3 portas dão "já
+	 * revirado", também A e B, que nem encostam no estrago (sem marca e sem loot a mais). Com um bloco de volta, as 3 são achadas; com a camada
+	 * y = 5 também tirada (o trecho volta a ser par), A e B voltam, e C, sem corpo, fica sem sortear.
+	 */
+	@Test
+	void oLimiteDeUmLadoSoACamadaDeCimaDoCorpoDoTopo() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul").conteiner(1, 5, "porta", "azul");
+		for (int x = 1; x <= 2; x++) {
+			for (int z = 2; z <= 6; z++) {
+				m.tira(x, 6, z);
+			}
+		}
+		for (int x = 1; x <= 2; x++) {
+			for (int y = 1; y <= 6; y++) {
+				ja(m, x, y, "a camada de cima do corpo do topo tirada");
+			}
+		}
+		m.pecas.put(new BlockPos(1, 6, 2), new Peca("lado", NORTE, "azul"));
+		todos(m, 1, 1, "um bloco de volta: A");
+		todos(m, 1, 3, "um bloco de volta: B");
+		todos(m, 1, 5, "um bloco de volta: C");
+		m.tira(1, 6, 2);
+		for (int x = 1; x <= 2; x++) {
+			for (int z = 2; z <= 6; z++) {
+				m.tira(x, 5, z);
+			}
+		}
+		todos(m, 1, 1, "a camada y = 5 também tirada: A");
+		todos(m, 1, 3, "a camada y = 5 também tirada: B");
+		ja(m, 1, 5, "a camada y = 5 também tirada: C, sem corpo");
+	}
+
+	/**
+	 * O LIMITE DE UM LADO SÓ, de lado: A e B lado a lado, da mesma cor, e o jogador tira a coluna de fora do CORPO de A no comprimento inteiro
+	 * (x = 1, y 1-2, z 2-6: 10 blocos), sem tocar na porta. Os trechos das linhas do corpo ficam de 3, ímpares; sobra a fatia da porta, +2: A e
+	 * B dão "já revirado". Com o corte só na 1ª fatia (o oCorpoDeForaDeAQuebradoNaoMataB), as outras 4 votam, e as duas são achadas.
+	 */
+	@Test
+	void oLimiteDeUmLadoSoAColunaDeForaDoCorpoDeA() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul");
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 6; z++) {
+				m.tira(1, y, z);
+			}
+		}
+		for (int x = 1; x <= 4; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(m, x, y, "a coluna de fora do corpo de A tirada");
+			}
+		}
+	}
 }

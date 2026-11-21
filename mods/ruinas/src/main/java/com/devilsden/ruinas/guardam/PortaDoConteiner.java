@@ -30,17 +30,26 @@ import net.minecraft.core.Direction;
  * ar e o buraco deslocava a altura);</li>
  * <li>o bloco de contêiner POSTO pelo jogador nasce marcado (a marca central do Vasculhar), e o leitor não devolve o que tem marca: só o que a
  * geração pôs conta (e a porta já revirada, marcada, também fica fora);</li>
- * <li>o corpo QUEBRADO do vizinho só mexe nas leituras das fatias onde está, e uma leitura só erra com os DOIS lados do mesmo trecho
- * cortados no meio de um contêiner da mesma classe. O vizinho de outra cor ou de outra frente nunca entra no trecho. No pátio (2 fileiras), o
- * lado de uma porta inteira nunca erra; na pilha de 3 ou 4 da mesma cor, errar a altura pede cortar acima E abaixo, no meio de um
- * contêiner, e calar as outras leituras (um corte de um lado só cala uma): 15 blocos ou mais num contêiner de 6, 27 num de 12. A maioria, e
- * não a concordância: o ataque mais barato à atravessada custa quase o mesmo nas duas, mas na concordância 2 blocos quebrados do vizinho já
- * matariam o sorteio da porta inteira.</li>
+ * <li>o corpo QUEBRADO do vizinho só mexe nas leituras das fatias onde está (cortado no comprimento inteiro, é o limite de um lado só,
+ * abaixo), e uma leitura só erra com os DOIS lados do mesmo trecho cortados no meio de um contêiner da mesma classe. O vizinho de outra cor
+ * ou de outra frente nunca entra no trecho. No pátio (2 fileiras), o lado de uma porta inteira nunca erra; na pilha de 3 ou 4 da mesma cor,
+ * errar a altura pede cortar acima E abaixo, no meio de um contêiner, e calar as outras leituras (um corte de um lado só cala uma): 15
+ * blocos ou mais num contêiner de 6, 27 num de 12. A maioria, e não a concordância: o ataque mais barato à atravessada custa quase o mesmo
+ * nas duas, mas na concordância 2 blocos quebrados do vizinho já matariam o sorteio da porta inteira.</li>
  * </ul>
- * O LIMITE, que nenhuma regra sem um dado no próprio bloco fecha: se o jogador destrói as colunas de fora dos vizinhos dos DOIS lados (ou acima
- * e abaixo) no comprimento inteiro, o que sobra é igual, bloco a bloco, a contêineres inteiros deslocados de 1, e a leitura segue o que vê
- * (o PortaDoConteinerTest.oLimite prova que os dois mundos dão a mesma resposta). Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas
- * sem marca, e o revirar as marca e as abre.
+ * O LIMITE, que nenhuma regra sem um dado no próprio bloco fecha, tem duas formas:
+ * <ul>
+ * <li>DOS DOIS LADOS: se o jogador destrói as colunas de fora dos vizinhos dos dois lados (ou acima e abaixo) no comprimento inteiro, o que
+ * sobra é igual, bloco a bloco, a contêineres inteiros deslocados de 1, e a leitura segue o que vê (o PortaDoConteinerTest.oLimite prova que
+ * os dois mundos dão a mesma resposta);</li>
+ * <li>DE UM LADO SÓ, e sem precisar da porta (a 4ª reverificação, 21/11/2026): a camada de fora do CORPO do contêiner da ponta do trecho,
+ * tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna de fora do último
+ * da fileira), deixa ímpar o trecho de toda fatia do corpo, que não vota; sobra a fatia da porta, +2, abaixo da VANTAGEM, e TODA porta
+ * intacta da mesma classe no trecho (a pilha inteira da mesma cor, ou a fileira da mesma cor, mesmo as que não encostam no estrago) dá "já
+ * revirado" enquanto o estrago ficar; com um bloco de volta, ou com a camada seguinte também tirada, elas voltam (o
+ * PortaDoConteinerTest.oLimiteDeUmLadoSo...).</li>
+ * </ul>
+ * Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas sem marca, e o revirar as marca e as abre.
  * <p>
  * Antes (a 3ª onda), a altura saía da base pela coluna do corpo, descendo pelo ar, e o lado da paridade da fileira numa fatia só: o chão
  * cavado, o bloco posto encostado e o corpo quebrado do vizinho deslocavam os pares (os itens 0, 1 e 101 da 3ª reverificação). Só a lógica,
@@ -92,11 +101,13 @@ public final class PortaDoConteiner {
 	 * <li>com 20%, 3 fileiras: 100 / 99,95 / 99,78%; atravessados 20 / 4 / 0 em 98.815; com meia porta inteira, 16 / 4 / 0;</li>
 	 * <li>com 30%, 3 fileiras: 99,88 / 99,55 / 98,95%; atravessados 240 / 76 / 20 em 89.610.</li>
 	 * </ul>
-	 * A de 3 é a única que não deixa sair atravessado até 20% de estrago (a escolha do integrador: na dúvida, "já revirado"). O preço é a
-	 * porta intacta que não sorteia: os 4 blocos dela dão "já revirado" juntos (a votação é do quadrado), em 0,03% dos alvos com 15%, até
-	 * 0,23% com 20% e até 1,05% com 30%; sem marca, ela volta a sortear se o estrago em volta mudar. Os atravessados que sobram com 30% vêm
-	 * do corpo dos vizinhos destruído no padrão do contêiner
-	 * deslocado, o mesmo caso do limite (acima): juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também
+	 * A de 3 é a única que, até 20% de estrago, não deixa sair atravessado com meia porta inteira (as outras: 4, 16 e 16 cliques na maioria
+	 * simples; 4, 4 e 4 na de 2), e a única sem atravessado nenhum com 20%; com 15% em 2 fileiras ainda sai 1 quadrado (os 4 cliques) de duas
+	 * portas já quebradas, o caso do limite dos dois lados (acima). A escolha do integrador: na dúvida, "já revirado". O preço é a porta
+	 * intacta que não sorteia: os 4 blocos dela dão "já revirado" juntos (a votação é do quadrado), em 0,03% dos alvos com 15%, até 0,23% com
+	 * 20% e até 1,05% com 30%; sem marca, ela volta a sortear se o estrago em volta mudar. O limite de um lado só (acima) tem o mesmo preço,
+	 * sem acaso. Os atravessados que sobram com 15% (2 fileiras) e com 30% vêm do corpo dos vizinhos destruído no padrão do contêiner
+	 * deslocado, o caso do limite dos dois lados: juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também
 	 * quebrado; a porta do alvo, com o corpo inteiro, só achou outro quadrado com os blocos postos SEM a marca (2 cliques em 16.000; no
 	 * jogo o posto nasce marcado e nem entra).
 	 */
