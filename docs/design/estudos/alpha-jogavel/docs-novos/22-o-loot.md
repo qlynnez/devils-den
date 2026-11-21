@@ -319,7 +319,14 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   chave é o de baixo).
 - **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
   (quebrar a caixa aberta e pô-la de novo, que o item põe na forma 0, a fechada, daria o loot outra vez) e o integrador o pôs no tronco
-  para todos os mods; o `GameTestsL3` prova o central nos blocos das Ruínas.
+  para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
+  de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
+  caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
+  guichê posto sobre um gerado e a porta do contêiner com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item (o clique com o
+  item e o `BlockItem.place`) a caixa militar, a banca de jornal, a caçamba de entulho, o guichê sobre um guichê e a porta com um bloco
+  quebrado.
+- **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
+  revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
 - **A tag** `devilsden_ruinas:vasculhaveis` das Ruínas tem os 13 que guardam (o censo da L0 conta os blocos dela em toda forma: o contêiner
   inteiro, com o lado; a conta por lugar é o `/dd loot ruinas contar`).
