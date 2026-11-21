@@ -20,8 +20,12 @@ import com.devilsden.nucleo.som.AtenuacaoDoJogo;
 public final class VolumeDoDiretor {
 	/** O alcance dos sons do diretor no {@code sounds.json} da V6 (o {@code attenuation_distance}: o padrão do jogo). */
 	public static final double ATENUACAO = 16.0;
-	/** O maior volume que o diretor manda (o alcance de 256 blocos). */
-	public static final double VOLUME_MAX = 16.0;
+	/**
+	 * O maior volume que o diretor manda (o alcance de 1.024 blocos; o pacote vai só ao jogador, e o canal fica no ganho 1). O sussurro da
+	 * madeira que quebra (o arquivo baixo, o nível 0,897 no ouvido) pede o volume ~39 a 64 blocos no jogo puro: a atenuação linear só deixa o
+	 * nível quase cheio longe com o alcance enorme.
+	 */
+	public static final double VOLUME_MAX = 64.0;
 
 	private VolumeDoDiretor() {
 	}
@@ -48,6 +52,15 @@ public final class VolumeDoDiretor {
 			return volumeNoJogoPuro;
 		}
 		return (float) volumePara(alvo, distancia);
+	}
+
+	/**
+	 * O volume do sinal do mundo (o som do bloco, mandado SÓ ao jogador) para ele chegar no nível {@code nivel} do sussurro na distância, pela
+	 * lei de agora, com e sem o Sound Physics (o {@code ParametrosDaNoite.SUSSURRO_*}; o integrador, 21/11/2026: o volume de antes, 0,25 a 0,8
+	 * × (d/16 + 0,3), não cobria a distância, e o sinal além de ~16 a 28 blocos nem chegava).
+	 */
+	public static float doSinal(double nivel, double distancia) {
+		return (float) volumePara(nivel, distancia);
 	}
 
 	/**

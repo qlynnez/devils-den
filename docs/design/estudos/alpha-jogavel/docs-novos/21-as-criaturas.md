@@ -1340,7 +1340,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   dos cacos de vidro, das garrafas, do balcão de vidro, do box e dos espelhos), o metal, o móvel que cai. Sem nada que soe ali, o som longe
   da V6 (o `SonsDoDiretor`, que a V6 enche). ⚑ Nunca no lugar da silenciosa (21/11/2026; a V6 achou ao consertar os sons dela): o sinal de
   verdade soa perto de uma criatura dele que SOA; só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do jogador, como o
-  alarme falso (nem a voz do diretor nem o mundo em volta dela a entregam).
+  alarme falso (nem a voz do diretor nem o mundo em volta dela a entregam). ⚑ O som do bloco vai SÓ ao jogador, no nível do SUSSURRO no
+  ouvido a qualquer distância, com e sem o Sound Physics (21/11/2026, o `VolumeDoDiretor.doSinal` e o `ParametrosDaNoite.SUSSURRO_*`: o pico
+  de cada toque no nível da cama do vento calmo, −34,6 dBA; a calibração na lista V5, a V5-AA-15). Antes, o volume não cobria a distância e
+  o sinal além de ~16 a 28 blocos nem chegava.
 
 ### 6.5 A caçada que não para, a pista dosada e a graça
 
@@ -1470,10 +1473,11 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
 - **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
   pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
-  final). ⚑ Achado na mesma conta, a decidir: os sinais do mundo (o `SinaisDaNoite`, o som do próprio bloco pelo `level.playSound`) vão
-  com o volume 0,25 a 0,8 × (d/16 + 0,3), e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebe o pacote (a
-  porta a 30 blocos: o volume 1,74, o alcance 27,8). O sinal de verdade perto dela (a 24 a 64) e o alarme falso (a 16 a 40) quase sempre
-  ficam mudos. O conserto proposto: o volume pelo `VolumeDoDiretor` com um nível de sussurro.
+  final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
+  e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
+  alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai
+  só ao jogador, no sussurro (a seção 6.4; o teste `VolumeDoDiretorTest.oSinalDoMundoChegaNoSussurro`). Falta o ouvido: a rodada com o
+  vento ligado e o dono decidem se o sussurro está no ponto.
 - **O Medo e o aviso em grupo:** vão só ao dono da caçadora (o `SonsDoDiretor.tocar` e a mente dele); quem é caçado pela criatura de outro
   jogador não os recebe. Medir no servidor dedicado com 2 jogadores (o plano 3.0, item 12).
 - **O clarão dos raios secos** como palco do vulto e **a tempestade de poeira como a hora dela**: pedem a Atmosfera (o mod das criaturas não
