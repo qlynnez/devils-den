@@ -3,6 +3,7 @@ package com.devilsden.dev.gametest;
 import java.util.List;
 
 import com.devilsden.ruinas.DevilsDenRuinas;
+import com.devilsden.ruinas.bloco.PecaDaRua3;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Candidato;
 import com.devilsden.ruinas.guardam.CandidatosDasRuinas.Forma;
@@ -19,9 +20,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -30,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * Os GameTests da L3 (as Ruínas guardam, 20/11/2026; a lista em docs/design/estudos/alpha-jogavel/lista-l3.md): os candidatos existem no jogo
@@ -248,6 +253,155 @@ public class GameTestsL3 implements FabricGameTest {
 			t.setBlock(rel, com(bloco("conteiner").defaultBlockState(), "parte", parte));
 			t.assertTrue(RuinasQueGuardam.alvo(level, t.absolutePos(rel), null) == null, "o contêiner " + parte + " vasculha");
 		});
+		t.succeed();
+	}
+
+	// ---------------------------------------------------------------------------------------------- a revisão independente de 21/11/2026
+	// O achado 0 (confirmado pelo cético): no bloco de vários (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a
+	// chave do grupo cai fora do lugar que o gancho de colocação marcou; o revirar agora confere e marca o grupo inteiro. Os testes vão pelo
+	// caminho do item: o clique com o item na mão (o UseBlockCallback inteiro: o gancho da L0 e o clique da L3) e o BlockItem.place.
+
+	/** Põe o bloco pelo caminho do item, contra a face 'face' do bloco em 'contraRel'; devolve o lugar posto (absoluto). */
+	private static BlockPos porPelaMao(GameTestHelper t, Player jogador, Block bloco, BlockPos contraRel, Direction face) {
+		ServerLevel level = t.getLevel();
+		ItemStack item = new ItemStack(bloco.asItem());
+		jogador.setItemInHand(InteractionHand.MAIN_HAND, item);
+		// agachado, como o jogador que põe um bloco contra outro que se usa (o guichê de baixo, que guarda): o jogo não usa o bloco, põe o item
+		jogador.setShiftKeyDown(true);
+		BlockPos contra = t.absolutePos(contraRel);
+		BlockHitResult acerto = new BlockHitResult(Vec3.atCenterOf(contra).relative(face, 0.5), face, contra, false);
+		InteractionResult clique = UseBlockCallback.EVENT.invoker().interact(jogador, level, InteractionHand.MAIN_HAND, acerto);
+		t.assertTrue(clique == InteractionResult.PASS, "o clique com o item não seguiu para o jogo: " + clique);
+		InteractionResult posto = ((BlockItem) item.getItem()).place(new BlockPlaceContext(jogador, InteractionHand.MAIN_HAND, item, acerto));
+		t.assertTrue(posto.consumesAction(), "o BlockItem não pôs " + bloco + ": " + posto);
+		jogador.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		jogador.setShiftKeyDown(false);
+		BlockPos onde = contra.relative(face);
+		t.assertTrue(level.getBlockState(onde).is(bloco), "o lugar posto não tem " + bloco);
+		return onde;
+	}
+
+	/** O bloco posto pelo item não solta, nem muda: o clique (pelo revirar a 100%) é "já revirado". */
+	private static void naoSolta(GameTestHelper t, Player jogador, BlockPos onde, Direction face, String nome) {
+		ServerLevel level = t.getLevel();
+		BlockState antes = level.getBlockState(onde);
+		RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, onde, face);
+		t.assertTrue(alvo != null, nome + " posta à mão não é um lugar (a forma padrão do item é a que guarda)");
+		t.assertTrue(!alvo.chave().equals(onde) || alvo.grupo().size() == 1, nome + ": a chave do grupo caiu no lugar posto");
+		int itens = itensPerto(t, onde);
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, jogador, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.JA_VASCULHADO, nome + " posta à mão deu " + r + " (o loot sem fim)");
+		t.assertTrue(itensPerto(t, onde) == itens, nome + " posta à mão soltou");
+		t.assertTrue(level.getBlockState(onde) == antes, nome + " posta à mão mudou de forma");
+	}
+
+	/** A banca de jornal posta à mão (parte 0, de cima, fechada: a chave cai embaixo, ao lado) não solta. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aBancaDeJornalPostaAMaoNaoSolta(GameTestHelper t) {
+		chao(t);
+		Player jogador = t.makeMockPlayer();
+		BlockPos onde = porPelaMao(t, jogador, bloco("banca_de_jornal"), new BlockPos(2, 0, 2), Direction.UP);
+		naoSolta(t, jogador, onde, Direction.NORTH, "a banca de jornal");
+		t.succeed();
+	}
+
+	/** A caçamba de entulho posta à mão (parte 0, cheia: a chave cai ao lado) não solta. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aCacambaDeEntulhoPostaAMaoNaoSolta(GameTestHelper t) {
+		chao(t);
+		Player jogador = t.makeMockPlayer();
+		BlockPos onde = porPelaMao(t, jogador, bloco("cacamba_de_entulho"), new BlockPos(2, 0, 2), Direction.UP);
+		naoSolta(t, jogador, onde, Direction.UP, "a caçamba de entulho");
+		t.succeed();
+	}
+
+	/**
+	 * O guichê posto à mão em cima de um guichê gerado (a chave cai na metade de cima do gerado) não solta; o gerado vasculha uma vez, e a
+	 * metade de cima dele, depois, é "já revirado".
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oGuicheSobreUmGuicheNaoSolta(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		Block guiche = bloco("guiche");
+		BlockState baixo = com(com(com(guiche.defaultBlockState(), "facing", "north"), "cima", "false"), "estado", "0");
+		t.setBlock(new BlockPos(2, 1, 2), baixo);
+		t.setBlock(new BlockPos(2, 2, 2), com(baixo, "cima", "true"));
+		Player jogador = t.makeMockPlayer();
+		BlockPos onde = porPelaMao(t, jogador, guiche, new BlockPos(2, 2, 2), Direction.UP);
+		naoSolta(t, jogador, onde, Direction.NORTH, "o guichê sobre um guichê");
+		// o gerado: o clique na metade de baixo vasculha uma vez e marca as duas metades
+		RuinasQueGuardam.Alvo gerado = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(2, 1, 2)), Direction.NORTH);
+		t.assertTrue(gerado != null && gerado.chave().equals(t.absolutePos(new BlockPos(2, 1, 2))), "o guichê gerado não é um lugar");
+		RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, gerado, null, 1.0);
+		t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.NADA, "o guichê gerado deu " + r);
+		t.assertTrue(Vasculhar.jaVasculhado(level, t.absolutePos(new BlockPos(2, 2, 2))), "a metade de cima do gerado não ficou marcada");
+		RuinasQueGuardam.Alvo deCima = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(2, 2, 2)), Direction.NORTH);
+		t.assertTrue(deCima != null && RuinasQueGuardam.revirar(level, deCima, null, 1.0) == RuinasQueGuardam.Resultado.JA_VASCULHADO,
+				"a metade de cima do gerado soltou de novo");
+		t.succeed();
+	}
+
+	/**
+	 * A porta do contêiner com o bloco de baixo à esquerda quebrado (a paridade da coluna muda: cada bloco que sobra vira a chave de uma
+	 * porta própria) solta uma vez só.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPortaComUmBlocoQuebradoSoltaUmaVez(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		Block conteiner = bloco("conteiner");
+		BlockState porta = com(com(conteiner.defaultBlockState(), "parte", "porta"), "facing", "north");
+		for (int y = 1; y <= 2; y++) {
+			for (int x = 1; x <= 2; x++) {
+				t.setBlock(new BlockPos(x, y, 1), porta);
+				t.setBlock(new BlockPos(x, y, 2), com(porta, "parte", "lado"));
+			}
+		}
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		BlockPos centro = t.absolutePos(new BlockPos(1, 1, 1));
+		int antes = itensPerto(t, centro);
+		RuinasQueGuardam.Alvo deCima = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(1, 2, 1)), Direction.NORTH);
+		t.assertTrue(deCima != null, "a porta de cima à esquerda não é um lugar");
+		RuinasQueGuardam.Resultado r1 = RuinasQueGuardam.revirar(level, deCima, null, 1.0);
+		t.assertTrue(r1 == RuinasQueGuardam.Resultado.ACHOU, "a carga a 100% deu " + r1);
+		RuinasQueGuardam.Alvo deBaixo = RuinasQueGuardam.alvo(level, t.absolutePos(new BlockPos(2, 1, 1)), Direction.NORTH);
+		t.assertTrue(deBaixo != null, "a porta de baixo à direita, ainda fechada, não é um lugar");
+		RuinasQueGuardam.Resultado r2 = RuinasQueGuardam.revirar(level, deBaixo, null, 1.0);
+		t.assertTrue(r2 == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o resto da mesma porta deu " + r2 + " (um 2º sorteio)");
+		int soltou = itensPerto(t, centro) - antes;
+		t.assertTrue(soltou >= 1 && soltou <= Vasculhar.MAXIMO_DE_PILHAS, "a porta quebrada soltou " + soltou + " pilhas");
+		t.succeed();
+	}
+
+	/**
+	 * O CACHE DAS FORMAS DA PecaDaRua3 (a revisão independente de 21/11/2026, o achado 1 confirmado pelo cético): em toda PecaDaRua3 do
+	 * registro (o porta_objetos e as outras), 1.000 getShape do mesmo estado guardam no máximo uma forma nova, e o cache nunca passa do
+	 * número de estados da peça. Antes, nas 15 peças cuja forma faz a caixa na hora, eram 1.000 formas novas (o PecaDaRua3CacheTest mostra o
+	 * mecanismo sem o jogo).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void oCacheDasFormasNaoCresce(GameTestHelper t) {
+		ServerLevel level = t.getLevel();
+		int pecas = 0;
+		for (Block b : BuiltInRegistries.BLOCK) {
+			if (!(b instanceof PecaDaRua3 peca)) {
+				continue;
+			}
+			pecas++;
+			BlockState estado = peca.defaultBlockState();
+			int antes = peca.formasGuardadas();
+			for (int i = 0; i < 1000; i++) {
+				peca.getShape(estado, level, BlockPos.ZERO, CollisionContext.empty());
+			}
+			int depois = peca.formasGuardadas();
+			t.assertTrue(depois - antes <= 1, BuiltInRegistries.BLOCK.getKey(b) + ": 1.000 getShape do mesmo estado puseram " + (depois - antes)
+					+ " formas no cache (o vazamento)");
+			t.assertTrue(depois <= peca.getStateDefinition().getPossibleStates().size(), BuiltInRegistries.BLOCK.getKey(b) + ": " + depois
+					+ " formas no cache, mais que os estados");
+		}
+		t.assertTrue(pecas >= 60, "poucas PecaDaRua3 no registro: " + pecas);
+		t.assertTrue(bloco("porta_objetos") instanceof PecaDaRua3, "o porta_objetos não é uma PecaDaRua3");
 		t.succeed();
 	}
 }

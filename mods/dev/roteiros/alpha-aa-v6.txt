@@ -1,0 +1,46 @@
+# Os consertos da revisão independente nos sons da criatura (a AA-V6, 21/11/2026; o pacote aa-consertos/V6.md, o achado do Sound Physics):
+# a voz da mesma criatura (20261143, sem IA, na fase da caça) a 8, 16, 32 e 64 blocos, só a categoria dos hostis no WAV (o som_wav.sh na
+# maquina_sozinha.sh). Roda duas vezes: sem o Sound Physics Remastered e com ele (o -Pdevilsden.som da S1). Com o conserto, o nível pela
+# distância tem de ser o mesmo nas duas (a curva da V6); antes, com o mod, ele subia 6 dB além da metade do alcance.
+distancia 8
+mundo teste_alpha_aa_v6 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode survival
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+comando dd criatura desligar
+comando time set midnight
+volume ambient 0
+volume weather 0
+volume music 0
+volume record 0
+volume block 0
+volume neutral 0
+volume player 0
+comando fill ~-4 ~-1 ~-2 ~4 ~-1 ~66 minecraft:stone
+comando fill ~-4 ~ ~-2 ~4 ~4 ~66 minecraft:air
+comando tp @s ~ ~ ~ 0 0
+esperar 100
+comando summon devilsden_criaturas:criatura ~ ~ ~8 {NoAI:1b,semente:20261143L,fase:"CACA",Rotation:[180f,0f]}
+gravar_som 24 v6aa_voz_08
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 60
+comando summon devilsden_criaturas:criatura ~ ~ ~16 {NoAI:1b,semente:20261143L,fase:"CACA",Rotation:[180f,0f]}
+gravar_som 24 v6aa_voz_16
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 60
+comando summon devilsden_criaturas:criatura ~ ~ ~32 {NoAI:1b,semente:20261143L,fase:"CACA",Rotation:[180f,0f]}
+gravar_som 24 v6aa_voz_32
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 60
+comando summon devilsden_criaturas:criatura ~ ~ ~64 {NoAI:1b,semente:20261143L,fase:"CACA",Rotation:[180f,0f]}
+gravar_som 24 v6aa_voz_64
+comando kill @e[type=devilsden_criaturas:criatura]
+sincronizar 100

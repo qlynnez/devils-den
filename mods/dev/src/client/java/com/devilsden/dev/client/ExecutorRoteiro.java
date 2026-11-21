@@ -28,6 +28,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -66,6 +67,8 @@ public final class ExecutorRoteiro {
 	private static final double CHEGADA = 0.7;
 	/** O sobrevivencia espera o modo mudar no cliente até isto. */
 	private static final int ESPERA_DO_MODO = 200;
+	/** O entregar confere a entrada do jogador depois destes tiques (2 s: o jogador de teste ligado a trocaria a cada tique). */
+	private static final int CONFERENCIA_DA_ENTREGA = 40;
 	private static ExecutorRoteiro atual;
 
 	private final List<Passo> passos;
@@ -80,6 +83,11 @@ public final class ExecutorRoteiro {
 	private boolean mundoPedido;
 	private boolean fotoPreparada;
 	private boolean encerrando;
+	/**
+	 * Os tiques que faltam para conferir a entrada do jogador depois do entregar (a revisão independente, 21/11/2026: o jogador de teste
+	 * seguia trocando o teclado do dono pela entrada do roteiro a cada tique); -1 sem nada a conferir.
+	 */
+	private int conferirEntrega = -1;
 	private int sinal;
 	private boolean sinalEnviado;
 	private int teclasIgnoradas;
@@ -185,6 +193,12 @@ public final class ExecutorRoteiro {
 	}
 
 	private void tick(Minecraft mc) {
+		if (this.conferirEntrega >= 0) {
+			if (this.conferirEntrega-- == 0) {
+				this.conferirEntrada(mc);
+			}
+			return;
+		}
 		if (this.encerrando || mc.getOverlay() != null) {
 			return;
 		}
@@ -612,16 +626,40 @@ public final class ExecutorRoteiro {
 		}
 	}
 
-	/** Termina o roteiro sem fechar o jogo: o teclado e o mouse voltam ao dono (o jogo aberto à mão). */
+	/**
+	 * Termina o roteiro sem fechar o jogo: o teclado e o mouse voltam ao dono (o jogo aberto à mão). Como o {@code sair} antes de soltar a
+	 * entrada, desliga o jogador de teste (a revisão independente da Alpha, 21/11/2026: ligado, ele seguia fugindo e batendo sozinho e
+	 * tomando o teclado do dono a cada tique, e o CSV crescia); o brilho e os volumes ficam como o roteiro pôs (a noite do dono, o
+	 * {@code alpha-v5-dono}, entrega com o brilho 0.5 de propósito). Dois segundos depois, o log confere que a entrada do jogador é o teclado do
+	 * dono.
+	 */
 	private void entregar(Minecraft mc) {
 		this.encerrando = true;
 		this.movimento = null;
 		EntradaDoRoteiro.soltar(mc);
-		this.registrar("roteiro entregue ao dono: o jogo segue aberto");
+		JogadorDeTeste.fechar(mc);
+		this.conferirEntrega = CONFERENCIA_DA_ENTREGA;
+		String fica = this.brilhoAntes == null && this.volumesAntes.isEmpty() ? ""
+				: String.format(Locale.ROOT, " (o brilho em %.2f e os volumes ficam como o roteiro pôs)", mc.options.gamma().get());
+		this.registrar("roteiro entregue ao dono: o jogo segue aberto" + fica);
 		try {
 			Files.move(this.emExecucao, this.dir.resolve("roteiro.feito.txt"), StandardCopyOption.REPLACE_EXISTING);
 		} catch (IOException e) {
 			DevilsDenDev.LOGGER.warn("[roteiro] não deu para marcar o roteiro como feito", e);
+		}
+	}
+
+	/** A conferência do entregar: a entrada do jogador é o teclado do dono (o {@code KeyboardInput} do jogo), não a do roteiro. */
+	private void conferirEntrada(Minecraft mc) {
+		LocalPlayer j = mc.player;
+		String segundos = CONFERENCIA_DA_ENTREGA / 20 + " s depois do entregar";
+		if (j == null) {
+			this.registrar(segundos + ": sem jogador para conferir a entrada");
+		} else if (j.input instanceof KeyboardInput) {
+			this.registrar(segundos + ": a entrada do jogador é o teclado do dono (o KeyboardInput do jogo)");
+		} else {
+			this.registrar("ERRO: " + segundos + ", a entrada do jogador é " + j.input.getClass().getSimpleName()
+					+ ": o teclado do dono não chega ao jogador");
 		}
 	}
 

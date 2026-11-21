@@ -7,10 +7,13 @@ import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.genoma.Assinaturas;
+import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.KitDaPrimeiraNoite;
+import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import com.devilsden.criaturas.noite.MorteNaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.nucleo.som.Material;
@@ -296,8 +299,8 @@ public class GameTestsV5 implements FabricGameTest {
 		resistente(b);
 		TesteDoDiretor.abrirNoite(level, a);
 		TesteDoDiretor.abrirNoite(level, b);
-		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 12)));
-		CriaturaDoVirus cb = TesteDoDiretor.porCacadora(level, b, ajudante.absolutePos(new BlockPos(4, 1, 12)));
+		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 9)));
+		CriaturaDoVirus cb = TesteDoDiretor.porCacadora(level, b, ajudante.absolutePos(new BlockPos(4, 1, 9)));
 		ajudante.assertTrue(ca != null && cb != null, "o diretor não pôs as duas");
 		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
 		ajudante.runAfterDelay(30, () -> {
@@ -334,7 +337,7 @@ public class GameTestsV5 implements FabricGameTest {
 		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
 		TesteDoDiretor.abrirNoite(level, j);
 		int abertas = ej.noitesAbertas;
-		CriaturaDoVirus c1 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 12)));
+		CriaturaDoVirus c1 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 9)));
 		ajudante.assertTrue(c1 != null, "o diretor não pôs a criatura");
 		long s1 = c1.getSemente();
 		long a1 = Assinaturas.de(c1.genoma());
@@ -357,7 +360,7 @@ public class GameTestsV5 implements FabricGameTest {
 			TesteDoDiretor.abrirNoite(level, j);
 			ajudante.assertTrue(!ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(dia + 18_000L), "a noite do mesmo número não abriu de novo");
 			ajudante.assertTrue(ej.noitesAbertas == abertas + 1, "a noite reaberta não contou como noite do calendário: " + ej.noitesAbertas);
-			CriaturaDoVirus c2 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 12)));
+			CriaturaDoVirus c2 = TesteDoDiretor.porCacadora(level, j, ajudante.absolutePos(new BlockPos(1, 1, 9)));
 			ajudante.assertTrue(c2 != null, "o diretor não pôs a criatura da noite reaberta");
 			ajudante.assertTrue(c2.getSemente() != s1, "a PRINCIPAL repetiu a semente da noite de antes: " + s1);
 			ajudante.assertTrue(Assinaturas.de(c2.genoma()) != a1, "a criatura já vista voltou");
@@ -463,7 +466,7 @@ public class GameTestsV5 implements FabricGameTest {
 		EstadoDaNoite.Jogador eb = TesteDoDiretor.jogador(level, b.getUUID());
 		TesteDoDiretor.abrirNoite(level, a);
 		TesteDoDiretor.abrirNoite(level, b);
-		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 12)));
+		CriaturaDoVirus ca = TesteDoDiretor.porCacadora(level, a, ajudante.absolutePos(new BlockPos(1, 1, 9)));
 		ajudante.assertTrue(ca != null, "o diretor não pôs a de A");
 		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
 		ajudante.runAfterDelay(10, () -> {
@@ -518,6 +521,16 @@ public class GameTestsV5 implements FabricGameTest {
 		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
 		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
 		BlockPos pes = BlockPos.containing(base.getX() + 0.5 + dir.x * 30.0, base.getY(), base.getZ() + 0.5 + dir.z * 30.0);
+		// os chunks do jogador ao lugar (e a fogueira) ficam carregados durante o teste: a luz e a varredura das fogueiras se leem neles
+		int cx0 = Math.min(base.getX(), pes.getX()) - 8 >> 4;
+		int cx1 = Math.max(base.getX(), pes.getX()) + 8 >> 4;
+		int cz0 = Math.min(base.getZ(), pes.getZ()) - 8 >> 4;
+		int cz1 = Math.max(base.getZ(), pes.getZ()) + 8 >> 4;
+		for (int cx = cx0; cx <= cx1; cx++) {
+			for (int cz = cz0; cz <= cz1; cz++) {
+				level.setChunkForced(cx, cz, true);
+			}
+		}
 		// o corredor livre do jogador até o lugar, o chão embaixo
 		for (int i = 0; i <= 34; i++) {
 			int x = Mth.floor(base.getX() + 0.5 + dir.x * i);
@@ -560,6 +573,11 @@ public class GameTestsV5 implements FabricGameTest {
 		});
 		ajudante.runAfterDelay(55, () -> {
 			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) != null, "de novo no escuro, o lugar não serve");
+			for (int cx = cx0; cx <= cx1; cx++) {
+				for (int cz = cz0; cz <= cz1; cz++) {
+					level.setChunkForced(cx, cz, false);
+				}
+			}
 			sair(ajudante, j);
 			ajudante.succeed();
 		});
@@ -588,6 +606,52 @@ public class GameTestsV5 implements FabricGameTest {
 			}
 		}
 		ajudante.assertTrue(vidros > 0, "nenhum bloco com o vidro da S0 (o SonsDosMateriais.VIDRO)");
+		ajudante.succeed();
+	}
+
+	/** A 1ª semente a partir de {@code sal} cuja criatura é (ou não é) a silenciosa. */
+	static long sementeSilenciosa(boolean silenciosa, long sal) {
+		for (long k = sal;; k++) {
+			long s = Genomas.mistura(k);
+			if ((Genomas.sortear(s).temperamento() == Temperamento.SILENCIOSA) == silenciosa) {
+				return s;
+			}
+		}
+	}
+
+	/**
+	 * O sinal de verdade nunca no lugar da silenciosa (a V6 achou ao consertar os sons dela, 21/11/2026): com a silenciosa na vaga dele, 20
+	 * sinais caem longe dela (ao acaso em volta do jogador, a 16 a 40 blocos); com uma que soa no mesmo lugar, o sinal vai no lugar dela,
+	 * como sempre.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_sinal_silenciosa", timeoutTicks = 200)
+	public void oSinalNuncaNoLugarDaSilenciosa(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 17_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		resistente(j);
+		TesteDoDiretor.abrirNoite(level, j);
+		// a semente da vaga principal nesta noite: a silenciosa (o nascer reaproveita o registro da noite)
+		EstadoDaNoite.Registro reg = EstadoDaNoite.de(level).registroDaVaga(j.getUUID(), Vaga.PRINCIPAL, JanelaDaNoite.noite(level.getDayTime()),
+				() -> sementeSilenciosa(true, 0x5113_0001L));
+		BlockPos lugar = ajudante.absolutePos(new BlockPos(1, 1, 9));
+		CriaturaDoVirus c = TesteDoDiretor.porCacadora(level, j, lugar);
+		ajudante.assertTrue(c != null && c.silenciosa(), "a criatura da vaga não é a silenciosa");
+		for (int i = 0; i < 20; i++) {
+			Vec3 centro = TesteDoDiretor.sinal(level, j);
+			ajudante.assertTrue(centro.distanceTo(c.position()) > 2.0, "o sinal no lugar da silenciosa: " + centro);
+		}
+		c.discard();
+		// a que soa, no mesmo lugar: o sinal vai nela
+		reg.semente = sementeSilenciosa(false, 0x5113_0002L);
+		CriaturaDoVirus d = TesteDoDiretor.porCacadora(level, j, lugar);
+		ajudante.assertTrue(d != null && !d.silenciosa(), "a criatura que soa não nasceu");
+		Vec3 nela = TesteDoDiretor.sinal(level, j);
+		ajudante.assertTrue(nela.distanceTo(d.position()) < 0.01, "o sinal de verdade fora da criatura que soa: " + nela);
+		d.discard();
+		sair(ajudante, j);
+		relogio(level, relogioAntes);
 		ajudante.succeed();
 	}
 }

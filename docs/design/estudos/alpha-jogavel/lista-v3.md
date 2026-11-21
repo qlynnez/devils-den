@@ -29,8 +29,10 @@ cobre: a 1ª tarefa da frente V3 (as ações da criatura da Alpha jogável): o r
   por criatura (`JeitoDasAcoes.canhota`, o sal `0xA1FA_0309L`), o mesmo no atordoado, no levantar, na base (o rastejar e as esperas, que
   passaram a espelhar) e no debater; as ações de evento seguem espelhando por evento; e a AMPLITUDE do tremor × 0,7 a 1,3 pela semente (o sal
   `0xA1FA_030AL`) escala só o desvio em volta do fundo da parte do tremor (o `"tremor"` do JSON: o atordoado, o recuo, o levantar; o fundo
-  é a reta entre as pontas mais a média do resto: a deriva do recuo fica inteira). A prova: o `JeitoDasAcoesTest` (falhou antes, passa
-  depois).
+  é a reta entre as pontas mais a média do resto). A prova: o `JeitoDasAcoesTest` (falhou antes, passa depois). ⚑ **21/11/2026** (o pedido
+  do integrador): a parte em laço do recuo e a do atordoado FECHAM nas pontas (o gerador tira a deriva dos alvos e prende as pontas como
+  quadros-chave); no recuo, as mãos e os pés andavam 6 px no laço e pulavam na volta e quando a marca acabava. A prova: o
+  `oLacoDoRecuoFechaNasPontas` (falhou antes, passa depois).
 - **Os sais:** `0xA1FA_0300L` a `0xA1FA_033FL` (o `SaisTest`); toda semente em `long`.
 - **Nenhuma geração muda:** nenhuma digital.
 

@@ -249,5 +249,7 @@
   "block.devilsden_ruinas.terceiro_trilho": "Terceiro Trilho",
   "block.devilsden_ruinas.sinal_do_tunel": "Sinal do Túnel",
   "block.devilsden_ruinas.cabeca_do_sinal": "Cabeça do Sinal",
-  "block.devilsden_ruinas.mastro_do_sinal": "Mastro do Sinal"
+  "block.devilsden_ruinas.mastro_do_sinal": "Mastro do Sinal",
+  "devilsden_ruinas.vasculhar.nada": "Nada de útil.",
+  "devilsden_ruinas.vasculhar.ja_revirado": "Já foi revirado."
 }

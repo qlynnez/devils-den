@@ -56,8 +56,8 @@ class JeitoDasAcoesTest {
 
 	/**
 	 * Só o desvio do tremor em torno do FUNDO escala: a queda fica inteira; na volta do laço, o escalado pula só o que a ação assada pula
-	 * (nenhum pulo próprio); a deriva do recuo (o corpo que se afasta das mãos plantadas: os alvos, sem tremor) fica inteira; o tremor muda de
-	 * verdade; e a borda do levantar vai a 1.
+	 * (nenhum pulo próprio); os alvos do recuo (as mãos e os pés, sem tremor) ficam inteiros; o tremor muda de verdade; e a borda do levantar
+	 * vai a 1.
 	 */
 	@Test
 	void soODesvioDoTremorEscalaEmVoltaDoFundo() throws Exception {
@@ -102,7 +102,7 @@ class JeitoDasAcoesTest {
 						for (int k = 0; k < 3; k++) {
 							double d = Math.abs(es[k] - cru[k]);
 							if (alvo && a == rec) {
-								assertTrue(d < 0.1, "a deriva do recuo fica inteira: " + e.getKey() + " " + d + " px");
+								assertTrue(d < 0.1, "os alvos do recuo ficam inteiros: " + e.getKey() + " " + d + " px");
 							} else if (!alvo) {
 								efeito = Math.max(efeito, d);
 							}
@@ -118,6 +118,69 @@ class JeitoDasAcoesTest {
 			assertEquals(amp, JeitoDasAcoes.fatorDoTremor(lev, lev.tremorAte() / 2.0F, lev.tremorAte() / 2.0F, amp), 1e-6F);
 			assertEquals(1.0F, JeitoDasAcoes.fatorDoTremor(lev, lev.tremorAte() + 0.1F, lev.tremorAte() + 0.1F, amp), 1e-6F);
 		}
+	}
+
+	/**
+	 * O LAÇO QUE FECHA NAS PONTAS (o pedido do integrador, 21/11/2026): na parte em laço (o recuo e o atordoado), cada canal e cada alvo
+	 * acaba igual ao começo, e a volta não pula; no recuo, as mãos e os pés ficam parados no laço (antes andavam ~6 px em relação à raiz e
+	 * pulavam ~6 px na volta e, outra vez, quando a marca acabava depois de uma volta e o tempo ia ao fim da ação).
+	 */
+	@Test
+	void oLacoDoRecuoFechaNasPontas() throws Exception {
+		Map<String, Acao> acoes = EsqueletoDoPlano.acoes(null);
+		for (String nome : new String[] {"recuo", "atordoado"}) {
+			Acao a = acoes.get(nome);
+			assertTrue(a.temLacoNoFim(), nome + " tem a parte em laço no fim");
+			double pior = 0.0;
+			String onde = "";
+			float[] v0 = new float[3];
+			float[] v1 = new float[3];
+			for (Map.Entry<String, float[][]> e : canaisDe(a).entrySet()) {
+				LeitorDeAcoes.avaliar(e.getValue(), a.lacoDe(), v0);
+				LeitorDeAcoes.avaliar(e.getValue(), a.lacoAte(), v1);
+				for (int k = 0; k < 3; k++) {
+					if (Math.abs(v1[k] - v0[k]) > pior) {
+						pior = Math.abs(v1[k] - v0[k]);
+						onde = e.getKey();
+					}
+				}
+			}
+			System.out.printf(Locale.ROOT, "[V3] a volta do laço de %s: o maior pulo %.3f (%s)%n", nome, pior, onde);
+			assertTrue(pior <= 0.01, "a volta do laço de " + nome + " pula " + pior + " em " + onde);
+		}
+		// o recuo: as mãos e os pés parados no laço (a marca que acaba depois de uma volta leva o tempo ao fim da ação: nada pula)
+		Acao rec = acoes.get("recuo");
+		double anda = 0.0;
+		float[] fim = new float[3];
+		float[] v = new float[3];
+		for (Map.Entry<String, float[][]> e : rec.alvos().entrySet()) {
+			LeitorDeAcoes.avaliar(e.getValue(), rec.lacoAte(), fim);
+			for (int i = 0; i <= 56; i++) {
+				LeitorDeAcoes.avaliar(e.getValue(), rec.lacoDe() + (rec.lacoAte() - rec.lacoDe()) * i / 56.0F, v);
+				for (int k = 0; k < 3; k++) {
+					anda = Math.max(anda, Math.abs(v[k] - fim[k]));
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[V3] as mãos e os pés no laço do recuo: no máximo %.3f px do fim%n", anda);
+		assertTrue(anda <= 0.5, "as mãos e os pés do recuo andam " + anda + " px dentro do laço");
+	}
+
+	/** Os canais da ação: a rotação e a posição de cada osso, e cada alvo. */
+	private static Map<String, float[][]> canaisDe(Acao a) {
+		Map<String, float[][]> m = new LinkedHashMap<>();
+		for (Map.Entry<String, Acao.Canais> e : a.ossos().entrySet()) {
+			if (e.getValue().rotacao() != null) {
+				m.put(e.getKey() + "/rotacao", e.getValue().rotacao());
+			}
+			if (e.getValue().posicao() != null) {
+				m.put(e.getKey() + "/posicao", e.getValue().posicao());
+			}
+		}
+		for (Map.Entry<String, float[][]> e : a.alvos().entrySet()) {
+			m.put("alvo " + e.getKey(), e.getValue());
+		}
+		return m;
 	}
 
 	/** Os canais da ação com os do fundo: a rotação e a posição de cada osso, e cada alvo. */

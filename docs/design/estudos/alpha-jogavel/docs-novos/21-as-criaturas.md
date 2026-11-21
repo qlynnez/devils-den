@@ -1152,7 +1152,8 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   da aranha se apaga, para a que escala não seguir reto para dentro). O bote para no tique em que o próximo passo entraria no raio; o
   flanco escolhe pontos fora dele; de dentro do raio, nenhum golpe (`Caca.fogueiraSegura`, `noRaioDaFogueira`, `foraDoRaio`).
 - **A busca** (a PROCURA): vai à pista e procura em volta, em pontos a 4 a 10 blocos, de 3 a 6 s cada, na velocidade de 3,5 a 4,0.
-- **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador, o escuro primeiro, as poses de espera de 3 a 8 s (a pose
+- **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador (desde 21/11/2026, fora da TELA: o cone de 80° da V5,
+  `Visao.naTela`, e não os 60° do "viu de fato": ela nunca aparece no campo de visão), o escuro primeiro, as poses de espera de 3 a 8 s (a pose
   é da V3), a 2,5 a 3,0 blocos/s.
 - **A fuga do fogo** (a FUGINDO): corre para longe de quem a queimou até se enterrar.
 
@@ -1161,7 +1162,7 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 | o degrau | quando | o que acontece |
 |---|---|---|
 | o acumulado | a barra (40) no piso com menos de 40 de dano nos últimos 100 tiques | caída de 4 a 8 s, o levantar de 1 s (o evento 103), volta |
-| o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele; tudo em 15 a 30 s |
+| o grande | 40 ou mais em 100 tiques, ou explosão | cai (2 a 3 s), se enterra (2 s), some (invisível, invulnerável), sai da terra (2,46 s) perto do alvo, a 12 a 24 blocos e fora da vista dele (desde 21/11/2026, fora da TELA: o cone de 80°, `CriaturaDoVirus.pesNaTela`); tudo em 15 a 30 s |
 | o fogo e o calor | qualquer dano de fogo (o fogo, o queimar, a lava, o magma, a bola de fogo), sem esperar a barra; vale até sobre a caída | grita (101), foge (1,5 a 3 s), se enterra (o fogo apaga), some de 45 a 120 s × 0,75 a cada vez na mesma noite (mínimo 20 s), sai da terra perto do alvo; a marca QUEIMADA |
 | o sol | em qualquer mundo com o dia (a entidade não depende do mundo Devils Den): o relógio fora da faixa da noite (12.600 a 23.459) e o céu à vista dos olhos, conferidos a cada 20 tiques | grita e se enterra (sai do mundo) |
 
@@ -1314,6 +1315,7 @@ padrão do plano, cada uma trocável numa linha do `ParametrosDaNoite`.
 | o vulto e a revelação no palco | `Encenacao` | V-d |
 | os sinais do mundo (a porta, os cacos, o metal, o móvel) | `SinaisDaNoite` | V-d |
 | o gancho dos sons orgânicos (a V6 enche) | `SonsDoDiretor` | V-d |
+| o volume desses sons pela distância, com e sem o Sound Physics (a lei do núcleo; 21/11/2026) | `VolumeDoDiretor` | V-d |
 | o que o diretor diz a cada criatura (a V4 lê) | `ContextoDaNoite` | V-d |
 | o CSV e as linhas `[noite]` do log | `RegistroDaNoite` | V-d |
 | os ganchos dos GameTests | `TesteDoDiretor` | V-d |
@@ -1403,7 +1405,12 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
   120 s do outro): a porta que range, os cacos (o vidro do jogo e, desde 21/11/2026, o da S0: o `SonsDosMateriais.tipo(Material.VIDRO)`
   dos cacos de vidro, das garrafas, do balcão de vidro, do box e dos espelhos), o metal, o móvel que cai. Sem nada que soe ali, o som longe
-  da V6 (o `SonsDoDiretor`, que a V6 enche).
+  da V6 (o `SonsDoDiretor`, que a V6 enche). ⚑ Nunca no lugar da silenciosa (21/11/2026; a V6 achou ao consertar os sons dela): o sinal de
+  verdade soa perto de uma criatura dele que SOA; só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do jogador, como o
+  alarme falso (nem a voz do diretor nem o mundo em volta dela a entregam). ⚑ O som do bloco vai SÓ ao jogador, no nível do SUSSURRO no
+  ouvido a qualquer distância, com e sem o Sound Physics (21/11/2026, o `VolumeDoDiretor.doSinal` e o `ParametrosDaNoite.SUSSURRO_*`: o pico
+  de cada toque no nível da cama do vento calmo, −34,6 dBA; a calibração na lista V5, a V5-AA-15). Antes, o volume não cobria a distância e
+  o sinal além de ~16 a 28 blocos nem chegava.
 
 ### 6.5 A caçada que não para, a pista dosada e a graça
 
@@ -1456,7 +1463,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 | a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)` para o `Caca.acharQuemVe` pular quem está na graça (a linha é da V-e: o integrador) |
 | a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
 | a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
-| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`) |
+| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics |
 | a S2 (o vento) | o nível do medo | o `Medo.enviar` do núcleo; a S2 lê o `MedoNoCliente.nivel()`. ⚑ 21/11/2026: o Medo da caçada só nas ~80% e nunca na silenciosa, nem no aviso dela (a tabela 1.9 do doc 23 é da S2: o integrador) |
 | a S0 (o som dos materiais) | o vidro nos sinais | ⚑ 21/11/2026: o `SinaisDaNoite.toque` lê o `SonsDosMateriais.tipo(Material.VIDRO)` como os cacos (a linha da V5 nos contratos da S0 do doc 23: o integrador) |
 | o pacote 2 (a calibração) | os números e o CSV | o `ParametrosDaNoite` (a tabela vira dado), o CSV do `RegistroDaNoite`, os comandos abaixo |
@@ -1531,6 +1538,13 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   `DiretorDaNoite.emGraca(level, uuid)`. Sem ela, em grupo, a mente do outro jogador traz a caçadora de volta em 10 a 30 s e ela pode caçar
   de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
+- **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
+  pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
+  final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
+  e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
+  alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai
+  só ao jogador, no sussurro (a seção 6.4; o teste `VolumeDoDiretorTest.oSinalDoMundoChegaNoSussurro`). Falta o ouvido: a rodada com o
+  vento ligado e o dono decidem se o sussurro está no ponto.
 - **O Medo e o aviso em grupo:** vão só ao dono da caçadora (o `SonsDoDiretor.tocar` e a mente dele); quem é caçado pela criatura de outro
   jogador não os recebe. Medir no servidor dedicado com 2 jogadores (o plano 3.0, item 12).
 - **O clarão dos raios secos** como palco do vulto e **a tempestade de poeira como a hora dela**: pedem a Atmosfera (o mod das criaturas não
@@ -1709,8 +1723,8 @@ mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado 
 lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
 0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta do FUNDO da parte do tremor (o `"tremor"` do JSON: o
 atordoado e o recuo na parte em laço, o levantar no começo). O fundo (`JeitoDasAcoes.media`) é a reta entre as pontas da parte mais a
-média do resto: na parte parada (o atordoado), é a média; no recuo, a reta segue o corpo que se afasta das mãos plantadas (essa deriva
-fica inteira, só o tremor escala). No jogo, o fundo × (1 − f) mais a ação × f, no mesmo tempo: a pose da queda inteira, a borda de 0,08 s
+média do resto: na parte que fecha nas pontas (o atordoado e o recuo), é a média; numa parte com deriva, a reta a segue e a deriva fica
+inteira (só o tremor escala). No jogo, o fundo × (1 − f) mais a ação × f, no mesmo tempo: a pose da queda inteira, a borda de 0,08 s
 na entrada (e na saída, fora do laço), e a volta do laço pula só o que a ação assada pula; os alvos do IK, do mesmo jeito. A espera
 escolhida a cada parada (`espera` ou `espera_baixa`); o balanço dos braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene
 da V2 (a ordem, o tempo no chão, o passo, a altura, a cadência, o manco).
@@ -1775,10 +1789,16 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   A emenda do fim do levantar no rastejar (o que o cético pediu para conferir), pela conta sobre os JSON: 0,00° com os dois do mesmo lado
   (a base espelha junto), contra 53,6° na cabeça se o levantar espelhasse e a base não. A vitrine (o roteiro `alpha-aa-v3`) ficou pronta e
   não rodou: a fila do cliente estava atrás do build do trem (21/11/2026, 04:42).
-- **21/11/2026, um achado de antes do conserto, não mexido:** a parte em laço do recuo tem a deriva do corpo (as mãos e os pés plantados
-  andam ~6 px do modelo em relação à raiz em 1,17 s). Se a marca RECUANDO (20 a 40 tiques) passar da 1ª volta do laço (~1,3 a 1,7 s, pela
-  velocidade), os alvos pulam ~6 px na volta e, quando a marca acaba, de novo até ~6 px (o `Acao.tempo` sem segurar vai ao fim da ação; a
-  saída leva 0,25 s). Com a marca mais curta, nada pula. O conserto do tremor não aumenta esse pulo (o fundo segue a deriva).
+- **21/11/2026, o laço do recuo que fecha nas pontas** (o achado do conserto acima; o pedido do integrador, no mesmo ramo): a parte em
+  laço do recuo tinha a deriva do corpo (as mãos e os pés andavam 6 px do modelo em relação à raiz em 1,17 s: o corpo que se afastava das
+  mãos plantadas, uma vez só no trailer). Com a marca RECUANDO (20 a 40 tiques) além da 1ª volta (~1,3 a 1,7 s, pela velocidade), os alvos
+  pulavam 6 px na volta e, quando a marca acabava, de novo (o `Acao.tempo` sem segurar vai ao fim da ação). FEITO no gerador
+  (`lab/criaturas/acoes.py`): o `laco_fechado` tira dos alvos a deriva da parte em laço (a reta do começo ao fim dela) e o `cortar` prende as
+  pontas da parte como quadros-chave; os ossos já fechavam no assado e ficam como estão (a reta desfaria um Euler equivalente). Os JSON do
+  recuo e do atordoado mudaram: a volta do laço pulava 5,985 px no recuo e 0,322° na mandíbula do atordoado (o corte), e agora 0; as mãos
+  e os pés do recuo ficam a ≤ 0,015 px do fim no laço. No jogo a entidade foge sozinha na velocidade da caça: as mãos não ficavam plantadas
+  de todo jeito. A prova: o `oLacoDoRecuoFechaNasPontas` (o `JeitoDasAcoesTest`) falhou com os JSON de antes e passa com os novos; o
+  `test_a_parte_em_laco_fecha_nas_pontas` do lab.
 
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o

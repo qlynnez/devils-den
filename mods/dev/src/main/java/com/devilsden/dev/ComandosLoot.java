@@ -35,15 +35,11 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -53,15 +49,8 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.level.block.BarrelBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -476,27 +465,6 @@ final class ComandosLoot {
 		return 1;
 	}
 
-	/** A ficha guarda uma tabela de loot em qualquer profundidade (a etiqueta LootTable, como o jogo grava: o contrato com a L2)? */
-	static boolean temTabela(CompoundTag tag) {
-		if (tag.contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, Tag.TAG_STRING)) {
-			return true;
-		}
-		for (String chave : tag.getAllKeys()) {
-			Tag dentro = tag.get(chave);
-			if (dentro instanceof CompoundTag c && temTabela(c)) {
-				return true;
-			}
-			if (dentro instanceof ListTag lista && lista.getElementType() == Tag.TAG_COMPOUND) {
-				for (int i = 0; i < lista.size(); i++) {
-					if (temTabela(lista.getCompound(i))) {
-						return true;
-					}
-				}
-			}
-		}
-		return false;
-	}
-
 	/** O censo em andamento: chunk a chunk, até 40 ms por tique (como o /dd mapa). */
 	static final class Censo {
 		private static final long ORCAMENTO_NS = 40_000_000L;
@@ -560,44 +528,8 @@ final class ComandosLoot {
 
 		private void contar(int cx, int cz) {
 			LevelChunk chunk = this.level.getChunk(cx, cz);
-			// 0 baús, 1 com armadilha, 2 barris, 3 guardados com tabela, 4 sem, 5 veículos, 6 veículos com tabela, 7 vasculháveis, 8 vasculhados
-			long[] c = new long[9];
-			for (BlockEntity be : chunk.getBlockEntities().values()) {
-				BlockState estado = be.getBlockState();
-				ResourceLocation tipo = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
-				boolean comTabela = temTabela(be.saveWithoutMetadata());
-				if (estado.getBlock() instanceof ChestBlock || estado.getBlock() instanceof BarrelBlock) {
-					int qual = estado.getBlock() instanceof BarrelBlock ? 2 : estado.is(Blocks.TRAPPED_CHEST) ? 1 : 0;
-					c[qual]++;
-					BlockPos p = be.getBlockPos();
-					String tabela = be.saveWithoutMetadata().getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
-					this.baus.append(String.format(Locale.ROOT, "%d,%d,%d,%s,%s%n", p.getX(), p.getY(), p.getZ(),
-							BuiltInRegistries.BLOCK.getKey(estado.getBlock()), tabela));
-				} else if (tipo != null && tipo.getNamespace().equals("devilsden_carros") && tipo.getPath().equals("carro")) {
-					c[5]++;
-					c[6] += comTabela ? 1 : 0;
-				} else if (be instanceof RandomizableContainerBlockEntity || comTabela) {
-					int[] g = this.guardados.computeIfAbsent(String.valueOf(tipo), k -> new int[2]);
-					g[comTabela ? 0 : 1]++;
-					c[comTabela ? 3 : 4]++;
-				}
-			}
-			// os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3): a tag do Vasculhar
-			TagKey<Block> vasculhaveis = Vasculhar.vasculhaveis();
-			LevelChunkSection[] secoes = chunk.getSections();
-			for (LevelChunkSection secao : secoes) {
-				if (secao.hasOnlyAir() || !secao.maybeHas(s -> s.is(vasculhaveis))) {
-					continue;
-				}
-				for (int y = 0; y < 16; y++) {
-					for (int z = 0; z < 16; z++) {
-						for (int x = 0; x < 16; x++) {
-							c[7] += secao.getBlockState(x, y, z).is(vasculhaveis) ? 1 : 0;
-						}
-					}
-				}
-			}
-			c[8] = Vasculhar.marcas(chunk).size();
+			// a varredura das seções (os baús, mesmo sem ficha) e as fichas pendentes promovidas (a revisão de 21/11/2026): a ContagemDoCenso
+			long[] c = ContagemDoCenso.contar(chunk, this.baus, this.guardados);
 			this.csv.append(cx).append(',').append(cz);
 			for (int i = 0; i < c.length; i++) {
 				this.csv.append(',').append(c[i]);

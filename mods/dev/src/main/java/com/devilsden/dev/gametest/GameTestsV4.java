@@ -12,6 +12,7 @@ import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
@@ -19,6 +20,7 @@ import com.devilsden.criaturas.goals.caca.Caca;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.MetaDaInvestida;
+import com.devilsden.criaturas.goals.caca.MetaDeRondar;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
@@ -958,5 +960,41 @@ public class GameTestsV4 implements FabricGameTest {
 			fim.run();
 			ajudante.succeed();
 		});
+	}
+
+	/** O ponto na altura do olho do jogador, a {@code d} blocos, a {@code graus} do olhar (o jogador olhando para +z, o giro 0). */
+	static Vec3 aGraus(ServerPlayer j, double graus, double d) {
+		double a = Math.toRadians(graus);
+		return j.getEyePosition().add(-Math.sin(a) * d, 0.0, Math.cos(a) * d);
+	}
+
+	/**
+	 * FORA DA TELA (o integrador, 21/11/2026, a resposta à trava de coerência): as escolhas "fora da vista" da caça, o rondar
+	 * ({@code MetaDeRondar.vistoPorAlguem}) e o reaparecer depois de enterrada ({@code CriaturaDoVirus.pesNaTela}), usam o cone da TELA, de
+	 * 80°: um lugar a 70° do olhar conta como visto. O "viu de fato" ({@code Visao.viu}, 60°) não o conta, e era ele que essas escolhas
+	 * usavam: ela podia surgir ali, na borda da tela, com o FOV de 90 a 110 ou na tela 21:9. A 30°, visto; a 85°, fora da tela. O jogador
+	 * parado, olhando para +z; os lugares na altura do olho, a 5 blocos, sem nada no caminho.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_tela", timeoutTicks = 40)
+	public void oLugarA70GrausContaComoVisto(GameTestHelper ajudante) {
+		limpar(ajudante);
+		ServerLevel level = ajudante.getLevel();
+		ServerPlayer j = jogadorEm(ajudante, new BlockPos(5, 1, 1), 0.0F);
+		Vec3 a30 = aGraus(j, 30.0, 5.0);
+		Vec3 a70 = aGraus(j, 70.0, 5.0);
+		Vec3 a85 = aGraus(j, 85.0, 5.0);
+		Vec3 meioBloco = new Vec3(0.0, 0.6, 0.0);
+		// o "viu de fato" (60°): a 30° sim, a 70° não (a diferença que o conserto fecha)
+		ajudante.assertTrue(Visao.viu(j, a30), "o viu de fato não conta os 30°");
+		ajudante.assertFalse(Visao.viu(j, a70), "o viu de fato (60°) conta os 70°: o teste não mostraria nada");
+		// as escolhas da caça (o cone da tela, 80°): a 30° e a 70° vistos; a 85°, fora da tela
+		ajudante.assertTrue(MetaDeRondar.vistoPorAlguem(level, a70.subtract(meioBloco)), "o rondar escolheria um lugar a 70° do olhar");
+		ajudante.assertTrue(CriaturaDoVirus.pesNaTela(j, a70.subtract(meioBloco)), "o reaparecer escolheria um lugar a 70° do olhar");
+		ajudante.assertTrue(MetaDeRondar.vistoPorAlguem(level, a30.subtract(meioBloco)), "o rondar conta os 30° como fora da vista");
+		ajudante.assertTrue(CriaturaDoVirus.pesNaTela(j, a30.subtract(meioBloco)), "o reaparecer conta os 30° como fora da vista");
+		ajudante.assertFalse(MetaDeRondar.vistoPorAlguem(level, a85.subtract(meioBloco)), "o rondar conta os 85° (fora da tela) como vistos");
+		ajudante.assertFalse(CriaturaDoVirus.pesNaTela(j, a85.subtract(meioBloco)), "o reaparecer conta os 85° (fora da tela) como vistos");
+		fim(ajudante, j);
+		ajudante.succeed();
 	}
 }

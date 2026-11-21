@@ -1,6 +1,6 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; e a frente L3 (as Ruínas guardam: o pacote guardam das Ruínas — CandidatosDasRuinas, RuinasQueGuardam —, os 23 candidatos guarda ou não e por quê, o clique pelo UseBlockCallback, os grupos de vários blocos, o bloco posto pelo jogador marcado, a tag vasculhaveis das Ruínas, o /dd loot ruinas, o CandidatosDasRuinasTest, o GameTestsL3 e o roteiro alpha-l3)
 ---
 
@@ -63,14 +63,21 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   `BlockPlaceContext` do `BlockItem.place`), ANTES de pôr; o `vasculhar` olha a marca do anexo primeiro, para qualquer bloco, inclusive os
   que se vasculham pela forma. Sem isto, quebrar e pôr de novo daria o loot outra vez, sem fim. A marca sem sorteio é o
   `Vasculhar.marcarComoVasculhado`. A prova é o `GameTestsL0` (no trem).
-- O aviso na barra: "Nada de útil." e "Já foi revirado." (o `vasculhar` sem o aviso devolve o `Resultado`).
+- O aviso na barra, na língua do jogador: as chaves `Vasculhar.MENSAGEM_NADA` (`devilsden_ruinas.vasculhar.nada`: "Nada de útil." /
+  "Nothing useful.") e `MENSAGEM_JA_REVIRADO` (`devilsden_ruinas.vasculhar.ja_revirado`: "Já foi revirado." / "Already searched."), no
+  `pt_br.json` e no `en_us.json` das Ruínas, escritas pelo `lab/gera_loot.py` (o `MENSAGENS`; os textos são PROPOSTA). ⛑ 21/11/2026 (a
+  revisão independente): eram fixas em português (o `Component.literal`); o `VasculharTest.asMensagensTemAChaveNasDuasLinguas` confere que
+  o `Vasculhar` não tem texto fixo e que toda chave `devilsden_ruinas.*` do código existe nas duas línguas. A L3 usa as mesmas constantes no
+  `RuinasQueGuardam`. O `vasculhar` sem o aviso devolve o `Resultado`.
 - Os blocos que vasculham entram na tag `devilsden_ruinas:vasculhaveis` (o `Vasculhar.vasculhaveis()`, preguiçosa: a classe não toca registro nenhum ao carregar; cada mod no próprio
   `data/devilsden_ruinas/tags/blocks/`): o censo os conta, e o posto à mão nasce marcado. Na L0 a tag está vazia (a L1 e a L3 a enchem).
 - **As tabelas da L0 moram só nas pastas dela** (`chests`, `vasculhar`, `veiculos`, `carga`: a `TabelasDoLoot.PASTAS` e o `PASTAS_DA_L0` do
   gerador). A `blocks/` (o drop dos blocos das Ruínas) é dos geradores de cada frente: ⛑ 20/11/2026, o 1º gerador da L0 apagava a
   `loot_tables` inteira e levou as 244 tabelas de drop (a L3 achou); o gerador confere agora que as pastas dos outros ficam iguais, e o
-  `LootTest.asTabelasDosBlocosDasRuinasNaoSomem` trava a volta (todo bloco registrado nas Ruínas tem a tabela, salvo os 6 com o
-  `noLootTable`).
+  `LootTest.asTabelasDosBlocosDasRuinasNaoSomem` trava a volta: todo bloco registrado nas Ruínas (o `registrar("id")`, o
+  `registrarSemItem("id")` e, desde a revisão de 21/11/2026, o `Registry.register` direto com o id literal, como a `peca_da_cancela`) tem a
+  tabela, salvo os 7 sem tabela de propósito (o `noLootTable` ou sem item; a `peca_da_cancela` é a 7ª: sem item, só o desenho da cancela a
+  usa).
 
 ### Nenhum baú do jogo (a Terra)
 
@@ -89,6 +96,12 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   jogo (com o lugar e a tabela de cada um em `censo_baus.csv`), os guardados por tipo de ficha (com tabela e sem), os veículos (com tabela
   e sem: a etiqueta `LootTable` em qualquer profundidade da ficha, o contrato com a L2), os vasculháveis e os vasculhados; `censo.csv`, um
   chunk por linha.
+  ⛑ 21/11/2026 (a revisão independente): o censo de antes contava pelo `getBlockEntities()`, que só tem as fichas já criadas; a ficha que a
+  geração deixa PENDENTE (o chunk carregado sem tique, fora da distância de visão + 1: ~295 dos 1.024 chunks da amostra de raio 256) não
+  aparecia. Agora a `ContagemDoCenso` (o dev) acha os baús, os baús com armadilha e os barris pela VARREDURA das seções (o estado do bloco:
+  até o baú sem ficha) e os guardados e os veículos por TODAS as fichas, criadas e pendentes (`getBlockEntitiesPos` com o `getBlockEntity`,
+  que promove a pendente, como o salvar). A prova é o `GameTestsL0.oCensoVeAFichaPendenteEOBauSemFicha` (no trem). **Os "sem tabela" das
+  medidas de antes desta data são um piso** (a ficha pendente sem tabela não entrava).
 - `/dd loot vasculhar CHANCE TABELA`, `/dd loot chunk 1 X` e `/dd loot conferir 1 NOME`: o vasculhar do bloco que se olha, o chunk dele
   carregado ou não, e as receitas e o baú bônus no jogo rodando.
 - Os quatro passam pelo registro de hoje do `/dd loot` (a palavra e o número dele): o registro do dev é da reserva.
@@ -120,6 +133,10 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
 - **Os sais:** `0xA1FA_1101` a `0xA1FA_1105` (a faixa do pacote 1: `0xA1FA_1100` a `117F`; o pacote 2, `1180` a `11FF`).
 ## Os móveis da decoração que guardam, vasculham e marcam o renascer (a L1, o pacote 2, 20/11/2026)
 
+- ⛑ **21/11/2026, o de dois blocos posto à mão** (o conserto da revisão independente da Alpha): o gancho do "posto à mão" marca o lugar
+  clicado, que no móvel de dois blocos é o dos PÉS, e o vasculhar da decoração sorteia e marca na CABECEIRA. O `BlocoMovelDuplo.setPlacedBy`
+  marca agora também a cabeceira do vasculhável (a esteira de raio-x, o único de dois blocos que vasculha); o conserto fica na decoração,
+  que conhece o de dois blocos (as Ruínas não). A prova: o `GameTestsL1.aEsteiraPostaAMaoNasceReviradaNaCabeceira`, que reprovava antes.
 - **Quem guarda, e como** (a lista: `docs/design/estudos/alpha-jogavel/lista-l1p2.md`; o código: o `GuardaDaMobilia` da decoração; a
   arquitetura: a seção "Os móveis que guardam" do doc 14 da decoração): 23 GUARDADOS (a tela, com o tamanho pelo móvel: 5, 9, 18 ou 27; o
   loot `chests/<papel>_<nivel>` gravado pelo pacote 1), 75 VASCULHAM (`vasculhar/<papel>` ou `vasculhar/lixo`, pelo `Vasculhar.usar`, com
@@ -210,6 +227,12 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   barris**; 2.821 guardados da decoração (462 com tabela, 2.359 sem: os dos `Interiores` nascem vazios até a L1); 288 veículos (nenhum com
   tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
+  ⛑ 21/11/2026: este censo é o de antes (as fichas criadas; os "sem tabela", um piso). O **"0 baús" tem duas provas**: o censo e o save (o
+  `lab/conta_loot_moveis.py` da L1 lê as regiões, e o salvar promove toda ficha pendente: 0 baús nas 4 amostras da L1, abaixo).
+- **0 baús no mundo Devils Den** (o preset `minecraft:normal`, que a Terra troca). **Os outros tipos de mundo da tela de criar mundo**
+  (Superplano, Biomas grandes, Amplificado, Bioma único) **são o Minecraft comum**: o gerador e as estruturas do jogo, com os baús, os
+  carrinhos com baú, a água, os minérios, os mobs e o Nether (o pack trata "outro mundo" como o jogo comum desde 03/10/2026, o
+  `SemMobsComunsMixin`). Esconder esses tipos da tela é uma pergunta ao dono (a revisão independente de 21/11/2026); o código não muda.
 
 **20/11/2026, a L1, o pacote 1** (o ramo `alpha-l1p1`, com o merge do pacote 2):
 
@@ -296,7 +319,14 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   chave é o de baixo).
 - **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
   (quebrar a caixa aberta e pô-la de novo, que o item põe na forma 0, a fechada, daria o loot outra vez) e o integrador o pôs no tronco
-  para todos os mods; o `GameTestsL3` prova o central nos blocos das Ruínas.
+  para todos os mods. ⚑ 21/11/2026 (a revisão independente, confirmada pelo cético): nos grupos, a chave cai fora do lugar posto (a banca
+  de jornal posta à mão nasce na parte 0 de cima, e a chave dela é embaixo, ao lado), e a marca do lugar posto sozinha deixava a banca e a
+  caçamba de entulho soltarem sem fim; agora o `revirar` confere o grupo inteiro e, ao vasculhar, marca o grupo inteiro (fecha também o
+  guichê posto sobre um gerado e a porta do contêiner com um bloco quebrado). O `GameTestsL3` prova pelo caminho do item (o clique com o
+  item e o `BlockItem.place`) a caixa militar, a banca de jornal, a caçamba de entulho, o guichê sobre um guichê e a porta com um bloco
+  quebrado.
+- **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
+  revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
 - **A tag** `devilsden_ruinas:vasculhaveis` das Ruínas tem os 13 que guardam (o censo da L0 conta os blocos dela em toda forma: o contêiner
   inteiro, com o lado; a conta por lugar é o `/dd loot ruinas contar`).
