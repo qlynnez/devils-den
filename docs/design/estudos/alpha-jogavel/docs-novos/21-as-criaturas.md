@@ -1306,16 +1306,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 ### 6.4 O nascer, a encenação e os sinais
 
 - **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da TELA de todos (o cone de 80°, a seção do vulto abaixo), a ≥ 24 de todo
-  jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da terra) e o escuro coberto. As buscas são
-  espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela escolha da V2 (`Assinaturas.escolher`,
-  a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a memória do jogador e o filtro do lugar (a
-  que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e nenhuma gigante no interior); a V2 põe o
-  resto (nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. ⚑ A silenciosa nunca nas 2 primeiras noites DO CALENDÁRIO
-  (21/11/2026): o filtro dela vai pela noite do calendário (a seção 6.3), não pelo degrau, que a atração por ficar e o Difícil adiantam
-  (antes, quem passava a 1ª noite e ficava na base chegava ao degrau 3 na 2ª, e a silenciosa passava); o filtro nunca afrouxa (no filtro do
-  contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a noite). Quando o jogador a vê, a assinatura entra na
-  memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da V2 rastejando (0,99 × 1,75), e a da própria criatura
-  se confere de novo antes de pôr.
+  jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da
+  terra) e o escuro coberto. As buscas são espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
+  escolha da V2 (`Assinaturas.escolher`, a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a
+  memória do jogador e o filtro do lugar (a que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e
+  nenhuma gigante no interior); a V2 põe o resto (nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. ⚑ A silenciosa nunca
+  nas 2 primeiras noites DO CALENDÁRIO (21/11/2026): o filtro dela vai pela noite do calendário (a seção 6.3), não pelo degrau, que a
+  atração por ficar e o Difícil adiantam (antes, quem passava a 1ª noite e ficava na base chegava ao degrau 3 na 2ª, e a silenciosa
+  passava); o filtro nunca afrouxa (no filtro do contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a
+  noite). Quando o jogador a vê, a assinatura entra na memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da
+  V2 rastejando (0,99 × 1,75), e a da própria criatura se confere de novo antes de pôr.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
   escolhe a semente da vaga ali (o registro da noite, que o nascer reaproveita; o evento `escolha` no registro).
@@ -1366,8 +1366,8 @@ do próprio cliente, a meia-vida de 5 s), no máximo 1 vez por segundo: o aviso 
 nascer), o presságio da noite pesada (0,9 às 12.000, segurado 30 s), a queda do vento sem caçada (0,7 por 4 a 8 s, 0 a 2 por noite, ≥ 180 s
 entre duas) e a caçada a < 32 (0,4 + 0,6 × intensidade/100), ⚑ desde 21/11/2026 só na vaga que tirou o Medo do aviso (as ~80% do plano,
 até o amanhecer, na volta também) e nunca na silenciosa (o `VagaVista.silenciosa`): o vento não vira um radar de 32 blocos (a Q40 no padrão;
-antes caía em ~100% das caçadas, a silenciosa incluída; a prova da M7 na seção 6.10). Os pulsos de Escuridão (o efeito do jogo, que respeita a escala de
-acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já chegou, a ≤ 12; 3 a 5 s, ≥ 45 s entre dois.
+antes caía em ~100% das caçadas, a silenciosa incluída; a prova da M7 na seção 6.10). Os pulsos de Escuridão (o efeito do jogo, que
+respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 85 e a caçadora já chegou, a ≤ 12; 3 a 5 s, ≥ 45 s entre dois.
 
 ### 6.7 A noite na tela, as conquistas, o kit e o que cai de noite
 
@@ -1436,6 +1436,23 @@ ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com
 | o Pacífico e o dia | o Pacífico: 0 vivas (todas se enterraram); de volta ao Normal, a 2ª caçadora voltou a 25,2 (a caçada não para); o `/time set day`: recolhidas na hora, a noite fechada sem contar (a presença 60%, o Pacífico, o comando de tempo) |
 | nada no disco | 0 criaturas gravadas nos dois saves (o `lab/entidades_no_save.py`) |
 | o Medo | na caçada, ~1 envio a cada 3 s (a subida com a intensidade, o segurar de 2 s): o pacote 2 e a S2 calibram o segurar (⚑ o pacote 2: o segurar de 8 s, ~1 envio a cada 9 s; a seção 8.5) |
+
+**Os consertos da revisão independente (21/11/2026; o ramo `alpha-aa-v5p1`; a lista V5, a seção 4):** cada achado com o teste que falha com
+o comportamento de antes e passa com o conserto. Na vaga leve, as 5 classes da noite (`DegrausDaNoiteTest`, `EscaladaEMemoriaTest`,
+`JanelaDaNoiteTest`, `MenteDaNoiteTest`, `MilNoitesTest`): **31 de 31** com o conserto (a fase B, 02:47) e **25 de 31** com a API nova e o
+comportamento de antes (a fase A, 02:53): falham só os 6 testes novos, cada um pelo achado dele (a conta fechada da noite 0 não se
+esquecia; 329 silenciosas em 4.000 na 2ª noite de verdade; a revelação de novo depois de recarregar; o vento nas 20%; os 60,6° fora do cone;
+o vento em 100% na prova da M7, a silenciosa incluída: 171 de 171, e o Medo do aviso em 142 delas). Os 8 GameTests novos do `GameTestsV5`
+(cada um no seu lote) vão compilados para o trem.
+
+| a prova | o medido |
+|---|---|
+| a silenciosa na 2ª noite de verdade (V5-AA-01) | 0 em 4.000 escolhas em cada caso do degrau inflado (o Normal parado: o degrau 3; o Difícil: 4; o morto na 1ª: 3); na 3ª noite, ela volta |
+| a prova da M7 (V5-AA-11; o CSV `$DEVILSDEN_BUILD/m7/vento-das-cacadas.csv`, 2.000 noites da N3 no mundo de brinquedo) | o vento da caçada perto em **1.462 de 1.829** caçadas comuns (**79,9%**: exatamente as que tiraram o Medo do aviso no plano); nas **171** silenciosas, o vento em **0** e o Medo do aviso em **0** (antes do conserto: 100% e a silenciosa incluída) |
+| a mente refeita (V5-AA-06) | em 40 N1, recarregar logo depois da revelação não a repete, e depois do ensino não volta nem o aviso dele nem o nascer; a caçada soma |
+| o cone da tela (V5-AA-07) | 60,6° (a borda no FOV 90), 64,7°, 68,6° (no 110), 75°, 76° (o canto correndo) e 79° na tela; 81° fora |
+| o relógio que volta (V5-AA-03) | as contas da noite do relógio em diante se esquecem, e as de antes ficam; o `JanelaDaNoiteTest` agora com o `/time set` absoluto |
+| ⚑ o teste da V5-p2 | o `DegrausDaNoiteTest.oMedoDaCacadaPertoNaoMandaACada3s` usava o plano da semente 77, que é das ~20% sem o Medo do aviso: agora pega o 1º plano com ele a partir dela (o que ele mede, o segurar de 8 s, não mudou) |
 
 ### 6.11 O que ainda não está aqui
 
