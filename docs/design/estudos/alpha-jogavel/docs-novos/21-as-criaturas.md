@@ -1272,7 +1272,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   `MenteDaNoite.retomar`, com a caçada e a luz na mão somadas ao que já havia; antes, recarregar depois do ensino o repetia);
 - **a mente**, uma vez por segundo (cada jogador na sua fase do segundo), recebe o `Olhar` (o relógio, o Pacífico, o `doMobSpawning`, a
   presença, a vida perdida, a luz na mão, o quase-golpe, o grupo e o que se vê de cada vaga) e devolve os `Pedido` (o sinal, o chamado, o
-  presságio, o vulto, a revelação, o nascer, a pista, a contida, o soltar, o enterrar, o Medo, a Escuridão, a queda do vento);
+  presságio, o vulto, a revelação, o nascer, a pista, a contida, o soltar, o enterrar, o Medo, a Escuridão, a queda do vento). ⚑ Desde
+  21/11/2026 a mente, o dia dela e a vida de antes saem da memória do diretor (o `DoMundo`) quando a noite fecha (o passo das 23.459, no
+  mesmo tique, não a refaz: a conta fechada não tem mente), e o resto do jogador (o último título) quando ele sai do jogo fora da noite;
+  antes, o mapa crescia com cada jogador que passou uma noite, até o servidor parar;
 - **o evento atrasado não dispara:** passou há mais de 10 s (o salto do relógio, o jogador que entrou depois), pula. A caçada atrasada, sim:
   começa com o aviso curto;
 - **as vagas** de cada jogador: a PRINCIPAL (a criatura da noite: a revelação, os vultos, a 1ª caçadora, o ensino), a SEGUNDA e a TERCEIRA
@@ -1443,7 +1446,9 @@ o comportamento de antes e passa com o conserto. Na vaga leve, as 5 classes da n
 comportamento de antes (a fase A, 02:53): falham só os 6 testes novos, cada um pelo achado dele (a conta fechada da noite 0 não se
 esquecia; 329 silenciosas em 4.000 na 2ª noite de verdade; a revelação de novo depois de recarregar; o vento nas 20%; os 60,6° fora do cone;
 o vento em 100% na prova da M7, a silenciosa incluída: 171 de 171, e o Medo do aviso em 142 delas). Os 8 GameTests novos do `GameTestsV5`
-(cada um no seu lote) vão compilados para o trem.
+(cada um no seu lote: `v5_saiu`, `v5_relogio_volta`, `v5_queda`, `v5_fuga`, `v5_graca_grupo`, `v5_mente_sai`, `v5_encenacao_luz`, e o do
+vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`, o `GameTestsV0`, o `ComandosCriatura`, o
+`ComandosCriaturaDiretor` e o `MedidorDoTique`, contra as classes novas das criaturas): a prova é o trem.
 
 | a prova | o medido |
 |---|---|

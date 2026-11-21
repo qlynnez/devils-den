@@ -75,7 +75,8 @@ partir do main `71ad5ffc`. Cada achado tem o teste que FALHA com o comportamento
 leve nas duas fases (a fase A: a API nova com o comportamento de antes; a fase B: o conserto), e o GameTest compilado e provado no trem.
 O medido (21/11/2026, as 5 classes da noite): a fase B **31 de 31**; a fase A **25 de 31**, falham só os 6 testes novos; a prova da M7, o
 vento da caçada perto em **79,9%** das caçadas comuns (1.462 de 1.829) e em **0** das 171 silenciosas (na fase A: 100% e 171 de 171). O
-`DegrausDaNoiteTest` da V5-p2 pegava o plano da semente 77, que é das ~20% sem o Medo do aviso: agora pega o 1º com ele a partir dela.
+`DegrausDaNoiteTest` da V5-p2 pegava o plano da semente 77, que é das ~20% sem o Medo do aviso: agora pega o 1º com ele a partir dela. Os
+8 GameTests novos compilados pelo javac (com as 5 classes do dev que usam a noite, contra as classes novas das criaturas); a prova é o trem.
 
 | id | o achado (o pedaço da revisão) | o conserto | o teste |
 |---|---|---|---|
