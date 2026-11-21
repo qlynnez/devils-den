@@ -1849,6 +1849,17 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   sair da terra ANTES de gravar (a troca seca da vitrine, o "entra" 0, fica de fora) e conta o tempo de cada passo como o executor roda (um
   passo por tique; o 1º quadro no 3º tique do gravar); no passo 1, os 6 s pegam dois recomeços da vitrine (a queda de novo), que o jogo não
   tem. As javadocs da `VITRINE` (o `:espelho` inverte o lado) e do `canhota` (as 16 ações) acertadas com o código.
+- **21/11/2026 17:10, a rodada da vitrine `alpha-aa-v3`** (o ramo `alpha-aa-v3c`, o roteiro de `8ac699a5`; na fila do cliente desde as
+  12:45): o mundo criado, 0 erros, as 16 ações lidas e 0 recusadas, as 6 gravações e a foto (o vídeo e a folha fora do Git:
+  `C:\Users\pedro\.devilsden-build-alpha-v3\run\saida\v3aa_*\`). **O olho**, nas pranchas `docs/design/estudos/alpha-jogavel/v3-emendas-fase.jpg`
+  e `v3-emendas-evento-de-pe.jpg` (os quadros seguidos, a 20/s, de cada troca; a destra 20261142 e as canhotas 20261141 e 20261140): as
+  canhotas caem no atordoado com os braços para o lado delas, espelhadas da destra; nas 7 emendas com a base (o fim do levantar, o fim do
+  sair da terra, o começo do enterrar, as duas pontas do bote e as do de pé), NENHUMA troca de lado e nenhum salto de um quadro: a pose passa
+  na mistura do JSON, do mesmo lado, e os braços longos da 20261141 varrem do plantado (o IK dos alvos espelhados) ao passo do rastejar em
+  4 a 5 quadros. As trocas curtas (o começo do enterrar, 0,12 s, e o do bote, 0,06 s) são rápidas nos DOIS lados: é o `"entra"` do JSON,
+  não o lado. A medida da mudança da silhueta quadro a quadro confirma: o maior pico de cada canhota cai dentro da própria mistura, espalhado
+  em 2 a 5 quadros, como o da destra. O que o olho não alcança: a ~10 blocos e a 854 × 480, as criaturas pretas são silhuetas de ~50 px;
+  o lado e o salto se leem, cada braço (a, b ou c) não. Para ver braço a braço, uma câmera a ~3 blocos de uma criatura por vez.
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).
