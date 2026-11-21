@@ -23,7 +23,8 @@ import java.util.regex.Pattern;
  * distancia &lt;chunks&gt;                  a distância de visão do jogo de teste (2 a 32; foto de longe pede 32)
  * chave &lt;nome&gt;                        liga uma chave do mundo de teste NOVO; vem antes do "mundo" (desde o M4A2h-e)
  * sair                                fecha o mundo e o jogo
- * entregar                            termina o roteiro SEM fechar: o teclado e o mouse voltam ao dono (a rodada de jogo à mão)
+ * entregar                            termina o roteiro SEM fechar: o teclado e o mouse voltam ao dono (a rodada de jogo à mão); o
+ *                                     jogador de teste desliga, o brilho e os volumes ficam (desde 21/11/2026)
  * </pre>
  *
  * Os passos da E1 da Alpha (19/11/2026; a sintaxe e as saídas no doc 05, a tabela dos passos):
