@@ -71,7 +71,7 @@ cobre: a 1ª tarefa da frente G1 (anel 2; o pedido 4, os gráficos): o fork do P
 | G1.3 | ✔ lido: a reimplementação do método, com a permissão dada ao Photon; ✘ não conferido letra a letra (baixar era proibido): anotado no `CREDITOS.txt` |
 | G1.4 | ✔ sem a pasta `world-1` nem as linhas `program.world-1/*` |
 | G1.5 | ✔ o `pt_br.lang` e o `en_us.lang` |
-| G1.6 | ✘ **o BAIXO não chega aos 60 no jogador na avenida**, nem o mínimo do Photon (68,4 livre e 41,2 no jogador a 8 chunks; 57,3 e 26,4 a 12; na janela de 1.920 × 1.175 com o 2º monitor, doc 24 §7.5). O BAIXO ficou o mínimo do Photon (o mais perto) e a escolha vai ao dono (a pergunta, doc 24 §7.8). A 1ª rodada das variantes (12:02 a 12:38) não valeu: o shader não compilava sem a sombra |
+| G1.6 | ✘ **o BAIXO não chega aos 60 no jogador na avenida**, nem o mínimo do Photon (68,4 livre e 41,2 no jogador a 8 chunks; 57,3 e 26,4 a 12; na janela de 1.920 × 1.175, o 2º monitor ligado, doc 24 §7.5). O BAIXO ficou o mínimo do Photon (o mais perto) e a escolha vai ao dono (a pergunta, doc 24 §7.8). A 1ª rodada das variantes (12:02 a 12:38) não valeu: o shader não compilava sem a sombra |
 | G1.7 | ✔ o MEDIO anotado (a avenida: 29,9 livre e 16,1 no jogador) |
 | G1.8 | ✔ o ALTO anotado (26,9 e 12,9) |
 | G1.9 | ✔ o ULTRA anotado (19,3 e 12,4: "pede placa forte"); a sombra dos BEs só nele (a prancha `g1-sombra-dos-veiculos.jpg`) |
