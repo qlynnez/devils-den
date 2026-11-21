@@ -35,8 +35,8 @@ import net.minecraft.world.level.material.MapColor;
  * <p>
  * Os GANCHOS da Alpha (a R-A2, 19/11/2026): o SOM sai do material (o MateriaisDaMobilia e o SonsDosMateriais do núcleo; o da variante 0 aqui,
  * o de cada estado no BlocoMovel.getSoundType); a CLASSE e o tipo da ficha saem do GuardaDaMobilia (o GUARDADO tem a ficha, também o de dois
- * blocos); a ferramenta, a dureza e a cor do mapa seguem no Mobilia.madeira(). Hoje, tudo igual ao de antes: os de madeira soam madeira e o
- * resto metal, e os 19 guardados de antes têm a ficha de 27.
+ * blocos, com o tamanho da tela que o GuardaDaMobilia diz, de 5 a 54 lugares); a ferramenta, a dureza e a cor do mapa seguem no
+ * Mobilia.madeira(). O som de cada móvel é o do material dele na tabela que a S0 gerou (o MateriaisDaMobilia): nenhum soa o METAL de antes.
  */
 public final class BlocosDaDecoracao {
 	private static final Map<Mobilia, BlocoMovel> BLOCOS = new EnumMap<>(Mobilia.class);

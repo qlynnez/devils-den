@@ -133,8 +133,9 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 
 	/**
 	 * O SOM do estado (a R-A2 da Alpha, 19/11/2026; o molde: o DecoratedPotBlock do jogo, que muda o som pelo estado): o material da variante
-	 * desenhada (MateriaisDaMobilia, que a S0 enche) no SoundType do núcleo (SonsDosMateriais). Hoje, o mesmo de antes em todo estado: a
-	 * madeira soa WOOD; o resto, METAL. O passo, o quebrar, o pôr e o bater leem daqui (BlockBehaviour.BlockStateBase.getSoundType).
+	 * desenhada na tabela que a S0 gerou (o MateriaisDaMobilia: os 282 móveis e as variantes que mudam de material) no SoundType do núcleo
+	 * (SonsDosMateriais.tipo): o metal soa o metal gravado do jogo, a madeira soa madeira, o pano pano; nenhum móvel soa o METAL de antes (a
+	 * pedra no tom 1,5, que só o deHoje de reserva dá). O passo, o quebrar, o pôr e o bater leem daqui (BlockBehaviour.BlockStateBase.getSoundType).
 	 */
 	@Override
 	public SoundType getSoundType(BlockState estado) {
