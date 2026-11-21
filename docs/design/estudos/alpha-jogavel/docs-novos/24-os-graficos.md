@@ -335,3 +335,60 @@ shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique
 - `config/iris.properties`: `shaderPack=DevilsDenShaders.zip`, `enableShaders=false`, `disableUpdateMessage=true`.
 - A configuração do Sound Physics da S1 continua na mesma pasta, intocada. **A prova do YOSBR de verdade fica para a instalação limpa da P1**
   (o jogo de teste não o tem); na rodada da pasta nova, a cópia é feita à mão, como ele faz.
+
+### 7.7 O FPS dos degraus (a medir: a rodada espera a vez na máquina sozinha)
+
+O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 s como o jogador, cada degrau aplicado pelo `ddc graficos degrau` sem reiniciar) está pronto; a medida, com a trava `maquina-sozinha`, entra aqui.
+
+### 7.8 As provas
+
+- **Os testes** (a vaga leve, `:graficos:test --tests 'com.devilsden.graficos.*'`): 30 de 30 (o `DegrauTest` 5, o `TerrorIgualTest` 2, o
+  `PadroesDoYosbrTest` 3, o `EntregaDoShaderTest` 5, o `PropriedadesDoIrisTest` 6, o `PerfisDoShaderTest` 3, o `SugestaoDaPlacaTest` 4, o
+  `PreferenciasTest` 2). O `PerfisDoShaderTest` é o contrato com a G1: os perfis BAIXO, MEDIO, ALTO e ULTRA existem no `shaders.properties`
+  dela, e a sombra dos BEs só no ULTRA. O `:graficos:compileClientJava` vê as classes do Sodium e do Iris pelo `modCompileOnly` do
+  `mods/graficos/build.gradle` (o conjunto client herda o compileClasspath do main: não foi preciso a configuração por conjunto).
+- **A 1ª abertura numa pasta de jogo nova** (o roteiro `alpha-g3-primeira`; o `run/` vazio, só a cópia do YOSBR feita à mão; o Sodium e o Iris
+  pela chave da G0): duas rodadas (21/11/2026, 01:30 e 01:51), o mesmo resultado:
+  1. no `preLaunch`, "a entrega do shader: COPIADO" (o zip do jar em `shaderpacks/`, o SHA-256 igual ao do jar) e "o iris.properties
+     conferido: NADA" (o do YOSBR já aponta o nosso, que acabava de chegar);
+  2. antes da escolha (`ddc graficos`): "o degrau guardado: nenhum", a distância 8 (o Baixo do YOSBR), a simulação 12, as entidades 1.0, o
+     brilho 0,5, **o shader desligado**, o `Desenho` em 1,0; a placa "AMD Radeon(TM) Graphics" (INTEGRADA, a sugestão o Baixo);
+  3. a escolha do Baixo (`ddc graficos degrau baixo`, o mesmo caminho do botão) **sem reiniciar**: o perfil BAIXO (as 19 opções que diferem do
+     padrão do pacote no `.zip.txt`, regravado pelo Iris), o shader ligado e em uso, a Chuva, as folhas e a vinheta do Sodium, o `Desenho` em
+     0,75 / 0,625 / 0,75 / 0,75, o `graficos.json` gravado; o aplicar levou 7,9 s e 6,1 s na 1ª vez (o Iris recarrega o pacote) e 2,8 s e
+     2,3 s na 2ª; o Mínimo, 31 ms e 25 ms (só desliga);
+  4. o "Personalizado": com a distância mexida à mão (10), o estado diz "PERSONALIZADO: distância 10" e a tela "Custom (based on Low)"; o
+     Baixo de novo volta a "» Low «";
+  5. as fotos (`g3-telas.jpg`): a tela da 1ª abertura (a placa, a sugestão, a medida, os 5 degraus com o sugerido marcado, o "use fones" e o
+     áudio direcional ligado), a tela "Qualidade gráfica" no Personalizado e no Baixo, e a tela de opções com o "Qualidade gráfica..." ao lado do
+     "Concluído" (o jogo de teste em inglês: o `lang:en_us` de sempre; o pt_br está no mod).
+  **A tela da 1ª abertura sobre o título:** nas duas rodadas ela não abriu, porque a pasta nova mostra antes a tela de acessibilidade do
+  próprio jogo (o `onboardAccessibility`, padrão true na 1ª abertura de qualquer 1.20.1: `Minecraft.java:603-604`), e o roteiro cria o mundo
+  com ela à vista; a nossa espera o título (para o jogador, ela vem depois do "Continuar" da tela de acessibilidade).
+- **A troca de versão do shader** (o roteiro `alpha-g3-troca`): numa pasta com um `DevilsDenShaders.zip` de OUTRA versão (o Photon cru `b7a37418` com o nome do nosso: 9.410.863 bytes, o SHA-256
+  `2889b789...`) e um `DevilsDenShaders.zip.txt` de teste (87 bytes, `9885a0f7...`), o shader desligado: na abertura (21/11/2026, 04:38),
+  "a entrega do shader: REGRAVADO"; depois, o zip em `shaderpacks/` é o do jar (3.507.582 bytes, `3599704e...`, o mesmo SHA-256) e o `.zip.txt`
+  está **byte a byte o mesmo** (o SHA-256 `9885a0f7...` e a data de antes, 01:55:20).
+- **O log** das rodadas: nenhum ERROR do `devilsden_graficos`, nenhuma exceção do Sodium ou do Iris, nenhum erro de mixin. As linhas
+  `DefaultPreprocessorListener ... error: #endif without #if` (INFO) são do pré-processador do Iris lendo o shader; o Photon cru da G0 também
+  as dá (3 no `latest.log` da G0): da G1, se valer olhar.
+
+### 7.9 O que fica para as outras frentes
+
+- **A G1** (o shader): os perfis com estes nomes (o `PerfisDoShaderTest`); a noite de cada degrau pelo alvo do Mínimo (a luminância de cada
+  degrau na 7.7); a Atmosfera debaixo do shader.
+- **A V5 / o integrador** (a pergunta da 7.1): fixar ou não a simulação em 6 chunks em todos os degraus.
+- **A P1** (o pacote): o YOSBR (0.1.2), o Sodium e o Iris no manifesto; o `pack/config/yosbr/` no `overrides`; a prova do YOSBR de verdade na
+  instalação limpa (que o `options.txt` e o `iris.properties` cheguem e que a 1ª abertura pergunte); o `devilsden_graficos` no pacote (o
+  zip do shader vai dentro dele: o `overrides/shaderpacks/` não é preciso).
+- **A G0b** (os veículos com o Iris): o `CarroRenderer`; a G3 só escreve o fator do `Desenho`.
+- **O texto da medida na 1ª abertura** (`devilsden_graficos.primeira.medida`, o en_us e o pt_br) diz o FPS medido aqui na 680M; a medida
+  nova muda o texto.
+
+### 7.10 Como medir de novo
+
+- **O lote da G3** (fora do Git): `C:\Users\pedro\.devilsden-build-alpha-g3\g3_lote.sh <worktree> <BD> primeira|troca|igual|fps` (prepara o
+  `run/`, a vigia da G0, o `rodada_em.sh` com `-Pdevilsden.render=iris`, as saídas em `<BD>\resultados\<tipo>\`); o `g3_tudo.sh` roda o igual,
+  o fps e a 3ª 1ª abertura numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
+- **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
+  `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
