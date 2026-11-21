@@ -1337,7 +1337,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
   120 s do outro): a porta que range, os cacos (o vidro do jogo e, desde 21/11/2026, o da S0: o `SonsDosMateriais.tipo(Material.VIDRO)`
   dos cacos de vidro, das garrafas, do balcão de vidro, do box e dos espelhos), o metal, o móvel que cai. Sem nada que soe ali, o som longe
-  da V6 (o `SonsDoDiretor`, que a V6 enche).
+  da V6 (o `SonsDoDiretor`, que a V6 enche). ⚑ Nunca no lugar da silenciosa (21/11/2026; a V6 achou ao consertar os sons dela): o sinal de
+  verdade soa perto de uma criatura dele que SOA; só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do jogador, como o
+  alarme falso (nem a voz do diretor nem o mundo em volta dela a entregam).
 
 ### 6.5 A caçada que não para, a pista dosada e a graça
 
