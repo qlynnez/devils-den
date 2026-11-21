@@ -1763,11 +1763,18 @@ leva o jogador ao ponto de nascer e acaba a medida (a crítica técnica M6). O `
   perdido", e o quase-golpe) e que o CSV escreve na coluna `vida`;
 - **a cura roda:** o dano virtual sara pelas regras do `FoodData.tick` (a fome cheia com saturação: a cada 10 tiques; a fome ≥ 18: 1 ponto a
   cada 80 tiques), e cada ponto curado gasta 6 de exaustão de verdade: a fome cai como cairia;
-- **a morte virtual:** a vida que vale chega a 0: a linha `morte_virtual`, a sequência zera, a vida e a fome voltam cheias sem sair do lugar
-  e, de noite, a graça do diretor (como o `MorteNaNoite`). O `/dd criatura medida imortal` conta e enche a vida SEM a graça (a caçada segue:
-  o tempo presa e o custo do tique pedem a perseguição que não acaba);
+- **a morte virtual:** a vida que vale chega a 0: a linha `morte_virtual`, e a vida e a fome voltam cheias sem sair do lugar. O
+  `/dd criatura medida imortal` só conta e enche a vida (a caçada segue: o tempo presa e o custo do tique pedem a perseguição que não acaba);
 - **o resto do dano é de verdade** (a fome, a queda, o fogo), com a morte cancelada pelo `ALLOW_DEATH` (a vida e a fome devolvidas, a linha
   `morte_cancelada`);
+- ⚑ **a morte do modo é a morte do jogo** (o conserto de 21/11/2026, sobre a regra nova da graça da V5-p1): com a graça ligada, as duas
+  mortes (a virtual, com a fonte do golpe dela, e a cancelada, com a fonte dela) passam pelo `MorteNaNoite.depois`, o mesmo caminho da morte
+  de verdade: a sequência zera e, de noite, o `DiretorDaNoite.morteDeNoite` decide. **A graça só quando ela o pegou** (a fonte é a criatura,
+  ou uma caçadora na CAÇA atrás dele a < 16 blocos); nas outras (a queda longe dela, a fome), a noite fica `morreu` (não sai como
+  sobrevivida), a caçada segue e o degrau não desce. Antes, o modo dava a graça ele mesmo em toda morte virtual de noite, e a morte cancelada
+  não marcava nada. Na calibração de 20/11 toda morte virtual foi pelo golpe dela (a graça vale igual), e nenhuma foi cancelada nas noites
+  medidas: o medido da 8.7 fica. As provas: o `MorteDoModoTest` (a guarda do código: o modo não dá a graça por conta própria) e o GameTest
+  `aMorteDoModoSegueARegraDaNoite` (no trem: a virtual pelo golpe dela dá a graça; a queda sem ela, não; a queda com ela atrás, sim);
 - **o que o modo NÃO reproduz:** o empurrão do golpe, o tranco vermelho na tela e o desgaste da armadura × 3 da V4 (o golpe virtual não chega
   ao `hurt`). As linhas novas do CSV: `golpe_virtual`, `morte_virtual`, `morte_cancelada` e `presa`.
 
