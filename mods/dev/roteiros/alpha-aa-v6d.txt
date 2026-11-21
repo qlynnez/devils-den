@@ -1,0 +1,29 @@
+# A silenciosa no abrigo, a 4ª onda da revisão independente (a AA-V6, 21/11/2026; o pacote aa-onda4/V6.md): os 3 GameTests do abrigo
+# que a onda mexe, um por vez no cliente (o /test run com o nome do teste; o resultado no log): o pendurado que soa como no jogo (o quadro
+# com o doEntityDrops desligado e a moldura já calada caem mudos), o que cai por tabela (agora com a papoula na terra) e os pendurados na
+# base do pilar (ficam presos no bloco que desceu; a moldura do topo cai, só de perto). Roda no ramo de antes do conserto (os dois novos
+# falham pelo motivo certo) e no de depois (os três passam). Um mundo novo, o diretor desligado (só as criaturas dos testes).
+distancia 8
+mundo teste_alpha_aa_v6d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.openduradodasilenciosasoacomonojogo
+esperar 400
+comando test clearall 200
+sincronizar 200
+comando test run gametestsv4abrigo.oquecaicomoblocodasilenciosasoseouvedeperto
+esperar 400
+comando test clearall 200
+sincronizar 200
+comando test run gametestsv4abrigo.ospenduradosnabasedopilarficamcomasilenciosa
+esperar 1600
+comando test clearall 400
+sincronizar 200
+esperar 100
