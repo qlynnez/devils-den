@@ -68,8 +68,8 @@ Também se olham, nas mesmas fotos: a cancela, os fios e o avião ao meio-dia (o
 
 ## 5. Os docs e a passagem
 
-- O doc 24 (`docs-novos/24-os-graficos.md`, novo): a base (a guarda, a chave, o FPS, as regressões e o como medir de novo); as linhas do
-  `00-mapa.md` em `docs-novos/linhas-do-mapa.md` (a porta é intocável até a Q8).
+- O doc 24 (`docs/arquitetura/24-os-graficos.md`, novo): a base (a guarda, a chave, o FPS, as regressões e o como medir de novo); as linhas do
+  `00-mapa.md` (no mapa desde 21/11/2026; antes, num arquivo à parte, até a Q8).
 - As fichas do Sodium e do Iris em `docs/modpack/` (a licença, a versão, o lado, o que mexe, o que se mediu) e a linha de cada uma no
   `00-catalogo.md`.
 - O `python lab/t_docs.py` passa. As linhas da memória vão na passagem ao integrador.

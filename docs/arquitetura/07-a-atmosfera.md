@@ -1,6 +1,6 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede, vento e client, com o client.vento: o motor do vento que não se repete da Alpha, o comando de cliente ddc som; os mixins ChuvaNoChao, Neblina, Tremor, CeuNublado e MusicaDaNoite), lab/gera_sons.py (com lab/vento/: os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
@@ -172,7 +172,7 @@ o `CatalogoNoCliente`). A lógica pura fica no pacote `vento/` do `src/main` (o 
   tempestade V 0,94 e ~17 rajadas por minuto; o chamado 5,7 dB; o presságio, o ganho 0; a noite, o tom 0,88; o aviso, 9,9 dB; a música
   cortada às 12.000; o streaming 2 a 4 de 8) e a gravação de 10 min no jogo (o WAV, a máquina sozinha): a autocorrelação da textura no
   máximo 0,058, sem pico de repetição (o vento de hoje em laço dá 1,0 em 12 s).
-- O como inteiro, as provas e o contrato com a V5 e a V6: `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, a seção 1.8.
+- O como inteiro, as provas e o contrato com a V5 e a V6: [[23-o-som]], a seção 1.8.
 
 ### Medido em 03/10/2026 (rodadas m2-atmosfera e m2-chuva, mundo teste_m2, semente 20261003)
 

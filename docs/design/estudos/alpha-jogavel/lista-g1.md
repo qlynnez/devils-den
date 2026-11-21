@@ -7,7 +7,7 @@ cobre: a 1ª tarefa da frente G1 (anel 2; o pedido 4, os gráficos): o fork do P
 > pode já usar algum recurso de shader que esteja disponível na internet, baixar isso e criar o nosso próprio", `docs/design/03-alpha-jogavel.md:96-97`;
 > "do mais realista ao mais básico", `:94`; "o jogador, ele tem que ter medo da noite", `:39`) e as regras dele (Q43: a sombra dos veículos
 > só no Ultra; Q44: a noite igual em todos os degraus, a tocha na mão sem shader fica fora; a neblina e o céu da Atmosfera são jogabilidade).
-> O pedido é `pedidos/G1.md`; o plano, a 2.4 do `plano.md`; a base, a G0 (`docs-novos/24-os-graficos.md`).
+> O pedido é `pedidos/G1.md`; o plano, a 2.4 do `plano.md`; a base, a G0 (`docs/arquitetura/24-os-graficos.md`).
 
 ## 1. O fork (a família G-sh: `pack/shaderpacks/DevilsDenShaders/`)
 
@@ -53,7 +53,7 @@ cobre: a 1ª tarefa da frente G1 (anel 2; o pedido 4, os gráficos): o fork do P
 |---|---|---|---|
 | G1.19 | o FPS de cada perfil | o roteiro `alpha-g1-fps` (o `alpha-g0-fps` passo a passo: as 3 cenas, 60 s, livre e jogador, 12 chunks, o `options.txt` da base da E1) com a trava `maquina-sozinha`, uma rodada por perfil | a tabela no doc 24, contra o Sodium e o Photon cru da G0 |
 | G1.20 | as fotos | o roteiro `alpha-g1-fotos` no mundo `medida_alpha_g1_1` (a semente 20261003): a manhã, a areia e o depois, a poeira, dentro de casa, o céu fechado, a noite no 0,5 e no 1,0, a cancela, os fios e o avião; no Mínimo e nos 4 perfis | as pranchas comprimidas no Git; nenhum ERROR do shader no log |
-| G1.21 | o doc 24 | a seção da G1 em `docs-novos/24-os-graficos.md` | o `python lab/t_docs.py` passa |
+| G1.21 | o doc 24 | a seção da G1 em `docs/arquitetura/24-os-graficos.md` | o `python lab/t_docs.py` passa |
 
 ## 6. O que fica fora (e quem faz)
 

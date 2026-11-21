@@ -24,7 +24,7 @@ som nasce aqui. A música "GHOSTEMANE - BONESAW" do zip do trailer NUNCA entra: 
     python lab/sons_da_criatura.py --portao            NÃO gera: sai com 1 se algum .ogg do mod vem de origem sem o sim do dono (a Q15)
     python lab/sons_da_criatura.py --fontes PASTA      as fontes que não estão no zip (a reserva CC0: o campo "arquivo" dentro da PASTA)
 
-Trocar um som é editar a LISTA e rodar de novo: nenhuma linha de Java muda (o portão da licença: docs-novos/23-o-som.md).
+Trocar um som é editar a LISTA e rodar de novo: nenhuma linha de Java muda (o portão da licença: docs/arquitetura/23-o-som.md).
 """
 import io
 import json

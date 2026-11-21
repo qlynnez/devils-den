@@ -1,6 +1,6 @@
 ---
 title: Iris 1.7.6 (Fabric 1.20.1) — os shaders, sobre o Sodium
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a ficha do Iris 1.7.6+mc1.20.1 (a Alpha jogável, o pedido 4: os gráficos): a origem, a versão, o arquivo e o hash, a licença, o lado, o que o fabric.mod.json declara (o Sodium 0.5.x, as bibliotecas aninhadas), o que ele mexe no jogo (a sombra antes do setupRender, a sombra dos BEs, a neblina e o céu pelos uniforms), o que se conferiu com os nossos mods e o que se mediu no jogo de teste (a G0, 20/11/2026), e por que está no pack
 ---
 
@@ -29,7 +29,7 @@ cobre: a ficha do Iris 1.7.6+mc1.20.1 (a Alpha jogável, o pedido 4: os gráfico
   uniforms; se ela aparece, decide o shader (a G1 casa o "Devils Den Shaders" com ela). O que se viu no jogo está abaixo.
 - **No jogo de teste** (desde a G0, 20/11/2026): só com a chave `-Pdevilsden.render=iris` do `mods/dev/build.gradle` (o Iris e o Sodium do
   cache, `--offline`; as 3 bibliotecas aninhadas entram à parte, porque o Loom tira os jars aninhados do mod que remapeia). A base, o FPS e
-  as regressões: `docs/design/estudos/alpha-jogavel/docs-novos/24-os-graficos.md`.
+  as regressões: [[../arquitetura/24-os-graficos]].
 
 ## O que se mediu (a G0, 20/11/2026)
 

@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
  */
 class RevisaoDosSonsTest {
 	static final Path LISTA_DO_LAB = Paths.get("..", "..", "lab", "criaturas", "sons_da_criatura.json");
-	static final Path DOC_23 = Paths.get("..", "..", "docs", "design", "estudos", "alpha-jogavel", "docs-novos", "23-o-som.md");
+	static final Path DOC_23 = Paths.get("..", "..", "docs", "arquitetura", "23-o-som.md");
 	static final Path LISTA_V6 = Paths.get("..", "..", "docs", "design", "estudos", "alpha-jogavel", "lista-v6.md");
 
 	// ---------------------------------------------------------------- 1. a silenciosa no abrigo
