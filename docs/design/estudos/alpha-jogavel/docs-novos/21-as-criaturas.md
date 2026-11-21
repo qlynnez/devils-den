@@ -1460,7 +1460,8 @@ criatura se mexe: os props e os veículos seguem parados.
 | o roteiro da captura | `mods/dev/roteiros/alpha-v3.txt` | — |
 
 Os sais: `0xA1FA_0300L` (a velocidade das ações), `0301` (o espelho), `0302` (a ordem dos apoios), `0303` (o tremido das fases), `0304` (a
-espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0306` (o espelho do debater).
+espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, a força e a fase), `0309` (o LADO da criatura: o atordoado, o
+levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espelho do debater) saiu em 21/11/2026: o debater segue o lado.
 
 ### 7.2 O caminho: do trailer ao jogo, como DADO
 
@@ -1502,6 +1503,7 @@ espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, 
  "cabeca": "jogador" | "acao",                              # a cabeça segue o jogador por cima, ou a ação manda nela
  "apoios": true | false,                                    # o IK dos apoios por baixo (o JSON não traz os ossos das cadeias)
  "espelhavel": true | false, "camada": "corpo" | "soma",    # a "soma" vai por cima do andar (o debater)
+ "tremor": {"de": <s>, "ate": <s>},                        # a parte do tremor: o jogo escala o desvio dela em volta da média (× 0,7 a 1,3)
  "ossos": {"<osso>": {"rotacao": [[t, x, y, z], ...], "posicao": [[t, x, y, z], ...]}, ...},
  "alvos": {"a_e": [[t, X, Y, Z], ...], ...}}               # os punhos no espaço da raiz (X para a esquerda, Y para BAIXO, Z para trás, px)
 ```
@@ -1575,10 +1577,15 @@ espera), `0305`, `0307` e `0308` (o balanço dos braços soltos: a frequência, 
 
 ### 7.6 Nada com cara de padrão
 
-A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase, como o sair da terra, seguem o tempo da fase); o espelho por
-semente e por evento (a mesma criatura varia o lado do bote); a espera escolhida a cada parada (`espera` ou `espera_baixa`); o balanço dos
-braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene da V2 (a ordem, o tempo no chão, o passo, a altura, a cadência, o
-manco).
+A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase, como o sair da terra, seguem o tempo da fase); **o LADO da
+criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes): o atordoado e o levantar espelham juntos (ela cai e levanta do
+mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado (o fim do levantar emenda no rastejar sem a cabeça trocar de
+lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
+0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta da MÉDIA da parte do tremor (o `"tremor"` do JSON: o
+atordoado e o recuo na parte em laço, o levantar no começo): no jogo, a média × (1 − f) mais a ação × f, a pose da queda inteira, a borda de
+0,08 s na entrada (e na saída, fora do laço); os alvos do IK, do mesmo jeito; a espera escolhida a cada parada (`espera` ou
+`espera_baixa`); o balanço dos braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene da V2 (a ordem, o tempo no chão, o
+passo, a altura, a cadência, o manco).
 
 ### 7.7 Os contratos
 
@@ -1631,6 +1638,12 @@ braços compridos trocando de apoio com as mãos no chão; e a caça no escuro m
 preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
 
 ### 7.10 O que ainda não está aqui
+
+- **21/11/2026, o conserto da revisão independente** (o workflow `wf_26b31566-1ea`, confirmado pelo cético `wf_3e7398bf-403`; o ramo
+  `alpha-aa-v3`): o atordoado e o levantar NUNCA espelhavam (o `daFase` tocava sempre a versão sem espelho) e o tremor não variava pela
+  semente (só a velocidade), contra a lista (§1: "nada com cara de padrão"); toda criatura desabava com a cabeça e os braços do mesmo lado.
+  FEITO: o lado fixo da criatura e a amplitude do tremor em volta da média (7.6); o `JeitoDasAcoesTest` falhou com o comportamento de antes
+  e passa com o conserto.
 
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o

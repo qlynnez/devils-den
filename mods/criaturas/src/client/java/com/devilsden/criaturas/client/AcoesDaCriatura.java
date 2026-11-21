@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.acoes.Acao;
+import com.devilsden.criaturas.acoes.JeitoDasAcoes;
 import com.devilsden.criaturas.acoes.LeitorDeAcoes;
 import com.google.gson.JsonParser;
 
@@ -37,14 +38,29 @@ import net.minecraft.server.packs.resources.ResourceManager;
 public final class AcoesDaCriatura implements SimpleSynchronousResourceReloadListener {
 	private static final String EXTENSAO = ".json";
 
-	/** Uma ação pronta: a pura e a do jogo; e a espelhada (ou null). */
-	public record Pronta(Acao acao, AnimationDefinition definicao, @Nullable Acao espelho, @Nullable AnimationDefinition definicaoDoEspelho) {
+	/**
+	 * Uma ação pronta: a pura e a do jogo; a espelhada (ou null); e a POSE MÉDIA da parte do tremor, a dela e a da espelhada (ou null: a
+	 * amplitude do tremor pela semente, {@code JeitoDasAcoes}).
+	 */
+	public record Pronta(Acao acao, AnimationDefinition definicao, @Nullable Acao espelho, @Nullable AnimationDefinition definicaoDoEspelho,
+			@Nullable Acao media, @Nullable AnimationDefinition definicaoDaMedia, @Nullable Acao mediaDoEspelho,
+			@Nullable AnimationDefinition definicaoDaMediaDoEspelho) {
 		public AnimationDefinition definicao(boolean espelhada) {
 			return espelhada && this.definicaoDoEspelho != null ? this.definicaoDoEspelho : this.definicao;
 		}
 
 		public Acao acao(boolean espelhada) {
 			return espelhada && this.espelho != null ? this.espelho : this.acao;
+		}
+
+		@Nullable
+		public Acao media(boolean espelhada) {
+			return espelhada && this.espelho != null ? this.mediaDoEspelho : this.media;
+		}
+
+		@Nullable
+		public AnimationDefinition definicaoDaMedia(boolean espelhada) {
+			return espelhada && this.espelho != null ? this.definicaoDaMediaDoEspelho : this.definicaoDaMedia;
 		}
 	}
 
@@ -92,7 +108,9 @@ public final class AcoesDaCriatura implements SimpleSynchronousResourceReloadLis
 			try (Reader leitor = e.getValue().openAsReader()) {
 				Acao a = LeitorDeAcoes.ler(JsonParser.parseReader(leitor).getAsJsonObject(), arquivo);
 				Acao esp = a.espelhavel() ? a.espelhada() : null;
-				Pronta p = new Pronta(a, montar(a), esp, esp == null ? null : montar(esp));
+				Acao m = JeitoDasAcoes.media(a);
+				Acao me = esp == null ? null : JeitoDasAcoes.media(esp);
+				Pronta p = new Pronta(a, montar(a), esp, esp == null ? null : montar(esp), m, m == null ? null : montar(m), me, me == null ? null : montar(me));
 				if (lidas.putIfAbsent(a.nome(), p) != null) {
 					throw new IllegalArgumentException("a ação " + a.nome() + " está em dois arquivos");
 				}
