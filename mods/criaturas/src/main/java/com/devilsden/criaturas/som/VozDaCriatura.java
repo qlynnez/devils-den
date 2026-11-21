@@ -116,29 +116,62 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	}
 
 	/**
-	 * O volume do toque (0 a 1) para o nível sair o da curva depois da atenuação linear do OpenAL, que vai de 1 no lugar a 0 na
-	 * {@code atenuacao} ({@code Channel.linearAttenuation}: o ganho 1 − d/atenuação). 0: o toque não sai.
+	 * O volume do toque (0 a 1) para o nível sair o da curva depois da atenuação linear do OpenAL ({@link #ganhoDoJogo}). 0: o toque não
+	 * sai.
 	 */
 	public static float volume(double distancia, int atenuacao) {
-		double linear = 1.0 - distancia / atenuacao;
+		double linear = ganhoDoJogo(distancia, atenuacao);
 		if (linear <= GANHO_MINIMO) {
 			return 0.0F;
 		}
 		return (float) Math.min(1.0, alvo(distancia) / linear);
 	}
 
-	// ---------------------------------------------------------------- (o esqueleto do conserto da revisão: o comportamento de antes)
-
-	/** O alcance dos sons do abrigo no mundo (o do evento do jogo com o volume ≤ 1). */
-	public static final double ALCANCE_NO_MUNDO = 16.0;
-
-	/** Quem está a esta distância ouve o som do abrigo dela? (ANTES: todos a menos de 16 blocos) */
-	public static boolean ouveNoMundo(boolean silenciosa, double distancia) {
-		return distancia < ALCANCE_NO_MUNDO;
+	/**
+	 * O ganho da atenuação linear que o OpenAL aplica ao som com posição, na distância, com o volume ≤ 1 (o alcance M = a {@code atenuacao}).
+	 * <ul>
+	 * <li>O jogo puro ({@code Channel.linearAttenuation}: o modelo linear, a referência 0, o rolloff 1): 1 − d/M.</li>
+	 * <li>Com o Sound Physics Remastered (1.4.10 e 1.5.1; a revisão independente de 21/11/2026, conferida no javap do SourceMixin): o mod
+	 * divide o M pelo {@code attenuation_factor} quando ligado e põe a referência em M'/2 sempre (a injeção no fim do
+	 * {@code linearAttenuation} não confere o "enabled"). O ganho vira 2·(1 − d/M'), cortado em 1 pelo AL_MAX_GAIN: o dobro (+6 dB) do jogo
+	 * puro além de M'/2.</li>
+	 * </ul>
+	 */
+	public static double ganhoDoJogo(double distancia, int atenuacao) {
+		if (!soundPhysics) {
+			return 1.0 - distancia / atenuacao;
+		}
+		double m = atenuacao / fatorDoSoundPhysics;
+		return Math.max(0.0, Math.min(1.0, 2.0 * (1.0 - distancia / m)));
 	}
 
-	/** O Sound Physics Remastered está no jogo? (ANTES: guardado e não usado) */
+	// ---------------------------------------------------------------- os consertos da revisão independente (21/11/2026)
+
+	/** O alcance dos sons do abrigo no mundo (o roer, o arranhar, a porta, a terra): o do evento do jogo com o volume ≤ 1. */
+	public static final double ALCANCE_NO_MUNDO = 16.0;
+
+	/**
+	 * Quem está a esta distância ouve o som do abrigo dela (o servidor manda; a V4, pacote 2)? A silenciosa, só abaixo de
+	 * {@link #SILENCIOSA_ATE}, como os sons que o cliente toca ({@link #audivel}): ela não entrega o lugar de longe roendo a porta.
+	 */
+	public static boolean ouveNoMundo(boolean silenciosa, double distancia) {
+		return distancia < (silenciosa ? SILENCIOSA_ATE : ALCANCE_NO_MUNDO);
+	}
+
+	private static volatile boolean soundPhysics;
+	private static volatile double fatorDoSoundPhysics = 1.0;
+
+	/**
+	 * O cliente diz se o Sound Physics Remastered está no jogo e o fator dele ({@code attenuation_factor}, só com o "enabled"; 1 sem o
+	 * mod): o {@link #ganhoDoJogo} muda de lei.
+	 */
 	public static void usarSoundPhysics(boolean ligado, double fator) {
+		soundPhysics = ligado;
+		fatorDoSoundPhysics = fator > 0.0 ? fator : 1.0;
+	}
+
+	public static boolean comSoundPhysics() {
+		return soundPhysics;
 	}
 
 	/** O ganho de cada som em relação à voz (PROPOSTA). */

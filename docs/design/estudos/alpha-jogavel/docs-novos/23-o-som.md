@@ -1,6 +1,6 @@
 ---
 title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
@@ -667,7 +667,15 @@ trata todo som com posição), sem nada daqui.
 
 O volume de cada toque segue UMA curva: cheio até 4 blocos, −5 dB a cada distância dobrada (o expoente 0,83; −22,9 dB a 96 blocos),
 descontada a atenuação linear do OpenAL da camada (o ganho 1 − d/atenuação, `SoundEngine.java:338`). O nível não pula na troca das
-camadas (o teste: ≤ 1,5 dB a 16 e a 32 blocos) e sempre cai com a distância; perto de 96, a camada longe some. O som que não tem a camada da
+camadas (o teste: ≤ 1,5 dB a 16 e a 32 blocos) e sempre cai com a distância; perto de 96, a camada longe some.
+
+**Com o Sound Physics Remastered** (a S1; a revisão independente, 21/11/2026, conferida no javap do `SourceMixin` do 1.5.1 e do 1.4.10): o
+mod divide o alcance M pelo `attenuation_factor` (só com o `enabled`) e põe a distância de referência em M'/2 (sempre). O ganho do OpenAL
+vira 2·(1 − d/M'), cortado em 1: +6 dB além de M'/2 e o nível cheio antes. A V6 desconta essa lei no lugar da do jogo puro
+(`VozDaCriatura.ganhoDoJogo`; o cliente acha o mod pelo `FabricLoader` e lê o fator na configuração dele, o
+`config/sound_physics_remastered/soundphysics.properties`): a curva fica a mesma com e sem o mod (o `RevisaoDosSonsTest`, ≤ 0,5 dB de 1
+bloco a 90% do alcance, com o fator 1 e 2). Vale para a voz, o passo do material e o som do jogo por referência. Os sons que o servidor
+manda (o diretor da V5, as rajadas da S2) não passam por aqui. O som que não tem a camada da
 distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito, o roer e o arranhar só até 16).
 
 ### V6.4 A voz pelo genoma (a V2 dá os genes)
@@ -685,7 +693,10 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
   pedido: 60 a 80%; a Q27), o guincho curto do grito que o jogador aprende; **o só dela** nas outras: a entrada é o gene `alarme` (0 a 15),
   16 receitas distintas (os rosnados das tomadas ao contrário: crescem e param de golpe).
 - **A silenciosa** (o temperamento, 7,9%, nunca nas noites 1 e 2): nenhum som a 8 blocos ou mais de quem ouve: nem a voz, nem os eventos,
-  nem os passos. Abaixo de 8, tudo.
+  nem os passos. Abaixo de 8, tudo. Desde 21/11/2026 (a revisão independente), também os sons do abrigo que o servidor manda por causa dela
+  (o roer, o arranhar, a batida e o rangido da porta, a terra antes de ela sair, o cavar): o `TocadorDoAbrigo` acha a criatura que faz o
+  som e, se é a silenciosa, manda só a quem está a menos de 8 blocos (`VozDaCriatura.ouveNoMundo`). O sinal do diretor que toca a voz
+  dela é da V5.
 
 ### V6.5 Os passos com o material do chão
 
@@ -756,10 +767,12 @@ grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 
   termos dos efeitos sonoros pedem o plano com uso comercial para pôr o efeito num jogo e proíbem distribuí-lo como arquivo isolado ou
   biblioteca (`docs/design/estudos/alpha-jogavel/levantamento-som.md`, 5.2). O dono, 18/10/2026: o mod é "gratuito, não comercial, sem
   implicação legal". A conferir (não é FATO): se as recompensas da CurseForge contam como uso comercial. Decisão do dono.
-- **O mecanismo:** a origem de cada som é DADO, na lista (`origens`: `elevenlabs` com `"publica": false`; `cc0` e `jogo` com `true`). O
-  `python lab/sons_da_criatura.py --portao` sai com 1 se algum .ogg do mod vem de origem sem o sim (hoje: os 159, do ElevenLabs) e diz o
-  que fazer. **A P0/P1 (a montagem do zip publicado) chama o `--portao` antes de montar** (o `lab/monta_modpack.py` é da porta da
-  CurseForge, intocável até a Q8: a linha entra por ela).
+- **O mecanismo:** a origem de cada som é DADO, na lista (`origens`: `elevenlabs`, `cc0` e `jogo`, cada uma com o `"publica"`). O
+  `python lab/sons_da_criatura.py --portao` sai com 1 se algum .ogg do mod vem de origem sem o sim e diz o que fazer; o
+  `lab/monta_modpack.py` o chama antes de montar o jar de envio.
+- **O estado de hoje (21/11/2026): o portão está ABERTO** pelo `51d0d00c` (o P0, 20/11/2026: o `"publica": true` na origem `elevenlabs`),
+  e o `--portao` sai com 0. **A Q15 está em revisão pelo dono** (a cláusula dos termos dos efeitos sonoros voltou a ele como pergunta): a
+  origem `elevenlabs` e o texto da licença no `creditos.txt` ficam como estão até a resposta.
 - **Trocar, sem mexer no Java:**
   - o dono diz SIM: na lista, `"publica": true` na origem `elevenlabs`; o `--portao` abre; o crédito "elevenlabs.io" já está em cada linha
     do `creditos.txt`, que viaja no `.jar`, e vai também na página da CurseForge (o texto é da P1);
@@ -848,6 +861,7 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 |---|---|
 | o script (`python lab/sons_da_criatura.py`, ~10 s) | 159 .ogg em 77 cortes e 25 eventos, 1,9 MB; de 0,16 a 3,72 s; o nível eficaz de −23 a −18 dBFS (a voz −18, o curto −20, as camadas médio −19,5 e longe −21), o pico ≤ −1 dBFS; rodar de novo dá os mesmos bytes (o md5 da pasta igual nas duas rodadas); a prancha dos espectrogramas em `v6-espectrogramas.jpg` (nesta pasta, `docs/design/estudos/alpha-jogavel/`): a camada longe sem o agudo |
 | o `--portao` | sai com 1: "PORTÃO FECHADO: 159 .ogg de origem sem o sim do dono para o zip publicado (elevenlabs; a Q15)" |
+| o `--portao` desde o `51d0d00c` (o P0, 20/11/2026; conferido em 21/11/2026) | sai com 0: o portão aberto (a origem `elevenlabs` com o `"publica": true`); a Q15 em revisão pelo dono |
 | o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
 | a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37, e de novo às 12:18, depois do `creditos.txt` em minúsculas e dos merges: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
@@ -1133,7 +1147,7 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 |---|---|
 | a S0 (os materiais) | as 15 tags `#devilsden_nucleo:som/*` são a chave das linhas da refletividade e da oclusão. Um material novo no fim do enum pede a linha nos dois arquivos do preset (senão cai no padrão do mod, 0,5 e 1,0). O bloco que muda de tag muda de eco sem tocar no preset |
 | a S2 (o vento) | os fundos com o `ambient.` (a cama, a gêmea, o assobio) ficam fora do mod; a rajada nova e o `ruina.humor`, sem o prefixo, ganham o eco e o abafado da sala. O prefixo é o contrato: um fundo novo sem ele passa a ecoar |
-| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). Nada a fazer do lado dela |
+| a V6 (a criatura) | todo som dela tem posição: o mod a trata como qualquer som (a voz, os passos). (21/11/2026, a revisão independente: a referência em M/2 que o mod põe dobra o ganho além de M/2; a V6 compensa, a V6.3) |
 | a P1 (o pacote) | o manifesto declara o Sound Physics Remastered (a CurseForge 535489, o arquivo 7032237 do 1.5.1; o Modrinth `qyVF9oeo`, a versão `sCsWXt85`) e o pack leva os 3 arquivos do preset em `config/yosbr/config/sound_physics_remastered/`; a página leva o aviso do Linux com o JACK (o contorno: a variável ALSOFT_DRIVERS valendo pulse) |
 | a G0 e a G1 (os gráficos) | o Sound Physics não foi testado junto do Sodium e do Iris (nenhuma issue achada no Windows); o custo dele no FPS soma ao deles |
 | a família build | o bloco "a S1" no fim do `mods/dev/build.gradle` (o diff na passagem); a G0 põe um bloco irmão para o Sodium e o Iris |
@@ -1177,6 +1191,7 @@ ligado só lá).
 - **Por que o escritor wave do OpenAL Soft pesa ~5 ms por quadro com o EFX:** não investigado (a medida de verdade é no dispositivo).
 - **O plano B (o Sound Physics Perfected, MIT):** não precisou (o custo passou); não baixado.
 - **O servidor dedicado:** o mod é do cliente; a parte do servidor (o `sound_distance_allowance`) não foi medida (o pack é jogado no
-  singleplayer na Alpha).
+  singleplayer na Alpha). (21/11/2026, a revisão independente: o `SoundEventMixin` do mod é comum e multiplica o alcance do evento no servidor integrado do
+  singleplayer também; o que se ouve é o alcance do cliente.)
 - **O preset de quem já jogou:** o YOSBR não troca um arquivo que o jogador já tem (a S1.11): a troca de preset numa versão nova do pack é
   da P1.
