@@ -24,7 +24,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code ParametrosDaNoite.CONE_DA_TELA_GRAUS}): o campo de visão do jogo é vertical, e a borda da tela larga passa dos 60° (a 16:9 fica a
  * ~61° no FOV 90 e a ~69° no 110; a 21:9 passa dos 60° já no FOV ~73). Desde 21/11/2026 (o integrador), os lugares "fora da vista" da
  * caça também usam este cone, pela {@link #naTela}: o rondar ({@code MetaDeRondar.vistoPorAlguem}) e o reaparecer depois de enterrada
- * ({@code CriaturaDoVirus.pesNaTela}). O desenho: ela nunca some nem aparece no campo de visão.</li>
+ * ({@code CriaturaDoVirus.pesNaTela}); e, no abrigo, a saída de emergência e as flechas do alto ({@code LugaresDeSair.visto}, pelo
+ * {@code LugarDeNascer.naTela}). O desenho: ela nunca some nem aparece no campo de visão.</li>
  * </ul>
  */
 public final class Visao {
