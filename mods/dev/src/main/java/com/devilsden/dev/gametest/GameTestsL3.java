@@ -266,6 +266,8 @@ public class GameTestsL3 implements FabricGameTest {
 		ServerLevel level = t.getLevel();
 		ItemStack item = new ItemStack(bloco.asItem());
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, item);
+		// agachado, como o jogador que põe um bloco contra outro que se usa (o guichê de baixo, que guarda): o jogo não usa o bloco, põe o item
+		jogador.setShiftKeyDown(true);
 		BlockPos contra = t.absolutePos(contraRel);
 		BlockHitResult acerto = new BlockHitResult(Vec3.atCenterOf(contra).relative(face, 0.5), face, contra, false);
 		InteractionResult clique = UseBlockCallback.EVENT.invoker().interact(jogador, level, InteractionHand.MAIN_HAND, acerto);
@@ -273,6 +275,7 @@ public class GameTestsL3 implements FabricGameTest {
 		InteractionResult posto = ((BlockItem) item.getItem()).place(new BlockPlaceContext(jogador, InteractionHand.MAIN_HAND, item, acerto));
 		t.assertTrue(posto.consumesAction(), "o BlockItem não pôs " + bloco + ": " + posto);
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		jogador.setShiftKeyDown(false);
 		BlockPos onde = contra.relative(face);
 		t.assertTrue(level.getBlockState(onde).is(bloco), "o lugar posto não tem " + bloco);
 		return onde;
