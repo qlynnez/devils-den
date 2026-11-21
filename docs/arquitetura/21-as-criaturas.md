@@ -1404,7 +1404,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   conta todo nascer antes das 13.000. A busca de lugar que já rodava na hora da volta também espera: a cada tique, o diretor pergunta à
   mente (o `daBusca`), e a busca segue só se a vaga ainda espera o nascer e o relógio está nas caçadas; antes das 13.000 ela espera, e
   sai se a vaga virou ausente (nada põe a criatura numa vaga ausente). O `/dd criatura encenar caca` no crepúsculo diz a hora de
-  verdade (às 13.000, ou o reaviso das 13.000 e o nascer às 13.100), pelo `MenteDaNoite.nascerDoForcado`.
+  verdade (às 13.000, ou o reaviso das 13.000 e o nascer às 13.100), pelo `MenteDaNoite.nascerDoForcado`. ⚑ A 4ª reverificação
+  (21/11/2026): a busca também sai depois das 22.500 (na madrugada nada nasce; a vaga desiste no fim do prazo dela); na volta para
+  o crepúsculo, a busca do vulto que rodava sai (o vulto já passou e não se repete); e de 22.382 em diante, quando o fim do aviso pode
+  cair depois das 22.500 (o passo é a cada segundo), o encenar não começa o aviso e diz que é tarde.
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1465,6 +1468,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   fora da graça (o `MenteDaNoite.reabrirNaVolta`): a livre volta livre (a caçada do plano começa na hora dela), a que estava em uso
   volta ausente, pelo reaviso curto depois dos 10 a 30 s, e a que ainda está no mundo, a meio de se enterrar, fica como estava. A de
   ensino não volta. Os sinais, os vultos e as quedas que já passaram não voltam (a 6.3). Antes, a noite seguia ~8,7 min sem caçada.
+  ⚑ A 4ª reverificação (21/11/2026): o aviso que o `/dd criatura encenar` põe numa vaga encerrada apaga o fim guardado dela (o
+  `iniciarAviso`): a volta do relógio não a reabre com o papel novo (o encenar ensino na vaga da caçadora encerrada a fazia voltar
+  como a de ensino).
 - **A intensidade** (0 a 100): +2 por ponto de vida perdido, +10 ao vê-la a < 16 (1 a cada 10 s), +1/s em caçada, +15 no quase-golpe (1 a
   cada 5 s), −1,5/s sem criatura a < 32.
 - **A pista:** a caçadora na PROCURA (a V4 a põe lá) recebe, depois de 8 a 20 s × (1 + intensidade/100), a REGIÃO a 12 + 12 × intensidade/100

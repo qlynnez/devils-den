@@ -365,9 +365,10 @@ public final class MenteDaNoite {
 	 * A busca de lugar do nascer de uma vaga (o diretor pergunta a cada tique; a 3ª reverificação, 21/11/2026): segue só se a mente ainda
 	 * espera o nascer dessa vaga e o relógio está nas caçadas. Antes das 13.000 (a busca que já rodava na volta para o crepúsculo), espera.
 	 * Se a vaga não espera mais o nascer (virou ausente na volta, desistiu, a graça), sai: nada põe no mundo a criatura de uma vaga ausente.
+	 * Depois das 22.500 também sai (a 4ª reverificação: na madrugada nada nasce; a vaga desiste no fim do prazo dela).
 	 */
 	public DaBusca daBusca(Vaga v, int r) {
-		if (this.estado[v.ordinal()] != Estado.NASCENDO) {
+		if (this.estado[v.ordinal()] != Estado.NASCENDO || r > JanelaDaNoite.CACADAS_FIM) {
 			return DaBusca.SAI;
 		}
 		return r < JanelaDaNoite.CACADAS_INICIO ? DaBusca.ESPERA : DaBusca.SEGUE;
@@ -376,8 +377,13 @@ public final class MenteDaNoite {
 	/**
 	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
 	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
+	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª reverificação): o passo é a cada segundo, então
+	 * de 22.382 em diante o fim do aviso pode cair depois das 22.500, quando nada nasce.
 	 */
 	public static int nascerDoForcado(int r) {
+		if (r + AVISO_MIN + SEGUNDO - 1 > JanelaDaNoite.CACADAS_FIM) {
+			return PlanoDaNoite.SEM;
+		}
 		if (r + AVISO_MIN >= JanelaDaNoite.CACADAS_INICIO) {
 			return r + AVISO_MIN;
 		}
@@ -409,6 +415,9 @@ public final class MenteDaNoite {
 		this.papel[i] = p;
 		this.ate[i] = ate;
 		this.desde[i] = r;
+		// o aviso novo (o forcar numa vaga encerrada) apaga o fim guardado dela: a volta do relógio não a reabre com o papel novo (a 4ª
+		// reverificação: o encenar ensino na vaga da caçadora encerrada a fazia voltar como a de ensino)
+		this.antesDoFim[i] = null;
 		this.medoDoAviso[i] = comMedo;
 		this.medoAvisoAte[i] = comMedo ? ate + AVISO_SEGURA_DEPOIS : PlanoDaNoite.SEM;
 		this.adiada[i] = false;

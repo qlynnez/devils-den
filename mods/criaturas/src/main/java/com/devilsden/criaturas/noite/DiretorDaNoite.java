@@ -491,6 +491,12 @@ public final class DiretorDaNoite {
 				if (mente != null) {
 					mente.relogioVoltou((int) Math.min(antes - dt, (long) JanelaDaNoite.DIA));
 				}
+				if (JanelaDaNoite.relogio(dt) < JanelaDaNoite.CACADAS_INICIO) {
+					// a volta para o crepúsculo (a 4ª reverificação): a busca do vulto que rodava sai (o vulto já passou e não se repete; de
+					// 12.600 a 12.999, só a revelação põe criatura)
+					UUID u = e.getKey();
+					m.buscas.removeIf(b -> b.jogador.equals(u) && b.tipo == TipoDeBusca.VULTO);
+				}
 				ficam++;
 				continue;
 			}
@@ -678,7 +684,8 @@ public final class DiretorDaNoite {
 			}
 			if (b.tipo == TipoDeBusca.CACADA) {
 				// a 3ª reverificação (21/11/2026): a mente diz se a busca segue (a vaga ainda espera o nascer, nas caçadas), espera (a busca que
-				// já rodava na volta para o crepúsculo: nada nasce antes das 13.000) ou sai (a vaga virou ausente: nada põe a criatura nela)
+				// já rodava na volta para o crepúsculo: nada nasce antes das 13.000) ou sai (a vaga virou ausente: nada põe a criatura nela; e,
+				// desde a 4ª, depois das 22.500: na madrugada nada nasce)
 				MenteDaNoite mente = m.mentes.get(b.jogador);
 				MenteDaNoite.DaBusca d = mente == null ? MenteDaNoite.DaBusca.SAI : mente.daBusca(b.vaga, JanelaDaNoite.relogio(dt));
 				if (d == MenteDaNoite.DaBusca.SAI) {
@@ -1255,16 +1262,20 @@ public final class DiretorDaNoite {
 			}
 			case "caca", "ensino" -> {
 				Papel p = tipo.equals("caca") ? Papel.CACADORA : Papel.ENSINO;
-				List<Pedido> l = mente.forcar(Vaga.PRINCIPAL, p, JanelaDaNoite.relogio(dt));
+				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000; e (a 4ª) de 22.382 em diante o fim do
+				// aviso pode cair depois das 22.500, quando nada nasce: o aviso nem começa, para a mensagem não prometer o que não vem
+				int r = JanelaDaNoite.relogio(dt);
+				int nasce = MenteDaNoite.nascerDoForcado(r);
+				if (nasce == PlanoDaNoite.SEM) {
+					return "tarde: depois das 22.500 nada nasce, e o aviso de agora não chegaria ao nascer a tempo: nada começou";
+				}
+				List<Pedido> l = mente.forcar(Vaga.PRINCIPAL, p, r);
 				if (l.isEmpty()) {
 					return "a vaga principal está em uso (ou a graça): nada";
 				}
 				for (Pedido x : l) {
 					cumprir(level, estado, m, ej, mente, j, x);
 				}
-				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000
-				int r = JanelaDaNoite.relogio(dt);
-				int nasce = MenteDaNoite.nascerDoForcado(r);
 				String quando = nasce == r + AVISO_MIN ? "nasce em 5 s"
 						: nasce == JanelaDaNoite.CACADAS_INICIO ? "no crepúsculo: nasce às 13.000, quando as caçadas começam"
 								: "no crepúsculo: o reaviso às 13.000, quando as caçadas começam, e o nascer às "
