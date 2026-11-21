@@ -166,7 +166,7 @@ public final class LugaresDeSair {
 	}
 
 	/** O alvo (um jogador) vê o lugar? (o "viu" do servidor: o cone e a linha de visão até 96 blocos) */
-	static boolean visto(LivingEntity alvo, BlockPos p) {
+	public static boolean visto(LivingEntity alvo, BlockPos p) {
 		return alvo instanceof ServerPlayer jogador && Visao.viu(jogador, Vec3.atCenterOf(p).add(0.0, 0.1, 0.0));
 	}
 }

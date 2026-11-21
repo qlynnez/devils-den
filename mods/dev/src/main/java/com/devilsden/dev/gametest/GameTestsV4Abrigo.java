@@ -12,6 +12,7 @@ import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LenhaDaFogueira;
+import com.devilsden.criaturas.goals.abrigo.LugaresDeSair;
 import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
@@ -1216,5 +1217,40 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			medida(String.format(Locale.ROOT, "a saída de emergência: presa %d tiques; saiu a %.1f blocos, fora da vista", e.tiquesPresa, d));
 			tirar(a, c, j);
 		});
+	}
+
+	/**
+	 * O "FORA DA VISTA" DA SAÍDA DE EMERGÊNCIA É O DA TELA (a revisão independente, 21/11/2026, o pedido do integrador): um lugar a ~70° do
+	 * olhar conta como visto (o cone de 80° do {@code LugarDeNascer.naTela}, o mesmo da V5 no tirar do mundo e no nascer); a ~84°, não. Os 60°
+	 * de antes (a {@code Visao.viu}) deixavam a saída sair dentro da tela com o FOV de 90 a 110 ou numa tela 21:9.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_sem_criatura", timeoutTicks = 40)
+	public void oForaDaVistaDaSaidaEOForaDaTela(GameTestHelper a) {
+		chao(a, -2, -3, 14, 14);
+		ServerPlayer j = jogador(a, 1.5, 0, 1.5);
+		aoFim(a, 40, j);
+		a.runAfterDelay(1, () -> {
+			// ele olha para o sul (+z); os lugares na altura do olho, a ~9 blocos
+			Vec3 olho = j.getEyePosition();
+			Vec3 olhar = j.getViewVector(1.0F);
+			BlockPos a70 = a.absolutePos(new BlockPos(9, 1, 4));
+			BlockPos a84 = a.absolutePos(new BlockPos(10, 1, 2));
+			double g70 = graus(olho, olhar, a70);
+			double g84 = graus(olho, olhar, a84);
+			a.assertTrue(g70 > 65.0 && g70 < 75.0, "o lugar de ~70° está a " + g70 + "°");
+			a.assertTrue(g84 > 80.5 && g84 < 89.0, "o lugar de ~84° está a " + g84 + "°");
+			a.assertTrue(LugaresDeSair.visto(j, a70), "o lugar a " + g70 + "° do olhar, dentro da tela, não conta como visto");
+			a.assertFalse(LugaresDeSair.visto(j, a84), "o lugar a " + g84 + "° do olhar, fora da tela, conta como visto");
+			medida(String.format(Locale.ROOT, "o fora da vista da saída: o lugar a %.1f° conta como visto (os 60° da Visao: %b); a %.1f°, não", g70,
+					Visao.viu(j, Vec3.atCenterOf(a70).add(0.0, 0.1, 0.0)), g84));
+			tirar(a, j);
+			a.succeed();
+		});
+	}
+
+	/** O ângulo, em graus, entre o olhar e o ponto que o {@code LugaresDeSair.visto} confere (o meio do bloco, 0,1 acima). */
+	private static double graus(Vec3 olho, Vec3 olhar, BlockPos p) {
+		Vec3 ate = Vec3.atCenterOf(p).add(0.0, 0.1, 0.0).subtract(olho).normalize();
+		return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, ate.dot(olhar)))));
 	}
 }
