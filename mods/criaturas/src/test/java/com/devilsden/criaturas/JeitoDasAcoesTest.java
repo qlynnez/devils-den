@@ -30,10 +30,10 @@ class JeitoDasAcoesTest {
 		int n = 2000;
 		for (long s = 1; s <= n; s++) {
 			long semente = s * 0x9E3779B97F4A7C15L;
-			boolean a = JeitoDasAcoes.espelhoNaFase(semente, atordoado);
-			boolean l = JeitoDasAcoes.espelhoNaFase(semente, levantar);
+			boolean a = JeitoDasAcoes.espelhoDoLado(semente, atordoado);
+			boolean l = JeitoDasAcoes.espelhoDoLado(semente, levantar);
 			assertEquals(a, l, "a criatura cai e levanta do mesmo lado");
-			assertEquals(a, JeitoDasAcoes.espelhoNaFase(semente, atordoado), "a mesma semente, o mesmo lado");
+			assertEquals(a, JeitoDasAcoes.espelhoDoLado(semente, atordoado), "a mesma semente, o mesmo lado");
 			if (a) {
 				espelhadas++;
 			}
@@ -50,7 +50,7 @@ class JeitoDasAcoesTest {
 		}
 		for (long s = 1; s <= 500; s++) {
 			long semente = s * 0x9E3779B97F4A7C15L;
-			assertEquals(JeitoDasAcoes.espelhoNaFase(semente, acoes.get("levantar")), JeitoDasAcoes.espelhoNaFase(semente, acoes.get("rastejar")));
+			assertEquals(JeitoDasAcoes.espelhoDoLado(semente, acoes.get("levantar")), JeitoDasAcoes.espelhoDoLado(semente, acoes.get("rastejar")));
 		}
 	}
 
@@ -208,8 +208,8 @@ class JeitoDasAcoesTest {
 	 * A emenda da ponta da ação com o rastejar(0), as duas tocadas do lado da criatura: o maior desvio (graus) nos ossos que as duas giram.
 	 */
 	private static double emenda(Acao a, boolean fim, Acao base, long semente) {
-		Acao ac = JeitoDasAcoes.espelhoNaFase(semente, a) ? a.espelhada() : a;
-		Acao b = JeitoDasAcoes.espelhoNaFase(semente, base) ? base.espelhada() : base;
+		Acao ac = JeitoDasAcoes.espelhoDoLado(semente, a) ? a.espelhada() : a;
+		Acao b = JeitoDasAcoes.espelhoDoLado(semente, base) ? base.espelhada() : base;
 		float t = fim ? ac.duracao() : 0.0F;
 		double pior = 0.0;
 		float[] va = new float[3];

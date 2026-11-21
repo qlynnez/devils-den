@@ -40,14 +40,17 @@ import net.minecraft.util.Mth;
  * não são apoio e a CABEÇA que segue o jogador (o {@code cabecaYaw} e o {@code cabecaPitch} como giros no mundo, repartidos no pescoço e na
  * cabeça).</li>
  * </ol>
- * <b>Nada com cara de padrão</b> (os sais {@code 0xA1FA_03NN}): a velocidade das ações × 0,88 a 1,12 pela semente; o espelho (esquerda pela
- * direita) por semente e por evento; a espera escolhida a cada parada; o balanço dos braços soltos; o andar pelo gene da V2.
+ * <b>Nada com cara de padrão</b> (os sais {@code 0xA1FA_03NN}; o {@link JeitoDasAcoes}): a velocidade das ações × 0,88 a 1,12 pela semente;
+ * o LADO da criatura (o espelho, a esquerda pela direita, em metade das sementes), fixo, em TODA ação espelhável (as presas à fase, as de
+ * evento, o de pé, a base e o debater: toda ação sai da base e volta a ela do mesmo lado, e a emenda não abre o espelho); a AMPLITUDE do
+ * tremor × 0,7 a 1,3 pela semente, só no desvio em volta do fundo da parte do tremor ({@link #tocar}); a espera escolhida a cada parada; o
+ * balanço dos braços soltos; o andar pelo gene da V2. Na vitrine ({@code dd_acao:<ação>}), a ação toca do lado da criatura, como no jogo, e o
+ * {@code :espelho} mostra o outro lado.
  * <p>
  * Sem nenhuma ação lida (a pasta vazia, o JSON recusado), nada muda: a pose de partida da biblioteca fica.
  */
 public final class AnimadorDaCriatura {
 	static final long SAL_VELOCIDADE = 0xA1FA_0300L;
-	static final long SAL_ESPELHO = 0xA1FA_0301L;
 	static final long SAL_ESPERA = 0xA1FA_0304L;
 	static final long SAL_BALANCO = 0xA1FA_0305L;
 	static final long SAL_BALANCO_FORCA = 0xA1FA_0307L;
@@ -168,7 +171,7 @@ public final class AnimadorDaCriatura {
 		}
 		AcoesDaCriatura.Pronta debater = AcoesDaCriatura.primeira("fase:FUGINDO");
 		if (debater != null && s.wDebater > 1e-3F) {
-			boolean esp = debater.espelho() != null && JeitoDasAcoes.espelhoNaFase(semente, debater.acao());
+			boolean esp = debater.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, debater.acao());
 			animar(modelo, debater.definicao(esp), debater.acao().tempo(idade / 20.0F, true), s.wDebater);
 		}
 
@@ -224,9 +227,8 @@ public final class AnimadorDaCriatura {
 				}
 				float volta = (p.acao().duracao() + PAUSA_DA_VITRINE) * 20.0F;
 				float inicio = s.desdeVitrine + volta * (float) Math.floor((agora - s.desdeVitrine) / volta);
-				// a ação presa à fase toca do LADO da criatura, como no jogo (o atordoado, o levantar); a de evento, só com o ":espelho"
-				boolean daFase = p.acao().gatilhos().stream().anyMatch(g -> g.startsWith("fase:"));
-				boolean esp = p.espelho() != null && (List.of(vit).contains("espelho") || daFase && JeitoDasAcoes.espelhoNaFase(semente, p.acao()));
+				// a ação toca do LADO da criatura, como no jogo; o ":espelho" mostra o outro lado
+				boolean esp = p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()) != List.of(vit).contains("espelho");
 				return new Tocando(p, esp, inicio, 1.0F);
 			}
 		}
@@ -250,7 +252,7 @@ public final class AnimadorDaCriatura {
 			if (p != null && p.acao().gatilhos().stream().noneMatch(g -> g.startsWith("fase:"))) {
 				float dec = (agora - te) / 20.0F * vel;
 				if (dec < p.acao().duracao() || segura(p.acao(), c)) {
-					boolean esp = p.espelho() != null && espelho(semente, te);
+					boolean esp = p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao());
 					return new Tocando(p, esp, te, vel);
 				}
 			}
@@ -258,7 +260,7 @@ public final class AnimadorDaCriatura {
 		if (Marcas.tem(c.marcas(), Marcas.DE_PE)) {
 			AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira("marca:DE_PE");
 			if (p != null) {
-				return new Tocando(p, false, s.desdeDePe, vel);
+				return new Tocando(p, p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()), s.desdeDePe, vel);
 			}
 		}
 		return Tocando.BASE;
@@ -277,12 +279,12 @@ public final class AnimadorDaCriatura {
 	}
 
 	/**
-	 * A ação presa à fase, do LADO da criatura ({@link JeitoDasAcoes#espelhoNaFase}: fixo pela semente, o mesmo no atordoado e no levantar;
-	 * o conserto da revisão independente, 21/11/2026: antes, nunca espelhava).
+	 * A ação presa à fase, do LADO da criatura ({@link JeitoDasAcoes#espelhoDoLado}: fixo pela semente, como toda ação; o sair da terra e o
+	 * enterrar emendam na base do mesmo lado; o conserto da revisão independente e a 2ª onda, 21/11/2026: antes, nunca espelhava).
 	 */
 	private static Tocando daFase(String gatilho, float desde, float escala, long semente) {
 		AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira(gatilho);
-		return p == null ? Tocando.BASE : new Tocando(p, p.espelho() != null && JeitoDasAcoes.espelhoNaFase(semente, p.acao()), desde, escala);
+		return p == null ? Tocando.BASE : new Tocando(p, p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()), desde, escala);
 	}
 
 	/** A parte em laço vale enquanto a fase ou a marca do gatilho vale (o tremor do atordoado, o do recuo). */
@@ -293,11 +295,6 @@ public final class AnimadorDaCriatura {
 	/** A velocidade das ações da criatura: × 0,88 a 1,12 pela semente. */
 	public static float velocidade(long semente) {
 		return (float) (0.88 + 0.24 * Passada.fracao(semente, SAL_VELOCIDADE));
-	}
-
-	/** O espelho da ação: pela semente e pelo tique do evento (a mesma criatura varia o lado). */
-	public static boolean espelho(long semente, int tique) {
-		return (Passada.mistura(semente ^ SAL_ESPELHO ^ ((long) tique * 0x9E3779B97F4A7C15L)) & 1L) == 1L;
 	}
 
 	private static void base(ModeloDaCriatura m, Estado s, AcoesDaCriatura.Pronta andar, float agora, float wBase) {

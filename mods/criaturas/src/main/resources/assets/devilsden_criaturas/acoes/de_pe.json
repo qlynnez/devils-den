@@ -20,7 +20,7 @@
  "cabeca": "jogador",
  "apoios": false,
  "ik": "assado",
- "espelhavel": false,
+ "espelhavel": true,
  "camada": "corpo",
  "ossos": {
   "quadril": {
