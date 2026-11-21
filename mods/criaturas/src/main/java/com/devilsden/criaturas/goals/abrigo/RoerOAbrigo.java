@@ -7,21 +7,20 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.som.QuebraCalada;
 import com.devilsden.criaturas.som.SonsDaCriatura;
-import com.devilsden.criaturas.som.VozDaCriatura;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -298,9 +297,9 @@ public class RoerOAbrigo extends Goal {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
 			this.c.swing(InteractionHand.MAIN_HAND);
 			if (tipo == TempoDeRoer.Tipo.PORTA) {
-				SonsDoAbrigo.tocador().bater(level, cel, s);
+				SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			} else {
-				SonsDoAbrigo.tocador().arranhar(level, cel, s);
+				SonsDoAbrigo.tocador().arranhar(level, cel, s, this.c);
 			}
 			this.estado.batidas++;
 			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.BATIDA, cel, this.noLugar);
@@ -316,7 +315,7 @@ public class RoerOAbrigo extends Goal {
 		if (--this.proximaBatida <= 0) {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
 			this.c.swing(InteractionHand.MAIN_HAND);
-			SonsDoAbrigo.tocador().bater(level, cel, s);
+			SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			this.estado.batidas++;
 		}
 		if (this.progresso < this.total) {
@@ -328,21 +327,19 @@ public class RoerOAbrigo extends Goal {
 			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
 			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
 		}
-		SonsDoAbrigo.tocador().rangido(level, cel);
+		SonsDoAbrigo.tocador().rangido(level, cel, this.c);
 		this.estado.portas++;
 		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.PORTA, cel, this.progresso);
 		this.celula = null;
 		this.indice++;
 	}
 
-	/** Até onde o jogo manda o evento do bloco que quebra ({@code ServerLevel.levelEvent}: 64 blocos). */
-	static final double EVENTO_ATE = 64.0;
-
 	/**
 	 * Abre a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
 	 * só a quem está a menos de 8 blocos; o pedido do integrador, 21/11/2026), a porta abre igual (o mesmo estado, a mesma outra metade e o
 	 * mesmo evento de jogo), e o som de abrir vai pelo pacote direto do {@code SonsDaCriatura.tocarNoMundo}, o caminho do
-	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos.
+	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos. O mesmo som, o mesmo tom (de 0,9 a 1,0) e a mesma categoria (os
+	 * BLOCOS, {@code DoorBlock.java:236}; a 3ª onda, o D14) do {@code setOpen}.
 	 */
 	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta) {
 		if (!this.c.silenciosa()) {
@@ -351,31 +348,34 @@ public class RoerOAbrigo extends Goal {
 		}
 		if (!s.getValue(DoorBlock.OPEN)) {
 			level.setBlock(cel, s.setValue(DoorBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			SonsDaCriatura.tocarNoMundo(level, cel, porta.type().doorOpen(), 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F, true);
+			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), porta.type().doorOpen(), SoundSource.BLOCKS, 1.0F,
+					level.getRandom().nextFloat() * 0.1F + 0.9F, true);
 			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
 		}
 	}
 
 	/**
 	 * O bloco roído quebra: as partículas e o som do jogo juntos (o {@code levelEvent} 2001, que vai a quem está a até 64 blocos e soa a 16).
-	 * Da SILENCIOSA (a regra da V6, o pedido do integrador, 21/11/2026), o evento vai pelo pacote direto só a quem está a menos de 8 blocos
-	 * (o {@code SonsDaCriatura.eventoNoMundo}, o caminho do {@code TocadorDoAbrigo}), e quem está mais longe vê as partículas do bloco, sem o
-	 * som: o bloco quebra igual, só o som muda.
+	 * Da SILENCIOSA (a regra da V6, o pedido do integrador, 21/11/2026), o evento vai pelo pacote direto só a quem está a menos de 8 blocos,
+	 * e quem está de 8 a 64 vê as partículas do bloco, sem o som ({@code QuebraCalada.blocoQueQuebra}; as partículas até os 64 desde a 3ª
+	 * onda, o D15): o bloco quebra igual, só o som muda.
 	 */
 	private void quebrar(ServerLevel level, BlockPos cel, BlockState s) {
 		if (!this.c.silenciosa()) {
 			level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s));
 			return;
 		}
-		SonsDaCriatura.eventoNoMundo(level, LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s), true);
-		Vec3 m = Vec3.atCenterOf(cel);
-		BlockParticleOption particula = new BlockParticleOption(ParticleTypes.BLOCK, s);
-		for (ServerPlayer j : level.players()) {
-			double d = Math.sqrt(j.distanceToSqr(m));
-			if (!VozDaCriatura.ouveNoMundo(true, d) && d <= EVENTO_ATE) {
-				level.sendParticles(j, particula, false, m.x, m.y, m.z, 24, 0.25, 0.25, 0.25, 0.05);
-			}
-		}
+		QuebraCalada.blocoQueQuebra(level, cel, s);
+	}
+
+	/**
+	 * Tira o bloco roído (ou afunda o pilar) como o jogo tira, avisando os vizinhos: o que perde o apoio quebra por tabela (a outra metade da
+	 * porta, a escada, a placa, o botão, a alavanca; a moldura e o quadro). Da SILENCIOSA (a 3ª onda da revisão independente, 21/11/2026, o
+	 * FALTA do acréscimo da porta), na zona da {@code QuebraCalada}: o 2001 do que quebra por tabela só a menos de 8 blocos, e o pendurado sem
+	 * apoio na {@code area} cai na hora, com o som só a menos de 8. Da comum, igual ao jogo.
+	 */
+	private <T> T tirar(ServerLevel level, AABB area, Supplier<T> acao) {
+		return QuebraCalada.tirar(this.c.silenciosa(), level, area, acao);
 	}
 
 	/** Da N2: o vidro e o resto, pela dureza, com a rachadura e o estalo. */
@@ -390,9 +390,9 @@ public class RoerOAbrigo extends Goal {
 		if (this.progresso == 1 || this.progresso % 20 == 0) {
 			this.c.swing(InteractionHand.MAIN_HAND);
 			if (tipo == TempoDeRoer.Tipo.VIDRO) {
-				SonsDoAbrigo.tocador().arranhar(level, cel, s);
+				SonsDoAbrigo.tocador().arranhar(level, cel, s, this.c);
 			} else {
-				SonsDoAbrigo.tocador().roer(level, cel, s);
+				SonsDoAbrigo.tocador().roer(level, cel, s, this.c);
 			}
 		}
 		int estagio = Math.min(9, this.progresso * 10 / Math.max(1, this.total));
@@ -408,7 +408,7 @@ public class RoerOAbrigo extends Goal {
 		// o pilar: a luz presa na base sai antes, sem soltar item, e volta presa no bloco que desce para o lugar da base (o afundarColuna)
 		boolean pilar = doPilar(level, cel, ponto);
 		List<LuzPresa> daBase = pilar ? tirarSemSoltar(level, luzesPresas(level, List.of(cel))) : List.of();
-		level.removeBlock(cel, false);
+		this.tirar(level, new AABB(cel).inflate(3.0), () -> level.removeBlock(cel, false));
 		MarcaDoPosto.desmarcar(level, cel);
 		if (tipo == TempoDeRoer.Tipo.VIDRO) {
 			this.estado.vidros++;
@@ -420,7 +420,11 @@ public class RoerOAbrigo extends Goal {
 			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.BRECHA, cel, this.progresso);
 		}
 		this.celula = null;
-		if (pilar && afundarColuna(level, cel, daBase)) {
+		// o pilar que afunda tira o topo da coluna: o que cai com ele (a moldura no lado do topo) fica na área da coluna inteira
+		List<BlockPos> daColuna = pilar ? coluna(level, cel) : List.of();
+		AABB ondeAfunda = daColuna.isEmpty() ? new AABB(cel).inflate(3.0)
+				: new AABB(cel).minmax(new AABB(daColuna.get(daColuna.size() - 1))).inflate(3.0);
+		if (pilar && this.tirar(level, ondeAfunda, () -> afundarColuna(level, cel, daBase))) {
 			// o pilar: a coluna desceu um bloco; a base de novo (o mundo em volta mudou por ela: as luzes de agora são as paradas)
 			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.COLUNA_AFUNDOU, cel, 0);
 			this.indice = 0;

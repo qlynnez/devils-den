@@ -156,20 +156,29 @@ public final class SonsDaCriatura {
 	 * {@code level.playSound} chega a 16 com qualquer volume ≤ 1).
 	 */
 	public static void tocarNoMundo(Level level, BlockPos pos, @Nullable SoundEvent evento, float volume, float tom, boolean silenciosa) {
+		tocarNoMundo(level, Vec3.atCenterOf(pos), evento, SoundSource.HOSTILE, volume, tom, silenciosa);
+	}
+
+	/**
+	 * O mesmo, no ponto e na categoria dados (a 3ª onda da revisão independente, 21/11/2026, o D14): a porta que ela abre vai nos BLOCOS, como
+	 * o {@code setOpen} do jogo ({@code DoorBlock.java:236}); o pendurado que cai com o bloco dela, na categoria dele, no lugar dele. Assim o
+	 * volume de cada categoria do jogador vale para o som dela como vale para o da comum.
+	 */
+	public static void tocarNoMundo(Level level, Vec3 c, @Nullable SoundEvent evento, SoundSource categoria, float volume, float tom,
+			boolean silenciosa) {
 		if (evento == null || level.isClientSide) {
 			return;
 		}
 		if (!silenciosa) {
-			level.playSound(null, pos, evento, SoundSource.HOSTILE, volume, tom);
+			level.playSound(null, c.x, c.y, c.z, evento, categoria, volume, tom);
 			return;
 		}
 		if (level instanceof ServerLevel servidor) {
-			Vec3 c = Vec3.atCenterOf(pos);
 			Holder<SoundEvent> h = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(evento);
 			long semente = level.random.nextLong();
 			for (ServerPlayer j : servidor.players()) {
 				if (VozDaCriatura.ouveNoMundo(true, Math.sqrt(j.distanceToSqr(c)))) {
-					j.connection.send(new ClientboundSoundPacket(h, SoundSource.HOSTILE, c.x, c.y, c.z, volume, tom, semente));
+					j.connection.send(new ClientboundSoundPacket(h, categoria, c.x, c.y, c.z, volume, tom, semente));
 				}
 			}
 		}

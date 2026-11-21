@@ -54,18 +54,25 @@ class RevisaoDosSonsTest {
 	}
 
 	/**
-	 * A 2ª onda (a reverificação, 21/11/2026, o N6): com duas criaturas na mesma porta, a mais perto decidia pelas duas, e a comum que bate
-	 * com a silenciosa mais perto ficava muda além de 8 blocos. O som do abrigo só se cala quando TODAS as criaturas perto da célula são a
-	 * silenciosa (o contrato não diz quem chamou: com uma comum junto, o som pode ser dela).
+	 * O som do abrigo sabe QUEM o faz (a 2ª onda, o N6: a mais perto decidia pelas outras; a 3ª onda, o D5 e o D6, 21/11/2026: a geometria
+	 * que veio no lugar, a esfera de 3 blocos e a regra de todas a até 64 do destino, deixava a silenciosa de fora na borda da brecha de cima
+	 * e com uma comum se enterrando perto). O contrato passa a criatura em todo som que é dela, e o tocador decide por ela, sem olhar em volta.
+	 * Os GameTests provam o caminho no jogo: a borda e a terra na {@code GameTestsV4Abrigo}, a mesma porta na {@code GameTestsV6}.
 	 */
 	@Test
-	void aSilenciosaNaoCalaAComumNaMesmaPorta() {
-		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, false)), "a silenciosa mais perto e a comum na mesma porta: o som sai");
-		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(false, true)), "a comum mais perto: o som sai");
-		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true, false)), "uma comum no grupo: o som sai");
-		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true)), "só a silenciosa: calado além de 8 blocos");
-		assertTrue(VozDaCriatura.caladoNoAbrigo(java.util.List.of(true, true)), "só silenciosas: calado");
-		assertFalse(VozDaCriatura.caladoNoAbrigo(java.util.List.of()), "ninguém perto: o som do mundo como sempre");
+	void oSomDoAbrigoSabeQuemOFaz() {
+		for (String nome : java.util.List.of("roer", "arranhar", "bater", "rangido", "terra", "cavar")) {
+			java.lang.reflect.Method m = java.util.Arrays.stream(com.devilsden.criaturas.goals.abrigo.SonsDoAbrigo.Tocador.class.getMethods())
+					.filter(x -> x.getName().equals(nome)).findFirst().orElseThrow();
+			assertTrue(java.util.Arrays.asList(m.getParameterTypes()).contains(com.devilsden.criaturas.entidade.CriaturaDoVirus.class),
+					"o " + nome + " do abrigo não recebe a criatura que o faz: " + m);
+		}
+		for (String nome : java.util.List.of("apagar", "lenha")) {
+			java.lang.reflect.Method m = java.util.Arrays.stream(com.devilsden.criaturas.goals.abrigo.SonsDoAbrigo.Tocador.class.getMethods())
+					.filter(x -> x.getName().equals(nome)).findFirst().orElseThrow();
+			assertFalse(java.util.Arrays.asList(m.getParameterTypes()).contains(com.devilsden.criaturas.entidade.CriaturaDoVirus.class),
+					"a fogueira (o " + nome + ") não é dela: " + m);
+		}
 	}
 
 	// ---------------------------------------------------------------- 2. o Sound Physics Remastered
