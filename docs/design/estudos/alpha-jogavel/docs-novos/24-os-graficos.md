@@ -52,9 +52,22 @@ dois eventos à conta; a assinatura do `desenhar(BlockEntity, AABB)` não mudou 
 - **A alternativa que NÃO foi preciso:** o `IrisApi.getInstance().isRenderingShadowPass()` numa ponte no `devilsden_graficos` (o `modCompileOnly`
   do Iris). O conserto pelo evento do Fabric não pede dependência nenhuma nas Ruínas.
 
-### 1.3 A prova no jogo
+### 1.3 A prova no jogo (20/11/2026, 22:03 e 22:09)
 
-(a seção 4, G0.2)
+O roteiro `alpha-g0-sombra` duas vezes, com os mesmos passos num mundo novo (`teste_alpha_g0_sombra`, a semente 20261003, às 9h: o sol
+mais baixo, as sombras compridas): o Iris com o Photon cru `b7a37418` e a sombra dos BEs ligada (`BLOCK_ENTITY_SHADOWS=true` no
+`shaderpacks/photon-b7a37418.zip.txt`; o Photon só a liga no perfil ULTRA). ANTES: um worktree congelado no WIP `6b51d962` (a chave do
+dev, sem o conserto), com a pasta de build própria; DEPOIS: o ramo `alpha-g0`. A prancha:
+`docs/design/estudos/alpha-jogavel/g0-sombra-antes-depois.jpg`.
+
+| a cena | antes do conserto | depois |
+|---|---|---|
+| um avião na posição (`dd aviao ir posicao 0 diagonal 45 16`) | **só a sombra do avião no pátio; o avião some** | o avião e a sombra dele |
+| a cancela da passagem de nível, de lado e de longe (`dd ferrovia ir passagem 0`) | a lança e a cruz da passagem somem; a sombra da cruz fica no asfalto | a lança, a cruz e as sombras |
+| os fios do poste de metal (`dd energia ir poste 100 lado 16 4`) | o fio some (o poste, que é bloco, fica) | o fio e o poste |
+
+Nenhum erro no log das duas rodadas. As mesmas 3 coisas aparecem, sem shader, com o Sodium e com o Iris (as fotos da seção 4), e com o
+Photon cru ao meio-dia no `alpha-g0-fotos`.
 
 ## 2. O Sodium e o Iris no jogo de teste
 
@@ -158,7 +171,42 @@ alvo medido no Mínimo é a G1 ([crit-ter M4]).
 
 ## 4. As regressões
 
-(a preencher com a medida)
+O roteiro `alpha-g0-fotos` nas 4 configurações, no mesmo mundo (`medida_alpha_g0_1`, a semente 20261003; as 3 de cima reabriram o mundo
+da 1ª), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11/2026, das 20:43 às 22:03). A comparação é foto contra foto
+(a diferença média dos pixels, de 0 a 255, e a parte da imagem com mais de 30 de diferença) e de olho, nas pranchas. A prancha:
+`docs/design/estudos/alpha-jogavel/g0-regressoes.jpg`; as fotos inteiras ficam fora do Git
+(`C:\Users\pedro\.devilsden-build-alpha-g0\resultados\fotos-<config>\`).
+
+| id | a regressão | o Sodium | o Iris, sem shader | o Photon cru (para a G1) |
+|---|---|---|---|---|
+| G0.8 | a luz da face rente da via (a divisa, de lado) | igual (a diferença média 0,6; 0,5% da imagem, as partículas e as nuvens) | igual | o sol e a sombra do shader |
+| G0.9 | a variante do trilho (ao longo) | igual: as mesmas peças nos mesmos lugares (0,65; 0,3%) | igual | idem |
+| G0.10 | os translúcidos (a vidraça trincada; a vitrine furada da loja) | igual (0,8; 0,2%) | igual | o vidro com a luz do shader |
+| G0.11 | as águas tingidas (um tanque posto à mão no ermo: a busca a 32 chunks da Floresta Morta não achou nenhuma) | a contaminada oliva e a radioativa verde, como sem nada | igual | as mesmas cores |
+| G0.12 | a neblina da manhã (6h, o ermo) | **fica**: a vista fecha na mesma cor | fica | **some**: o céu limpo do Photon |
+| G0.13 | a tempestade de areia (9 blocos) e o depois | **fica**; 1 s e 10 s depois do `clima parar`, tudo de volta, nenhum chunk faltando | fica | **some**: o deserto limpo |
+| G0.14 | o céu fechado dos raios secos | **fica**: o cinza escuro | fica | **some**: o céu azul com nuvens |
+| G0.15 | o tremor (o `gravar` de 3 s, o deslocamento entre quadros pela correlação de fase) | treme: 27 de 30 pares, até 8 px, a média 3,8 px (sem nada: 23 de 29, 8 px, 3,2 px) | treme: 27 de 29, 8 px, 3,9 px | treme: 28 de 29, 11 px, 5,5 px |
+| G0.16 | **os carros desenhados com a escala −1** | **iguais**: inteiros, a ferrugem, os faróis, nada do avesso (a 0.5.13) | ⚠ **AS CAMADAS DE CIMA SOMEM** (abaixo) | ⚠ idem |
+| G0.17 | a noite igual | +0,9% (a seção 3.1) | +1,2% | +17,2% |
+| G0.18 | a criatura (a vitrine da V1, com a visão noturna) | inteira, igual | inteira, igual | inteira |
+| — | a cancela, os fios e o avião ao meio-dia (os nossos desenhistas com a guarda) | à vista (0,4 a 0,55; 0,1%) | à vista | à vista, com a sombra |
+
+- ⚠ **O achado da G0: com o Iris instalado, mesmo SEM shader, os veículos perdem as camadas de cima.** O carro perde a ferrugem e os
+  faróis; o avião perde as linhas e a sujeira das chapas; o caminhão da escada perde a pintura laranja. Fica só a 1ª passada (a pintura
+  de base). Com o Sodium sozinho, tudo aparece. O `CarroRenderer` desenha cada veículo em 2 a 4 passadas coplanares de
+  `RenderType.entityCutoutNoCull(textura)`, uma textura por passada (a pintura, a pintura 2, os detalhes do vidro, a ferrugem ou o destroço
+  e o queimado: o levantamento do cliente, §3.4). FATO, lido no jar: o Iris liga sempre, com ou sem shader, a sua fila de desenho de
+  entidades (o `FullyBufferedMultiBufferSource` do `batchedentityrendering`, aberto no começo de todo `renderLevel`), que junta os desenhos
+  e os separa por tipo de transparência (o OPAQUE antes do OPAQUE_DECAL). **A leitura (PROPOSTA, a provar):** a fila troca a ordem das
+  passadas, e a camada que vem por cima, na mesma profundidade, perde para a de base. **O conserto é do dono do `CarroRenderer`** (o
+  Carros, outra família). Os caminhos a medir: as camadas assadas numa textura só por variante (uma passada); as passadas de cima num tipo de
+  decalque, que o Iris desenha depois do opaco; ou um afastamento mínimo das camadas de cima (cuidado com a lição `o-decalque-no-ar`). Até
+  lá, **todo degrau com o Iris (o pack leva o Iris para todos) mostra os veículos limpos**: contra o "~200 anos em todo material" do dono.
+- **As nuvens de longe somem na névoa com o Sodium** (o desenhista de nuvens dele as cobre com a neblina; sem nada, a parte de baixo das
+  nuvens fica à vista na névoa cinza do ermo): uma diferença de vista, não um defeito; a G3 e a G1 escolhem.
+- **O Photon cru apaga a Atmosfera inteira** (a neblina da manhã, a areia, o céu fechado): o previsto no plano (2.4: "um pack que desenhe
+  a própria névoa apaga"). Ler os uniforms `fogStart`, `fogEnd`, `fogColor` e o `skyColor` no "Devils Den Shaders" é a G1.
 
 ## 5. Como medir de novo
 
