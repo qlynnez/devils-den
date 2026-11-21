@@ -427,3 +427,7 @@ L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
   mundo), o pallet (0 de 1), a escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o
   `/dd ferrovia ir trem` não achou um pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2
   e no GameTest.
+
+Vizinhos: [[00-mapa]] · [[14-a-decoracao]] (os móveis que guardam, a L1) · [[09-os-carros]] (o loot nos veículos, a L2) ·
+[[08-cidades-e-estradas]] (os baús das Ruínas e o vasculhar) · [[06-o-chao-do-mundo]] (a Terra: as receitas do baú) ·
+[[05-ferramentas-de-teste]] (o censo)   Origem: [[pedido-alpha-jogavel]] · [[loot-overhaul-futuro]] · [[agua-nao-gerada]]

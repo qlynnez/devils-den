@@ -69,13 +69,13 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
 - **Os atributos de partida:** a vida 40 (a barra do atordoamento), o dano 4, a velocidade 0,34 (× o modificador do genoma), o seguir 48, a
   resistência ao recuo 0,9 (a faixa do plano: 0,8 a 1,0); o degrau sem pulo de 1,0.
 - **O desenho a 96 blocos fixos**, em duas metades: (1) no cliente, o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos),
-  sem o `viewScale` do jogo (a caixa × 64 × o degrau e a "Distância das entidades", `Entity.java:1524-1532`, `LevelRenderer.java:961`), e a
-  caixa de recorte é a caixa inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`; o alcance da V2 sai do braço mais longo e da
+  sem o `viewScale` do jogo (a caixa × 64 × o degrau e a "Distância das entidades", `Entity.java` l. 1524-1532, `LevelRenderer.java` l. 961), e a
+  caixa de recorte é a caixa inflada pelo alcance do genoma (o molde do `Sniffer.java` l. 441-443; o alcance da V2 sai do braço mais longo e da
   escala: de 0,70 a 2,49 blocos medidos, o §3.9); (2) no servidor, o rastreio fica nos 96
   blocos com qualquer escala (o `mixin/RastreioDaCriaturaMixin`, no `ChunkMap.TrackedEntity.getEffectiveRange`). ⚑ MEDIDO na rodada 1 da
   V0 (20/11/2026): sem a metade 2, a vitrine sumia a 64 blocos com a "Distância das entidades" em 50%, porque no mundo de um jogador o
-  servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java:241-243`: 96 × 0,5 = 48 blocos). O teto da distância de
-  visão do servidor (`ChunkMap.java:1390`) continua. O terror não muda com o degrau gráfico.
+  servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java` l. 241-243: 96 × 0,5 = 48 blocos). O teto da distância de
+  visão do servidor (`ChunkMap.java` l. 1390) continua. O terror não muda com o degrau gráfico.
 - **O "viu" do servidor** (`Visao.viu(jogador, ponto ou entidade)`, e `CriaturaDoVirus.vistaPor(jogador)`): a até 96 blocos do olho, no
   cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). É o "viu de fato": a V2 (a memória do
   jogador), a V5 (o lugar do vulto, que ele precisa ver, e os segundos à vista) e a V4 (o que a caça faz quando é vista). O nascer fora da
@@ -89,13 +89,13 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
   facho 104, o golpe "sem efeito" 105, o roer 106 e o bater 107 (da V4). O cliente guarda o último (`ultimoEvento()`,
   `tiqueDoUltimoEvento()`) e chama o `SonsDaCriatura.evento`.
 - **Não some sozinha:** o `removeWhenFarAway` falso e a persistência; no Pacífico, o `shouldDespawnInPeaceful` falso, e ela se ENTERRA
-  (a própria criatura, no tique, e o diretor). Não monta (o `canRide` falso, o molde do `Warden.java:158-161`), sem coleira, imune a
+  (a própria criatura, no tique, e o diretor). Não monta (o `canRide` falso, o molde do `Warden.java` l. 158-161), sem coleira, imune a
   queda, sufocar e espinho (o cacto, a baga, o espinho), sem loot nem XP. O fogo fere: é a fraqueza (a V4 faz o atordoado longo).
 - **O golpe** (o `doHurtTarget`, o mesmo do `Mob`) usa o tipo de dano nosso.
 
 ### 1.3 O genoma depois do construtor
 
-O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java:119-134`), antes de qualquer semente. Por isso:
+O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java` l. 119-134), antes de qualquer semente. Por isso:
 1. o construtor (no servidor) dá a semente padrão, do UUID (`Genomas.sementeDoUuid`): é a do `/summon` e do GameTest;
 2. o diretor e o `/dd criatura` chamam o **`setSemente(long)` ANTES do `addFreshEntity`**: o cliente recebe a semente no 1º pacote;
 3. o `setSemente` chama o **`aplicarGenoma()`**: a caixa (os dois lados), a navegação nova (`this.navigation`, que não é `final`) e,
@@ -111,9 +111,9 @@ escalador falso) e a assinatura tinha 60 classes; a V2 o trocou no mesmo dia.
 
 ### 1.4 O "não morre" e a máquina de estados
 
-- **O piso:** o `setHealth` nunca passa abaixo de 1 (qualquer vida 0 mata, `LivingEntity.java:415-416`). A pancada que leva a vida ao piso
+- **O piso:** o `setHealth` nunca passa abaixo de 1 (qualquer vida 0 mata, `LivingEntity.java` l. 415-416). A pancada que leva a vida ao piso
   pede o atordoado (o `actuallyHurt`): de 4 a 8 s (80 a 160 tiques, o dano acumulado). Atordoada, o `isImmobile` desliga a IA (o
-  `serverAiStep`, `LivingEntity.java:2505-2513`). No fim, ela LEVANTA (1 s, o evento 103), a vida volta cheia, a volta conta uma, e ela
+  `serverAiStep`, `LivingEntity.java` l. 2505-2513). No fim, ela LEVANTA (1 s, o evento 103), a vida volta cheia, a volta conta uma, e ela
   volta: a CACA se tem o alvo; senão a PROCURA (quem caçava) ou a ESPREITA.
 - **O `/kill` e o vazio** passam pelo `hurt` (o `genericKill`, o `fellOutOfWorld`): ela sai do mundo na hora (`KILLED`), sem morte.
 - **A máquina** (`MaquinaDaCriatura`, conta pura): ESPREITA, CACA, PROCURA, ATORDOADA, LEVANTANDO, EMERGINDO (49 tiques, 2,46 s,
@@ -367,7 +367,7 @@ jogo; o cliente (`client/.../client/`) só a transforma em `ModelPart` e desenha
 | a guarda | `corpo/GuardaDeArvores` | uma árvore por semente e hash da volta, o teto e o descarte da mais velha pelo uso |
 | a pele | `corpo/Pele` e as texturas `textures/entity/criatura/pele_1..4.png`, `umida_1..4.png` (do `lab/gera_pele_criatura.py`) | a escolha e a tinta pelos genes da V2 (a textura, o preto, a umidade com a crosta) e o tom pela semente (o sal `0xA1FA_0101`) |
 | a biblioteca | `client/BibliotecaDePecas` | lê todo `*.bbmodel` da pasta no recarregar dos recursos (o F3+T relê); limpa as árvores |
-| a árvore | `client/ArvoreDaCriatura` | o plano em `ModelPart` pelos construtores públicos (`ModelPart.java:38`, `:207`; sem o `PartDefinition`); o mapa dos ossos; o reinício; os estados do quadro resolvidos; as partes do nível de detalhe |
+| a árvore | `client/ArvoreDaCriatura` | o plano em `ModelPart` pelos construtores públicos (`ModelPart.java` l. 38, `:207`; sem o `PartDefinition`); o mapa dos ossos; o reinício; os estados do quadro resolvidos; as partes do nível de detalhe |
 | as árvores guardadas | `client/CacheDeArvores` | o teto de 64; a árvore que não monta sai com o corpo do trailer, e sem ele com a CAIXA DE RESERVA (a criatura nunca fica invisível) |
 | o modelo | `client/ModeloDaCriatura` | o `root()` da vez, a ordem do quadro (2.7), a API da V2 e da V3, a tinta da 1ª passada |
 | o desenhista | `client/DesenhistaDaCriatura` | a escala, a pele, o nível de detalhe pela distância, a sombra pequena |
@@ -422,7 +422,7 @@ as faces de dentro valem para o que ela puser). O `Montagem.Rascunho` tem:
 
 | a chamada | o que faz | o fenótipo |
 |---|---|---|
-| `ajustar(osso, Montagem.Ajuste)` | os graus de base e os px no pivô vão para o PartPose (o `resetPose` volta a eles); a ESCALA DOS CUBOS em volta do pivô, nunca a do osso (que passaria aos filhos: `ModelPart.java:150-159`), e os caroços do osso vão junto (eles moram na superfície); o escondido (o osso e os filhos); o "sem cubos" (os filhos ficam) | o `Fenotipo.Ajuste`, campo a campo |
+| `ajustar(osso, Montagem.Ajuste)` | os graus de base e os px no pivô vão para o PartPose (o `resetPose` volta a eles); a ESCALA DOS CUBOS em volta do pivô, nunca a do osso (que passaria aos filhos: `ModelPart.java` l. 150-159), e os caroços do osso vão junto (eles moram na superfície); o escondido (o osso e os filhos); o "sem cubos" (os filhos ficam) | o `Fenotipo.Ajuste`, campo a campo |
 | `mostrar(nome, visivel)` | o `visible` de base dito | o `braco_c_e_1` que a `forma_a` escondeu |
 | `tirar(nome)` | a parte e tudo o que pende dela saem; os nomes ficam livres | o `semBraco()`, o braço com o `doTrailer` falso, o toco e o broto |
 | `porCaixa(nome, pai, pivô, graus, caixa, nível)` | uma caixa nova (a UV na faixa de baixo da textura, linhas 88 a 128); o nível dado vale para a parte inteira | os segmentos, a palma e os dedos (FINO) dos braços novos, com os MESMOS nomes (`braco_<encaixe>_<n>`, `mao_<encaixe>`) |
@@ -445,7 +445,7 @@ escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9). A pele sai dos 
   A proporção do molhado anda da base 1 à 4 (~10, 16, 22 e 28%); a maior mancha ligada (4 vizinhos) fica em 64 texels ou menos (a lição
   [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]).
 - **A cor sai da tinta de cada passada** (o jeito do peixe tropical do jogo; nunca uma `DynamicTexture` por indivíduo, que guardaria um
-  `RenderType` para sempre, `RenderType.java:121-123`): a tinta nominal 0,25 leva o cinza 72 a 156 ao sRGB 18 a 39, a pele do Trailer 3.
+  `RenderType` para sempre, `RenderType.java` l. 121-123): a tinta nominal 0,25 leva o cinza 72 a 156 ao sRGB 18 a 39, a pele do Trailer 3.
 - **Os genes da V2** (`Pele.doFenotipo`: a pele do fenótipo, com a umidade já seca pela crosta): a BASE é a textura do gene (0 a 7) pelo resto
   das 4 bases; a TINTA vai de 0,21 (o preto 0, o mais fundo) a 0,28 (o preto 1) e puxa para o quente de 3 a 9% pela semente (o sal
   `0xA1FA_0101`; o trailer é quente: o vermelho acima, o azul abaixo); o sRGB final vai de ~14 a ~48. A UMIDADE abaixo de 0,2 não tem a
@@ -467,7 +467,7 @@ escolhe o nível de detalhe dele (senão, a regra do tipo, 2.9). A pele sai dos 
   a da câmera ÷ o tamanho do genoma, com a histerese de 1 bloco (`Montagem.nivel`: a criatura parada na divisa não pisca). Todo osso que
   tem cubo guarda uma caixa: os braços nunca somem.
 - **As faces de dentro**: a face de um cubo coberta por outro cubo DO MESMO OSSO (o mesmo lugar em toda pose) sai do conjunto de faces do
-  `addBox` (`ModelPart.java:248-269`), desde que quem cobre nunca suma antes de quem é coberto; o caroço é parte própria e não corta nada (a
+  `addBox` (`ModelPart.java` l. 248-269), desde que quem cobre nunca suma antes de quem é coberto; o caroço é parte própria e não corta nada (a
   V2 pode escalá-lo no quadro).
 - **A escala** 0,9375 (o pixel do jogador) × o tamanho do genoma, no gancho `scale`; **a sombra** do chão 0,45 × o tamanho (o corpo
   rastejando passa da caixa, e a sombra do jogo é um borrão redondo).
@@ -624,7 +624,7 @@ volta; toda mudança devolve uma cópia nova. Nenhum bit novo nas `Marcas` (o `1
 conferidas no código do 1.20.1): x para a esquerda da criatura, y para BAIXO, z para trás, em px do modelo; os graus somam ao `xRot`, `yRot`
 e `zRot`; com o osso em pé, o `xRot` positivo leva os filhos para a frente e o `zRot` positivo para a esquerda; com o braço pendurado, o
 `xRot` positivo o leva para trás e o `zRot` positivo para a direita. **⚑ A escala de um osso passa aos filhos** (o
-`ModelPart.translateAndRotate` escala o PoseStack antes de desenhar os filhos, `ModelPart.java:150-159`): por isso o fenótipo NUNCA pede a
+`ModelPart.translateAndRotate` escala o PoseStack antes de desenhar os filhos, `ModelPart.java` l. 150-159): por isso o fenótipo NUNCA pede a
 escala do osso; a grossura e o comprimento vêm como a escala dos CUBOS do osso (em volta do pivô, na montagem da árvore do indivíduo) e
 como px. O lugar de uma parte: `aoLongo` de 0 (o pivô) a 1 (a ponta) e `emVolta` de 0 a 1 (0 a frente, 0,25 a esquerda, 0,5 trás, 0,75
 a direita).
@@ -913,7 +913,7 @@ chunk lido do disco (o anexo de tipo desconhecido é jogado fora na leitura).
 
 ### 4.2 O caminho enxerga o calor e a luz
 
-FATO: o jogo só marca o perigo do fogo no bloco vizinho (`WalkNodeEvaluator.java:477-495`), e a luz não entra no tipo do nó (o avaliador lê
+FATO: o jogo só marca o perigo do fogo no bloco vizinho (`WalkNodeEvaluator.java` l. 477-495), e a luz não entra no tipo do nó (o avaliador lê
 uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, entregue pelo `createPathFinder` das duas navegações):
 - **a fogueira ACESA fecha os nós a ≤ R blocos** (R de 4 a 6 por criatura, a semente com o sal `0xA1FA_0480`). O plano dizia "custo muito
   alto"; fechado, porque o jogador fica DENTRO do raio, e com custo todo caminho até ele passaria pelo raio. A fogueira em cujo raio ela já
@@ -1043,13 +1043,13 @@ assim, ou a madeira das construções não pega fogo?
 | a rodada 1 (o `teste_alpha_v4p2`, a semente 20261003, 06:21 a 06:32): a casa tapada | o cômodo de 73 blocos postos de pedregulho à meia-noite, a noite 2, a tocha de dentro acesa: o 1º bloco roído em 590 tiques (29,5 s; a faixa: 15 a 30 s); as fotos `v4p2_casa_rachando_2` (a rachadura por dentro) e `v4p2_casa_brecha` (o buraco e a rachadura no bloco de cima), sem a visão noturna, no brilho padrão |
 | a rodada 1: a marca volta com o chunk | 52 postos no chunk 81 0 e 72 nos 9 em volta, antes do salto de 2.500 blocos e depois da volta |
 | a rodada 1: a fogueira | acesa com 8 s de lenha: o `[abrigo] fogueira_apagou` 8 s depois; as fotos acesa e apagada |
-| a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java:33-45`); o roteiro foi consertado para a rodada 2 |
+| a rodada 1: os GameTests no cliente | não rodaram: o `/test runall` pede o nome da classe como está (`GameTestsV4Abrigo`), não em minúsculas (`GameTestRegistry.java` l. 33-45); o roteiro foi consertado para a rodada 2 |
 
 ### 4.11 As ressalvas do 6º e do 7º expresso (20/11/2026)
 
 Os 20 GameTests rodaram pela 1ª vez no 6º expresso: 15 verdes, 5 vermelhos (as portas N1 e N2, a fogueira que apaga, a saída de emergência
 e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `9f9b29f8` e o do 8º, do ramo `alpha-v4p2`):
-- **a porta fechada:** o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" no A* (`WalkNodeEvaluator.java:316-321`), e
+- **a porta fechada:** o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" no A* (`WalkNodeEvaluator.java` l. 316-321), e
   a passagem da brecha usava o mesmo nó: a porta nunca entrava no plano (na N1, nenhuma batida; na N2, ela cavava). Agora a marca do jogo
   feita na mesma chamada sai quando a célula vira passagem;
 - **o corpo da V2:** a escala vai de 0,70 a 1,40 (a largura de 0,63 a 1,26): a brecha e o "ao lado" passaram a valer para o corpo todo (a
@@ -1060,7 +1060,7 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
 - **o kit da V5 no cliente:** no mundo do Devils Den o jogador de teste ganha 4 tochas na mão (a luz na mão perto da brecha): o teste o
   esvazia;
 - **a fogueira que apaga** (o 8º expresso, pelo diagnóstico): o plano saía certo (`[abrigo] plano: ficar em ...`, 4 vezes), mas ela
-  esperava a fogueira a 1 bloco do lugar de roer, e o `moveTo(x, y, z, velocidade)` do jogo usa o alcance 1 (`PathNavigation.java:163-164`):
+  esperava a fogueira a 1 bloco do lugar de roer, e o `moveTo(x, y, z, velocidade)` do jogo usa o alcance 1 (`PathNavigation.java` l. 163-164):
   o caminho "chegava" no nó dela, ela não andava, e a 1 bloco a parede não fica "ao lado". O conserto: o caminho até o lugar de roer com o
   alcance 0, e o último passo pelo controle do corpo se o caminho acabou antes.
 
@@ -1068,10 +1068,10 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
 
 A pergunta "a caçada alcança o alvo?" (o `MetasDoAbrigo.alcanca`, no `RoerOAbrigo.canUse` a cada 20 tiques, no fim do plano e nas
 trapaças) busca um caminho até ele sem andar. O `createPath` do jogo, porém, MUDA a navegação mesmo sem andar:
-- na da aranha, guarda o bloco do alvo como destino (`WallClimberNavigation.java:18-28`), e o tick dela, sem caminho, empurra o controle de
+- na da aranha, guarda o bloco do alvo como destino (`WallClimberNavigation.java` l. 18-28), e o tick dela, sem caminho, empurra o controle de
   movimento até lá a cada tique, na velocidade dela: por cima do aviso parado (o 6º expresso) e do bote (o 11º: com a velocidade 0 de uma
   navegação que nunca andou, o bote parou no lugar, e o escudo não caiu);
-- em todas, troca o alvo e o alcance do caminho e zera o relógio de travado (`PathNavigation.java:154-158`): o `createPath` seguinte
+- em todas, troca o alvo e o alcance do caminho e zera o relógio de travado (`PathNavigation.java` l. 154-158): o `createPath` seguinte
   devolvia o caminho VELHO a quem pedia o alvo da sonda (:144: a caça seguia para onde ele estava), e o `recomputePath` de um bloco mudado
   perto do caminho refazia o caminho de agora até o alvo da sonda, o lugar de verdade do jogador (a busca o acharia sem perceber).
 
@@ -1144,8 +1144,8 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   fechar contêiner de metal 16, de madeira ou tecido 7, de outro material 10, a porta e o alçapão de metal 16 e de madeira 8, comer e beber
   6, a luta 24, o tiro 16, a flecha que cai 12, a explosão 48. O material sai do tipo de som do bloco (o do jogo e os do núcleo); quando a
   S0 trouxer o `MateriaisDaMobilia`, a troca é no `OuvidoDaCriatura.classe`. FATO: o `VibrationSystem` do Warden não serve: ele manda a
-  partícula do sculk até o ouvinte (`VibrationSystem.java:285-287`) e o despacho do jogo só procura ouvintes até 16 blocos
-  (`GameEventDispatcher.java:20-48`): por isso o mixin no começo do `ServerLevel.gameEvent`. O barulho do criativo e do espectador não chama.
+  partícula do sculk até o ouvinte (`VibrationSystem.java` l. 285-287) e o despacho do jogo só procura ouvintes até 16 blocos
+  (`GameEventDispatcher.java` l. 20-48): por isso o mixin no começo do `ServerLevel.gameEvent`. O barulho do criativo e do espectador não chama.
 - **O que ela faz com o que percebe** (`Caca`, a cada 4 tiques): vendo, caça (o jogador de verdade); sem ver, vai ao último ponto conhecido
   (o que viu, o que ouviu, a região que o diretor apontou) e procura em volta; sem perceber por 6 a 12 s E a ≥ 20 a 32 blocos, ela o perde
   (a PROCURA). A caçada não para: só o atordoado, o amanhecer (o diretor) ou o sol. Rondando para o diretor (a ESPREITA), ela vê e vigia,
@@ -1254,8 +1254,8 @@ silenciosa (`silenciosa()`) é para a V6.
 | depois do merge da V2 (`alpha-v2p1`, `09b38ca3`), a vaga leve (04:19) | `:criaturas:test`: 59 de 59 nas 11 classes (os 16 da V4, os 23 da V0 e os 20 da V2); `:dev:test --tests SaisTest` verde (o dev compila com a `GameTestsV4` e a `GameTestsV0` mudada; os sais `0xA1FA_0400L` a `0407L` sem dono repetido) |
 | a rodada 1 (`alpha-v4p1`, o mundo `teste_alpha_v4p1`, a semente 20261003, 04:20 a 04:25) | "criando o mundo: 1"; o diretor a pôs a 41,9 blocos, à meia-noite; a CACA por 1 min com o jogador parado em sobrevivência; o fogo aos pés dela: `[caca] atordoada (FOGO) por inFire`, a FUGINDO de 50 tiques e depois a SUMIDA nas duas contagens seguintes; nenhum "Invalid rotation" nem "Failed to load model"; nenhuma exceção além da do Realms (a conta de teste). As 7 fotos, sem a visão noturna e no brilho padrão: a noite escura do Ermo, ela não aparece no quadro (o jogador olha para um lado só); a perseguição vista pede a captura da E1 |
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
-| o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java:43-60`); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
-| o 11º expresso (20/11/2026 21:13, `6986ce08`, com o bote contra quem foge) | o `obotedesarmaoescudo` falhou de novo, por tempo (500 tiques sem desarmar), e a causa NÃO era o bote contra quem foge: o jogador de teste não tica (nem anda nem cai; o recuo do golpe só muda a velocidade dele), o teste o repõe no mesmo ponto, e o `alvoFoge()` fica falso. A causa: o conserto do 6º apagava o destino da aranha no aviso e no recobrar, mas NÃO a cada tique do bote, e a sonda do abrigo (o `MetasDoAbrigo.alcanca`, o `createPath` do `RoerOAbrigo.canUse` a cada 20 tiques) o guarda de novo; o tick da navegação, que roda depois das metas (`Mob.serverAiStep`), reapontava o bote para o canto do bloco do alvo na velocidade DELA (`WallClimberNavigation.java:47-54`): a da caça, ou 0 na navegação que nunca andou (o aviso logo à vista, ~1 em 8 pelas fases do tique; o `speedModifier` só muda num `moveTo` que deu certo). Com 0, o bote parou no lugar; parado a menos de 3 blocos, ela chega encostada e fica no golpe comum, que não desarma, contra um jogador que nunca se afasta. Era sorte: 7 rodadas verdes antes (os expressos 7 a 10, as 2 arenas, a fumaça), mas 3 delas (o expresso 10 e a fumaça com 8 barras do progresso, a arena 1 com 7; uma barra a cada 20 tiques) levaram de ~54 a ~114 tiques na caça, mais do que um aviso e um bote (~20 a 40): pela conta, o bote travado que parou a 3 blocos ou mais e deu lugar a um 2º aviso. O conserto: o `Caca.pararANavegacao()` a cada tique do bote parado; o teste agora sonda a cada tique e confere o 1º bote, a velocidade e o alvo de cada tique do bote e o jogador nunca lido como quem foge (sem o conserto, falha sempre no 1º tique do bote) |
+| o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java` l. 43-60); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
+| o 11º expresso (20/11/2026 21:13, `6986ce08`, com o bote contra quem foge) | o `obotedesarmaoescudo` falhou de novo, por tempo (500 tiques sem desarmar), e a causa NÃO era o bote contra quem foge: o jogador de teste não tica (nem anda nem cai; o recuo do golpe só muda a velocidade dele), o teste o repõe no mesmo ponto, e o `alvoFoge()` fica falso. A causa: o conserto do 6º apagava o destino da aranha no aviso e no recobrar, mas NÃO a cada tique do bote, e a sonda do abrigo (o `MetasDoAbrigo.alcanca`, o `createPath` do `RoerOAbrigo.canUse` a cada 20 tiques) o guarda de novo; o tick da navegação, que roda depois das metas (`Mob.serverAiStep`), reapontava o bote para o canto do bloco do alvo na velocidade DELA (`WallClimberNavigation.java` l. 47-54): a da caça, ou 0 na navegação que nunca andou (o aviso logo à vista, ~1 em 8 pelas fases do tique; o `speedModifier` só muda num `moveTo` que deu certo). Com 0, o bote parou no lugar; parado a menos de 3 blocos, ela chega encostada e fica no golpe comum, que não desarma, contra um jogador que nunca se afasta. Era sorte: 7 rodadas verdes antes (os expressos 7 a 10, as 2 arenas, a fumaça), mas 3 delas (o expresso 10 e a fumaça com 8 barras do progresso, a arena 1 com 7; uma barra a cada 20 tiques) levaram de ~54 a ~114 tiques na caça, mais do que um aviso e um bote (~20 a 40): pela conta, o bote travado que parou a 3 blocos ou mais e deu lugar a um 2º aviso. O conserto: o `Caca.pararANavegacao()` a cada tique do bote parado; o teste agora sonda a cada tique e confere o 1º bote, a velocidade e o alvo de cada tique do bote e o jogador nunca lido como quem foge (sem o conserto, falha sempre no 1º tique do bote) |
 | a revisão independente (21/11/2026, o workflow `wf_26b31566-1ea` e os céticos `wf_3e7398bf-403`, sobre o main `71ad5ffc`) | 4 achados da caça, CONFIRMADOS: (1) a fogueira acesa não segurava o bote (grave): o conserto acima, e os GameTests M-G5 (os raios 4, 5 com a que escala, e 6; o jogador a céu aberto a 1 bloco da fogueira, ela a 8); (2) o golpe atravessava a parede de 1 bloco: a linha do golpe, e os GameTests M-G6 (a parede de pedregulho na N1 e na N2, o painel de vidro na N1 e na N2) e M-G7 (o cômodo com a passagem: todo dano com ela dentro, e ela entra); (3) o sol sem teste que falhe: o GameTest A-G5 (`v4_sol`, ao meio-dia; o grito, o ENTERRANDO em ≤ 20 tiques, fora do mundo em ≤ 80; a coberta fica), com o tique de cada evento guardado no servidor (`CriaturaDoVirus.emitidoEm`); (4) as mensagens fixas em português: nenhuma no código da caça (as do abrigo são da V4-p2). Os GameTests provam-se no trem |
 
 ### 5.10 A calibração do jogador sintético (a V5-p2, 20/11/2026)
@@ -1587,7 +1587,7 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
 ## 7. Os sons (a V6)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`; **como funciona, o
-portão da licença e o prompt de mais tomadas: o doc 23, a seção da V6** (`docs-novos/23-o-som.md`, V6.1 a V6.13). Em uma tela: o servidor só manda o estado
+portão da licença e o prompt de mais tomadas: o doc 23, a seção da V6** ([[23-o-som]], V6.1 a V6.13). Em uma tela: o servidor só manda o estado
 (a semente, a fase, os eventos 100 a 105, a pancada) e o cliente de cada jogador decide pela distância DELE (a câmera): a camada (perto
 < 16, médio 16 a 32, longe 32 a 96), o volume pela curva, a silenciosa (nada a 8 blocos ou mais), o tom e o pedaço pelo genoma
 (`som/VozDaCriatura`), o relógio da voz, as fases (o atordoado, o sair da terra, o enterrar) e os passos (o material do chão + a camada
@@ -2170,3 +2170,8 @@ no `degraus.csv` e nos números da caça (a V4).
   a noite do dono.
 - **A linha do `fabric-gametest`** da `GameTestsV5Calibracao` está no ramo (sem a chave, o teste passa na hora): o integrador decide se entra no
   main ou fica só no ramo da calibração.
+
+Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
+criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
+[[../aprendizados/a-base-nova-confere-todas-as-emendas]] (a emenda das ações com a base, nos dois lados)   Origem: [[pedido-alpha-jogavel]] ·
+[[virus-noturno-e-dia-z]] · [[sem-mobs-comuns]] · [[medido-no-jogo-vale]]

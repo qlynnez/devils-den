@@ -163,7 +163,7 @@ início dos mods).
   da decoração (o modelo de até 2 px: a papelada, os jornais, os cacos de vidro e de louça, as garrafas quebradas, o lixo, o tapete, o
   colchão no chão, as roupas, os remédios, as cédulas, a faixa-guia, o forro caído...) e 4 das Ruínas (a manta de PEAD do aterro, o lixo
   do acampamento, a rede de camuflagem e os miúdos do pátio). A tinta no chão (a pintura, a vaga, a faixa) fica de fora: é o próprio piso.
-  Sem a tag, o passo na camada soava só o piso de baixo (`Player.java:1586-1603`).
+  Sem a tag, o passo na camada soava só o piso de baixo (`Player.java` l. 1586-1603).
 
 ### O som medido (o `lab/som_dos_materiais.py`, 20/11/2026)
 
@@ -265,7 +265,7 @@ eco) e a S2 (o vento). Tudo além das palavras do dono é **PROPOSTA do agente**
 
 ### 1.1 Por que repetia (FATO)
 
-O vento de hoje é UM arquivo de 12 s (`vento.ogg`) no laço do bioma (`BiomasAtmosfera.java:27-28`): o jogo o sorteia uma vez e o repete
+O vento de hoje é UM arquivo de 12 s (`vento.ogg`) no laço do bioma (`BiomasAtmosfera.java` de antes da S2, l. 27-28): o jogo o sorteia uma vez e o repete
 sem fim, ~300 vezes por hora, no volume cheio também dentro de casa (o levantamento do som, §1.4). Medido na prova da seção 1.4: tocado em
 laço por 10 min, ele dá a autocorrelação **1,00 em 12 s** (e em 24, 36, 48 s...).
 
@@ -334,18 +334,18 @@ O tamanho medido: **8,04 MB** (o pedido: < 10 MB): a cama 4,72 MB (720 s), as g�
   5. **A noite** mais grave: o tom da cama (0,85 a 0,9); nenhum arquivo de noite. **A tempestade:** o peso da força troca para o da
      tempestade (o calmo sai) e a taxa das rajadas sobe.
 - **Os canais:** o pico de streaming é 4 (a cama e a gêmea, dobradas nos 4 s do cruzamento), mais 1 da música, dos 8 do jogo
-  (`Library.java:88-92`). O assobio e as rajadas são estáticos: o assobio ocupa ~3,6 MB de memória decodificado (16 kHz, mono).
-- **FATO do jogo:** o estático com laço e sem espera vai no laço do OpenAL (`SoundEngine.java:385`, `channel.setLooping(bl2 && !bl3)`), sem
-  buraco; o streaming em laço reabre o arquivo (`SoundEngine.java:395`). O gancho da Fabric API `FabricSoundInstance.getAudioStream`
-  (`FabricSoundInstance.java:30-89`, o fabric-sound-api-v1) deixa a instância dar o próprio fluxo de áudio: é o caminho se o motor quiser
+  (`Library.java` l. 88-92). O assobio e as rajadas são estáticos: o assobio ocupa ~3,6 MB de memória decodificado (16 kHz, mono).
+- **FATO do jogo:** o estático com laço e sem espera vai no laço do OpenAL (`SoundEngine.java` l. 385, `channel.setLooping(bl2 && !bl3)`), sem
+  buraco; o streaming em laço reabre o arquivo (`SoundEngine.java` l. 395). O gancho da Fabric API `FabricSoundInstance.getAudioStream`
+  (`FabricSoundInstance.java` l. 30-89, o fabric-sound-api-v1) deixa a instância dar o próprio fluxo de áudio: é o caminho se o motor quiser
   começar um arquivo no meio ou misturar a cama e a gêmea num canal só. O desenho de hoje não precisa dele.
 - **Os eventos não estão no registro** (`SonsAtmosfera` ficou como estava): o cliente toca pelo id do sounds.json, e o `/playsound` aceita
-  qualquer id (`PlaySoundCommand.java:129`, o `Holder.direct`): a escuta de cada arquivo já funciona, antes do motor
+  qualquer id (`PlaySoundCommand.java` l. 129, o `Holder.direct`): a escuta de cada arquivo já funciona, antes do motor
   (`/playsound devilsden_atmosfera:ambient.vento.cama.07 ambient @s`).
 - **Com a S1 (o Sound Physics):** a cama, a gêmea e o assobio levam o `ambient.` (o Sound Physics os pula); as rajadas novas não (ele as
   processa: o abafado e o eco na abertura). O `tempestade.rajada=0` do `sound_rates` vale só para as rajadas de hoje (o `Ceu` as toca na
   posição do jogador); as novas não entram nele.
-- **O que o pacote 2 tira:** o `setAmbientSound(VENTO)` de `BiomasAtmosfera.java:27-28`; as rajadas de hoje do `Ceu` podem virar a família
+- **O que o pacote 2 tira:** o `setAmbientSound(VENTO)` de `BiomasAtmosfera.java` de antes da S2, l. 27-28; as rajadas de hoje do `Ceu` podem virar a família
   `vento.rajada` (uma linha no sounds.json, ou a troca do evento).
 
 ### 1.4 A prova (em conta pura, no lab)
@@ -723,7 +723,7 @@ trata todo som com posição), sem nada daqui.
 | longe | 32 a 96 (o evento tem o alcance fixo de 96) | o passa-baixa de 1,2 kHz (4ª ordem: o ar e a distância comem o agudo), −3 dB | 96 |
 
 O volume de cada toque segue UMA curva: cheio até 4 blocos, −5 dB a cada distância dobrada (o expoente 0,83; −22,9 dB a 96 blocos),
-descontada a atenuação linear do OpenAL da camada (o ganho 1 − d/atenuação, `SoundEngine.java:338`). O nível não pula na troca das
+descontada a atenuação linear do OpenAL da camada (o ganho 1 − d/atenuação, `SoundEngine.java` l. 338). O nível não pula na troca das
 camadas (o teste: ≤ 1,5 dB a 16 e a 32 blocos) e sempre cai com a distância; perto de 96, a camada longe some.
 
 **Com o Sound Physics Remastered** (a S1; a revisão independente, 21/11/2026, conferida no javap do `SourceMixin` do 1.5.1 e do 1.4.10): o
@@ -743,7 +743,7 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
 ### V6.4 A voz pelo genoma (a V2 dá os genes)
 
 - **O tom** (`voz.tom`, 0,75 a 1,25 pela idade) multiplica todo som dela, com ±3% a cada vez; o tom de cada entrada do `sounds.json` vai por
-  cima (de 0,68 a 1,12). O jogo prende o tom final entre 0,5 e 2 (`SoundEngine.java:422-424`).
+  cima (de 0,68 a 1,12). O jogo prende o tom final entre 0,5 e 2 (`SoundEngine.java` l. 422-424).
 - **A faixa** (`voz.faixa`: os estalos 27%, a respiração 26%, o gemido 25%, a áspera 22%) escolhe o evento da voz; **o subconjunto** dela são
   60% das entradas da faixa (o mínimo 2), pela semente; a vez escolhe no subconjunto, nunca o mesmo pedaço duas vezes seguidas. A entrada sai
   pelo 1º número do sorteio da instância do som (`SomDaCriatura.Escolha`: o `WeighedSoundEvents.getSound` sorteia a entrada por ele), e
@@ -999,7 +999,7 @@ presets está com o dono (Q38); o Presence Footsteps fica fora (Q40: soma o pass
 
 ### S1.1 Por que o jogo não tinha eco (FATO)
 
-O 1.20.1 não usa o EFX do OpenAL (0 ocorrências de `EXTEfx`): o som só cai com a distância, em linha reta (`Channel.java:113-118`). A sala
+O 1.20.1 não usa o EFX do OpenAL (0 ocorrências de `EXTEfx`): o som só cai com a distância, em linha reta (`Channel.java` l. 113-118). A sala
 fechada soa igual ao ar livre. O Sound Physics liga o EFX: 4 slots de reverberação (do curto ao longo) e os filtros passa-baixa, e acha,
 por raios que saem de cada som (32 raios, 4 rebatidas), quanto de cada slot o som recebe, o quanto ele chega abafado pelos blocos no meio
 do caminho e de onde ele parece vir.
@@ -1063,7 +1063,7 @@ móvel que muda de material com o estado) fica com a 1ª em ordem alfabética (o
   para eles: a linha sai antes da conta, e o pulo é dentro dela (o `evaluateEnvironment` volta ao ambiente padrão).
 - **Processa:** os passos do jogador e da criatura, a voz dela, as rajadas novas da S2 (sem o `ambient.`: o abafado e o eco na abertura),
   o `ruina.humor` e os sons dos blocos.
-- **O volume 0 de uma categoria** faz o JOGO não tocar o som (`SoundEngine.java:344-345`: "Skipped playing sound ..., volume was zero"): o mod nem o vê. Por isso as medidas do eco desligam o vento e o clima com o `volume`, e as do custo, não.
+- **O volume 0 de uma categoria** faz o JOGO não tocar o som (`SoundEngine.java` l. 344-345: "Skipped playing sound ..., volume was zero"): o mod nem o vê. Por isso as medidas do eco desligam o vento e o clima com o `volume`, e as do custo, não.
 
 ### S1.5 O ensaio (20/11/2026, 16:33 a 16:42; o roteiro `alpha-s1-ensaio`)
 
@@ -1247,7 +1247,7 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 - **O preset do pack não chega ao jogador:** o YOSBR só copia o arquivo que o jogador ainda não tem (a atualização do pack não troca um
   `config/sound_physics_remastered/` antigo). Para mudar o preset de quem já jogou, o nome do arquivo não muda: é o próprio jogador, ou o
   YOSBR com outra regra (a P1).
-- **O teste com o volume 0:** a categoria em 0 faz o jogo NÃO tocar o som (`SoundEngine.java:344-345`): o mod nem o vê. A medida do eco
+- **O teste com o volume 0:** a categoria em 0 faz o jogo NÃO tocar o som (`SoundEngine.java` l. 344-345): o mod nem o vê. A medida do eco
   desliga o vento e o clima; a do custo, não.
 - **A tela cheia que não abre:** o `medir_fps` diz o tamanho da janela no log ("854x480" em vez de "1920x1200 tela cheia"): a medida
   dessa abertura não compara com as outras (o caso de 20/11/2026).
@@ -1281,3 +1281,7 @@ ligado só lá).
   singleplayer também; o que se ouve é o alcance do cliente.)
 - **O preset de quem já jogou:** o YOSBR não troca um arquivo que o jogador já tem (a S1.11): a troca de preset numa versão nova do pack é
   da P1.
+
+Vizinhos: [[00-mapa]] · [[07-a-atmosfera]] (o motor do vento) · [[21-as-criaturas]] (a criatura e o diretor, que tocam os sons) ·
+[[14-a-decoracao]] (o material de cada móvel) · [[08-cidades-e-estradas]] e [[09-os-carros]] (o material das Ruínas e do Carro) ·
+[[../modpack/sound-physics-remastered]] (o eco)   Origem: [[pedido-alpha-jogavel]] · [[narracao-pelo-elevenlabs]]

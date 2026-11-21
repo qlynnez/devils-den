@@ -81,7 +81,7 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 | id | o quê | o onde |
 |---|---|---|
 | S1.8 | a ficha do Sound Physics Remastered (a versão, o lado, o depende de, os mixins, a licença GPL-3.0, os conflitos com a fonte e a data, o aviso do Linux com o JACK: o contorno `ALSOFT_DRIVERS=pulse`, para a página da P1) e a linha no catálogo | `docs/modpack/` |
-| S1.9 | a seção da S1 (o eco) | `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, sem apagar as outras |
+| S1.9 | a seção da S1 (o eco) | `docs/arquitetura/23-o-som.md`, sem apagar as outras |
 | S1.10 | os roteiros da medida | `mods/dev/roteiros/alpha-s1-*.txt` |
 
 ## 8. O pronto
