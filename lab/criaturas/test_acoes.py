@@ -120,3 +120,24 @@ def test_as_pontas_das_acoes_novas(tr, assado):
         a = CP.rot_do_jogo(*(math.radians(c) for c in v[i0]))
         b = CP.rot_do_jogo(*(math.radians(c) for c in v[i1]))
         assert abs(a - b).max() < 1e-3, osso
+
+
+def test_a_parte_em_laco_fecha_nas_pontas(jsons):
+    """O pedido do integrador (21/11/2026): o recuo e o atordoado acabam a parte em laço igual ao começo (cada osso e cada alvo; a volta não
+    pula) e, no recuo, as mãos e os pés ficam parados no laço (antes andavam 6 px em relação à raiz e pulavam na volta)."""
+    for nome in ("recuo", "atordoado"):
+        dado = jsons[nome]
+        de, ate = dado["laco"]["de"], dado["laco"]["ate"]
+        canais = [(o + "/" + c, ch) for o, cs in dado["ossos"].items() for c, ch in cs.items()]
+        canais += [("alvo " + k, ch) for k, ch in dado["alvos"].items()]
+        for onde, ch in canais:
+            chaves = [(q[0], tuple(q[1:])) for q in ch]
+            v0, v1 = AC.avaliar(chaves, de), AC.avaliar(chaves, ate)
+            assert max(abs(x - y) for x, y in zip(v0, v1)) <= 0.01, (nome, onde, v0, v1)
+    for k, ch in jsons["recuo"]["alvos"].items():
+        chaves = [(q[0], tuple(q[1:])) for q in ch]
+        de, ate = jsons["recuo"]["laco"]["de"], jsons["recuo"]["laco"]["ate"]
+        fim = AC.avaliar(chaves, ate)
+        for i in range(57):
+            v = AC.avaliar(chaves, de + (ate - de) * i / 56)
+            assert max(abs(x - y) for x, y in zip(v, fim)) <= 0.5, (k, i, v, fim)
