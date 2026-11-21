@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
@@ -23,6 +24,7 @@ import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+import com.devilsden.criaturas.goals.abrigo.SonsDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.TempoDeRoer;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.NumerosDaCaca;
@@ -656,6 +658,178 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			}
 			a.assertTrue(particulas, "o jogador de longe não viu as partículas do bloco que quebrou");
 			medida(String.format(Locale.ROOT, "o bloco roído pela silenciosa: o evento só de perto; a %.1f blocos, as partículas sem o som", d));
+			tirar(a, c, j, outro);
+		});
+	}
+
+	// ---------------------------------------------------------------- a silenciosa: a 3ª onda (a 2ª reverificação, 21/11/2026; a V6)
+
+	/** A 1ª semente de {@code base} em diante que NÃO é a silenciosa (a comum, que soa), sem o gene de escalar. */
+	static long sementeQueSoa(long base) {
+		for (long s = base; ; s++) {
+			Genoma g = Genomas.sortear(s);
+			if (!g.escalador() && NumerosDaCaca.de(g).jeito() != JeitoDaCaca.SILENCIOSA) {
+				return s;
+			}
+		}
+	}
+
+	/** Quantos sons chegaram no lugar: o som com posição a até 1,5 bloco do meio dele e o evento de nível nele. */
+	static int sonsNoLugar(List<Packet<?>> recebidos, BlockPos onde) {
+		Vec3 m = Vec3.atCenterOf(onde);
+		int n = 0;
+		synchronized (recebidos) {
+			for (Packet<?> p : recebidos) {
+				if (p instanceof ClientboundSoundPacket sp && m.distanceToSqr(sp.getX(), sp.getY(), sp.getZ()) <= 2.25) {
+					n++;
+				} else if (p instanceof ClientboundLevelEventPacket ev && ev.getPos().equals(onde)) {
+					n++;
+				}
+			}
+		}
+		return n;
+	}
+
+	/** Uma porta de FERRO (as duas metades) no lugar relativo (x, 0, z), voltada para o sul. */
+	static void portaDeFerro(GameTestHelper a, int x, int z, boolean posto) {
+		BlockState baixo = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
+		por(a, x, 0, z, baixo, posto);
+		por(a, x, 1, z, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), posto);
+	}
+
+	/**
+	 * A SILENCIOSA NA BORDA DA BRECHA DE CIMA (o D5 da 2ª reverificação, 21/11/2026): a casa de piso elevado, a brecha de 2 células com o nó
+	 * um degrau acima de onde ela fica; ela rói a célula de cima com os pés a ~3,2 blocos do meio dela, chegando de lado (o
+	 * {@code RoerOAbrigo.perto()} deixa até 0,9 bloco de folga em x e em z). Sozinha, o roer e o arranhar dessa célula vão só a quem está a
+	 * menos de 8 blocos: o jogador a 5 ouve, o de 12 não ouve nada. (Na junção 18, a esfera de 3 blocos do {@code TocadorDoAbrigo} a deixava de
+	 * fora, e o roer dela ia a 16 blocos.)
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_borda", timeoutTicks = 100)
+	public void aSilenciosaNaBordaDaBrechaDeCimaSeCala(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		// a célula de cima da brecha: o chão dela em y 0, o nó (a célula de baixo) no degrau, em y 1, e a de cima em y 2
+		BlockPos cel = a.absolutePos(new BlockPos(4, 2, 4));
+		BlockState parede = Blocks.STONE_BRICKS.defaultBlockState();
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		List<Entity> tirar = new ArrayList<>();
+		try {
+			tirar.add(ouvinte(a, 9.5, 2.0, 4.5, perto));
+			tirar.add(ouvinte(a, 16.5, 2.0, 4.5, longe));
+			CriaturaDoVirus c = criatura(a, 2, 0, 4, sementeSilenciosa(0x4A19L, 1.5), 3);
+			tirar.add(c);
+			// os pés na borda: 1,9 bloco de lado e 0,4 de frente do meio da célula, 2,5 abaixo dele
+			Vec3 m = Vec3.atCenterOf(cel);
+			c.moveTo(m.x - 1.9, m.y - 2.5, m.z - 0.4, 0.0F, 0.0F);
+			a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
+			double d = Math.sqrt(c.distanceToSqr(m));
+			a.assertTrue(d > 3.04 && d < 3.27, String.format(Locale.ROOT, "os pés fora da borda do D5 (3,04 a 3,27): %.2f", d));
+			String[] nomes = {"o roer", "o arranhar"};
+			for (int i = 0; i < nomes.length; i++) {
+				perto.clear();
+				longe.clear();
+				if (i == 0) {
+					SonsDoAbrigo.tocador().roer(level, cel, parede);
+				} else {
+					SonsDoAbrigo.tocador().arranhar(level, cel, parede);
+				}
+				int p = sonsNoLugar(perto, cel);
+				int l = sonsNoLugar(longe, cel);
+				a.assertTrue(p > 0, nomes[i] + " da silenciosa na borda não chegou ao jogador a 5 blocos");
+				a.assertTrue(l == 0, String.format(Locale.ROOT, "%s da silenciosa sozinha, com os pés a %.2f blocos da célula de cima, chegou %d vez(es) ao"
+						+ " jogador a 12 blocos", nomes[i], d, l));
+			}
+			medida(String.format(Locale.ROOT, "a silenciosa na borda da brecha de cima (%.2f blocos): o roer e o arranhar só de perto", d));
+			a.succeed();
+		} finally {
+			tirar(a, tirar.toArray(new Entity[0]));
+		}
+	}
+
+	/**
+	 * A TERRA DA SILENCIOSA COM A COMUM SE ENTERRANDO (o D6 da 2ª reverificação, 21/11/2026): uma comum começa o enterrar e voltar (a fase
+	 * ENTERRANDO) a 16 blocos do destino, e a silenciosa começa o dela para o MESMO destino. A terra da comum chega aos dois jogadores (a 5 e a
+	 * 12 blocos do destino); a da silenciosa, só ao de 5. (Na junção 18, a regra de todas a até 64 blocos do destino deixava a terra dela ir a
+	 * 16 blocos com a comum em ENTERRANDO perto.) O caminho é o do jogo: o {@code PonteDaEntidade.enterrarEVoltar}.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_terra", timeoutTicks = 100)
+	public void aTerraDaSilenciosaSeCalaComAComumEnterrando(GameTestHelper a) {
+		BlockPos destino = a.absolutePos(new BlockPos(4, 0, 4));
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		List<Entity> tirar = new ArrayList<>();
+		try {
+			tirar.add(ouvinte(a, 9.5, 0.0, 4.5, perto));
+			tirar.add(ouvinte(a, 16.5, 0.0, 4.5, longe));
+			CriaturaDoVirus comum = criatura(a, 4, 0, 20, sementeQueSoa(0x4A1AL), 3);
+			tirar.add(comum);
+			CriaturaDoVirus silenciosa = criatura(a, 4, 0, 24, sementeSilenciosa(0x4A1BL, 1.5), 3);
+			tirar.add(silenciosa);
+			a.assertFalse(comum.silenciosa(), "a comum do teste é a silenciosa");
+			a.assertTrue(silenciosa.silenciosa(), "a silenciosa do teste não é a silenciosa");
+			// a comum se enterra para o destino: a terra dela chega aos dois
+			perto.clear();
+			longe.clear();
+			a.assertTrue(PonteDaEntidade.enterrarEVoltar(comum, 200, destino), "a comum não começou a se enterrar (a fase " + comum.fase() + ")");
+			int pc = sonsNoLugar(perto, destino);
+			int lc = sonsNoLugar(longe, destino);
+			a.assertTrue(pc > 0 && lc == pc, "a terra da comum: " + pc + " ao jogador a 5 blocos e " + lc + " ao de 12");
+			a.assertTrue(comum.fase() == Fase.ENTERRANDO, "a comum não está em ENTERRANDO: " + comum.fase());
+			// a silenciosa começa o dela, para o mesmo destino, com a comum em ENTERRANDO a 16 blocos dele
+			perto.clear();
+			longe.clear();
+			a.assertTrue(PonteDaEntidade.enterrarEVoltar(silenciosa, 200, destino), "a silenciosa não começou a se enterrar (a fase " + silenciosa.fase()
+					+ ")");
+			int ps = sonsNoLugar(perto, destino);
+			int ls = sonsNoLugar(longe, destino);
+			a.assertTrue(ps == pc, "a terra da silenciosa chegou " + ps + " vez(es) ao jogador a 5 blocos, e a da comum " + pc);
+			a.assertTrue(ls == 0, "a terra da silenciosa chegou " + ls + " vez(es) ao jogador a 12 blocos, com a comum em ENTERRANDO a 16 blocos do"
+					+ " destino");
+			medida("a terra da silenciosa com a comum se enterrando: só de perto");
+			a.succeed();
+		} finally {
+			tirar(a, tirar.toArray(new Entity[0]));
+		}
+	}
+
+	/**
+	 * A PORTA DE FERRO QUE A SILENCIOSA RÓI SÓ SE OUVE DE PERTO (o FALTA do acréscimo da porta, a 2ª reverificação, 21/11/2026): a porta de
+	 * ferro posta no cômodo de pedra gerada (só ela se rói), na N3 pesada. Ela rói uma metade pela dureza; a outra quebra por tabela (o
+	 * {@code DoorBlock.updateShape} sem o par: o {@code Level.destroyBlock}, o evento 2001 a 64 blocos e o som a 16). O jogador de dentro
+	 * recebe o evento das duas metades; o outro, numa caixa a ~12 blocos, de nenhuma.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_ferro", timeoutTicks = 2400)
+	public void aPortaDeFerroQueASilenciosaRoiSoSeOuveDePerto(GameTestHelper a) {
+		arena(a);
+		comodo(a, 4, 4, PEDRA, false);
+		portaDeFerro(a, 4, 6, true);
+		caixa(a, 4, 18, 2, PEDRA, false);
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		ServerPlayer j = ouvinte(a, 4.5, 0, 4.5, perto);
+		ServerPlayer outro = ouvinte(a, 4.5, 0, 18.5, longe);
+		CriaturaDoVirus c = criatura(a, 4, 0, 10, sementeSilenciosa(0x4A1CL, 0.98), 3);
+		PonteDaEntidade.definirPesada(c, true);
+		aoFim(a, 2400, c, j, outro);
+		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
+		cacar(c, j);
+		BlockPos baixo = a.absolutePos(new BlockPos(4, 0, 6));
+		BlockPos cima = baixo.above();
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			ServerLevel level = a.getLevel();
+			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (a fase " + c.fase() + "; " + e.motivo() + ")");
+			a.assertTrue(level.getBlockState(baixo).isAir() && level.getBlockState(cima).isAir(), "a porta de ferro ainda tem metade de pé: "
+					+ level.getBlockState(baixo) + " / " + level.getBlockState(cima));
+			double d = Math.sqrt(outro.distanceToSqr(Vec3.atCenterOf(baixo)));
+			a.assertTrue(d >= 8.0, "o jogador de longe a menos de 8 blocos da porta: " + d);
+			a.assertTrue(recebeuOEvento(perto, LevelEvent.PARTICLES_DESTROY_BLOCK, baixo) && recebeuOEvento(perto, LevelEvent.PARTICLES_DESTROY_BLOCK, cima),
+					"o jogador de perto não ouviu as duas metades da porta de ferro quebrarem");
+			a.assertFalse(recebeuOEvento(longe, LevelEvent.PARTICLES_DESTROY_BLOCK, baixo), String.format(Locale.ROOT,
+					"a %.1f blocos, ele ouviu a metade de baixo da porta de ferro quebrar", d));
+			a.assertFalse(recebeuOEvento(longe, LevelEvent.PARTICLES_DESTROY_BLOCK, cima), String.format(Locale.ROOT,
+					"a %.1f blocos, ele ouviu a metade de cima da porta de ferro quebrar", d));
+			medida(String.format(Locale.ROOT, "a porta de ferro da silenciosa: as duas metades só de perto; a %.1f blocos, nada", d));
 			tirar(a, c, j, outro);
 		});
 	}
