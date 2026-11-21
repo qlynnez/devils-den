@@ -30,6 +30,22 @@ class PecaDaRua3CacheTest {
 		return PecaDaRua3.de(BlockBehaviour.Properties.of(), e -> Block.box(3, 2, 10, 13, 12, 16), ESTADO);
 	}
 
+	/**
+	 * O ANTES, reproduzido (o mecanismo do defeito, para a mesma rodada mostrar o antes e o depois; o código de antes está no commit
+	 * 29311c66, com a mesma medida): a cache pela forma do norte, um HashMap cuja chave é a VoxelShape (sem equals nem hashCode), cresce a
+	 * cada chamada quando a forma é feita na hora.
+	 */
+	@Test
+	void oCacheDeAntesPelaFormaDoNorteCresciaACadaChamada() {
+		java.util.Map<VoxelShape, VoxelShape> deAntes = new java.util.HashMap<>();
+		for (int i = 0; i < 1000; i++) {
+			VoxelShape norte = Block.box(3, 2, 10, 13, 12, 16);
+			deAntes.computeIfAbsent(norte, n -> Formas.girar(n, Direction.EAST));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o cache de antes (pela forma do norte), 1.000 chamadas do mesmo estado: %d formas%n", deAntes.size());
+		assertEquals(1000, deAntes.size(), "o mecanismo do defeito: a VoxelShape nova de cada chamada é uma chave nova");
+	}
+
 	@Test
 	void milGetShapeDoMesmoEstadoGuardamUmaForma() {
 		PecaDaRua3 peca = comoOPortaObjetos();

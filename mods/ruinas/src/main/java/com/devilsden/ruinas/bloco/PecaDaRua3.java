@@ -35,6 +35,14 @@ public class PecaDaRua3 extends Letreiro {
 	private final List<Property<?>> extras;
 	private final Forma forma;
 	private final Map<Direction, Map<VoxelShape, VoxelShape>> giradas = new java.util.EnumMap<>(Direction.class);
+	/**
+	 * A forma girada de cada estado (a revisão independente da Alpha, 21/11/2026, o achado confirmado pelo cético): o estado é um objeto
+	 * único e o número de estados é fixo, então o mapa tem no máximo uma forma por estado. Antes, a forma girada era guardada só pela forma
+	 * do norte, uma VoxelShape sem equals nem hashCode: a peça cuja forma faz o Block.box na hora (sem o memo: o porta_objetos e mais 14)
+	 * punha uma entrada nova a cada getShape, para sempre. As giradas continuam (a mesma forma do norte, a mesma girada), mas só se
+	 * consultam uma vez por estado.
+	 */
+	private final Map<BlockState, VoxelShape> porEstado = new java.util.concurrent.ConcurrentHashMap<>();
 	/** O material pelo estado (a S0); null: o som do Properties. Posto uma vez, no registro, antes do mundo. */
 	private SomDoEstado som;
 
@@ -74,6 +82,11 @@ public class PecaDaRua3 extends Letreiro {
 		if (this.forma == null) {
 			return Shapes.block();
 		}
+		return this.porEstado.computeIfAbsent(estado, this::girada);
+	}
+
+	/** A forma do estado, girada pela FACING (a mesma conta de antes; chamada uma vez por estado). */
+	private VoxelShape girada(BlockState estado) {
 		VoxelShape norte = this.forma.de(estado);
 		if (norte == null) {
 			return Shapes.block();
@@ -98,10 +111,10 @@ public class PecaDaRua3 extends Letreiro {
 		return this.som != null ? this.som.tipo(estado) : super.getSoundType(estado);
 	}
 
-	/** Quantas formas giradas o cache guarda (o teste do vazamento: no máximo uma por estado). */
+	/** Quantas formas giradas o cache guarda (o teste do vazamento: no máximo uma por estado), a maior das duas contas. */
 	public int formasGuardadas() {
 		synchronized (this.giradas) {
-			return this.giradas.values().stream().mapToInt(Map::size).sum();
+			return Math.max(this.porEstado.size(), this.giradas.values().stream().mapToInt(Map::size).sum());
 		}
 	}
 
