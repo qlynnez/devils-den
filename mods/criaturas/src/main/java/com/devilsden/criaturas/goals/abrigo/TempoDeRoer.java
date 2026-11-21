@@ -149,22 +149,37 @@ public final class TempoDeRoer {
 	 */
 	@Nullable
 	public static Tipo tipo(ServerLevel level, BlockPos pos, BlockState estado) {
+		return tipo(level, pos, estado, false);
+	}
+
+	/**
+	 * O mesmo, com {@code doPilar}: a célula é do pilar que afunda ({@code RoerOAbrigo.doPilar}: debaixo de onde ela acha que ele está, com a
+	 * coluna posta em cima). Nela, a luz presa não impede o roer (a decisão do integrador, 21/11/2026): a coluna desce para o lugar dela, e a
+	 * luz fica presa no bloco que desce. A regra "a célula que segura uma luz não se rói" continua nas paredes.
+	 */
+	@Nullable
+	public static Tipo tipo(ServerLevel level, BlockPos pos, BlockState estado, boolean doPilar) {
 		if (estado.isAir() || estado.getLightEmission() > 0) {
 			return null;
 		}
 		if (portaDeMadeira(estado)) {
-			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) && !seguraLuz(level, pos) ? Tipo.PORTA : null;
+			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? Tipo.PORTA : null;
 		}
 		if (estado.getCollisionShape(level, pos).isEmpty()) {
 			return null;
 		}
 		Tipo t = vidro(estado) ? Tipo.VIDRO : faixa(estado.getDestroySpeed(level, pos)) == Faixa.NUNCA ? null : Tipo.ROER;
-		return t != null && MarcaDoPosto.posto(level, pos, estado) && !seguraLuz(level, pos) ? t : null;
+		return t != null && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? t : null;
 	}
 
 	/** Os segundos médios de abrir a célula (o custo do caminho da brecha), ou -1 se ela não pode. */
 	public static float segundosParaAbrir(ServerLevel level, BlockPos pos, BlockState estado) {
-		Tipo t = tipo(level, pos, estado);
+		return segundosParaAbrir(level, pos, estado, false);
+	}
+
+	/** O mesmo, na célula do pilar que afunda ({@code doPilar}: a luz presa não impede). */
+	public static float segundosParaAbrir(ServerLevel level, BlockPos pos, BlockState estado, boolean doPilar) {
+		Tipo t = tipo(level, pos, estado, doPilar);
 		return t == null ? -1.0F : segundosMedios(t, estado.getDestroySpeed(level, pos));
 	}
 
