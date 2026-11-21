@@ -634,14 +634,18 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
-	/** A META de nós de uma busca no corredor (PROPOSTA): o caminho pelo desvio tem ~22 passos, e o medido foi 25 nós (o 8º expresso). */
-	static final int META_DE_NOS_NO_CORREDOR = 200;
+	/**
+	 * A META de nós de uma busca em CAMPO ABERTO (PROPOSTA; a 2ª onda da revisão independente, 21/11/2026): o caminho de ~20 blocos que contorna
+	 * o raio de uma fogueira acesa ({@link #oCaminhoLongeEnxergaAFogueiraDoDestino}). Em campo aberto a busca pode ir até o teto do jogo (767
+	 * nós, {@code PathFinder.java:62-66}): a meta pode falhar. No corredor fechado, não: ele tem ~44 lugares em pé.
+	 */
+	static final int META_DE_NOS_NO_ABERTO = 500;
 
 	/**
-	 * O corredor com a fogueira acesa no meio e o desvio a 8 blocos: ela contorna pelo desvio sem parar na borda (chega do outro lado), o
-	 * caminho nunca entra no raio, e cada busca fica na META de {@value #META_DE_NOS_NO_CORREDOR} nós (o tempo de cada busca no log). A
-	 * revisão independente (21/11/2026): o "≤ 768" de antes não podia falhar (o jogo para a busca em 767, {@code PathFinder.java:62-66});
-	 * a meta é bem abaixo do teto do jogo: a busca que varre a arena em volta do corredor a passa.
+	 * O corredor com a fogueira acesa no meio e o desvio a 8 blocos: ela contorna pelo desvio sem parar na borda (chega do outro lado), e o
+	 * caminho nunca entra no raio; os nós e o tempo de cada busca no log. Nenhuma meta de nós aqui (a 2ª onda da revisão independente,
+	 * 21/11/2026): o corredor é fechado e tem ~44 lugares em pé, e a busca não passa disso; nem o "≤ 768" de antes nem a meta de 200 podiam
+	 * falhar. A meta de nós mora no campo aberto ({@link #META_DE_NOS_NO_ABERTO}).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_corredor", timeoutTicks = 500)
 	public void oCorredorComFogueira(GameTestHelper a) {
@@ -688,11 +692,60 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(saiu[0] >= 0, "ainda não saiu");
 			a.assertTrue(c.position().distanceTo(j.position()) < 2.5, "ainda não chegou ao outro lado");
 			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
-			a.assertTrue(av != null && av.medida().maisNos() <= META_DE_NOS_NO_CORREDOR,
-					"uma busca passou da meta de " + META_DE_NOS_NO_CORREDOR + " nós: " + (av == null ? "-" : av.medida()));
 			medida(String.format(Locale.ROOT, "o corredor com a fogueira (o raio %d): chegou em %d tiques; as buscas: %s", raio, a.getTick() - saiu[0],
-					av.medida()));
+					av == null ? "-" : av.medida()));
 			tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * O CAMINHO LONGE ENXERGA A FOGUEIRA DO DESTINO (a 2ª onda da revisão independente, 21/11/2026, a regressão do centro único das fontes de
+	 * calor): ela com o alvo (o jogador numa caixa de pedra gerada, 30 blocos a leste: o centro das fontes é ele) e um destino 21 blocos a
+	 * oeste, com uma fogueira acesa a 7 blocos do destino, no meio do caminho reto, a 14 blocos dela (fora do cubo de ±12 dela e do dele). Sem
+	 * a varredura do destino, o caminho passava pelo raio (ela só saía pela FugirDoCalor); agora ele o contorna. A busca em campo aberto fica
+	 * na META de {@link #META_DE_NOS_NO_ABERTO} nós (pode falhar: o teto do jogo é 767).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_fogueira_longe", timeoutTicks = 300)
+	public void oCaminhoLongeEnxergaAFogueiraDoDestino(GameTestHelper a) {
+		arena(a, -30, -12, 36, 12);
+		ServerLevel level = a.getLevel();
+		caixa(a, 30, 0, 2, PEDRA, false);
+		ServerPlayer j = jogador(a, 30.5, 0, 0.5);
+		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A16L, 0.98, 0.0), 2);
+		aoFim(a, 300, c, j);
+		boolean[] feito = {false};
+		a.onEachTick(() -> {
+			// a fogueira e o destino contados do lugar dela na hora (ela pode ter andado um passo): a fogueira a 14 blocos a oeste, o destino a 21
+			BlockPos dela = c.blockPosition();
+			BlockPos f = dela.offset(-14, 0, 0);
+			BlockPos destino = dela.offset(-21, 0, 0);
+			if (feito[0] || a.getTick() < 5 || !level.isPositionEntityTicking(dela) || !level.isPositionEntityTicking(destino) || !c.onGround()) {
+				return;
+			}
+			feito[0] = true;
+			level.setBlock(f, Blocks.CAMPFIRE.defaultBlockState(), Block.UPDATE_ALL);
+			Fogueiras.definirLenha(level, f, 5000);
+			c.setTarget(j);
+			int raio = CustosDoCaminho.raioDaFogueira(c.getSemente());
+			// a premissa: a fogueira fora do cubo de ±12 dela e do jogador, e o destino fora do raio dela
+			a.assertTrue(Math.max(Math.abs(f.getX() - dela.getX()), Math.abs(f.getZ() - dela.getZ())) > FontesDeCalor.MEIO_LADO, "a fogueira no cubo dela");
+			a.assertTrue(Math.abs(f.getX() - j.getBlockX()) > FontesDeCalor.MEIO_LADO, "a fogueira no cubo do jogador");
+			a.assertFalse(CustosDoCaminho.dentroDoRaio(destino.getX(), destino.getY(), destino.getZ(), f.getX(), f.getY(), f.getZ(), raio), "o destino no raio");
+			Path p = c.getNavigation().createPath(destino, 0);
+			a.assertTrue(p != null && p.canReach(), "sem caminho até o destino");
+			for (int i = 0; i < p.getNodeCount(); i++) {
+				Node n = p.getNode(i);
+				a.assertFalse(CustosDoCaminho.dentroDoRaio(n.x, n.y, n.z, f.getX(), f.getY(), f.getZ(), raio),
+						"o caminho até o destino longe entra no raio da fogueira acesa perto dele, no nó "
+								+ new BlockPos(n.x, n.y, n.z).subtract(a.absolutePos(BlockPos.ZERO)).toShortString() + " (o raio " + raio + ")");
+			}
+			AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
+			int nos = av == null ? -1 : av.medida().ultimosNos();
+			medida(String.format(Locale.ROOT, "o caminho longe com a fogueira do destino (o raio %d): %d nós, %d visitados; as varreduras do destino %d",
+					raio, p.getNodeCount(), nos, av == null ? -1 : av.fontes().varredurasDoDestino()));
+			a.assertTrue(nos > 0 && nos <= META_DE_NOS_NO_ABERTO, "a busca em campo aberto passou da meta de " + META_DE_NOS_NO_ABERTO + " nós: " + nos);
+			tirar(a, c, j);
+			a.succeed();
 		});
 	}
 

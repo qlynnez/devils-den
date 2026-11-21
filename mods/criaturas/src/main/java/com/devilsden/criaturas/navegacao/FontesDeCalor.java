@@ -36,6 +36,7 @@ public final class FontesDeCalor {
 	/** A medida (a revisão independente, 21/11/2026): quantas varreduras, e o tempo delas. */
 	private int varreduras;
 	private long nanosDeVarrer;
+	private int varredurasDoDestino;
 
 	/** As fogueiras acesas da última varredura (não mexa na lista). */
 	public List<BlockPos> fogueiras() {
@@ -45,6 +46,11 @@ public final class FontesDeCalor {
 	/** Quantas vezes a lista se refez (o GameTest {@code asFontesSeRefazemACada10Tiques} e o {@code [medida]}). */
 	public int varreduras() {
 		return this.varreduras;
+	}
+
+	/** Quantas vezes a lista ganhou as fogueiras do cubo do destino de uma busca longe dela e do alvo (o {@code [medida]}). */
+	public int varredurasDoDestino() {
+		return this.varredurasDoDestino;
 	}
 
 	/** O tempo médio de uma varredura, em microssegundos. */
