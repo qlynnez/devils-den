@@ -674,8 +674,12 @@ mod divide o alcance M pelo `attenuation_factor` (só com o `enabled`) e põe a 
 vira 2·(1 − d/M'), cortado em 1: +6 dB além de M'/2 e o nível cheio antes. A V6 desconta essa lei no lugar da do jogo puro
 (`VozDaCriatura.ganhoDoJogo`; o cliente acha o mod pelo `FabricLoader` e lê o fator na configuração dele, o
 `config/sound_physics_remastered/soundphysics.properties`): a curva fica a mesma com e sem o mod (o `RevisaoDosSonsTest`, ≤ 0,5 dB de 1
-bloco a 90% do alcance, com o fator 1 e 2). Vale para a voz, o passo do material e o som do jogo por referência. Os sons que o servidor
-manda (o diretor da V5, as rajadas da S2) não passam por aqui. O som que não tem a camada da
+bloco a 90% do alcance, com o fator 1 e 2). Vale para a voz, o passo do material e o som do jogo por referência. **A conta mora no
+núcleo** (21/11/2026, o pedido do integrador): a classe `com.devilsden.nucleo.som.AtenuacaoDoJogo` (o `ganhoDoJogo`, o
+`ganhoSemSoundPhysics`, o `ganhoComSoundPhysics`, o `volumePara`, o `usarSoundPhysics` e o `comSoundPhysics`; o teste `AtenuacaoDoJogoTest`)
+e, no cliente do núcleo, a `com.devilsden.nucleo.client.SoundPhysicsNoCliente` (o `fatorDoSoundPhysics` e o `ligar()`, chamado no início do
+cliente do núcleo). A voz da V6 a chama; os sons que o diretor da V5 e as rajadas da S2 tocam com o volume 3 a 4 sobem os mesmos 6 dB com o
+mod, e elas usam a mesma conta. O som que não tem a camada da
 distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito, o roer e o arranhar só até 16).
 
 ### V6.4 A voz pelo genoma (a V2 dá os genes)

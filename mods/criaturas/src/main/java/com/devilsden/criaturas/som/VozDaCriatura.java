@@ -5,6 +5,7 @@ import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.som.CatalogoDosSons.Camada;
 import com.devilsden.criaturas.som.CatalogoDosSons.Som;
+import com.devilsden.nucleo.som.AtenuacaoDoJogo;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +37,7 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	public static final double CURVA_DE = 4.0;
 	public static final double CURVA_EXPOENTE = 0.83;
 	/** Abaixo deste ganho da atenuação linear, o toque não sai (o fim da camada). */
-	public static final double GANHO_MINIMO = 0.02;
+	public static final double GANHO_MINIMO = AtenuacaoDoJogo.GANHO_MINIMO;
 	/** O subconjunto da faixa: esta fração das entradas, no mínimo {@link #SUBCONJUNTO_MINIMO}. */
 	public static final double SUBCONJUNTO = 0.6;
 	public static final int SUBCONJUNTO_MINIMO = 2;
@@ -120,29 +121,16 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	 * sai.
 	 */
 	public static float volume(double distancia, int atenuacao) {
-		double linear = ganhoDoJogo(distancia, atenuacao);
-		if (linear <= GANHO_MINIMO) {
-			return 0.0F;
-		}
-		return (float) Math.min(1.0, alvo(distancia) / linear);
+		return AtenuacaoDoJogo.volumePara(alvo(distancia), distancia, atenuacao);
 	}
 
 	/**
-	 * O ganho da atenuação linear que o OpenAL aplica ao som com posição, na distância, com o volume ≤ 1 (o alcance M = a {@code atenuacao}).
-	 * <ul>
-	 * <li>O jogo puro ({@code Channel.linearAttenuation}: o modelo linear, a referência 0, o rolloff 1): 1 − d/M.</li>
-	 * <li>Com o Sound Physics Remastered (1.4.10 e 1.5.1; a revisão independente de 21/11/2026, conferida no javap do SourceMixin): o mod
-	 * divide o M pelo {@code attenuation_factor} quando ligado e põe a referência em M'/2 sempre (a injeção no fim do
-	 * {@code linearAttenuation} não confere o "enabled"). O ganho vira 2·(1 − d/M'), cortado em 1 pelo AL_MAX_GAIN: o dobro (+6 dB) do jogo
-	 * puro além de M'/2.</li>
-	 * </ul>
+	 * O ganho da atenuação linear que o OpenAL aplica ao som com posição, na distância, com o volume ≤ 1 (o alcance M = a {@code atenuacao}):
+	 * 1 − d/M no jogo puro; com o Sound Physics Remastered, 2·(1 − d/M') cortado em 1 (a referência em M'/2 que ele põe: +6 dB além dela).
+	 * A conta mora no núcleo ({@link AtenuacaoDoJogo}: a V5 e a S2 usam a mesma), desde 21/11/2026.
 	 */
 	public static double ganhoDoJogo(double distancia, int atenuacao) {
-		if (!soundPhysics) {
-			return 1.0 - distancia / atenuacao;
-		}
-		double m = atenuacao / fatorDoSoundPhysics;
-		return Math.max(0.0, Math.min(1.0, 2.0 * (1.0 - distancia / m)));
+		return AtenuacaoDoJogo.ganhoDoJogo(distancia, atenuacao);
 	}
 
 	// ---------------------------------------------------------------- os consertos da revisão independente (21/11/2026)
@@ -158,20 +146,16 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 		return distancia < (silenciosa ? SILENCIOSA_ATE : ALCANCE_NO_MUNDO);
 	}
 
-	private static volatile boolean soundPhysics;
-	private static volatile double fatorDoSoundPhysics = 1.0;
-
 	/**
-	 * O cliente diz se o Sound Physics Remastered está no jogo e o fator dele ({@code attenuation_factor}, só com o "enabled"; 1 sem o
-	 * mod): o {@link #ganhoDoJogo} muda de lei.
+	 * O Sound Physics Remastered está no jogo, com o fator dele: a chave mora no núcleo ({@link AtenuacaoDoJogo}, a mesma da V5 e da S2; o
+	 * lado do cliente do núcleo a liga no início). Aqui, só o atalho.
 	 */
 	public static void usarSoundPhysics(boolean ligado, double fator) {
-		soundPhysics = ligado;
-		fatorDoSoundPhysics = fator > 0.0 ? fator : 1.0;
+		AtenuacaoDoJogo.usarSoundPhysics(ligado, fator);
 	}
 
 	public static boolean comSoundPhysics() {
-		return soundPhysics;
+		return AtenuacaoDoJogo.comSoundPhysics();
 	}
 
 	/** O ganho de cada som em relação à voz (PROPOSTA). */
