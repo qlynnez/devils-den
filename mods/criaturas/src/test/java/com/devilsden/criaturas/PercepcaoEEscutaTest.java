@@ -4,11 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.devilsden.criaturas.entidade.EventosDaCriatura;
+import com.devilsden.criaturas.goals.caca.Caca;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta.Classe;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta.Tipo;
 import com.devilsden.nucleo.som.Material;
+
+import net.minecraft.world.phys.Vec3;
 
 import org.junit.jupiter.api.Test;
 
@@ -104,5 +108,31 @@ class PercepcaoEEscutaTest {
 		assertEquals(107, EventosDaCriatura.BATER, "reservado para o abrigo");
 		assertTrue(EventosDaCriatura.nosso(EventosDaCriatura.ROER) && EventosDaCriatura.nosso(EventosDaCriatura.BATER));
 		assertTrue(EventosDaCriatura.nosso(EventosDaCriatura.RECUO) && EventosDaCriatura.nosso(EventosDaCriatura.SEM_EFEITO));
+	}
+
+	/**
+	 * A fogueira no meio (a revisão independente, 21/11/2026): a reta dela até ele passa pelo raio quando o meio da célula da fogueira está a ≤ R
+	 * do segmento; a conta do segmento (as pontas, o meio, de lado) e o raio pela semente na faixa de 4 a 6 do caminho.
+	 */
+	@Test
+	void aRetaPassaPeloRaioDaFogueira() {
+		Vec3 dela = new Vec3(0.5, 64.0, 10.5);
+		Vec3 dele = new Vec3(0.5, 64.0, 0.5);
+		// a fogueira bem no meio do caminho: a 0 do segmento
+		assertEquals(0.0, Caca.distanciaAoSegmentoSq(new Vec3(0.5, 64.0, 5.5), dela, dele), 1.0E-9);
+		// de lado, a 4,9 blocos do meio do caminho: dentro do raio 5, fora do raio 4
+		double deLado = Caca.distanciaAoSegmentoSq(new Vec3(5.4, 64.0, 5.5), dela, dele);
+		assertTrue(deLado <= 5.0 * 5.0 && deLado > 4.0 * 4.0, "de lado: " + deLado);
+		// atrás dele (além da ponta): a distância é até a ponta, não até a reta infinita
+		assertEquals(9.0, Caca.distanciaAoSegmentoSq(new Vec3(0.5, 64.0, -2.5), dela, dele), 1.0E-9);
+		// o segmento de comprimento zero: a distância ao ponto
+		assertEquals(25.0, Caca.distanciaAoSegmentoSq(new Vec3(3.5, 64.0, 4.5), dele, dele), 1.0E-9);
+		int[] vistos = new int[7];
+		for (long s = 0; s < 3000; s++) {
+			int r = CustosDoCaminho.raioDaFogueira(s);
+			assertTrue(r >= 4 && r <= 6, "o raio fora de 4 a 6: " + r);
+			vistos[r]++;
+		}
+		assertTrue(vistos[4] > 0 && vistos[5] > 0 && vistos[6] > 0, "falta um raio: as sementes dos GameTests da fogueira (4, 5 e 6)");
 	}
 }

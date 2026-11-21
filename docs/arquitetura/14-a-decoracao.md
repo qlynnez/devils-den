@@ -1403,6 +1403,9 @@ que o `Interiores` põe é do pacote 1 (o `Mobiliar` e os `Interiores*`); aqui, 
   desenho). Desde a L1 da Alpha (20/11/2026), a rede de segurança troca o que sobrar no chunk novo e diz no log onde e por quê (procure
   "a rede trocou"); o baú num chunk novo é defeito. O guardado sem loot: o baú já era o saqueado (15%, `Construcao.SAQUEADO`), ou o fechado
   do `Interiores` que o dado deixou vazio (65 a 80%: a chance do `LootNosMoveis`).
+- **A mensagem ao jogador em português no cliente em inglês** (a revisão independente da Alpha, 21/11/2026): um texto fixo no código; o
+  `ChavesDeTraducaoTest` reprova. As mensagens são chaves (a cama: `devilsden_decoracao.cama.*`), e o texto das duas línguas mora no
+  `MENSAGENS` do `lab/gera_decoracao.py`, que escreve o pt_br e o en_us (rodar o gerador depois de mudar).
 - **O guardado aberto (ou arrombado, tombado, quebrado) com loot:** a variante desenhada aberta fora do `vazioPeloDesenho`; o
   `LootNosMoveisTest` reprova a da amostra.
 - **O cômodo vazio demais:** o cômodo pode ter virado passagem (o gargalo: o corredor de 1 e o vão entre a escada e a parede não recebem

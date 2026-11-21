@@ -129,6 +129,8 @@ public class CriaturaDoVirus extends Monster {
 	private UUID dono;
 	private byte ultimoEvento;
 	private int tiqueDoUltimoEvento = -1;
+	/** (a V4) No servidor: o tique do jogo da última saída de cada evento nosso, pelo código − 100 (−1: nunca). */
+	private final long[] emitidoEm = {-1L, -1L, -1L, -1L, -1L, -1L, -1L, -1L};
 	/** (a V4) A caça (a percepção, a memória, os degraus, a imunidade): criada na 1ª vez que se pede. */
 	@Nullable
 	private Caca caca;
@@ -840,9 +842,19 @@ public class CriaturaDoVirus extends Monster {
 		super.handleEntityEvent(evento);
 	}
 
-	/** Manda um evento nosso aos clientes (o bote, o grito, o giro, o levantar). */
+	/** Manda um evento nosso aos clientes (o bote, o grito, o giro, o levantar); no servidor, guarda o tique do jogo em que saiu. */
 	public void emitir(byte evento) {
+		int i = evento - EventosDaCriatura.BOTE;
+		if (!this.level().isClientSide && i >= 0 && i < this.emitidoEm.length) {
+			this.emitidoEm[i] = this.level().getGameTime();
+		}
 		this.level().broadcastEntityEvent(this, evento);
+	}
+
+	/** O tique do jogo da última vez que o evento nosso saiu do servidor (−1: nunca). Os GameTests conferem o grito do sol. */
+	public long emitidoEm(byte evento) {
+		int i = evento - EventosDaCriatura.BOTE;
+		return i >= 0 && i < this.emitidoEm.length ? this.emitidoEm[i] : -1L;
 	}
 
 	/** O último evento nosso que chegou ao cliente (a V3 anima por ele) e o tique em que chegou (-1: nenhum). */

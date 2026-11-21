@@ -1,0 +1,66 @@
+# A G0b da Alpha (20/11/2026): AS CAMADAS DOS VEÍCULOS COM O IRIS (o achado G0.16 da G0: com o Iris, mesmo sem shader, o carro perdia a
+# ferrugem e os faróis, o avião as linhas e a sujeira, a escada de embarque a pintura laranja). A vitrine da G0 (os mesmos passos do
+# alpha-g0-fotos, no mesmo mundo: medida_alpha_g0_1, a cópia do mundo da G0, sem "teste_": o rodada_em.sh não o apaga) e mais dois
+# veículos de 4 passadas (a viatura e o ônibus, com a pintura 2); às 9h, o carro e o avião de novo (a sombra do Photon). Roda uma vez por
+# configuração: sem nada | -Pdevilsden.render=sodium | -Pdevilsden.render=iris sem shader | o Photon cru com a sombra dos BEs; antes e
+# depois do conserto (o lote da G0b, fora do repo).
+limite 40
+mundo medida_alpha_g0_1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+distancia 12
+# a vitrine da G0 (G0.16): a avenida da E1, um carro de perto e o avião na posição com a escada de embarque, ao meio-dia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+foto g0b_avenida
+comando dd ir_carro avenida 0 diagonal 6 2
+sincronizar 4000
+esperar 200
+foto g0b_carro_perto
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 400
+foto g0b_aviao
+comando dd aviao ir posicao 0 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto g0b_aviao_perto
+# dois de 4 passadas (a pintura, a pintura 2, os detalhes e a ferrugem): a viatura e o ônibus
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ir_carro policia 0 diagonal 6 2
+sincronizar 4000
+esperar 200
+foto g0b_policia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ir_carro onibus 0 diagonal 10 3
+sincronizar 4000
+esperar 200
+foto g0b_onibus
+# às 9h (o relógio 3000): o sol mais baixo, as sombras compridas (com o Photon, a sombra dos BEs)
+comando time set 3000
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ir_carro avenida 0 diagonal 6 2
+sincronizar 4000
+esperar 300
+foto g0b_carro_9h
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 400
+foto g0b_aviao_9h
+comando time set noon
+sair
