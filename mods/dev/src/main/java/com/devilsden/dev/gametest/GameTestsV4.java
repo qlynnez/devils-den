@@ -1,7 +1,9 @@
 package com.devilsden.dev.gametest;
 
+import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -367,7 +369,13 @@ public class GameTestsV4 implements FabricGameTest {
 		});
 	}
 
-	/** M-G2: o bote desarma o escudo: o aviso (12 a 20 tiques) antes do bote, e o golpe do bote no escudo erguido o põe 100 tiques fora. */
+	/**
+	 * M-G2: o bote desarma o escudo: o aviso (12 a 20 tiques) antes do bote, e o golpe do bote no escudo erguido o põe 100 tiques fora. O
+	 * PRIMEIRO bote desarma, e vai em linha reta, no alvo e na velocidade do bote, mesmo com a sonda do abrigo A CADA TIQUE (o
+	 * {@code createPath}, que na navegação da aranha guarda o bloco do alvo e reapontava o controle de movimento: no 11º expresso, 20/11/2026,
+	 * o bote parou no lugar a menos de 3 blocos, e o golpe comum, que não desarma, seguiu até o fim do tempo). O jogador de teste não tica:
+	 * não anda nem cai (o recuo do golpe só muda a velocidade dele), e a caça nunca o lê como quem foge.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4_escudo", timeoutTicks = 500)
 	public void oBoteDesarmaOEscudo(GameTestHelper ajudante) {
 		limpar(ajudante);
@@ -382,6 +390,35 @@ public class GameTestsV4 implements FabricGameTest {
 		limpar(ajudante, c);
 		// parada até o jogador sair da invulnerabilidade do nascer (60 tiques): antes, o golpe nem chega ao escudo
 		c.setNoAi(true);
+		AtomicBoolean ligada = new AtomicBoolean(false);
+		AtomicLong boteVisto = new AtomicLong(-1L);
+		AtomicInteger botes = new AtomicInteger();
+		AtomicInteger conferidos = new AtomicInteger();
+		// depois do tique dela (o GameTest roda depois do mundo): o que ela fez neste tique, e a sonda para o próximo
+		ajudante.onEachTick(() -> {
+			if (!ligada.get() || c.isRemoved()) {
+				return;
+			}
+			Caca caca = c.caca();
+			ajudante.assertFalse(caca.alvoFoge(), "o jogador parado lido como quem foge");
+			long bote = caca.ultimoBote();
+			if (bote != boteVisto.get()) {
+				boteVisto.set(bote);
+				botes.incrementAndGet();
+			}
+			if (caca.emBote() && ajudante.getLevel().getGameTime() > bote) {
+				// um tique inteiro de bote já rodou: o controle de movimento é o do bote, não o da navegação
+				double esperado = caca.modificador(caca.numeros().bote());
+				double visto = c.getMoveControl().getSpeedModifier();
+				ajudante.assertTrue(Math.abs(visto - esperado) < 1.0E-9, "o bote na velocidade da navegação: " + visto + " (a do bote, " + esperado + ")");
+				ajudante.assertTrue(Math.abs(c.getMoveControl().getWantedX() - jogador.getX()) < 1.0E-6
+						&& Math.abs(c.getMoveControl().getWantedZ() - jogador.getZ()) < 1.0E-6,
+						"o bote apontado para outro lugar: " + c.getMoveControl().getWantedX() + ", " + c.getMoveControl().getWantedZ());
+				conferidos.incrementAndGet();
+			}
+			// a sonda do abrigo no pior caso: a cada tique (no jogo, o RoerOAbrigo.canUse a cada 20)
+			c.getNavigation().createPath(jogador, 0);
+		});
 		ajudante.startSequence()
 				.thenIdle(65)
 				.thenExecute(() -> {
@@ -389,17 +426,23 @@ public class GameTestsV4 implements FabricGameTest {
 					c.setNoAi(false);
 					c.setTarget(jogador);
 					c.ordenar(Ordem.CACAR);
+					ligada.set(true);
 				})
 				.thenWaitUntil(() -> {
 					por(ajudante, jogador, new BlockPos(2, 1, 2), 0.0F);
-					ajudante.assertTrue(jogador.getCooldowns().isOnCooldown(Items.SHIELD), "o escudo ainda não foi desarmado");
+					ajudante.assertTrue(jogador.getCooldowns().isOnCooldown(Items.SHIELD), String.format(Locale.ROOT,
+							"o escudo ainda não foi desarmado (%d botes; o último aviso %d, o último bote %d; ela a %.1f blocos, na %s)", botes.get(),
+							c.caca().ultimoAviso(), c.caca().ultimoBote(), c.distanceTo(jogador), c.fase()));
 				})
 				.thenExecute(() -> {
 					long aviso = c.caca().ultimoAviso();
 					long bote = c.caca().ultimoBote();
 					ajudante.assertTrue(aviso >= 0 && bote >= aviso, "o bote sem o aviso: aviso " + aviso + ", bote " + bote);
 					ajudante.assertTrue(bote - aviso >= 6 && bote - aviso <= 20, "o aviso de 0,6 a 1,0 s antes do bote: " + (bote - aviso));
+					ajudante.assertTrue(botes.get() == 1, "o escudo só caiu no " + botes.get() + "º bote: o 1º não o desarmou");
+					ajudante.assertTrue(conferidos.get() >= 1, "nenhum tique do bote conferido");
 					ajudante.assertFalse(jogador.isUsingItem(), "o escudo desarmado e ainda erguido");
+					ligada.set(false);
 					fim(ajudante, jogador, c);
 				})
 				.thenSucceed();

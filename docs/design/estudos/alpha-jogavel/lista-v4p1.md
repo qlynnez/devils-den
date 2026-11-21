@@ -80,7 +80,7 @@ cobre: a 1ª tarefa do pacote 1 da frente V4 (a caça da criatura da Alpha jogá
 | A-G3 | o fogo atordoa mais e repete menos | o fogo: FUGINDO, ENTERRANDO, SUMIDA com ≥ 900 tiques; a 2ª vez na mesma noite, × 0,75; o mínimo 400; QUEIMADA; o fogo na imunidade é "sem efeito" |
 | A-G4 | o golpe sem efeito | na imunidade do DANO, a espada não fere (o `hurt` falso, a vida igual); o fogo fere (outra classe) |
 | M-G1 | recua do facho e flanqueia | o jogador parado, de frente para ela, com a tocha na mão: ela recua (a marca RECUANDO) e, em ≤ 300 tiques, fica nas costas dele (≥ 100° do olhar) ou o acerta |
-| M-G2 | o bote desarma o escudo | o jogador com o escudo erguido, de frente: o aviso (o evento 102) antes do bote; o golpe do bote no escudo põe o escudo 100 tiques fora |
+| M-G2 | o bote desarma o escudo | o jogador com o escudo erguido, de frente: o aviso (o evento 102) antes do bote; o golpe do bote no escudo põe o escudo 100 tiques fora; o 1º bote desarma, e cada tique do bote vai no alvo e na velocidade do bote mesmo com a sonda do abrigo (o `createPath`) a cada tique; o jogador parado nunca é lido como quem foge (desde o 11º expresso, 20/11/2026) |
 | M-G3 | o golpe com e sem a armadura de ferro | sem armadura, o golpe tira de 3 a 6 (no Normal); com a de ferro, menos; cada peça gasta 3 × o que o golpe do jogo gastaria |
 | M-G4 | a velocidade da caça | em linha reta, no chão de pedra, de 4,3 a 6,7 blocos/s (a faixa de 5,0 a 5,8 ± 15%), medida em tiques do jogo |
 | P-G1 | agachado no escuro a 10 blocos atrás dela não é achado; com a tocha na mão, é | a sala fechada (luz 0): 60 tiques sem alvo; com a tocha na mão, o alvo em ≤ 20 tiques |

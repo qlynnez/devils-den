@@ -133,6 +133,7 @@ public final class DiretorDaNoite {
 
 	public static void iniciar() {
 		ConquistasDaNoite.registrar();
+		ModoDeMedida.iniciar();
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
@@ -202,6 +203,8 @@ public final class DiretorDaNoite {
 			buscar(level, estado, m, dt);
 			m.encenacoes.removeIf(e -> !e.tique(level, level.random));
 		}
+		// (a V5, pacote 2) o modo de medida: a cura do dano virtual e o tempo presa
+		ModoDeMedida.tique(level, estado);
 	}
 
 	/** A fase do segundo de cada jogador (espalha as mentes pelos tiques). */
@@ -228,7 +231,8 @@ public final class DiretorDaNoite {
 			}
 			estado.setDirty();
 		}
-		float vida = j.getHealth();
+		// (a V5, pacote 2) com o modo de medida, a vida que vale (a do jogo menos o dano virtual)
+		float vida = ModoDeMedida.vida(j);
 		Float vidaAntes = m.vidaAntes.put(u, vida);
 		float perdida = vidaAntes == null ? 0F : Math.max(0F, vidaAntes - vida);
 		VagaVista[] vagas = new VagaVista[Vaga.values().length];
@@ -634,6 +638,16 @@ public final class DiretorDaNoite {
 	/** Põe a criatura de uma vaga (a caçadora, a de ensino, a espreitadora) no lugar achado. */
 	static boolean nascer(ServerLevel level, EstadoDaNoite estado, DoMundo m, ServerPlayer j, Vaga vaga, Papel papel, int golpe,
 			LugarDeNascer.Achado a) {
+		return nascerA(level, estado, m, j, vaga, papel, golpe, a) != null;
+	}
+
+	/**
+	 * O {@link #nascer} que devolve a criatura posta (null: não coube ou o mundo a recusou). A V5, pacote 2: o GameTest da calibração guarda a
+	 * criatura que nasceu (o {@code EstadoDaNoite.ativa} só a acha depois que o chunk dela carrega: antes disso, ele dizia "não nasceu").
+	 */
+	@Nullable
+	static CriaturaDoVirus nascerA(ServerLevel level, EstadoDaNoite estado, DoMundo m, ServerPlayer j, Vaga vaga, Papel papel, int golpe,
+			LugarDeNascer.Achado a) {
 		UUID u = j.getUUID();
 		long dia = JanelaDaNoite.noite(level.getDayTime());
 		EstadoDaNoite.Jogador ej = estado.jogador(u);
@@ -646,7 +660,7 @@ public final class DiretorDaNoite {
 		});
 		CriaturaDoVirus c = criar(level, j, a.pos(), reg);
 		if (c == null) {
-			return false;
+			return null;
 		}
 		c.setTarget(j);
 		c.emergir();
@@ -664,13 +678,13 @@ public final class DiretorDaNoite {
 		aplicar(c, x);
 		if (!level.addFreshEntity(c)) {
 			ContextoDaNoite.tirar(c.getUUID());
-			return false;
+			return null;
 		}
 		estado.ativar(u, vaga, c.getUUID());
 		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), "nascimento", c.distanceTo(j), String.format(
 				Locale.ROOT, "%s (%s): semente %d, assinatura %d, vez %d; %s; %s", nome(vaga), papel.name().toLowerCase(Locale.ROOT), reg.semente,
 				Assinaturas.de(c.genoma()), reg.vezes, a.porque(), porque[0]));
-		return true;
+		return c;
 	}
 
 	/** Põe o vulto ou a revelação: a criatura da noite (a semente da vaga principal), sem alvo, que sai da terra à vista. */

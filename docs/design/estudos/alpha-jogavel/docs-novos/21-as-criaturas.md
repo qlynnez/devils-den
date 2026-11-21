@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4 e o diretor da V5)
 atualizado: 20/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -14,8 +14,8 @@ vez, com "as formas mais bizarras, mais grotescas", e nunca a mesma criatura dua
 `docs/design/estudos/alpha-jogavel/plano.md` (a 2.1); a lista da V1, a `docs/design/estudos/alpha-jogavel/lista-v1.md`.
 
 > Esta versão do doc tem a seção 1 (a V0, o tronco, 20/11/2026), a seção 2 (a V1, o pacote 1, 19/11/2026), a seção 3 (a V2, o pacote 1,
-> 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026), a seção 6 (a V5, pacote 1, o diretor, 20/11/2026) e a seção 7 (a V3, as
-> ações, 20/11/2026). O pacote 2 da V1 (o Java)
+> 20/11/2026), a seção 5 (a V4, pacote 1, a caça, 20/11/2026), a seção 6 (a V5, pacote 1, o diretor, 20/11/2026), a seção 7 (a V3, as
+> ações, 20/11/2026) e a seção 8 (a V5, pacote 2, a calibração, 20/11/2026). O pacote 2 da V1 (o Java)
 > completa a seção 2, o pacote 2 da V2 a seção 3, o pacote 2 da V5 (a calibração) a seção 6; a V3, a V6 e o pacote 2 da V4 (o abrigo)
 > escrevem as delas.
 
@@ -888,6 +888,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
+| a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
 | os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (20 testes: 18 com criatura, cada um num lote próprio; 2 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java` | V-f |
@@ -1016,6 +1017,24 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
   esperava a fogueira a 1 bloco do lugar de roer, e o `moveTo(x, y, z, velocidade)` do jogo usa o alcance 1 (`PathNavigation.java:163-164`):
   o caminho "chegava" no nó dela, ela não andava, e a 1 bloco a parede não fica "ao lado". O conserto: o caminho até o lugar de roer com o
   alcance 0, e o último passo pelo controle do corpo se o caminho acabou antes.
+
+### 4.12 A sonda não deixa mais nada na navegação (21/11/2026, depois do 11º expresso)
+
+A pergunta "a caçada alcança o alvo?" (o `MetasDoAbrigo.alcanca`, no `RoerOAbrigo.canUse` a cada 20 tiques, no fim do plano e nas
+trapaças) busca um caminho até ele sem andar. O `createPath` do jogo, porém, MUDA a navegação mesmo sem andar:
+- na da aranha, guarda o bloco do alvo como destino (`WallClimberNavigation.java:18-28`), e o tick dela, sem caminho, empurra o controle de
+  movimento até lá a cada tique, na velocidade dela: por cima do aviso parado (o 6º expresso) e do bote (o 11º: com a velocidade 0 de uma
+  navegação que nunca andou, o bote parou no lugar, e o escudo não caiu);
+- em todas, troca o alvo e o alcance do caminho e zera o relógio de travado (`PathNavigation.java:154-158`): o `createPath` seguinte
+  devolvia o caminho VELHO a quem pedia o alvo da sonda (:144: a caça seguia para onde ele estava), e o `recomputePath` de um bloco mudado
+  perto do caminho refazia o caminho de agora até o alvo da sonda, o lugar de verdade do jogador (a busca o acharia sem perceber).
+
+Desde 21/11/2026 a busca é a `MetasDoAbrigo.sondar`: lê antes o destino da aranha, o alvo, o alcance e o relógio de travado (o
+`EstadoDoCaminhoAcessor` e o getter do `AlvoDaAranhaAcessor`) e repõe tudo depois. **A sonda não deixa mais o destino da aranha, nem nada:
+a navegação fica como estava.** A lista das fontes de calor do avaliador, que a busca refaz em volta dela e do alvo da sonda, fica: é
+um cache que sempre cobre o lugar dela, e o tick da navegação o refaz quando o alvo do caminho de agora está a mais de 4 blocos do da sonda
+(`FontesDeCalor.atualizar`). A caça segue apagando o destino da aranha onde assume o movimento (o aviso parado, cada tique do
+bote, o recobrar: a seção 5.9), para qualquer outra busca que o deixe. A mesma sonda serve à saída da encenação da V5 (a seção 6.4).
 
 ## 5. A caça (a V4, pacote 1)
 
@@ -1148,6 +1167,63 @@ silenciosa (`silenciosa()`) é para a V6.
 | a rodada 1 (`alpha-v4p1`, o mundo `teste_alpha_v4p1`, a semente 20261003, 04:20 a 04:25) | "criando o mundo: 1"; o diretor a pôs a 41,9 blocos, à meia-noite; a CACA por 1 min com o jogador parado em sobrevivência; o fogo aos pés dela: `[caca] atordoada (FOGO) por inFire`, a FUGINDO de 50 tiques e depois a SUMIDA nas duas contagens seguintes; nenhum "Invalid rotation" nem "Failed to load model"; nenhuma exceção além da do Realms (a conta de teste). As 7 fotos, sem a visão noturna e no brilho padrão: a noite escura do Ermo, ela não aparece no quadro (o jogador olha para um lado só); a perseguição vista pede a captura da E1 |
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
 | o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java:43-60`); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
+| o 11º expresso (20/11/2026 21:13, `6986ce08`, com o bote contra quem foge) | o `obotedesarmaoescudo` falhou de novo, por tempo (500 tiques sem desarmar), e a causa NÃO era o bote contra quem foge: o jogador de teste não tica (nem anda nem cai; o recuo do golpe só muda a velocidade dele), o teste o repõe no mesmo ponto, e o `alvoFoge()` fica falso. A causa: o conserto do 6º apagava o destino da aranha no aviso e no recobrar, mas NÃO a cada tique do bote, e a sonda do abrigo (o `MetasDoAbrigo.alcanca`, o `createPath` do `RoerOAbrigo.canUse` a cada 20 tiques) o guarda de novo; o tick da navegação, que roda depois das metas (`Mob.serverAiStep`), reapontava o bote para o canto do bloco do alvo na velocidade DELA (`WallClimberNavigation.java:47-54`): a da caça, ou 0 na navegação que nunca andou (o aviso logo à vista, ~1 em 8 pelas fases do tique; o `speedModifier` só muda num `moveTo` que deu certo). Com 0, o bote parou no lugar; parado a menos de 3 blocos, ela chega encostada e fica no golpe comum, que não desarma, contra um jogador que nunca se afasta. Era sorte: 7 rodadas verdes antes (os expressos 7 a 10, as 2 arenas, a fumaça), mas 3 delas (o expresso 10 e a fumaça com 8 barras do progresso, a arena 1 com 7; uma barra a cada 20 tiques) levaram de ~54 a ~114 tiques na caça, mais do que um aviso e um bote (~20 a 40): pela conta, o bote travado que parou a 3 blocos ou mais e deu lugar a um 2º aviso. O conserto: o `Caca.pararANavegacao()` a cada tique do bote parado; o teste agora sonda a cada tique e confere o 1º bote, a velocidade e o alvo de cada tique do bote e o jogador nunca lido como quem foge (sem o conserto, falha sempre no 1º tique do bote) |
+
+### 5.10 A calibração do jogador sintético (a V5-p2, 20/11/2026)
+
+O medido pela V5 (a seção 8.7 e a 8.8; 1.152 caçadas na N3): o PARADO morria em 100% (a meta, 40 a 70%), o CORREDOR em 0% (a meta, 10 a
+25%), a TOCHA em 0% (a meta, < 5%: bate). O que mudou na caça (aceito pelo integrador, ~18:00):
+
+- **O bote contra quem FOGE** (o `Caca.alvoFoge()`: o alvo anda para longe dela a 2 blocos/s ou mais, pela posição a cada tique, porque o
+  jogador sintético anda pelo `move`): o aviso é ANDANDO (o giro, o evento 102, avisa do mesmo jeito, e ela segue atrás dele na velocidade
+  da caça), a até 5 blocos (`MetaDaInvestida.BOTE_EM_QUEM_FOGE`), e não há o recobrar parado depois do bote. Contra quem não foge, o aviso
+  parado e o recobrar ficam. A causa, achada pela V5: o aviso parado e o recobrar devolviam a cada ciclo a distância que o bote ganhava.
+- **O faro** (`Percepcao.FARO`): a até 3 blocos ela percebe o jogador mesmo através da parede (o calor, o cheiro). Antes, a caixa fechada era
+  binária: sabendo onde ele estava, rompida sempre; sem saber, nunca achada, nem a 2 blocos.
+- **O parado, sem mudança na caça:** a arena não é escura, e não é o ouvido. O jogador fica de pé a céu aberto à meia-noite (luz 4 nos
+  olhos, a penumbra: 16 blocos), o diretor a põe sabendo onde ele está, e ele não se mexe: ela vai até ele, e a até 3 blocos sempre o
+  percebe. Com o "saber" 0, nenhum parado sobrevive, nem no escuro e agachado (4 blocos). A meta de 40 a 70% fica para a noite do dono e
+  para um lugar coberto.
+
+⚑ **A pergunta de desenho (do integrador, 20/11/2026):** "o diretor põe a criatura sabendo onde o jogador está". Sabendo, o parado e a
+caixa fechada são achados sempre; sem saber (só a região), a caixa só cai pelo faro e o parado no escuro e agachado pode passar a noite.
+Quem decide é o dono; a alavanca é o `saber` da V5.
+
+**O medido** (a arena da V5-p2 pela vaga do build, 104 caçadas por linha, na N3, o `saber` 0; o código `cfc7a64c`; 20/11/2026, 18:58 a
+19:35; o mesmo GameTest inteiro, 72 casos e 0 falhas):
+
+| a linha | antes (a V5) | depois | a meta |
+|---|---|---|---|
+| PARADO | 100% | 100% (96 a 100) | 40 a 70% ✗ (a pergunta de desenho acima) |
+| CORREDOR | 0% | **37%** (28 a 46): 5% até 60 s, 33% até 180 s, a mediana em 167 s | 10 a 25% ✗ (passou) |
+| TOCHA | 0% | 0% | < 5% ✓ |
+| LUTADOR | 81% | 77% | — |
+| ENCAIXOTADO, saber 8 (N5) | 0%; a caixa nunca rompida | 48% de mortes; **a caixa rompida em 92 de 104** (a mediana 68 s): o faro | a caixa rompida em ≥ 50% ✓ |
+
+A 2ª medida (a arena 2, 20:15 a 20:43, `linhas=CORREDOR;LUTADOR;TOCHA`, 104 caçadas por linha), com o "soltar" a mais (a presa ferida
+que foge e é alcançada, solta por 1 a 2 s): o CORREDOR em **49%** (40 a 59; nenhuma morte até 120 s, 27% até 180 s, a mediana em 174 s), a
+TOCHA em 0%, o LUTADOR em 74%; o GameTest inteiro, 72 casos e 0 falhas. Não ajudou, e o soltar saiu do código (`1cb59b3c`).
+
+**A decisão do integrador (20/11/2026, ~20:50): fica o `59cadc33`** (o código do `cfc7a64c`) como a base da Alpha, no 11º expresso, junto da
+V5-p2: o corredor em 37%, a caixa rompida, a tocha em 0%. As metas de 10 a 25% e de 40 a 70% são PROPOSTAS do plano, não números do dono, e a
+arena tem dois vieses (o corredor anda em círculo; o parado fica com o saber 0 a céu aberto): tunar contra ela pode estragar o jogo de verdade.
+
+**O porquê do corredor acima da meta** (as 2 arenas): os corredores mortos acabam com a comida CHEIA (a mediana 20: não é a fome que os
+entrega); as mortes se concentram nas CORREDORAS (13 de 38 na arena 1; 27 de 51 na arena 2), que caçam a 5,8 blocos/s, mais que a corrida
+dele (5,612); e o corredor da arena corre num círculo de 40 blocos, onde ela corta caminho.
+
+**O que fica aberto** (para a noite do dono, a Q23, e para a autoauditoria), cada um trocável numa linha:
+1. **A velocidade da corredora:** hoje no teto da caça (5,8, `NumerosDaCaca`), acima da corrida do jogador; o plano cruza a corrida de
+   propósito (5,0 a 5,8).
+2. **A caçada curta da corredora:** hoje ela perde o alvo em 6 s, mas só a 20 a 32 blocos (`NumerosDaCaca.distanciaDePerder`): contra quem
+   corre perto, a caçada não encurta.
+3. **A arena sem o círculo** (a V5): o corredor numa linha aberta, para medir a caça sem o atalho do círculo.
+4. **O saber do parado** (a V5; a pergunta de desenho acima).
+5. **O bote contra quem foge corre na velocidade da caça** (achado no conserto do 11º expresso, 21/11/2026; a pergunta está com o
+   integrador): depois do aviso ANDANDO, o caminho até ele segue ativo, e o tick da navegação, que roda depois das metas, reaponta o controle
+   de movimento para o próximo nó na velocidade da caça; o bote de 7,0 a 7,5 blocos/s só vale depois do aviso parado. As duas arenas mediram o
+   corredor (37% e 49%) com ele assim. Parar o caminho no começo do bote o faz correr a 7,0 a 7,5, como o plano pede, e o corredor deve
+   morrer mais: só com o sim do integrador e a medida de novo.
 
 ## 6. O diretor e a noite como jogo (a V5, pacote 1)
 
@@ -1230,7 +1306,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2).
 - **O vulto e a revelação** (a `Encenacao`): a criatura da noite sai da terra À VISTA, a 24 a 64 (a revelação, 32 a 48), num lugar onde se
   lê (o céu atrás, o crepúsculo, o fogo, a borda da luz, o chão mole); olha o jogador e vai embora: se enterra no chão mole ou anda para fora
-  da vista e para o escuro, e sai do mundo só fora da vista de todos; à vista por 10 s, se enterra ali.
+  da vista e para o escuro, e sai do mundo só fora da vista de todos; à vista por 10 s, se enterra ali. Os até 10 lugares da saída
+  (`LugarDeNascer.saida`) se sondam pela sonda sem efeito colateral do abrigo (`MetasDoAbrigo.sondar`, a seção 4.12; desde 21/11/2026):
+  nenhum lugar sondado e não escolhido fica na navegação dela.
 - **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
   120 s do outro): a porta que range, os cacos, o metal, o móvel que cai. Sem nada que soe ali, o som longe da V6 (mudo até ela).
 
@@ -1320,7 +1398,7 @@ ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com
 | as encenações forçadas e a escalada (a rodada 3, 06:45 a 06:52) | o salto para as 14.000 marcou a noite (não conta); a N5 com a espreitadora (nasceu a 42,3 na ESPREITA); a caçada forçada (a mesma criatura, vez 2) a 33,2 com o contato a 12,5 em 6 s; a intensidade no auge deu 3 pulsos de Escuridão (4,1, 3,5 e 4,1 s, ≥ 45 s entre dois); a N8 com as 2 caçadoras e a 2ª contida quando as duas chegaram a < 24 |
 | o Pacífico e o dia | o Pacífico: 0 vivas (todas se enterraram); de volta ao Normal, a 2ª caçadora voltou a 25,2 (a caçada não para); o `/time set day`: recolhidas na hora, a noite fechada sem contar (a presença 60%, o Pacífico, o comando de tempo) |
 | nada no disco | 0 criaturas gravadas nos dois saves (o `lab/entidades_no_save.py`) |
-| o Medo | na caçada, ~1 envio a cada 3 s (a subida com a intensidade, o segurar de 2 s): o pacote 2 e a S2 calibram o segurar |
+| o Medo | na caçada, ~1 envio a cada 3 s (a subida com a intensidade, o segurar de 2 s): o pacote 2 e a S2 calibram o segurar (⚑ o pacote 2: o segurar de 8 s, ~1 envio a cada 9 s; a seção 8.5) |
 
 ### 6.11 O que ainda não está aqui
 
@@ -1339,7 +1417,8 @@ ponto de nascer, com a V2 e a V4 no ramo; o jogador parado em sobrevivência com
 - **"A porta posta que range":** o sinal range qualquer porta perto (a gerada também); separar a posta pede a marca do posto da V4 (o pacote 2
   dela).
 - **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado).
-- **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2.
+- **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2: a
+  seção 8.
 
 ## 7. Os sons (a V6)
 
@@ -1565,3 +1644,297 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   da cabeça) não é uma rotação composta: a cabeça e o tronco nas ações do trailer seguem a convenção; uma composição por matriz pediria o
   `KeyframeAnimations` nosso (o caminho está no `Esqueleto.girarNoMundo`).
 - **O som dos passos** (a V6): o pé que pousa é o momento (a `Passada.alvo` volta o "ar" a 0); o gancho não foi ligado.
+
+## 8. A calibração da noite (a V5, pacote 2)
+
+O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V5.md` (o pacote 2); a lista: `docs/design/estudos/alpha-jogavel/lista-v5.md` (as linhas
+V5-P2). O dono: "uma frequência não tão rara, mas não tão comum. A gente sabe medir isso para que gere realmente uma sensação de terror" e "o
+jogador, ele tem que ter medo da noite" ([[../design/03-alpha-jogavel]], `:36-39`). As metas são PROPOSTA do plano (a 2.1); o medido no jogo
+vale e se anota aqui ([[medido-no-jogo-vale]]). A seção 6 é o diretor (o pacote 1); esta é a régua dele.
+
+### 8.1 Onde mora cada peça
+
+| a peça | o arquivo | a família |
+|---|---|---|
+| o modo de medida (o golpe virtual, a morte cancelada, a cura que roda, o tempo presa) | `mods/criaturas/.../noite/ModoDeMedida.java` (o `DiretorDaNoite.iniciar` o liga; o diretor lê a vida que vale; o `RegistroDaNoite` a escreve) | V-d |
+| os degraus da escalada como DADO (uma linha por degrau) | `mods/criaturas/src/main/resources/devilsden_criaturas/noite/degraus.csv`, lido pelo `ParametrosDaNoite.lerDegraus` | V-d |
+| o segurar do Medo da caçada | `ParametrosDaNoite.MEDO_CACADA_SEGURA` | V-d |
+| os ganchos do GameTest | `TesteDoDiretor.criaturasDe` e `TesteDoDiretor.plano` | V-d |
+| os testes sem o jogo | `src/test/.../DegrausDaNoiteTest` | V-d |
+| o jogador sintético (as arenas) | `mods/dev/.../gametest/GameTestsV5Calibracao.java` e a linha dele no `fabric-gametest` do `fabric.mod.json` do dev | dev-gt-v5 |
+| os comandos `medida` e `tique` | `mods/dev/.../ComandosCriaturaDiretor.java` e `MedidorDoTique.java` | dev-v5 |
+| os roteiros | `mods/dev/roteiros/alpha-v5-medida.txt` (as 6 noites), `alpha-v5-presa.txt` (o tempo presa e o custo do tique), `alpha-v5-presa-b.txt` (os 9 lugares refeitos com o índice e a noite parada dentro), `alpha-v5-dono.txt` (a 1ª noite do dono) | — |
+| a conta | `lab/calibra_noite.py` (`noites`, `sintetico`, `presa`, `tique`, `degraus`, `trocar`) | — |
+
+### 8.2 O modo de medida (o dano virtual)
+
+FATO: a Resistência V das rodadas do pacote 1 mentia (nenhum golpe tirava vida, a cura não rodava e a fome caía menos), e a morte de verdade
+leva o jogador ao ponto de nascer e acaba a medida (a crítica técnica M6). O `/dd criatura medida ligar` (ou o GameTest da calibração):
+- **o golpe da criatura é virtual:** o `ServerLivingEntityEvents.ALLOW_DAMAGE` (a Fabric o chama no `LivingEntity.hurt` antes do sono, do
+  escudo e do tempo de invulnerável: o `LivingEntityMixin` da `fabric-entity-events-v1` 1.6.1) conta o dano que seria, já com a armadura e a
+  dureza (`CombatRules.getDamageAfterAbsorb`), a Resistência e a proteção dos encantamentos (`getDamageAfterMagicAbsorb`), e devolve falso;
+  o golpe no escudo erguido passa ao jogo (o dano vai a zero e o bote desarma o escudo, a V4);
+- **a vida que vale** é a do jogo menos o dano virtual acumulado: é ela que o diretor lê no `Olhar` (a intensidade, "+2 por ponto de vida
+  perdido", e o quase-golpe) e que o CSV escreve na coluna `vida`;
+- **a cura roda:** o dano virtual sara pelas regras do `FoodData.tick` (a fome cheia com saturação: a cada 10 tiques; a fome ≥ 18: 1 ponto a
+  cada 80 tiques), e cada ponto curado gasta 6 de exaustão de verdade: a fome cai como cairia;
+- **a morte virtual:** a vida que vale chega a 0: a linha `morte_virtual`, a sequência zera, a vida e a fome voltam cheias sem sair do lugar
+  e, de noite, a graça do diretor (como o `MorteNaNoite`). O `/dd criatura medida imortal` conta e enche a vida SEM a graça (a caçada segue:
+  o tempo presa e o custo do tique pedem a perseguição que não acaba);
+- **o resto do dano é de verdade** (a fome, a queda, o fogo), com a morte cancelada pelo `ALLOW_DEATH` (a vida e a fome devolvidas, a linha
+  `morte_cancelada`);
+- **o que o modo NÃO reproduz:** o empurrão do golpe, o tranco vermelho na tela e o desgaste da armadura × 3 da V4 (o golpe virtual não chega
+  ao `hurt`). As linhas novas do CSV: `golpe_virtual`, `morte_virtual`, `morte_cancelada` e `presa`.
+
+### 8.3 O jogador sintético (as arenas)
+
+O `GameTestsV5Calibracao.oJogadorSintetico` (o lote `v5_calibracao`, opcional: `required = false`) **só roda com a chave** `DEVILSDEN_CALIBRACAO`
+no ambiente (`1`, ou `arenas=8,rodadas=13,janela=240,politicas=PARADO+CORREDOR,saber=0+24`, ou as linhas uma a uma:
+`linhas=CORREDOR:alerta=16;PARADO:saber=48;ENCAIXOTADO:saber=8:noite=5`); sem ela, passa na hora: o trem não paga a calibração. O servidor do GameTest não espera o relógio (o `GameTestServer.waitUntilNextTick` só roda as tarefas): a hora de jogo passa mais
+depressa que a de máquina, e nada aqui é de tempo.
+- **As arenas:** no mundo plano, a partir de x = z = 3.000 (longe das estruturas dos outros testes), uma linha por política (e por variante)
+  e uma coluna por arena, a 256 blocos uma da outra (a criatura vê no máximo 64). Os chunks de cada arena (13 × 13, 96 blocos
+  para cada lado do centro) ficam FORÇADOS durante o lote (o bilhete do jogo, nível 31: as entidades tiquetam; o servidor do GameTest vem com
+  a distância de simulação 0, e a criatura a 64 blocos do jogador ficaria parada), e a 1ª rodada espera todos tiquetarem; um erro no meio
+  desliga o modo de medida, o registro e os chunks forçados antes de subir (eles são do servidor inteiro).
+- **Cada rodada:** o relógio às 13.100 de um dia novo; em cada arena, um jogador sintético NOVO (o jogador em sobrevivência da V0, que não
+  tica: a política o move com o `move`, o vira, bate e faz a fome andar com o `FoodData.tick`) no degrau da política, e a caçadora do diretor
+  de verdade (`TesteDoDiretor.porCacadora`: a semente pela memória e pelo contexto da V2, a ordem CAÇAR; a mente do diretor a adota e dosa a
+  pista quando ela o perde), nascida a 24 a 64 blocos, atrás dele (±90° do olhar). O diretor roda tique a tique por ali; o golpe é virtual; a
+  1ª morte virtual acaba a caçada da arena; a janela (contada do nascer da criatura daquela arena) acaba as outras. A rodada fecha quando todas acabam ou a janela passa; tudo é tirado (as
+  criaturas, o estado do diretor e do modo, o jogador).
+- **As políticas:** o PARADO (de pé, sem luz, olhando para um lado só); o CORREDOR (sem luz: com ela a ≤ 24 blocos, corre para longe a 5,6
+  blocos/s dentro de um círculo de 40 blocos, ao longo da borda quando chega nela; a ≥ 32, para; corre só com a fome acima de 6, e a corrida
+  gasta 0,1 de exaustão por metro, como no jogo); o LUTADOR (sem luz, a espada de ferro: de frente para ela, o golpe de 6 a cada 13 tiques a ≤
+  3 blocos, com o empurrão de 0,4; atordoada ela, corre para longe até ela voltar); a TOCHA (a tocha na mão, sempre de frente para ela, e o
+  fogo aos pés dela a ≤ 3,5 blocos e a ≤ 50° da frente, o isqueiro a cada 3 s: "a luz e o fogo bem usados"); o ENCAIXOTADO (na N5, dentro de
+  uma caixa de pedregulho posto, 3 × 3 × 3, cada bloco com a marca do posto da V4, sem luz).
+- **As variantes de cada linha:** o `saber` (0 é o jogo de hoje: o diretor põe a caçadora com o alvo nele, e ela "começa sabendo onde ele
+  estava agora", a V4; R > 0 é a alavanca proposta: ela nasce na PROCURA só com a região, a R blocos dele, como a pista dosada), o `alerta`
+  (a distância em que o jogador sintético percebe a criatura e reage: 24 sem dizer; o corredor para a 8 blocos além dele) e a `noite`.
+- **A saída:** `run-gametest/saida/sintetico/cacadas.csv` (uma linha por caçada: a política, o saber, a semente, a assinatura, o
+  temperamento, a escala e a velocidade, a distância do nascer, o desfecho, o tempo até morrer e até o contato, a menor distância, os golpes,
+  o dano e o curado, os atordoamentos, os fogos, as espadadas, a brecha, a fome no fim e o plano da noite) e `noite.csv` (o registro do
+  diretor das arenas); `python lab/calibra_noite.py sintetico <cacadas.csv>` faz a tabela.
+
+### 8.4 As noites medidas, o tempo presa e o custo do tique
+
+- **As noites medidas** (`alpha-v5-medida`, o mundo `medida_alpha_v5_1`, a semente 20261003, com a máquina sozinha): seis noites inteiras
+  (12.400 a 23.500, ~9,2 min cada), todas na N3, com o modo de medida ligado (a graça vale) e o jogador de teste da E1: o ermo fugindo
+  (`fugir 48`), o ermo parado, o ermo batendo (a espada de ferro), a avenida da metrópole fugindo, o escritório parado (`dd decoracao ir
+  escritorio 0`; na 1ª rodada, sem o índice, o comando falhou: a nota na 8.7) e o bioma vulcânico parado (`dd ir_vulcao 140 0 0`, a Q13). Antes de cada noite, as mãos vazias (o kit dá tochas) e a fome
+  cheia; depois de cada ir, o modo de jogo refeito (os comandos de ir põem o voo). Cada noite começa às 12.400 de um dia novo pelo `time set`
+  absoluto (o salto é de dia: a noite conta).
+- **O tempo presa** (`alpha-v5-presa`, o mundo `medida_alpha_v5_2`): em 10 lugares densos (o mercado, o escritório, o corredor do hospital, a
+  plataforma do metrô, o shopping, a praça de alimentação, o restaurante, o galpão, o depósito e a avenida), a caçada forçada do diretor
+  (`dd criatura encenar caca`) com o jogador de teste fugindo por 90 s, no modo imortal (o `dd decoracao ir LUGAR 0`; o
+  `alpha-v5-presa-b` refaz os 9 com o índice e acrescenta a noite parada DENTRO: pedida na plataforma do metrô, saiu no depósito de um
+  mercado, a nota na 8.7). O modo conta, a cada segundo, cada criatura do
+  diretor em caça ou procura que QUER andar (o caminho com o fim a mais de 1,5 bloco, ou o passo pedido ao corpo: a regra da saída de
+  emergência da V4) e não sai do lugar (< 0,25 bloco); a cada minuto de perseguição dela, a linha `presa` (os segundos presa no minuto, e as
+  saídas de emergência e os tiques presa da V4). Cada lugar num dia novo (o meio-dia recolhe a de antes).
+- **O custo do tique** (o fim do `alpha-v5-presa`): na avenida, à meia-noite parada, com a regra `criaturasDaNoite` desligada, o
+  `dd criatura tique 60 NOME` (o `MedidorDoTique`: de um `START_SERVER_TICK` ao `END_SERVER_TICK` seguinte, cada tique do servidor
+  integrado) sem criatura, com 5 caçando o jogador parado (o `dd criatura invocar ... CACA 16` em 5 direções), com as 5 e o jogador fugindo,
+  e sem nenhuma de novo no fim (a deriva).
+
+### 8.5 Os degraus como dado e o Medo da caçada
+
+- **O `degraus.csv`** (uma linha por degrau: `n`, a 1ª pista, os vultos, a chance de caçada, a hora da 1ª caçadora, quantas caçam, a
+  espreitadora) é lido uma vez, quando a classe `ParametrosDaNoite` carrega. O arquivo quebrado não sobe calado: o cabeçalho, as 10 colunas,
+  a ordem dos degraus, o mínimo acima do máximo, a chance fora de 0 a 1, as caçadoras fora de 0 a 3, a espreita que não é `sim` nem `nao` e a
+  caçada depois das 22.500 param a classe com a linha e o porquê (o `DegrausDaNoiteTest` confere antes do build). Trocar uma linha: `python
+  lab/calibra_noite.py trocar N coluna=valor` (confere de novo) e o `MilNoitesTest`.
+- **O segurar do Medo da caçada** (o pacote 1 pediu a revisão): com 2 s, a meia-vida de 5 s do cliente o deixava 0,05 abaixo ~0,5 s depois do
+  segurar, e a mente (1 passo por segundo) mandava de novo: ~1 envio a cada 3 s, o vento subindo e descendo em degraus. Agora 8 s: com a
+  caçadora parada perto, 1 envio a cada ~9 s (a subida da intensidade ainda manda antes, quando passa de 0,05); quando ela se afasta para além
+  de 32 ou cai, o vento volta 8 s depois, mais a meia-vida: o medo fica um pouco depois do perigo.
+
+### 8.6 Como rodar
+
+- **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.DegrausDaNoiteTest` (e o `MilNoitesTest`, o
+  `MenteDaNoiteTest`, o `EscaladaEMemoriaTest`).
+- **O jogador sintético** (pela vaga do build, como o GameTest do trem, com a chave no ambiente):
+  `DEVILSDEN_CALIBRACAO="arenas=8,rodadas=13,janela=240,saber=0+24" DD_FRENTE=V5-p2 DD_TAREFAS=":dev:runGametest" bash
+  .../integrador/vaga_de_build.sh <worktree>/mods <pasta de build>`; depois `python lab/calibra_noite.py sintetico <pasta de
+  build>/run-gametest/saida/sintetico/cacadas.csv`.
+- **As noites e o tempo presa:** `bash .../maquina_sozinha.sh V5-p2 bash .../rodada_em.sh <worktree> <pasta de build> alpha-v5-medida` (e
+  `alpha-v5-presa` e `alpha-v5-presa-b`); depois `python lab/calibra_noite.py noites <pasta de build>/run/saida`, `presa` e `tique`.
+- **Os comandos:** `/dd criatura medida ligar|imortal|desligar|estado`; `/dd criatura tique SEGUNDOS NOME`.
+
+### 8.7 O que o medido mostrou
+
+**Sem o jogo (a vaga leve, 20/11/2026 13:46):** 22 de 22 (`DegrausDaNoiteTest` 3, `MilNoitesTest` 6, `MenteDaNoiteTest` 6,
+`EscaladaEMemoriaTest` 6, o `SaisTest` do dev 1). O Medo da caçada perto, na conta: ~1 envio a cada 9 s no teto da intensidade (o pacote 1
+media ~1 a cada 3 s).
+
+**O jogador sintético, a 1ª calibração** (20/11/2026, 13:53 a 14:45, o `runGametest` do ramo com a chave
+`arenas=8,rodadas=13,janela=240,saber=0+24`: 64 arenas ao mesmo tempo, 13 rodadas, **832 caçadas, 104 por linha**; a N3, e a N5 no
+encaixotado; o servidor do GameTest a ~20 tiques por segundo com as 64 arenas, 4 min de máquina por rodada; os 72 GameTests verdes, o lote
+`v5_calibracao` incluído):
+
+| a política | o saber | as caçadas | morreu (o IC 95%) | a meta (PROPOSTA) | até 60 s | o contato (< 16 blocos), a mediana | o que mais |
+|---|---|---|---|---|---|---|---|
+| PARADO | sabe | 104 | **100%** (96 a 100) | 40 a 70% ✗ | 100% | 7,5 s depois de nascer | morre a mediana 18 s depois de nascer, com 4 a 9 golpes; o temperamento não muda nada (a mediana de 17 a 19 s em todos) |
+| PARADO | 24 | 104 | **99%** (95 a 100) | 40 a 70% ✗ | 99% | 7,7 s | a região a 24 blocos não salva quem fica de pé ao ar livre: ela o vê a 16 na penumbra da lua |
+| CORREDOR (alerta 24) | sabe | 104 | **0%** (0 a 4) | 10 a 25% ✗ | 0% | 32,8 s (em 54 das 104) | ela chega a 4,4 blocos no mais perto (a mediana 13), mas nunca bate; a fome cai de 20 a 6-20 (a mediana 11): a corrida gasta |
+| CORREDOR (alerta 24) | 24 | 104 | **0%** (0 a 4) | 10 a 25% ✗ | 0% | 37,0 s (em 47) | o mesmo |
+| TOCHA | sabe | 104 | **0%** (0 a 4) | menos de 5% ✓ | 0% | 8,7 s | ela recua e cai no fogo em todas: 2 a 4 atordoamentos e 3 a 8 fogos por caçada; o mais perto, 0,7 a 3,0 blocos |
+| LUTADOR (a espada de ferro) | sabe | 104 | **81%** (72 a 87) | — | 55% | 8,5 s | 101 das 104 a atordoaram ao menos uma vez; os 20 que sobreviveram a derrubaram 6 a 7 vezes (42 a 52 golpes); os 84 que morreram, 1 vez (a mediana): a imunidade de 8 a 15 s depois da volta deixa a espada "sem efeito" enquanto ela bate |
+| ENCAIXOTADO (N5) | sabe | 104 | 42% morreu; **a caixa rompida em 104 de 104** (a mediana 33 s, de 20 a 43 s) | rompida ≥ 50% ✓ | 40% | 8,0 s | dos 60 que não morreram, a brecha não deu acesso ao corpo dele na janela (0 ou 1 golpe) |
+| ENCAIXOTADO (N5) | 24 | 104 | 0%; **a caixa nunca rompida** | rompida ≥ 50% ✗ | 0% | 16,9 s | ela chegou a 2 blocos da caixa (a mediana), mas sem o alvo: o jogador fechado não faz barulho e a parede tapa a vista |
+
+**A 2ª calibração, as alavancas** (20/11/2026, 14:45 a 15:10, a chave
+`arenas=8,rodadas=10,janela=240,linhas=CORREDOR:alerta=16;CORREDOR:alerta=12;PARADO:saber=48;ENCAIXOTADO:saber=8`: 32 arenas, 10 rodadas,
+**320 caçadas, 80 por linha**; os 72 GameTests verdes):
+
+| a linha | as caçadas | morreu (o IC 95%) | o que mais |
+|---|---|---|---|
+| CORREDOR, alerta 16 (ele só a percebe a 16 blocos) | 80 | **0%** (0 a 5) | o contato em 8 s (a mediana), e ela a 4,1 blocos no mais perto (a mediana 5,6); a fome em 6 no fim de TODAS (anda a 4,3 blocos/s e ainda assim não é alcançado) |
+| CORREDOR, alerta 12 | 80 | **0%** (0 a 5) | o mesmo (o mais perto 4,1; a mediana 5,3) |
+| PARADO, saber 48 (a região a 48 blocos) | 80 | **100%** (95 a 100) | a mediana até morrer, 18 s: ela acha quem está de pé ao ar livre de qualquer jeito |
+| ENCAIXOTADO, saber 8 (a região a 8 blocos) | 80 | 0%; **a caixa nunca rompida** | ela chega a 2 blocos da caixa (a mediana), sem o alvo |
+
+O rastro de uma arena do corredor (alerta 12, a arena 5, a rodada 2, pelo lugar do jogador no CSV): a caçadora atrás dele o tempo todo, a 6 a 10
+blocos em cada minuto (as linhas `presa`), a intensidade em 100 e 4 pulsos de Escuridão (ela a ≤ 12), 4 minutos sem um golpe.
+
+- **O tempo presa no campo aberto** (as linhas `presa` das arenas, 1.214 minutos de perseguição): o p95 de 1 s por minuto, a média 0,11, o
+  pior 2. É o piso da régua: a pausa do aviso antes do bote conta como "quer andar e não sai do lugar". Os lugares densos se medem contra ele.
+- **O que isto diz** (a leitura do agente; o medido vale):
+  1. **Ela nasce sabendo onde o jogador está** (o diretor põe o alvo nele; a caça da V4 "começa sabendo onde ele estava agora"): quem não
+     reage ao aviso morre sempre, e toda caixa é achada e rompida. Com a região (o `saber`), a caixa fica 100% segura (ela não percebe quem
+     está fechado e quieto) e o parado ao ar livre morre igual (a lua o mostra a 16 blocos). **Não existe um `saber` que ponha os dois nas
+     metas**: o que decide é a percepção (a V4), não o diretor.
+  2. **Quem se afasta nunca é pego no plano, atento ou não, correndo ou andando**: a velocidade da caça (5,0 a 5,8 blocos/s) empata com a
+     corrida (5,6), e contra quem anda (4,3, a fome em 6) o ciclo do ataque perde distância: o aviso parado (0,6 a 1,0 s) devolve 2,6 a 4,3
+     blocos, o bote (7 a 7,5 blocos/s por 1 a 1,5 s, seguindo o alvo) tira 2,7 a 4,8 e o recobrar (0,5 a 1,0 s) devolve 2,2 a 4,3. É a caça
+     (a V4) que decide.
+  3. **A luz e o fogo bem usados salvam sempre** (a meta), e **a espada sozinha perde** 4 de 5 vezes: o pedido do dono ("não pode ser
+     facilmente eliminada"; "a fraqueza dela vai ser o fogo, calor e a luz do sol") está no medido.
+
+**As noites medidas** (o roteiro `alpha-v5-medida`, 20/11/2026 15:10 a 16:08, o mundo `medida_alpha_v5_1`, a semente 20261003, com a máquina
+sozinha; 6 noites inteiras, todas na N3, com o modo de medida e a graça; "criando o mundo: 1"; nenhum ERRO; `python lab/calibra_noite.py noites`):
+
+| a noite (o lugar, o jogador de teste) | os sinais (falsos; o aviso conta) | os vultos (a distância) | a 1ª pista | o nascer (depois das 13.000; a distância; o lugar) | o contato (depois de nascer) | os golpes | o desfecho |
+|---|---|---|---|---|---|---|---|
+| o ermo, FOGE (`fugir 48`) | 5 (1) | 2 (24 a 36) | 58 s | 272 s; 29,1; o chão mole | 7 s | 1 (3,6) | **sobreviveu**; a fome caiu a 6 (a corrida); ele fugiu 3.426 dos 11.108 tiques, ela a 1,8 a 48 blocos (a média 25) |
+| o ermo, PARADO | 5 (3) | 1 (29) | 59 s | 197 s; 42,4; o chão mole | 7 s | 6 (35,4) | **morreu** 17 s depois de nascer; a graça; a noite contou, o degrau 3 → 2 |
+| o ermo, BATE (a espada de ferro) | 6 (3) | 2 (29 a 37) | 50 s | 201 s; 39,3; o chão mole | 9 s | 5 (27,5) | ele a atordoou 1 vez; ela voltou 27 s depois e o **matou** (42 s depois de nascer) |
+| a avenida da metrópole, FOGE | 7 (1) | 1 (26) | 79 s | 274 s; 31,5; o escuro coberto | **95 s** (os carros e os prédios no caminho) | 7 (23,1) | **sobreviveu** (a cura entre os golpes); 2 pulsos de Escuridão |
+| "o escritório" (na verdade, a rua: o comando falhou), PARADO ⚠ | 4 (1) | 1 (28) | 86 s | 194 s; 42,6; o chão mole | 8 s | 4 (20,8) | **morreu** 16 s depois de nascer. ⚠ o `dd decoracao ir escritorio` falhou (sem o índice) e ele ficou na rua da metrópole, a 90 blocos da avenida (a luz do céu 15 nos pés), e a noite começou com a vida que vale em 5 (o dano virtual da avenida: o roteiro agora religa o modo a cada noite); a noite DENTRO foi refeita na plataforma do metrô (o `alpha-v5-presa-b`) |
+| o bioma vulcânico (a 141 blocos do centro do vulcão, na encosta, y 114), PARADO | 4 (1) | 2 (42 a 48) | 77 s | 209 s; 45,9; o escuro coberto | 11 s | 7 (36,4) | **morreu** 30 s depois de nascer: **o vulcão não vira refúgio** (a Q13) |
+| DENTRO: o depósito de um mercado arruinado (o `alpha-v5-presa-b`, 17:14 a 17:23, o mundo `medida_alpha_v5_3`; a busca da plataforma do metrô não achou nenhuma mobiliada a 8.000 blocos e ele ficou no depósito do lugar de antes; a luz do céu 13 nos pés: o prédio tem aberturas), PARADO | 5 (1) | **0** (2 `sem_lugar`: dentro, não há onde ela apareça à vista a 24 blocos) | 53 s | 167 s; 27,6; o escuro coberto (a N4: a atração por ficar somou 1) | **22 s** | 8 (33,6) | **morreu** 39 s depois de nascer: dentro, ela leva o triplo para chegar e o dobro para matar, mas chega |
+
+- **Dentro, os vultos não acham lugar** (a noite do depósito: 0 vultos, 2 `sem_lugar`): o vulto pede um lugar à vista a 24 a 64 blocos, e
+  dentro de um prédio não há; a faixa de 1 a 3 vultos vale para quem passa a noite fora (proposta: o vulto de dentro, ouvido e não visto,
+  fica para depois da noite do dono).
+- **O horário do diretor, contra as faixas da lista:** os sinais de 4 a 7 por noite (a faixa 4 a 8; depois da morte, a graça pula os sinais
+  de verdade: 1 a 3 pulados, e ficam os alarmes falsos); os vultos de 1 a 2 (1 a 3), a 24 a 48 blocos (24 a 64); a 1ª pista de 50 a 86 s
+  depois das 13.000 (a N3: 30 a 90); o nascer de 194 a 274 s depois das 13.000 (a N3: 180 a 300), a 29 a 46 blocos (24 a 64), na luz de bloco
+  0, no chão mole ou no escuro coberto; o aviso (o som longe, e o Medo em 5 das 6) de 7 a 10 s antes de nascer, e o contato de 7 a 11 s
+  depois de nascer ao ar livre: ≥ 14 s entre o aviso e ela a < 16 (o pedido: ≥ 5 s). **Tudo dentro.**
+- **A caça no mundo de verdade confirma as arenas:** quem fica parado morre em 16 a 30 s depois de ela nascer, no ermo, na rua e na encosta do
+  vulcão; quem foge sobrevive (no ermo, 1 golpe em 4 minutos; na avenida, 7 golpes e a cura entre eles); quem bate a
+  derruba uma vez e morre na volta dela (a imunidade).
+- **Nada no disco:** `python lab/entidades_no_save.py <save> devilsden_criaturas`: 0 entidades em 18 arquivos `entities/*.mca` (o
+  `save-all flush` do fim).
+
+**O tempo presa nos lugares densos** (o `alpha-v5-presa-b`, 20/11/2026 16:57 a 17:15, o mundo `medida_alpha_v5_3`, com a máquina sozinha: os 9
+lugares com o índice: o mercado com 10 gôndolas e 11 prateleiras, o escritório de um hangar, o corredor de um hospital, o shopping, a praça
+de alimentação, o restaurante de uma loja e o depósito de um mercado; a plataforma do metrô e o galpão mobiliados não existem a 8.000
+blocos ("só há 0 prédios": o jogador ficou no lugar de antes, e os 2 repetiram); a caçada forçada e o jogador de teste fugindo
+90 s; o modo imortal; e a avenida do `alpha-v5-presa`): **7 minutos de perseguição** amostrados (a linha `presa` sai a cada minuto inteiro de
+caça ou procura; em 4 lugares ela passou a janela atordoada, sumida ou chegando, e não fechou o minuto): os segundos presa por minuto
+**[2, 0, 3, 0, 0, 3, 2]**: o **p95 3 s** (a meta PROPOSTA, < 1 s: ✗), a média 1,4, o pior 3; **8 saídas de emergência da V4** nesses 7
+minutos (2 no mercado, 2 no corredor do hospital, 2 no restaurante, 1 no shopping, 1 na avenida; o contador da V4: 40 tiques presa por
+saída). Contra o campo aberto das arenas (o p95 1 s, a média 0,11, 1.214 minutos), os lugares densos prendem ~13 vezes mais na média; a
+saída de emergência resolve cada uma em 2 s (ela some na terra e volta a 16 a 24 blocos). O contato, dentro: de 7 a 29 s depois de nascer
+(a mediana ~10 s). A amostra é pequena (7 minutos): a proposta à V4 é a navegação entre os móveis (as gôndolas, as mesas), medida de novo
+pelo mesmo roteiro com janelas maiores.
+
+⚑ No `alpha-v5-presa` (16:08 a 16:31) o `dd decoracao ir AMBIENTE`
+saiu "Unknown or incomplete command" (o comando pede o índice: `dd decoracao ir AMBIENTE INDICE [MOVEL]`), e os 9 lugares mediram o mesmo
+campo perto do ponto de nascer (0 a 3 s presa por minuto); só a avenida (pelo `dd ir`) valeu: 2 s presa no 1º minuto e 1 saída de
+emergência da V4. O mesmo erro levou a noite do "escritório" do `alpha-v5-medida` para a rua (a nota na tabela das noites). Os roteiros
+agora levam o índice 0, e o `alpha-v5-presa-b` refaz os 9 lugares e a noite parada DENTRO (a plataforma do metrô).
+
+**O custo do tique** (o fim do `alpha-v5-presa`, 20/11/2026 16:25 a 16:31, com a máquina sozinha: a avenida da metrópole em (-2715,5;
+-4623,9), à meia-noite parada, a regra `criaturasDaNoite` desligada; o servidor integrado, 60 s = 1.200 tiques cada; `python
+lab/calibra_noite.py tique`):
+
+| a medida | a média | a mediana | o p95 | o p99 | o pior | contra o sem |
+|---|---|---|---|---|---|---|
+| sem criatura | 3,45 ms | 3,33 | 4,65 | 5,62 | 11,3 | — |
+| 5 caçando o jogador parado (todas na CAÇA, a mais perto a 0,8 bloco: batendo) | 3,67 ms | 3,54 | 4,89 | 6,16 | 16,9 | **+0,22 ms** |
+| as 5 e o jogador fugindo (a caça pela cidade, os chunks que ele carrega correndo) | 4,14 ms | 3,73 | 6,32 | 12,3 | 30,0 | **+0,69 ms** |
+| sem criatura de novo, no fim (a deriva) | 3,52 ms | 3,42 | 4,59 | 5,63 | 12,9 | +0,07 ms |
+
+As 5 criaturas custam ~0,2 ms por tique paradas e ~0,7 ms na perseguição (com a corrida do jogador junto): ~0,04 a 0,14 ms por criatura, menos
+de 1,5% dos 50 ms do tique. O pior tique da perseguição (30 ms) ainda cabe nos 50. O servidor dedicado com vários jogadores fica para a
+integração final.
+
+### 8.8 Os parâmetros: antes, depois e por quê
+
+| o parâmetro | antes | depois | por quê (o medido) |
+|---|---|---|---|
+| `MEDO_CACADA_SEGURA` (o Medo da caçada a < 32 segurado no cliente) | 2 s | **8 s** | o pacote 1 mediu ~1 envio a cada 3 s na caçada (o vento subindo e descendo em degraus de 0,05); com 8 s, a conta dá ~1 a cada 9 s com a intensidade parada (o `DegrausDaNoiteTest`), e as arenas mandaram 15.167 Medos em ~2.170 minutos de caçada (as 832 da 1ª calibração): ~1 a cada 8,6 s por jogador, com o aviso e a queda do vento juntos |
+| a tabela dos degraus (`DEGRAUS`) | no código | **no `degraus.csv`, os mesmos valores** | o pedido (4.P2.6): uma linha por degrau, trocável sem compilar a conta; nenhum valor mudou: o CSV das noites e das arenas não pede troca no horário (a seção 8.7: o que sai da meta é a caça, não o horário) |
+| o nascer da caçadora (o diretor põe o alvo nele: ela nasce sabendo onde ele está) | sabe | **sabe (fica)** | medido o `saber` 8, 24 e 48 (a região): o parado ao ar livre morre igual (99 a 100%), e a caixa fechada passa a NUNCA ser achada (0 de 104 com o 24; 0 de 80 com o 8); sabendo, a caixa é rompida em 104 de 104 (a meta da caixa, ≥ 50%). Trocar mataria a meta da caixa sem salvar o parado |
+| a pista dosada (12 a 24 blocos; 8 a 20 s; 15 a 30 s) | — | **fica** | o corredor não morre por falta de pista: a caçadora fica a 4 a 10 blocos dele por minutos (as linhas `presa` e o `dist_min`), sem alcançá-lo; a pista não muda isso |
+
+**As propostas que não são da V5** (a caça, a V4, a família V-e; o integrador decide, e a arena mede de novo com uma linha de chave):
+1. **O bote contra quem foge** (o `MetaDaInvestida`: o AVISO de 12 a 20 tiques parada, o BOTE de 20 a 30 tiques a 7,0 a 7,5 blocos/s, que
+   segue o alvo, e o RECOBRAR de 10 a 20 tiques): contra quem anda para longe a 4,3 blocos/s (a fome em 6), o aviso devolve 2,6 a 4,3 blocos,
+   o bote tira 2,7 a 4,8 e o recobrar devolve 2,2 a 4,3: a cada volta do ciclo ela PERDE distância, e fica a 4 a 10 blocos dele por minutos
+   (o medido: o `dist_min` de 4,4 a 6,7 e as linhas `presa` com ela a 6 a 10 blocos, a intensidade em 100 e os pulsos de Escuridão). A
+   proposta: sem o aviso (ou com ele andando) quando o alvo se afasta, ou o recobrar mais curto; a meta do corredor (10 a 25%) se mede de novo
+   com `linhas=CORREDOR;CORREDOR:alerta=16`.
+2. **A percepção do fechado:** a caixa é binária (sabendo, rompida sempre; sem saber, nunca achada, mesmo com ela a 2 blocos): um sentido
+   curto através da parede (o calor do corpo, o cheiro, a ≤ 3 a 4 blocos) daria o meio-termo que o `saber` não dá.
+3. **O parado ao ar livre morre sempre** (a lua o mostra a 16 blocos): a meta de 40 a 70% vale para o parado no escuro e coberto, que a arena
+   não tem; as noites medidas (o escritório, o vulcão) e a noite do dono dizem se ela se mantém.
+
+### 8.9 A lista do que olhar (a 1ª noite do dono, a Q23)
+
+O roteiro `alpha-v5-dono` cria um mundo novo do zero (`dono_alpha_1`, a semente 20261121), põe o brilho padrão (o terror se julga SEM a visão
+noturna), liga o registro do diretor (o CSV `saida/dono_noite/noite.csv`, para comparar o que a noite fez com o que o senhor sentiu) e
+ENTREGA o jogo de dia, no ponto de nascer, em sobrevivência, no Normal, com o modo de medida desligado: a criatura fere e mata. Três noites,
+~1 h (a 1ª noite cai ~10 min depois de nascer). **Ao fim de cada noite, 3 notas de 1 a 5, por voz:** o MEDO (1 nenhum, 5 muito), o TÉDIO
+(1 nenhum, 5 muito) e a FRUSTRAÇÃO (1 nenhuma, 5 muita), e o que o senhor fez (escondeu, correu, lutou, construiu, acendeu fogo).
+
+| a noite | o que deve acontecer (o plano; o medido no pacote 1 e aqui) | o que olhar |
+|---|---|---|
+| antes da 1ª | o kit ao entrar: 4 tochas e 2 pães; ~1 min antes de escurecer, um som longe (o chamado: a hora de voltar) | o kit apareceu? o chamado se ouve e se entende como aviso? |
+| a 1ª (N1, a encenada) | o título "Noite 1"; **a revelação** no crepúsculo: ela sai do chão a 32 a 48 blocos, contra o céu vermelho, olha e rasteja para o escuro, sem caçar; 1 a 2 vultos (aparece à vista e sai andando: nunca some na frente do senhor); 4 a 8 sinais (a porta que range, o vidro, o metal, um som longe), no máximo 1 alarme falso a cada 2 a 3 min; **a caçada de ensino** entre 3 e 6 min de noite: o vento cai e o som longe 5 a 12 s antes, ela vem, bate de 2 a 3, e vai embora quando o senhor quebra a vista dela (≥ 4 s a ≥ 12 blocos) ou depois de 15 a 25 s; ao amanhecer, "Noite 1 sobrevivida — recorde: 1" | deu medo sem matar? o aviso chegou antes dela? ela sumiu alguma vez na frente do senhor (defeito)? ficou presa em algum canto (defeito)? |
+| a 2ª (N2) | em ~70% das noites, uma caçada de verdade, 4 a 6 min depois de escurecer, que não para até o senhor se esconder dela, atordoá-la, ou o dia chegar; ela ouve correr a 24 blocos e andar a 12 (agachado, nada); com a tocha na mão ela o vê a 48 a 64 blocos, no escuro só a 8; a tocha de frente para ela a faz recuar e dar a volta (o flanco); o fogo aos pés dela a derruba por 45 a 120 s; a espada a derruba por 4 a 8 s, e ela volta mudada (a crosta, o toco); a porta posta ela abre em 6 a 10 s, o vidro em 1 a 2, o pedregulho em 15 a 30; a fogueira com lenha a segura a 4 a 6 blocos | o senhor entendeu sozinho a luz e o fogo? a caçada cansou (tédio) ou apertou (medo)? morrer pareceu justo? |
+| a 3ª (N3) | uma caçada por noite, 3 a 5 min depois de escurecer; morto de noite, o que caiu dura até o dia, e a noite seguinte vem um degrau abaixo | ela ainda assusta na 3ª vez? as criaturas pareceram diferentes umas das outras? o FPS caiu com ela perto? |
+
+Depois das 3 noites: `python lab/calibra_noite.py noites <run/saida>` lê o CSV do senhor; as notas e o CSV, lado a lado, dizem o que trocar
+no `degraus.csv` e nos números da caça (a V4).
+
+### 8.10 O que cada prova prova (e o que não prova)
+
+| a prova | prova | não prova |
+|---|---|---|
+| o JUnit (`DegrausDaNoiteTest`, `MilNoitesTest`) | o arquivo dos degraus carrega e a escalada da 1.2 do plano está nele; o arquivo quebrado não sobe; o Medo da caçada perto manda ~1 vez a cada 9 s; as 1.000 noites por degrau dentro das faixas (o pacote 1) | nada do mundo: o lugar de nascer, a caça, o medo |
+| o jogador sintético (as arenas) | a morte por caçada de cada política, com o intervalo de 95%, num campo aberto e plano à meia-noite (a penumbra da lua), com a caçadora e o diretor de verdade; o efeito de cada alavanca (o `saber`, o `alerta`) com tudo o mais igual | o terreno e as estruturas (o escuro coberto, o caminho entre os prédios, o chão mole), o aviso antes do nascer (a arena põe a criatura direto), o jogador de verdade (as políticas são cruas: o corredor sabe onde ela está até 24 blocos e corre em círculo; ninguém se esconde, acende fogueira, constrói ou pula) |
+| as noites medidas (o roteiro) | o horário do diretor no mundo de verdade (os sinais, os vultos, as distâncias e a luz do nascer, a 1ª pista, o aviso antes do contato), o modo de medida e a graça numa noite inteira, a caça pelo terreno e pela cidade contra o jogador de teste (o que foge e o que bate), o vulcão como refúgio (a Q13) | a morte por caçada (uma noite por lugar é uma amostra só), o medo (o jogador de teste não sente) |
+| o tempo presa e o custo do tique | quanto a caçadora fica presa por minuto de perseguição nos 10 lugares mais densos, e o que 5 criaturas custam ao tique do servidor numa metrópole de noite | o servidor dedicado com vários jogadores (a integração final), o FPS do cliente (a V1 e a G) |
+| a 1ª noite do dono (a Q23) | o medo, o tédio e a frustração de verdade, e se a escalada das 3 primeiras noites faz sentido | — (é ela que decide os números) |
+
+### 8.11 O que ainda não está aqui
+
+- **As alavancas medidas e não aplicadas:** o `saber` (a criatura nascer só com a região) e as que são da caça (a V4: a escuta da corrida, a
+  visão na penumbra, a velocidade); a seção 8.8 diz o medido e a proposta. Nenhuma muda sem a noite do dono (a Q23) e o integrador.
+- **O empurrão do golpe e o desgaste da armadura × 3 no modo de medida** (o golpe virtual não chega ao `hurt`): o jogador de teste não é
+  empurrado; as noites medidas não gastam a armadura (nenhuma das 6 usa armadura).
+- **O jogador sintético no mundo de verdade** (o terreno, a cidade, o escuro coberto): as arenas são planas e abertas; o terreno fica com as
+  noites medidas e com o dono.
+- **O servidor dedicado** com vários jogadores (o grupo, o custo do diretor por jogador): na integração final (o pedido comum, 3.0 item 12).
+- **O tempo presa com a amostra curta** (7 minutos em 8 lugares: a janela de 90 s fecha 1 minuto por lugar, e em 3 nenhum) e **a
+  plataforma do metrô e o galpão** (não existem mobiliados a 8.000 blocos da semente 20261003): o mesmo roteiro com janelas de 3 a 5 min e
+  outra semente.
+- **O vulto de dentro:** a noite dentro de um prédio fica sem vultos (não há lugar à vista); a proposta (o vulto ouvido e não visto) espera
+  a noite do dono.
+- **A linha do `fabric-gametest`** da `GameTestsV5Calibracao` está no ramo (sem a chave, o teste passa na hora): o integrador decide se entra no
+  main ou fica só no ramo da calibração.
