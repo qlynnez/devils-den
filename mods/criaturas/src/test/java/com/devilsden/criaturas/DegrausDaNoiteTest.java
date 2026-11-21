@@ -1,0 +1,116 @@
+package com.devilsden.criaturas;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.noite.MenteDaNoite;
+import com.devilsden.criaturas.noite.MenteDaNoite.Olhar;
+import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
+import com.devilsden.criaturas.noite.MenteDaNoite.Pedido;
+import com.devilsden.criaturas.noite.MenteDaNoite.Tipo;
+import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
+import com.devilsden.criaturas.noite.MenteDaNoite.VagaVista;
+import com.devilsden.criaturas.noite.ParametrosDaNoite;
+import com.devilsden.criaturas.noite.ParametrosDaNoite.Degrau;
+import com.devilsden.criaturas.noite.PlanoDaNoite;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * OS DEGRAUS COMO DADO E O SEGURAR DO MEDO (a V5, pacote 2, a calibração, 20/11/2026; a lista da V5, V5-P2-06 e V5-18). Sem o jogo:
+ * <ul>
+ * <li>o arquivo {@code degraus.csv} do jar carrega, e a escalada da 1.2 do plano está nele (a N1 só a de ensino; a N2 com caçada em parte das
+ * noites; da N3 uma por noite; a espreitadora da N5; duas caçando da N8);</li>
+ * <li>o arquivo quebrado não sobe calado (o cabeçalho, as colunas, a ordem, o mínimo acima do máximo, a chance, a espreita);</li>
+ * <li>o Medo da caçada perto: com a caçadora parada a 10 blocos por 60 s e a intensidade parada, a mente manda o Medo ~1 vez a cada 9 s (o
+ * pacote 1 media ~1 a cada 3 s com o segurar de 2 s).</li>
+ * </ul>
+ */
+class DegrausDaNoiteTest {
+	@Test
+	void oArquivoDoJarCarregaComAEscalada() {
+		Degrau[] d = new Degrau[8];
+		for (int n = 1; n <= 8; n++) {
+			d[n - 1] = ParametrosDaNoite.degrau(n);
+			assertEquals(n, d[n - 1].n(), "o degrau " + n);
+		}
+		assertEquals(0.0, d[0].chanceDeCacada(), "a N1 só tem a caçada de ensino (à parte)");
+		assertEquals(0, d[0].cacadoras(), "a N1 sem caçadora da tabela");
+		assertTrue(d[1].chanceDeCacada() > 0.0 && d[1].chanceDeCacada() < 1.0, "a N2 com caçada em parte das noites");
+		for (int n = 3; n <= 8; n++) {
+			assertEquals(1.0, d[n - 1].chanceDeCacada(), "da N3, uma caçada por noite: N" + n);
+			assertTrue(d[n - 1].cacadoras() >= 1, "da N3, ao menos uma caçadora: N" + n);
+		}
+		for (int n = 1; n <= 8; n++) {
+			assertEquals(n >= 5, d[n - 1].espreita(), "a espreitadora da N5: N" + n);
+		}
+		assertEquals(2, d[7].cacadoras(), "duas caçando da N8");
+		assertEquals(d[7], ParametrosDaNoite.degrau(30), "acima do último, o último");
+		assertEquals(d[0], ParametrosDaNoite.degrau(0), "abaixo do 1, o 1");
+	}
+
+	static List<String> arquivo(String... dados) {
+		List<String> l = new ArrayList<>();
+		l.add("# um comentário");
+		l.add(ParametrosDaNoite.COLUNAS_DOS_DEGRAUS);
+		l.addAll(Arrays.asList(dados));
+		return l;
+	}
+
+	@Test
+	void oArquivoQuebradoNaoSobeCalado() {
+		Degrau[] ok = ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,0.0,0,0,0,nao", "", "2,60,150,1,3,0.70,240,360,1,nao"));
+		assertEquals(2, ok.length);
+		assertFalse(ok[1].espreita());
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(List.of("n,errado", "1,60,150,1,2,0.0,0,0,0,nao")),
+				"o cabeçalho errado");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,0.0,0,0,nao")), "9 colunas");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("2,60,150,1,2,0.0,0,0,0,nao")), "fora da ordem");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,150,60,1,2,0.0,0,0,0,nao")), "o mínimo acima");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,1.5,0,0,0,nao")), "a chance");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,0.0,0,0,0,talvez")), "a espreita");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,0.0,0,0,9,nao")), "o teto");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo("1,60,150,1,2,0.0,100,600,1,nao")),
+				"a caçada depois das 22.500");
+		assertThrows(IllegalStateException.class, () -> ParametrosDaNoite.degrausDe(arquivo()), "nenhum degrau");
+	}
+
+	@Test
+	void oMedoDaCacadaPertoNaoMandaACada3s() {
+		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(77L), 3, ParametrosDaNoite.NORMAL, false);
+		MenteDaNoite m = new MenteDaNoite(plano, false);
+		int r0 = 13_500;
+		m.adotar(Vaga.PRINCIPAL, Papel.CACADORA, r0);
+		VagaVista[] v = new VagaVista[Vaga.values().length];
+		Arrays.fill(v, VagaVista.NENHUMA);
+		// a caçadora parada a 10 blocos, vista, com o alvo nele, sem ferir: a intensidade sobe +1/s até o teto e para lá
+		v[Vaga.PRINCIPAL.ordinal()] = new VagaVista(true, Fase.CACA, 10.0, true, true, true);
+		int medos = 0;
+		int medosNoTeto = 0;
+		for (int s = 0; s < 240; s++) {
+			int r = r0 + s * ParametrosDaNoite.SEGUNDO;
+			List<Pedido> p = m.passo(new Olhar(r, false, true, true, 0F, false, false, false, 3, 1, v));
+			for (Pedido x : p) {
+				if (x.tipo() == Tipo.MEDO) {
+					medos++;
+					if (s >= 180) {
+						medosNoTeto++;
+					}
+				}
+			}
+		}
+		// com a intensidade no teto (os últimos 60 s), o nível pedido é o mesmo: só o segurar e a meia-vida decidem a próxima vez
+		int segundosAteONovo = ParametrosDaNoite.MEDO_CACADA_SEGURA / ParametrosDaNoite.SEGUNDO;
+		assertTrue(medosNoTeto >= 60 / (segundosAteONovo + 3) && medosNoTeto <= 60 / segundosAteONovo + 1,
+				"o Medo no teto da intensidade: " + medosNoTeto + " envios em 60 s (o total " + medos + ")");
+		assertTrue(medosNoTeto <= 8, "o Medo ainda manda a cada ~3 s: " + medosNoTeto + " em 60 s");
+	}
+}

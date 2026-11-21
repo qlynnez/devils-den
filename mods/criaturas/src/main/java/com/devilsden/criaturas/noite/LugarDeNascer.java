@@ -6,6 +6,7 @@ import java.util.Locale;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -235,7 +236,9 @@ public final class LugarDeNascer {
 			if (jogador.distanceToSqr(Vec3.atBottomCenterOf(p)) > longe * longe) {
 				nota += 1;
 			}
-			if (nota <= notaMelhor || c.getNavigation().createPath(p, 1) == null) {
+			// a sonda sem efeito colateral (o 11º expresso): o createPath do jogo deixaria na navegação o alvo e, na da aranha, o destino do
+			// último lugar sondado, que ela seguiria sem caminho (e o enterrar, sem saída, não o apaga)
+			if (nota <= notaMelhor || MetasDoAbrigo.sondar(c.getNavigation(), p, 1) == null) {
 				continue;
 			}
 			melhor = p;
