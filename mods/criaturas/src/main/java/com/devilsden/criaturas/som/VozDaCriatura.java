@@ -1,6 +1,5 @@
 package com.devilsden.criaturas.som;
 
-import java.util.List;
 
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.genoma.Genoma;
@@ -147,23 +146,6 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	 */
 	public static boolean ouveNoMundo(boolean silenciosa, double distancia) {
 		return distancia < (silenciosa ? SILENCIOSA_ATE : ALCANCE_NO_MUNDO);
-	}
-
-	/**
-	 * O som do abrigo fica calado (só a menos de 8 blocos)? O contrato do abrigo não diz quem chamou; a lista é o "é a silenciosa?" das
-	 * criaturas perto da célula (a reverificação, 21/11/2026, o N6). Só quando TODAS são a silenciosa: com uma comum junto, o som pode ser
-	 * dela, e o som de uma comum nunca se cala (antes, a mais perto decidia por todas).
-	 */
-	public static boolean caladoNoAbrigo(List<Boolean> silenciosasPerto) {
-		if (silenciosasPerto.isEmpty()) {
-			return false;
-		}
-		for (boolean silenciosa : silenciosasPerto) {
-			if (!silenciosa) {
-				return false;
-			}
-		}
-		return true;
 	}
 
 	/**

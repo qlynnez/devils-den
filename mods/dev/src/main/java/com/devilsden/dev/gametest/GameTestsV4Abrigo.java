@@ -34,6 +34,7 @@ import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 import com.devilsden.criaturas.navegacao.NavegacaoDoChao;
 import com.devilsden.criaturas.navegacao.NavegacaoQueEscala;
+import com.devilsden.criaturas.som.QuebraCalada;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
 import com.mojang.authlib.GameProfile;
@@ -59,12 +60,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.decoration.Painting;
+import net.minecraft.world.entity.decoration.PaintingVariants;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
@@ -72,11 +77,16 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.storage.ChunkSerializer;
@@ -580,6 +590,21 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		return false;
 	}
 
+	/** Ele recebeu o som em até 1,5 bloco do lugar, no tom de {@code tomMin} a {@code tomMax} e na categoria dada? */
+	static boolean ouviuNoTom(List<Packet<?>> recebidos, net.minecraft.sounds.SoundEvent som, BlockPos onde, float tomMin, float tomMax,
+			SoundSource categoria) {
+		synchronized (recebidos) {
+			for (Packet<?> p : recebidos) {
+				if (p instanceof ClientboundSoundPacket sp && sp.getSound().value() == som && sp.getSource() == categoria
+						&& sp.getPitch() >= tomMin && sp.getPitch() <= tomMax
+						&& Vec3.atCenterOf(onde).distanceToSqr(sp.getX(), sp.getY(), sp.getZ()) <= 2.25) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** Ele recebeu o evento de nível do tipo dado no lugar? */
 	static boolean recebeuOEvento(List<Packet<?>> recebidos, int tipo, BlockPos onde) {
 		synchronized (recebidos) {
@@ -617,7 +642,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN), "a porta ainda não abriu (a fase " + c.fase() + "; " + MetasDoAbrigo.estado(c).motivo() + ")");
 			double d = Math.sqrt(outro.distanceToSqr(Vec3.atCenterOf(p)));
 			a.assertTrue(d >= 8.0 && d <= 16.0, "o jogador de longe fora de 8 a 16 blocos da porta: " + d);
-			a.assertTrue(ouviuOSom(perto, SoundEvents.WOODEN_DOOR_OPEN, p), "o jogador de perto não ouviu a porta abrir");
+			// a porta (o som do setOpen: o tom de 0,9 a 1,0, nos BLOCOS) e o rangido dela (o tom 0,5, nos hostis) são o mesmo som: separados
+			// pelo tom (a 3ª onda, o D13: antes, o rangido sozinho passava no lugar da porta) e pela categoria (o D14)
+			a.assertTrue(ouviuNoTom(perto, SoundEvents.WOODEN_DOOR_OPEN, p, 0.85F, 1.05F, SoundSource.BLOCKS),
+					"o jogador de perto não ouviu a porta abrir (o tom de 0,9 a 1,0, na categoria dos blocos)");
+			a.assertTrue(ouviuNoTom(perto, SoundEvents.WOODEN_DOOR_OPEN, p, 0.45F, 0.55F, SoundSource.HOSTILE),
+					"o jogador de perto não ouviu o rangido dela (o tom 0,5)");
 			a.assertFalse(ouviuOSom(longe, SoundEvents.WOODEN_DOOR_OPEN, p), String.format(Locale.ROOT,
 					"a %.1f blocos, ele ouviu a porta que a silenciosa abriu", d));
 			medida(String.format(Locale.ROOT, "a porta da silenciosa: abriu; ouvida a ~2 blocos, não a %.1f", d));
@@ -729,9 +759,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				perto.clear();
 				longe.clear();
 				if (i == 0) {
-					SonsDoAbrigo.tocador().roer(level, cel, parede);
+					SonsDoAbrigo.tocador().roer(level, cel, parede, c);
 				} else {
-					SonsDoAbrigo.tocador().arranhar(level, cel, parede);
+					SonsDoAbrigo.tocador().arranhar(level, cel, parede, c);
 				}
 				int p = sonsNoLugar(perto, cel);
 				int l = sonsNoLugar(longe, cel);
@@ -832,6 +862,88 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			medida(String.format(Locale.ROOT, "a porta de ferro da silenciosa: as duas metades só de perto; a %.1f blocos, nada", d));
 			tirar(a, c, j, outro);
 		});
+	}
+
+	/**
+	 * O QUE CAI COM O BLOCO DA SILENCIOSA SÓ SE OUVE DE PERTO (a 3ª onda, o FALTA do acréscimo da porta): no bloco de pedra posto, a escada,
+	 * a placa de parede, o botão e a alavanca presos nos 4 lados e a moldura em cima; noutro, o quadro. Tirado cada bloco pela zona da
+	 * silenciosa (a {@code QuebraCalada}, o caminho do {@code RoerOAbrigo}), o que perdeu o apoio quebra igual (vira ar; a moldura e o quadro
+	 * saem), e o som (o 2001 de cada um, o som da moldura e o do quadro) chega ao jogador a 5 blocos e não ao de 12, que vê as partículas. Da
+	 * comum (fora da zona), o jogo de sempre: o 2001 da escada chega aos dois.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_tabela", timeoutTicks = 100)
+	public void oQueCaiComOBlocoDaSilenciosaSoSeOuveDePerto(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		List<Entity> tirar = new ArrayList<>();
+		try {
+			tirar.add(ouvinte(a, 4.5, 1.0, 9.5, perto));
+			tirar.add(ouvinte(a, 4.5, 1.0, 16.5, longe));
+			BlockPos bloco = a.absolutePos(new BlockPos(4, 1, 4));
+			por(a, 4, 1, 4, PEDRA, true);
+			BlockPos escada = bloco.south();
+			BlockPos placa = bloco.north();
+			BlockPos botao = bloco.east();
+			BlockPos alavanca = bloco.west();
+			level.setBlock(escada, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+			level.setBlock(placa, Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+			level.setBlock(botao, Blocks.STONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACE, AttachFace.WALL)
+					.setValue(ButtonBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
+			level.setBlock(alavanca, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, AttachFace.WALL).setValue(LeverBlock.FACING,
+					Direction.WEST), Block.UPDATE_ALL);
+			ItemFrame moldura = new ItemFrame(level, bloco.above(), Direction.UP);
+			level.addFreshEntity(moldura);
+			BlockPos outro = a.absolutePos(new BlockPos(8, 1, 4));
+			por(a, 8, 1, 4, PEDRA, true);
+			Painting quadro = new Painting(level, outro.south(), Direction.SOUTH, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(
+					PaintingVariants.KEBAB));
+			level.addFreshEntity(quadro);
+			BlockPos[] presos = {escada, placa, botao, alavanca};
+			for (BlockPos p : presos) {
+				a.assertFalse(level.getBlockState(p).isAir(), "o preso não ficou em " + p.toShortString());
+			}
+			a.assertTrue(moldura.survives() && quadro.survives(), "a moldura ou o quadro não se seguram");
+
+			perto.clear();
+			longe.clear();
+			QuebraCalada.tirar(true, level, new AABB(bloco).inflate(3.0), () -> level.removeBlock(bloco, false));
+			QuebraCalada.tirar(true, level, new AABB(outro).inflate(3.0), () -> level.removeBlock(outro, false));
+			for (BlockPos p : presos) {
+				a.assertTrue(level.getBlockState(p).isAir(), "o preso não caiu com o bloco: " + level.getBlockState(p));
+				a.assertTrue(recebeuOEvento(perto, LevelEvent.PARTICLES_DESTROY_BLOCK, p), "o jogador a 5 blocos não ouviu cair o preso em "
+						+ p.toShortString());
+				a.assertFalse(recebeuOEvento(longe, LevelEvent.PARTICLES_DESTROY_BLOCK, p), "o jogador a 12 blocos ouviu cair o preso em "
+						+ p.toShortString() + " (o bloco da silenciosa)");
+			}
+			a.assertTrue(moldura.isRemoved() && quadro.isRemoved(), "a moldura ou o quadro não caiu com o bloco");
+			a.assertTrue(ouviuOSom(perto, moldura.getBreakSound(), bloco.above()), "o jogador a 5 blocos não ouviu a moldura cair");
+			a.assertTrue(ouviuOSom(perto, SoundEvents.PAINTING_BREAK, outro.south()), "o jogador a 5 blocos não ouviu o quadro cair");
+			a.assertFalse(ouviuOSom(longe, moldura.getBreakSound(), bloco.above()), "o jogador a 12 blocos ouviu a moldura cair");
+			a.assertFalse(ouviuOSom(longe, SoundEvents.PAINTING_BREAK, outro.south()), "o jogador a 12 blocos ouviu o quadro cair");
+			boolean particulas;
+			synchronized (longe) {
+				particulas = longe.stream().anyMatch(x -> x instanceof ClientboundLevelParticlesPacket);
+			}
+			a.assertTrue(particulas, "o jogador a 12 blocos não viu as partículas do que caiu");
+
+			// a comum (fora da zona): o jogo de sempre
+			por(a, 4, 1, 4, PEDRA, true);
+			level.setBlock(escada, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+			perto.clear();
+			longe.clear();
+			QuebraCalada.tirar(false, level, new AABB(bloco).inflate(3.0), () -> level.removeBlock(bloco, false));
+			a.assertTrue(level.getBlockState(escada).isAir(), "a escada da comum não caiu");
+			a.assertTrue(recebeuOEvento(longe, LevelEvent.PARTICLES_DESTROY_BLOCK, escada), "da comum, o 2001 da escada não chegou a 12 blocos");
+			medida("o que cai com o bloco da silenciosa (a escada, a placa, o botão, a alavanca, a moldura e o quadro): só de perto");
+			a.succeed();
+		} finally {
+			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(a.absolutePos(new BlockPos(0, -2, 0))).minmax(
+					new AABB(a.absolutePos(new BlockPos(12, 6, 10)))))) {
+				item.discard();
+			}
+			tirar(a, tirar.toArray(new Entity[0]));
+		}
 	}
 
 	/** A tocha presa no bloco rachado, do lado de dentro do cômodo (o centro em cx, cz). */
