@@ -315,10 +315,12 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   conferência do espectador: aqui ficam fora o espectador, a mão de trás e o agachado com item na mão (como o `use` do jogo).
 - **O vasculhar** é o `Vasculhar` da L0, no bloco-chave do lugar: no bloco de um só com a forma aberta, o `Vasculhar` a põe; no grupo, a chave
   fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta.
-- **Os grupos (um sorteio só, no bloco-chave):** a porta do contêiner (2 × 2; o par de cima e de baixo pela coluna desde o chão da pilha, o
-  do lado pela fileira de portas da mesma face; só pela face da porta; a chave é a de baixo à esquerda; ⚑ desde 21/11/2026, a decisão do
-  integrador, só sorteia INTEIRA: as 4 posições a porta FECHADA virada para o mesmo lado, senão "já revirado", para a pilha com o de baixo
-  aberto e o bloco mais baixo quebrado não render dois sorteios); a banca de jornal (3 × 2 por 2 de
+- **Os grupos (um sorteio só, no bloco-chave):** a porta do contêiner (2 × 2; ⚑ desde a 3ª onda da revisão, 21/11/2026, pela GEOMETRIA de verdade, o `PortaDoConteiner`: as
+  âncoras no CORPO logo atrás da porta, que o jogador não quebra ao quebrar a porta: a altura pela pilha desde o chão, descendo pelos
+  contêineres e pelo ar, de 2 em 2, e o lado pela fileira par de contêineres no plano do corpo; o quadrado das âncoras é a porta, e ela só
+  sorteia INTEIRA, os 4 blocos a porta FECHADA, virada para o mesmo lado e da mesma cor, senão "já revirado"; sem o corpo atrás, sem o chão
+  ou com a fileira ímpar, a conta é ambígua e dá "já revirado"; nunca um quadrado atravessado, meia porta de um contêiner e meia do
+  vizinho; só pela face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
   chave é o de baixo).
 - **O bloco posto pelo jogador nasce marcado** pela marca central do `Vasculhar` (o gancho de colocação da tag, acima): a L3 achou o abuso
@@ -329,9 +331,13 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   guichê posto sobre um gerado). O `GameTestsL3` prova pelo caminho do item (o clique com o item e o `BlockItem.place`) a banca
   de jornal, a caçamba de entulho e o guichê sobre um guichê; a caixa militar, só pelo clique com o item (o gancho da L0 marca o lugar)
   e o bloco posto em seguida pelo próprio teste (`oBlocoPostoPeloJogadorNasceMarcado`; a junção 18 corrigiu esta frase, que dizia que
-  ela também ia pelo `BlockItem.place`); e a porta do contêiner: a com um bloco quebrado não solta
-  (`aPortaComUmBlocoQuebradoNaoSolta`), e a de cima da pilha com o de baixo aberto e o bloco mais baixo quebrado sorteia uma vez só
-  (`aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`).
+  ela também ia pelo `BlockItem.place`); e a porta do contêiner, montada pelo `setBlock` e clicada pelo `alvo` e pelo `revirar`: a com um
+  bloco quebrado não solta (`aPortaComUmBlocoQuebradoNaoSolta`); a de cima da pilha sorteia uma vez só com o de baixo aberto e o bloco mais
+  baixo quebrado (`aPilhaComOBlocoMaisBaixoQuebradoSorteiaUmaVez`), com as duas colunas de baixo quebradas (o D16,
+  `aPilhaComAsDuasColunasDeBaixoQuebradasSorteiaUmaVez`) e com o de baixo aberto e os dois blocos mais baixos quebrados (o D24,
+  `aPilhaComOsDoisBlocosMaisBaixosQuebradosSorteiaUmaVez`); a de B, ao lado de A vasculhado e quebrado, uma vez só
+  (`asPortasLadoALadoSorteiamUmaVez`); e a atravessada nunca sorteia (`aPortaAtravessadaNaoSorteia` e a espelhada). O
+  `PortaDoConteinerTest` prova a escolha da porta sem o jogo.
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
