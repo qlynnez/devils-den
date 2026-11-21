@@ -72,11 +72,10 @@ esperar 200
 # G1.12 a tempestade de areia (9 blocos; so no deserto queimado): antes, durante, 1 s e 10 s depois de parar
 comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
 sincronizar 8000
-# o ir_bioma pode cair num buraco (a 1a rodada, 21/11/2026): o jogador posto no chao, olhando quase reto
-comando spreadplayers ~ ~ 0 1 false @s
+# o ir_bioma caiu num buraco na 1a rodada (21/11/2026), e o spreadplayers sorteia o lugar: a camera no chao que o Minimo achou
+# (a 2a rodada: o ir_bioma levou a (374, 168), o chao em y 76)
+comando tp @s 374.5 76 168.5 30 8
 sincronizar 400
-comando tp @s ~ ~ ~ ~ 8
-sincronizar 200
 esperar 400
 foto g1_areia_antes
 comando clima evento tempestade_de_areia 900
