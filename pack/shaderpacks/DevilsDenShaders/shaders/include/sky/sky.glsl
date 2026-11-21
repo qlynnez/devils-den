@@ -142,14 +142,16 @@ vec4 get_clouds_and_aurora(vec3 ray_dir, vec3 clear_sky) {
 vec3 draw_sky(vec3 ray_dir, vec3 atmosphere) {
 	vec3 sky = vec3(0.0);
 
-#if defined SHADOW
 	// Trick to make stars rotate with sun and moon
+	// Devils Den (G1, 21/11/2026): no Photon o bloco vinha dentro do "#if defined SHADOW", e com a sombra desligada o celestial_dir
+	// ficava sem declarar: o deferred4 nao compilava e o Iris desligava o shader inteiro (as variantes do BAIXO sem sombra mediram o jogo
+	// sem shader). O shadowModelViewInverse vem do angulo do sol (o Iris o passa mesmo sem a passada da sombra) e os dois programas que
+	// incluem este arquivo (o d0 e o d4) o declaram sempre: a mesma conta vale com e sem a sombra.
 	mat3 rot = (sunAngle < 0.5)
 		? mat3(shadowModelViewInverse)
 		: mat3(-shadowModelViewInverse[0].xyz, shadowModelViewInverse[1].xyz, -shadowModelViewInverse[2].xyz);
 
 	vec3 celestial_dir = ray_dir * rot;
-#endif
 
 	// Galaxy
 
