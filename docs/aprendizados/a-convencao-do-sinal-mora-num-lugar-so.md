@@ -1,6 +1,6 @@
 ---
 title: A convenção do sinal mora num lugar só; a fórmula de fora é convertida para ela e conferida nos cantos
-atualizado: 14/11/2026
+atualizado: 21/11/2026
 forca: FORTE
 tema: jogo
 responde: "a fórmula do desenho diz +, o código diz -" · "o carro ficou com uma roda no ar" · "o teste passa e a foto mostra o carro torto" · "vamos inclinar (girar) mais uma coisa"
@@ -44,3 +44,5 @@ responde: "a fórmula do desenho diz +, o código diz -" · "o carro ficou com u
 `mods/carros/src/main/java/com/devilsden/carros/Frota.java` (carroCom) ·
 `mods/carros/src/main/java/com/devilsden/carros/Postura.java` · [[../arquitetura/09-os-carros]] ·
 [[o-modelo-invertido-inverte-a-rotacao]]
+
+Onde valeu de novo: [[../arquitetura/21-as-criaturas]] (a pose do corpo da criatura conferida pela geometria, a 2.5).

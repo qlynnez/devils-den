@@ -227,4 +227,4 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
   que lê o manifesto de verdade contra o sounds.json. Mudar as horas do presságio ou do chamado na V5 (o `ParametrosDaNoite`) pede
   mudar as constantes da `QuedaDoVento` junto. Os números do motor são PROPOSTA até a gravação de 10 min no jogo (o WAV da E1).
 
-Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[21-as-criaturas]] (o Medo do diretor, que o vento lê) · [[24-os-graficos]] (a neblina e o céu debaixo do shader)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

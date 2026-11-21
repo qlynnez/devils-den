@@ -2198,4 +2198,4 @@ num Java mínimo com o mesmo `OpenAL.dll`: o tom de 440 Hz no WAV, no lugar cert
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 
-Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]] · [[10-a-ferrovia]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]] · [[10-a-ferrovia]] · [[21-as-criaturas]] (o /dd criatura, os GameTests e os roteiros da Alpha) · [[22-o-loot]] (o censo e as medidas do loot)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
