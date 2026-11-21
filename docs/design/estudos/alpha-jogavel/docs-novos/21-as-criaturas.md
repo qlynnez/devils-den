@@ -1314,6 +1314,7 @@ padrão do plano, cada uma trocável numa linha do `ParametrosDaNoite`.
 | o vulto e a revelação no palco | `Encenacao` | V-d |
 | os sinais do mundo (a porta, os cacos, o metal, o móvel) | `SinaisDaNoite` | V-d |
 | o gancho dos sons orgânicos (a V6 enche) | `SonsDoDiretor` | V-d |
+| o volume desses sons pela distância, com e sem o Sound Physics (a lei do núcleo; 21/11/2026) | `VolumeDoDiretor` | V-d |
 | o que o diretor diz a cada criatura (a V4 lê) | `ContextoDaNoite` | V-d |
 | o CSV e as linhas `[noite]` do log | `RegistroDaNoite` | V-d |
 | os ganchos dos GameTests | `TesteDoDiretor` | V-d |
@@ -1403,7 +1404,12 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **Os sinais do mundo** (o `SinaisDaNoite`): o som do próprio bloco perto dela (o sinal de verdade) ou longe do jogador (o alarme falso, ≥
   120 s do outro): a porta que range, os cacos (o vidro do jogo e, desde 21/11/2026, o da S0: o `SonsDosMateriais.tipo(Material.VIDRO)`
   dos cacos de vidro, das garrafas, do balcão de vidro, do box e dos espelhos), o metal, o móvel que cai. Sem nada que soe ali, o som longe
-  da V6 (o `SonsDoDiretor`, que a V6 enche).
+  da V6 (o `SonsDoDiretor`, que a V6 enche). ⚑ Nunca no lugar da silenciosa (21/11/2026; a V6 achou ao consertar os sons dela): o sinal de
+  verdade soa perto de uma criatura dele que SOA; só com a silenciosa no mundo, ele vai longe dela, ao acaso em volta do jogador, como o
+  alarme falso (nem a voz do diretor nem o mundo em volta dela a entregam). ⚑ O som do bloco vai SÓ ao jogador, no nível do SUSSURRO no
+  ouvido a qualquer distância, com e sem o Sound Physics (21/11/2026, o `VolumeDoDiretor.doSinal` e o `ParametrosDaNoite.SUSSURRO_*`: o pico
+  de cada toque no nível da cama do vento calmo, −34,6 dBA; a calibração na lista V5, a V5-AA-15). Antes, o volume não cobria a distância e
+  o sinal além de ~16 a 28 blocos nem chegava.
 
 ### 6.5 A caçada que não para, a pista dosada e a graça
 
@@ -1456,7 +1462,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 | a V4 (a caça e o abrigo) | o que o diretor diz a cada criatura | ⚑ com a V4 no ramo (o merge do `alpha-v4p1`): o diretor escreve na entidade o `setNoite` e o `setPesada` (o abrigo lê o roer × 1,3 e a tabela das portas) e manda a pista pelo `darPista` (com a ordem PROCURAR, ela vai procurar lá); o golpe do ensino tira o modificador da semente e põe a base de 2 a 3; o tempo que faltava da SUMIDA (e do atordoado) fica no registro, e a que sai do mundo assim volta quando o tempo dela acabaria. O resto mora no `ContextoDaNoite` (`papel`, `pista`, `contida`, `encenada`, `golpe`, `atordoado`, `definirNoite`), e a V4 lê a contida (o `Caca.perceber` não pega alvo novo), a encenada (o `livre()` no `canUse`) e o atordoado × 1,3 do Fácil (o `CriaturaDoVirus`) desde o `1d10c052` (20/11/2026). ⚑ 21/11/2026: o `DiretorDaNoite.emGraca(level, uuid)` para o `Caca.acharQuemVe` pular quem está na graça (a linha é da V-e: o integrador) |
 | a V4 (os ganchos) | o registro e a conquista | `DiretorDaNoite.brechaAberta(c, onde, segundos)`; `ConquistasDaNoite.recuouDoFacho(jogador)` |
 | a V2 (a variedade) | a escolha, a memória e os filtros | o diretor chama o `Assinaturas.escolher(base, noite, memoria, contexto)` antes do `addFreshEntity` e o `memoria.viu(...)` quando o jogador a vê; guarda a memória pelo `paraLongs()` e o `deLongs()`; o contexto com os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES` e `pegadaAte(x)` (o ramo `alpha-v2p1`, juntado no da V5) |
-| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`) |
+| a V6 (os sons) | os sons orgânicos do diretor | `SonsDoDiretor.definir(Som, evento)`: CHAMADO, LONGE, AVISO, PRESSAGIO; a V6 os enche (o `SonsDaCriatura`, registrado no `DevilsDenCriaturas`). ⚑ 21/11/2026: o volume pela lei do jogo do núcleo (`AtenuacaoDoJogo`, a da V6 e da S2): o `VolumeDoDiretor` dá o mesmo nível com e sem o Sound Physics |
 | a S2 (o vento) | o nível do medo | o `Medo.enviar` do núcleo; a S2 lê o `MedoNoCliente.nivel()`. ⚑ 21/11/2026: o Medo da caçada só nas ~80% e nunca na silenciosa, nem no aviso dela (a tabela 1.9 do doc 23 é da S2: o integrador) |
 | a S0 (o som dos materiais) | o vidro nos sinais | ⚑ 21/11/2026: o `SinaisDaNoite.toque` lê o `SonsDosMateriais.tipo(Material.VIDRO)` como os cacos (a linha da V5 nos contratos da S0 do doc 23: o integrador) |
 | o pacote 2 (a calibração) | os números e o CSV | o `ParametrosDaNoite` (a tabela vira dado), o CSV do `RegistroDaNoite`, os comandos abaixo |
@@ -1531,6 +1537,13 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   `DiretorDaNoite.emGraca(level, uuid)`. Sem ela, em grupo, a mente do outro jogador traz a caçadora de volta em 10 a 30 s e ela pode caçar
   de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
+- **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
+  pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
+  final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
+  e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
+  alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai
+  só ao jogador, no sussurro (a seção 6.4; o teste `VolumeDoDiretorTest.oSinalDoMundoChegaNoSussurro`). Falta o ouvido: a rodada com o
+  vento ligado e o dono decidem se o sussurro está no ponto.
 - **O Medo e o aviso em grupo:** vão só ao dono da caçadora (o `SonsDoDiretor.tocar` e a mente dele); quem é caçado pela criatura de outro
   jogador não os recebe. Medir no servidor dedicado com 2 jogadores (o plano 3.0, item 12).
 - **O clarão dos raios secos** como palco do vulto e **a tempestade de poeira como a hora dela**: pedem a Atmosfera (o mod das criaturas não

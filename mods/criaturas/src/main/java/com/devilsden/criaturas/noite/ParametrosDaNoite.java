@@ -73,6 +73,22 @@ public final class ParametrosDaNoite {
 	/** O sinal do mundo nasce a esta distância do jogador (a porta, o metal, os cacos, o móvel que cai). */
 	public static final int SINAL_PERTO = 16;
 	public static final int SINAL_LONGE = 40;
+	/**
+	 * O SUSSURRO dos sinais do mundo: o nível no ouvido do jogador (o ganho, 1 = o arquivo cheio) de cada toque, a qualquer distância, com e
+	 * sem o Sound Physics (o {@code VolumeDoDiretor.doSinal}; o integrador, 21/11/2026: antes os sinais além de ~16 a 28 blocos nem chegavam).
+	 * A calibração (21/11/2026, a medida do {@code lab/som_dos_materiais.py} da S0: o RMS da janela de 50 ms, a curva A): o pico de cada toque
+	 * no ouvido = o nível típico da cama do vento CALMO da S2 (a mediana das janelas de 50 ms dos 24 {@code cama_NN.ogg}, −28,6 dBA, no volume
+	 * 0,5 da cama ao rés do chão: −34,6 dBA). Baixo (nunca acima do vento calmo; no alto e na tempestade, a cama sobe até +6 dB e o cobre), mas
+	 * fora do que se perde nele (a relação 0 dB; dentro de casa, a gêmea do vento é ~6 dB mais baixa, e a queda do vento da caçada o abre mais
+	 * 6 a 12 dB). Os picos dos arquivos do jogo no volume 1 e no tom do meio do toque: a porta −23,2 dBA, a de ferro −19,9, os cacos −15,7, a
+	 * bigorna −7,3 e a madeira que quebra −33,7. A voz longe da V6 fica abaixo do vento (−43,2 dBFS a 30 blocos, medida com o vento calado) e
+	 * só aparece na queda dele; o sinal do mundo, que o pedido V5 (item 6) quer OUVIDO, fica no vento.
+	 */
+	public static final float SUSSURRO_PORTA = 0.268F;
+	public static final float SUSSURRO_PORTA_DE_FERRO = 0.185F;
+	public static final float SUSSURRO_CACOS = 0.114F;
+	public static final float SUSSURRO_METAL = 0.043F;
+	public static final float SUSSURRO_MOVEL = 0.897F;
 
 	// ---------------------------------------------------------------- os vultos
 	public static final int VULTO_PERTO = 24;

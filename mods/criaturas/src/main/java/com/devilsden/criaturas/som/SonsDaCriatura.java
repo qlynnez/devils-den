@@ -14,12 +14,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -127,24 +132,65 @@ public final class SonsDaCriatura {
 
 	/**
 	 * O roer do abrigo (a V4, pacote 2: um estalo molhado a cada segundo, ouvido a 16 blocos): o nosso, mais o golpe no material do bloco
-	 * roído (o som do jogo por referência, no tom baixo).
+	 * roído (o som do jogo por referência, no tom baixo). A silenciosa só a quem está a menos de 8 blocos ({@link VozDaCriatura#ouveNoMundo}).
 	 */
-	public static void roer(Level level, BlockPos pos, BlockState estado) {
-		tocarNoMundo(level, pos, Som.ROER, 1.0F, 0.85F + level.random.nextFloat() * 0.3F);
-		level.playSound(null, pos, estado.getSoundType().getHitSound(), SoundSource.HOSTILE, 0.6F, 0.55F + level.random.nextFloat() * 0.1F);
+	public static void roer(Level level, BlockPos pos, BlockState estado, boolean silenciosa) {
+		tocarNoMundo(level, pos, Som.ROER, 1.0F, 0.85F + level.random.nextFloat() * 0.3F, silenciosa);
+		tocarNoMundo(level, pos, estado.getSoundType().getHitSound(), 0.6F, 0.55F + level.random.nextFloat() * 0.1F, silenciosa);
 	}
 
 	/** O arranhar na parede (a V4, pacote 2): o nosso, mais o golpe no material do bloco (o som do jogo por referência, baixo e no tom baixo). */
-	public static void arranhar(Level level, BlockPos pos, BlockState estado) {
-		tocarNoMundo(level, pos, Som.ARRANHAR, 1.0F, 0.85F + level.random.nextFloat() * 0.3F);
-		level.playSound(null, pos, estado.getSoundType().getHitSound(), SoundSource.HOSTILE, 0.5F, 0.5F + level.random.nextFloat() * 0.2F);
+	public static void arranhar(Level level, BlockPos pos, BlockState estado, boolean silenciosa) {
+		tocarNoMundo(level, pos, Som.ARRANHAR, 1.0F, 0.85F + level.random.nextFloat() * 0.3F, silenciosa);
+		tocarNoMundo(level, pos, estado.getSoundType().getHitSound(), 0.5F, 0.5F + level.random.nextFloat() * 0.2F, silenciosa);
 	}
 
-	/** Toca o som (a camada perto) no mundo, para quem está perto (o servidor manda; o alcance é o do evento: 16 × o volume). */
-	public static void tocarNoMundo(Level level, BlockPos pos, Som som, float volume, float tom) {
-		SoundEvent e = evento(som, Camada.PERTO);
-		if (e != null && !level.isClientSide) {
-			level.playSound(null, pos, e, SoundSource.HOSTILE, volume, tom);
+	/** Toca o som nosso (a camada perto) no mundo, do servidor ({@link #tocarNoMundo(Level, BlockPos, SoundEvent, float, float, boolean)}). */
+	public static void tocarNoMundo(Level level, BlockPos pos, Som som, float volume, float tom, boolean silenciosa) {
+		tocarNoMundo(level, pos, evento(som, Camada.PERTO), volume, tom, silenciosa);
+	}
+
+	/**
+	 * Toca um som do abrigo dela no mundo, do servidor, a quem {@link VozDaCriatura#ouveNoMundo}: as outras pelo {@code level.playSound} do
+	 * jogo (o alcance de 16 blocos com o volume ≤ 1); a silenciosa pelo pacote direto, só a quem está a menos de 8 blocos (o
+	 * {@code level.playSound} chega a 16 com qualquer volume ≤ 1).
+	 */
+	public static void tocarNoMundo(Level level, BlockPos pos, @Nullable SoundEvent evento, float volume, float tom, boolean silenciosa) {
+		if (evento == null || level.isClientSide) {
+			return;
+		}
+		if (!silenciosa) {
+			level.playSound(null, pos, evento, SoundSource.HOSTILE, volume, tom);
+			return;
+		}
+		if (level instanceof ServerLevel servidor) {
+			Vec3 c = Vec3.atCenterOf(pos);
+			Holder<SoundEvent> h = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(evento);
+			long semente = level.random.nextLong();
+			for (ServerPlayer j : servidor.players()) {
+				if (VozDaCriatura.ouveNoMundo(true, Math.sqrt(j.distanceToSqr(c)))) {
+					j.connection.send(new ClientboundSoundPacket(h, SoundSource.HOSTILE, c.x, c.y, c.z, volume, tom, semente));
+				}
+			}
+		}
+	}
+
+	/** O evento de nível do jogo (a batida na porta) dela no mundo: as outras pelo {@code levelEvent}; a silenciosa só a menos de 8 blocos. */
+	public static void eventoNoMundo(Level level, int tipo, BlockPos pos, int dado, boolean silenciosa) {
+		if (level.isClientSide) {
+			return;
+		}
+		if (!silenciosa) {
+			level.levelEvent(tipo, pos, dado);
+			return;
+		}
+		if (level instanceof ServerLevel servidor) {
+			Vec3 c = Vec3.atCenterOf(pos);
+			for (ServerPlayer j : servidor.players()) {
+				if (VozDaCriatura.ouveNoMundo(true, Math.sqrt(j.distanceToSqr(c)))) {
+					j.connection.send(new ClientboundLevelEventPacket(tipo, pos, dado, false));
+				}
+			}
 		}
 	}
 }
