@@ -1,5 +1,5 @@
 ---
-title: A medida de FPS em tela cheia falha com a sessão do Windows bloqueada ou com um 2º monitor ligado; a janela do tamanho da tela é a reserva, dita no resultado
+title: A medida de FPS em tela cheia falhou com a sessão do Windows bloqueada e um 2º monitor ligado, as duas juntas; a janela do tamanho da tela é a reserva, dita no resultado
 atualizado: 21/11/2026
 forca: ÚTIL
 tema: jogo
@@ -7,8 +7,8 @@ responde: "o FPS saiu numa janela menor que a tela" · "o fullscreen:true não p
 ---
 
 ## A regra
-- O `fullscreen:true` do `options.txt` não pega com a sessão do Windows bloqueada (o `LockApp.exe` na frente) ou com um 2º monitor
-  ligado: o jogo abre numa janela, e o FPS medido não é o da tela cheia.
+- O `fullscreen:true` do `options.txt` não pegou com a sessão do Windows bloqueada (o `LockApp.exe` na frente) e um 2º monitor ligado,
+  as duas juntas (não se separou qual derruba): o jogo abriu numa janela, e o FPS medido não é o da tela cheia.
 - A reserva é a janela do tamanho da tela, pelo `overrideWidth` e o `overrideHeight` do `options.txt`: ~2% menos pixels (a barra de título
   come 25 linhas). O resultado diz a janela usada, a comparação com a tela cheia fica com a ressalva, e a medida em tela cheia se refaz
   com a sessão aberta.
@@ -23,10 +23,15 @@ ficou "com ressalva", e a medida na tela cheia ficou para quando a sessão do do
 ## Como usar
 - Antes de comparar um FPS com a base, confira o tamanho da janela da rodada (a tela cheia desta máquina é 1.920 × 1.200); se não for,
   a medida é da janela.
-- Sem a sessão aberta (a madrugada, a máquina sozinha), meça na janela do tamanho da tela e diga isso no resultado, ao lado do número.
+- Com a sessão bloqueada (o `LockApp.exe` vivo), meça na janela do tamanho da tela e diga isso no resultado, ao lado do número.
+- A madrugada com a trava `maquina-sozinha` não basta para prever: a trava é a carga da máquina, não a sessão, e a G1, às 03:07, com ela,
+  teve a tela cheia. Tente a tela cheia e confira o tamanho da rodada.
 
 ## Os limites
 - As duas condições (a sessão bloqueada e o 2º monitor) estavam juntas nas duas rodadas: não se separou qual delas derruba a tela cheia.
+- Pelo código do jogo (o `ScreenManager.findBestMonitor` e o `Window.setMode`), um 2º monitor sozinho não deixa o jogo na janela: ele
+  escolhe um monitor sempre que há algum, e só fica na janela, com o aviso "Failed to find suitable monitor for fullscreen mode" no log,
+  quando não acha nenhum.
 - Medido no Windows desta máquina, com a 680M; outra máquina ou outro driver pode se comportar diferente.
 
 ## De onde veio

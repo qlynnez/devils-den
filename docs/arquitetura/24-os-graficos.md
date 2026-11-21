@@ -608,7 +608,7 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
 - **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
   `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] (a guarda do quadro das Ruínas) · [[09-os-carros]] (as passadas com o Iris) ·
+Vizinhos: [[00-mapa]] · [[10-a-ferrovia]] ("A guarda do quadro") · [[09-os-carros]] (as passadas com o Iris) ·
 [[07-a-atmosfera]] (a neblina e o céu debaixo do shader) · [[04-os-mods-do-pack]] (o mod devilsden_graficos) · [[../modpack/sodium]] ·
 [[../modpack/iris]] · as lições [[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]],
 [[../aprendizados/a-tela-de-acessibilidade-vem-antes-do-titulo]] e [[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]]   Origem:

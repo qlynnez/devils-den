@@ -1586,9 +1586,9 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   acima).
 - **"A porta posta que range":** o sinal range qualquer porta perto (a gerada também); separar a posta pede a marca do posto da V4 (o pacote 2
   dela).
-- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado). O modo de medida do pacote 2
-  (`ModoDeMedida.morteVirtual`) ainda chama a graça em toda morte virtual de noite (a regra de 21/11/2026 é só quando ela o pega): é do
-  pacote 2.
+- **A morte e a graça no jogo** só têm o GameTest (os roteiros põem a Resistência V no jogador parado). O modo de medida do pacote 2 segue
+  a regra desde 21/11/2026 (o `ecf3c62b` da V5-p2): a morte virtual e a cancelada passam pelo `MorteNaNoite.depois`, e a graça só vem quando
+  ela o pegou (a seção 8.2).
 - **As noites medidas, o jogador sintético, o dano virtual, o tempo presa, o custo do tique e os parâmetros num arquivo** são do pacote 2: a
   seção 8.
 

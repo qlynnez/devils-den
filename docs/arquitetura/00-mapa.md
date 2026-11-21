@@ -118,72 +118,19 @@ Comece aqui:
 | [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): o som de cada material (a S0: o material de cada bloco pelo `lab/materiais_da_decoracao.py`, a tabela `.tsv` e as 5 dúvidas do dono; o `SonsDosMateriais` do núcleo com os 10 SoundTypes do jogo e os 5 nossos, o abrir e o fechar, as tags `devilsden_nucleo:som/*`, o `SomDoEstado`; o `MateriaisDaMobilia` gerado; a medida da fonte); o vento que não se repete (a S2: o gerador `lab/gera_sons.py vento`, com a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s e as 36 rajadas; o motor no cliente da Atmosfera, a queda pelo Medo, o presságio e o chamado, a música do jogo fora à noite, o humor das ruínas, o `ddc som`); os sons da criatura (a V6: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma, os passos com o material do chão, os .ogg com os créditos, o portão da licença); o eco (a S1: o Sound Physics Remastered no pack, o preset do Devils Den, a prova pelo RT60, os 3 presets da Q38, o custo no FPS, o Presence Footsteps) |
 | [[24-os-graficos]] | os gráficos da Alpha jogável (desde 20/11/2026): a base da G0 (a guarda do quadro consertada para a sombra do Iris, com a `ContaDaGuarda` pura e o teste, e a prova antes e depois; a chave `-Pdevilsden.render` do dev, que põe o Sodium 0.5.13 e o Iris 1.7.6 do cache local no `runClient`; o FPS das 3 cenas da E1 com cada um contra a base; as regressões lado a lado e o como medir de novo); o shader da G1 (o "Devils Den Shaders", o fork do Photon: a licença, os perfis, a Atmosfera debaixo do shader, a noite, o FPS na 680M); o menu "Qualidade gráfica" da G3, no mod devilsden_graficos (os 5 degraus, a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, as pontes do Sodium e do Iris, a entrega do shader no `preLaunch` com o hash, os padrões do YOSBR, o `ddc graficos`, o FPS dos degraus nas 3 cenas) |
 
-## Estado em 06/10/2026
+## O estado (21/11/2026)
 
-- **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
-  [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
-- **M1 (o chão do mundo) aprovado**, com os refinamentos M1d, M1g e M1h (o vulcão): ver
-  [[06-o-chao-do-mundo]].
-- **M2 (atmosfera e clima) feito, com os ajustes do dono:** ver [[07-a-atmosfera]].
-- **M3a (povoados e estradas) aprovado pelo dono:** ver [[08-cidades-e-estradas]].
-- **M3b (vilas e ruínas) aprovado pelo dono.**
-- **M3c1 (prédios completos e variados) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
-- **M3c2 (os estabelecimentos) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
-- **M3c3 (as metrópoles) APROVADO em 06/10/2026, com o ajuste do estrago das torres** (o aço em
-  qualquer andar, não em todas, e os prédios desabados de um lado). Ver [[08-cidades-e-estradas]].
-- **M3d (o loot) APROVADO em 06/10/2026:** baús e barris dentro dos prédios, com itens do jogo por
-  tipo de prédio, provisórios até o overhaul (móveis e itens próprios). Ver [[08-cidades-e-estradas]].
-- **M4 (carros abandonados) em andamento:** o M4a (os carros no mundo: nas rodovias, nas ruas, nas
-  avenidas, nos estacionamentos e nos postos) feito em 06/10/2026, esperando o dono. Ver
-  [[09-os-carros]].
-- **M4A1a (a ferrovia) feito e visto no jogo em 07/10/2026**, com as decisões do dono do mesmo dia (fotos em
-  `docs/design/fotos/m4a1a/`). Os modelos dos trens e do maquinário (a arte do M4A1b) estão no mod Carros; os
-  galpões, as estações e os trens no mundo estão em andamento. Ver [[10-a-ferrovia]].
-- **M4A1c (o metrô) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1c/`); os trens parados (o vagão
-  do metrô, no mod Carros) feitos na conta no mesmo dia, sem fotos. Ver [[11-o-metro]].
-- **M4A1d (os aeroportos) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1d/`): o sítio nas maiores metrópoles, o chão,
-  a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
-- **M4A2a (a base dos aviões e a fatia vertical, o jato_medio) feito e fotografado em 08/10/2026** (fotos em
-  `docs/design/fotos/m4a2a/`); o dono escolheu o casco de placas e a ferrugem "Mais fina e menos": o desgaste refeito na conta no
-  mesmo dia (o parado em pontos e escorridos, o destroço numa camada própria e, na revisão, a fuligem do queimado em outra, com a
-  regra dela: o fogo sobe), sem fotos (o roteiro
-  `mods/dev/roteiros/m4a2a-ferrugem.txt`). Ver [[13-os-avioes]].
-- **M4A2b, c, d e e2 (as outras cinco famílias e os aviões nos aeroportos) feitos na conta em 08/10/2026 e juntados na integração**
-  (o build inteiro passa): há aviões nos aeroportos, vistos no jogo em 09/10/2026 (o roteiro da integração,
-  `mods/dev/roteiros/m4a2-integracao.txt`; as pranchas em `docs/design/fotos/m4a2/`). Ver [[13-os-avioes]], "A integração do M4A2".
-- **M4A2f e g (as quedas de avião fora dos aeroportos e as pistas de terra) feitos na conta em 09/10/2026 e juntados na integração do
-  mesmo dia** (o build inteiro passa; a queda foge da pista de terra; pelas duas medidas do jogo do mesmo dia, o chão das quedas é a
-  regra dos assentos com o teto do campo): vistos no jogo em 09/10/2026 (o roteiro das duas, `mods/dev/roteiros/m4a2-fg.txt`, no
-  teste_m4u: 12 de 15 quedas sorteadas acharam lugar, cada pedaço do chão no teto dele); dois defeitos das fotos corrigidos na conta
-  no mesmo dia, o assento redondo com os anéis da volta e a asa inteira do teco-teco de pé como um poste (o contorno irregular do
-  assento e as seções soltas deitadas; refeitos na revisão do mesmo dia: o assento da primeira correção ainda era um círculo
-  deslocado, e a deriva em T e a cabine do teco-teco ainda ficavam de lado; e na segunda revisão: os degraus da volta ainda eram
-  anéis paralelos à beira, e as seções soltas ainda ficavam numa ponta, agora o perfil da volta e a seção solta acomodada; e na
-  terceira: as soltas ainda pairavam encostadas na beira de um degrau, agora apoiadas no chão de verdade); juntados em 10/10/2026 com
-  as quantidades do dono (~1 queda a cada ~170 km² no ermo, a metade das pistas de terra; o build inteiro passa e a junção foi medida),
-  esperando as fotos de novo, no mundo novo teste_m4v. Ver [[12-os-aeroportos]] e
-  [[13-os-avioes]], "A integração do M4A2f e g".
-- **M4A2h (a queda de avião dentro das metrópoles, 1 em 20) feito na conta em 10/10/2026, nas partes a (o plano), b (os prédios
-  cortados), c (o chão, os postes e o mobiliário) e d (o avião e os carros), e juntado na integração do mesmo dia** (o build inteiro
-  passa; as decisões que cruzavam as partes, medidas: a silhueta legível, o centro do fogo atrás do nariz, o leito da cauda presa, a laje
-  solta da beira, a tabela da faixa pelo desenho; revistas em 11/10/2026: a beira quebrada do leito, a cauda deitada no leito, a laje só
-  na pista, os 3 apoios medidos na pose posta; e de novo no mesmo dia: a beira que sobe pelo alto do corte, o grupo da cauda
-  inteiro, a prova da laje pelo contrato): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
-  metrópole (M4A2h)", e [[13-os-avioes]], "O avião e os carros da queda na metrópole".
-- **M4A5 (os distritos industriais, a 1ª rodada) feito na conta em 16/10/2026** (o build inteiro passa): ~1/3 das metrópoles com
-  distrito, as quatro plantas (a metalúrgica, a química, os silos, a subestação) e o armazém, o estrago, os veículos parados; vistos só
-  nas prévias da conta, sem rodada no jogo (o roteiro `industriais.txt`). Ver [[15-a-industria]].
-- **As bases militares e os bloqueios militares das rodovias (a 1ª rodada) feitos na conta em 16/10/2026**: ~15% das metrópoles com
-  base (o posto, o batalhão e a base aérea), os bloqueios nas entradas das metrópoles e nos acessos das bases (1 para cada ~8,7 da
-  polícia), os sacos de areia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `militares-bases.txt`). Ver
-  [[16-as-bases-militares]]. **A 2ª rodada (16/10/2026, as ressalvas do dono):** a base aérea em ~1/3 das bases, com a pista maior, os
-  caças em fila, os hangares com o caça, a torre de controle e os helicópteros; o acampamento dos soldados (as barracas de lona, o ninho
-  de metralhadora vazio, a mesa, as caixas, os galões, o varal) nos bloqueios e nas bases; a roda solta sempre deitada ([[09-os-carros]]).
-- **O presídio fora da cidade (a ressalva 1 do dono de 16/10/2026) feito na conta em 16/10/2026**: o presídio saiu do quarteirão da
-  metrópole (a planta dela voltou à de antes do M4A3) e fica na franja da cidade, com a cerca de fora, a faixa de segurança, a esplanada
-  com o bloqueio policial e o acesso próprio até a rodovia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `m4a3.txt`, num
-  mundo novo). Ver [[08-cidades-e-estradas]], "O presídio fora da cidade".
-- **O pack está vazio**: ver [[../modpack/00-catalogo]].
+Esta porta diz onde está o "como funciona". A situação de cada marco (o que o dono aprovou, o que falta, a ordem) mora no roteiro,
+[[../design/02-roteiro-capitulo-1]], e o pedido de cada capítulo em [[../design/00-capitulos]]. A lista que ficava aqui (o estado de 06 a
+16/10/2026, do M0 ao presídio fora da cidade) saiu em 21/11/2026: ela parou em 16/10, e o roteiro e o doc de cada marco já a têm.
+
+- **O capítulo 1, a ambientação** (desde 03/10/2026): o chão, a atmosfera, as cidades e as estradas, os carros, a ferrovia, o metrô, os
+  aeroportos e os aviões, a decoração, a indústria, as bases, o lixo, a energia, o vidro e a mineradora: os docs de 06 a 20 (a tabela
+  acima).
+- **A Alpha jogável** (o pedido do dono de 19/11/2026, [[../design/03-alpha-jogavel]]): as criaturas da noite ([[21-as-criaturas]]), o
+  loot ([[22-o-loot]]), o som ([[23-o-som]]) e os gráficos ([[24-os-graficos]]). Desde a L0 e a L1 (19 e 20/11/2026), nenhum baú do
+  jogo: os baús e os barris do desenho das Ruínas (o loot do M3d) viram móveis no `Mobiliar`, e a rede de segurança troca o que sobrar.
+- **O pack:** o jar único nosso (os 8 módulos) e o Fabric API, desde 20/11/2026: [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 
 ## Os outros acervos
