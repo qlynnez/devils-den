@@ -1,7 +1,7 @@
 ---
-title: Os gráficos da Alpha — a base (a G0): a guarda do quadro com a sombra do Iris, o Sodium e o Iris no jogo de teste, o FPS e as regressões
-atualizado: 20/11/2026
-cobre: a base dos gráficos da Alpha jogável (a frente G0, 20/11/2026): o conserto da guarda do quadro das Ruínas (bloco/ContaDaGuarda, a conta pura, e client/GuardaDoQuadro, os eventos; o teste ContaDaGuardaTest) e a prova dele com a sombra do Iris (o roteiro alpha-g0-sombra, antes e depois); a chave -Pdevilsden.render do mods/dev/build.gradle (o Sodium 0.5.13 e o Iris 1.7.6 do cache local no runClient, as bibliotecas aninhadas do Iris, o run/ de cada configuração); o FPS das 3 cenas da E1 com cada um contra a base (o roteiro alpha-g0-fps, a trava maquina-sozinha); as regressões lado a lado (o roteiro alpha-g0-fotos: a luz da via, a variante do trilho, os translúcidos, as águas tingidas, a neblina da manhã, a tempestade de areia, o céu fechado, o tremor, os carros com a escala −1, a noite igual, a criatura); o como medir de novo e o que fica para a G1 (o shader) e a G3 (os degraus)
+title: Os gráficos da Alpha — a base (a G0), o shader (a G1) e o menu "Qualidade gráfica" (a G3): a guarda do quadro com a sombra do Iris, o Sodium e o Iris no jogo de teste, o FPS, as regressões e o "Devils Den Shaders" e os 5 degraus do menu
+atualizado: 21/11/2026
+cobre: a base dos gráficos da Alpha jogável (a frente G0, 20/11/2026): o conserto da guarda do quadro das Ruínas (bloco/ContaDaGuarda, a conta pura, e client/GuardaDoQuadro, os eventos; o teste ContaDaGuardaTest) e a prova dele com a sombra do Iris (o roteiro alpha-g0-sombra, antes e depois); a chave -Pdevilsden.render do mods/dev/build.gradle (o Sodium 0.5.13 e o Iris 1.7.6 do cache local no runClient, as bibliotecas aninhadas do Iris, o run/ de cada configuração); o FPS das 3 cenas da E1 com cada um contra a base (o roteiro alpha-g0-fps, a trava maquina-sozinha); as regressões lado a lado (o roteiro alpha-g0-fotos: a luz da via, a variante do trilho, os translúcidos, as águas tingidas, a neblina da manhã, a tempestade de areia, o céu fechado, o tremor, os carros com a escala −1, a noite igual, a criatura); o como medir de novo e o que fica para a G1 (o shader) e a G3 (os degraus); e a G1 (21/11/2026, a parte 1): o "Devils Den Shaders" (o fork do Photon b7a374182227 em pack/shaderpacks/DevilsDenShaders, a licença e o viés da sombra), os perfis BAIXO a ULTRA, a Atmosfera debaixo do shader (a sonda da neblina no gbuffers_skybasic, a neblina e o céu fechado no c14, o mapa de luz do jogo), a noite pelo alvo medido no Mínimo, o FPS do BAIXO na 680M e o que fica para a parte 2; o menu "Qualidade gráfica" (a frente G3, 21/11/2026; a seção 8): o mod devilsden_graficos, os 5 degraus do Mínimo ao Ultra (o Degrau e o AplicaDegrau: as opções do jogo com o allChanged à mão, o Sodium e o Iris por pontes, o Desenho do núcleo; a simulação, as entidades e o brilho nunca), a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, a entrega do DevilsDenShaders.zip no preLaunch com o SHA-256 (o .zip.txt intocado), o iris.properties conferido, os padrões do YOSBR, o ddc graficos, o FPS dos degraus nas 3 cenas e as provas (a 1ª abertura numa pasta nova, a troca de versão)
 ---
 
 # Os gráficos da Alpha: a base (a frente G0, 20/11/2026)
@@ -236,14 +236,176 @@ mundo. A comparação é foto contra foto
 - **Nenhum log com erro:** nas 4 rodadas do FPS, nenhum ERROR nem FATAL além da autenticação do dev (o 401 de sempre), nenhum erro de
   mixin, nenhum "Invalid rotation" nem "Failed to load model".
 
-## 7. O menu "Qualidade gráfica" (a G3, 21/11/2026)
+## 7. O shader: o "Devils Den Shaders" (a frente G1, 20 e 21/11/2026)
+
+O pedido do dono: "a gente pode já usar algum recurso de shader que esteja disponível na internet, baixar isso e criar o nosso próprio"
+(`docs/design/03-alpha-jogavel.md:96-97`), "do mais realista ao mais básico" (`:94`) e "o jogador, ele tem que ter medo da noite" (`:39`). A
+lista é a `lista-g1.md`; o pedido, `pedidos/G1.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
+
+### 7.1 O fork e a licença
+
+- **A pasta** `pack/shaderpacks/DevilsDenShaders/` (a família G-sh), versionada: a pasta `shaders/` do Photon no commit `b7a374182227`
+  (08/01/2025, o último MIT; o zip do `cache-mods`, o sha512 do manifesto conferido), o `LICENSE` MIT original intacto e o `CREDITOS.txt`
+  (a origem, o autor, a URL, os agradecimentos do README do Photon, a licença da ACES que vem em `shaders/include/aces/license.md`, o que
+  é nosso). Nada depois do `2f54e66b`. Saíram: os programas do Nether (`shaders/world-1`, e as linhas `program.world-1/*`) e as traduções
+  russa e chinesa. O `.gitattributes` da pasta marca o `.dat` e o `.png` como binários (o `core.autocrlf` do repositório).
+- **O nome:** o Iris mostra "Devils Den Shaders" e "baseado no Photon, de SixthSurge" (o `option.INFO` do `shaders/lang/*.lang`). Os
+  idiomas: o `en_us.lang` (o `en_US.lang` do Photon renomeado; o `LanguageMap` do Iris 1.7.6 põe o nome do arquivo em minúsculas, lido
+  no jar) e o `pt_br.lang` novo (os perfis, as telas principais e as opções do Devils Den em português; o resto em inglês).
+- **O viés da sombra do Complementary** (`shaders/include/lighting/distortion.glsl`, o `get_shadow_bias`): três linhas de conta, com o
+  comentário do Photon "Many thanks to Emin for letting me use it", escritas com os nomes, as constantes e as funções do próprio Photon.
+  **A leitura: reimplementação do método, com a permissão do autor dada ao Photon; NÃO conferida letra a letra contra o código do
+  Complementary** (baixar outro pacote não fazia parte da frente). O achado está no `CREDITOS.txt`; se um dia se provar cópia, a licença
+  do Complementary vale para essa função, e o caminho simples é trocá-la por um viés escrito do zero.
+- **O que é nosso no código** fica marcado "Devils Den" nos comentários: `shaders/include/devilsden/atmosfera.glsl` (novo), o
+  `world0/gbuffers_skybasic` (a sonda), o `program/c14_color_grading` (o vértice e o fragmento), o `settings.glsl` (as opções `DD_*`, a
+  luz da mão, a fase da lua), o `shaders.properties` (os perfis, a tela `[devilsden]`, o mapa de luz, sem o Nether).
+
+### 7.2 Os perfis
+
+Os 4 do Photon com os nomes nossos (`profile.BAIXO` a `profile.ULTRA`, o `shaders.properties:4-7`); o que muda (PROPOSTA, acertado pela
+medida da seção 7.5):
+
+| o perfil | a base | o que muda |
+|---|---|---|
+| BAIXO | `low` | o upscaling temporal (`TAAU`) a 0,5; sem a oclusão (`SHADER_AO_NONE`: no Photon, o `!GTAO` do `low` ainda calculava o GTAO no `d3_ao` e o jogava fora); as nuvens mais baratas (sem as altocúmulus e as noctilucentes, os passos da cúmulus pela metade) |
+| MEDIO | `medium` | o upscaling a 0,75; sem a oclusão |
+| ALTO | `high` | o do Photon (a sombra das entidades, os reflexos, o GTAO, a luz volumétrica), **sem a sombra dos BEs** (`shadowBlockEntities=false`) |
+| ULTRA | `ultra` | **a sombra dos BEs** (os veículos, a cancela, os fios, os aviões: a Q43), as luzes coloridas, a sombra de 4096 |
+
+- **Em todos:** a luz da mão (`HANDHELD_LIGHTING`, pelo `heldBlockLightValue`; no Photon vinha desligada); a fase da lua não muda o escuro
+  (`MOON_PHASE_AFFECTS_BRIGHTNESS` desligado: o mapa de luz do jogo não muda com a lua, e o Mínimo tem de jogar a mesma noite).
+- **O `.txt` do perfil** (a G3 o escreve; o lote da G1 o gera do `profile.<NOME>`): cada perfil lista todas as opções que mudam entre eles,
+  para a troca de um para outro não herdar nada.
+- **A Q44 e a luz da mão:** sem shader a tocha na mão não ilumina (o LambDynamicLights ficou fora); com o shader, ilumina. É a única
+  diferença de jogo que fica entre o Mínimo e os perfis à noite (o dono escolheu as duas coisas na Q44); a medida da noite é sem tocha.
+
+### 7.3 A Atmosfera debaixo do shader
+
+**O problema (FATO, lido no jar do Iris 1.7.6):** o Iris só passa o `fogStart`, o `fogEnd` e o `fogColor` aos programas `gbuffers` (o
+`FogUniforms.addFogUniforms` só os registra com o `FogMode.PER_VERTEX` ou `PER_FRAGMENT`); os composites e o final recebem o `FogMode.OFF`
+(o `CompositeRenderer`, o `FinalPassRenderer` e o `IrisRenderingPipeline`). E o Photon desenha a própria névoa: a da Atmosfera some (a
+G0.12 a G0.14).
+
+**A sonda** (`world0/gbuffers_skybasic.vsh` e `.fsh`): no Photon o programa não desenhava nada. Agora, o 1º triângulo de cada desenho do
+céu do jogo (o disco, o leque do pôr do sol, o horizonte do Iris) vira um triângulo de 12 × 3 pixels no canto de baixo à esquerda, e o
+fragmento grava o `fogStart`, o `fogEnd` e o `fogColor` nos pixels (0..4, 0) do `colortex15` (o buffer da profundidade do Distant
+Horizons, que está fora do pack pela Q45; com o Distant Horizons a sonda e a Atmosfera se desligam). O céu do jogo se desenha com a
+neblina `FOG_SKY`: o fim e a cor são os mesmos do terreno (o `NeblinaMixin` muda os dois modos; o começo do céu ao ar livre é 0, o do
+terreno 5% do fim; debaixo de teto, os dois começam no céu aberto mais perto). **As estrelas não contam:** o jogo as desenha com o
+`FogRenderer.setupNoFog()` (o começo em `Float.MAX_VALUE`); na 1ª rodada, o desenho delas apagava a neblina da madrugada.
+
+**A neblina por cima** (`program/c14_color_grading`, depois do tom, na tela): o vértice lê a sonda uma vez por quadro; o fragmento faz
+a conta do `fog.glsl` do jogo (o `linear_fog` com o `smoothstep`, a distância cilíndrica do `FogShape.CYLINDER`), mistura em sRGB até a
+cor da neblina, como o jogo. Só quando o fim fica bem antes do alcance (a força sobe de 0 a 1 entre 95% e 80% do `far`: o jogo sem efeito
+fecha a neblina no alcance) e fora da água e da lava. **A profundidade sem os translúcidos** (`depthtex1`): com o `depthtex0`, cada
+partícula da tempestade virava um buraco para o céu limpo atrás dela (a 1ª rodada); com o `depthtex1`, a partícula perto some na
+neblina do fundo (no jogo, ela quase some também). A criatura é `entityCutoutNoCull` (opaca): ela entra no `depthtex1`.
+
+**O céu fechado dos raios secos:** o `CeuNubladoMixin` baixa o `getSkyDarken` em até 25%, puxa o `skyColor` para o cinza e escurece as
+nuvens. O shader lê a força (0 a 1) no **mapa de luz do jogo** (`customTexture.dd_lightmap = minecraft:dynamic/lightmap_1`, o
+`shaders.properties:127`; o `LightmapMarker` do Iris, lido no `ShaderPack` do jar): o texel (bloco 0, céu 15) é a conta do
+`LightTexture.updateLightTexture` do 1.20.1, e a razão vermelho/azul antes da curva do brilho é `0,65 f + 0,35`, o `getSkyDarken` de
+verdade (o clarão do raio some na razão). A conta do jogo dá o esperado sem o efeito (a hora pelo `sunAngle`, a chuva e a trovoada); a
+diferença é o céu fechado (a zona morta cresce à noite, onde o 8 bits do texel erra mais). Com ele: os pixels do céu vão 85% para o céu
+do jogo (o `skyColor` no alto, a cor da neblina perto do horizonte, como o disco do céu a 16 blocos com a neblina `FOG_SKY`), e o mundo
+escurece pela mesma conta do mapa de luz (o dia mais escuro).
+
+### 7.4 A noite
+
+**O alvo** (o Mínimo: o Sodium sem shader; a rua da avenida à meia-noite, sem tempestade, sem a visão noturna; a luma de 0 a 255, a
+régua da G0; 1.920 × 1.200; o roteiro `alpha-g1-fotos`, o mundo `medida_alpha_g1_1`, a semente 20261003, 21/11/2026 01:22):
+
+| o brilho | a imagem inteira | a rua (a metade de baixo) | o céu e os prédios (a de cima) | o céu sozinho (a câmera para cima) |
+|---|---|---|---|---|
+| 0,5 (o padrão) | **21,78** (a G0 mediu 21,78 no Sodium) | **26,86** | 16,69 | **12,56** |
+| 1,0 | **31,74** | **39,54** (×1,47: a conta do mapa de luz dá ×1,46) | 23,95 | — |
+
+**Como o shader casa** (o vértice do `c14`): (1) o brilho do jogador pela conta do mapa de luz do jogo: a razão entre o texel do céu 15
+com o brilho de agora e com o 0,5, elevada a 1,45 (medido: o HDR ×2,26 deu a rua ×1,77 na tela; o mapa de luz multiplica a cor na tela,
+o shader a luz antes do tom); de dia a razão é 1, à noite o 1,0 clareia como sem shader; (2) a noite calibrada por perfil (`DD_NOITE_CHAO`
+para o mundo, `DD_NOITE_CEU` para o céu, misturados pelo `time_midnight` do Photon), antes do tom.
+
+A medida (o mesmo roteiro e o mesmo mundo; a diferença contra o Mínimo na imagem inteira e na rua; o critério da `lista-g1.md`: ±8%):
+
+| o perfil (a noite: o mundo; o céu) | o brilho 0,5: inteira; rua | o brilho 1,0: inteira; rua | o céu sozinho |
+|---|---|---|---|
+| o Photon cru (a G0, o `high` com a sombra dos BEs) | 25,29 (+16,1%); 25,10 (−6,6%) | — | — |
+| BAIXO, a 1ª rodada (1,15; 0,30; o brilho a ^2,2) | +17,5%; +16,9% | +39,5%; +40,8% | +12% |
+| **BAIXO (0,90; 0,25; o brilho a ^1,45)** | **21,40 (−1,7%); 26,50 (−1,3%)** | **31,05 (−2,2%); 39,28 (−0,6%)** | **12,55 (−0,1%)** |
+| MEDIO (0,90; 0,25) | 22,68 (+4,1%); 27,46 (+2,2%) | 32,81 (+3,4%); 40,63 (+2,8%) | 13,82 (+10%): o céu do MEDIO, do ALTO e do ULTRA a 0,20 |
+| ALTO, ULTRA (0,90; 0,20, o palpite) | a medir na parte 2 | | |
+
+A noite do BAIXO se repetiu idêntica no roteiro do FPS (o mundo `teste_alpha_g1`, depois da cena com a tempestade): 21,40 e 26,51; 31,06
+e 39,30. A 1ª rodada do Mínimo saiu em 1.920 × 1.080 (a tela trocou sozinha naquela hora); foi refeita em 1.920 × 1.200.
+
+### 7.5 O FPS na 680M
+
+O roteiro `alpha-g1-fps` (o `alpha-g0-fps` passo a passo: as 3 cenas da E1, 60 s, 12 chunks, o `options.txt` da base da E1), com a trava
+`maquina-sozinha`, a pasta de build própria das medidas (`C:\Users\pedro\.devilsden-build-alpha-g1-fps`). O BAIXO de partida (o `low` com o
+upscaling a 0,5, sem a oclusão, as nuvens mais baratas), 21/11/2026 03:01, contra a G0:
+
+| a cena | o modo | o BAIXO de partida | o Sodium (G0) | o Photon cru (G0) |
+|---|---|---|---|---|
+| (a) o ermo ao meio-dia | livre | 70,6 (a placa 95%, ~12,9 ms) | 685,4 | 44,9 |
+| (a) | jogador | 48,6 | 59,7 | 38,1 |
+| (b) a avenida ao meio-dia | livre | **40,5** (a placa 94%, ~23,0 ms; o 1% a 27 FPS) | 264,6 | 28,3 |
+| (b) | jogador | **19,7** (o 1% a 8 FPS) | 59,8 | 18,4 |
+| (c) a avenida à meia-noite, com a tempestade | livre | 43,4 | 261,8 | 29,1 |
+| (c) | jogador | 19,3 | 59,9 | 18,4 |
+
+- **Longe do alvo** (≥ 60 no jogador na avenida). A cidade dobra o tempo da placa contra o ermo (12,9 para 23 ms com o upscaling já a 0,5):
+  o que pesa é a geometria (a passada da sombra refaz a cidade num raio de 192 blocos) e o que tem tamanho fixo na tela cheia (o TAA, o
+  bloom, o FXAA, o CAS). No jogador (o VSync), o quadro de 24 ms cai para 2 e 3 intervalos da tela: 19,7 FPS.
+- **Na fila (a parte 2 lê o resultado):** as variantes do BAIXO na avenida (o `alpha-g1-fps-avenida`, 30 s livre e 30 s jogador): sem a
+  sombra; sem a sombra e sem as nuvens volumétricas; e sem o bloom; o mínimo do Photon (e sem o FXAA e o CAS); e a 2ª a 8 chunks (o degrau
+  Baixo da G3). O `g1_escolhe.py` pega a 1ª que der ≥ 59 no jogador e ≥ 75 no livre (a que menos corta), e o FPS completo do BAIXO com ela,
+  do MEDIO, do ALTO e do ULTRA roda na mesma trava.
+
+### 7.6 As provas
+
+- `docs/design/estudos/alpha-jogavel/g1-atmosfera-parcial.jpg`: o Mínimo, o BAIXO e o MEDIO na manhã (a rua e o ermo, às 6h), dentro de
+  uma loja na manhã, na tempestade de poeira, no céu fechado, nas cinzas e na rua à meia-noite. A neblina da Atmosfera fecha a vista na
+  mesma distância e na mesma cor; dentro da loja, limpo; o céu fechado, cinza. As fotos inteiras ficam fora do Git
+  (`C:\Users\pedro\.devilsden-build-alpha-g1\resultados\fotos-<config>\`). A tempestade de areia: o Mínimo e o MEDIO na câmera fixa
+  (374, 76, 168); o BAIXO desta rodada saiu de frente para um barranco (o `spreadplayers` sorteava o lugar) e se refaz na parte 2.
+- Nenhum erro de shader no log das rodadas (os 4 perfis ainda não abriram juntos: o ALTO e o ULTRA abrem na parte 2).
+
+### 7.7 Como medir de novo
+
+- O lote da G1 fica fora do Git, em `C:\Users\pedro\.devilsden-build-alpha-g1\` (o molde do da G0): o `g1_lote.sh <worktree> <pasta de
+  build> <fotos|fps> <config...>` (as configs: `minimo`, `BAIXO`, `MEDIO`, `ALTO`, `ULTRA`; o `G1_EXTRA="CHAVE=valor"` por cima do
+  perfil), o `g1_perfil.py` (o `.txt` do Iris a partir do `profile.<NOME>`), o `g1_analise.py` (a noite, o FPS, as pranchas) e a vigia da
+  G0 (o jogo com o Sodium só abre com o `-Dsodium.checks.issue2561=false`).
+- **O FPS só com a máquina sozinha:** `bash .../maquina_sozinha.sh G1 bash g1_lote.sh <worktree> <pasta> fps BAIXO MEDIO ALTO ULTRA`.
+- **As fotos:** `bash g1_lote.sh <worktree> <pasta> fotos minimo BAIXO MEDIO ALTO ULTRA` (o mundo `medida_alpha_g1_1`, apagado antes da
+  1ª config). Conferir que todas saem na mesma tela (a 1ª rodada do Mínimo saiu em 1.920 × 1.080, as outras em 1.920 × 1.200: o lote
+  agora escreve a tela de cada rodada).
+- **Nenhum erro de shader:** o Iris registra os erros de compilação no `latest.log`; os avisos "Unable to resolve shader pack option menu
+  element" e as linhas `DefaultPreprocessorListener` ("Expected identifier", "#endif without #if") já vêm do Photon cru (a G0 tem as
+  mesmas).
+
+### 7.8 O que fica para as outras frentes e o não feito
+
+- **A parte 2 da G1** (a pausa de 21/11/2026 ~06:10: a fila da máquina tinha 8 frentes e o trem à frente, e o contexto desta passou de
+  600 mil tokens): ler as variantes e o FPS dos 4 perfis, escrever no `profile.BAIXO` a variante escolhida e recalibrar a noite dele (sem
+  a sombra, a lua acende tudo), medir a noite do ALTO e do ULTRA (o roteiro `alpha-g1-noite`, curto), as pranchas finais (a Atmosfera nos
+  5, a noite, a guarda com a sombra dos veículos no ULTRA), os padrões do `settings.glsl` iguais ao ALTO, e as tabelas desta seção.
+- **O plano B** (o MakeUp nos degraus de baixo) não foi baixado (nenhum download nesta frente): se nenhuma variante do BAIXO der os 60
+  no jogador, a escolha vai ao integrador.
+- **A cor do Devils Den** (os céus de poeira dos biomas, que o Photon troca pelo azul): a G2. **O `.txt` do perfil e a entrega no
+  `preLaunch`:** a G3. **As camadas de cima dos veículos com o Iris** (a G0.16): o Carros.
+- **As partículas da tempestade** somem na neblina do fundo (o `depthtex1`); no jogo quase somem também.
+- **A luz da mão** só existe com o shader (a Q44); a noite medida é sem tocha.
+
+## 8. O menu "Qualidade gráfica" (a G3, 21/11/2026)
 
 O pedido do dono: "o jogador consiga configurar a qualidade dos gráficos que ele quer dentro do jogo, do mais realista ao mais básico", como
 "qualquer jogo que você baixa hoje na Steam" (`:91-94`). A G3 é o mod `devilsden_graficos` (`mods/graficos`, só cliente): o botão e a tela,
 os 5 degraus, a 1ª abertura, as pontes do Sodium e do Iris, a entrega do shader e os padrões pelo YOSBR. A lista executável é a
 `docs/design/estudos/alpha-jogavel/lista-g3.md`; o pedido, `pedidos/G3.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
 
-### 7.1 Os 5 degraus
+### 8.1 Os 5 degraus
 
 Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` confere a tabela):
 
@@ -269,7 +431,7 @@ Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` co
   de 96 blocos para no Mínimo (6 chunks) e anda nos outros (até 8 a 12 chunks, com a simulação de 12 do jogo). Os caminhos: fixar a
   simulação em 6 em todos os degraus (o terror igual até no longe), ou deixar como está.
 
-### 7.2 O botão, a tela e o "Personalizado"
+### 8.2 O botão, a tela e o "Personalizado"
 
 - **O botão "Qualidade gráfica..."** na tela de opções (a do título e a da pausa), sem mixin: o `ScreenEvents.AFTER_INIT` e o
   `Screens.getButtons` da Fabric API 0.92.12 (`BotaoNasOpcoes`). A grade do 1.20.1 não tem lugar vago (`OptionsScreen.java:60-84`): o
@@ -288,7 +450,7 @@ Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` co
   do botão), `ddc graficos tela`, `ddc graficos primeira`, `ddc graficos opcoes`. O roteiro o chama pelo passo `comando` (a Fabric intercepta o
   `sendCommand` do jogador).
 
-### 7.3 O aplicar
+### 8.3 O aplicar
 
 O `AplicaDegrau`, no fio do cliente:
 1. **as opções do jogo:** a distância, os gráficos, as partículas, as nuvens, as sombras das entidades, a transição de biomas; FATO: o
@@ -306,7 +468,7 @@ As pontes (`PonteSodium`, `PonteIris`) compilam contra os jars do cache (o `modC
 integrador) e só se tocam com o mod carregado (o flag mora em `ModsDeFora`, fora delas: a classe-ponte nunca se carrega sem o mod). Sem os
 dois, o menu, os degraus do jogo, o `Desenho` e a 1ª abertura funcionam.
 
-### 7.4 A 1ª abertura
+### 8.4 A 1ª abertura
 
 Sem o `graficos.json`, no 1º tique com o título à vista (e sem a tela de carregar por cima), "Escolha a qualidade gráfica" abre sobre o
 título (`PrimeiraAbertura`, `TelaPrimeiraAbertura`): a placa e a sugestão (`SugestaoDaPlaca`, pelo `GlUtil.getRenderer()` e o `getVendor()`:
@@ -315,7 +477,7 @@ pelo padrão do YOSBR) e os 5 degraus. **MEDIDO:** a Radeon 680M diz "AMD Radeon
 → Baixo. A tela não fecha com o Esc; o clique aplica o degrau inteiro, grava o áudio direcional e volta ao título. **Até a escolha, sem
 shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique).
 
-### 7.5 A entrega do shader no `preLaunch`
+### 8.5 A entrega do shader no `preLaunch`
 
 - **O zip dentro do jar:** o `mods/graficos/build.gradle` monta o `pack/shaderpacks/DevilsDenShaders/` (a G1) num zip reprodutível (sem as
   datas, na ordem do nome: o mesmo shader dá o mesmo hash) em `devilsden_graficos/DevilsDenShaders.zip` do jar (o `processClientResources`).
@@ -328,7 +490,7 @@ shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique
   (com o `enableShaders=false` se ainda não há escolha); sem o `iris.properties` (o jogo sem o YOSBR), ele nasce com o nosso, desligado e o
   aviso de atualização calado; o pacote que existe (o Photon, a pasta da G1) e o nome vazio não se tocam.
 
-### 7.6 Os padrões pelo YOSBR (`pack/config/yosbr/`)
+### 8.6 Os padrões pelo YOSBR (`pack/config/yosbr/`)
 
 - `options.txt`: `version:3465` (a versão de dados do 1.20.1; sem ela, o conversor roda desde a versão 0), as opções do jogo do Baixo (o padrão
   até a escolha) e `directionalAudio:true`; nada da simulação e nenhum brilho (o padrão do jogo, 0,5).
@@ -336,11 +498,11 @@ shader** (o `iris.properties` do YOSBR; nada da G3 liga o shader antes do clique
 - A configuração do Sound Physics da S1 continua na mesma pasta, intocada. **A prova do YOSBR de verdade fica para a instalação limpa da P1**
   (o jogo de teste não o tem); na rodada da pasta nova, a cópia é feita à mão, como ele faz.
 
-### 7.7 O FPS dos degraus (a medir: a rodada espera a vez na máquina sozinha)
+### 8.7 O FPS dos degraus (a medir: a rodada espera a vez na máquina sozinha)
 
 O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 s como o jogador, cada degrau aplicado pelo `ddc graficos degrau` sem reiniciar) está pronto; a medida, com a trava `maquina-sozinha`, entra aqui.
 
-### 7.8 As provas
+### 8.8 As provas
 
 - **Os testes** (a vaga leve, `:graficos:test --tests 'com.devilsden.graficos.*'`): 30 de 30 (o `DegrauTest` 5, o `TerrorIgualTest` 2, o
   `PadroesDoYosbrTest` 3, o `EntregaDoShaderTest` 5, o `PropriedadesDoIrisTest` 6, o `PerfisDoShaderTest` 3, o `SugestaoDaPlacaTest` 4, o
@@ -373,11 +535,11 @@ O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 
   `DefaultPreprocessorListener ... error: #endif without #if` (INFO) são do pré-processador do Iris lendo o shader; o Photon cru da G0 também
   as dá (3 no `latest.log` da G0): da G1, se valer olhar.
 
-### 7.9 O que fica para as outras frentes
+### 8.9 O que fica para as outras frentes
 
 - **A G1** (o shader): os perfis com estes nomes (o `PerfisDoShaderTest`); a noite de cada degrau pelo alvo do Mínimo (a luminância de cada
-  degrau na 7.7); a Atmosfera debaixo do shader.
-- **A V5 / o integrador** (a pergunta da 7.1): fixar ou não a simulação em 6 chunks em todos os degraus.
+  degrau na 8.7); a Atmosfera debaixo do shader.
+- **A V5 / o integrador** (a pergunta da 8.1): fixar ou não a simulação em 6 chunks em todos os degraus.
 - **A P1** (o pacote): o YOSBR (0.1.2), o Sodium e o Iris no manifesto; o `pack/config/yosbr/` no `overrides`; a prova do YOSBR de verdade na
   instalação limpa (que o `options.txt` e o `iris.properties` cheguem e que a 1ª abertura pergunte); o `devilsden_graficos` no pacote (o
   zip do shader vai dentro dele: o `overrides/shaderpacks/` não é preciso).
@@ -385,7 +547,7 @@ O roteiro `alpha-g3-degraus` (as 3 cenas da E1 × os 5 degraus, 60 s livre e 60 
 - **O texto da medida na 1ª abertura** (`devilsden_graficos.primeira.medida`, o en_us e o pt_br) diz o FPS medido aqui na 680M; a medida
   nova muda o texto.
 
-### 7.10 Como medir de novo
+### 8.10 Como medir de novo
 
 - **O lote da G3** (fora do Git): `C:\Users\pedro\.devilsden-build-alpha-g3\g3_lote.sh <worktree> <BD> primeira|troca|igual|fps` (prepara o
   `run/`, a vigia da G0, o `rodada_em.sh` com `-Pdevilsden.render=iris`, as saídas em `<BD>\resultados\<tipo>\`); o `g3_tudo.sh` roda o igual,

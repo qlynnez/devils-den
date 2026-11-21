@@ -147,8 +147,8 @@ A linha do [[23-o-som]] da S0, o pacote 1, troca por esta (e a pergunta ganha a 
 
 ```
 - "como o jogador escolhe a qualidade gráfica (os 5 degraus do Mínimo ao Ultra, o que cada um muda, o Personalizado), o que a 1ª abertura
-  sugere pela placa, e por que nenhum degrau mexe na simulação, nas entidades ou no brilho?" → [[24-os-graficos]] (a seção 7, de 7.1 a 7.4).
+  sugere pela placa, e por que nenhum degrau mexe na simulação, nas entidades ou no brilho?" → [[24-os-graficos]] (a seção 8, de 8.1 a 8.4).
 - "como o Devils Den Shaders chega ao jogador e se atualiza (o zip dentro do jar do devilsden_graficos, o preLaunch, o hash, o .zip.txt
-  intocado), e quais padrões o YOSBR põe na 1ª abertura?" → [[24-os-graficos]] (a seção 7, 7.5 e 7.6).
+  intocado), e quais padrões o YOSBR põe na 1ª abertura?" → [[24-os-graficos]] (a seção 8, 8.5 e 8.6).
 | [[24-os-graficos]] | (a mesma linha, com a G3) os gráficos da Alpha: o menu Qualidade gráfica do mod devilsden_graficos (os 5 degraus, a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, as pontes do Sodium e do Iris, a entrega do shader no preLaunch com o hash, os padrões do YOSBR, o ddc graficos, o FPS dos degraus nas 3 cenas) |
 ```
