@@ -10,14 +10,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.File;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -109,6 +119,38 @@ class VasculharTest {
 		} finally {
 			fio.setContextClassLoader(antes);
 		}
+	}
+
+	/**
+	 * As mensagens ao jogador não são fixas em português (a revisão independente de 21/11/2026): o Vasculhar não tem Component.literal, e toda
+	 * chave devilsden_ruinas.* que o código das Ruínas usa existe no pt_br.json e no en_us.json (o lab/gera_loot.py escreve as do loot).
+	 */
+	@Test
+	void asMensagensTemAChaveNasDuasLinguas() throws Exception {
+		String vasculhar = Files.readString(Path.of("src/main/java/com/devilsden/ruinas/loot/Vasculhar.java"), StandardCharsets.UTF_8);
+		assertFalse(vasculhar.contains("Component.literal("), "o Vasculhar tem mensagem fixa (Component.literal)");
+		Pattern chave = Pattern.compile("\"(devilsden_ruinas\\.[a-z0-9_.]+)\"");
+		Set<String> usadas = new TreeSet<>();
+		try (Stream<Path> s = Files.walk(Path.of("src/main/java"))) {
+			for (Path p : s.filter(f -> f.toString().endsWith(".java")).toList()) {
+				Matcher m = chave.matcher(Files.readString(p, StandardCharsets.UTF_8));
+				while (m.find()) {
+					usadas.add(m.group(1));
+				}
+			}
+		}
+		// as chaves do Vasculhar (o MENSAGEM_NADA e o MENSAGEM_JA_REVIRADO, combinadas com a L3), escritas aqui por extenso: o teste compila
+		// também contra o Vasculhar de antes, e cai na mensagem fixa (a prova do "falha antes")
+		assertTrue(usadas.contains("devilsden_ruinas.vasculhar.nada") && usadas.contains("devilsden_ruinas.vasculhar.ja_revirado"),
+				"as chaves do Vasculhar: " + usadas);
+		for (String lingua : List.of("pt_br", "en_us")) {
+			JsonObject textos = JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/devilsden_ruinas/lang/" + lingua + ".json"),
+					StandardCharsets.UTF_8)).getAsJsonObject();
+			for (String k : usadas) {
+				assertTrue(textos.has(k) && !textos.get(k).getAsString().isBlank(), lingua + ": falta a chave " + k);
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d chaves de mensagem nas Ruínas, nas duas línguas: %s%n", usadas.size(), usadas);
 	}
 
 	@Test

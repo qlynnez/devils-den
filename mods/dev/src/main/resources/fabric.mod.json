@@ -25,7 +25,9 @@
 			"com.devilsden.dev.gametest.GameTestsV5",
 			"com.devilsden.dev.gametest.GameTestsL1",
 			"com.devilsden.dev.gametest.GameTestsL2",
-			"com.devilsden.dev.gametest.GameTestsL3"
+			"com.devilsden.dev.gametest.GameTestsL3",
+			"com.devilsden.dev.gametest.GameTestsV5Calibracao",
+			"com.devilsden.dev.gametest.GameTestsV6"
 		]
 	},
 	"depends": {

@@ -1,6 +1,6 @@
 ---
 title: Sodium 0.5.13 (Fabric 1.20.1) — o motor de desenho, base do Iris e dos degraus gráficos
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a ficha do Sodium mc1.20.1-0.5.13-fabric (a Alpha jogável, o pedido 4: os gráficos): a origem, a versão, o arquivo e o hash, a licença, o lado, o que o fabric.mod.json declara, o que ele mexe no jogo, o que se conferiu com os nossos mods e o que se mediu no jogo de teste (a G0, 20/11/2026), e por que está no pack
 ---
 
@@ -29,7 +29,7 @@ cobre: a ficha do Sodium mc1.20.1-0.5.13-fabric (a Alpha jogável, o pedido 4: o
   continua no RETURN do `setupRender` dele (a guarda do quadro das Ruínas depende disso); o corte por neblina dele ("Use Fog Occlusion",
   ligado de fábrica) lê a neblina que o `NeblinaMixin` escreve. O que se viu no jogo está abaixo.
 - **No jogo de teste** (desde a G0, 20/11/2026): só com a chave `-Pdevilsden.render` do `mods/dev/build.gradle`, do jar do cache
-  (`--offline`). A base, o FPS e as regressões: `docs/design/estudos/alpha-jogavel/docs-novos/24-os-graficos.md`.
+  (`--offline`). A base, o FPS e as regressões: [[../arquitetura/24-os-graficos]].
 
 ## O que se mediu (a G0, 20/11/2026)
 

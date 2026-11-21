@@ -1,6 +1,6 @@
 ---
 title: Sound Physics Remastered — a ficha (o eco da Alpha, a S1)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: o Sound Physics Remastered no pack (a Alpha jogável, a frente S1): a origem, as versões (o 1.5.1 e o 1.4.10 de reserva, com o sha512 do cache), o lado, o que depende e o que quebra, o que ele mexe no jogo (os mixins, o EFX do OpenAL, a cópia do mundo), a licença GPL, a configuração e o preset do Devils Den, os conflitos conhecidos com a fonte e a data, o aviso do Linux com o JACK e o nosso teste no jogo
 ---
 
@@ -63,9 +63,9 @@ CurseForge aponta o arquivo dela.
 
 ## O preset do Devils Den
 
-Os 4 arquivos em `pack/config/yosbr/config/sound_physics_remastered/` (o YOSBR os copia para `config/` na 1ª abertura, se o jogador ainda
-não tem): o `reverb_gain` 1,0 ("padrão", a Q38) e as 15 linhas por tag dos materiais da S0 (`#devilsden_nucleo:som/*`) na refletividade e
-na oclusão. A tabela, o porquê de cada valor e a medida estão em `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md` (a seção da S1, "O eco").
+Os 3 arquivos em `pack/config/yosbr/config/sound_physics_remastered/` (o YOSBR os copia para `config/` na 1ª abertura, se o jogador ainda
+não tem; o `sound_rates.properties` fica com o padrão que o mod escreve): o `reverb_gain` 1,0 ("padrão", a Q38) e as 15 linhas por tag dos materiais da S0 (`#devilsden_nucleo:som/*`) na refletividade e
+na oclusão. A tabela, o porquê de cada valor e a medida estão em [[../arquitetura/23-o-som]] (a seção da S1, "O eco").
 
 ## Os conflitos conhecidos (as issues lidas em 19/11/2026, a pesquisa do som)
 

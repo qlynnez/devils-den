@@ -1,10 +1,12 @@
 package com.devilsden.criaturas.som;
 
+
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.som.CatalogoDosSons.Camada;
 import com.devilsden.criaturas.som.CatalogoDosSons.Som;
+import com.devilsden.nucleo.som.AtenuacaoDoJogo;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +38,7 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	public static final double CURVA_DE = 4.0;
 	public static final double CURVA_EXPOENTE = 0.83;
 	/** Abaixo deste ganho da atenuação linear, o toque não sai (o fim da camada). */
-	public static final double GANHO_MINIMO = 0.02;
+	public static final double GANHO_MINIMO = AtenuacaoDoJogo.GANHO_MINIMO;
 	/** O subconjunto da faixa: esta fração das entradas, no mínimo {@link #SUBCONJUNTO_MINIMO}. */
 	public static final double SUBCONJUNTO = 0.6;
 	public static final int SUBCONJUNTO_MINIMO = 2;
@@ -116,15 +118,46 @@ public record VozDaCriatura(long semente, float tom, Som faixa, float ritmo, Jei
 	}
 
 	/**
-	 * O volume do toque (0 a 1) para o nível sair o da curva depois da atenuação linear do OpenAL, que vai de 1 no lugar a 0 na
-	 * {@code atenuacao} ({@code Channel.linearAttenuation}: o ganho 1 − d/atenuação). 0: o toque não sai.
+	 * O volume do toque (0 a 1) para o nível sair o da curva depois da atenuação linear do OpenAL ({@link #ganhoDoJogo}). 0: o toque não
+	 * sai.
 	 */
 	public static float volume(double distancia, int atenuacao) {
-		double linear = 1.0 - distancia / atenuacao;
-		if (linear <= GANHO_MINIMO) {
-			return 0.0F;
-		}
-		return (float) Math.min(1.0, alvo(distancia) / linear);
+		return AtenuacaoDoJogo.volumePara(alvo(distancia), distancia, atenuacao);
+	}
+
+	/**
+	 * O ganho da atenuação linear que o OpenAL aplica ao som com posição, na distância, com o volume ≤ 1 (o alcance M = a {@code atenuacao}):
+	 * 1 − d/M no jogo puro; com o Sound Physics Remastered, o fator 2·(1 − d/M') (a referência em M'/2 que ele põe: +6 dB em toda distância,
+	 * acima de 1 antes de M'/2), e o AL_MAX_GAIN corta o produto com o volume, não o fator sozinho (medido no WAV do jogo, 21/11/2026).
+	 * A conta mora no núcleo ({@link AtenuacaoDoJogo}: a V5 e a S2 usam a mesma), desde 21/11/2026.
+	 */
+	public static double ganhoDoJogo(double distancia, int atenuacao) {
+		return AtenuacaoDoJogo.ganhoDoJogo(distancia, atenuacao);
+	}
+
+	// ---------------------------------------------------------------- os consertos da revisão independente (21/11/2026)
+
+	/** O alcance dos sons do abrigo no mundo (o roer, o arranhar, a porta, a terra): o do evento do jogo com o volume ≤ 1. */
+	public static final double ALCANCE_NO_MUNDO = 16.0;
+
+	/**
+	 * Quem está a esta distância ouve o som do abrigo dela (o servidor manda; a V4, pacote 2)? A silenciosa, só abaixo de
+	 * {@link #SILENCIOSA_ATE}, como os sons que o cliente toca ({@link #audivel}): ela não entrega o lugar de longe roendo a porta.
+	 */
+	public static boolean ouveNoMundo(boolean silenciosa, double distancia) {
+		return distancia < (silenciosa ? SILENCIOSA_ATE : ALCANCE_NO_MUNDO);
+	}
+
+	/**
+	 * O Sound Physics Remastered está no jogo, com o fator dele: a chave mora no núcleo ({@link AtenuacaoDoJogo}, a mesma da V5 e da S2; o
+	 * lado do cliente do núcleo a liga no início). Aqui, só o atalho.
+	 */
+	public static void usarSoundPhysics(boolean ligado, double fator) {
+		AtenuacaoDoJogo.usarSoundPhysics(ligado, fator);
+	}
+
+	public static boolean comSoundPhysics() {
+		return AtenuacaoDoJogo.comSoundPhysics();
 	}
 
 	/** O ganho de cada som em relação à voz (PROPOSTA). */

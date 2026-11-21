@@ -249,5 +249,7 @@
   "block.devilsden_ruinas.terceiro_trilho": "Third Rail",
   "block.devilsden_ruinas.sinal_do_tunel": "Tunnel Signal",
   "block.devilsden_ruinas.cabeca_do_sinal": "Signal Head",
-  "block.devilsden_ruinas.mastro_do_sinal": "Signal Mast"
+  "block.devilsden_ruinas.mastro_do_sinal": "Signal Mast",
+  "devilsden_ruinas.vasculhar.nada": "Nothing useful.",
+  "devilsden_ruinas.vasculhar.ja_revirado": "Already searched."
 }

@@ -46,7 +46,8 @@ import net.minecraft.world.phys.BlockHitResult;
  * CONTRA O ABUSO: o lugar onde o jogador põe um bloco que guarda nasce marcado pela marca central do Vasculhar (o gancho de colocação da
  * L0 para a tag devilsden_ruinas:vasculhaveis, desde o 86a3e79f; a ressalva da L3 de 20/11/2026): o item põe a forma 0, que é a fechada da
  * caixa militar, e quebrar a aberta e pô-la de novo daria o loot outra vez. O Vasculhar confere a marca do anexo antes de tudo, também nos
- * blocos que se vasculham pela forma. Só o que a geração pôs guarda.
+ * blocos que se vasculham pela forma; nos grupos, o revirar confere e marca o grupo inteiro, porque a chave do grupo cai fora do lugar posto
+ * (a revisão independente de 21/11/2026). Só o que a geração pôs guarda.
  */
 public final class RuinasQueGuardam {
 	/** O que o clique deu. */
@@ -67,9 +68,18 @@ public final class RuinasQueGuardam {
 	 * @param saida  a face por onde o achado sai
 	 * @param grupo  os blocos do lugar (a chave primeiro); os que passam à forma aberta
 	 * @param bloco  o bloco
+	 * @param inteira o lugar pode sortear: na porta do contêiner, a porta FECHADA inteira de um contêiner só, pelas âncoras do corpo (o
+	 *                PortaDoConteiner); nos outros grupos, sempre
 	 */
-	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato) {
+	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato, boolean inteira) {
 	}
+
+	/**
+	 * As mensagens do vasculhar ao jogador, pelas chaves de tradução (a revisão independente de 21/11/2026: nada fixo em português). As chaves
+	 * são as do Vasculhar da L0, que as escreve no en_us.json e no pt_br.json das Ruínas (a decisão do integrador): as mesmas duas mensagens.
+	 */
+	public static final String MENSAGEM_NADA = Vasculhar.MENSAGEM_NADA;
+	public static final String MENSAGEM_JA_REVIRADO = Vasculhar.MENSAGEM_JA_REVIRADO;
 
 	/** O índice dos blocos que guardam (feito uma vez, quando a classe interna carrega: depois do registro dos blocos). */
 	private static final class Indice {
@@ -116,9 +126,9 @@ public final class RuinasQueGuardam {
 				}
 				Resultado r = revirar(servidor, alvo, jogador, alvo.forma().chance());
 				if (r == Resultado.NADA) {
-					jogador.displayClientMessage(Component.literal("Nada de útil."), true);
+					jogador.displayClientMessage(Component.translatable(MENSAGEM_NADA), true);
 				} else if (r == Resultado.JA_VASCULHADO) {
-					jogador.displayClientMessage(Component.literal("Já foi revirado."), true);
+					jogador.displayClientMessage(Component.translatable(MENSAGEM_JA_REVIRADO), true);
 				}
 				return InteractionResult.CONSUME;
 			}
@@ -150,12 +160,12 @@ public final class RuinasQueGuardam {
 		Block bloco = estado.getBlock();
 		Direction clicada = face != null ? face : Direction.UP;
 		return switch (c.grupo()) {
-			case UM -> new Alvo(pos.immutable(), forma, saida(c, estado, clicada), List.of(pos.immutable()), bloco, c);
+			case UM -> new Alvo(pos.immutable(), forma, saida(c, estado, clicada), List.of(pos.immutable()), bloco, c, true);
 			case DUAS_ALTURAS -> {
 				// o de cima aponta para o de baixo (se o de baixo ainda é ele: senão, o próprio)
 				boolean cima = "true".equals(valor(estado, "cima")) && level.getBlockState(pos.below()).is(bloco);
 				BlockPos chave = cima ? pos.below() : pos.immutable();
-				yield new Alvo(chave, forma, saida(c, estado, clicada), List.of(chave, chave.above()), bloco, c);
+				yield new Alvo(chave, forma, saida(c, estado, clicada), List.of(chave, chave.above()), bloco, c, true);
 			}
 			case GRADE_3X2 -> grade(level, pos, estado, forma, c, clicada);
 			case PORTA_DO_CONTEINER -> portaDoConteiner(level, pos, estado, forma, c, face);
@@ -177,10 +187,26 @@ public final class RuinasQueGuardam {
 	}
 
 	/**
-	 * Vasculha o lugar (no servidor): o Vasculhar da L0 no bloco-chave, com a chance dada; no bloco de um só com a forma aberta, o Vasculhar
-	 * a põe; no grupo, a chave fica marcada no anexo e os blocos do grupo que ainda guardam passam à forma aberta (se o desenho a tem).
+	 * Vasculha o lugar (no servidor). "Já revirado" em dois casos: qualquer bloco do grupo já tem a marca; ou a porta do contêiner não pode
+	 * sortear (quebrada, aberta ou ambígua pelas âncoras do corpo: o PortaDoConteiner), sem marca nenhuma. Senão, o Vasculhar da L0 no
+	 * bloco-chave, com a chance dada; no bloco de um só com a forma aberta, o Vasculhar a põe; no grupo, TODOS os blocos dele ficam marcados no
+	 * anexo e os que ainda guardam passam à forma aberta (se o desenho a tem).
 	 */
 	public static Resultado revirar(ServerLevel level, Alvo alvo, @Nullable Player jogador, double chance) {
+		// o GRUPO INTEIRO na conferência (a revisão independente de 21/11/2026, o achado 0 confirmado pelo cético): o bloco posto à mão nasce
+		// marcado pelo gancho da L0 no lugar dele, mas a chave do grupo (a banca, a caçamba de entulho, o guichê de cima, a porta do contêiner
+		// com um bloco quebrado) cai em outro lugar, que ninguém marcou; o bloco clicado está sempre no próprio grupo
+		for (BlockPos p : alvo.grupo()) {
+			if (Vasculhar.jaVasculhado(level, p)) {
+				return Resultado.JA_VASCULHADO;
+			}
+		}
+		// a porta do contêiner só sorteia INTEIRA (a decisão do integrador de 21/11/2026): a porta FECHADA de um contêiner só, achada pela
+		// geometria de verdade, as âncoras no corpo atrás dela (o PortaDoConteiner; a 3ª onda, o D16 e o D24); a quebrada, a aberta e a
+		// ambígua dão "já revirado", e nunca um quadrado atravessado
+		if (!alvo.inteira()) {
+			return Resultado.JA_VASCULHADO;
+		}
 		Forma f = alvo.forma();
 		BlockState daChave = level.getBlockState(alvo.chave());
 		boolean grupo = alvo.grupo().size() > 1;
@@ -188,6 +214,12 @@ public final class RuinasQueGuardam {
 		Vasculhar.Resultado r = Vasculhar.vasculhar(level, alvo.chave(), jogador, alvo.saida(), f.tabela(), chance, aberta);
 		if (r == Vasculhar.Resultado.JA_VASCULHADO) {
 			return Resultado.JA_VASCULHADO;
+		}
+		if (grupo) {
+			// e o grupo inteiro na marca: nenhum pedaço vira a chave de um sorteio novo (o guichê de cima, a porta com a paridade mudada)
+			for (BlockPos p : alvo.grupo()) {
+				Vasculhar.marcarComoVasculhado(level, p);
+			}
 		}
 		if (grupo && f.aberta() != null) {
 			for (BlockPos p : alvo.grupo()) {
@@ -241,13 +273,13 @@ public final class RuinasQueGuardam {
 				}
 			}
 		}
-		return new Alvo(chave, forma, saida(c, estado, clicada), List.copyOf(grupo), estado.getBlock(), c);
+		return new Alvo(chave, forma, saida(c, estado, clicada), List.copyOf(grupo), estado.getBlock(), c, true);
 	}
 
 	/**
-	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. O par de cima e de
-	 * baixo sai da coluna (os blocos de contêiner abaixo, de 2 em 2, desde o chão da pilha); o par do lado, da fileira de portas da mesma face
-	 * (fechadas ou abertas, a mesma FACING), de 2 em 2 desde a beira do anti-horário. A chave é a de baixo à esquerda.
+	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. A porta é a da
+	 * geometria de verdade, pelas âncoras no corpo atrás dela (o PortaDoConteiner: a altura pela pilha desde o chão, o lado pela fileira no
+	 * plano do corpo); a chave é a de baixo à esquerda (o anti-horário da frente). O Alvo diz se ela pode sortear.
 	 */
 	@Nullable
 	private static Alvo portaDoConteiner(Level level, BlockPos pos, BlockState estado, Forma forma, Candidato c, @Nullable Direction face) {
@@ -259,29 +291,23 @@ public final class RuinasQueGuardam {
 			return null;
 		}
 		Block bloco = estado.getBlock();
-		int abaixo = 0;
-		while (abaixo < 64 && level.getBlockState(pos.below(abaixo + 1)).is(bloco)) {
-			abaixo++;
-		}
-		BlockPos baixo = abaixo % 2 == 0 ? pos.immutable() : pos.below();
-		Direction esquerda = porta.getCounterClockWise();
-		int aEsquerda = 0;
-		while (aEsquerda < 64 && ehPorta(level.getBlockState(pos.relative(esquerda, aEsquerda + 1)), bloco, porta)) {
-			aEsquerda++;
-		}
-		BlockPos chave = aEsquerda % 2 == 0 ? baixo : baixo.relative(esquerda);
-		Direction direita = porta.getClockWise();
-		List<BlockPos> grupo = List.of(chave, chave.relative(direita), chave.above(), chave.relative(direita).above());
-		return new Alvo(chave, forma, porta, grupo, bloco, c);
-	}
+		PortaDoConteiner.Leitor leitor = new PortaDoConteiner.Leitor() {
+			@Override
+			public PortaDoConteiner.Peca peca(BlockPos p) {
+				BlockState s = level.getBlockState(p);
+				if (!s.is(bloco) || !s.hasProperty(HorizontalDirectionalBlock.FACING)) {
+					return null;
+				}
+				return new PortaDoConteiner.Peca(valor(s, "parte"), s.getValue(HorizontalDirectionalBlock.FACING), valor(s, "cor"));
+			}
 
-	/** A ponta da porta (fechada ou aberta) do contêiner, virada para 'porta'. */
-	private static boolean ehPorta(BlockState s, Block bloco, Direction porta) {
-		if (!s.is(bloco) || s.getValue(HorizontalDirectionalBlock.FACING) != porta) {
-			return false;
-		}
-		String parte = valor(s, "parte");
-		return "porta".equals(parte) || "aberta".equals(parte);
+			@Override
+			public boolean ar(BlockPos p) {
+				return level.getBlockState(p).isAir();
+			}
+		};
+		PortaDoConteiner.Porta achada = PortaDoConteiner.achar(leitor, pos, porta);
+		return new Alvo(achada.canto(), forma, porta, PortaDoConteiner.posicoes(achada.canto(), porta), bloco, c, achada.inteira());
 	}
 
 	private static boolean mesmaFrente(BlockState a, BlockState b) {

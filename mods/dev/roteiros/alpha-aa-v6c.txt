@@ -1,0 +1,21 @@
+# A silenciosa no abrigo, a 3ª onda da revisão independente (a AA-V6, 21/11/2026; o pacote aa-onda3/V6.md): os GameTests do abrigo no
+# cliente (o /test runall GameTestsV4Abrigo, o nome da classe como está; o resultado no log), com os novos da silenciosa: a borda da brecha
+# de cima (o D5), a terra com a comum se enterrando (o D6), a porta de ferro que quebra por tabela (o FALTA) e, desde o conserto, o que cai
+# com o bloco dela e a porta que ela abre separada do rangido pelo tom (o D13). Roda no ramo de antes do conserto (os novos falham) e no de
+# depois (todos passam). Um mundo novo, o diretor desligado (só as criaturas dos testes).
+distancia 8
+mundo teste_alpha_aa_v6c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test runall GameTestsV4Abrigo
+esperar 16000
+comando test clearall 400
+sincronizar 200
+esperar 100

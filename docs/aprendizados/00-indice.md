@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 14/11/2026
+atualizado: 21/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **75 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **79 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -91,6 +91,10 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-recurso-de-teste-vaza-pelo-classpath]] | a saída de teste de um módulo no classpath de outro leva os recursos (o `junit-platform.properties`, o `META-INF/services`): a extensão registrada sozinha roda lá também; ela olha o pacote, e quem mede confere as regras antes de medir | FORTE | build |
 | [[o-sorteio-do-predio-e-um-so]] | as receitas de sempre tiram de um sorteio só por prédio: o conserto que tira uma peça anda os cômodos de depois; use o dado do cômodo, ou a prova do limite aceita só os de depois no mesmo ambiente | ÚTIL | jogo |
 | [[o-envelope-do-cubo-inclinado-e-maior-que-o-cubo]] | o envelope do mundo de um cubo comprido e inclinado cresce o comprimento × o seno e acha o que não encosta: confira a colisão em pedaços curtos ou no espaço do cubo | ÚTIL | jogo |
+| [[o-iris-inverte-as-passadas-do-block-entity]] | com o Iris, mesmo sem shader, os tipos de desenho de um block entity saem na ordem INVERSA (só as entidades vêm num grupo da fila dele): a camada de cima na mesma geometria some; abra o grupo da fila do Iris em volta das passadas, como ele faz com as entidades (a `OrdemDasPassadas`) | FORTE | jogo |
+| [[a-base-nova-confere-todas-as-emendas]] | ao mudar a base de uma animação (a pose de partida), confira a emenda de TODAS as ações com ela, nas duas mãos (a destra e a canhota espelhada), e não só a da ação que motivou a mudança | FORTE | jogo |
+| [[a-tela-de-acessibilidade-vem-antes-do-titulo]] | numa pasta nova, o 1.20.1 abre a tela de acessibilidade antes do título: a tela nossa sobre o título só vem depois do "Continuar" dela; no teste, a linha `onboardAccessibility:false` no `options.txt` | ÚTIL | jogo |
+| [[a-tela-cheia-cai-com-a-sessao-bloqueada]] | a medida de FPS em tela cheia falha com a sessão do Windows bloqueada (o `LockApp.exe`) ou com um 2º monitor ligado: a reserva é a janela do tamanho da tela pelo `override` do `options.txt` (~2% menos pixels), dita no resultado | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -177,6 +181,10 @@ render e a pós).
 | "uma extensão do JUnit registrada sozinha" / "o medidor mede o que não está no jogo" / "o build verde não disse nada" | [[o-recurso-de-teste-vaza-pelo-classpath]] |
 | "o conserto mudou um cômodo que não devia" / "por que o consultório de depois mudou?" | [[o-sorteio-do-predio-e-um-so]] |
 | "a conferência de colisão acha o que não encosta" / "o painel inclinado bate no que passa por cima" | [[o-envelope-do-cubo-inclinado-e-maior-que-o-cubo]] |
+| "com o Iris (ou o shader), a camada de cima sumiu" / "a ferrugem some só com o Iris" / "com o Sodium aparece, com o Iris não" / "vou desenhar o block entity em duas passadas" | [[o-iris-inverte-as-passadas-do-block-entity]] |
+| "vou mudar a pose de partida (a base) da animação" / "a ação passou a espelhar" / "o conserto de uma ação mexe nas outras?" / "a criatura dá um salto no começo ou no fim da ação" | [[a-base-nova-confere-todas-as-emendas]] |
+| "a tela da 1ª abertura não apareceu" / "o roteiro da pasta nova não viu a nossa tela" / "vou abrir uma tela nossa sobre o título" | [[a-tela-de-acessibilidade-vem-antes-do-titulo]] |
+| "o FPS saiu numa janela menor que a tela" / "o fullscreen:true não pegou" / "vou medir o FPS de madrugada, com a máquina sozinha" | [[a-tela-cheia-cai-com-a-sessao-bloqueada]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

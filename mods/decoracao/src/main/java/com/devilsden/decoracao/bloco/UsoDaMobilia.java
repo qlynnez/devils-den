@@ -37,10 +37,14 @@ import net.minecraft.world.phys.Vec3;
  * O NADA não faz nada (o PASS, o mesmo do Block do jogo: o item na mão segue o uso dele).
  */
 public final class UsoDaMobilia {
-	/** A mensagem da cama que marcou o renascer (PROPOSTA; a Q22 do dono). */
-	public static final String VAI_ACORDAR_AQUI = "Você vai acordar aqui.";
-	/** A mensagem da cama sem um bloco livre ao lado (PROPOSTA). */
-	public static final String SEM_LUGAR_LIVRE = "Não há lugar livre ao lado.";
+	/**
+	 * A CHAVE da mensagem da cama que marcou o renascer (PROPOSTA; a Q22 do dono): "Você vai acordar aqui." / "You will wake up here.". Desde
+	 * a revisão independente da Alpha (21/11/2026), nenhuma mensagem ao jogador fica fixa em português: o texto mora nos dois arquivos de
+	 * língua (o lab/gera_decoracao.py, MENSAGENS), e o ChavesDeTraducaoTest confere.
+	 */
+	public static final String VAI_ACORDAR_AQUI = "devilsden_decoracao.cama.vai_acordar_aqui";
+	/** A CHAVE da mensagem da cama sem um bloco livre ao lado (PROPOSTA): "Não há lugar livre ao lado." / "There is no free space beside it.". */
+	public static final String SEM_LUGAR_LIVRE = "devilsden_decoracao.cama.sem_lugar_livre";
 
 	private UsoDaMobilia() {
 	}
@@ -109,11 +113,11 @@ public final class UsoDaMobilia {
 		}
 		BlockPos livre = lugarParaAcordar(mundo, estado, pos, jogador.position());
 		if (livre == null) {
-			jogador.displayClientMessage(Component.literal(SEM_LUGAR_LIVRE), true);
+			jogador.displayClientMessage(Component.translatable(SEM_LUGAR_LIVRE), true);
 			return InteractionResult.CONSUME;
 		}
 		servidor.setRespawnPosition(mundo.dimension(), livre, jogador.getYRot(), true, false);
-		jogador.displayClientMessage(Component.literal(VAI_ACORDAR_AQUI), true);
+		jogador.displayClientMessage(Component.translatable(VAI_ACORDAR_AQUI), true);
 		return InteractionResult.CONSUME;
 	}
 

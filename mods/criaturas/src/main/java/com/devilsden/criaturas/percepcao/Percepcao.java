@@ -43,6 +43,11 @@ public final class Percepcao {
 	public static final double CLARO_MAX = 64.0;
 	/** Sempre vê a esta distância (com a linha de visão). */
 	public static final double SEMPRE = 3.0;
+	/**
+	 * O FARO (a V5-p2, 20/11/2026, a proposta 2 da calibração): a até 3 blocos ela o percebe MESMO através da parede (o calor do corpo, o
+	 * cheiro). Sem ele, a caixa fechada era binária: sabendo onde ele estava, rompida sempre; sem saber, nunca achada, nem a 2 blocos.
+	 */
+	public static final double FARO = 3.0;
 	/** A luz na mão conta desta emissão em diante (a tocha das almas 10, a tocha 14, a lanterna 15; a tocha de redstone 7 não). */
 	public static final int LUZ_NA_MAO_MIN = 8;
 	/** O facho: o meio cone do olhar (35°) e o alcance (8 blocos). */
@@ -112,14 +117,22 @@ public final class Percepcao {
 		return alcance(luzNosOlhos(jogador.level(), jogador), luzNaMao(jogador), jogador.isShiftKeyDown());
 	}
 
-	/** Ela vê o jogador? Dentro do alcance pela luz e com a linha de visão (a forma VISUAL), do olho dela ao olho ou ao meio do corpo dele. */
+	/**
+	 * Ela percebe o jogador? A até 3 blocos, sempre (o {@link #FARO}, mesmo através da parede); além, dentro do alcance pela luz e com a linha
+	 * de visão (a forma VISUAL), do olho dela ao olho ou ao meio do corpo dele.
+	 */
 	public static boolean ve(Entity criatura, Player jogador) {
 		if (!alvoValido(jogador) || jogador.level() != criatura.level()) {
 			return false;
 		}
 		Vec3 olho = criatura.getEyePosition();
+		double perto = olho.distanceToSqr(jogador.getEyePosition());
+		if (perto <= FARO * FARO) {
+			// o faro: tão perto, a parede não esconde
+			return true;
+		}
 		double alcance = alcance(jogador);
-		if (olho.distanceToSqr(jogador.getEyePosition()) > alcance * alcance) {
+		if (perto > alcance * alcance) {
 			return false;
 		}
 		return linhaLivre(criatura, olho, jogador.getEyePosition())
@@ -129,6 +142,23 @@ public final class Percepcao {
 	/** Nenhum bloco no caminho (a forma VISUAL: o vidro deixa ver). */
 	public static boolean linhaLivre(Entity quem, Vec3 de, Vec3 ate) {
 		return quem.level().clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, quem)).getType() == HitResult.Type.MISS;
+	}
+
+	/**
+	 * A LINHA DO GOLPE (a revisão independente, 21/11/2026): nenhum bloco com colisão do olho dela ao olho ou ao meio do corpo dele (a forma
+	 * COLLIDER: a parede, a porta fechada, o vidro e o painel de vidro contam; o vidro e o painel têm a forma VISUAL vazia,
+	 * {@code AbstractGlassBlock.java:17-19}, {@code IronBarsBlock.java:63-65}). O golpe, o aviso e o bote pedem esta linha; o "ver" (o
+	 * {@link #ve}) segue pela VISUAL e pelo faro: ela vê pela janela e sente através da parede, mas não golpeia nem dá o bote através delas.
+	 */
+	public static boolean linhaDoGolpe(Entity quem, Entity alvo) {
+		Vec3 olho = quem.getEyePosition();
+		return linhaSemColisao(quem, olho, alvo.getEyePosition())
+				|| linhaSemColisao(quem, olho, alvo.position().add(0.0, alvo.getBbHeight() * 0.5, 0.0));
+	}
+
+	/** Nenhum bloco com colisão no caminho (a forma COLLIDER). */
+	public static boolean linhaSemColisao(Entity quem, Vec3 de, Vec3 ate) {
+		return quem.level().clip(new ClipContext(de, ate, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, quem)).getType() == HitResult.Type.MISS;
 	}
 
 	/** O cosseno do ângulo entre o olhar do jogador e o ponto (1: bem no meio do olhar; −1: nas costas), em 3D. */

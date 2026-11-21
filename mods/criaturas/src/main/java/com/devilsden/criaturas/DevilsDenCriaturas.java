@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
  * na R-A1; a V0 pôs o tronco: a entidade ({@code entidade/CriaturaDoVirus}), o "não morre", a noite por faixa ({@code noite/JanelaDaNoite}),
  * o diretor mínimo ({@code noite/DiretorDaNoite} e o {@code EstadoDaNoite}), o sono ({@code noite/Sono}), o tipo de dano, os contratos do
  * genoma ({@code genoma/*}) e dos ossos ({@code corpo/Ossos}) e os encaixes da V4 e da V6. As frentes V1 a V6 vêm depois, cada uma nos seus
- * arquivos (o plano da Alpha, 4.1). Como funciona: {@code docs/design/estudos/alpha-jogavel/docs-novos/21-as-criaturas.md} (até a Q8).
+ * arquivos (o plano da Alpha, 4.1). Como funciona: {@code docs/arquitetura/21-as-criaturas.md}.
  * Depende do núcleo e da Terra.
  */
 public class DevilsDenCriaturas implements ModInitializer {

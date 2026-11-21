@@ -376,7 +376,10 @@ public final class MateriaisDaMobilia {
 		return doMovel != null ? doMovel : deHoje(m);
 	}
 
-	/** A regra de hoje (a de antes da R-A2): o móvel de madeira é MADEIRA; o resto, METAL_AGUDO (o METAL do jogo). */
+	/**
+	 * A regra de ANTES da S0 (o nome é o da R-A2): o móvel de madeira é MADEIRA; o resto, METAL_AGUDO (o METAL do jogo). Só a reserva do móvel
+	 * novo que ainda não está nas tabelas acima; nenhum móvel da tabela cai aqui.
+	 */
 	public static Material deHoje(Mobilia m) {
 		return m.madeira() ? Material.MADEIRA : Material.METAL_AGUDO;
 	}

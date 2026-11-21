@@ -7,10 +7,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
+import com.devilsden.criaturas.noite.LugarDeNascer;
 import com.devilsden.criaturas.noite.MenteDaNoite;
 import com.devilsden.criaturas.noite.MenteDaNoite.Estado;
 import com.devilsden.criaturas.noite.MenteDaNoite.Olhar;
@@ -23,11 +26,15 @@ import com.devilsden.criaturas.noite.ParametrosDaNoite;
 import com.devilsden.criaturas.noite.PlanoDaNoite;
 import com.devilsden.criaturas.noite.TitulosDaNoite;
 
+import net.minecraft.world.phys.Vec3;
+
 import org.junit.jupiter.api.Test;
 
 /**
  * AS REGRAS DA MENTE, uma a uma (a V5, pacote 1, 20/11/2026; a lista da V5, V5-12, V5-14, V5-15, V5-18, V5-19, V5-25): as bordas do título, a
- * intensidade, a pista dosada, o Medo só na subida, a Escuridão só no auge e as duas da N8 que nunca chegam juntas. Sem o jogo.
+ * intensidade, a pista dosada, o Medo só na subida, a Escuridão só no auge e as duas da N8 que nunca chegam juntas. Sem o jogo. Os consertos
+ * da revisão independente (21/11/2026): a mente refeita não repete a revelação nem o ensino e soma a caçada; o vento da caçada só nas ~80% e
+ * nunca na silenciosa; o cone da tela nas decisões de tirar do mundo.
  */
 class MenteDaNoiteTest {
 	static VagaVista[] nenhuma() {
@@ -183,5 +190,249 @@ class MenteDaNoiteTest {
 		List<Pedido> s = m.passo(olhar(r + 20, v, 0F, false, false));
 		assertEquals(1, de(s, Tipo.SOLTAR).size(), "a contida não foi solta: " + s);
 		assertFalse(m.contida(Vaga.SEGUNDA));
+	}
+
+	// ---------------------------------------------------------------- os consertos da revisão independente (21/11/2026)
+
+	/**
+	 * Recarregar no meio da noite (o achado 4 de "diretor-da-noite"): a mente não é salva; a refeita retoma do estado o que já passou. Na N1,
+	 * nem a revelação (recarregada antes das 13.200) nem a caçada de ensino (recarregada depois dela) voltam, e a caçada soma.
+	 */
+	@Test
+	void aMenteRefeitaNaoRepeteARevelacaoNemOEnsino() {
+		for (int k = 0; k < 40; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7100L + k), 1, ParametrosDaNoite.NORMAL, false);
+			assertTrue(plano.ensino != null && plano.revelacao != PlanoDaNoite.SEM, "a N1 sem a revelação ou o ensino: " + plano.resumo());
+			MenteDaNoite a = new MenteDaNoite(plano, false);
+			VagaVista[] v = nenhuma();
+			int revelou = -1;
+			int fim = -1;
+			for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && fim < 0; r += 20) {
+				for (Pedido x : a.passo(olhar(r, v, 0F, false, false))) {
+					if (x.tipo() == Tipo.REVELACAO) {
+						revelou = r;
+					}
+					if (x.tipo() == Tipo.NASCER && x.papel() == Papel.ENSINO) {
+						// ela nasce e caça (a linha livre: ela o vê); o ensino acaba pelo tempo
+						v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+					}
+					if (x.tipo() == Tipo.ENTERRAR && x.papel() == Papel.ENSINO) {
+						fim = r;
+						v[0] = VagaVista.NENHUMA;
+					}
+				}
+				if (revelou == r) {
+					// recarregar logo depois da revelação (antes das 13.200): a refeita não revela de novo
+					MenteDaNoite b = new MenteDaNoite(plano, false);
+					b.retomar(a.revelacaoFeita(), a.ensinoFeito(), a.tiquesDeCacada(), a.luzNaCacada());
+					List<Pedido> p = b.passo(olhar(r + 20, nenhuma(), 0F, false, false));
+					assertTrue(de(p, Tipo.REVELACAO).isEmpty(), "a revelação de novo depois de recarregar às " + (r + 20) + "; " + plano.resumo());
+				}
+			}
+			assertTrue(revelou > 0, "a revelação não veio; " + plano.resumo());
+			assertTrue(fim > 0, "o ensino não acabou; " + plano.resumo());
+			assertTrue(a.revelacaoFeita() && a.ensinoFeito(), "a mente não diz o que já passou");
+			assertTrue(a.tiquesDeCacada() > 0, "o ensino não contou como caçada");
+			// recarregar depois do ensino: nem o aviso dele nem o nascer voltam até o amanhecer
+			MenteDaNoite b = new MenteDaNoite(plano, false);
+			b.retomar(a.revelacaoFeita(), a.ensinoFeito(), a.tiquesDeCacada(), a.luzNaCacada());
+			assertEquals(a.tiquesDeCacada(), b.tiquesDeCacada(), "a caçada de antes de recarregar se perdeu");
+			for (int r = fim + 20; r <= JanelaDaNoite.FIM; r += 20) {
+				for (Pedido x : b.passo(olhar(r, nenhuma(), 0F, false, false))) {
+					assertFalse(x.tipo() == Tipo.NASCER || x.tipo() == Tipo.REVELACAO || (x.tipo() == Tipo.SINAL && x.vaga() != null),
+							"depois de recarregar, o ensino ou a revelação de novo às " + r + ": " + x + "; " + plano.resumo());
+				}
+			}
+		}
+		// a luz na mão durante a caçada fica (o "No escuro" não se ganha depois de recarregar)
+		MenteDaNoite c = new MenteDaNoite(PlanoDaNoite.gerar(Genomas.mistura(7200L), 3, ParametrosDaNoite.NORMAL, false), false);
+		c.retomar(false, false, 400, true);
+		assertTrue(c.luzNaCacada(), "a luz na caçada de antes se perdeu");
+		assertEquals(400, c.tiquesDeCacada());
+	}
+
+	/** Um plano do degrau dado cuja 1ª caçadora tirou (ou não) o Medo do aviso. */
+	static PlanoDaNoite planoComMedo(int degrau, boolean comMedo, long sal) {
+		for (int k = 0; k < 500; k++) {
+			PlanoDaNoite p = PlanoDaNoite.gerar(Genomas.mistura(sal + k), degrau, ParametrosDaNoite.NORMAL, false);
+			if (!p.cacadas.isEmpty() && p.cacadas.get(0).comMedo() == comMedo) {
+				return p;
+			}
+		}
+		throw new IllegalStateException("nenhum plano");
+	}
+
+	/** Uma caçada inteira de um plano da N3: o aviso, o nascer e 90 s com ela a 20 blocos caçando. Os Medos pedidos, pelo porquê. */
+	static List<Pedido> umaCacada(PlanoDaNoite plano, boolean silenciosa) {
+		MenteDaNoite m = new MenteDaNoite(plano, false);
+		m.silenciosasPor(v -> silenciosa);
+		List<Pedido> medos = new ArrayList<>();
+		VagaVista[] v = nenhuma();
+		int nasceu = -1;
+		for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && (nasceu < 0 || r < nasceu + 90 * 20); r += 20) {
+			for (Pedido x : m.passo(olhar(r, v, 0F, false, false))) {
+				if (x.tipo() == Tipo.MEDO) {
+					medos.add(x);
+				}
+				if (x.tipo() == Tipo.SINAL && x.vaga() != null) {
+					assertEquals(silenciosa || !plano.cacadas.get(0).comMedo() ? 0F : ParametrosDaNoite.MEDO_AVISO, x.nivel(), 1e-6F,
+							"o nível do aviso (a silenciosa vem sem)");
+				}
+				if (x.tipo() == Tipo.NASCER) {
+					nasceu = r;
+					v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, false, silenciosa);
+				}
+			}
+		}
+		assertTrue(nasceu > 0, "a caçada não nasceu: " + plano.resumo());
+		return medos;
+	}
+
+	static int porque(List<Pedido> medos, String comeco) {
+		int n = 0;
+		for (Pedido p : medos) {
+			if (p.porque().startsWith(comeco)) {
+				n++;
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * O vento cai na caçada perto só nas ~80% que tiraram o Medo do aviso, e nunca na silenciosa, nem no aviso dela (o achado 0 do pedaço
+	 * "som": o vento virava um radar de 32 blocos em 100% das caçadas; a Q40 no padrão).
+	 */
+	@Test
+	void oVentoDaCacadaSoNasOitentaENuncaNaSilenciosa() {
+		PlanoDaNoite com = planoComMedo(3, true, 7300L);
+		PlanoDaNoite sem = planoComMedo(3, false, 7400L);
+		List<Pedido> normal = umaCacada(com, false);
+		assertTrue(porque(normal, "o aviso") >= 1, "a caçada das 80% sem o Medo do aviso: " + normal);
+		assertTrue(porque(normal, "a caçada") >= 1, "a caçada das 80% sem o vento da caçada perto: " + normal);
+		List<Pedido> dos20 = umaCacada(sem, false);
+		assertEquals(0, porque(dos20, "o aviso"), "o Medo do aviso nas 20%: " + dos20);
+		assertEquals(0, porque(dos20, "a caçada"), "o vento da caçada nas 20% (o radar): " + dos20);
+		for (PlanoDaNoite p : List.of(com, sem)) {
+			List<Pedido> silenciosa = umaCacada(p, true);
+			assertEquals(0, porque(silenciosa, "o aviso"), "o Medo do aviso na silenciosa: " + silenciosa);
+			assertEquals(0, porque(silenciosa, "a caçada"), "o vento da caçada na silenciosa: " + silenciosa);
+		}
+	}
+
+	/** Um ponto a 40 blocos, {@code graus} para o lado do olhar (o olhar para +z). */
+	static Vec3 aoLado(double graus) {
+		double a = Math.toRadians(graus);
+		return new Vec3(Math.sin(a) * 40.0, 0.0, Math.cos(a) * 40.0);
+	}
+
+	/**
+	 * O cone da tela (o achado 5 de "diretor-da-noite"): o campo de visão do jogo é vertical, e na tela 16:9 a borda fica a 60,6° no FOV 90,
+	 * a 64,7° no 100 e a 68,6° no 110; correndo no 110, o canto chega a ~76°. As decisões de tirar do mundo e o nascer fora da vista usam
+	 * 80°: o que está a 61 a 79° do olhar ainda está na tela.
+	 */
+	@Test
+	void oConeDaTelaCobreABordaDaTelaLarga() {
+		Vec3 olho = Vec3.ZERO;
+		Vec3 olhar = new Vec3(0.0, 0.0, 1.0);
+		for (double graus : new double[] { 0.0, 30.0, 59.0, 60.6, 64.7, 68.6, 75.0, 76.0, 79.0 }) {
+			assertTrue(LugarDeNascer.naTela(olho, olhar, aoLado(graus)), "a " + graus + "° do olhar, ainda na tela larga: fora do cone");
+		}
+		for (double graus : new double[] { 81.0, 90.0, 120.0, 180.0 }) {
+			assertFalse(LugarDeNascer.naTela(olho, olhar, aoLado(graus)), "a " + graus + "° do olhar, fora da tela: dentro do cone");
+		}
+		// o canto de cima (a 70° do olhar, para cima) também
+		double a = Math.toRadians(70.0);
+		assertTrue(LugarDeNascer.naTela(olho, olhar, new Vec3(0.0, Math.sin(a) * 40.0, Math.cos(a) * 40.0)), "o canto de cima");
+	}
+
+	// ---------------------------------------------------------------- a 2ª reverificação (21/11/2026, D9)
+
+	/**
+	 * O relógio que volta DENTRO da noite aberta (o /time set night no meio do aviso; a conta fica, a V5-AA-18) não estica o aviso: a mente
+	 * anda os prazos com o relógio, e a caçadora nasce no que faltava do aviso, que no todo fica nos 5 a 12 s (a V5-09). Antes, ela nascia
+	 * na hora velha: ~2 min depois do aviso, sem aviso novo.
+	 */
+	@Test
+	void oAvisoNaoEsticaComAVoltaDoRelogio() {
+		for (int k = 0; k < 30; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7500L + k), 3, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			int aviso = -1;
+			int r = ParametrosDaNoite.MENTE_DE;
+			for (; r <= JanelaDaNoite.CACADAS_FIM && aviso < 0; r += 20) {
+				for (Pedido p : m.passo(olhar(r, nenhuma(), 0F, false, false))) {
+					if (p.tipo() == Tipo.SINAL && p.vaga() != null) {
+						aviso = r;
+					}
+				}
+			}
+			assertTrue(aviso > 0, "o aviso não veio: " + plano.resumo());
+			// 2 s de aviso, e o /time set leva o relógio às 13.000
+			int salto = aviso + 40;
+			for (int t = aviso + 20; t <= salto; t += 20) {
+				assertTrue(de(m.passo(olhar(t, nenhuma(), 0F, false, false)), Tipo.NASCER).isEmpty(), "nasceu antes da volta");
+			}
+			int volta = JanelaDaNoite.CACADAS_INICIO;
+			m.relogioVoltou(salto - volta);
+			int nasceu = -1;
+			for (int t = volta + 20; t <= volta + 600 * 20 && nasceu < 0; t += 20) {
+				if (!de(m.passo(olhar(t, nenhuma(), 0F, false, false)), Tipo.NASCER).isEmpty()) {
+					nasceu = t;
+				}
+			}
+			assertTrue(nasceu > 0, "não nasceu depois da volta: " + plano.resumo());
+			int avisoReal = (salto - aviso) + (nasceu - volta);
+			assertTrue(avisoReal >= ParametrosDaNoite.AVISO_MIN && avisoReal <= ParametrosDaNoite.AVISO_MAX + 20, String.format(Locale.ROOT,
+					"o aviso durou %.1f s com a volta (a regra: 5 a 12 s); %s", avisoReal / 20.0, plano.resumo()));
+		}
+	}
+
+	/**
+	 * A volta do relógio no meio da caçada de ensino não a estica: ela acaba no que faltava dos 15 a 25 s (a V5-08). Antes, com o fim na hora
+	 * velha, ela caçava minutos.
+	 */
+	@Test
+	void oEnsinoNaoEsticaComAVoltaDoRelogio() {
+		for (int k = 0; k < 30; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7600L + k), 1, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			VagaVista[] v = nenhuma();
+			int ativa = -1;
+			int r = ParametrosDaNoite.MENTE_DE;
+			for (; r <= JanelaDaNoite.CACADAS_FIM && ativa < 0; r += 20) {
+				for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO) {
+						// ela nasce e caça com a linha livre (o ensino acaba pelo tempo)
+						v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+					}
+					if (p.tipo() == Tipo.NASCEU && p.papel() == Papel.ENSINO) {
+						ativa = r;
+					}
+				}
+			}
+			assertTrue(ativa > 0, "o ensino não nasceu: " + plano.resumo());
+			// 5 s de caçada, e o /time set leva o relógio às 13.000
+			int salto = ativa + 100;
+			for (int t = ativa + 20; t <= salto; t += 20) {
+				m.passo(olhar(t, v, 0F, false, false));
+			}
+			int volta = JanelaDaNoite.CACADAS_INICIO;
+			m.relogioVoltou(salto - volta);
+			int fim = -1;
+			for (int t = volta + 20; t <= volta + 600 * 20 && fim < 0; t += 20) {
+				for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.ENTERRAR && p.papel() == Papel.ENSINO) {
+						fim = t;
+					}
+				}
+			}
+			assertTrue(fim > 0, "o ensino não acabou depois da volta: " + plano.resumo());
+			int ensinoReal = (salto - ativa) + (fim - volta);
+			int teto = MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MAX + 20;
+			assertTrue(ensinoReal <= teto, String.format(Locale.ROOT, "o ensino durou %.1f s com a volta (o teto: sair da terra e 25 s); %s",
+					ensinoReal / 20.0, plano.resumo()));
+			assertTrue(ensinoReal >= MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MIN - 20, String.format(Locale.ROOT,
+					"o ensino durou só %.1f s com a volta (o piso: sair da terra e 15 s); %s", ensinoReal / 20.0, plano.resumo()));
+		}
 	}
 }

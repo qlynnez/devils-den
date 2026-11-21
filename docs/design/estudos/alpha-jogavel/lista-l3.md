@@ -1,6 +1,6 @@
 # A lista da L3: os blocos das Ruínas que guardam
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidatos (o id, onde nasce, as formas, guarda ou não e por quê), a tabela e a chance de cada forma que guarda, a forma aberta ou a marca no anexo, os grupos de vários blocos (a porta do contêiner, a banca de jornal, a caçamba de entulho, o guichê), o cuidado contra o abuso (o bloco posto pelo jogador) e o que os testes conferem
 
 > O que está aqui é **PROPOSTA do agente** (as decisões de cada forma, as chances, os grupos), salvo as palavras do dono:
@@ -22,7 +22,10 @@ cobre: a 1ª tarefa da frente L3 (as Ruínas guardam): a tabela dos 23 candidato
 - **Contra o abuso:** o lugar onde o JOGADOR põe um bloco vasculhável nasce marcado como já revirado. Sem isso, quebrar a caixa aberta e
   pô-la de novo (o item põe a forma 0, a fechada) daria o loot outra vez. A marca é a central do `Vasculhar` (a L0, desde o `86a3e79f`: o
   gancho de colocação para a tag inteira dos vasculháveis, de todos os mods; a ressalva da L3 de 20/11/2026, a decisão (b) do integrador).
-  Só o que a geração pôs guarda.
+  Nos grupos (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a chave do grupo cai fora do lugar posto: o
+  `revirar` confere o grupo inteiro (se qualquer bloco dele tem a marca, "já revirado") e, ao vasculhar, marca o grupo inteiro (a revisão
+  independente de 21/11/2026, o achado confirmado pelo cético; o `GameTestsL3` pelo caminho do item na banca, na caçamba e no guichê; a
+  porta do contêiner, pelo `setBlock` e o `revirar` direto). Só o que a geração pôs guarda.
 - **Não vasculha:** o espectador; quem agacha com item na mão (como o jogo faz com o `use`); a mão de trás.
 - **O som** (provisório, até a S0): o som de bater do próprio bloco (o material dele) no lugar vasculhado. O contrato é da S0.
 - **As digitais:** nenhuma geração muda (o clique só existe no jogo; as formas abertas já estão desenhadas).
@@ -67,9 +70,16 @@ ROUPA.
 
 ## 3. Os grupos de vários blocos
 
-- **A porta do contêiner (2 × 2):** a porta é a ponta do contêiner (2 de largura e 2 de altura; as partes em `Conteiner.java:34`). O par de cima e de
-  baixo sai da coluna (os blocos de contêiner abaixo, de 2 em 2, desde o chão da pilha); o par do lado, da fileira das portas da mesma face
-  (2 em 2 desde a beira). O bloco-chave é o de baixo à esquerda; clicar em qualquer um dos 4 (pela face da porta) solta uma vez e abre os 4.
+- **A porta do contêiner (2 × 2):** a porta é a ponta do contêiner (2 de largura e 2 de altura; as partes em `Conteiner.java:34`). O
+  bloco-chave é o de baixo à esquerda; clicar em qualquer um dos 4 (pela face da porta) solta uma vez e abre os 4. ⚑ 21/11/2026, a regra
+  (a decisão do integrador e a 3ª onda da revisão): a porta sai da GEOMETRIA de verdade do contêiner (o `PortaDoConteiner`), pelas âncoras
+  no CORPO logo atrás dela, que o jogador não quebra ao quebrar a porta: a altura pela pilha desde o chão (a coluna do corpo, descendo
+  pelos contêineres e pelo ar, de 2 em 2) e o lado pela fileira de contêineres no plano do corpo (em par, de 2 de largura). O quadrado das
+  âncoras é a porta, e ela só sorteia INTEIRA: os 4 blocos a porta FECHADA, virada para o mesmo lado e da mesma cor. Qualquer outra coisa é
+  "já revirado": a porta quebrada ou aberta, e a conta ambígua (sem o corpo atrás, sem o chão, a fileira do corpo ímpar). Assim a porta
+  inteira e fechada sorteia uma vez em todo caso (a pilha com o de baixo aberto e os blocos de baixo quebrados, o D24; as duas colunas de
+  baixo quebradas e os lado a lado, o D16), a quebrada nunca, e nunca um quadrado atravessado (meia porta de um contêiner e meia do
+  vizinho da mesma cor, com a coluna do vizinho quebrada).
 - **A banca de jornal (3 × 2 por 2 de alto):** as partes 0 a 2 na frente, da esquerda (o anti-horário da FACING) para a direita, e 3 a 5
   atrás (`Sinalizacao.java:1599-1601`); o bloco-chave é a parte 1 de baixo; o loot sai pela frente.
 - **A caçamba de entulho (3 × 2):** as partes como a banca (`PontosDeColeta.java:121-147`); o bloco-chave é a parte 1; o loot sai por cima.

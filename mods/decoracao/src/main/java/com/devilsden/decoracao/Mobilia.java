@@ -401,7 +401,7 @@ public enum Mobilia {
 
 	/**
 	 * Os de madeira (e os de pano e de papel): o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere), a dureza e a cor do mapa;
-	 * desde a R-A2 da Alpha (19/11/2026), o som sai do MateriaisDaMobilia, que parte daqui (a madeira é MADEIRA; o resto, METAL_AGUDO).
+	 * o som sai do MateriaisDaMobilia (a tabela que a S0 gerou, móvel a móvel); daqui sai só a reserva dele, o deHoje do móvel fora da tabela.
 	 */
 	private static final Set<Mobilia> DE_MADEIRA = Set.of(MESA_DE_ESCRITORIO, MESA_DE_BAIA, PAPELADA, BALCAO,
 			BALCAO_COM_CAIXA, BANQUINHO, BANCA_DE_CAIXOTES,

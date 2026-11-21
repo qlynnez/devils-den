@@ -33,10 +33,31 @@ public final class FontesDeCalor {
 	private BlockPos centroDela;
 	@Nullable
 	private BlockPos centroDoAlvo;
+	/** A medida (a revisão independente, 21/11/2026): quantas varreduras, e o tempo delas. */
+	private int varreduras;
+	private long nanosDeVarrer;
+	private int varredurasDoDestino;
+	/** Os destinos varridos desde a última varredura (os cubos deles estão na lista até ela se refazer). */
+	private final List<BlockPos> destinosVarridos = new ArrayList<>();
 
 	/** As fogueiras acesas da última varredura (não mexa na lista). */
 	public List<BlockPos> fogueiras() {
 		return this.fogueiras;
+	}
+
+	/** Quantas vezes a lista se refez (o GameTest {@code asFontesSeRefazemACada10Tiques} e o {@code [medida]}). */
+	public int varreduras() {
+		return this.varreduras;
+	}
+
+	/** Quantas vezes a lista ganhou as fogueiras do cubo do destino de uma busca longe dela e do alvo (o {@code [medida]}). */
+	public int varredurasDoDestino() {
+		return this.varredurasDoDestino;
+	}
+
+	/** O tempo médio de uma varredura, em microssegundos. */
+	public double mediaMicros() {
+		return this.varreduras == 0 ? 0.0 : this.nanosDeVarrer / 1000.0 / this.varreduras;
 	}
 
 	/** Refaz a lista se passaram {@link #REFAZ_A_CADA} tiques, ou se o alvo mudou de lugar mais de 4 blocos. */
@@ -51,14 +72,47 @@ public final class FontesDeCalor {
 
 	/** Refaz a lista agora. */
 	public void refazer(ServerLevel level, BlockPos dela, @Nullable BlockPos alvo) {
+		long t0 = System.nanoTime();
 		this.feitaEm = level.getGameTime();
 		this.centroDela = dela.immutable();
 		this.centroDoAlvo = alvo == null ? null : alvo.immutable();
 		this.fogueiras.clear();
+		this.destinosVarridos.clear();
 		varrer(level, dela, this.fogueiras);
 		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
 			varrer(level, alvo, this.fogueiras);
 		}
+		this.varreduras++;
+		this.nanosDeVarrer += System.nanoTime() - t0;
+	}
+
+	/**
+	 * O DESTINO de uma busca longe dela e do alvo (a pista da PROCURA, o recuo, o rondar; a 2ª onda da revisão independente, 21/11/2026, a
+	 * regressão do centro único): a lista ganha também as fogueiras acesas do cubo do destino, sem mudar o centro nem o relógio (a lista se
+	 * refaz pelo tempo, como antes, e os cubos dos destinos saem com ela; a busca seguinte os pede de novo). Nada a fazer se o cubo dela, o do
+	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio (a fogueira que fecha o caminho perto dele).
+	 */
+	public void incluirDestino(ServerLevel level, @Nullable BlockPos destino) {
+		if (destino == null || cobre(this.centroDela, destino) || cobre(this.centroDoAlvo, destino)) {
+			return;
+		}
+		for (BlockPos d : this.destinosVarridos) {
+			if (cobre(d, destino)) {
+				return;
+			}
+		}
+		varrer(level, destino, this.fogueiras);
+		this.destinosVarridos.add(destino.immutable());
+		this.varredurasDoDestino++;
+	}
+
+	/** O cubo de {@code centro} cobre as fogueiras que fecham o caminho perto de {@code p} (a ≤ o maior raio dele)? */
+	static boolean cobre(@Nullable BlockPos centro, BlockPos p) {
+		if (centro == null) {
+			return false;
+		}
+		int d = Math.max(Math.abs(p.getX() - centro.getX()), Math.max(Math.abs(p.getY() - centro.getY()), Math.abs(p.getZ() - centro.getZ())));
+		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX;
 	}
 
 	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */

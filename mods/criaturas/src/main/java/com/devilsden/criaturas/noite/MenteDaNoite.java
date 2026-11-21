@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Predicate;
 
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
@@ -30,9 +31,13 @@ import org.jetbrains.annotations.Nullable;
  * <b>A intensidade dosa a pista</b>: a que procura recebe a região (a 12 a 24 blocos do jogador, mais longe na intensidade alta) depois de um
  * intervalo maior na intensidade alta;</li>
  * <li>a espreitadora (N5+); as duas da N8 nunca a &lt; 24 do jogador juntas (a contida); o teto do grupo;</li>
- * <li>a intensidade (0 a 100), o {@code Medo} (só a subida; a queda é do cliente) e os pulsos de Escuridão só no auge;</li>
- * <li><b>a graça</b> ({@link #pego}): o jogador morreu de noite: todas as dele se enterram; daí até o amanhecer, só sinais.</li>
+ * <li>a intensidade (0 a 100), o {@code Medo} (só a subida; a queda é do cliente) e os pulsos de Escuridão só no auge. O vento da caçada
+ * perto só nas ~80% que tiraram o Medo do aviso, e nunca na silenciosa (nem o do aviso: o diretor diz qual vaga é a silenciosa ANTES do
+ * aviso, pela escolha da semente; a revisão independente, 21/11/2026);</li>
+ * <li><b>a graça</b> ({@link #pego}): ela pegou o jogador (a morte por ela, ou fugindo dela): todas as dele se enterram; daí até o
+ * amanhecer, só sinais.</li>
  * </ul>
+ * Depois de recarregar o mundo, a mente refeita retoma o que já passou ({@link #retomar}: a revelação e o ensino feitos, a caçada sem luz).
  * O evento cuja hora passou há mais de {@link ParametrosDaNoite#ATRASO_MAXIMO} (o salto do relógio, a entrada tardia) não dispara: nada
  * em rajada. A caçada atrasada, sim (é o centro da noite): começa com o aviso curto.
  */
@@ -75,9 +80,17 @@ public final class MenteDaNoite {
 		}
 	}
 
-	/** O que o diretor vê de uma vaga: viva no mundo, a fase, a distância ao jogador, vista por ele, com o alvo nele, a linha livre entre os dois. */
-	public record VagaVista(boolean viva, Fase fase, double distancia, boolean vista, boolean comAlvoNele, boolean linhaLivre) {
-		public static final VagaVista NENHUMA = new VagaVista(false, Fase.ESPREITA, Double.MAX_VALUE, false, false, false);
+	/**
+	 * O que o diretor vê de uma vaga: viva no mundo, a fase, a distância ao jogador, vista por ele, com o alvo nele, a linha livre entre os
+	 * dois e se é a silenciosa (o {@code CriaturaDoVirus.silenciosa()}: nunca o vento da caçada).
+	 */
+	public record VagaVista(boolean viva, Fase fase, double distancia, boolean vista, boolean comAlvoNele, boolean linhaLivre, boolean silenciosa) {
+		public static final VagaVista NENHUMA = new VagaVista(false, Fase.ESPREITA, Double.MAX_VALUE, false, false, false, false);
+
+		/** A que não é a silenciosa. */
+		public VagaVista(boolean viva, Fase fase, double distancia, boolean vista, boolean comAlvoNele, boolean linhaLivre) {
+			this(viva, fase, distancia, vista, comAlvoNele, linhaLivre, false);
+		}
 	}
 
 	/**
@@ -101,9 +114,9 @@ public final class MenteDaNoite {
 
 	/** As contas da noite (o {@code /dd criatura diretor}, o registro e as 1.000 noites). */
 	public static final class Contagem {
-		public int chamados, pressagios, sinais, falsos, sinaisPulados, reavisos, avisos, avisosComMedo, revelacoes, revelacoesPuladas, vultos,
-				vultosPulados, pedidosDeNascer, nascimentos, nascerForaDaJanela, contatos, sumicos, pistas, contidas, enterros, enterrosDeCacadora,
-				ensinos, medos, escuridoes, quedas, quedasPuladas, gracas, adiadasPeloGrupo;
+		public int chamados, pressagios, sinais, falsos, sinaisPulados, reavisos, avisos, avisosComMedo, avisosDaSilenciosa, revelacoes,
+				revelacoesPuladas, vultos, vultosPulados, pedidosDeNascer, nascimentos, nascerForaDaJanela, contatos, sumicos, pistas, contidas,
+				enterros, enterrosDeCacadora, ensinos, medos, medosDaCacada, escuridoes, quedas, quedasPuladas, gracas, adiadasPeloGrupo;
 	}
 
 	static final long SAL_MENTE = 0xA1FA_0502L;
@@ -120,6 +133,12 @@ public final class MenteDaNoite {
 	private final boolean[] contato = new boolean[this.n];
 	private final boolean[] medoDoAviso = new boolean[this.n];
 	private final int[] medoAvisoAte = new int[this.n];
+	/** A vaga tirou o vento da caçada (as ~80% do Medo do aviso, sorteadas no plano; não a silenciosa): fica até o amanhecer, na volta também. */
+	private final boolean[] medoDaCacada = new boolean[this.n];
+	/** A criatura da vaga é a silenciosa (o diretor diz antes do aviso, pela semente escolhida; ou a vista diz). */
+	private final boolean[] silenciosa = new boolean[this.n];
+	/** Qual vaga terá a silenciosa nesta noite (o diretor escolhe a semente da vaga ao pedir o aviso); sem o diretor, nenhuma. */
+	private Predicate<Vaga> qualSilenciosa = v -> false;
 	private final boolean[] contida = new boolean[this.n];
 	private final boolean[] adiada = new boolean[this.n];
 	private VagaVista[] vistas;
@@ -172,6 +191,23 @@ public final class MenteDaNoite {
 				this.estado[i] = Estado.ENCERRADA;
 			}
 		}
+	}
+
+	/**
+	 * A mente refeita no meio da noite (o mundo recarregado, o servidor reiniciado: a mente não é salva) retoma o que já passou, do
+	 * {@code EstadoDaNoite}: a revelação e o ensino feitos não se repetem, e a caçada (os tiques e a luz na mão) soma ao que já havia (a
+	 * conquista "No escuro"). A revisão independente, 21/11/2026.
+	 */
+	public void retomar(boolean revelacaoFeita, boolean ensinoFeito, int tiquesDeCacada, boolean luzNaCacada) {
+		this.revelacaoFeita |= revelacaoFeita;
+		this.ensinoFeito |= ensinoFeito;
+		this.tiquesDeCacada = Math.max(this.tiquesDeCacada, tiquesDeCacada);
+		this.luzNaCacada |= luzNaCacada;
+	}
+
+	/** O diretor diz qual vaga terá a silenciosa nesta noite (ele escolhe a semente da vaga ao pedir o aviso). */
+	public void silenciosasPor(Predicate<Vaga> qual) {
+		this.qualSilenciosa = qual != null ? qual : v -> false;
 	}
 
 	// ---------------------------------------------------------------- o passo
@@ -280,6 +316,7 @@ public final class MenteDaNoite {
 					if (this.medoDoAviso[i]) {
 						this.medoAvisoAte[i] = r + AVISO_SEGURA_DEPOIS;
 					}
+					this.silenciosa[i] |= vv.silenciosa();
 					this.contagem.nascimentos++;
 					out.add(new Pedido(Tipo.NASCEU, v, this.papel[i], 0F, 0, vv.distancia(), "nasceu"));
 				}
@@ -318,6 +355,14 @@ public final class MenteDaNoite {
 	}
 
 	private void iniciarAviso(int i, Papel p, int ate, boolean comMedo, int r, List<Pedido> out, String porque) {
+		// a silenciosa vem sem o aviso (o plano 2.3; a Q40 no padrão): o diretor escolhe a semente da vaga agora e diz se é ela
+		boolean sil = Vaga.da(i).cacadora() && this.qualSilenciosa.test(Vaga.da(i));
+		this.silenciosa[i] = sil;
+		if (sil) {
+			comMedo = false;
+			this.contagem.avisosDaSilenciosa++;
+		}
+		this.medoDaCacada[i] = comMedo;
 		this.estado[i] = Estado.AVISO;
 		this.papel[i] = p;
 		this.ate[i] = ate;
@@ -570,10 +615,62 @@ public final class MenteDaNoite {
 		this.desde[i] = r;
 		this.contato[i] = true;
 		this.pistaEm[i] = 0;
+		this.silenciosa[i] = v.cacadora() && this.qualSilenciosa.test(v);
+		this.medoDaCacada[i] = this.medoDoPlano(i, p) && !this.silenciosa[i];
 		if (p == Papel.ENSINO) {
 			this.ensinoAte = r + (this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2);
 			this.ensinoViu = true;
 		}
+	}
+
+	/** O sorteio do plano para o Medo da vaga (o do aviso, ~80%). */
+	private boolean medoDoPlano(int i, Papel p) {
+		if (p == Papel.ENSINO) {
+			return this.plano.ensino != null && this.plano.ensino.comMedo();
+		}
+		for (Cacada c : this.plano.cacadas) {
+			if (c.vaga() == i) {
+				return c.comMedo();
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * O relógio VOLTOU {@code delta} tiques DENTRO da noite aberta (o /time set; a conta fica, a V5-AA-18): os prazos da mente andam junto
+	 * com ele, e o que faltava de cada um fica (a 2ª reverificação, 21/11/2026, D9: com os prazos na hora velha, a de aviso nascia minutos
+	 * depois do aviso, sem aviso novo, e a de ensino caçava minutos). Andam: o aviso e o nascer (o {@code ate}), a volta da ausente, a pista,
+	 * o fim do ensino, o Medo segurado, o presságio, a queda do vento, os intervalos (o último alarme falso, a última queda, as esperas da
+	 * intensidade e da Escuridão) e a hora em que cada uma ficou ativa. O plano não muda: o que já passou não se repete (os índices), e o que
+	 * ainda vem chega na hora dele.
+	 */
+	public void relogioVoltou(int delta) {
+		if (delta <= 0) {
+			return;
+		}
+		for (int i = 0; i < this.n; i++) {
+			this.ate[i] -= delta;
+			this.desde[i] -= delta;
+			if (this.pistaEm[i] != 0) {
+				this.pistaEm[i] = Math.max(1, this.pistaEm[i] - delta);
+			}
+			this.medoAvisoAte[i] = antes(this.medoAvisoAte[i], delta);
+		}
+		this.ensinoAte = antes(this.ensinoAte, delta);
+		this.ultimoFalso = antes(this.ultimoFalso, delta);
+		this.ultimaQueda = antes(this.ultimaQueda, delta);
+		this.vistaCooldown -= delta;
+		this.quaseCooldown -= delta;
+		this.escuridaoCooldown -= delta;
+		this.medoSegurarAte = antes(this.medoSegurarAte, delta);
+		this.pressagioAte = antes(this.pressagioAte, delta);
+		this.quedaAte = antes(this.quedaAte, delta);
+		this.ultimoRelogio = antes(this.ultimoRelogio, delta);
+	}
+
+	/** O prazo {@code delta} tiques antes (o "sem prazo" fica). */
+	private static int antes(int prazo, int delta) {
+		return prazo == PlanoDaNoite.SEM ? prazo : prazo - delta;
 	}
 
 	/**
@@ -699,11 +796,16 @@ public final class MenteDaNoite {
 		return false;
 	}
 
-	private boolean cacadoraPerto(double d) {
+	/**
+	 * Uma caçadora ativa a &lt; {@code d} que dá o vento da caçada: só a vaga que tirou o Medo do aviso (as ~80% do plano: o vento não vira
+	 * radar, a Q40 no padrão) e nunca a silenciosa (a revisão independente, 21/11/2026).
+	 */
+	private boolean cacadoraComVentoPerto(double d) {
 		for (Vaga v : Vaga.TODAS) {
 			int i = v.ordinal();
 			VagaVista vv = this.vistas[i];
-			if (v.cacadora() && this.estado[i] == Estado.ATIVA && vv.viva() && vv.distancia() < d) {
+			if (v.cacadora() && this.estado[i] == Estado.ATIVA && vv.viva() && vv.distancia() < d && this.medoDaCacada[i] && !this.silenciosa[i]
+					&& !vv.silenciosa()) {
 				return true;
 			}
 		}
@@ -760,18 +862,23 @@ public final class MenteDaNoite {
 			segura = this.quedaAte - r;
 			porque = "a queda do vento";
 		}
-		if (this.cacadoraPerto(INT_LONGE)) {
+		boolean daCacada = false;
+		if (this.cacadoraComVentoPerto(INT_LONGE)) {
 			float c = MEDO_CACADA_BASE + MEDO_CACADA_INTENSIDADE * this.intensidade / INTENSIDADE_MAX;
 			if (c > desejado) {
 				desejado = c;
 				segura = MEDO_CACADA_SEGURA;
 				porque = "a caçada";
+				daCacada = true;
 			}
 		}
 		if (desejado > 0F && desejado >= this.medoNoCliente(r) + MEDO_SUBIDA) {
 			this.medoEnviado = desejado;
 			this.medoSegurarAte = r + segura;
 			this.contagem.medos++;
+			if (daCacada) {
+				this.contagem.medosDaCacada++;
+			}
 			out.add(new Pedido(Tipo.MEDO, null, null, desejado, segura, 0.0, porque));
 		}
 	}
@@ -844,6 +951,11 @@ public final class MenteDaNoite {
 		return this.estado[v.ordinal()];
 	}
 
+	/** O prazo da vaga no relógio do dia (o fim do aviso, a hora de nascer de novo, a volta da ausente): o GameTest confere a volta. */
+	public int prazo(Vaga v) {
+		return this.ate[v.ordinal()];
+	}
+
 	public Papel papel(Vaga v) {
 		return this.papel[v.ordinal()];
 	}
@@ -871,6 +983,17 @@ public final class MenteDaNoite {
 
 	public boolean luzNaCacada() {
 		return this.luzNaCacada;
+	}
+
+	/** A revelação desta noite já passou (feita ou pulada): a mente refeita não a repete. */
+	public boolean revelacaoFeita() {
+		return this.revelacaoFeita;
+	}
+
+	/** O ensino desta noite já aconteceu: acabou, ou a criatura dele já nasceu (a mente refeita não o recomeça). */
+	public boolean ensinoFeito() {
+		int i = Vaga.PRINCIPAL.ordinal();
+		return this.ensinoFeito || (this.papel[i] == Papel.ENSINO && this.estado[i] == Estado.ATIVA);
 	}
 
 	public int ultimoRelogio() {

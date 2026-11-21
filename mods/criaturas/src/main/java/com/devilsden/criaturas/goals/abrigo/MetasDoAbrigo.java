@@ -1,16 +1,25 @@
 package com.devilsden.criaturas.goals.abrigo;
 
+import java.util.function.Supplier;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.mixin.AlvoDaAranhaAcessor;
+import com.devilsden.criaturas.mixin.EstadoDoCaminhoAcessor;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * O ENCAIXE DAS METAS DO ABRIGO (o contrato da V0 com a V4, pacote 2; a família V-f): o roer pela dureza (a marca do posto), as portas e o
@@ -67,20 +76,89 @@ public final class MetasDoAbrigo {
 	}
 
 	/**
-	 * A caçada tem caminho até o alvo? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
-	 * (a do jogo, com o avaliador nosso).
+	 * A caçada tem caminho até o lugar? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
+	 * (a do jogo, com o avaliador nosso) pela {@link #sondar}, que não deixa nada na navegação. O lugar é onde ela ACHA que ele está
+	 * ({@link #ondeEle}); nas flechas do alto, o do atirador (ferida, ela sente de onde veio).
 	 */
-	static boolean alcanca(CriaturaDoVirus c, LivingEntity alvo) {
+	static boolean alcanca(CriaturaDoVirus c, BlockPos lugar) {
 		if (!c.onGround() && !c.isInWaterOrBubble()) {
 			// no ar (o pulo, a queda, o sair da terra) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por engano)
 			return true;
 		}
 		Path atual = c.getNavigation().getPath();
-		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(alvo.blockPosition(), 2.5)) {
+		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(lugar, 2.5)) {
 			return true;
 		}
-		Path caminho = c.getNavigation().createPath(alvo, 0);
+		// o createPath(BlockPos) e o createPath(Entity) do chão e da aranha buscam o mesmo bloco (GroundPathNavigation.java:74-77)
+		Path caminho = sondar(c.getNavigation(), lugar, 0);
 		return caminho != null && caminho.canReach();
+	}
+
+	/**
+	 * ONDE ELA ACHA QUE ELE ESTÁ (a revisão independente, 21/11/2026; a regra da caça, lista-v4p1: "a criatura só sabe o que percebe"): na
+	 * CACA com o alvo percebido agora (a vista, o faro), o lugar dele; na CACA sem perceber (a memória), o último ponto conhecido; na PROCURA,
+	 * a pista (o som, o diretor, o último visto). O abrigo, o cavar e a saída de emergência agem sobre este ponto, nunca sobre o
+	 * {@code getTarget()}: a perda não tira o alvo (o {@code Caca.perceber} só muda a fase), e quem se trancava a até 32 blocos era achado e
+	 * roído sem vista, som nem faro. Null: sem alvo, ou ela não sabe de lugar nenhum.
+	 */
+	@Nullable
+	public static Vec3 ondeEle(CriaturaDoVirus c) {
+		LivingEntity alvo = alvo(c);
+		if (alvo == null) {
+			return null;
+		}
+		if (c.fase() == Fase.CACA) {
+			return c.caca().alvoVisto() ? alvo.position() : c.caca().ultimaPosicao();
+		}
+		return c.caca().pista();
+	}
+
+	/**
+	 * A SONDA SEM EFEITO COLATERAL (21/11/2026, depois do 11º expresso): a busca do caminho até o alvo, que devolve o caminho e deixa a
+	 * navegação como estava. O {@code createPath} do jogo muda a navegação mesmo sem andar: na da aranha, guarda o bloco do alvo como destino
+	 * ({@code WallClimberNavigation.java:18-28}), que o tick dela segue sem caminho, por cima do bote da caça (o 6º e o 11º expressos); em
+	 * todas, troca o alvo do caminho e o alcance e zera o relógio de travado ({@code PathNavigation.java:154-158}): o {@code createPath}
+	 * seguinte devolvia o caminho VELHO a quem pedia o alvo (:144), e o {@code recomputePath} de um bloco mudado perto do caminho refazia o
+	 * caminho de agora até o alvo da sonda, o lugar de verdade do jogador. A sonda guarda tudo isso antes da busca e repõe depois.
+	 */
+	@Nullable
+	public static Path sondar(PathNavigation navegacao, LivingEntity alvo) {
+		return sondar(navegacao, () -> navegacao.createPath(alvo, 0));
+	}
+
+	/**
+	 * A sonda até um bloco, com o alcance dado (o {@code createPath(BlockPos, int)} do jogo, sem deixar nada na navegação). A V5 a usa na
+	 * saída da encenação ({@code LugarDeNascer.saida}: até 10 lugares sondados antes de escolher um).
+	 */
+	@Nullable
+	public static Path sondar(PathNavigation navegacao, BlockPos alvo, int alcance) {
+		return sondar(navegacao, () -> navegacao.createPath(alvo, alcance));
+	}
+
+	@Nullable
+	private static Path sondar(PathNavigation navegacao, Supplier<Path> busca) {
+		EstadoDoCaminhoAcessor estado = (EstadoDoCaminhoAcessor) navegacao;
+		BlockPos alvoAntes = navegacao.getTargetPos();
+		int alcanceAntes = estado.devilsden$getReachRange();
+		Vec3i noAntes = estado.devilsden$getTimeoutCachedNode();
+		long relogioAntes = estado.devilsden$getTimeoutTimer();
+		double limiteAntes = estado.devilsden$getTimeoutLimit();
+		boolean travadaAntes = estado.devilsden$getIsStuck();
+		AlvoDaAranhaAcessor aranha = navegacao instanceof WallClimberNavigation w ? (AlvoDaAranhaAcessor) w : null;
+		BlockPos destinoAntes = aranha != null ? aranha.devilsden$getPathToPosition() : null;
+		try {
+			return busca.get();
+		} finally {
+			estado.devilsden$setTargetPos(alvoAntes);
+			estado.devilsden$setReachRange(alcanceAntes);
+			estado.devilsden$setTimeoutCachedNode(noAntes);
+			estado.devilsden$setTimeoutTimer(relogioAntes);
+			estado.devilsden$setTimeoutLimit(limiteAntes);
+			estado.devilsden$setIsStuck(travadaAntes);
+			if (aranha != null) {
+				aranha.devilsden$setPathToPosition(destinoAntes);
+			}
+		}
 	}
 
 	/** O alvo vivo dela (o jogador no criativo ou espectador não conta), ou null. */

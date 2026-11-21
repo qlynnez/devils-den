@@ -1,5 +1,14 @@
 package com.devilsden.criaturas.noite;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 /**
  * OS PARÂMETROS DO DIRETOR DA NOITE (a V5, pacote 1, 20/11/2026; a família V-d): todos os números do diretor num lugar só, cada um uma
  * PROPOSTA (o plano da Alpha, 2.1, a tabela "Os números PROPOSTOS"; a lista {@code lista-v5.md}). O pacote 2 (a calibração) os ajusta pelo CSV
@@ -64,6 +73,22 @@ public final class ParametrosDaNoite {
 	/** O sinal do mundo nasce a esta distância do jogador (a porta, o metal, os cacos, o móvel que cai). */
 	public static final int SINAL_PERTO = 16;
 	public static final int SINAL_LONGE = 40;
+	/**
+	 * O SUSSURRO dos sinais do mundo: o nível no ouvido do jogador (o ganho, 1 = o arquivo cheio) de cada toque, a qualquer distância, com e
+	 * sem o Sound Physics (o {@code VolumeDoDiretor.doSinal}; o integrador, 21/11/2026: antes os sinais além de ~16 a 28 blocos nem chegavam).
+	 * A calibração (21/11/2026, a medida do {@code lab/som_dos_materiais.py} da S0: o RMS da janela de 50 ms, a curva A): o pico de cada toque
+	 * no ouvido = o nível típico da cama do vento CALMO da S2 (a mediana das janelas de 50 ms dos 24 {@code cama_NN.ogg}, −28,6 dBA, no volume
+	 * 0,5 da cama ao rés do chão: −34,6 dBA). Baixo (nunca acima do vento calmo; no alto e na tempestade, a cama sobe até +6 dB e o cobre), mas
+	 * fora do que se perde nele (a relação 0 dB; dentro de casa, a gêmea do vento é ~6 dB mais baixa, e a queda do vento da caçada o abre mais
+	 * 6 a 12 dB). Os picos dos arquivos do jogo no volume 1 e no tom do meio do toque: a porta −23,2 dBA, a de ferro −19,9, os cacos −15,7, a
+	 * bigorna −7,3 e a madeira que quebra −33,7. A voz longe da V6 fica abaixo do vento (−43,2 dBFS a 30 blocos, medida com o vento calado) e
+	 * só aparece na queda dele; o sinal do mundo, que o pedido V5 (item 6) quer OUVIDO, fica no vento.
+	 */
+	public static final float SUSSURRO_PORTA = 0.268F;
+	public static final float SUSSURRO_PORTA_DE_FERRO = 0.185F;
+	public static final float SUSSURRO_CACOS = 0.114F;
+	public static final float SUSSURRO_METAL = 0.043F;
+	public static final float SUSSURRO_MOVEL = 0.897F;
 
 	// ---------------------------------------------------------------- os vultos
 	public static final int VULTO_PERTO = 24;
@@ -84,6 +109,21 @@ public final class ParametrosDaNoite {
 	public static final double SAIDA_VELOCIDADE = 0.6;
 	/** A busca do lugar da encenação: até tantos tiques. */
 	public static final int ENCENAR_BUSCA = 3 * SEGUNDO;
+	/**
+	 * O cone da TELA para tirar do mundo (o vulto que sai andando, o fim da saída, o encerrar) e para o nascer fora da vista da caçada: 80°
+	 * para cada lado do olhar (a revisão independente, 21/11/2026: o FOV do Minecraft é vertical; a borda da tela 16:9 fica a 60,6° no FOV
+	 * 90, a 68,6° no 110, e o canto, correndo no 110, a ~76°; o 21:9 no 110, a ~75°). O "viu" da memória da V2 segue com os 60° da
+	 * {@code Visao}.
+	 */
+	public static final double CONE_DA_TELA_GRAUS = 80.0;
+	public static final double COS_DO_CONE_DA_TELA = Math.cos(Math.toRadians(CONE_DA_TELA_GRAUS));
+	/**
+	 * A encenação NUNCA na luz nem no fogo (o padrão em vigor do plano 1.2, as Q12 e Q19, até o dono responder: "a luz de bloco ≥ 8 impede o
+	 * nascer ali"; a fogueira acesa afasta num raio de 4 a 6, o {@code CustosDoCaminho.RAIO_MAX}; o fogo do chão a ≤ 4): a revisão
+	 * independente, 21/11/2026. A "silhueta contra o fogo" só com o sim do dono.
+	 */
+	public static final int LUZ_QUE_IMPEDE_A_ENCENACAO = 8;
+	public static final int FOGO_DO_CHAO_PERTO = 4;
 
 	// ---------------------------------------------------------------- a caçada
 	/** O lugar de nascer: a 24 a 64 blocos, fora da vista; nunca a menos de 16 (a regra), e a ≥ 24 do ponto de nascer do mundo. */
@@ -164,7 +204,14 @@ public final class ParametrosDaNoite {
 	public static final int QUEDAS_ENTRE = 180 * SEGUNDO;
 	public static final float MEDO_CACADA_BASE = 0.4F;
 	public static final float MEDO_CACADA_INTENSIDADE = 0.6F;
-	public static final int MEDO_CACADA_SEGURA = 2 * SEGUNDO;
+	/**
+	 * O Medo da caçada a &lt; 32 segura isto no cliente (a V5, pacote 2, a revisão pedida pelo pacote 1): com 2 s, a meia-vida de 5 s do cliente
+	 * o deixava cair 0,05 em ~0,5 s depois do segurar, e a mente (1 passo por segundo) mandava de novo: ~1 envio a cada 3 s, o vento subindo e
+	 * descendo em degraus de 0,05. Com 8 s, a conta dá 1 envio a cada ~9 s com a caçadora parada perto (e a subida da intensidade manda antes,
+	 * quando passa de 0,05); quando ela se afasta para além de 32 ou cai atordoada, o vento volta depois de 8 s mais a meia-vida: o medo fica um
+	 * pouco depois do perigo, que é o jeito do terror. A conta: o {@code MenteDaNoiteTest} e o {@code DegrausDaNoiteTest}.
+	 */
+	public static final int MEDO_CACADA_SEGURA = 8 * SEGUNDO;
 	/** Só se manda a subida de pelo menos isto; a descida é a queda do próprio cliente. */
 	public static final float MEDO_SUBIDA = 0.05F;
 
@@ -226,21 +273,108 @@ public final class ParametrosDaNoite {
 			int cacadaMin, int cacadaMax, int cacadoras, boolean espreita) {
 	}
 
+	/** O arquivo de dados dos degraus (uma linha por degrau), no jar do mod. */
+	public static final String ARQUIVO_DOS_DEGRAUS = "/devilsden_criaturas/noite/degraus.csv";
+	/** As colunas do arquivo, na ordem. */
+	public static final String COLUNAS_DOS_DEGRAUS = "n,primeira_pista_min,primeira_pista_max,vultos_min,vultos_max,chance_de_cacada,cacada_min,"
+			+ "cacada_max,cacadoras,espreita";
+
 	/**
 	 * A tabela dos degraus (o plano, 2.1, "as caçadas"): N1 a de ensino (100%) e a revelação; N2 com caçada em ~70%; da N3, uma por noite; da
-	 * N4, a noite pesada (1 em 5 a 9: 2 caçando); da N5, +1 espreitando; da N8, 2 caçando. Acima da N8, a da N8.
+	 * N4, a noite pesada (1 em 5 a 9: 2 caçando); da N5, +1 espreitando; da N8, 2 caçando. Acima da N8, a da N8. Desde o pacote 2 (a calibração,
+	 * 20/11/2026) a tabela é DADO: o arquivo {@link #ARQUIVO_DOS_DEGRAUS} (uma linha por degrau), lido uma vez ao carregar a classe. O arquivo
+	 * quebrado não sobe calado: a classe falha ao carregar com a linha e o porquê (o {@code DegrausDaNoiteTest} o confere antes do build).
 	 */
-	static final Degrau[] DEGRAUS = {
-			new Degrau(1, 60, 150, 1, 2, 0.0, 0, 0, 0, false),
-			new Degrau(2, 60, 150, 1, 3, 0.70, 240, 360, 1, false),
-			new Degrau(3, 30, 90, 1, 3, 1.0, 180, 300, 1, false),
-			new Degrau(4, 30, 90, 1, 3, 1.0, 150, 300, 1, false),
-			new Degrau(5, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(6, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(7, 30, 90, 1, 3, 1.0, 150, 300, 1, true),
-			new Degrau(8, 30, 90, 1, 3, 1.0, 150, 300, 2, true) };
+	static final Degrau[] DEGRAUS = lerDegraus();
 
 	private ParametrosDaNoite() {
+	}
+
+	/** Lê o arquivo dos degraus do jar; o erro diz a linha e o porquê. */
+	static Degrau[] lerDegraus() {
+		try (InputStream in = ParametrosDaNoite.class.getResourceAsStream(ARQUIVO_DOS_DEGRAUS)) {
+			if (in == null) {
+				throw new IllegalStateException("o arquivo dos degraus da noite não está no jar: " + ARQUIVO_DOS_DEGRAUS);
+			}
+			List<String> linhas = new ArrayList<>();
+			try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+				for (String l = r.readLine(); l != null; l = r.readLine()) {
+					linhas.add(l);
+				}
+			}
+			return degrausDe(linhas);
+		} catch (IOException e) {
+			throw new IllegalStateException("o arquivo dos degraus da noite não abriu: " + e, e);
+		}
+	}
+
+	/**
+	 * A tabela das linhas do arquivo: o {@code #} comenta, a 1ª linha de dados é o cabeçalho ({@link #COLUNAS_DOS_DEGRAUS}), depois um degrau
+	 * por linha, de 1 em diante, sem pular. Confere: o mínimo ≤ o máximo, a chance entre 0 e 1, as caçadoras de 0 ao teto, a espreita "sim" ou
+	 * "nao", a caçada antes das 22.500 (o fim das caçadas da {@link JanelaDaNoite}).
+	 */
+	public static Degrau[] degrausDe(List<String> linhas) {
+		List<Degrau> l = new ArrayList<>();
+		boolean cabecalho = false;
+		int numero = 0;
+		for (String bruta : linhas) {
+			numero++;
+			String linha = bruta.strip();
+			if (linha.isEmpty() || linha.startsWith("#")) {
+				continue;
+			}
+			if (!cabecalho) {
+				if (!linha.replace(" ", "").equals(COLUNAS_DOS_DEGRAUS)) {
+					throw new IllegalStateException("degraus.csv, linha " + numero + ": o cabeçalho devia ser " + COLUNAS_DOS_DEGRAUS);
+				}
+				cabecalho = true;
+				continue;
+			}
+			String[] c = linha.split(",");
+			if (c.length != 10) {
+				throw new IllegalStateException("degraus.csv, linha " + numero + ": 10 colunas, achou " + c.length);
+			}
+			try {
+				int n = Integer.parseInt(c[0].strip());
+				String esp = c[9].strip().toLowerCase(Locale.ROOT);
+				if (!esp.equals("sim") && !esp.equals("nao")) {
+					throw new IllegalStateException("a espreita é sim ou nao: " + c[9]);
+				}
+				Degrau d = new Degrau(n, inteiro(c[1]), inteiro(c[2]), inteiro(c[3]), inteiro(c[4]), Double.parseDouble(c[5].strip()), inteiro(c[6]),
+						inteiro(c[7]), inteiro(c[8]), esp.equals("sim"));
+				conferir(d, l.size() + 1);
+				l.add(d);
+			} catch (RuntimeException e) {
+				throw new IllegalStateException("degraus.csv, linha " + numero + ": " + e.getMessage(), e);
+			}
+		}
+		if (l.isEmpty()) {
+			throw new IllegalStateException("degraus.csv: nenhum degrau");
+		}
+		return l.toArray(new Degrau[0]);
+	}
+
+	private static int inteiro(String s) {
+		return Integer.parseInt(s.strip());
+	}
+
+	private static void conferir(Degrau d, int esperado) {
+		if (d.n() != esperado) {
+			throw new IllegalStateException("o degrau " + d.n() + " fora da ordem (esperava " + esperado + ")");
+		}
+		if (d.primeiraPistaMin() < 0 || d.primeiraPistaMin() > d.primeiraPistaMax() || d.vultosMin() < 0 || d.vultosMin() > d.vultosMax()
+				|| d.cacadaMin() < 0 || d.cacadaMin() > d.cacadaMax()) {
+			throw new IllegalStateException("um mínimo acima do máximo (ou negativo)");
+		}
+		if (d.chanceDeCacada() < 0.0 || d.chanceDeCacada() > 1.0) {
+			throw new IllegalStateException("a chance de caçada fora de 0 a 1: " + d.chanceDeCacada());
+		}
+		if (d.cacadoras() < 0 || d.cacadoras() > CACADORAS_TETO) {
+			throw new IllegalStateException("as caçadoras fora de 0 a " + CACADORAS_TETO + ": " + d.cacadoras());
+		}
+		if (JanelaDaNoite.CACADAS_INICIO + d.cacadaMax() * SEGUNDO > JanelaDaNoite.CACADAS_FIM) {
+			throw new IllegalStateException("a caçada depois do fim das caçadas: " + d.cacadaMax() + " s");
+		}
 	}
 
 	/** O degrau n (abaixo de 1, o 1; acima do último, o último). */

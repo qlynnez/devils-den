@@ -1,0 +1,206 @@
+# A V5 da Alpha jogável, pacote 2 (a calibração, 20/11/2026): O TEMPO PRESA NOS INTERIORES DENSOS, REFEITO, e a NOITE PARADA DENTRO.
+# ⚑ Por que refeito: no alpha-v5-presa (e na noite do escritório do alpha-v5-medida), o "dd decoracao ir AMBIENTE" saiu "Unknown or incomplete
+# command": o comando pede o índice (dd decoracao ir AMBIENTE INDICE [MOVEL], o IrNaDecoracao), e o jogador ficou onde estava (o tempo presa
+# dos 9 lugares mediu o mesmo campo perto do ponto de nascer; a avenida, pelo dd ir, valeu). Aqui, cada lugar com o índice 0 (o mais perto).
+# (1) O tempo presa: os 9 lugares (o mercado com as gôndolas, o escritório, o corredor do hospital, a plataforma do metrô, o shopping, a praça
+# de alimentação, o restaurante, o galpão e o depósito): a caçada forçada do diretor e o jogador de teste fugindo por 90 s, no modo imortal.
+# (2) A noite parada DENTRO: a plataforma do metrô (coberta e escura), a N3 inteira, com a graça.
+# ⚑ SÓ COM A MÁQUINA SOZINHA:
+#   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh V5-p2 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh #     <worktree> <pasta de build> alpha-v5-presa-b
+limite 60
+distancia 12
+mundo medida_alpha_v5_3 20261003
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida imortal
+comando dd criatura registrar presa_b
+sobrevivencia
+# ---------------------------------------------------------------- 1. mercado
+comando time set 30000
+esperar 40
+comando dd decoracao ir mercado 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 37100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_mercado
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 2. escritorio
+comando time set 54000
+esperar 40
+comando dd decoracao ir escritorio 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 61100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_escritorio
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 3. corredor_do_hospital
+comando time set 78000
+esperar 40
+comando dd decoracao ir corredor_do_hospital 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 85100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_corredor_do_hospital
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 4. plataforma_do_metro
+comando time set 102000
+esperar 40
+comando dd decoracao ir plataforma_do_metro 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 109100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_plataforma_do_metro
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 5. shopping
+comando time set 126000
+esperar 40
+comando dd decoracao ir shopping 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 133100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_shopping
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 6. praca_de_alimentacao
+comando time set 150000
+esperar 40
+comando dd decoracao ir praca_de_alimentacao 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 157100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_praca_de_alimentacao
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 7. restaurante
+comando time set 174000
+esperar 40
+comando dd decoracao ir restaurante 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 181100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_restaurante
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 8. galpao
+comando time set 198000
+esperar 40
+comando dd decoracao ir galpao 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 205100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_galpao
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- 9. deposito
+comando time set 222000
+esperar 40
+comando dd decoracao ir deposito 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando time set 229100
+comando dd criatura noite 3
+comando dd teste jogador fugir 32 presa_deposito
+comando dd criatura encenar caca
+esperar 900
+comando dd criatura diretor
+esperar 900
+comando dd criatura diretor
+comando dd teste jogador desligar
+# ---------------------------------------------------------------- a noite parada DENTRO: a plataforma do metrô
+comando dd criatura registrar parar
+comando time set 246000
+esperar 40
+comando dd decoracao ir plataforma_do_metro 0
+sincronizar 3000
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 252400
+comando dd criatura noite 3
+comando dd criatura registrar medida_metro_parado
+comando dd teste jogador parado 48 medida_metro_parado
+esperar 3000
+comando dd criatura diretor
+esperar 3000
+comando dd criatura diretor
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando dd criatura registrar parar
+comando dd criatura medida desligar
+sincronizar 600
+sair

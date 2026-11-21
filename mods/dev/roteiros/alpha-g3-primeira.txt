@@ -1,0 +1,52 @@
+# A G3 da Alpha (21/11/2026): A 1ª ABERTURA NUMA PASTA DE JOGO NOVA. O run/ vazio, só com o que o YOSBR copiaria (o lote da G3 copia à mão
+# o pack/config/yosbr/options.txt e o config/iris.properties, só o que falta, como o YOSBR faz: o jogo de teste não o tem). O Sodium e o Iris
+# pela chave da G0 (-Pdevilsden.render=iris). O que se prova (o log e as fotos): o preLaunch copia o DevilsDenShaders.zip; a tela "Escolha a
+# qualidade gráfica" abre sobre o título (o log diz a placa e a sugestão); até a escolha, sem shader (o ddc graficos e a foto); a escolha
+# (o Baixo, a sugestão da 680M) liga o perfil BAIXO, grava o graficos.json e põe o Desenho; o "Personalizado" depois de mexer à mão; a tela
+# de opções com o botão "Qualidade gráfica..." e a tela dos 5 degraus.
+limite 25
+# 5 s no título antes de criar o mundo: a tela da 1ª abertura abre sobre ele (o log diz a placa e a sugestão); o mundo a substitui
+esperar 100
+mundo teste_alpha_g3_primeira 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 900
+# antes da escolha: o estado (sem escolha, o shader desligado) e a vista
+comando ddc graficos
+esperar 40
+foto g3p_antes_da_escolha
+# a tela da 1ª abertura (a mesma que abriu sobre o título)
+comando ddc graficos primeira
+esperar 60
+foto g3p_tela_primeira
+# a escolha do Baixo (a sugestão desta placa): o perfil BAIXO, o graficos.json, o Desenho
+comando ddc graficos degrau baixo
+esperar 900
+comando ddc graficos
+esperar 40
+foto g3p_baixo
+# o Personalizado: a distância mexida à mão
+distancia 10
+esperar 100
+comando ddc graficos
+comando ddc graficos tela
+esperar 60
+foto g3p_tela_personalizado
+comando ddc graficos degrau baixo
+esperar 300
+comando ddc graficos tela
+esperar 60
+foto g3p_tela_baixo
+comando ddc graficos opcoes
+esperar 60
+foto g3p_tela_opcoes
+comando ddc graficos degrau minimo
+esperar 300
+comando ddc graficos
+sair

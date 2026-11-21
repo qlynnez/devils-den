@@ -1,5 +1,7 @@
 package com.devilsden.criaturas.noite;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -9,6 +11,9 @@ import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -54,9 +59,9 @@ public final class TesteDoDiretor {
 	public static CriaturaDoVirus porCacadora(ServerLevel level, ServerPlayer jogador, BlockPos lugar) {
 		EstadoDaNoite estado = EstadoDaNoite.de(level);
 		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
-		boolean posta = DiretorDaNoite.nascer(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
+		// a criatura posta, direto (a V5, pacote 2: o EstadoDaNoite.ativa só a acha depois que o chunk dela carrega)
+		return DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.CACADORA, 0,
 				new LugarDeNascer.Achado(lugar, 0, false, false, false, "o GameTest"));
-		return posta ? estado.ativa(level, jogador.getUUID(), Vaga.PRINCIPAL) : null;
 	}
 
 	/** O último título que o diretor mandou ao jogador ("comeco N" ou "fim N M"), ou null. */
@@ -70,9 +75,94 @@ public final class TesteDoDiretor {
 		DiretorDaNoite.pego(level, jogador, "o GameTest");
 	}
 
+	/**
+	 * O jogador morreu, pela fonte dada, como o {@code MorteNaNoite} trataria no mundo Devils Den (a sequência zera; de noite, a graça só se
+	 * ela o pegou). Sem matar o jogador do teste (a revisão independente, 21/11/2026).
+	 */
+	public static void morreu(ServerLevel level, ServerPlayer jogador, DamageSource fonte) {
+		MorteNaNoite.depois(level, jogador, fonte);
+	}
+
+	/** O lugar (os pés) serve à encenação, à vista do jogador (o vulto: a ≥ 24 dele)? O porquê, ou null se não serve. */
+	@Nullable
+	public static String lugarDaEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos pes) {
+		LugarDeNascer.Achado a = LugarDeNascer.avaliarEncenacao(level, jogador, pes, ParametrosDaNoite.VULTO_PERTO, false);
+		return a == null ? null : a.porque();
+	}
+
+	/**
+	 * Um sinal de verdade agora (o da mente: o som perto de uma criatura dele que soa, ou longe ao acaso), como o diretor o cumpre. Devolve o
+	 * lugar do som (o GameTest confere que nunca é o da silenciosa).
+	 */
+	public static Vec3 sinal(ServerLevel level, ServerPlayer jogador) {
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
+		long dia = JanelaDaNoite.noite(level.getDayTime());
+		MenteDaNoite mente = DiretorDaNoite.mente(level, m, estado.jogador(jogador.getUUID()), jogador, dia);
+		return DiretorDaNoite.sinal(level, estado, m, mente, jogador, MenteDaNoite.Pedido.de(MenteDaNoite.Tipo.SINAL, "o GameTest"));
+	}
+
+	/**
+	 * A escolha da semente que o diretor faria agora para a vaga (o porquê, com o contexto: "N{degrau} (a noite {n} do jogador)"): a linha
+	 * que liga a noite do calendário do jogador à escolha da V2 (a reverificação, 21/11/2026, N9).
+	 */
+	public static String escolha(ServerLevel level, ServerPlayer jogador, Vaga vaga) {
+		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogador(jogador.getUUID());
+		return DiretorDaNoite.escolher(level, ej, jogador, vaga, JanelaDaNoite.noite(level.getDayTime())).porque();
+	}
+
+	/** O estado da vaga na mente do jogador ("LIVRE", "AVISO", "NASCENDO", "ATIVA"...), ou null sem a mente. */
+	@Nullable
+	public static String estadoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.estado(vaga).name();
+	}
+
+	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
+	@Nullable
+	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.prazo(vaga);
+	}
+
+	/** O sinal que o bloco daria (o nome do toque: "os cacos", "o metal"...), ou null se ele não soa. */
+	@Nullable
+	public static String toque(BlockState estado) {
+		SinaisDaNoite.Toque t = SinaisDaNoite.toque(estado);
+		return t == null ? null : t.nome();
+	}
+
 	/** Esquece o jogador do teste (o estado e a mente). */
 	public static void esquecer(ServerLevel level, UUID jogador) {
 		EstadoDaNoite.de(level).jogadores().remove(jogador);
 		DiretorDaNoite.mundo(level).mentes.remove(jogador);
+	}
+
+	/**
+	 * As criaturas do jogador no mundo, as das vagas e as encenadas (a V5, pacote 2: o GameTest da calibração as tira no fim de cada caçada do
+	 * jogador sintético).
+	 */
+	public static List<CriaturaDoVirus> criaturasDe(ServerLevel level, UUID jogador) {
+		List<CriaturaDoVirus> l = new ArrayList<>();
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		for (Vaga v : Vaga.values()) {
+			CriaturaDoVirus c = estado.ativa(level, jogador, v);
+			if (c != null) {
+				l.add(c);
+			}
+		}
+		for (Encenacao e : DiretorDaNoite.mundo(level).encenacoes) {
+			if (e.jogador.equals(jogador) && !e.criatura.isRemoved()) {
+				l.add(e.criatura);
+			}
+		}
+		return l;
+	}
+
+	/** O resumo do plano da noite do jogador (null: sem a mente). */
+	@Nullable
+	public static String plano(ServerLevel level, UUID jogador) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.plano.resumo();
 	}
 }

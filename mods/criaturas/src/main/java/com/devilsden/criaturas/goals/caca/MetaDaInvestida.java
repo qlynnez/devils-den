@@ -23,14 +23,18 @@ import net.minecraft.world.phys.Vec3;
  * a {@code lista-v4p1.md}, M-01, M-05 a M-10). Roda na fase CACA, com um alvo vivo. Os passos:
  * <ul>
  * <li><b>APROXIMAR:</b> vendo, segue o jogador na velocidade da caça (freada na luz); sem ver, vai ao último ponto conhecido e procura em
- * volta. De 3 a 7 blocos, com a linha livre e fora do facho: o AVISO. Encostada: o golpe, 1 a cada 20 a 30 tiques.</li>
+ * volta. De 3 a 7 blocos, com a linha do golpe (a de colisão: a parede, a porta e o vidro a cortam), fora do facho e sem a fogueira acesa
+ * segurando o alvo: o AVISO. Encostada, com a linha do golpe: o golpe, 1 a cada 20 a 30 tiques; sem ela (colada na parede), segue o caminho.</li>
  * <li><b>O FACHO:</b> a luz na mão afasta só no cone de ±35° do olhar e a ≤ 8 blocos: RECUAR (20 a 40 tiques, a marca RECUANDO, o evento
  * 104), depois o FLANQUEAR. Quem a encara com a luz a ≤ 12 blocos é flanqueado sem ela entrar no facho.</li>
  * <li><b>FLANQUEAR:</b> circula a 4 a 6 blocos dele, sempre fora do cone, para as costas (≥ 100° do olhar); nas costas, o AVISO.</li>
  * <li><b>AVISO</b> (12 a 20 tiques: 0,6 a 1,0 s): parada, de frente, o evento 102 (o giro); então o BOTE (o evento 100): a 7,0 a 7,5
  * blocos/s em linha reta por 20 a 30 tiques ou até encostar; o golpe do bote desarma o escudo ({@code canDisableShield}). A corredora dá
  * dois botes seguidos. Depois, RECOBRAR (10 a 20 tiques).</li>
- * <li><b>A PRESENÇA</b> estourada (20 a 40 s à vista a menos de 12 blocos): o aviso e o bote mesmo no facho.</li>
+ * <li><b>A PRESENÇA</b> estourada (20 a 40 s à vista a menos de 12 blocos): o aviso e o bote mesmo no facho, nunca com a fogueira.</li>
+ * <li><b>A FOGUEIRA ACESA</b> (a revisão independente, 21/11/2026): com o alvo no raio dela (4 a 6 blocos, o mesmo do caminho) ou com a reta
+ * até ele passando pelo raio, nada de aviso nem de bote: ela espera na borda; o bote para no tique em que o próximo passo entraria no
+ * raio; o flanco escolhe pontos fora dele; de dentro do raio, nenhum golpe.</li>
  * <li><b>Os temperamentos:</b> a que espreita, vista a mais de 6 blocos, recua para fora da vista e flanqueia; a paciente, vista, fica a 10
  * a 14 blocos e só chega quando ele não a vê (ou a presença estoura).</li>
  * </ul>
@@ -44,6 +48,11 @@ public final class MetaDaInvestida extends Goal {
 
 	public static final double BOTE_DE = 3.0;
 	public static final double BOTE_ATE = 7.0;
+	/**
+	 * Contra quem FOGE (a calibração da V5-p2, 20/11/2026): o aviso ANDANDO (ela segue na velocidade da caça; o giro, o evento 102, avisa do
+	 * mesmo jeito) a até 5 blocos, e nenhum recobrar parado depois do bote. O aviso parado e o recobrar, só contra quem não foge.
+	 */
+	public static final double BOTE_EM_QUEM_FOGE = 5.0;
 	public static final int AVISO_MIN = 12;
 	public static final int AVISO_MAX = 20;
 	public static final int BOTE_MIN = 20;
@@ -81,6 +90,8 @@ public final class MetaDaInvestida extends Goal {
 	private int botesSeguidos;
 	private long trocaDePonto;
 	private boolean forcado;
+	/** O aviso de agora é andando (o alvo foge). */
+	private boolean avisoAndando;
 	/** O lado do flanco escolhido (+1, −1; 0 antes do 1º). */
 	private double lado;
 
@@ -159,19 +170,40 @@ public final class MetaDaInvestida extends Goal {
 			}
 			case FLANQUEAR -> this.flanquear(alvo, jogador, dist, caca, r, t);
 			case AVISO -> {
-				this.c.caca().pararANavegacao();
+				if (this.avisoAndando) {
+					// quem foge: o aviso andando, atrás dele, na velocidade da caça
+					if (t >= this.trocaDePonto) {
+						this.c.getNavigation().moveTo(alvo, caca.modificadorDaCaca());
+						this.trocaDePonto = t + 4;
+					}
+				} else {
+					this.c.caca().pararANavegacao();
+				}
 				if (t >= this.ate) {
 					this.comecarBote(caca, r);
 				}
 			}
 			case BOTE -> {
+				if (!this.avisoAndando) {
+					// o bote em linha reta, sem nada da navegação por baixo, A CADA TIQUE: a sonda do abrigo (o MetasDoAbrigo.alcanca, o
+					// createPath do RoerOAbrigo.canUse a cada 20 tiques) guarda na navegação da aranha o bloco do alvo, e o tick da navegação,
+					// que roda depois das metas, reapontava o controle de movimento para o canto dele na velocidade DELA: a da caça, ou 0 na
+					// navegação que nunca andou (o aviso logo à vista), e o bote parava no lugar (o 11º expresso, 20/11/2026)
+					caca.pararANavegacao();
+				}
+				if (this.entrariaNaFogueira(alvo, caca)) {
+					// a fogueira acesa: o bote para no tique em que o próximo passo entraria no raio (a revisão independente, 21/11/2026)
+					this.c.setDeltaMovement(this.c.getDeltaMovement().multiply(0.0, 1.0, 0.0));
+					this.recobrar(caca, r);
+					return;
+				}
 				this.c.getMoveControl().setWantedPosition(alvo.getX(), alvo.getY(), alvo.getZ(), caca.modificador(caca.numeros().bote()));
-				if (dist <= ALCANCE_DO_GOLPE) {
-					this.golpear(alvo, t, r, true);
+				if (dist <= ALCANCE_DO_GOLPE && this.golpear(alvo, t, r, true)) {
 					this.botesSeguidos++;
 					if (caca.jeito() == JeitoDaCaca.CORREDORA && this.botesSeguidos < 2) {
 						// a corredora: o 2º bote logo em seguida, com um aviso curto
 						caca.setEmBote(false);
+						this.avisoAndando = caca.alvoFoge();
 						this.mudar(Passo.AVISO, AVISO_MIN / 2);
 						caca.marcarAviso();
 						this.c.emitir(EventosDaCriatura.GIRO);
@@ -237,19 +269,42 @@ public final class MetaDaInvestida extends Goal {
 			}
 			return;
 		}
-		boolean linhaLivre = Percepcao.linhaLivre(this.c, this.c.getEyePosition(), alvo.getEyePosition());
-		if (dist <= ALCANCE_DO_GOLPE) {
-			this.c.caca().pararANavegacao();
+		// a linha do golpe (a de colisão: a parede, a porta, o vidro e o painel a cortam) e a fogueira que o segura (a revisão independente,
+		// 21/11/2026): sem a linha, nada de golpe nem de aviso, e ela segue o caminho em vez de parar colada na parede; com a fogueira, nada
+		// de aviso nem de bote, nem com a presença estourada (ela passa por cima do facho, não da fogueira)
+		boolean linhaDoGolpe = Percepcao.linhaDoGolpe(this.c, alvo);
+		boolean fogueira = caca.fogueiraSegura(alvo);
+		boolean foge = caca.alvoFoge();
+		if (dist <= ALCANCE_DO_GOLPE && linhaDoGolpe) {
+			if (!foge) {
+				this.c.caca().pararANavegacao();
+			}
 			this.golpear(alvo, t, r, false);
+			if (!foge) {
+				return;
+			}
+		}
+		boolean podeAvisar = linhaDoGolpe && !fogueira;
+		if (foge) {
+			// quem foge: o aviso andando, de mais perto (o bote o alcança), e a caça não para
+			if (podeAvisar && dist <= BOTE_EM_QUEM_FOGE) {
+				this.comecarAviso(r, true);
+				return;
+			}
+		} else if (podeAvisar && (this.forcado ? dist <= BOTE_ATE + 2.0 : dist >= BOTE_DE && dist <= BOTE_ATE)) {
+			this.comecarAviso(r, false);
 			return;
 		}
-		if (linhaLivre && (this.forcado ? dist <= BOTE_ATE + 2.0 : dist >= BOTE_DE && dist <= BOTE_ATE)) {
-			this.comecarAviso(r);
-			return;
-		}
-		if (this.c.getNavigation().isDone() || t >= this.trocaDePonto) {
+		// esperando (na borda do raio da fogueira, ou colada na parede sem a linha do golpe), o caminho se refaz a cada 10 tiques, não a cada
+		// tique em que o caminho parcial acaba
+		boolean esperando = fogueira || (dist <= ALCANCE_DO_GOLPE && !linhaDoGolpe);
+		if (t >= this.trocaDePonto || (!esperando && this.c.getNavigation().isDone())) {
 			this.c.getNavigation().moveTo(alvo, caca.modificadorDaCaca());
 			this.trocaDePonto = t + 10;
+		}
+		if (fogueira) {
+			// ela espera na borda: o caminho (que fecha os nós do raio) a leva até a borda e para; a aranha não segue reto para dentro dele
+			caca.apagarDestinoDaAranha();
 		}
 	}
 
@@ -263,8 +318,9 @@ public final class MetaDaInvestida extends Goal {
 			return;
 		}
 		double angulo = Percepcao.anguloNoChao(jogador, this.c.position());
-		if (angulo >= NAS_COSTAS && dist <= BOTE_ATE + 1.0) {
-			this.comecarAviso(r);
+		if (angulo >= NAS_COSTAS && dist <= BOTE_ATE + 1.0 && Percepcao.linhaDoGolpe(this.c, alvo) && !caca.fogueiraSegura(alvo)) {
+			// nas costas: o aviso, com a linha do golpe e sem a fogueira no meio (a revisão independente, 21/11/2026)
+			this.comecarAviso(r, caca.alvoFoge());
 			return;
 		}
 		if (t >= this.ate) {
@@ -278,10 +334,19 @@ public final class MetaDaInvestida extends Goal {
 			boolean naFrente = angulo < FLANCO_LADO_DESDE;
 			double giro = Math.toRadians(jogador.getYHeadRot() + lado * (naFrente ? NAS_COSTAS : NAS_COSTAS + 15.0));
 			double raio = naFrente ? FLANCO_RAIO_DE_FORA : FLANCO_RAIO + (r.nextDouble() - 0.5) * 2.0;
-			Vec3 ponto = alvo.position().add(-Math.sin(giro) * raio, 0.0, Math.cos(giro) * raio);
+			// o flanco só escolhe pontos fora do raio de uma fogueira acesa (a revisão independente, 21/11/2026)
+			Vec3 ponto = caca.foraDoRaio(alvo.position().add(-Math.sin(giro) * raio, 0.0, Math.cos(giro) * raio));
 			this.c.getNavigation().moveTo(ponto.x, ponto.y, ponto.z, caca.modificadorDaCaca());
 			this.trocaDePonto = t + 8;
 		}
+	}
+
+	/** O próximo passo do bote (na velocidade dele, para o alvo) entraria no raio de uma fogueira acesa? Já estar dentro conta também. */
+	private boolean entrariaNaFogueira(LivingEntity alvo, Caca caca) {
+		Vec3 aqui = this.c.position();
+		Vec3 rumo = new Vec3(alvo.getX() - aqui.x, 0.0, alvo.getZ() - aqui.z);
+		Vec3 proximo = rumo.lengthSqr() < 1.0E-6 ? aqui : aqui.add(rumo.normalize().scale(caca.numeros().bote() / 20.0));
+		return caca.noRaioDaFogueira(proximo) || caca.noRaioDaFogueira(aqui);
 	}
 
 	/** De que lado do olhar dele ela está (+1 à direita do giro, −1 à esquerda); bem na frente ou atrás, o lado guardado ou um ao acaso. */
@@ -309,8 +374,11 @@ public final class MetaDaInvestida extends Goal {
 		this.fugirDe(alvo.position(), caca.modificadorDaCaca());
 	}
 
-	private void comecarAviso(RandomSource r) {
-		this.c.caca().pararANavegacao();
+	private void comecarAviso(RandomSource r, boolean andando) {
+		this.avisoAndando = andando;
+		if (!andando) {
+			this.c.caca().pararANavegacao();
+		}
 		this.mudar(Passo.AVISO, AVISO_MIN + r.nextInt(AVISO_MAX - AVISO_MIN + 1));
 		this.c.caca().marcarAviso();
 		this.c.emitir(EventosDaCriatura.GIRO);
@@ -325,6 +393,12 @@ public final class MetaDaInvestida extends Goal {
 
 	private void recobrar(Caca caca, RandomSource r) {
 		caca.setEmBote(false);
+		if (caca.alvoFoge()) {
+			// quem foge: nada de recobrar parado (ela perderia a distância que o bote ganhou)
+			this.botesSeguidos = 0;
+			this.mudar(Passo.APROXIMAR, 0);
+			return;
+		}
 		this.c.caca().pararANavegacao();
 		this.mudar(Passo.RECOBRAR, RECOBRAR_MIN + r.nextInt(RECOBRAR_MAX - RECOBRAR_MIN + 1));
 	}
@@ -337,13 +411,21 @@ public final class MetaDaInvestida extends Goal {
 		}
 	}
 
-	/** O golpe, se o intervalo deixa (o do bote não espera). */
-	private void golpear(LivingEntity alvo, long t, RandomSource r, boolean doBote) {
+	/**
+	 * O golpe, se o intervalo deixa (o do bote não espera), com a linha do golpe (nenhum bloco com colisão entre o olho dela e o dele: nada
+	 * através da parede, da porta fechada nem do vidro) e com ela fora do raio de uma fogueira acesa (a revisão independente, 21/11/2026).
+	 * Devolve se o golpe saiu.
+	 */
+	private boolean golpear(LivingEntity alvo, long t, RandomSource r, boolean doBote) {
 		if (!doBote && t < this.proximoGolpe) {
-			return;
+			return false;
+		}
+		if (!Percepcao.linhaDoGolpe(this.c, alvo) || this.c.caca().noRaioDaFogueira(this.c.position())) {
+			return false;
 		}
 		this.c.swing(InteractionHand.MAIN_HAND);
 		this.c.doHurtTarget(alvo);
 		this.proximoGolpe = t + GOLPE_MIN + r.nextInt(GOLPE_MAX - GOLPE_MIN + 1);
+		return true;
 	}
 }
