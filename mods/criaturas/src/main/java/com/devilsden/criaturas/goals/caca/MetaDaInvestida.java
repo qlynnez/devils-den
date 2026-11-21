@@ -180,6 +180,13 @@ public final class MetaDaInvestida extends Goal {
 				}
 			}
 			case BOTE -> {
+				if (!this.avisoAndando) {
+					// o bote em linha reta, sem nada da navegação por baixo, A CADA TIQUE: a sonda do abrigo (o MetasDoAbrigo.alcanca, o
+					// createPath do RoerOAbrigo.canUse a cada 20 tiques) guarda na navegação da aranha o bloco do alvo, e o tick da navegação,
+					// que roda depois das metas, reapontava o controle de movimento para o canto dele na velocidade DELA: a da caça, ou 0 na
+					// navegação que nunca andou (o aviso logo à vista), e o bote parava no lugar (o 11º expresso, 20/11/2026)
+					caca.pararANavegacao();
+				}
 				this.c.getMoveControl().setWantedPosition(alvo.getX(), alvo.getY(), alvo.getZ(), caca.modificador(caca.numeros().bote()));
 				if (dist <= ALCANCE_DO_GOLPE) {
 					this.golpear(alvo, t, r, true);

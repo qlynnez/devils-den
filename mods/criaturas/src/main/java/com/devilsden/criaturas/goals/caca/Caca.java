@@ -642,6 +642,8 @@ public final class Caca {
 	/**
 	 * Para o caminho de vez, para a caça assumir o movimento (o aviso parado, o bote direto, o recobrar): o {@code stop()} e, na navegação da
 	 * aranha (a que escala), o destino guardado, que ela seguiria empurrando o controle de movimento a cada tique ({@code AlvoDaAranhaAcessor}).
+	 * Chamado A CADA TIQUE dessas fases: qualquer {@code createPath} na navegação da aranha (a sonda do abrigo, {@code MetasDoAbrigo.alcanca})
+	 * guarda o destino de novo.
 	 */
 	public void pararANavegacao() {
 		PathNavigation navegacao = this.c.getNavigation();
