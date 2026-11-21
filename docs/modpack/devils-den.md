@@ -1,6 +1,6 @@
 ---
 title: Ficha — Devils Den (o jar único com os nossos módulos)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar), a versão, o lado, as dependências, o que ele mexe no jogo (os mixins), os conflitos conhecidos e por que está no pack
 ---
 
@@ -19,7 +19,9 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   o servidor sem o Nether, o portal que não acende, o frasco que não enche nas águas contaminada e radioativa, os spawners do
   phantom, da patrulha, do gato, do cerco e do mercador desligados. Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
   `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Nas Criaturas: o bloco posto, a
-  fogueira, o ouvido do mundo, a navegação da aranha e o rastreio da entidade.
+  fogueira, o ouvido do mundo (o `ServerLevel.gameEvent`), a navegação da aranha, o rastreio da entidade e, desde 21/11/2026, o
+  evento de nível do servidor (o `ServerLevel.levelEvent`: um `@Inject` cancelável na cabeça, a quebra calada da silenciosa, que só
+  desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual).
 - **Conflitos conhecidos:** nenhum medido. A conferir na frente dos gráficos: o Sodium e o Iris contra a neblina e o céu da
   Atmosfera (o shader desenha a névoa e o céu do jeito dele).
 - **Por que está no pack:** é o pack ([[ambientacao-e-a-base]], [[pedido-alpha-jogavel]]).

@@ -372,9 +372,10 @@ public class RoerOAbrigo extends Goal {
 	 * Tira o bloco roído (ou afunda o pilar) como o jogo tira, avisando os vizinhos: o que perde o apoio quebra por tabela (a outra metade da
 	 * porta, a escada, a placa, o botão, a alavanca; a moldura e o quadro). Da SILENCIOSA (a 3ª onda da revisão independente, 21/11/2026, o
 	 * FALTA do acréscimo da porta), na zona da {@code QuebraCalada}: o 2001 do que quebra por tabela só a menos de 8 blocos, e o pendurado sem
-	 * apoio na {@code area} cai na hora, com o som só a menos de 8. Da comum, igual ao jogo.
+	 * apoio na {@code area} cai na hora, com o som só a menos de 8 (a área nula: sem a procura, a base do pilar, que a coluna enche de novo
+	 * no mesmo tique; a 4ª onda). Da comum, igual ao jogo.
 	 */
-	private <T> T tirar(ServerLevel level, AABB area, Supplier<T> acao) {
+	private <T> T tirar(ServerLevel level, @Nullable AABB area, Supplier<T> acao) {
 		return QuebraCalada.tirar(this.c.silenciosa(), level, area, acao);
 	}
 
@@ -408,7 +409,9 @@ public class RoerOAbrigo extends Goal {
 		// o pilar: a luz presa na base sai antes, sem soltar item, e volta presa no bloco que desce para o lugar da base (o afundarColuna)
 		boolean pilar = doPilar(level, cel, ponto);
 		List<LuzPresa> daBase = pilar ? tirarSemSoltar(level, luzesPresas(level, List.of(cel))) : List.of();
-		this.tirar(level, new AABB(cel).inflate(3.0), () -> level.removeBlock(cel, false));
+		// no pilar, a base tirada sem a procura dos pendurados (a 4ª onda): a coluna desce para o lugar dela logo abaixo, no mesmo tique, e o
+		// pendurado preso na base fica preso no bloco que desceu, como no jogo; a zona do afundar confere tudo depois
+		this.tirar(level, pilar ? null : new AABB(cel).inflate(3.0), () -> level.removeBlock(cel, false));
 		MarcaDoPosto.desmarcar(level, cel);
 		if (tipo == TempoDeRoer.Tipo.VIDRO) {
 			this.estado.vidros++;
