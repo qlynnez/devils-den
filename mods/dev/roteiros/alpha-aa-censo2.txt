@@ -1,0 +1,51 @@
+# A AA-1a da Alpha jogável (21/11/2026): O CENSO NUMA SEMENTE QUE NENHUMA FRENTE USOU (20261122; as frentes mediram todas na 20261003),
+# com tudo junto (o main 71ad5ffc): a metrópole (raio 256), a vila (128), a base (160), a indústria (160) e o aeroporto (160): os baús, os
+# baús com armadilha e os barris do jogo (a meta: 0), os guardados com a tabela e sem, os veículos com a tabela, os vasculháveis; na
+# metrópole, o contar dos móveis por tipo, os veículos contra a chance da lista e as Ruínas que guardam. Depois, sem o jogo:
+# o lab/conta_loot_moveis.py no save (os 25 papel x nível e o cofre) e o leitor das estruturas e das entidades do save.
+# ⚑ A chamada: bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-dia alpha-aa-censo2
+limite 45
+distancia 12
+mundo medida_alpha_aa_5 20261122
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+comando dd loot conferir 1 aa2_conferir
+sincronizar 400
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot censo 256 aa2_metropole
+aguardar_arquivo saida/aa2_metropole/PRONTO 12000
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 4000
+esperar 200
+comando dd loot moveis contar 192 aa2_moveis_metropole
+sincronizar 2000
+comando dd loot veiculos medir 10 aa2_veiculos_metropole
+sincronizar 2000
+comando dd loot ruinas contar 160 aa2_ruinas_metropole
+sincronizar 2000
+comando dd ir_povoado vila 40 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 128 aa2_vila
+aguardar_arquivo saida/aa2_vila/PRONTO 4000
+comando dd base ir acesso 0 lado 16 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa2_base
+aguardar_arquivo saida/aa2_base/PRONTO 6000
+comando dd industria ir escritorio 0 frente 25 8
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa2_industria
+aguardar_arquivo saida/aa2_industria/PRONTO 6000
+comando dd aeroporto ir patio 0 cima 0 40
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa2_aeroporto
+aguardar_arquivo saida/aa2_aeroporto/PRONTO 6000
+sincronizar 600
+sair

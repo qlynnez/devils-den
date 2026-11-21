@@ -1,0 +1,61 @@
+# A AA-1a da Alpha jogável (21/11/2026): O CUSTO DO TIQUE com tudo junto (o main 71ad5ffc, o Sound Physics Remastered pela chave
+# -Pdevilsden.som, sem shader), a mesma receita da V5 (o fim do alpha-v5-presa, 20/11/2026: 3,45 ms sem criatura; 3,67 com 5 caçando o
+# jogador parado; 4,14 com as 5 e ele fugindo; 3,52 sem nenhuma no fim): a avenida da metrópole em (-2715,5; -4623,9), à meia-noite parada,
+# a regra criaturasDaNoite desligada (só as 5 invocadas, em 5 direções), o modo imortal (a perseguição que não acaba); o
+# "dd criatura tique 60 NOME" (o MedidorDoTique: cada tique do servidor integrado, 60 s = 1.200 tiques; uma medida nova joga fora a que
+# está em curso: por isso a espera de 1.300 tiques depois de cada uma). Depois, o meio-dia: o contar (0 vivas) e o save do sair (nada
+# no disco). Reabre o mundo do alpha-aa-noites (o mesmo nome: o rodada_em.sh não o apaga).
+# ⚑ SÓ COM A MÁQUINA SOZINHA:
+#   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noites alpha-aa-tique
+# Depois: python lab/calibra_noite.py tique <pasta de build>/run/saida
+limite 20
+distancia 12
+mundo medida_alpha_aa_2 20261003
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando gamerule criaturasDaNoite false
+comando gamerule doDaylightCycle false
+comando time set 282000
+esperar 600
+comando dd criatura medida imortal
+comando dd criatura tique 60 aa_tique_sem
+esperar 1300
+comando dd criatura invocar 900001 CACA 16
+olhar 0 ~72 ~0
+comando dd criatura invocar 900002 CACA 16
+olhar 0 ~72 ~0
+comando dd criatura invocar 900003 CACA 16
+olhar 0 ~72 ~0
+comando dd criatura invocar 900004 CACA 16
+olhar 0 ~72 ~0
+comando dd criatura invocar 900005 CACA 16
+olhar 0 ~72 ~0
+esperar 400
+comando dd criatura contar 64
+comando dd criatura tique 60 aa_tique_com5
+esperar 1300
+comando dd teste jogador fugir 48 aa_tique_fuga
+comando dd criatura tique 60 aa_tique_com5_fuga
+esperar 1300
+comando dd teste jogador desligar
+comando dd criatura contar 64
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 400
+comando dd criatura tique 60 aa_tique_sem_fim
+esperar 1300
+comando dd criatura medida estado
+comando dd criatura medida desligar
+comando gamerule criaturasDaNoite true
+comando time set 294000
+esperar 200
+comando dd criatura contar 256
+sincronizar 600
+sair
