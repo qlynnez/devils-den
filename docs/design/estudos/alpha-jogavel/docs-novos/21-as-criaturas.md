@@ -888,6 +888,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
+| a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
 | os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (20 testes: 18 com criatura, cada um num lote próprio; 2 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java` | V-f |
@@ -1016,6 +1017,24 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
   esperava a fogueira a 1 bloco do lugar de roer, e o `moveTo(x, y, z, velocidade)` do jogo usa o alcance 1 (`PathNavigation.java:163-164`):
   o caminho "chegava" no nó dela, ela não andava, e a 1 bloco a parede não fica "ao lado". O conserto: o caminho até o lugar de roer com o
   alcance 0, e o último passo pelo controle do corpo se o caminho acabou antes.
+
+### 4.12 A sonda não deixa mais nada na navegação (21/11/2026, depois do 11º expresso)
+
+A pergunta "a caçada alcança o alvo?" (o `MetasDoAbrigo.alcanca`, no `RoerOAbrigo.canUse` a cada 20 tiques, no fim do plano e nas
+trapaças) busca um caminho até ele sem andar. O `createPath` do jogo, porém, MUDA a navegação mesmo sem andar:
+- na da aranha, guarda o bloco do alvo como destino (`WallClimberNavigation.java:18-28`), e o tick dela, sem caminho, empurra o controle de
+  movimento até lá a cada tique, na velocidade dela: por cima do aviso parado (o 6º expresso) e do bote (o 11º: com a velocidade 0 de uma
+  navegação que nunca andou, o bote parou no lugar, e o escudo não caiu);
+- em todas, troca o alvo e o alcance do caminho e zera o relógio de travado (`PathNavigation.java:154-158`): o `createPath` seguinte
+  devolvia o caminho VELHO a quem pedia o alvo da sonda (:144: a caça seguia para onde ele estava), e o `recomputePath` de um bloco mudado
+  perto do caminho refazia o caminho de agora até o alvo da sonda, o lugar de verdade do jogador (a busca o acharia sem perceber).
+
+Desde 21/11/2026 a busca é a `MetasDoAbrigo.sondar`: lê antes o destino da aranha, o alvo, o alcance e o relógio de travado (o
+`EstadoDoCaminhoAcessor` e o getter do `AlvoDaAranhaAcessor`) e repõe tudo depois. **A sonda não deixa mais o destino da aranha, nem nada:
+a navegação fica como estava.** A lista das fontes de calor do avaliador, que a busca refaz em volta dela e do alvo da sonda, fica: é
+um cache que sempre cobre o lugar dela, e o tick da navegação o refaz quando o alvo do caminho de agora está a mais de 4 blocos do da sonda
+(`FontesDeCalor.atualizar`). A caça segue apagando o destino da aranha onde assume o movimento (o aviso parado, cada tique do
+bote, o recobrar: a seção 5.9), para qualquer outra busca que o deixe.
 
 ## 5. A caça (a V4, pacote 1)
 

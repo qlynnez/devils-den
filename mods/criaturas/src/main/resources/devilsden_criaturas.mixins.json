@@ -8,7 +8,8 @@
 		"FogueiraMixin",
 		"FogueiraDoBlocoMixin",
 		"OuvidoDoMundoMixin",
-		"AlvoDaAranhaAcessor"
+		"AlvoDaAranhaAcessor",
+		"EstadoDoCaminhoAcessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
