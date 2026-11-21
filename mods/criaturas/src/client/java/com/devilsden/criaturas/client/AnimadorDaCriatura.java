@@ -57,7 +57,8 @@ public final class AnimadorDaCriatura {
 	static final long SAL_BALANCO_FASE = 0xA1FA_0308L;
 	/**
 	 * A VITRINE DAS AÇÕES (a prova da V3 no jogo, o roteiro {@code alpha-v3}): a criatura SEM IA (a vitrine do {@code /dd criatura vitrine})
-	 * com o nome {@code dd_acao:<ação>} toca a ação em laço (com {@code :espelho}, a espelhada); {@code dd_acao:rastejar:<blocos/s>} e
+	 * com o nome {@code dd_acao:<ação>} toca a ação em laço do LADO da criatura, como no jogo, e {@code :espelho} INVERTE o lado (na destra, a
+	 * espelhada; na canhota, a sem espelho); {@code dd_acao:rastejar:<blocos/s>} e
 	 * {@code dd_acao:debater:<blocos/s>} andam no lugar (a esteira), {@code dd_acao:espera} e {@code dd_acao:espera_baixa} param. Fora do
 	 * comando, o jogador não tem criatura sem IA: no jogo de verdade, nada muda.
 	 */

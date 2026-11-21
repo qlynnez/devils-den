@@ -29,27 +29,29 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Os GameTests da V6 (os sons da criatura; a 2ª onda da revisão independente, 21/11/2026, o N6). A família dev-gt-v6: SÓ a V6 escreve aqui.
- * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}); o integrador põe a classe no {@code fabric-gametest} do dev.
+ * Os GameTests da V6 (os sons da criatura; a 2ª onda da revisão independente, 21/11/2026, o N6; a 3ª onda, a decisão por quem faz o som).
+ * A família dev-gt-v6: SÓ a V6 escreve aqui. Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}); o integrador põe a classe
+ * no {@code fabric-gametest} do dev.
  * <p>
  * O CAMINHO INTEIRO DO SOM DO ABRIGO DA SILENCIOSA: do contrato que o {@code RoerOAbrigo} chama ({@code SonsDoAbrigo.tocador()}: a batida e
- * o rangido da porta, o arranhar e o roer, na célula e com o estado do bloco, como ele chama) até o pacote que chega a cada jogador. As
- * criaturas são de verdade (a semente antes do {@code addFreshEntity}, o {@link GameTestsV0#criatura}), e os dois jogadores de teste estão
- * no mundo (o {@code placeNewPlayer}), a 5 e a 12 blocos da célula, com a conexão falsa que guarda o que o servidor manda a eles
- * ({@link ConexaoQueGuarda}). Se o {@code TocadorDoAbrigo.calada} voltasse a dar sempre falso (a silenciosa ouvida a 16 blocos) ou a decidir
- * pela mais perto (a comum calada junto), este teste fica vermelho. A regra pura tem o teste dela, o
- * {@code RevisaoDosSonsTest.aSilenciosaNaoCalaAComumNaMesmaPorta}.
+ * o rangido da porta, o arranhar e o roer, na célula, com o estado do bloco e QUEM faz o som, como ele chama) até o pacote que chega a cada
+ * jogador. As criaturas são de verdade (a semente antes do {@code addFreshEntity}, o {@link GameTestsV0#criatura}), e os dois jogadores de
+ * teste estão no mundo (o {@code placeNewPlayer}), a 5 e a 12 blocos da célula, com a conexão falsa que guarda o que o servidor manda a eles
+ * ({@link ConexaoQueGuarda}). Se o {@code TocadorDoAbrigo.calada} voltasse a dar sempre falso (a silenciosa ouvida a 16 blocos) ou a calar a
+ * comum ao lado dela, este teste fica vermelho.
  * <p>
- * Fora daqui (da V4, pacote 2): a porta que ela abre (o som do bloco no {@code setOpen}) e o bloco roído que quebra (o {@code levelEvent}
- * 2001) não passam pelo tocador.
+ * O resto da silenciosa no abrigo tem os GameTests dele na {@code GameTestsV4Abrigo} (desde a 3ª onda, do mesmo pacote): a porta que ela
+ * abre (o som da porta, separado do rangido pelo tom), o bloco que ela rói (o 2001), a borda da brecha de cima, a terra com a comum se
+ * enterrando, a porta de ferro e o que cai por tabela com o bloco dela.
  */
 public class GameTestsV6 implements FabricGameTest {
 	/** Os sons do abrigo que o {@code RoerOAbrigo} toca (o nome, para a mensagem). */
 	private static final String[] SONS = {"a batida da porta", "o rangido da porta", "o arranhar", "o roer"};
 
 	/**
-	 * A silenciosa e a comum na mesma porta (a silenciosa MAIS PERTO da célula, o caso do N6): os sons saem como sempre, e o jogador a 12
-	 * blocos ouve o mesmo que o de 5. Só a silenciosa: o de 5 blocos segue ouvindo o mesmo, e o de 12 não ouve nada.
+	 * A silenciosa e a comum na mesma porta (a silenciosa MAIS PERTO da célula, o caso do N6). Cada som decide por quem o faz (a 3ª onda): o
+	 * da comum sai como sempre, e o jogador a 12 blocos ouve o mesmo que o de 5; o da silenciosa, com a comum ali do lado, chega igual ao de 5
+	 * e nada ao de 12.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v6_abrigo_silenciosa", timeoutTicks = 100)
 	public void aSilenciosaNaPortaSoChegaAQuemEstaPerto(GameTestHelper ajudante) {
@@ -57,7 +59,7 @@ public class GameTestsV6 implements FabricGameTest {
 		ajudante.assertTrue(SonsDoAbrigo.tocador() != SonsDoAbrigo.PROVISORIO, "o abrigo toca o PROVISORIO: o tocador da V6 não entrou");
 		BlockPos cel = ajudante.absolutePos(new BlockPos(2, 1, 2));
 		BlockState porta = Blocks.OAK_DOOR.defaultBlockState();
-		// nenhuma criatura de antes perto da célula: o tocador olha todas as que estão a até 3 blocos
+		// nenhuma criatura de antes perto da célula (o teste é só destas duas)
 		for (CriaturaDoVirus velha : level.getEntitiesOfClass(CriaturaDoVirus.class, new AABB(cel).inflate(16.0))) {
 			velha.discard();
 		}
@@ -79,24 +81,22 @@ public class GameTestsV6 implements FabricGameTest {
 			ajudante.assertTrue(silenciosa.distanceToSqr(Vec3.atCenterOf(cel)) < comum.distanceToSqr(Vec3.atCenterOf(cel)),
 					"a silenciosa não é a mais perto da célula");
 
-			int[] juntas = new int[SONS.length];
 			for (int i = 0; i < SONS.length; i++) {
-				tocar(i, level, cel, porta, ouvidoPerto, ouvidoLonge);
-				juntas[i] = ouvidoPerto.naCelula(cel);
+				// o som da comum, com a silenciosa mais perto da célula
+				tocar(i, level, cel, porta, comum, ouvidoPerto, ouvidoLonge);
+				int daComum = ouvidoPerto.naCelula(cel);
 				int l = ouvidoLonge.naCelula(cel);
-				ajudante.assertTrue(juntas[i] > 0, "a silenciosa e a comum: " + SONS[i] + " não chegou ao jogador a 5 blocos");
-				ajudante.assertTrue(l == juntas[i], "a silenciosa e a comum (a silenciosa mais perto): " + SONS[i] + " chegou " + l + " vez(es) ao"
-						+ " jogador a 12 blocos, e " + juntas[i] + " ao de 5 (a comum calada junto com ela)");
-			}
-
-			comum.discard();
-			for (int i = 0; i < SONS.length; i++) {
-				tocar(i, level, cel, porta, ouvidoPerto, ouvidoLonge);
+				ajudante.assertTrue(daComum > 0, "a comum na porta: " + SONS[i] + " não chegou ao jogador a 5 blocos");
+				ajudante.assertTrue(l == daComum, "a comum na porta (a silenciosa mais perto): " + SONS[i] + " chegou " + l + " vez(es) ao jogador a 12"
+						+ " blocos, e " + daComum + " ao de 5 (a comum calada junto com ela)");
+				// o mesmo som, da silenciosa, com a comum ali do lado
+				tocar(i, level, cel, porta, silenciosa, ouvidoPerto, ouvidoLonge);
 				int p = ouvidoPerto.naCelula(cel);
-				int l = ouvidoLonge.naCelula(cel);
-				ajudante.assertTrue(p == juntas[i], "só a silenciosa: " + SONS[i] + " chegou " + p + " vez(es) ao jogador a 5 blocos, e "
-						+ juntas[i] + " com a comum junto");
-				ajudante.assertTrue(l == 0, "só a silenciosa: " + SONS[i] + " chegou " + l + " vez(es) ao jogador a 12 blocos (o calada falhou)");
+				l = ouvidoLonge.naCelula(cel);
+				ajudante.assertTrue(p == daComum, "a silenciosa na porta: " + SONS[i] + " chegou " + p + " vez(es) ao jogador a 5 blocos, e o da comum "
+						+ daComum);
+				ajudante.assertTrue(l == 0, "a silenciosa na porta, com a comum do lado: " + SONS[i] + " chegou " + l + " vez(es) ao jogador a 12"
+						+ " blocos (o calada falhou)");
 			}
 			ajudante.succeed();
 		} finally {
@@ -110,17 +110,17 @@ public class GameTestsV6 implements FabricGameTest {
 		}
 	}
 
-	/** Toca o som {@code i} do abrigo pelo contrato, como o {@code RoerOAbrigo} toca, com os ouvidos limpos antes. */
-	private static void tocar(int i, ServerLevel level, BlockPos cel, BlockState estado, ConexaoQueGuarda... ouvidos) {
+	/** Toca o som {@code i} do abrigo pelo contrato, como o {@code RoerOAbrigo} toca (com quem o faz), com os ouvidos limpos antes. */
+	private static void tocar(int i, ServerLevel level, BlockPos cel, BlockState estado, CriaturaDoVirus quem, ConexaoQueGuarda... ouvidos) {
 		for (ConexaoQueGuarda o : ouvidos) {
 			o.limpar();
 		}
 		SonsDoAbrigo.Tocador t = SonsDoAbrigo.tocador();
 		switch (i) {
-			case 0 -> t.bater(level, cel, estado);
-			case 1 -> t.rangido(level, cel);
-			case 2 -> t.arranhar(level, cel, estado);
-			default -> t.roer(level, cel, estado);
+			case 0 -> t.bater(level, cel, estado, quem);
+			case 1 -> t.rangido(level, cel, quem);
+			case 2 -> t.arranhar(level, cel, estado, quem);
+			default -> t.roer(level, cel, estado, quem);
 		}
 	}
 

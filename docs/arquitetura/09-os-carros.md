@@ -693,7 +693,7 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   amarelo, a borracha, o plástico laranja).
 - **As tags** `devilsden_nucleo:som/<material>` do Carros (`data/devilsden_nucleo/tags/blocks/som/`) saem do
   `lab/materiais_da_decoracao.py --grava`; o teste do lab confere que o Java declara o material da tabela. O som de cada material está no
-  doc 23 do som (`docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md` até a Q8).
+  doc 23 do som ([[23-o-som]]).
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
@@ -2182,8 +2182,8 @@ O dono: "carros, motos, caminhões, aviões, etc. Ou seja, qualquer tipo de veí
 caminhões, da moto e dos militares; o pacote 2 (20/11/2026), o avião por seção, os trens, os contêineres de veículo, as máquinas, as peças
 que guardam e os miúdos que vasculham: **79 dos 142 tipos guardam**, e os 63 fora não têm um dentro. A
 tabela por tipo (os compartimentos, os cortes, as chances, a razão de cada um que fica fora) está na lista da frente,
-`docs/design/estudos/alpha-jogavel/lista-l2.md`; as tabelas do loot, no doc do loot da Alpha (o 22, na pasta `docs-novos/` da Alpha até a
-Q8). Tudo além das palavras do dono é **proposta do agente**.
+`docs/design/estudos/alpha-jogavel/lista-l2.md`; as tabelas do loot, no doc do loot da Alpha (o 22,
+[[22-o-loot]]). Tudo além das palavras do dono é **proposta do agente**.
 
 ### Como funciona (o pacote `com.devilsden.carros.loot`)
 - **O clique** (`AbrirVeiculo`): o `use` do bloco do meio e o dos pedaços (o pedaço acha o meio pelo `acharMestre`: só os chunks

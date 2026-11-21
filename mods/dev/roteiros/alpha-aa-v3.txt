@@ -1,7 +1,12 @@
 # O conserto da revisão independente da V3 (21/11/2026): o LADO fixo da criatura no atordoado e no levantar, e o fim do levantar emendando
-# no rastejar do mesmo lado (a conferência que o cético pediu), com a amplitude do tremor de cada uma; e a 2ª onda (o N12 e o N13): o fim do
+# no rastejar do mesmo lado (a conferência que o cético pediu), com a amplitude do tremor de cada uma; a 2ª onda (o N12 e o N13): o fim do
 # sair da terra e o começo do enterrar emendando na base do mesmo lado, e uma ação de evento (o bote) entre duas bases, do lado da criatura
-# como toda ação. Toda emenda com a base: 0° nos dois lados (o JeitoDasAcoesTest). A vitrine das sementes 20261140 a
+# como toda ação; e a 3ª onda: o de pé (que passou a espelhar nas canhotas) entre duas bases. O que o JeitoDasAcoesTest garante: 0° nas 4
+# transições de fase com a base (o fim do sair da terra, o começo do enterrar, o começo do atordoado, o fim do levantar), nos dois lados;
+# nas outras, só que a canhota emenda IGUAL à destra. O fim do bote fica a 46,2° do rastejar(0) nos dois lados (o broto_1; o do aviso a
+# 134,7°, o do recuo a 98,8°), e o de pé é outra pose (a 61,6° no tronco_a): a mistura mostra esse giro, que é da própria ação e não do
+# lado. O JUnit compara só a rotação dos ossos das duas: o IK das cadeias (os braços a e b pelos alvos espelhados, os c pela trilha do b)
+# se julga aqui, no olho. Cada passo grava antes da vitrine recomeçar a ação (a volta: a duração + 0,75 s). A vitrine das sementes 20261140 a
 # 20261142: canhota, canhota e destra (as amplitudes do tremor 0,947, 0,960 e 1,168), vista de frente e do alto (o lado se lê na cabeça e
 # nos braços). Um mundo novo, a semente 20261003, à meia-noite, o chão plano aceso (o roteiro alpha-v3).
 limite 15
@@ -48,18 +53,30 @@ comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data 
 esperar 50
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
 esperar 50
-# 4. a base emendando no ENTERRANDO (e na SUMIDA): o rastejar na esteira e, logo depois, o enterrar (2 s), do mesmo lado
-gravar 4 v3aa_rastejar_enterrar 20 fundo
-esperar 20
+# 4. a base emendando no ENTERRANDO (e na SUMIDA): o rastejar na esteira e, logo depois, o enterrar (2 s), do mesmo lado. A volta da
+#    vitrine do enterrar é (2,0 + 0,75) s = 55 tiques: a gravação (60 tiques, o enterrar em T0+10) acaba em T0+60 e o passo 5 troca o
+#    nome em T0+60, antes do recomeço (T0+65)
+gravar 3 v3aa_rastejar_enterrar 20 fundo
+esperar 10
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:enterrar"'}
-esperar 60
+esperar 50
 # 5. uma ação de evento entre duas bases: o rastejar, o bote (0,96 s) e o rastejar de novo, do lado da criatura (antes, o espelho por
-#    evento abria a emenda em metade dos eventos)
+#    evento abria a emenda em metade dos eventos). A volta do bote: 34 tiques; o rastejar volta em 20. A espera de 10 tiques antes de
+#    gravar deixa de fora a volta do enterrado ao chão (a vitrine troca sem a mistura: o "sai" do enterrar é 0)
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 10
 gravar 3 v3aa_rastejar_bote 20 fundo
 esperar 15
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:bote"'}
 esperar 20
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+# 6. o de pé entre duas bases (a 3ª onda: ele passou a espelhar nas canhotas; os braços pelo IK dos alvos espelhados): o rastejar, o de pé
+#    (a mistura de 0,3 s) e o rastejar de novo (0,3 s). A volta do de pé: (3,17 + 0,75) s = 78 tiques; o rastejar volta em 60
+gravar 5 v3aa_rastejar_de_pe 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:de_pe"'}
+esperar 60
 comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
 esperar 30
 comando kill @e[type=devilsden_criaturas:criatura]

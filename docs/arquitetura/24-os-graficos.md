@@ -24,7 +24,7 @@ G0, o conjunto dos desenhados só se limpava no `WorldRenderEvents.START` (o com
 1. o Fabric dispara o `START` na cabeça do `renderLevel` e o `AFTER_SETUP` no RETURN do `setupRender`, com o frustum que o `setupRender`
    recebeu (o `WorldRendererMixin` do fabric-rendering-v1 3.0.10, o da Fabric API 0.92.12: o `afterTerrainSetup` faz
    `context.setFrustum(frustum)` com o parâmetro);
-2. no jogo, o `renderSky` vem antes do `setupRender` (`LevelRenderer.java:1132` e `:1136`, pelo `lab/fonte_mc.py`);
+2. no jogo, o `renderSky` vem antes do `setupRender` (`LevelRenderer.java` l. 1132 e `:1136`, pelo `lab/fonte_mc.py`);
 3. o Iris 1.7.6 desenha a sombra no `INVOKE` do `renderSky` (o `iris$renderTerrainShadows` do `MixinLevelRenderer`, lido no jar do cache
    pelo `javap`): antes do `setupRender` principal;
 4. a sombra chama o `setupRender` com o frustum DELA (o `ShadowRenderer.renderShadows` chama o `invokeSetupRender` do accessor); com o
@@ -431,21 +431,21 @@ Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` co
 
 - **O terror igual para todos** (Q44, Q49): o degrau nunca escreve a distância de simulação, a distância das entidades nem o brilho (o
   `TerrorIgualTest` lê o código do cliente do mod). A noite é a do alvo medido (a G1).
-- **O Mínimo não desce de 6 chunks** (FATO): o servidor só manda uma entidade ao jogador até `viewDistance × 16` blocos (`ChunkMap.java:1390`),
-  e no mundo de um jogador a `viewDistance` é a distância de desenho do cliente (`IntegratedServer.java:96-100`); com 6, a criatura é vista a
+- **O Mínimo não desce de 6 chunks** (FATO): o servidor só manda uma entidade ao jogador até `viewDistance × 16` blocos (`ChunkMap.java` l. 1390),
+  e no mundo de um jogador a `viewDistance` é a distância de desenho do cliente (`IntegratedServer.java` l. 96-100); com 6, a criatura é vista a
   96 blocos (o `Visao.DISTANCIA` da V0), como nos outros degraus.
 - **A cancela** (fora da tabela do plano) segue o fator dos veículos. **O mipmap fica de fora** (o jogo só o aplica ao sair da tela de vídeo,
-  `VideoSettingsScreen.java:119-124`). **Os gráficos nunca Fabulosos** (o Iris os recusa com shader).
+  `VideoSettingsScreen.java` l. 119-124). **Os gráficos nunca Fabulosos** (o Iris os recusa com shader).
 - **A pergunta que vai ao integrador (FATO no código, a decidir):** a criatura só tiquetea nos chunks que estão dentro da distância de desenho
-  E da de simulação (o ingresso do jogador vai até a `viewDistance`, `DistanceManager.java:500-501`; o tique da entidade pede a simulação,
-  `ServerLevel.java:374`). Dentro dos 96 blocos (o nascer a 24-64, a vista a 96) tudo é igual nos 5 degraus; a criatura que se afastar além
+  E da de simulação (o ingresso do jogador vai até a `viewDistance`, `DistanceManager.java` l. 500-501; o tique da entidade pede a simulação,
+  `ServerLevel.java` l. 374). Dentro dos 96 blocos (o nascer a 24-64, a vista a 96) tudo é igual nos 5 degraus; a criatura que se afastar além
   de 96 blocos para no Mínimo (6 chunks) e anda nos outros (até 8 a 12 chunks, com a simulação de 12 do jogo). Os caminhos: fixar a
   simulação em 6 em todos os degraus (o terror igual até no longe), ou deixar como está.
 
 ### 8.2 O botão, a tela e o "Personalizado"
 
 - **O botão "Qualidade gráfica..."** na tela de opções (a do título e a da pausa), sem mixin: o `ScreenEvents.AFTER_INIT` e o
-  `Screens.getButtons` da Fabric API 0.92.12 (`BotaoNasOpcoes`). A grade do 1.20.1 não tem lugar vago (`OptionsScreen.java:60-84`): o
+  `Screens.getButtons` da Fabric API 0.92.12 (`BotaoNasOpcoes`). A grade do 1.20.1 não tem lugar vago (`OptionsScreen.java` l. 60-84): o
   "Concluído" vira dois na mesma linha (o nosso à esquerda, o "Concluído" à direita, 150 cada).
 - **A tela** (`TelaQualidadeGrafica`): os 5 degraus em botões grandes, o atual marcado (» Médio «) ou "Personalizado (a partir do X)", o FPS
   do momento, a dica de cada degrau (o que liga e a distância; o Ultra com "Pede placa forte"), a frase "A noite e as criaturas são iguais em
@@ -465,7 +465,7 @@ Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` co
 
 O `AplicaDegrau`, no fio do cliente:
 1. **as opções do jogo:** a distância, os gráficos, as partículas, as nuvens, as sombras das entidades, a transição de biomas; FATO: o
-   `graphicsMode().set` não chama o `allChanged()` (`Options.java:182-195`), então ele é chamado à mão; o `save()` grava o `options.txt`;
+   `graphicsMode().set` não chama o `allChanged()` (`Options.java` l. 182-195), então ele é chamado à mão; o `save()` grava o `options.txt`;
 2. **o Sodium** pela `PonteSodium` (só com o Sodium; FATO pelo `javap` no jar do cache): `SodiumClientMod.options().quality` (a chuva, as folhas,
    a vinheta) e o `writeToDisk`; a configuração só de leitura (o `isReadOnly()`, o `IllegalStateException`) vira aviso na tela, sem cair;
 3. **o `Desenho`** do núcleo: o fator dos 4 tipos;
@@ -576,7 +576,7 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
      áudio direcional ligado), a tela "Qualidade gráfica" no Personalizado e no Baixo, e a tela de opções com o "Qualidade gráfica..." ao lado do
      "Concluído" (o jogo de teste em inglês: o `lang:en_us` de sempre; o pt_br está no mod).
   **A tela da 1ª abertura sobre o título:** nas duas rodadas ela não abriu, porque a pasta nova mostra antes a tela de acessibilidade do
-  próprio jogo (o `onboardAccessibility`, padrão true na 1ª abertura de qualquer 1.20.1: `Minecraft.java:603-604`), e o roteiro cria o mundo
+  próprio jogo (o `onboardAccessibility`, padrão true na 1ª abertura de qualquer 1.20.1: `Minecraft.java` l. 603-604), e o roteiro cria o mundo
   com ela à vista; a nossa espera o título (para o jogador, ela vem depois do "Continuar" da tela de acessibilidade).
   **A 3ª rodada** (09:41, a pasta nova de novo, com a linha `onboardAccessibility:false` só no teste): "a 1ª abertura: sem o config/devilsden/graficos.json; a tela "Escolha a qualidade gráfica" aberta (a placa "AMD Radeon(TM) Graphics", INTEGRADA: a sugestão é o baixo); o Iris carregado, o shader desligado" (o log, 09:43:30, sobre o título), e o resto como nas duas primeiras.
 - **A troca de versão do shader** (o roteiro `alpha-g3-troca`): numa pasta com um `DevilsDenShaders.zip` de OUTRA versão (o Photon cru `b7a37418` com o nome do nosso: 9.410.863 bytes, o SHA-256
@@ -607,3 +607,9 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
   o fps, a 3ª 1ª abertura (o `g3_primeira3.sh`) e o fps na janela do tamanho da tela (o `g3_fps_tela.sh`) numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
 - **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
   `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
+
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] (a guarda do quadro das Ruínas) · [[09-os-carros]] (as passadas com o Iris) ·
+[[07-a-atmosfera]] (a neblina e o céu debaixo do shader) · [[04-os-mods-do-pack]] (o mod devilsden_graficos) · [[../modpack/sodium]] ·
+[[../modpack/iris]] · as lições [[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]],
+[[../aprendizados/a-tela-de-acessibilidade-vem-antes-do-titulo]] e [[../aprendizados/a-tela-cheia-cai-com-a-sessao-bloqueada]]   Origem:
+[[pedido-alpha-jogavel]]

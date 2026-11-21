@@ -5,7 +5,7 @@ cobre: a 1ª tarefa do pacote 1 da L1 (a família D-g1): o nível de cada lugar,
 com o papel e o achado de outro papel, o paiol, a troca do baú, a rede de segurança, o que o LootNosMoveisTest confere (o mínimo e o
 teto), a medida no jogo, os contratos com o pacote 2 e com a L0, e as perguntas ao integrador
 
-O pedido é a seção "Pacote 1" de `pedidos/L1.md`; o tronco do loot é o `docs-novos/22-o-loot.md` (a L0). Tudo além das palavras do dono é
+O pedido é a seção "Pacote 1" de `pedidos/L1.md`; o tronco do loot é o `docs/arquitetura/22-o-loot.md` (a L0). Tudo além das palavras do dono é
 **PROPOSTA do agente**: os números são de partida, e a medida (o teste e o censo no jogo) acerta.
 
 ## 1. O que o pacote faz
