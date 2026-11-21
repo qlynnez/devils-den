@@ -435,4 +435,332 @@ class MenteDaNoiteTest {
 					"o ensino durou só %.1f s com a volta (o piso: sair da terra e 15 s); %s", ensinoReal / 20.0, plano.resumo()));
 		}
 	}
+
+	// ---------------------------------------------------------------- a 3ª reverificação (21/11/2026)
+
+	/**
+	 * A volta do relógio para o crepúsculo (12.600 a 12.999: ainda a noite aberta) no meio do aviso não põe criatura antes das 13.000 (só nas
+	 * caçadas o diretor põe criatura, a JanelaDaNoite), e o último aviso antes do nascer fica nos 5 a 12 s (a V5-09): o aviso que ainda cabe
+	 * espera o nascer às 13.000; o que não cabe ganha o reaviso curto às 13.000. Antes, com o prazo deslocado (a V5-AA-21), ela nascia até
+	 * ~19 s antes das 13.000. O ensino (o degrau 1) e a caçadora (o degrau 3).
+	 */
+	@Test
+	void aVoltaParaOCrepusculoSeguraONascerAte13000() {
+		for (int volta : new int[] { 12_600, 12_700, 12_900, 12_990 }) {
+			for (int k = 0; k < 20; k++) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7800L + k), k % 4 == 0 ? 1 : 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				Vaga vaga = null;
+				int aviso = -1;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && vaga == null; r += 20) {
+					for (Pedido p : m.passo(olhar(r, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.SINAL && p.vaga() != null) {
+							vaga = p.vaga();
+							aviso = r;
+						}
+					}
+				}
+				assertTrue(vaga != null, "o aviso não veio: " + plano.resumo());
+				// 2 s de aviso, e o /time set leva o relógio ao crepúsculo
+				int salto = aviso + 40;
+				for (int t = aviso + 20; t <= salto; t += 20) {
+					m.passo(olhar(t, nenhuma(), 0F, false, false));
+				}
+				m.relogioVoltou(salto - volta);
+				// o tempo de verdade, contado da volta: o aviso tocou 2 s antes dela
+				int ultimoSom = aviso - salto;
+				int nasceu = -1;
+				for (int t = volta + 20; t <= volta + 600 * 20 && nasceu < 0; t += 20) {
+					for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER) {
+							assertTrue(t >= JanelaDaNoite.CACADAS_INICIO, String.format(Locale.ROOT,
+									"nasceu às %d, antes das 13.000 (a volta para %d); %s", t, volta, plano.resumo()));
+							nasceu = p.vaga() == vaga ? t : nasceu;
+						}
+						if (p.tipo() == Tipo.REAVISO && p.vaga() == vaga) {
+							ultimoSom = t - volta;
+						}
+					}
+				}
+				assertTrue(nasceu > 0, "não nasceu depois da volta: " + plano.resumo());
+				int doAviso = (nasceu - volta) - ultimoSom;
+				assertTrue(doAviso >= ParametrosDaNoite.AVISO_MIN && doAviso <= ParametrosDaNoite.AVISO_MAX + 20, String.format(Locale.ROOT,
+						"o último aviso veio %.1f s antes do nascer (a regra: 5 a 12 s; a volta para %d); %s", doAviso / 20.0, volta, plano.resumo()));
+			}
+		}
+	}
+
+	/** A ausente que a volta para o crepúsculo traria antes das 13.000 espera: o reaviso e o nascer só nas caçadas. */
+	@Test
+	void aAusenteNaoVoltaAntesDas13000() {
+		int abaixo = 0;
+		for (int k = 0; k < 30; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7900L + k), 3, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			VagaVista[] v = nenhuma();
+			Vaga vaga = null;
+			int ativa = -1;
+			int r = ParametrosDaNoite.MENTE_DE;
+			for (; r <= JanelaDaNoite.CACADAS_FIM && ativa < 0; r += 20) {
+				for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.papel() == Papel.CACADORA && vaga == null) {
+						vaga = p.vaga();
+						v[vaga.ordinal()] = new VagaVista(true, Fase.CACA, 60.0, false, false, false);
+					}
+					if (p.tipo() == Tipo.NASCEU && p.vaga() == vaga) {
+						ativa = r;
+					}
+				}
+			}
+			assertTrue(ativa > 0, "a caçadora não nasceu: " + plano.resumo());
+			// ela caça 10 s e sai do mundo (o chunk, o atordoado): fica ausente; o /time set leva o relógio às 12.620
+			for (int t = ativa + 20; t <= ativa + 200; t += 20) {
+				m.passo(olhar(t, v, 0F, false, false));
+			}
+			v[vaga.ordinal()] = VagaVista.NENHUMA;
+			int sumiu = ativa + 220;
+			m.passo(olhar(sumiu, v, 0F, false, false));
+			assertEquals(Estado.AUSENTE, m.estado(vaga), "não ficou ausente: " + plano.resumo());
+			int volta = 12_620;
+			m.relogioVoltou(sumiu - volta);
+			abaixo += m.prazo(vaga) < JanelaDaNoite.CACADAS_INICIO ? 1 : 0;
+			int reaviso = -1;
+			for (int t = volta + 20; t <= JanelaDaNoite.CACADAS_FIM && reaviso < 0; t += 20) {
+				for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+					if ((p.tipo() == Tipo.REAVISO || p.tipo() == Tipo.NASCER) && p.vaga() == vaga) {
+						assertTrue(t >= JanelaDaNoite.CACADAS_INICIO, String.format(Locale.ROOT, "a ausente voltou às %d (%s), antes das 13.000; %s", t,
+								p.tipo(), plano.resumo()));
+						reaviso = t;
+					}
+				}
+			}
+			assertTrue(reaviso > 0, "a ausente não voltou: " + plano.resumo());
+		}
+		assertTrue(abaixo > 0, "nenhum caso com a volta da ausente antes das 13.000: o teste não confere nada");
+	}
+
+	/**
+	 * A volta do relógio que sai do fim da noite (o /time set night às 23.100, com a conta aberta) devolve as vagas que o relógio encerrou: a
+	 * caçadora que o amanhecer encerrou e a que desistiu depois das 22.500 voltam pelo reaviso entre 13.000 e 22.500 (o doc 21 6.5: antes
+	 * das 23.000, a mente só encerra uma caçadora pelos cinco motivos); a que ainda está no mundo (a meio de se enterrar) volta a caçar. Na
+	 * graça, nada volta. Antes, a noite seguia ~8,7 min sem caçada.
+	 */
+	@Test
+	void aVoltaQueSaiDoFimDevolveAsVagas() {
+		for (int k = 0; k < 12; k++) {
+			for (String caso : new String[] { "o amanhecer", "a desistência", "a graça", "ainda no mundo" }) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8000L + k), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				VagaVista[] v = nenhuma();
+				Vaga vaga = null;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= 23_100; r += 20) {
+					if (caso.equals("a graça") && vaga != null && !m.graca()) {
+						m.pego(r, "o teste");
+					}
+					for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.papel() == Papel.CACADORA && vaga == null) {
+							vaga = p.vaga();
+							if (!caso.equals("a desistência")) {
+								v[vaga.ordinal()] = new VagaVista(true, Fase.CACA, 60.0, false, false, false);
+							}
+						}
+					}
+				}
+				assertTrue(vaga != null, "a caçada não veio: " + plano.resumo());
+				assertEquals(Estado.ENCERRADA, m.estado(vaga), caso + ": não encerrou no fim da noite; " + plano.resumo());
+				// as criaturas se enterraram no amanhecer (fora a que ainda está no mundo); o /time set night leva o relógio às 13.000
+				m.relogioVoltou(23_100 - JanelaDaNoite.CACADAS_INICIO);
+				if (caso.equals("ainda no mundo")) {
+					m.passo(olhar(JanelaDaNoite.CACADAS_INICIO + 20, v, 0F, false, false));
+					assertEquals(Estado.ATIVA, m.estado(vaga), "a que ainda está no mundo não voltou a caçar: " + plano.resumo());
+					continue;
+				}
+				v = nenhuma();
+				int voltou = -1;
+				for (int t = JanelaDaNoite.CACADAS_INICIO + 20; t <= JanelaDaNoite.CACADAS_FIM && voltou < 0; t += 20) {
+					for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+						if ((p.tipo() == Tipo.REAVISO || p.tipo() == Tipo.NASCER) && p.vaga() == vaga) {
+							voltou = t;
+						}
+					}
+				}
+				if (caso.equals("a graça")) {
+					assertTrue(voltou < 0, "na graça, a caçada voltou às " + voltou + "; " + plano.resumo());
+				} else {
+					assertTrue(voltou > 0, String.format(Locale.ROOT, "%s: a caçada não voltou depois da volta que saiu do fim; %s", caso,
+							plano.resumo()));
+				}
+			}
+		}
+	}
+
+	/**
+	 * A busca de lugar que já rodava na hora da volta para o crepúsculo não põe a criatura antes das 13.000 (o diretor pergunta à mente a
+	 * cada tique, o {@code daBusca}): ela espera as caçadas enquanto a vaga espera o nascer, e sai quando a vaga vira ausente (sem a corrida
+	 * da busca que poria a criatura numa vaga ausente). Antes, a busca seguia no tempo do jogo e a punha logo depois da volta.
+	 */
+	@Test
+	void aBuscaDaVoltaEsperaAsCacadasOuSai() {
+		int esperas = 0;
+		int saidas = 0;
+		for (int volta : new int[] { 12_700, 12_950 }) {
+			for (int k = 0; k < 20; k++) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8100L + k), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				Vaga vaga = null;
+				int pedido = -1;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && vaga == null; r += 20) {
+					for (Pedido p : m.passo(olhar(r, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && vaga == null) {
+							vaga = p.vaga();
+							pedido = r;
+						}
+					}
+				}
+				assertTrue(vaga != null, "o nascer não veio: " + plano.resumo());
+				assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBusca(vaga, pedido), "a busca não segue no nascer: " + plano.resumo());
+				// 1 s de busca sem lugar, e o /time set leva o relógio ao crepúsculo
+				int salto = pedido + 20;
+				m.passo(olhar(salto, nenhuma(), 0F, false, false));
+				m.relogioVoltou(salto - volta);
+				for (int t = volta; t < JanelaDaNoite.CACADAS_INICIO; t += 20) {
+					if (t > volta) {
+						m.passo(olhar(t, nenhuma(), 0F, false, false));
+					}
+					MenteDaNoite.DaBusca d = m.daBusca(vaga, t);
+					assertTrue(d != MenteDaNoite.DaBusca.SEGUE, String.format(Locale.ROOT,
+							"a busca seguiria às %d, antes das 13.000 (a volta para %d); %s", t, volta, plano.resumo()));
+					esperas += d == MenteDaNoite.DaBusca.ESPERA ? 1 : 0;
+					saidas += d == MenteDaNoite.DaBusca.SAI ? 1 : 0;
+					if (d == MenteDaNoite.DaBusca.SAI) {
+						assertEquals(Estado.AUSENTE, m.estado(vaga), "a busca saiu sem a vaga ausente: " + plano.resumo());
+					}
+				}
+			}
+		}
+		assertTrue(esperas > 0 && saidas > 0, "os dois caminhos: " + esperas + " esperas e " + saidas + " saídas");
+	}
+
+	/**
+	 * O aviso forçado (o /dd criatura encenar caca) diz a hora de verdade do nascer: 5 s depois, nas caçadas; no crepúsculo, às 13.000 ou
+	 * depois do reaviso das 13.000 (o {@code nascerDoForcado}, que a mensagem usa, bate com a mente). Antes, a mensagem dizia "nasce em 5 s"
+	 * também no crepúsculo. E (a 4ª reverificação) no fim da noite: de 22.382 em diante, o fim do aviso pode cair depois das 22.500, quando
+	 * nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da mente).
+	 */
+	@Test
+	void oEncenarNoCrepusculoDizAHoraDoNascer() {
+		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_380, 22_390, 22_450, 23_100 }) {
+			int dito = MenteDaNoite.nascerDoForcado(r);
+			boolean algumaSemNascer = false;
+			for (int fase = 1; fase <= 20; fase++) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8200L + r), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, r).isEmpty(), "o aviso forçado não veio às " + r);
+				int nasceu = -1;
+				for (int t = r + fase; t <= r + 60 * 20 && nasceu < 0; t += 20) {
+					for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL) {
+							nasceu = t;
+						}
+					}
+				}
+				if (dito == PlanoDaNoite.SEM) {
+					algumaSemNascer |= nasceu < 0;
+				} else {
+					assertTrue(nasceu >= dito && nasceu < dito + 20, String.format(Locale.ROOT,
+							"forçada às %d (a fase %d do segundo): a mensagem diz o nascer às %d, e ela nasceu às %d", r, fase, dito, nasceu));
+				}
+			}
+			assertTrue(dito != PlanoDaNoite.SEM || algumaSemNascer, "forçada às " + r + ": a mensagem diz que é tarde, e ela nasce em toda fase");
+		}
+	}
+
+	/**
+	 * A busca de lugar sai depois das 22.500 (a 4ª reverificação): a vaga que pediu o nascer até as 22.500 não ganha a criatura na madrugada
+	 * (de 22.501 a 22.999 nada nasce); ela segue NASCENDO e desiste no fim do prazo dela. Antes, o portão só tinha o piso das 13.000.
+	 */
+	@Test
+	void aBuscaSaiDepoisDas22500() {
+		for (int k = 0; k < 10; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8300L + k), 3, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			int forcado = 22_380 - 20 * k;
+			assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, forcado).isEmpty(), "o aviso forçado não veio: " + plano.resumo());
+			int pedido = -1;
+			for (int t = forcado + 20; t <= JanelaDaNoite.CACADAS_FIM && pedido < 0; t += 20) {
+				for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL) {
+						pedido = t;
+					}
+				}
+			}
+			assertTrue(pedido > 0, "o nascer não veio até as 22.500: " + plano.resumo());
+			assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBusca(Vaga.PRINCIPAL, JanelaDaNoite.CACADAS_FIM), "a busca não segue às 22.500");
+			assertEquals(MenteDaNoite.DaBusca.SAI, m.daBusca(Vaga.PRINCIPAL, JanelaDaNoite.CACADAS_FIM + 1), String.format(Locale.ROOT,
+					"a busca do nascer pedido às %d seguiria às 22.501, na madrugada; %s", pedido, plano.resumo()));
+			assertEquals(Estado.NASCENDO, m.estado(Vaga.PRINCIPAL), "a vaga não espera mais o nascer: " + plano.resumo());
+		}
+	}
+
+	/**
+	 * O aviso que o encenar põe numa vaga encerrada apaga o fim guardado dela (a 4ª reverificação): o encenar ensino na vaga da caçadora que
+	 * o amanhecer encerrou (ou que desistiu depois das 22.500) não a faz voltar como a de ensino depois da volta do relógio, e a de ensino
+	 * forçada que atravessa a volta nasce uma vez só. Antes, o fim guardado da caçadora a reabria com o papel ENSINO.
+	 */
+	@Test
+	void oEncenarNaVagaEncerradaApagaOFimGuardado() {
+		for (int k = 0; k < 8; k++) {
+			for (String caso : new String[] { "o amanhecer", "a desistência", "a volta antes do passo" }) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8400L + k), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				VagaVista[] v = nenhuma();
+				boolean desiste = caso.equals("a desistência");
+				int fim = desiste ? 22_820 : 23_100;
+				boolean nasceu = false;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= fim; r += 20) {
+					for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL && !nasceu) {
+							nasceu = true;
+							if (!desiste) {
+								v[0] = new VagaVista(true, Fase.CACA, 60.0, false, false, false);
+							}
+						}
+					}
+				}
+				assertTrue(nasceu, "a caçada da principal não veio: " + plano.resumo());
+				assertEquals(Estado.ENCERRADA, m.estado(Vaga.PRINCIPAL), caso + ": a principal não encerrou; " + plano.resumo());
+				// ela se enterrou; o /dd criatura encenar ensino na vaga encerrada
+				v = nenhuma();
+				m.passo(olhar(fim + 20, v, 0F, false, false));
+				assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.ENSINO, fim + 30).isEmpty(), caso + ": o encenar ensino não começou");
+				int volta = fim + 30;
+				if (!caso.equals("a volta antes do passo")) {
+					m.passo(olhar(fim + 40, v, 0F, false, false));
+					volta = fim + 40;
+				}
+				m.relogioVoltou(volta - JanelaDaNoite.CACADAS_INICIO);
+				int ensinos = 0;
+				int reavisos = 0;
+				for (int t = JanelaDaNoite.CACADAS_INICIO + 20; t <= JanelaDaNoite.CACADAS_FIM; t += 20) {
+					for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+						if (p.vaga() != Vaga.PRINCIPAL) {
+							continue;
+						}
+						if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO) {
+							ensinos++;
+							v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+						}
+						if (p.tipo() == Tipo.ENTERRAR) {
+							v[0] = VagaVista.NENHUMA;
+						}
+						reavisos += p.tipo() == Tipo.REAVISO ? 1 : 0;
+					}
+				}
+				int esperados = caso.equals("a volta antes do passo") ? 1 : 0;
+				assertTrue(ensinos == esperados && reavisos == 0, String.format(Locale.ROOT,
+						"%s: depois da volta, %d nasceres de ensino (esperado %d) e %d reavisos na principal; %s", caso, ensinos, esperados, reavisos,
+						plano.resumo()));
+			}
+		}
+	}
 }

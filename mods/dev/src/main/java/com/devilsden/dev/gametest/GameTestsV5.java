@@ -587,8 +587,8 @@ public class GameTestsV5 implements FabricGameTest {
 
 	/**
 	 * O vidro da S0 (o {@code SonsDosMateriais.VIDRO}: os cacos de vidro, as garrafas, o balcão de vidro, o box, os espelhos) soa como "os
-	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas (a porta
-	 * range pelo que é, antes do som).
+	 * cacos" nos sinais do diretor, como o vidro do jogo (o achado 2 do pedaço "som"). Todo estado de bloco com ele, fora as portas das tags
+	 * do jogo (elas rangem pelo que são, antes do som); a porta giratória da 4R não está nelas e entra.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void oVidroDaS0SoaComoOsCacos(GameTestHelper ajudante) {
@@ -596,7 +596,8 @@ public class GameTestsV5 implements FabricGameTest {
 		int vidros = 0;
 		for (Block bloco : BuiltInRegistries.BLOCK) {
 			for (BlockState estado : bloco.getStateDefinition().getPossibleStates()) {
-				// a porta (a giratória de vidro também) range pelo que ela é, antes do som: fica de fora
+				// as portas, os alçapões e os portões das tags do jogo (#minecraft:doors, #trapdoors, #fence_gates) rangem pelo que são, antes do
+				// som: ficam de fora; a porta giratória da 4R não está na tag (é uma PecaDaRua3, com o vidro da S0): soa os cacos e entra no teste
 				if (estado.is(BlockTags.DOORS) || estado.is(BlockTags.TRAPDOORS) || estado.is(BlockTags.FENCE_GATES)) {
 					continue;
 				}
@@ -791,6 +792,38 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue("AVISO".equals(TesteDoDiretor.estadoDaVaga(level, j.getUUID(), Vaga.PRINCIPAL)), "a volta tirou a vaga do aviso");
 			ajudante.assertTrue(prazo != null && prazo - agora <= ParametrosDaNoite.AVISO_MIN, String.format(Locale.ROOT,
 					"o aviso ficou para %s com o relógio em %d: a volta o esticou", prazo, agora));
+			// o piso (a 3ª reverificação): o que faltava do aviso fica; um salto grande demais (o relógio inteiro no lugar da volta) o cortaria
+			ajudante.assertTrue(prazo - agora >= ParametrosDaNoite.AVISO_MIN - 2 * ParametrosDaNoite.SEGUNDO, String.format(Locale.ROOT,
+					"o aviso ficou para %s com o relógio em %d: a volta o cortou", prazo, agora));
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A volta para o crepúsculo (o /time set 12.700 na noite aberta) tira a busca do vulto que rodava (a 4ª reverificação): o vulto já passou
+	 * e não se repete, e de 12.600 a 12.999 só a revelação põe criatura. Antes, a busca seguia no tempo do jogo, e o vulto saía da terra às
+	 * ~12.70x. A busca começa e o relógio volta no mesmo tique, antes de o diretor rodá-la: sem o conserto, ela fica na lista ou já encenou.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_volta_vulto", timeoutTicks = 100)
+	public void aVoltaParaOCrepusculoTiraABuscaDoVulto(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 15_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		TesteDoDiretor.abrirNoite(level, j);
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(5, () -> {
+			String feito = DiretorDaNoite.encenarAgora(level, j, "vulto");
+			ajudante.assertTrue(feito.startsWith("a busca do lugar do vulto"), "a busca do vulto não começou: " + feito);
+			ajudante.assertTrue(TesteDoDiretor.buscas(level, j.getUUID(), "VULTO") == 1, "a busca do vulto não está na lista");
+			level.setDayTime(dia + 12_700L);
+		});
+		ajudante.runAfterDelay(30, () -> {
+			ajudante.assertTrue(TesteDoDiretor.buscas(level, j.getUUID(), "VULTO") == 0, "a busca do vulto seguiu depois da volta para o crepúsculo");
+			ajudante.assertTrue(TesteDoDiretor.criaturasDe(level, j.getUUID()).isEmpty(), "o vulto saiu da terra antes das 13.000");
 			sair(ajudante, j);
 			relogio(level, relogioAntes);
 			ajudante.succeed();

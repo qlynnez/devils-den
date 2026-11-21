@@ -27,8 +27,14 @@ com ela à vista. A 3ª rodada (09:41, a pasta nova de novo, com a linha `onboar
 - O roteiro do teste da 1ª abertura leva a linha no `options.txt` da pasta nova, e o resultado diz que ela estava lá.
 
 ## Os limites
-- O `ExecutorRoteiro` do dev também põe a opção em false quando acha o `roteiro.txt` na abertura (o `CLIENT_STARTED`), e mesmo assim a tela
-  de acessibilidade veio nas duas rodadas: o porquê não foi medido. No teste, o que valeu foi a linha no `options.txt` antes de abrir.
+- O `ExecutorRoteiro` do dev também põe a opção em false quando acha o `roteiro.txt` na abertura (o `CLIENT_STARTED`), mas chega tarde: o
+  construtor do `Minecraft` já escolheu a 1ª tela (o `setInitialScreen`, no fim dele), e o `CLIENT_STARTED` da Fabric só dispara depois, no
+  `run` do `Minecraft` (o `MinecraftClientMixin` da fabric-lifecycle-events). Nada mais o lê para escolher a tela nessa sessão (o
+  `setInitialScreen` só roda no construtor), e por isso a tela veio nas duas rodadas.
+- Mas o false não fica só na memória: todo `Options.save` da sessão o grava no `options.txt`. O `AplicaDegrau` grava em todo degrau (também
+  no `ddc graficos degrau baixo` do `alpha-g3-primeira`), a tela de opções do jogo grava ao fechar, e o tutorial do jogo também grava. Daí
+  em diante ele vale para a próxima abertura daquela pasta, que já não mostra a tela. Por isso o teste da 1ª abertura usa sempre uma pasta
+  nova, com a linha posta antes de abrir (corrigido em 21/11/2026, a 4ª reverificação).
 - Lido e medido no 1.20.1; outra versão pode mudar a 1ª tela.
 
 ## De onde veio

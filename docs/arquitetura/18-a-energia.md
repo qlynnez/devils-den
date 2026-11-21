@@ -73,6 +73,7 @@ combina com o furto de cabo. Tudo o que não está entre aspas é proposta do ag
   ponta. A ponta que faltou: o meio-vão cujo poste da outra ponta está num chunk carregado e não tem o bloco do alto da rede (a um bloco
   para cima ou para baixo) vira o pendurado. `shouldRenderOffScreen` verdadeiro, a `GuardaDoQuadro` com a caixa dos fios, até 128 blocos nos
   postes e 256 nas torres (desde a R-A2 da Alpha, 19/11/2026, vezes o fator `FIOS` do `Desenho` do núcleo, que a G3 escreve; hoje 1,0).
+- **O aviso no log** (a investigação da L3, 21/11/2026): o 1º carregamento de um chunk recém-gerado avisa "Tried to load a block entity ... but failed" no poste RETO e na cruzeta PONTA (1.331 avisos nos logs de 21/11, todos nesses dois estados). É só ruído. Os dois blocos são `EntityBlock` em todos os estados; a geração do jogo grava um marcador DUMMY para todo estado de um `EntityBlock` (`WorldGenRegion.setBlock`, l. 294-309); no carregamento (`LevelChunk.postProcessGeneration`, l. 521-525, e o `promotePendingBlockEntity`, l. 530-548), o RETO e a PONTA não criam o BE, de propósito (ali não há fio), o aviso sai uma vez e o marcador se descarta. Nada se grava, e nenhum fio some: os fios moram no TOCO, no MEIO e no isolador, cujos BEs a geração cria e enche antes. Fica assim: os consertos (o BE vazio em todo estado, milhares a mais no chunk e no desenho; tirar o marcador na geração; separar os blocos, que muda as digitais; um mixin só para calar o aviso) custam mais do que o ruído.
 
 ### A base 7 dos fios (a decoração parte 3, a frente 2B, 30/10/2026)
 

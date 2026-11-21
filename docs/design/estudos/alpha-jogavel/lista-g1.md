@@ -1,6 +1,6 @@
 # A lista da G1: o "Devils Den Shaders" (o fork do Photon em perfis)
 
-atualizado: 20/11/2026
+atualizado: 21/11/2026 (o julgamento da parte 2, a seção 7)
 cobre: a 1ª tarefa da frente G1 (anel 2; o pedido 4, os gráficos): o fork do Photon `b7a374182227` em `pack/shaderpacks/DevilsDenShaders/` com o nome nosso e o crédito, os perfis BAIXO, MEDIO, ALTO e ULTRA (a sombra dos veículos só no ULTRA), a Atmosfera debaixo do shader (a neblina da manhã, a poeira, a areia, as cinzas, dentro de casa e o céu fechado dos raios secos), a noite pelo alvo medido no Mínimo (o brilho 0,5 e o 1,0), o FPS de cada perfil nas 3 cenas da E1 na 680M, as cenas de prova, os critérios e o que fica fora
 
 > O que está aqui é **PROPOSTA do agente** (os nomes, as cenas, os números de partida, os critérios), salvo as palavras do dono ("a gente
@@ -61,3 +61,26 @@ cobre: a 1ª tarefa da frente G1 (anel 2; o pedido 4, os gráficos): o fork do P
   `item.properties` da tocha: a G2 (anel 3).
 - O zip dentro do jar, a cópia no `preLaunch` com o hash e o `.txt` do perfil escolhido: a G3.
 - As camadas de cima dos veículos com o Iris (a G0.16): o Carros (outra família).
+
+## 7. O julgamento (21/11/2026, 17:30, a parte 2)
+
+| id | o resultado |
+|---|---|
+| G1.1 | ✔ a pasta `shaders/` do Photon `b7a37418` (o sha512 do zip igual ao do manifesto); o `LICENSE` MIT intacto |
+| G1.2 | ✔ "Devils Den Shaders" e "baseado no Photon" na tela do Iris; o `CREDITOS.txt` |
+| G1.3 | ✔ lido: a reimplementação do método, com a permissão dada ao Photon; ✘ não conferido letra a letra (baixar era proibido): anotado no `CREDITOS.txt` |
+| G1.4 | ✔ sem a pasta `world-1` nem as linhas `program.world-1/*` |
+| G1.5 | ✔ o `pt_br.lang` e o `en_us.lang` |
+| G1.6 | ✘ **o BAIXO não chega aos 60 no jogador na avenida**, nem o mínimo do Photon (68,4 livre e 41,2 no jogador a 8 chunks; 57,3 e 26,4 a 12; na janela de 1.920 × 1.175, o 2º monitor ligado, doc 24 §7.5). O BAIXO ficou o mínimo do Photon (o mais perto) e a escolha vai ao dono (a pergunta, doc 24 §7.8). A 1ª rodada das variantes (12:02 a 12:38) não valeu: o shader não compilava sem a sombra |
+| G1.7 | ✔ o MEDIO anotado (a avenida: 29,9 livre e 16,1 no jogador) |
+| G1.8 | ✔ o ALTO anotado (26,9 e 12,9) |
+| G1.9 | ✔ o ULTRA anotado (19,3 e 12,4: "pede placa forte"); a sombra dos BEs só nele (a prancha `g1-sombra-dos-veiculos.jpg`) |
+| G1.10 | ✔ a luz da mão; a lua não muda o escuro; os 4 perfis abrem sem erro de compilação (o BAIXO sem a sombra depois do conserto `4d0a17da`) |
+| G1.11 a G1.14 | ✔ a sonda, a neblina por cima, dentro de casa e o céu fechado: no BAIXO de partida e no MEDIO (`g1-atmosfera-parcial.jpg`) e no ULTRA (`g1-atmosfera-ultra.jpg`) |
+| G1.15 | ✔ o `git diff` do ramo só em `pack/shaderpacks/DevilsDenShaders/`, nos docs e nos 5 roteiros `alpha-g1-*` |
+| G1.16 | ✔ o alvo no 0,5 e no 1,0 (01:22: 21,78 e 26,86; 31,74 e 39,54); de novo às 16:47 (21,47 e 26,85; 31,40 e 39,53) |
+| G1.17 | ✔ **os 4 perfis dentro de ±3%** (o critério ±8%) na imagem inteira e na rua, no 0,5 e no 1,0, contra as duas medidas do Mínimo: o BAIXO (0,85; 0,20) de −0,5% a +2,4%, o MEDIO (0,85; 0,20) de −2,1% a +0,1%, o ALTO (0,85; 0,20) de −2,6% a −0,2%, o ULTRA (0,80; 0,20) de −2,3% a −0,5% |
+| G1.18 | ✔ nenhuma rua abaixo de −8% (a mais escura, o ALTO, −2,6%) |
+| G1.19 | ✔ a tabela no doc 24 §7.5 (os 4 perfis e as variantes) |
+| G1.20 | ✔ as pranchas (`g1-atmosfera-parcial.jpg`, `g1-atmosfera-ultra.jpg`, `g1-sombra-dos-veiculos.jpg`, `g1-noite-5-degraus.jpg`); nenhum ERROR do shader no log das rodadas que valem |
+| G1.21 | ✔ a seção 7 do doc 24; o `python lab/t_docs.py` neste worktree só falha pelos links para o `docs/video/`, que o sparse checkout deixou fora |

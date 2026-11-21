@@ -56,7 +56,10 @@ public final class RuinasQueGuardam {
 		ACHOU,
 		/** vasculhado agora, sem nada */
 		NADA,
-		/** o lugar já tinha sido vasculhado */
+		/**
+		 * "já revirado": o lugar já tinha sido vasculhado (a marca em algum bloco do grupo), ou a porta do contêiner não pode sortear
+		 * (quebrada ou ambígua pela votação do PortaDoConteiner), sem marca nenhuma
+		 */
 		JA_VASCULHADO
 	}
 
@@ -68,8 +71,8 @@ public final class RuinasQueGuardam {
 	 * @param saida  a face por onde o achado sai
 	 * @param grupo  os blocos do lugar (a chave primeiro); os que passam à forma aberta
 	 * @param bloco  o bloco
-	 * @param inteira o lugar pode sortear: na porta do contêiner, a porta FECHADA inteira de um contêiner só, pelas âncoras do corpo (o
-	 *                PortaDoConteiner); nos outros grupos, sempre
+	 * @param inteira o lugar pode sortear: na porta do contêiner, a porta FECHADA inteira de um contêiner só, confirmada pela votação do
+	 *                próprio contêiner (o PortaDoConteiner); nos outros grupos, sempre
 	 */
 	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato, boolean inteira) {
 	}
@@ -188,7 +191,7 @@ public final class RuinasQueGuardam {
 
 	/**
 	 * Vasculha o lugar (no servidor). "Já revirado" em dois casos: qualquer bloco do grupo já tem a marca; ou a porta do contêiner não pode
-	 * sortear (quebrada, aberta ou ambígua pelas âncoras do corpo: o PortaDoConteiner), sem marca nenhuma. Senão, o Vasculhar da L0 no
+	 * sortear (quebrada ou ambígua pela votação do PortaDoConteiner), sem marca nenhuma. Senão, o Vasculhar da L0 no
 	 * bloco-chave, com a chance dada; no bloco de um só com a forma aberta, o Vasculhar a põe; no grupo, TODOS os blocos dele ficam marcados no
 	 * anexo e os que ainda guardam passam à forma aberta (se o desenho a tem).
 	 */
@@ -201,9 +204,9 @@ public final class RuinasQueGuardam {
 				return Resultado.JA_VASCULHADO;
 			}
 		}
-		// a porta do contêiner só sorteia INTEIRA (a decisão do integrador de 21/11/2026): a porta FECHADA de um contêiner só, achada pela
-		// geometria de verdade, as âncoras no corpo atrás dela (o PortaDoConteiner; a 3ª onda, o D16 e o D24); a quebrada, a aberta e a
-		// ambígua dão "já revirado", e nunca um quadrado atravessado
+		// a porta do contêiner só sorteia INTEIRA (a decisão do integrador de 21/11/2026): a porta FECHADA de um contêiner só, confirmada pela
+		// votação das fatias da porta e do corpo (o PortaDoConteiner; a 4ª onda); a quebrada e a ambígua dão "já revirado" (na dúvida, nunca o
+		// quadrado atravessado; o limite, as colunas de fora dos vizinhos destruídas no comprimento inteiro, está no PortaDoConteiner)
 		if (!alvo.inteira()) {
 			return Resultado.JA_VASCULHADO;
 		}
@@ -216,7 +219,7 @@ public final class RuinasQueGuardam {
 			return Resultado.JA_VASCULHADO;
 		}
 		if (grupo) {
-			// e o grupo inteiro na marca: nenhum pedaço vira a chave de um sorteio novo (o guichê de cima, a porta com a paridade mudada)
+			// e o grupo inteiro na marca: nenhum pedaço vira a chave de um sorteio novo (o guichê de cima, a porta que depois perde um bloco)
 			for (BlockPos p : alvo.grupo()) {
 				Vasculhar.marcarComoVasculhado(level, p);
 			}
@@ -277,9 +280,10 @@ public final class RuinasQueGuardam {
 	}
 
 	/**
-	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. A porta é a da
-	 * geometria de verdade, pelas âncoras no corpo atrás dela (o PortaDoConteiner: a altura pela pilha desde o chão, o lado pela fileira no
-	 * plano do corpo); a chave é a de baixo à esquerda (o anti-horário da frente). O Alvo diz se ela pode sortear.
+	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. A porta é o único
+	 * quadrado inteiro que a votação do próprio contêiner confirma (o PortaDoConteiner: as linhas e as colunas do quadrado na fatia da porta e
+	 * nas do corpo, contadas só pelos blocos sem marca, da mesma frente e da mesma cor); a chave é a de baixo à esquerda (o anti-horário da
+	 * frente). O Alvo diz se ela pode sortear.
 	 */
 	@Nullable
 	private static Alvo portaDoConteiner(Level level, BlockPos pos, BlockState estado, Forma forma, Candidato c, @Nullable Direction face) {
@@ -291,20 +295,17 @@ public final class RuinasQueGuardam {
 			return null;
 		}
 		Block bloco = estado.getBlock();
-		PortaDoConteiner.Leitor leitor = new PortaDoConteiner.Leitor() {
-			@Override
-			public PortaDoConteiner.Peca peca(BlockPos p) {
-				BlockState s = level.getBlockState(p);
-				if (!s.is(bloco) || !s.hasProperty(HorizontalDirectionalBlock.FACING)) {
-					return null;
-				}
-				return new PortaDoConteiner.Peca(valor(s, "parte"), s.getValue(HorizontalDirectionalBlock.FACING), valor(s, "cor"));
+		PortaDoConteiner.Leitor leitor = p -> {
+			BlockState s = level.getBlockState(p);
+			if (!s.is(bloco) || !s.hasProperty(HorizontalDirectionalBlock.FACING)) {
+				return null;
 			}
-
-			@Override
-			public boolean ar(BlockPos p) {
-				return level.getBlockState(p).isAir();
+			// o que tem a marca não conta (a 4ª onda): o bloco posto pelo jogador nasce marcado (o gancho da L0), e a porta revirada também;
+			// só o que a geração pôs vota (no cliente o anexo não vem, e a marca é sempre falsa: lá só importa o alvo não ser nulo)
+			if (Vasculhar.jaVasculhado(level, p)) {
+				return null;
 			}
+			return new PortaDoConteiner.Peca(valor(s, "parte"), s.getValue(HorizontalDirectionalBlock.FACING), valor(s, "cor"));
 		};
 		PortaDoConteiner.Porta achada = PortaDoConteiner.achar(leitor, pos, porta);
 		return new Alvo(achada.canto(), forma, porta, PortaDoConteiner.posicoes(achada.canto(), porta), bloco, c, achada.inteira());

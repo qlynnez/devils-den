@@ -15,6 +15,7 @@ import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
 import net.minecraft.world.entity.decoration.Painting;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,14 +29,24 @@ import net.minecraft.world.phys.Vec3;
  * evento vai pelo pacote direto só a quem está a menos de 8 blocos (a regra da V6, {@link VozDaCriatura#ouveNoMundo}), e quem está de 8 a 64
  * vê as partículas do bloco, sem o som ({@link #blocoQueQuebra}).
  * <p>
- * O QUE QUEBRA POR TABELA: tirado o bloco (o {@code removeBlock} com os vizinhos), o jogo quebra quem perdeu o apoio (o
+ * O QUE QUEBRA POR TABELA: tirado o bloco (o {@code removeBlock} com os vizinhos), o jogo quebra no mesmo tique quem perdeu o apoio (o
  * {@code Block.updateOrDestroy} → o {@code Level.destroyBlock} → o 2001: a outra metade da porta de ferro, a escada, a placa de parede, o
- * botão e a alavanca presos nele); e a moldura, o quadro e o nó da guia caem no tique deles, com o som deles a 16 blocos
- * ({@code HangingEntity.tick}: a cada 100 tiques). Com o {@link #tirar}, a ação de tirar roda numa ZONA: todo 2001 que o servidor manda
- * dentro dela (o mixin do {@code ServerLevel.levelEvent}, {@link #desviar}) vira o {@link #blocoQueQuebra}; e, no fim, o pendurado sem apoio
- * na área cai na hora, sem o som do jogo, com o som dele só a menos de 8 blocos. O bloco quebra igual, os itens caem igual: só o som muda.
+ * botão e a alavanca presos nele; a planta comum em cima dele, a flor, a grama, a muda e a plantação, pelo {@code BushBlock.updateShape},
+ * que dá o ar); e a moldura, o quadro e o nó da guia caem no tique deles, com o som deles a 16 blocos ({@code HangingEntity.tick}: a cada
+ * 100 tiques). Com o {@link #tirar}, a ação de tirar roda numa ZONA: todo 2001 que o servidor manda dentro dela (o mixin do
+ * {@code ServerLevel.levelEvent}, {@link #desviar}) vira o {@link #blocoQueQuebra}; e, no fim, o pendurado que ficou sem apoio na área cai
+ * na hora, sem o som do jogo, e o som dele, nas mesmas condições do jogo (o quadro só com o {@code doEntityDrops} ligado; nenhum, se ele já
+ * era calado), vai só a quem está a menos de 8 blocos. O bloco quebra igual, os itens caem igual: só o som muda.
  * <p>
- * Só no fio do servidor (a zona é dele). Fica de fora o que quebra num tique depois (a planta e o bloco que cai com o tique agendado): no
+ * O PILAR QUE AFUNDA (a 4ª onda da revisão, 21/11/2026): a base tirada roda na zona SEM a procura dos pendurados (a área nula), porque a
+ * coluna desce logo depois para o lugar dela, no mesmo tique, e o pendurado preso na base fica preso no bloco que desceu, como no jogo
+ * (ele só confere o apoio no tique dele, e a base já está cheia). A procura fica para a zona do afundar, depois que a coluna desceu: cai
+ * só o que continuou sem apoio (a moldura no lado do topo).
+ * <p>
+ * Só no fio do servidor (a zona é dele). Fica de fora o que quebra num tique depois, pelo tique agendado: a cana-de-açúcar, o cacto, o
+ * bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a planta e a flor do coro, o caule da plantaforma grande, o
+ * andaime, o espeleotema pontiagudo em pé e o bloco que cai (a 5ª onda da revisão, 21/11/2026: o {@code updateShape} deles agenda o tique,
+ * e o {@code destroyBlock} vem no tique, já fora da zona). A muda de bambu e a trepadeira comum quebram na hora e já saem caladas. No
  * abrigo, raro.
  */
 public final class QuebraCalada {
@@ -52,9 +63,10 @@ public final class QuebraCalada {
 
 	/**
 	 * Roda a ação de tirar o bloco (o {@code removeBlock}, o pilar que afunda); se {@code calada} (a silenciosa), dentro da zona, e depois
-	 * derruba sem o som do jogo os pendurados sem apoio na {@code area}. Devolve o que a ação devolve.
+	 * derruba sem o som do jogo os pendurados sem apoio na {@code area} (nula: sem a procura, a base do pilar que vai afundar). Devolve o que
+	 * a ação devolve.
 	 */
-	public static <T> T tirar(boolean calada, ServerLevel level, AABB area, Supplier<T> acao) {
+	public static <T> T tirar(boolean calada, ServerLevel level, @Nullable AABB area, Supplier<T> acao) {
 		if (!calada) {
 			return acao.get();
 		}
@@ -68,7 +80,9 @@ public final class QuebraCalada {
 			dentro--;
 			fio = dentro > 0 ? antes : null;
 		}
-		penduradosSemApoio(level, area);
+		if (area != null) {
+			penduradosSemApoio(level, area);
+		}
 		return r;
 	}
 
@@ -109,11 +123,13 @@ public final class QuebraCalada {
 	/**
 	 * Os pendurados (a moldura, o quadro, o nó da guia) na área que perderam o apoio caem agora, como no tique deles (o {@code discard} e o
 	 * {@code dropItem}: o item cai igual), sem o som do jogo (o {@code setSilent}: o {@code Entity.playSound} não toca), e o som deles vai só
-	 * a quem está a menos de 8 blocos, na categoria e no lugar deles.
+	 * a quem está a menos de 8 blocos, na categoria e no lugar deles, nas mesmas condições do jogo: o pendurado que já era calado (o
+	 * {@code Silent}) cai mudo, e o quadro só soa com o {@code doEntityDrops} ligado ({@link #somDeCair}).
 	 */
 	static void penduradosSemApoio(ServerLevel level, AABB area) {
 		for (HangingEntity h : level.getEntitiesOfClass(HangingEntity.class, area, x -> x.isAlive() && !x.survives())) {
-			SoundEvent som = somDeCair(h);
+			// o Silent de antes (o /summon e o /data): no jogo, ele cai mudo (o Entity.playSound olha o isSilent)
+			SoundEvent som = h.isSilent() ? null : somDeCair(h);
 			h.setSilent(true);
 			h.discard();
 			h.dropItem(null);
@@ -121,14 +137,18 @@ public final class QuebraCalada {
 		}
 	}
 
-	/** O som do pendurado que cai ({@code ItemFrame.dropItem}, {@code Painting.dropItem}, {@code LeashFenceKnotEntity.dropItem}). */
+	/**
+	 * O som do pendurado que cai ({@code ItemFrame.dropItem}, {@code Painting.dropItem}, {@code LeashFenceKnotEntity.dropItem}). O quadro só
+	 * soa com o {@code doEntityDrops} ligado: no jogo, o som e o item estão dentro do if da regra ({@code Painting.java:149-156}); a moldura e
+	 * o nó soam sempre.
+	 */
 	@Nullable
 	static SoundEvent somDeCair(HangingEntity h) {
 		if (h instanceof ItemFrame moldura) {
 			return moldura.getBreakSound();
 		}
 		if (h instanceof Painting) {
-			return SoundEvents.PAINTING_BREAK;
+			return h.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS) ? SoundEvents.PAINTING_BREAK : null;
 		}
 		if (h instanceof LeashFenceKnotEntity) {
 			return SoundEvents.LEASH_KNOT_BREAK;

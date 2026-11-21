@@ -75,6 +75,7 @@ import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -899,7 +900,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			Painting quadro = new Painting(level, outro.south(), Direction.SOUTH, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(
 					PaintingVariants.KEBAB));
 			level.addFreshEntity(quadro);
-			BlockPos[] presos = {escada, placa, botao, alavanca};
+			// a planta comum em cima do bloco (a papoula na terra posta): quebra no mesmo tique (o BushBlock.updateShape dá o ar), na zona
+			BlockPos terra = a.absolutePos(new BlockPos(6, 1, 7));
+			por(a, 6, 1, 7, TERRA, true);
+			BlockPos flor = terra.above();
+			level.setBlock(flor, Blocks.POPPY.defaultBlockState(), Block.UPDATE_ALL);
+			BlockPos[] presos = {escada, placa, botao, alavanca, flor};
 			for (BlockPos p : presos) {
 				a.assertFalse(level.getBlockState(p).isAir(), "o preso não ficou em " + p.toShortString());
 			}
@@ -909,6 +915,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			longe.clear();
 			QuebraCalada.tirar(true, level, new AABB(bloco).inflate(3.0), () -> level.removeBlock(bloco, false));
 			QuebraCalada.tirar(true, level, new AABB(outro).inflate(3.0), () -> level.removeBlock(outro, false));
+			QuebraCalada.tirar(true, level, new AABB(terra).inflate(3.0), () -> level.removeBlock(terra, false));
 			for (BlockPos p : presos) {
 				a.assertTrue(level.getBlockState(p).isAir(), "o preso não caiu com o bloco: " + level.getBlockState(p));
 				a.assertTrue(recebeuOEvento(perto, LevelEvent.PARTICLES_DESTROY_BLOCK, p), "o jogador a 5 blocos não ouviu cair o preso em "
@@ -944,6 +951,139 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			}
 			tirar(a, tirar.toArray(new Entity[0]));
 		}
+	}
+
+	/**
+	 * O PENDURADO DA SILENCIOSA SOA COMO NO JOGO (a 4ª onda da revisão independente, 21/11/2026): o quadro que cai com o
+	 * {@code doEntityDrops} desligado não soa nem solta o item ({@code Painting.dropItem}: tudo dentro do if da regra), e a moldura já calada
+	 * (o {@code Silent}) cai muda ({@code Entity.playSound}); a moldura comum soa, só a menos de 8 blocos. Num lote próprio: a regra do jogo
+	 * muda e volta no fim.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_silenciosa_pendurado_mudo", timeoutTicks = 100)
+	public void oPenduradoDaSilenciosaSoaComoNoJogo(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		GameRules.BooleanValue regra = level.getGameRules().getRule(GameRules.RULE_DOENTITYDROPS);
+		boolean regraAntes = regra.get();
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		List<Entity> tirar = new ArrayList<>();
+		try {
+			tirar.add(ouvinte(a, 8.5, 1.0, 9.5, perto));
+			tirar.add(ouvinte(a, 8.5, 1.0, 16.5, longe));
+			BlockPos doQuadro = a.absolutePos(new BlockPos(4, 1, 4));
+			por(a, 4, 1, 4, PEDRA, true);
+			Painting quadro = new Painting(level, doQuadro.south(), Direction.SOUTH, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(
+					PaintingVariants.KEBAB));
+			level.addFreshEntity(quadro);
+			BlockPos daCalada = a.absolutePos(new BlockPos(8, 1, 4));
+			por(a, 8, 1, 4, PEDRA, true);
+			ItemFrame calada = new ItemFrame(level, daCalada.south(), Direction.SOUTH);
+			calada.setSilent(true);
+			level.addFreshEntity(calada);
+			BlockPos daComum = a.absolutePos(new BlockPos(12, 1, 4));
+			por(a, 12, 1, 4, PEDRA, true);
+			ItemFrame comum = new ItemFrame(level, daComum.south(), Direction.SOUTH);
+			level.addFreshEntity(comum);
+			a.assertTrue(quadro.survives() && calada.survives() && comum.survives(), "um pendurado não se segura");
+
+			perto.clear();
+			longe.clear();
+			regra.set(false, level.getServer());
+			QuebraCalada.tirar(true, level, new AABB(doQuadro).inflate(3.0), () -> level.removeBlock(doQuadro, false));
+			regra.set(regraAntes, level.getServer());
+			QuebraCalada.tirar(true, level, new AABB(daCalada).inflate(3.0), () -> level.removeBlock(daCalada, false));
+			QuebraCalada.tirar(true, level, new AABB(daComum).inflate(3.0), () -> level.removeBlock(daComum, false));
+			a.assertTrue(quadro.isRemoved() && calada.isRemoved() && comum.isRemoved(), "um pendurado não caiu com o bloco");
+			List<String> errado = new ArrayList<>();
+			if (ouviuOSom(perto, SoundEvents.PAINTING_BREAK, doQuadro.south())) {
+				errado.add("o quadro soou com o doEntityDrops desligado (no jogo, ele cai mudo)");
+			}
+			if (ouviuOSom(perto, SoundEvents.ITEM_FRAME_BREAK, daCalada.south())) {
+				errado.add("a moldura já calada (o Silent) soou (no jogo, ela cai muda)");
+			}
+			if (!ouviuOSom(perto, SoundEvents.ITEM_FRAME_BREAK, daComum.south())) {
+				errado.add("a moldura comum não soou ao jogador a 5 blocos");
+			}
+			if (ouviuOSom(longe, SoundEvents.ITEM_FRAME_BREAK, daComum.south())) {
+				errado.add("a moldura comum soou ao jogador a 12 blocos");
+			}
+			AABB area = new AABB(a.absolutePos(new BlockPos(0, -2, 0))).minmax(new AABB(a.absolutePos(new BlockPos(16, 6, 10))));
+			long quadros = level.getEntitiesOfClass(ItemEntity.class, area, i -> i.getItem().is(Items.PAINTING)).size();
+			if (quadros != 0) {
+				errado.add("com o doEntityDrops desligado, o quadro soltou o item (" + quadros + ")");
+			}
+			a.assertTrue(errado.isEmpty(), String.join("; ", errado));
+			medida("o pendurado da silenciosa: o quadro sem a regra e a moldura calada caem mudos; a comum soa só de perto");
+			a.succeed();
+		} finally {
+			regra.set(regraAntes, level.getServer());
+			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(a.absolutePos(new BlockPos(0, -2, 0))).minmax(
+					new AABB(a.absolutePos(new BlockPos(16, 6, 10)))))) {
+				item.discard();
+			}
+			tirar(a, tirar.toArray(new Entity[0]));
+		}
+	}
+
+	/**
+	 * OS PENDURADOS NA BASE DO PILAR FICAM, COM A SILENCIOSA (a 4ª onda da revisão independente, 21/11/2026, a regressão do pilar: a zona da
+	 * base tirada procurava os pendurados com a base ainda vazia, antes de a coluna descer): o pilar de terra posta (4 de altura) com o jogador
+	 * em cima, a silenciosa na N3; na base, uma moldura com um graveto (na face leste) e um quadro 1 × 1 (na face oeste); no topo, uma moldura
+	 * com uma pederneira (na face norte). Roída a base, a coluna afunda um bloco: a moldura e o quadro da base ficam, presos no bloco que
+	 * desceu, como com a comum e no jogo (o pendurado só confere o apoio no tique dele, e a base já está cheia); a do topo perde o apoio e cai
+	 * uma vez, com o item, e o som dela chega ao jogador do topo e não ao de longe.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_pendurados", timeoutTicks = 600)
+	public void osPenduradosNaBaseDoPilarFicamComASilenciosa(GameTestHelper a) {
+		arena(a);
+		for (int y = 0; y <= 3; y++) {
+			por(a, 4, y, 4, TERRA, true);
+		}
+		caixa(a, 4, 18, 2, PEDRA, false);
+		ServerLevel level = a.getLevel();
+		BlockPos base = a.absolutePos(new BlockPos(4, 0, 4));
+		BlockPos topo = a.absolutePos(new BlockPos(4, 3, 4));
+		ItemFrame daBase = new ItemFrame(level, base.east(), Direction.EAST);
+		daBase.setItem(new ItemStack(Items.STICK));
+		level.addFreshEntity(daBase);
+		Painting quadro = new Painting(level, base.west(), Direction.WEST, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(PaintingVariants.KEBAB));
+		level.addFreshEntity(quadro);
+		ItemFrame doTopo = new ItemFrame(level, topo.north(), Direction.NORTH);
+		doTopo.setItem(new ItemStack(Items.FLINT));
+		level.addFreshEntity(doTopo);
+		List<Packet<?>> perto = Collections.synchronizedList(new ArrayList<>());
+		List<Packet<?>> longe = Collections.synchronizedList(new ArrayList<>());
+		ServerPlayer j = ouvinte(a, 4.5, 4, 4.5, perto);
+		ServerPlayer outro = ouvinte(a, 4.5, 0, 18.5, longe);
+		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeSilenciosa(0x4A1DL, 1.5), 3);
+		aoFim(a, 600, c, j, outro);
+		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
+		a.assertTrue(daBase.survives() && quadro.survives() && doTopo.survives(), "um pendurado não se segura no pilar");
+		cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		AABB chao = new AABB(a.absolutePos(new BlockPos(-2, -2, -2))).minmax(new AABB(a.absolutePos(new BlockPos(10, 8, 10))));
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (a fase " + c.fase() + "; " + e.motivo() + ")");
+			a.assertTrue(level.getBlockState(topo).isAir(), "o topo do pilar não desceu");
+			a.assertTrue(!daBase.isRemoved() && daBase.survives(), "a moldura da base caiu (com a comum e no jogo, ela fica presa no bloco que desceu)");
+			a.assertTrue(!quadro.isRemoved() && quadro.survives(), "o quadro da base caiu (com a comum e no jogo, ele fica preso no bloco que desceu)");
+			a.assertTrue(doTopo.isRemoved(), "a moldura do topo não caiu sem o apoio");
+			int molduras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.ITEM_FRAME)).size();
+			int pederneiras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.FLINT)).size();
+			int gravetos = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.STICK)).size();
+			int quadros = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.PAINTING)).size();
+			a.assertTrue(molduras == 1 && pederneiras == 1 && gravetos == 0 && quadros == 0, "os itens no chão: " + molduras + " moldura(s), "
+					+ pederneiras + " pederneira(s), " + gravetos + " graveto(s), " + quadros + " quadro(s) (só a moldura do topo e o item dela)");
+			a.assertTrue(ouviuOSom(perto, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador do topo não ouviu a moldura do topo cair");
+			a.assertFalse(ouviuOSom(longe, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador de longe ouviu a moldura do topo cair");
+			medida("os pendurados no pilar da silenciosa: os da base ficaram no bloco que desceu; a moldura do topo caiu, só de perto");
+			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, chao)) {
+				item.discard();
+			}
+			daBase.discard();
+			quadro.discard();
+			tirar(a, c, j, outro);
+		});
 	}
 
 	/** A tocha presa no bloco rachado, do lado de dentro do cômodo (o centro em cx, cz). */
