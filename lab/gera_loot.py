@@ -55,6 +55,14 @@ LIBERADOS = {
     "Q35": ["diamond_sword", "diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"],
 }
 
+# As mensagens do loot ao jogador, nas duas linguas das Ruinas (a revisao independente de 21/11/2026: nada fixo em portugues). As chaves sao
+# as do Vasculhar.MENSAGEM_NADA e do MENSAGEM_JA_REVIRADO (a L3 usa as mesmas no RuinasQueGuardam). Os textos sao PROPOSTA: (pt_br, en_us).
+LANG = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas", "lang")
+MENSAGENS = {
+    "devilsden_ruinas.vasculhar.nada": ("Nada de útil.", "Nothing useful."),
+    "devilsden_ruinas.vasculhar.ja_revirado": ("Já foi revirado.", "Already searched."),
+}
+
 GASTO = (0.15, 0.65)    # a durabilidade que SOBRA na arma e na roupa achada (SetItemDamageFunction.java:39-49)
 FOGO = 0.02             # a parte das espadas de ferro de T3, T4 e do cofre com o Aspecto Flamejante I (Q29: 1 a 3%)
 ENCANTADO_T4 = 0.10     # a parte das pecas de ferro do T4 com Afiacao, Protecao ou Inquebravel I-II
@@ -621,6 +629,18 @@ def conferir():
     assert not falhas, "\n".join(map(str, falhas))
 
 
+def mensagens():
+    """Escreve as MENSAGENS no pt_br.json e no en_us.json das Ruinas (as outras chaves, de outros geradores, ficam como estao)."""
+    for arquivo, i in (("pt_br.json", 0), ("en_us.json", 1)):
+        caminho = os.path.join(LANG, arquivo)
+        dados = json.load(open(caminho, encoding="utf-8"))
+        for chave, textos in MENSAGENS.items():
+            dados[chave] = textos[i]
+        with open(caminho, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dados, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+
+
 def _alheios():
     """Os arquivos (e o tamanho) das pastas de loot_tables/ que nao sao deste gerador: antes e depois de escrever, iguais."""
     saida = {}
@@ -667,7 +687,9 @@ def main():
     with open(ALVOS, "w", encoding="utf-8", newline="\n") as f:
         json.dump(alvos, f, indent=1, ensure_ascii=False, sort_keys=True)
         f.write("\n")
-    print(f"{len(TABELAS)} tabelas em {os.path.relpath(DESTINO, RAIZ)}; os alvos em {os.path.relpath(ALVOS, RAIZ)}")
+    mensagens()
+    print(f"{len(TABELAS)} tabelas em {os.path.relpath(DESTINO, RAIZ)}; os alvos em {os.path.relpath(ALVOS, RAIZ)}; "
+          f"{len(MENSAGENS)} mensagens nas duas linguas das Ruinas")
     if "--lista" in sys.argv:
         print("\n| tabela | menor | pilhas | comida (pontos) | arma | armadura | escudo | balde | sementes | fogo/ferro | vazio |")
         print("|---|---|---|---|---|---|---|---|---|---|---|")

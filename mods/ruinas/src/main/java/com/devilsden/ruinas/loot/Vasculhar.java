@@ -51,6 +51,12 @@ import net.minecraft.world.phys.Vec3;
  * muda: o vasculhar só existe no clique).
  */
 public final class Vasculhar {
+	/**
+	 * As chaves das mensagens ao jogador (a revisão independente de 21/11/2026: nada fixo em português), no pt_br.json e no en_us.json das
+	 * Ruínas, escritas pelo lab/gera_loot.py. A L3 (o RuinasQueGuardam) usa as mesmas.
+	 */
+	public static final String MENSAGEM_NADA = "devilsden_ruinas.vasculhar.nada";
+	public static final String MENSAGEM_JA_REVIRADO = "devilsden_ruinas.vasculhar.ja_revirado";
 	/** O máximo de pilhas que um clique solta (o "menor" das tabelas vasculhar/*). */
 	public static final int MAXIMO_DE_PILHAS = 3;
 	/** O sal da semente do achado (a posição e o mundo). */
@@ -158,7 +164,8 @@ public final class Vasculhar {
 
 	/**
 	 * O {@code use} de um bloco que se vasculha. No cliente, só o braço (o cliente não sabe da marca do anexo). No servidor, o
-	 * {@link #vasculhar}; o aviso na barra quando não acha nada ou o lugar já foi revirado.
+	 * {@link #vasculhar}; o aviso na barra quando não acha nada ou o lugar já foi revirado ({@link #MENSAGEM_NADA}, {@link #MENSAGEM_JA_REVIRADO},
+	 * na língua do jogador).
 	 *
 	 * @param tabela      a tabela da {@link TabelasDoLoot} (vasculhar/PAPEL, vasculhar/lixo, carga/mercadoria...)
 	 * @param chance      a chance de o lugar ter algo (de 0 a 1; a da lista de quem chama)
@@ -171,9 +178,9 @@ public final class Vasculhar {
 		}
 		Resultado r = vasculhar(servidor, pos, jogador, hit.getDirection(), tabela, chance, formaAberta);
 		if (r == Resultado.NADA) {
-			jogador.displayClientMessage(Component.literal("Nada de útil."), true);
+			jogador.displayClientMessage(Component.translatable(MENSAGEM_NADA), true);
 		} else if (r == Resultado.JA_VASCULHADO) {
-			jogador.displayClientMessage(Component.literal("Já foi revirado."), true);
+			jogador.displayClientMessage(Component.translatable(MENSAGEM_JA_REVIRADO), true);
 		}
 		return InteractionResult.CONSUME;
 	}
