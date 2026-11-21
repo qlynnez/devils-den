@@ -472,13 +472,14 @@ const float wetnessHalflife         = 70.0;
 // ----------------
 
 // (Devils Den Shaders, 20/11/2026: o que o fork muda no Photon; ver CREDITOS.txt e include/devilsden/)
+// (21/11/2026, a G1-p2: os padroes daqui sao os do perfil ALTO, a noite inclusive: DD_NOITE_CHAO 0.85 e DD_NOITE_CEU 0.20)
 
   #define DD_NEBLINA // A neblina da Atmosfera do Devils Den (a manha, a poeira, a areia, as cinzas) por cima, pelos numeros do jogo
   #define DD_CEU_FECHADO // O ceu fechado dos raios secos (a cor do ceu do jogo e o dia mais escuro)
   #define DD_NOITE // A noite pelo alvo medido sem shader (o mesmo escuro em todos os degraus)
   #define DD_BRILHO_DO_JOGO // O brilho do jogador (Opcoes > Video) clareia a noite como sem shader
-  #define DD_NOITE_CHAO 1.00 // [0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00 2.05 2.10 2.15 2.20 2.25 2.30 2.35 2.40 2.45 2.50 2.55 2.60 2.65 2.70 2.75 2.80 2.85 2.90 2.95 3.00]
-  #define DD_NOITE_CEU 1.00 // [0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00]
+  #define DD_NOITE_CHAO 0.85 // [0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00 1.05 1.10 1.15 1.20 1.25 1.30 1.35 1.40 1.45 1.50 1.55 1.60 1.65 1.70 1.75 1.80 1.85 1.90 1.95 2.00 2.05 2.10 2.15 2.20 2.25 2.30 2.35 2.40 2.45 2.50 2.55 2.60 2.65 2.70 2.75 2.80 2.85 2.90 2.95 3.00]
+  #define DD_NOITE_CEU 0.20 // [0.00 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.00]
 
 // -----------------
 //   Miscellaneous
