@@ -43,8 +43,15 @@ O pedido é a seção "Pacote 1" de `pedidos/L1.md`; o tronco do loot é o `docs
 | o cômodo da cena saqueada (a sala saqueada, o mercado saqueado, a farmácia saqueada) e a vendinha saqueada | 15% | "15% nos saqueados" |
 | o guarda-volumes metade arrombado (as variantes 3 a 5) | a metade da conta | a metade que ficou fechada |
 | o COFRE fechado (a variante 4, 1 em 10 cofres) | 80%, com `chests/cofre_fechado` | o raro; nem todo cofre fechado tem algo (nada com cara de padrão) |
-| a troca (o baú da Construcao) | a de hoje: 85% (os 15% saqueados nascem sem tabela, `Construcao.SAQUEADO`) | o marcador do desenho |
+| a troca (o baú da Construcao) | a de hoje: ~85% (os 15% saqueados nascem sem tabela, `Construcao.SAQUEADO`, nas Ruínas), também no prédio destruído e no cômodo saqueado | o marcador do desenho; ⚑ FORA da faixa da Q37 (a nota abaixo) |
 | a rede | o conteúdo do baú inteiro | |
+
+⚑ **A troca fora da faixa** (a revisão independente da Alpha, 21/11/2026; os céticos confirmaram): a faixa da Q37 (de 20 a 35%; 15% nos
+saqueados) vale para tudo o que o `LootNosMoveis` grava (os prédios, a base, a indústria, o metrô, a barricada), mas NÃO para o guardado da
+troca: a chance dele mora no `Construcao.SAQUEADO` (~85%), e a linha do `LootNosMoveis` não o alcança. Ele é ~47% dos guardados com loot
+de uma metrópole (462 de 989, a medida de 20/11/2026). O destruído tem menos só pela quantidade de baús (o `Arquiteto.guardar`, 0,45 + 0,55
+× o estado), não por móvel. Pôr a troca na faixa leva os com loot da metrópole de 989 para ~650 a 700. O código fica até o dono responder
+(a pergunta é do integrador).
 
 ## 4. O vazio por desenho (nunca com tabela)
 

@@ -281,5 +281,7 @@
   "block.devilsden_decoracao.fuligem_na_parede": "Soot on the wall",
   "block.devilsden_decoracao.pneu_pintado": "Painted playground tire",
   "block.devilsden_decoracao.balanca_decimal": "Platform beam scale",
-  "block.devilsden_decoracao.skate": "Abandoned skateboard"
+  "block.devilsden_decoracao.skate": "Abandoned skateboard",
+  "devilsden_decoracao.cama.vai_acordar_aqui": "You will wake up here.",
+  "devilsden_decoracao.cama.sem_lugar_livre": "There is no free space beside it."
 }
