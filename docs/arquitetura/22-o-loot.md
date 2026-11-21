@@ -332,8 +332,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   ou mais num contêiner de 6, e 27 num de 12). **O limite**, que nenhuma regra sem um dado no próprio bloco fecha (e a geração não muda):
   se o jogador destrói as colunas (ou as linhas) de fora dos vizinhos da mesma cor no comprimento inteiro, a porta inclusive, o que sobra é
   igual, bloco a bloco, a contêineres inteiros deslocados de 1 (o `PortaDoConteinerTest.oLimite...` prova que os dois mundos dão a mesma
-  resposta): dos dois lados, os quadrados deslocados sorteiam; de um lado só, a dúvida dá "já revirado". O estrago pesado da medida (30%
-  de todo bloco em volta) é o mesmo caso: o corpo dos vizinhos destruído no padrão do contêiner deslocado. Nunca sai loot a mais: cada
+  resposta): dos dois lados, os quadrados deslocados sorteiam; de um lado só, a dúvida dá "já revirado". Os atravessados que sobram no
+  estrago pesado da medida (com a vantagem de 3: 4 cliques com 15% em 2 fileiras, nenhum com 20%, de 12 a 20 com 30%) são o mesmo caso: o
+  corpo dos vizinhos destruído no padrão do contêiner deslocado. Nunca sai loot a mais: cada
   sorteio gasta 4 portas fechadas sem marca, que o `revirar` marca e abre, e nunca há mais sorteios do que portas fechadas geradas. Só pela
   face da porta; a chave é a de baixo à esquerda); a banca de jornal (3 × 2 por 2 de
   alto; a chave é a parte 1 de baixo; o achado sai pela frente); a caçamba de entulho (3 × 2; o achado sai por cima); o guichê (2 de alto; a
