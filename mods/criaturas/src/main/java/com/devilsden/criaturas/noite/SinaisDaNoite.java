@@ -2,6 +2,9 @@ package com.devilsden.criaturas.noite;
 
 import java.util.Locale;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -67,14 +70,18 @@ final class SinaisDaNoite {
 		return null;
 	}
 
-	/** O toque de um bloco, pelo que ele é (a porta) ou pelo som dele (o vidro, o metal, a madeira); null se não soa. */
+	/**
+	 * O toque de um bloco, pelo que ele é (a porta) ou pelo som dele (o vidro, o metal, a madeira); null se não soa. O vidro é o do jogo (a
+	 * vidraça das Ruínas) e o nosso da S0 ({@code SonsDosMateriais.tipo(Material.VIDRO)}: os cacos de vidro, as garrafas, o balcão de vidro,
+	 * o box, os espelhos; a revisão independente, 21/11/2026).
+	 */
 	@Nullable
 	static Toque toque(BlockState s) {
 		if (s.is(BlockTags.DOORS) || s.is(BlockTags.TRAPDOORS) || s.is(BlockTags.FENCE_GATES)) {
 			return s.getSoundType() == SoundType.METAL ? PORTA_DE_FERRO : PORTA;
 		}
 		SoundType t = s.getSoundType();
-		if (t == SoundType.GLASS) {
+		if (t == SoundType.GLASS || t == SonsDosMateriais.tipo(Material.VIDRO)) {
 			return CACOS;
 		}
 		if (t == SoundType.METAL || t == SoundType.ANVIL || t == SoundType.CHAIN || t == SoundType.LANTERN || t == SoundType.COPPER

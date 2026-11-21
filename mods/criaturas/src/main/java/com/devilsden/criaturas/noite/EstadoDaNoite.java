@@ -37,9 +37,9 @@ import org.jetbrains.annotations.Nullable;
  * <li><b>O registro de cada vaga</b> (salvo; o {@link Registro} da V0), por jogador e por {@link Vaga} (a PRINCIPAL é a da V0, no mesmo
  * formato do NBT): a noite, a semente, as marcas, a volta mudada, o último alvo, o atordoado e as vezes. A mesma noite, a mesma semente: o
  * diretor a recria se o jogador volta de noite. Noite nova, semente nova (escolhida pela memória e pelo contexto).</li>
- * <li><b>O jogador</b> (salvo; o {@link Jogador} da V5): o degrau da escalada, as noites contadas, a sequência e o recorde, o kit, a vez da
- * noite pesada, a âncora da atração por ficar, a memória das assinaturas vistas e a conta da noite aberta (a presença, o Pacífico, o salto
- * do relógio, o pego, a caçada sem luz).</li>
+ * <li><b>O jogador</b> (salvo; o {@link Jogador} da V5): o degrau da escalada, as noites contadas e as abertas (a noite do calendário), a
+ * sequência e o recorde, o kit, a vez da noite pesada, a âncora da atração por ficar, a memória das assinaturas vistas e a conta da noite
+ * aberta (a presença, o Pacífico, o salto do relógio, o pego, a morte, a caçada sem luz, a revelação e o ensino já feitos).</li>
  * <li><b>As ativas e as encenadas</b> (NÃO salvas): o jogador → a vaga → a criatura viva; o vulto e a revelação no palco. Ao carregar o
  * mundo, zeram (as criaturas não voltaram do disco).</li>
  * </ul>
@@ -71,6 +71,12 @@ public class EstadoDaNoite extends SavedData {
 		/** O degrau da escalada (começa em 1: a N1 encenada). */
 		public int degrau = 1;
 		public int noitesContadas;
+		/**
+		 * As noites ABERTAS (o anoitecer com ele no mundo): a noite do calendário dele, a 1ª é a 1 ({@link #noiteDoCalendario}). A silenciosa
+		 * (a Q26 no padrão: "nunca nas 2 primeiras noites") se filtra por ela, não pelo degrau, que o Difícil e a atração adiantam (a revisão
+		 * independente, 21/11/2026). Os mundos de antes dela começam nas noites contadas.
+		 */
+		public int noitesAbertas;
 		/** As noites sobrevividas seguidas (a do título; a morte zera) e o recorde. */
 		public int sequencia;
 		public int recorde;
@@ -89,16 +95,39 @@ public class EstadoDaNoite extends SavedData {
 		public boolean pacifico;
 		public boolean salto;
 		public boolean pego;
+		/** Ele morreu nesta noite, por qualquer causa (a noite não é sobrevivida; a graça é só a do {@link #pego}). */
+		public boolean morreu;
 		public boolean fechada = true;
 		public boolean pesadaHoje;
 		public int degrauDaNoite = 1;
 		public int tiquesDeCacada;
 		public boolean luzNaCacada;
+		/**
+		 * A revelação e o ensino da noite aberta já feitos (o ensino conta desde que ela nasceu): a mente refeita depois de recarregar o mundo
+		 * não os repete ({@code MenteDaNoite.retomar}; a revisão independente, 21/11/2026).
+		 */
+		public boolean revelacaoFeita;
+		public boolean ensinoFeito;
 		final EnumMap<Vaga, Registro> vagas = new EnumMap<>(Vaga.class);
 
 		@Nullable
 		public Registro vaga(Vaga v) {
 			return this.vagas.get(v);
+		}
+
+		/**
+		 * A noite que abre (o anoitecer): mais uma noite do calendário, a atração por ficar (perto da âncora da noite de antes) e o degrau da
+		 * noite. O {@code DiretorDaNoite.abrirNoite} a chama; o resto da conta (a âncora, a noite pesada) é dele.
+		 */
+		public void abrirNoite(boolean perto, int dificuldade) {
+			this.noitesAbertas++;
+			this.ficou = Escalada.ficou(this.ficou, perto);
+			this.degrauDaNoite = Escalada.degrauDaNoite(this.degrau, dificuldade, this.ficou);
+		}
+
+		/** A noite do calendário do jogador (a 1ª é a 1): a que vai à escolha da V2 no filtro da silenciosa. */
+		public int noiteDoCalendario() {
+			return Math.max(1, this.noitesAbertas);
 		}
 	}
 
@@ -135,6 +164,7 @@ public class EstadoDaNoite extends SavedData {
 				CompoundTag x = t.getCompound("v5");
 				j.degrau = Math.max(1, x.getInt("degrau"));
 				j.noitesContadas = x.getInt("noites_contadas");
+				j.noitesAbertas = x.contains("noites_abertas") ? x.getInt("noites_abertas") : j.noitesContadas;
 				j.sequencia = x.getInt("sequencia");
 				j.recorde = x.getInt("recorde");
 				j.kit = x.getBoolean("kit");
@@ -148,11 +178,14 @@ public class EstadoDaNoite extends SavedData {
 				j.pacifico = x.getBoolean("pacifico");
 				j.salto = x.getBoolean("salto");
 				j.pego = x.getBoolean("pego");
+				j.morreu = x.getBoolean("morreu");
 				j.fechada = !x.contains("fechada") || x.getBoolean("fechada");
 				j.pesadaHoje = x.getBoolean("pesada_hoje");
 				j.degrauDaNoite = Math.max(1, x.getInt("degrau_da_noite"));
 				j.tiquesDeCacada = x.getInt("tiques_de_cacada");
 				j.luzNaCacada = x.getBoolean("luz_na_cacada");
+				j.revelacaoFeita = x.getBoolean("revelacao_feita");
+				j.ensinoFeito = x.getBoolean("ensino_feito");
 			}
 			estado.jogadores.put(t.getUUID("jogador"), j);
 		}
@@ -215,6 +248,7 @@ public class EstadoDaNoite extends SavedData {
 			CompoundTag x = new CompoundTag();
 			x.putInt("degrau", j.degrau);
 			x.putInt("noites_contadas", j.noitesContadas);
+			x.putInt("noites_abertas", j.noitesAbertas);
 			x.putInt("sequencia", j.sequencia);
 			x.putInt("recorde", j.recorde);
 			x.putBoolean("kit", j.kit);
@@ -232,11 +266,14 @@ public class EstadoDaNoite extends SavedData {
 			x.putBoolean("pacifico", j.pacifico);
 			x.putBoolean("salto", j.salto);
 			x.putBoolean("pego", j.pego);
+			x.putBoolean("morreu", j.morreu);
 			x.putBoolean("fechada", j.fechada);
 			x.putBoolean("pesada_hoje", j.pesadaHoje);
 			x.putInt("degrau_da_noite", j.degrauDaNoite);
 			x.putInt("tiques_de_cacada", j.tiquesDeCacada);
 			x.putBoolean("luz_na_cacada", j.luzNaCacada);
+			x.putBoolean("revelacao_feita", j.revelacaoFeita);
+			x.putBoolean("ensino_feito", j.ensinoFeito);
 			t.put("v5", x);
 			lista.add(t);
 		}
@@ -280,6 +317,27 @@ public class EstadoDaNoite extends SavedData {
 			this.setDirty();
 		}
 		return r;
+	}
+
+	/**
+	 * O relógio VOLTOU (o {@code /time set} do 1.20.1 é absoluto: o day, o noon, o night e o midnight levam ao dia 0) para a noite
+	 * {@code noite}: a conta de cada jogador dessa noite em diante se esquece (a noite que vem abre de novo e conta), e a semente de cada vaga
+	 * também (a criatura que volta passa de novo pela escolha da V2, com a memória: nunca a mesma já vista). O diretor fecha antes as contas
+	 * abertas (sem contar). A revisão independente, 21/11/2026.
+	 */
+	public void voltouORelogio(long noite) {
+		for (Jogador j : this.jogadores.values()) {
+			if (j.diaDaConta != Long.MIN_VALUE && j.diaDaConta >= noite) {
+				j.diaDaConta = Long.MIN_VALUE;
+				j.fechada = true;
+			}
+			for (Registro r : j.vagas.values()) {
+				if (r.noite >= noite) {
+					r.noite = Long.MIN_VALUE;
+				}
+			}
+		}
+		this.setDirty();
 	}
 
 	/** O registro da vaga principal (a V0). */
