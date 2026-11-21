@@ -1,7 +1,7 @@
 ---
 title: O que o dono clica — a fumaça do pack de hoje e o envio do projeto de mod
 atualizado: 20/11/2026
-cobre: os passos do dono, um por linha, em linguagem de jogador: a parte 1 importa o zip de teste numa instância nova do app da CurseForge (a Q4, ~10 min) e a parte 2 envia o projeto de mod "Devils Den Core" (a Q15 respondida; com o sim dele, na hora; as recompensas desligadas); o que ele responde ao agente no fim de cada parte
+cobre: os passos do dono, um por linha, em linguagem de jogador: a parte 1 importa o zip de teste numa instância nova do app da CurseForge (a Q4, ~10 min) e a parte 2 envia o projeto de mod "Devils Den Core" (espera o jar final da P1 e a resposta da Q46; com o sim dele, na hora; as recompensas desligadas); o que ele responde ao agente no fim de cada parte
 ---
 
 # O que o dono clica
@@ -32,7 +32,7 @@ qual dos dois abriu.
 
 ## Parte 2 — o envio do projeto de mod (com o seu sim, na hora)
 
-A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está pronto: o de 21/11/2026, do main de hoje (o MD5 de7db9998c55af29f8e3656c37f078d9); o de 20/11 ficou velho. Só falta o seu sim.
+⚑ **O envio ESPERA duas coisas:** o jar final (a P1 o monta depois da onda de consertos e da autoauditoria, e o prova no servidor de fumaça) e a sua resposta à **Q46** (a licença dos sons do ElevenLabs). Os jars de 20/11 e de 21/11 são intermediários: **não envie nenhum deles**. A Q15 já está respondida ("ElevenLabs com crédito", 20/11/2026). Quando o agente disser que o jar final está pronto, com o MD5, siga os passos abaixo, com o seu sim.
 
 1. Entre na CurseForge pelo navegador, na sua conta de autor.
 2. Clique em **Create Project**.
@@ -48,15 +48,15 @@ A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está
     ElevenLabs, que só permite o uso não comercial, e as recompensas podem contar como uso comercial.
 11. Salve. O projeto nasce, ainda sem arquivo.
 12. Abra a aba **Files** e clique em **Upload File**.
-13. Escolha `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66 MB).
+13. Escolha o jar final que o agente indicar, na pasta `C:\Users\pedro\.devilsden-build\curseforge\envio\`.
 14. **Depois** de o arquivo carregar (a página se redesenha): marque **1.20.1**, **Fabric**, **Client**, **Server** e **Java 17**.
-15. **Display Name:** Devils Den Core 0.1.0 (Alpha).
+15. **Display Name:** Devils Den Core, a versão do jar final e "(Alpha)" (o agente diz o texto).
 16. **Release Type:** Release.
 17. **Related Projects:** procure **Fabric API** e marque **Required Dependency**.
 18. **Changelog:** cole o bloco de [[03-o-projeto-de-mod]] (ele já tem o crédito do ElevenLabs).
 19. Envie. O arquivo fica em revisão (a moderação não tem prazo; ~2.000 projetos novos por semana).
-20. Mande ao agente o número do projeto (Project ID) e o link: ele anota em [[00-curseforge]] e confere o MD5 do arquivo
-    (de7db9998c55af29f8e3656c37f078d9).
+20. Mande ao agente o número do projeto (Project ID) e o link: ele anota em [[00-curseforge]] e confere o MD5 do arquivo com o
+    do jar final.
 
 Se a CurseForge recusar o nome, use **Devils Den Mods** e avise o agente.
 

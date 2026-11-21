@@ -24,16 +24,17 @@ respondeu a Q15 em 20/11/2026, ~15:30: **"ElevenLabs com crédito"**. Desde ent�
 - o crédito "elevenlabs.io" está em quatro lugares: a descrição da página (em inglês e em português, abaixo), o changelog do
   arquivo, o `creditos.txt` do módulo das criaturas (uma linha por som) e a descrição do próprio jar (o `fabric.mod.json`);
 - ⚑ **as recompensas (Rewards) da CurseForge ficam DESLIGADAS neste projeto**: o plano gratuito do ElevenLabs só permite o uso
-  não comercial, e as recompensas podem contar como uso comercial.
+  não comercial, e as recompensas podem contar como uso comercial;
+- ⚑ **a Q46 (a licença dos sons do ElevenLabs) está aberta em 21/11/2026: o envio espera a resposta dela.**
 
 ## O arquivo
 
 | | |
 |---|---|
-| o arquivo | `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66.058.673 bytes, montado em 21/11/2026 do main `71ad5ffc`; o de 20/11/2026 ficou velho) |
-| as digitais | sha256 `9dc037a4ef3216c5238f39180df5307beb404def614bf50cdd385255d8f4da29`; MD5 `de7db9998c55af29f8e3656c37f078d9` (a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio) |
+| o arquivo | **o jar final da P1** (depois da onda de consertos e da autoauditoria), na pasta `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de 21/11/2026 (do main `71ad5ffc`, 66.058.673 bytes) é intermediário e não se envia |
+| as digitais | as do jar final (a P1 diz; a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio); as do intermediário de 21/11: sha256 `9dc037a4…`, MD5 `de7db999…` |
 | o que tem dentro | os 8 módulos em jar-in-jar (núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos); o dev nunca |
-| a versão | a do `mod_version` do build mais "+1.20.1": 0.1.0 (a decisão do integrador, 20/11/2026: o dono envia o 0.1.0; a P1 sobe o 0.2.0) |
+| a versão | a do `mod_version` do build mais "+1.20.1": a do jar final da P1 (o plano: 0.2.0) |
 | a prova | a trava do commit (cada jar é do main) e o servidor de fumaça de produção ([[01-o-pacote]]) |
 
 ## Os campos do formulário
@@ -56,8 +57,8 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 
 | campo | o valor |
 |---|---|
-| o arquivo | `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` |
-| Display Name | Devils Den Core 0.1.0 (Alpha) |
+| o arquivo | o jar final da P1, na pasta `C:\Users\pedro\.devilsden-build\curseforge\envio\` |
+| Display Name | Devils Den Core <a versão do jar final> (Alpha) |
 | Release Type | **Release** (PROPOSTA, o padrão do plano: só o Release aparece no app para todos, e o dono precisa achar o mod no app para montar o pack; a outra escolha é Beta) |
 | Supported Version | 1.20.1; Fabric; Client e Server; Java 17 (marcar **depois** de escolher o arquivo: a página se redesenha) |
 | Related Projects | Fabric API, como **Required Dependency** (o app baixa sozinho) |
