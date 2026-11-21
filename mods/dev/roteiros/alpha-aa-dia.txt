@@ -26,6 +26,12 @@ comando effect give @s minecraft:night_vision 99999 0 true
 # ---------------------------------------------------------------- 0. o conferir
 comando dd loot conferir 1 aa_conferir
 sincronizar 400
+# as raízes do /dd da Alpha (a R-A1: cada raiz sozinha lista o que existe debaixo dela)
+comando dd criatura
+comando dd loot
+comando dd som
+comando dd graficos
+sincronizar 100
 # ---------------------------------------------------------------- 1. o censo: a metrópole
 comando dd metropole ir rotatoria 0 cima 0 6
 sincronizar 8000
