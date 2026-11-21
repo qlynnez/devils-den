@@ -88,3 +88,18 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 
 O eco medido (o RT60 dentro maior que fora, com o mod; igual sem ele), o custo abaixo de 10%, o preset no pack, o kit ao dono, o Presence
 Footsteps julgado, a ficha e o doc 23; o `python lab/t_docs.py` sem falha nova.
+
+## 9. O feito (20/11/2026; o detalhe e os números no doc 23, a seção da S1)
+
+| id | o feito | a medida |
+|---|---|---|
+| S1.1 | ✓ a chave no `mods/dev/build.gradle` (o bloco "a S1") | o 1.5.1 carrega: o "EFX ready", nenhum erro de mixin nas 9 aberturas (8 com o 1.5.1, 1 com o 1.4.10) |
+| S1.2 | ✓ o 1.5.1 fica | o 1.4.10 também medido (o mesmo custo: nenhum) |
+| S1.3a a c | ✓ os 3 arquivos como o mod os reescreve, com as 15 linhas por tag | nenhum "Block definition ... not found" nem "Failed to parse" |
+| S1.3d | ✓ o `sound_rates.properties` fora do pack (o padrão do mod) | |
+| S1.4 | ✓ **aprovado no dispositivo de verdade** (a perda de -1,7% a +1,3%); ⚠ com o escritor wave, 22 a 26% (o escritor com o EFX, não o mod sozinho) | o 24 e 3 não muda nada |
+| S1.5a | ✓ o RT60 dentro maior que fora nos 6 lugares fechados, só com o mod; sem ele, todo lugar igual ao ar livre | a igreja de madeira, a cauda curta |
+| S1.5b | ✓ os passos (os 5 viram 1 evento dentro) e a criatura (o T20 dela de 1,67 fora a 2,0 a 3,1 s dentro) | o ouvido no kit |
+| S1.6 | ✓ o kit (o sem, o sutil, o padrão, o catedral) | o EDT cresce do sutil ao catedral; o T20 quase não muda |
+| S1.7 | ✓ **reprova: fica fora** (soma o passo dele ao da criatura, dá passo à silenciosa, troca o passo do jogador) | o log: 51 contra 89 sons na criatura; 41 contra 68 na silenciosa |
+| S1.8 a S1.10 | ✓ a ficha, a linha no catálogo, o doc 23 e os roteiros | |

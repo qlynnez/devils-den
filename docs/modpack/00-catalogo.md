@@ -23,7 +23,7 @@ São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
-| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026) | [[sound-physics-remastered]] |
+| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026); o custo no FPS medido: nenhum (20/11/2026) | [[sound-physics-remastered]] |
 
 ## Como se faz uma ficha de mod
 

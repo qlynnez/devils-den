@@ -892,6 +892,11 @@ eco, e o barulho da criatura exibindo algum som também faz eco. Tem essa quest�
 **Sound Physics Remastered** (a ficha: [[../modpack/sound-physics-remastered]]), com o preset nosso; nenhum código nosso muda. O
 pedido é `pedidos/S1.md`; a lista, `lista-s1.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
 
+**Em resumo (20/11/2026):** com o mod, todo lugar fechado tem eco e o ar livre não (o EDT de um estalo de 0,07 a 1,5 s dentro contra
+0,031 s fora; sem o mod, todo lugar soa igual ao ar livre); os passos e a voz da criatura ganham a cauda da sala; o custo no FPS é
+nenhum no dispositivo de som de verdade; o preset "padrão" vai ao pack com as 15 linhas por tag dos materiais da S0; o kit dos 3
+presets está com o dono (Q38); o Presence Footsteps fica fora (Q40: soma o passo dele ao da criatura).
+
 ### S1.1 Por que o jogo não tinha eco (FATO)
 
 O 1.20.1 não usa o EFX do OpenAL (0 ocorrências de `EXTEfx`): o som só cai com a distância, em linha reta (`Channel.java:113-118`). A sala
@@ -1091,7 +1096,36 @@ ligado (o vento, os passos; a música desligada). A mesma tela cheia de 1.920 ×
 
 ### S1.9 O Presence Footsteps (Q40: "entra se o teste com a criatura passar")
 
-⏳PASSOS⏳
+O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
+
+- **A licença:** o `LICENSE` do jar e o `fabric.mod.json` dizem **MIT** (Mine Little Pony, 2019); o Modrinth e o README do GitHub dizem
+  PolyForm Shield 1.0.0 (a pesquisa do som, §4.2). O arquivo que entraria é MIT; a divergência vai ao dono.
+- **Depende de** o Fabric API 0.91 ou mais novo e o Kirin 1.15.6 (embutido no jar: o jar-in-jar); só o cliente.
+- **Ele troca o passo de TODA entidade:** o `PFConfig` começa com o `targetEntities = ALL` (o bytecode); o `locomotionmap.json` dele tem
+  80 entidades do jogo, e a nossa criatura não está lá (ganha a postura padrão). Os mixins dele: `MLivingEntity`, `MSoundSystem`,
+  `MClientPlayNetworkHandler` e os dos blocos. **O risco para a Alpha:** o passo da criatura é nosso (a V6: a camada molhada e o material
+  do chão, tocados pelo cliente); o Presence Footsteps somaria o passo genérico dele, e **a silenciosa** (muda além de 8 blocos) ganharia
+  passo de longe. O conserto seria um `locomotionmap.json` nosso com a criatura em `NONE` (um recurso num mod nosso: fora da S1).
+- **E o passo do jogador:** ele troca o som do passo de cada bloco pelo da biblioteca dele (o `blockmap.json`, 868 blocos do jogo); os
+  nossos 555 blocos cairiam no que ele deduz do SoundType, por cima do som de cada material da S0.
+- **No jogo de teste:** a 1ª abertura (20/11/2026, 21:52) não carregou: "Mod 'Presence Footsteps' ... requires version 1.15.6+1.20.1 or
+  later of kirin, which is missing!" (o Loader do jogo de teste não tira o jar de dentro de um mod do classpath) e a tela de erro do
+  Fabric segurou a máquina até o jogo ser fechado à força. O bloco "a S1" passou a tirar o Kirin de dentro do jar (o `zipTree`).
+- **O teste com a criatura** (20/11/2026, 22:12 a 22:22; o `alpha-s1-kit` com `-Pdevilsden.som=1.5.1,passos`, o padrão do Sound Physics;
+  "Loading 71 mods" com o `kirin 1.15.6+1.20.1` e o `presencefootsteps 1.10.1+1.20.1`; nenhum erro de mixin): os sons com posição que
+  tocaram em cada trecho (o log do `performance_logging`), contra o mesmo trecho sem ele (a medida com o mod):
+
+  | o trecho (15 s ou 9 s) | sem o Presence Footsteps | com ele |
+  |---|---|---|
+  | a criatura andando até o jogador (de 30 blocos; o ferro, a madeira, a pedra) | 51 sons: o passo dela (`criatura.passo.molhado.perto`, 15) e o do material do chão (`block.stone.step`, 18), a voz | **89 sons:** os dela seguem (17 e 25) e **mais ~30 passos genéricos dele** (`pf_presence.stone.stone_run` 11, `pf_presence.concrete.concrete_run` 8, `stone_wander` 4...) |
+  | **a silenciosa** andando até o jogador | 41 sons (o passo dela só de perto, `criatura.passo.estalado.perto`, 13) | **68 sons:** os dela e **~32 passos dele** (o concreto, a madeira, a pedra): a silenciosa ganha passo de longe (no WAV, o 1º som 1,6 s antes) |
+  | o jogador andando (9 s) | o passo do bloco (o `block.stone.step`) | **o passo dele no lugar** (`pf_presence.wood.wood_walk`, `concrete_walk`): o som de cada material da S0 some do passo do jogador |
+
+- **O veredito: o teste com a criatura REPROVA, e o Presence Footsteps fica fora da Alpha.** Ele soma o passo genérico dele ao da criatura
+  (a V6 já faz o passo dela, com o material do chão) e dá passo à silenciosa (o desenho dela é vir sem aviso); e troca o passo do jogador
+  pelo da biblioteca dele, por cima da S0. Para entrar um dia: um `locomotionmap.json` com a criatura em `NONE` e um `blockmap.json` dos
+  nossos materiais num mod nosso, e o teste de novo (uma frente nova, com o sim do dono; a licença do Modrinth também é dele). O kit tem os
+  dois pares (o 18 e o 19, o 20 e o 21) para o dono ouvir.
 
 ### S1.10 Os contratos
 
@@ -1130,3 +1164,19 @@ Os roteiros: `alpha-s1-ensaio` (o 1º olhar: as fotos, a rota, os lugares), `alp
 (só o kit: um preset por abertura), `alpha-s1-custo` (só o custo de 5 min) e `alpha-s1-custo-curto` (o custo de 2 min, as variantes).
 O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`; o `performance_logging`
 ligado só lá).
+
+### S1.13 O que não foi feito
+
+- **O ouvido do dono:** o kit está pronto (`C:\Users\pedro\.devilsden-build\kit-escuta\S1\`); a escolha entre o sutil, o padrão e o
+  catedral é a Q38 (o padrão vale até a resposta). Se a cauda de ~3 s nos cômodos pequenos soar longa demais, o caminho é a refletividade
+  ou o `reverb_distance`, não o ganho (a S1.7): uma rodada a mais, com o kit de novo.
+- **O Sound Physics junto do Sodium e do Iris:** não testado (a G0 e a G1 os põem; nenhuma issue achada no Windows). O custo de cada um
+  soma no FPS: a medida conjunta é da G1 (ou do integrador), com o roteiro `alpha-s1-custo-curto` e a chave `-Pdevilsden.som`.
+- **O FPS com muitos sons:** a medida foi a ~1 som por segundo (os passos, o vento, o humor das ruínas). A noite com várias criaturas (as
+  vozes, os passos, os ataques) não foi medida com o mod: é da V5 (as noites medidas), agora com a chave.
+- **Por que o escritor wave do OpenAL Soft pesa ~5 ms por quadro com o EFX:** não investigado (a medida de verdade é no dispositivo).
+- **O plano B (o Sound Physics Perfected, MIT):** não precisou (o custo passou); não baixado.
+- **O servidor dedicado:** o mod é do cliente; a parte do servidor (o `sound_distance_allowance`) não foi medida (o pack é jogado no
+  singleplayer na Alpha).
+- **O preset de quem já jogou:** o YOSBR não troca um arquivo que o jogador já tem (a S1.11): a troca de preset numa versão nova do pack é
+  da P1.

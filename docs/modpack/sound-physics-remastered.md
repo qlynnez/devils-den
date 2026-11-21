@@ -84,7 +84,11 @@ na oclusão. A tabela, o porquê de cada valor e a medida estão em `docs/design
   "Mixin apply failed" nem exceção do mod nas aberturas com ele; as 15 linhas por tag leram sem aviso.
 - **O eco:** com o mod, o RT60 de um estalo no quarto, na igreja, no mercado, no túnel do metrô e nas salas de prova é maior que o do ar
   livre (o EDT de 0,07 a 1,2 s contra 0,031 s); sem o mod, todo lugar soa igual ao ar livre.
-- **O custo:** ver o doc 23 (a S1, "O custo").
+- **O custo no FPS** (a avenida da metrópole e o túnel do metrô, andando, o FPS livre, a máquina sozinha): no dispositivo de som de
+  verdade, **nenhum** (de -1,7% a +1,3% contra o jogo sem o mod; o 1.4.10 e o 24 raios e 3 rebatidas, o mesmo). ⚠ Com o escritor
+  "wave" do OpenAL Soft (o WAV das medidas de som), o EFX tira ~5 ms de cada quadro (22 a 26%): o FPS não se mede com o escritor.
+- **O Presence Footsteps junto** (Q40): carrega (com o Kirin de dentro do jar), mas soma o passo dele ao da nossa criatura e troca o do
+  jogador: fica fora (o doc 23).
 
 ## Por que está no pack
 
