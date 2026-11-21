@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
@@ -449,11 +450,10 @@ public final class DiretorDaNoite {
 		int rDepois = JanelaDaNoite.relogio(dt);
 		boolean dentroAntes = rAntes >= NOITE_DE && rAntes <= NOITE_ATE;
 		boolean dentroDepois = rDepois >= NOITE_DE && rDepois <= NOITE_ATE;
-		if (dentroDepois) {
-			m.saltoNoDia = JanelaDaNoite.noite(dt);
-		}
+		// dentro da noite, a marca do dia; o relógio que volta para fora dela a esquece (a reverificação, N17)
+		m.saltoNoDia = Escalada.saltoNoDia(m.saltoNoDia, antes, dt);
 		if (dt < antes) {
-			voltouORelogio(level, estado, m, antes, dt);
+			voltouORelogio(level, estado, m, antes, dt, dentroDepois);
 		}
 		if (!dentroAntes && !dentroDepois) {
 			return;
@@ -477,24 +477,33 @@ public final class DiretorDaNoite {
 	 * day, o noon, o night e o midnight levam ao dia 0, e o número da noite que vem pode ser o de uma conta que já fechou. As contas abertas
 	 * fecham sem contar (o salto); as contas e as sementes das vagas dessa noite em diante se esquecem ({@link EstadoDaNoite#voltouORelogio}):
 	 * a noite que vem abre de novo, conta e sorteia criaturas novas pela escolha da V2, com a memória (nunca a mesma já vista). As mentes e as
-	 * buscas saem (as de lá estavam consumidas).
+	 * buscas dos esquecidos saem (as de lá estavam consumidas). A volta DENTRO da noite aberta (o relógio ainda nela) não fecha nem reabre a
+	 * conta: a noite segue, marcada pelo salto ({@link EstadoDaNoite#mantemNaVolta}; a reverificação, N8 e N18).
 	 */
-	static void voltouORelogio(ServerLevel level, EstadoDaNoite estado, DoMundo m, long antes, long dt) {
+	static void voltouORelogio(ServerLevel level, EstadoDaNoite estado, DoMundo m, long antes, long dt, boolean dentroDaNoite) {
 		long noite = JanelaDaNoite.noite(dt);
+		int ficam = 0;
 		for (Map.Entry<UUID, EstadoDaNoite.Jogador> e : estado.jogadores().entrySet()) {
 			EstadoDaNoite.Jogador ej = e.getValue();
+			if (EstadoDaNoite.mantemNaVolta(ej, noite, dentroDaNoite)) {
+				ficam++;
+				continue;
+			}
 			if (!ej.fechada && ej.diaDaConta != Long.MIN_VALUE && ej.diaDaConta >= noite) {
 				ej.salto = true;
 				fechar(level, estado, m, e.getKey(), ej, level.getPlayerByUUID(e.getKey()) instanceof ServerPlayer p ? p : null, false);
 			}
 		}
-		estado.voltouORelogio(noite);
-		m.mentes.clear();
-		m.diaDaMente.clear();
-		m.buscas.clear();
+		Set<UUID> esquecidos = estado.voltouORelogio(noite, dentroDaNoite);
+		for (UUID u : esquecidos) {
+			m.mentes.remove(u);
+			m.diaDaMente.remove(u);
+		}
+		m.buscas.removeIf(b -> esquecidos.contains(b.jogador));
 		RegistroDaNoite.evento(level, null, 0, 0F, "salto", -1.0, String.format(Locale.ROOT,
-				"o relógio voltou do dia %d (relógio %d) ao dia %d (relógio %d): as contas e as sementes da noite %d em diante se esquecem",
-				JanelaDaNoite.noite(antes), JanelaDaNoite.relogio(antes), noite, JanelaDaNoite.relogio(dt), noite));
+				"o relógio voltou do dia %d (relógio %d) ao dia %d (relógio %d): as contas e as sementes da noite %d em diante se esquecem (%d); %d "
+						+ "na noite aberta seguem, sem contar", JanelaDaNoite.noite(antes), JanelaDaNoite.relogio(antes), noite, JanelaDaNoite.relogio(dt),
+				noite, esquecidos.size(), ficam));
 	}
 
 	/** A borda das 13.000: "Noite N" a cada jogador (N = a sequência dele + 1). */
@@ -1192,8 +1201,9 @@ public final class DiretorDaNoite {
 		ej.degrauDaNoite = Escalada.degrauDaNoite(ej.degrau, level.getDifficulty().getId(), ej.ficou);
 		estado.setDirty();
 		m.mentes.remove(j.getUUID());
-		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "degrau", -1.0, "o /dd criatura noite: o degrau " + ej.degrau + " (a noite " + ej.degrauDaNoite
-				+ ")");
+		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "degrau", -1.0, String.format(Locale.ROOT,
+				"o /dd criatura noite: o degrau %d (o degrau desta noite %d; a noite %d do calendário)", ej.degrau, ej.degrauDaNoite,
+				ej.noiteDoCalendario()));
 	}
 
 	/** O {@code /dd criatura encenar}: o sinal, o vulto, a revelação, a caçada ou a de ensino, agora. Devolve o que fez. */
@@ -1253,9 +1263,10 @@ public final class DiretorDaNoite {
 				m.buscas.size(), m.encenacoes.size(), ContextoDaNoite.quantos()));
 		for (ServerPlayer j : level.players()) {
 			EstadoDaNoite.Jogador ej = estado.jogador(j.getUUID());
-			l.add(String.format(Locale.ROOT, "%s: degrau %d (a noite %d%s), sequência %d, recorde %d, noites contadas %d, a próxima pesada em %d, "
-					+ "ficou %d, a memória %d, a presença %.0f%%%s%s%s", j.getGameProfile().getName(), ej.degrau, ej.degrauDaNoite,
-					ej.pesadaHoje ? ", PESADA" : "", ej.sequencia, ej.recorde, ej.noitesContadas, ej.proximaPesada, ej.ficou, ej.memoria.quantas(),
+			l.add(String.format(Locale.ROOT, "%s: degrau %d (o desta noite %d%s; a noite %d do calendário), sequência %d, recorde %d, noites contadas "
+					+ "%d, a próxima pesada em %d, ficou %d, a memória %d, a presença %.0f%%%s%s%s", j.getGameProfile().getName(), ej.degrau,
+					ej.degrauDaNoite, ej.pesadaHoje ? ", PESADA" : "", ej.noiteDoCalendario(), ej.sequencia, ej.recorde, ej.noitesContadas,
+					ej.proximaPesada, ej.ficou, ej.memoria.quantas(),
 					100.0 * ej.presenca / TIQUES_DA_NOITE, ej.pacifico ? ", o Pacífico" : "", ej.salto ? ", o salto" : "", ej.pego ? ", PEGO" : ""));
 			MenteDaNoite mente = m.mentes.get(j.getUUID());
 			if (mente == null) {

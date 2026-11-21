@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 class VolumeDoDiretorTest {
 	/** Os volumes do desenho (no jogo puro): o som longe dos sinais, o aviso, o chamado, o presságio. */
 	static final float[] VOLUMES = { 2.5F, 3.0F, 3.5F, 4.0F };
-	/** O fator do Sound Physics (o {@code attenuation_factor}: 1 é o padrão dele). */
-	static final double[] FATORES = { 1.0, 0.75, 1.5 };
+	/** O fator do Sound Physics (o {@code attenuation_factor}: o mod aceita de 0,1 a 1, e 1 é o padrão do pack). */
+	static final double[] FATORES = { 1.0, 0.75, 0.5, 0.1 };
 
 	@AfterEach
 	void desliga() {
@@ -42,7 +42,8 @@ class VolumeDoDiretorTest {
 	void oVolumePedidoDaOMesmoNivelComESemOSoundPhysics() {
 		for (float v0 : VOLUMES) {
 			double alcance = v0 * VolumeDoDiretor.ATENUACAO;
-			for (double d = 2.0; d < alcance; d += 0.5) {
+			// de perto até além do alcance do desenho (lá, o nível 0: mudo com e sem o mod)
+			for (double d = 1.0; d < 1.6 * alcance; d += 0.5) {
 				AtenuacaoDoJogo.usarSoundPhysics(false, 1.0);
 				double alvo = VolumeDoDiretor.nivelNoJogoPuro(v0, d);
 				float sem = VolumeDoDiretor.naDistancia(v0, d);
@@ -97,8 +98,8 @@ class VolumeDoDiretorTest {
 		assertEquals(ParametrosDaNoite.SUSSURRO_PORTA, queSai(VolumeDoDiretor.doSinal(ParametrosDaNoite.SUSSURRO_PORTA, 30.0), 30.0), 1e-3,
 				"a porta a 30 blocos, com o Sound Physics, não chega no sussurro");
 		for (float nivel : SUSSURROS) {
-			for (double d = 2.0; d <= 64.0; d += 1.0) {
-				for (double fator : new double[] { 0.0, 1.0, 0.75, 1.5 }) {
+			for (double d = 1.0; d <= 64.0; d += 1.0) {
+				for (double fator : new double[] { 0.0, 1.0, 0.75, 0.5, 0.1 }) {
 					AtenuacaoDoJogo.usarSoundPhysics(fator > 0.0, fator > 0.0 ? fator : 1.0);
 					float v = VolumeDoDiretor.doSinal(nivel, d);
 					double chega = queSai(v, d);
@@ -106,6 +107,44 @@ class VolumeDoDiretorTest {
 							fator > 0.0 ? "o fator " + fator : "sem o mod", v);
 					assertTrue(chega > 0.0, caso + ": não chega");
 					assertEquals(nivel, chega, 1e-3, caso + " chega em " + chega);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Além do alcance do desenho, o som do diretor fica MUDO também com o Sound Physics (a reverificação, 21/11/2026, N28): com o fator abaixo
+	 * de 1, o alcance do mod passa do desenho, e o volume do desenho entregava de longe a criatura que o desenho deixa muda (o som longe de 2,5,
+	 * o do sinal de verdade, a 40,1 blocos: 0,496 no fator 0,75 e 0,998 no 0,5; a 45, 0,312 e 0,875). O aviso além de 48 e o presságio além
+	 * de 64, o mesmo.
+	 */
+	@Test
+	void alemDoAlcanceDoDesenhoMudoComOMod() {
+		float[][] casos = { { 2.5F, 40.1F }, { 2.5F, 45.0F }, { 3.0F, 48.5F }, { 4.0F, 64.5F } };
+		for (float[] c : casos) {
+			for (double fator : new double[] { 0.75, 0.5, 0.1 }) {
+				AtenuacaoDoJogo.usarSoundPhysics(true, fator);
+				float v = VolumeDoDiretor.naDistancia(c[0], c[1]);
+				assertEquals(0.0, queSai(v, c[1]), 1e-9, String.format(Locale.ROOT, "o volume %.1f a %.1f blocos, no fator %.2f, sai %.3f (o desenho: mudo)",
+						c[0], c[1], fator, queSai(v, c[1])));
+			}
+		}
+	}
+
+	/**
+	 * O sussurro a menos de 8 blocos (a reverificação, 21/11/2026, N44, fechada pelo {@code 73942c74}): com o mod, o fator da distância passa
+	 * de 1 antes da metade do alcance, e o corte é no produto; o sussurro sai no nível pedido também colado e a 4 blocos (antes, +5,7 dB colado
+	 * e +3,5 dB a 4).
+	 */
+	@Test
+	void oSussurroPertoNoNivelComOMod() {
+		for (double fator : new double[] { 1.0, 0.75, 0.5, 0.1 }) {
+			AtenuacaoDoJogo.usarSoundPhysics(true, fator);
+			for (float nivel : SUSSURROS) {
+				for (double d : new double[] { 0.5, 1.0, 2.0, 4.0, 6.0, 7.9 }) {
+					double sai = queSai(VolumeDoDiretor.doSinal(nivel, d), d);
+					assertEquals(nivel, sai, 1e-3, String.format(Locale.ROOT, "o sussurro %.3f a %.1f blocos, no fator %.2f, sai %.3f (%+.1f dB)", nivel, d,
+							fator, sai, 20 * Math.log10(sai / nivel)));
 				}
 			}
 		}

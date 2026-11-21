@@ -1370,7 +1370,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   vem pode ser o de uma conta que já fechou. O diretor trata a volta antes de tudo: as contas abertas fecham sem contar, as contas e as
   sementes das vagas daquela noite em diante se esquecem (a noite que vem abre, conta e sorteia criaturas novas pela escolha da V2, com a
   memória), as mentes e as buscas saem. Antes, a noite seguinte do mesmo número não abria, a mente velha voltava e a criatura já vista se
-  repetia.
+  repetia. ⚑ A reverificação (21/11/2026): a volta DENTRO da noite aberta (o /time set 13.000 às 14.000) não fecha nem reabre a conta (a
+  noite segue, sem contar, com as noites abertas, a atração, a graça e as sementes de antes); e a volta para fora da noite esquece a marca
+  do salto, e a noite que vem, jogada do começo, conta (antes, depois de um /time set night e de um /time set day, toda noite 0 nascia
+  como salto).
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).
@@ -1486,7 +1489,7 @@ respeita a escala de acessibilidade do cliente) só no auge: a intensidade ≥ 8
 - **No jogo:** `bash rodada_em.sh <worktree> <pasta> alpha-v5` (uma noite natural) e `alpha-v5-encenar` (as encenações forçadas, a N5, a
   N8, o Pacífico, o dia); depois, `python lab/entidades_no_save.py <save> devilsden_criaturas`.
 - **Os comandos:** `/dd criatura registrar NOME` (o CSV `saida/NOME/noite.csv`), `/dd criatura registrar parar`, `/dd criatura diretor` (o
-  que ele decidiu e por quê), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
+  que ele decidiu e por quê; o degrau, o desta noite e a noite do calendário, desde 21/11/2026), `/dd criatura noite N`, `/dd criatura encenar sinal|vulto|revelacao|caca|ensino`.
 
 ### 6.10 O que o medido mostrou
 
@@ -1548,7 +1551,8 @@ vidro no lote comum) compilados pelo javac (03:20, com o `GameTestsV5Calibracao`
   de novo quem morreu. A javadoc da `Visao` ("os 60° cobrem o campo de visão 70 a 110") também é da V-e.
 - **O vento** é da S2: o nível do Medo já vai ao cliente; o que ele faz com o vento é dela.
 - **Os sons do diretor com o Sound Physics** (21/11/2026): o `SonsDoDiretor.tocar` manda o volume que dá o nível do desenho (o do jogo puro)
-  pela lei do jogo do núcleo; vale no mundo de um jogador. No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
+  pela lei do jogo do núcleo; vale no mundo de um jogador. Além do alcance do desenho, mudo também com o mod (com o fator abaixo de 1, o
+  alcance dele passa do desenho; a reverificação, N28). No servidor dedicado, o servidor não sabe do mod de cada cliente (a integração
   final). ⚑ Os sinais do mundo, achados na mesma conta (21/11/2026): iam com o volume 0,25 a 0,8 × (d/16 + 0,3) pelo `level.playSound`,
   e o alcance do som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem recebia o pacote (a porta a 30 blocos: o volume 1,74, o
   alcance 27,8), e o sinal perto dela e o alarme falso quase sempre ficavam mudos. Consertado no mesmo dia (o integrador aprovou): o som vai

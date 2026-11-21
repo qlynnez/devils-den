@@ -48,12 +48,18 @@ public final class VolumeDoDiretor {
 
 	/**
 	 * O volume que, na distância, dá pela lei de agora o nível que o {@code volumeNoJogoPuro} dá no jogo puro. Sem o Sound Physics, o mesmo
-	 * volume; além do alcance (o nível 0), também o mesmo (não toca de nenhum jeito).
+	 * volume. Com ele, além do alcance do desenho (o nível 0 no jogo puro), o volume 0: o som não sai (o jogo pula o toque de volume 0). Com o
+	 * {@code attenuation_factor} abaixo de 1 (o mod aceita de 0,1 a 1), o alcance dele passa do desenho, e o volume do desenho entregaria de
+	 * longe a criatura que o desenho deixa muda (a reverificação, 21/11/2026, N28: o som longe de 2,5 a 40,1 blocos saía 0,496 no fator 0,75 e
+	 * 0,998 no 0,5).
 	 */
 	public static float naDistancia(float volumeNoJogoPuro, double distancia) {
-		double alvo = nivelNoJogoPuro(volumeNoJogoPuro, distancia);
-		if (alvo <= 0.0 || !AtenuacaoDoJogo.comSoundPhysics()) {
+		if (!AtenuacaoDoJogo.comSoundPhysics()) {
 			return volumeNoJogoPuro;
+		}
+		double alvo = nivelNoJogoPuro(volumeNoJogoPuro, distancia);
+		if (alvo <= 0.0) {
+			return 0.0F;
 		}
 		return (float) volumePara(alvo, distancia);
 	}

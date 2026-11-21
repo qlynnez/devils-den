@@ -324,20 +324,48 @@ public class EstadoDaNoite extends SavedData {
 	 * {@code noite}: a conta de cada jogador dessa noite em diante se esquece (a noite que vem abre de novo e conta), e a semente de cada vaga
 	 * também (a criatura que volta passa de novo pela escolha da V2, com a memória: nunca a mesma já vista). O diretor fecha antes as contas
 	 * abertas (sem contar). A revisão independente, 21/11/2026.
+	 * <p>
+	 * A conta ABERTA da mesma noite, com o relógio ainda dentro dela ({@code dentroDaNoite}: o /time set night às 18.000 da noite aberta),
+	 * FICA ({@link #mantemNaVolta}): a noite segue, marcada pelo salto (não conta), com as noites abertas, a atração, a graça e as sementes de
+	 * antes (a reverificação, 21/11/2026, N8 e N18: fechar e reabrir somava +1 às noites abertas e à atração, apagava a graça e trocava a
+	 * semente). Devolve os jogadores esquecidos (o diretor solta as mentes e as buscas deles).
 	 */
-	public void voltouORelogio(long noite) {
-		for (Jogador j : this.jogadores.values()) {
+	public Set<UUID> voltouORelogio(long noite, boolean dentroDaNoite) {
+		Set<UUID> esquecidos = new HashSet<>();
+		for (Map.Entry<UUID, Jogador> e : this.jogadores.entrySet()) {
+			Jogador j = e.getValue();
+			if (mantemNaVolta(j, noite, dentroDaNoite)) {
+				j.salto = true;
+				continue;
+			}
+			boolean esqueceu = false;
 			if (j.diaDaConta != Long.MIN_VALUE && j.diaDaConta >= noite) {
 				j.diaDaConta = Long.MIN_VALUE;
 				j.fechada = true;
+				esqueceu = true;
 			}
 			for (Registro r : j.vagas.values()) {
 				if (r.noite >= noite) {
 					r.noite = Long.MIN_VALUE;
+					esqueceu = true;
 				}
+			}
+			if (esqueceu) {
+				esquecidos.add(e.getKey());
 			}
 		}
 		this.setDirty();
+		return esquecidos;
+	}
+
+	/** O relógio voltou para fora de qualquer noite aberta (o {@link #voltouORelogio(long, boolean)} sem a conta que fica). */
+	public Set<UUID> voltouORelogio(long noite) {
+		return this.voltouORelogio(noite, false);
+	}
+
+	/** A volta do relógio mantém a conta? Só a conta ABERTA da mesma noite, com o relógio ainda dentro dela. */
+	public static boolean mantemNaVolta(Jogador j, long noite, boolean dentroDaNoite) {
+		return dentroDaNoite && !j.fechada && j.diaDaConta == noite;
 	}
 
 	/** O registro da vaga principal (a V0). */

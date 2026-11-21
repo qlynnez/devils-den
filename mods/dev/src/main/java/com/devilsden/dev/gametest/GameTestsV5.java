@@ -15,6 +15,7 @@ import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.KitDaPrimeiraNoite;
 import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import com.devilsden.criaturas.noite.MorteNaNoite;
+import com.devilsden.criaturas.noite.ParametrosDaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
@@ -650,6 +651,113 @@ public class GameTestsV5 implements FabricGameTest {
 		Vec3 nela = TesteDoDiretor.sinal(level, j);
 		ajudante.assertTrue(nela.distanceTo(d.position()) < 0.01, "o sinal de verdade fora da criatura que soa: " + nela);
 		d.discard();
+		sair(ajudante, j);
+		relogio(level, relogioAntes);
+		ajudante.succeed();
+	}
+
+	// ---------------------------------------------------------------- a reverificação (21/11/2026, a 2ª onda)
+
+	/**
+	 * O /time set night marca a noite (ela não conta); o /time set day depois volta ao dia e ESQUECE a marca: a noite do mesmo número que vem,
+	 * jogada do começo, abre sem o salto e conta (a reverificação, N17; antes, toda noite 0 depois disso nascia como salto). Sem o
+	 * presencaCheia, que zera o salto: a presença se põe direto.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_salto_esquece", timeoutTicks = 200)
+	public void aNoiteDepoisDoTimeSetDayConta(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 6_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		// o /time set night (sem o esquecerRelogio: o diretor vê o pulo para dentro da noite)
+		ajudante.runAfterDelay(3, () -> level.setDayTime(dia + 13_500L));
+		// o /time set day (o relógio volta para a manhã do mesmo dia)
+		ajudante.runAfterDelay(30, () -> level.setDayTime(dia + 1_000L));
+		ajudante.runAfterDelay(35, () -> {
+			// a noite chega sem comando (o relógio do teste); a conta abre
+			relogio(level, dia + 18_000L);
+			TesteDoDiretor.abrirNoite(level, j);
+			ajudante.assertTrue(!ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(dia + 18_000L), "a noite não abriu");
+			ajudante.assertFalse(ej.salto, "a noite depois do /time set day nasceu como salto (não contaria)");
+			ej.presenca = ParametrosDaNoite.TIQUES_DA_NOITE;
+			relogio(level, dia + 23_440L);
+		});
+		ajudante.runAfterDelay(75, () -> {
+			ajudante.assertTrue(ej.fechada, "a noite não fechou");
+			String t = TesteDoDiretor.ultimoTitulo(level, j.getUUID());
+			ajudante.assertTrue(t != null && t.startsWith("fim"), "a noite jogada do começo não contou: " + t);
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * O relógio que volta DENTRO da noite aberta (o /time set 13.000 às 14.000) não fecha nem reabre a conta: as noites abertas, a atração, a
+	 * graça e a semente da noite ficam, e a noite segue sem contar (a reverificação, N8 e N18; antes, cada volta somava +1 às noites abertas e
+	 * à atração, apagava a graça e trocava a semente: duas voltas levavam a silenciosa à 1ª noite).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_volta_dentro", timeoutTicks = 200)
+	public void aVoltaDentroDaNoiteNaoReabre(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		long dia = diaNovo(level);
+		relogio(level, dia + 14_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		TesteDoDiretor.abrirNoite(level, j);
+		long noite = JanelaDaNoite.noite(dia + 14_000L);
+		EstadoDaNoite.Registro reg = EstadoDaNoite.de(level).registroDaVaga(j.getUUID(), Vaga.PRINCIPAL, noite, () -> 0x0A0BL);
+		TesteDoDiretor.pego(level, j);
+		int abertas = ej.noitesAbertas;
+		int ficou = ej.ficou;
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		// duas voltas dentro da noite (sem o esquecerRelogio)
+		ajudante.runAfterDelay(5, () -> level.setDayTime(dia + 13_000L));
+		ajudante.runAfterDelay(30, () -> level.setDayTime(dia + 13_000L));
+		ajudante.runAfterDelay(60, () -> {
+			ajudante.assertTrue(!ej.fechada && ej.diaDaConta == noite, "a conta da noite aberta fechou ou se esqueceu");
+			ajudante.assertTrue(ej.noitesAbertas == abertas, "as voltas somaram às noites abertas: " + abertas + " → " + ej.noitesAbertas);
+			ajudante.assertTrue(ej.ficou == ficou, "as voltas somaram à atração: " + ficou + " → " + ej.ficou);
+			ajudante.assertTrue(ej.pego && DiretorDaNoite.emGraca(level, j.getUUID()), "a graça se apagou");
+			ajudante.assertTrue(ej.salto, "a noite das voltas ficou sem o salto (contaria)");
+			ajudante.assertTrue(EstadoDaNoite.de(level).registroDaVaga(j.getUUID(), Vaga.PRINCIPAL, noite, () -> 0x0BADL).semente == reg.semente,
+					"a semente da noite trocou no meio dela");
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * O /dd criatura diretor diz o degrau como degrau e mostra a noite do calendário; a escolha da V2 recebe a noite do calendário (a
+	 * reverificação, N9: o texto chamava o degrau de "a noite N", e o teste não cobria a linha que liga as duas).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_diretor_texto", timeoutTicks = 100)
+	public void oDiretorMostraANoiteDoCalendario(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 14_000L);
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		EstadoDaNoite.Jogador ej = TesteDoDiretor.jogador(level, j.getUUID());
+		TesteDoDiretor.abrirNoite(level, j);
+		ej.noitesAbertas = 2;
+		ej.degrau = 4;
+		ej.degrauDaNoite = 5;
+		String nome = j.getGameProfile().getName();
+		String linha = null;
+		for (String l : DiretorDaNoite.descrever(level)) {
+			if (l.startsWith(nome + ":")) {
+				linha = l;
+			}
+		}
+		ajudante.assertTrue(linha != null && linha.contains("degrau 4 (o desta noite 5") && linha.contains("a noite 2 do calendário"),
+				"o /dd criatura diretor: " + linha);
+		String porque = TesteDoDiretor.escolha(level, j, Vaga.SEGUNDA);
+		ajudante.assertTrue(porque.contains("N5 (a noite 2 do jogador)"), "a escolha não recebeu a noite do calendário: " + porque);
 		sair(ajudante, j);
 		relogio(level, relogioAntes);
 		ajudante.succeed();
