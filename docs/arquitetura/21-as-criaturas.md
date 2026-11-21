@@ -1890,6 +1890,18 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   não o lado. A medida da mudança da silhueta quadro a quadro confirma: o maior pico de cada canhota cai dentro da própria mistura, espalhado
   em 2 a 5 quadros, como o da destra. O que o olho não alcança: a ~10 blocos e a 854 × 480, as criaturas pretas são silhuetas de ~50 px;
   o lado e o salto se leem, cada braço (a, b ou c) não. Para ver braço a braço, uma câmera a ~3 blocos de uma criatura por vez.
+- **21/11/2026 20:21, a rodada DE PERTO** (`alpha-aa-v3-perto`, o pedido do integrador para fechar o N13; o roteiro de `5e12c948`): UMA
+  criatura por vez (a destra 20261142 e as canhotas 20261141 e 20261140), a câmera a ~3,4 blocos dela (de frente, 1 bloco acima, o olhar a
+  30°), a tela de 1920 × 1200 (a sobreposição no `options.txt` da pasta de jogo; não havia `options.txt` antes, e voltar é apagá-lo), o
+  quadro gravado em 960 × 587. 0 erros, as 16 ações lidas, as 15 gravações (o vídeo e a folha fora do Git:
+  `C:\Users\pedro\.devilsden-build-alpha-v3\run\saida\v3p_*\`). **O olho**, nas pranchas `docs/design/estudos/alpha-jogavel/v3-perto-fase.jpg` e
+  `v3-perto-bote-de-pe.jpg` (as 7 emendas, os quadros seguidos a 20/s, as 3 criaturas): de perto, os braços se leem um a um (os longos da
+  20261141, os curtos da 20261140) contra o chão claro. Nas 7 emendas, cada braço e cada perna passa a mistura sem pulo de um quadro, sem
+  atravessar o corpo e sem o cotovelo virar: na canhota, os braços pelo IK dos alvos espelhados vão do plantado (o triângulo dos braços
+  longos à esquerda da tela) ao passo do rastejar em 3 a 5 quadros, e voltam igual; os c seguem a trilha do b sem descolar. A troca
+  mais rápida, o começo do enterrar (0,12 s) e o do bote (0,06 s), muda a pose em 1 a 2 quadros nos dois lados (o `"entra"` do JSON). A
+  mudança da silhueta quadro a quadro confirma: o maior pico de cada gravação cai na própria mistura, nas 3 criaturas. O N13 fecha: o IK
+  das cadeias nas emendas das canhotas, que o JUnit não vê, conferido de perto.
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o
   passo do roteiro que olha para uma entidade não existe: o `olhar` vai a um ponto). A caça no escuro está gravada (`v3_caca_no_escuro`).

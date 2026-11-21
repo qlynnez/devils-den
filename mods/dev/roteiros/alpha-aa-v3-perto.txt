@@ -1,0 +1,163 @@
+# A RODADA DE PERTO da V3 (21/11/2026, o pedido do integrador para fechar o N13): as 7 emendas com a base, UMA criatura por vez, a câmera
+# a ~3,4 blocos dela (de frente, um pouco de cima), para ler os braços a, b e c e as pernas: a destra 20261142 e as canhotas 20261141 e
+# 20261140 (as mesmas do alpha-aa-v3). A tela de 1920 × 1200 (a sobreposição no options.txt da pasta de jogo); o quadro gravado sai em
+# 960 × 600. Por criatura: o fim do levantar no rastejar (0,15 s); o fim do sair da terra no rastejar (0,2 s; o nome antes de gravar: a
+# troca seca da vitrine fica de fora); o rastejar no começo do enterrar (0,12 s); o rastejar, o bote (0,06 s) e o rastejar (0,2 s); o
+# rastejar, o de pé (0,3 s) e o rastejar (0,3 s). Cada passo troca o nome antes de a vitrine recomeçar a ação (a volta: a duração +
+# 0,75 s; o executor roda um passo por tique, o gravar tira o 1º quadro no 3º tique). O JUnit compara só a rotação dos ossos: o IK das
+# cadeias (os braços a e b pelos alvos espelhados, os c pela trilha do b, as pernas pelos alvos sem espelho) se julga aqui, no olho. Um
+# mundo novo, a semente 20261003, à meia-noite, o chão plano aceso (o alpha-aa-v3).
+limite 20
+mundo teste_alpha_aa_v3p 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando difficulty normal
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 8
+brilho 0.5
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando fill ~-15 ~-1 ~-5 ~15 ~-1 ~25 minecraft:smooth_stone
+comando fill ~-15 ~ ~-5 ~15 ~7 ~25 minecraft:air
+comando fill ~-15 ~8 ~-5 ~15 ~8 ~25 minecraft:light[level=15]
+comando time set midnight
+esperar 20
+# ===== a destra 20261142: a vitrine de uma criatura 6 blocos à frente; a câmera 3 blocos à frente dela, 1 acima, o olhar a 30°
+comando dd criatura vitrine 1 20261142
+comando gamemode spectator
+comando tp @s ~ ~1 ~3 0 30
+esperar 40
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o fim do levantar no rastejar: o levantar (1 s, a volta 35 tiques) e o rastejar 23 tiques depois
+gravar 4 v3p_42_levantar 20 fundo
+esperar 4
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:levantar"'}
+esperar 21
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 60
+# o fim do sair da terra no rastejar: o nome antes de gravar; o rastejar 53 tiques depois (o fim em ~50, a volta em ~65)
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:sair_da_terra"'}
+esperar 4
+gravar 4 v3p_42_sair 20 fundo
+esperar 45
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o rastejar no começo do enterrar: o enterrar em T+12, o rastejar do passo seguinte em T+64 (a volta: ~T+68)
+gravar 3 v3p_42_enterrar 20 fundo
+esperar 10
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:enterrar"'}
+esperar 50
+# o rastejar, o bote e o rastejar (a volta do bote: 34 tiques; o rastejar volta em 21); a espera deixa de fora a volta do enterrado
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 10
+gravar 3 v3p_42_bote 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:bote"'}
+esperar 20
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+# o rastejar, o de pé e o rastejar (a volta do de pé: 78 tiques; o rastejar volta em 61)
+gravar 5 v3p_42_de_pe 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:de_pe"'}
+esperar 60
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+comando kill @e[type=devilsden_criaturas:criatura]
+comando tp @s ~ ~-1 ~-3
+esperar 20
+# ===== a canhota 20261141: a vitrine de uma criatura 6 blocos à frente; a câmera 3 blocos à frente dela, 1 acima, o olhar a 30°
+comando dd criatura vitrine 1 20261141
+comando tp @s ~ ~1 ~3 0 30
+esperar 40
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o fim do levantar no rastejar: o levantar (1 s, a volta 35 tiques) e o rastejar 23 tiques depois
+gravar 4 v3p_41_levantar 20 fundo
+esperar 4
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:levantar"'}
+esperar 21
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 60
+# o fim do sair da terra no rastejar: o nome antes de gravar; o rastejar 53 tiques depois (o fim em ~50, a volta em ~65)
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:sair_da_terra"'}
+esperar 4
+gravar 4 v3p_41_sair 20 fundo
+esperar 45
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o rastejar no começo do enterrar: o enterrar em T+12, o rastejar do passo seguinte em T+64 (a volta: ~T+68)
+gravar 3 v3p_41_enterrar 20 fundo
+esperar 10
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:enterrar"'}
+esperar 50
+# o rastejar, o bote e o rastejar (a volta do bote: 34 tiques; o rastejar volta em 21); a espera deixa de fora a volta do enterrado
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 10
+gravar 3 v3p_41_bote 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:bote"'}
+esperar 20
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+# o rastejar, o de pé e o rastejar (a volta do de pé: 78 tiques; o rastejar volta em 61)
+gravar 5 v3p_41_de_pe 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:de_pe"'}
+esperar 60
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+comando kill @e[type=devilsden_criaturas:criatura]
+comando tp @s ~ ~-1 ~-3
+esperar 20
+# ===== a canhota 20261140: a vitrine de uma criatura 6 blocos à frente; a câmera 3 blocos à frente dela, 1 acima, o olhar a 30°
+comando dd criatura vitrine 1 20261140
+comando tp @s ~ ~1 ~3 0 30
+esperar 40
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o fim do levantar no rastejar: o levantar (1 s, a volta 35 tiques) e o rastejar 23 tiques depois
+gravar 4 v3p_40_levantar 20 fundo
+esperar 4
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:levantar"'}
+esperar 21
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 60
+# o fim do sair da terra no rastejar: o nome antes de gravar; o rastejar 53 tiques depois (o fim em ~50, a volta em ~65)
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:sair_da_terra"'}
+esperar 4
+gravar 4 v3p_40_sair 20 fundo
+esperar 45
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 40
+# o rastejar no começo do enterrar: o enterrar em T+12, o rastejar do passo seguinte em T+64 (a volta: ~T+68)
+gravar 3 v3p_40_enterrar 20 fundo
+esperar 10
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:enterrar"'}
+esperar 50
+# o rastejar, o bote e o rastejar (a volta do bote: 34 tiques; o rastejar volta em 21); a espera deixa de fora a volta do enterrado
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 10
+gravar 3 v3p_40_bote 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:bote"'}
+esperar 20
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+# o rastejar, o de pé e o rastejar (a volta do de pé: 78 tiques; o rastejar volta em 61)
+gravar 5 v3p_40_de_pe 20 fundo
+esperar 15
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:de_pe"'}
+esperar 60
+comando execute as @e[type=devilsden_criaturas:criatura,distance=..30] run data merge entity @s {CustomName:'"dd_acao:rastejar:3"'}
+esperar 30
+comando kill @e[type=devilsden_criaturas:criatura]
+comando tp @s ~ ~-1 ~-3
+esperar 20
+sincronizar 100
