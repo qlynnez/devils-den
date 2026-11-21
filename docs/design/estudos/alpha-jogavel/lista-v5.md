@@ -1,6 +1,6 @@
 # A lista da V5: o diretor e a noite como jogo
 
-atualizado: 21/11/2026 (os 12 consertos da revisão independente: a seção 4, e as linhas V5-06, V5-07, V5-13, V5-17, V5-18 e V5-20)
+atualizado: 20/11/2026 (o pacote 2: o medido nas linhas V5-P2)
 cobre: a 1ª tarefa da frente V5 (o diretor da noite da Alpha jogável): cada número da tabela da 2.1 do plano que a V5 põe ou mede (a janela, os sinais, os vultos, as caçadas, a escalada, a noite pesada, a pista, a intensidade, o Medo, a graça, a contagem, os títulos, as conquistas, o kit, o que cai de noite, o registro), onde mora, o número de partida, como se mede e o mínimo e o teto que o teste confere; o pacote 1 (o diretor) e o pacote 2 (a calibração)
 
 > Tudo aqui é **PROPOSTA do agente** (os números, os nomes, os textos), salvo as palavras do dono citadas no pedido
