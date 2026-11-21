@@ -901,10 +901,11 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
+| o som da silenciosa no abrigo (a V6, desde a 3ª onda da revisão) | `som/TocadorDoAbrigo`, `som/QuebraCalada`; o mixin `mixin/QuebraCaladaMixin` (o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent`: só desvia o 2001 dentro da zona da silenciosa; o doc 23, V6.1 e V6.4) | V-som |
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (32 testes desde 21/11/2026: 28 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -989,7 +990,9 @@ junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma fa
 novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. A luz presa na BASE
 também não o deixa de pé (a 2ª decisão, 21/11/2026): no pilar que afunda (`RoerOAbrigo.doPilar`: a célula debaixo de onde ela acha que ele
 está, com a coluna posta em cima), a base que segura a luz se rói, inclusive no planejador, e a luz fica no mesmo lugar, presa no bloco que
-desce para a altura da base; sem apoio ali, desce junto. Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
+desce para a altura da base; sem apoio ali, desce junto. O pendurado preso na base (a moldura, o quadro, o nó da guia) fica do mesmo
+jeito, preso no bloco que desce, com a comum e com a silenciosa (a 4ª onda da revisão, 21/11/2026: a zona calada da base não o procura
+antes de a coluna descer; o doc 23, V6.4). Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
 de bloco descem com a luz (a fogueira acesa no topo desce acesa, com a mesma lenha). O pilar com a luz não fica de pé (sem zona segura
 eterna), e ela não apaga nada.
 

@@ -700,6 +700,7 @@ O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/desi
 | o catálogo (os nomes dos eventos e as camadas: o que o Java toca) | `mods/criaturas/src/main/java/com/devilsden/criaturas/som/CatalogoDosSons.java` |
 | a voz pelo genoma, as camadas pela distância, a curva, a silenciosa (conta pura) | `som/VozDaCriatura.java` |
 | o registro, os ganchos da V0 e os de fora (o roer, o arranhar) | `som/SonsDaCriatura.java`; o lado do cliente se põe pelo `som/OuvinteDoSom.java` |
+| o abrigo da silenciosa: o tocador, a quebra calada e o mixin dela (a V6.4 e a V6.10) | `som/TocadorDoAbrigo.java`, `som/QuebraCalada.java`; o mixin `mixin/QuebraCaladaMixin.java` (no `devilsden_criaturas.mixins.json`: o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent(Player, int, BlockPos, int)`, o caminho de todo evento de nível do servidor; fora da zona da silenciosa, sai na 1ª linha, e só desvia o 2001) |
 | quem toca, no cliente (o relógio da voz, as fases, os passos, os eventos) | `mods/criaturas/src/client/java/com/devilsden/criaturas/client/som/TocadorDaCriatura.java`, `SomDaCriatura.java` (o som que anda com ela e a entrada escolhida), `SonsDaCriaturaClient.java` (a 2ª entrada "client" do `fabric.mod.json`) |
 | as legendas | os `lang/pt_br.json` e `lang/en_us.json` do mod (as chaves `subtitles.devilsden_criaturas.*`, no fim) |
 | o teste | `mods/criaturas/src/test/java/com/devilsden/criaturas/SonsDaCriaturaTest.java` |
@@ -772,12 +773,16 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
     som (o `QuebraCalada.blocoQueQuebra`: o limite das partículas desligado, o D15; com ele, o `sendParticles` só mandava a 32);
   - **o que quebra por tabela com o bloco dela** (o `QuebraCalada.tirar`, a zona em volta do `removeBlock` e do pilar que afunda; o mixin do
     `ServerLevel.levelEvent`; a 3ª onda, o FALTA do acréscimo da porta): a outra metade da porta de ferro, a escada, a placa, o botão e a
-    alavanca presos (o 2001 do `Level.destroyBlock`) só a menos de 8, com as partículas de 8 a 64; a moldura, o quadro e o nó da guia sem
-    apoio caem na hora (o jogo os derrubava no tique deles, com o som a 16 blocos), com o item igual e o som só a menos de 8. Fica de fora o
-    que quebra num tique depois (a planta, o bloco que cai): no abrigo, raro.
+    alavanca presos e a planta comum em cima dele (a flor, a grama, a muda, a plantação: o `BushBlock.updateShape` dá o ar no mesmo tique),
+    pelo 2001 do `Level.destroyBlock`, só a menos de 8, com as partículas de 8 a 64; a moldura, o quadro e o nó da guia que ficam sem apoio
+    caem na hora (o jogo os derrubava no tique deles, com o som a 16 blocos), com o item igual e o som só a menos de 8, nas mesmas condições
+    do jogo (o quadro só soa com o `doEntityDrops` ligado; o pendurado que já era calado cai mudo). No pilar que afunda (a 4ª onda), a base
+    tirada vai sem a procura dos pendurados: a coluna a enche de novo no mesmo tique, e o pendurado preso nela fica, no bloco que desceu, como
+    no jogo; só cai o que continuou sem apoio (a moldura no lado do topo). Fica de fora o que quebra num tique depois, pelo tique agendado (a cana, o cacto, o bambu, as trepadeiras que crescem em fileira e o bloco que cai): no abrigo, raro.
   O sinal do diretor que tocaria a voz dela é da V5 (o `algumaQueSoa` a pula). Os GameTests: a mesma porta (a comum e a silenciosa) na
   `GameTestsV6`; a porta que ela abre (separada do rangido pelo tom, o D13), o bloco roído, a borda da brecha de cima, a terra com a comum se
-  enterrando, a porta de ferro e o que cai por tabela na `GameTestsV4Abrigo` (V6.13).
+  enterrando, a porta de ferro, o que cai por tabela (com a papoula), o pendurado que soa como no jogo e os pendurados na base do pilar na
+  `GameTestsV4Abrigo` (V6.13).
 
 ### V6.5 Os passos com o material do chão
 
