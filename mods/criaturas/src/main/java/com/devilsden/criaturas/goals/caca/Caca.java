@@ -630,9 +630,14 @@ public final class Caca {
 			this.imuneDanoAte = t + imune;
 		}
 		LivingEntity alvo = this.c.getTarget();
+		if (alvo instanceof Player p && this.naGraca(p)) {
+			// na graça (ela ou outra o pegou nesta noite): ninguém o caça até o amanhecer, nem na volta
+			this.c.setTarget(null);
+			alvo = null;
+		}
 		if ((alvo == null || !alvo.isAlive()) && this.ultimoAlvo != null) {
 			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
-			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+			if (this.retomavel(p)) {
 				this.c.setTarget(p);
 				alvo = p;
 			}
@@ -756,20 +761,33 @@ public final class Caca {
 		return !ContextoDaNoite.encenada(this.c);
 	}
 
-	/** O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. */
+	/**
+	 * O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. Quem está na graça
+	 * ({@code DiretorDaNoite.emGraca}) não volta a ser alvo, nem o de agora nem o último (a reverificação, 21/11/2026, N11 e N24).
+	 */
 	@Nullable
 	public LivingEntity alvoParaAVolta() {
 		LivingEntity alvo = this.c.getTarget();
-		if (alvo != null && alvo.isAlive() && alvo.level() == this.c.level()) {
+		if (alvo != null && alvo.isAlive() && alvo.level() == this.c.level() && !(alvo instanceof Player p && this.naGraca(p))) {
 			return alvo;
 		}
 		if (this.ultimoAlvo != null) {
 			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
-			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+			if (this.retomavel(p)) {
 				return p;
 			}
 		}
 		return null;
+	}
+
+	/** O último alvo serve para a volta: jogador válido, fora da graça e a até {@link #RETOMA_ATE} blocos. */
+	private boolean retomavel(@Nullable Player p) {
+		return p != null && Percepcao.alvoValido(p) && !this.naGraca(p) && p.distanceTo(this.c) <= RETOMA_ATE;
+	}
+
+	/** O jogador está na graça (uma criatura o pegou nesta noite: a V5, {@code DiretorDaNoite.emGraca})? */
+	private boolean naGraca(Player p) {
+		return this.c.level() instanceof ServerLevel s && DiretorDaNoite.emGraca(s, p.getUUID());
 	}
 
 	/** O tempo que falta de imunidade da classe (0: nenhuma). Para o {@code /dd} e os testes. */
