@@ -29,6 +29,15 @@ class VolumeDoDiretorTest {
 		AtenuacaoDoJogo.usarSoundPhysics(false, 1.0);
 	}
 
+	/**
+	 * O nível que SAI do toque com o volume {@code v} na distância, pela conta do núcleo, de fora do {@code VolumeDoDiretor}: o canal em
+	 * min(v, 1), o alcance em max(v, 1) × 16 e o produto pelo fator da distância cortado em 1 (o {@code nivelQueSai}; a medida do WAV da V6,
+	 * 21/11/2026: com o Sound Physics, o fator passa de 1 antes da metade do alcance).
+	 */
+	static double queSai(float v, double d) {
+		return AtenuacaoDoJogo.nivelQueSai(Math.min(v, 1.0), d, Math.max(v, 1.0) * VolumeDoDiretor.ATENUACAO);
+	}
+
 	@Test
 	void oVolumePedidoDaOMesmoNivelComESemOSoundPhysics() {
 		for (float v0 : VOLUMES) {
@@ -38,14 +47,14 @@ class VolumeDoDiretorTest {
 				double alvo = VolumeDoDiretor.nivelNoJogoPuro(v0, d);
 				float sem = VolumeDoDiretor.naDistancia(v0, d);
 				assertEquals(v0, sem, 1e-6F, "sem o mod, o volume mudou");
-				assertEquals(alvo, VolumeDoDiretor.nivel(sem, d), 1e-9, "sem o mod, o nível mudou");
+				assertEquals(alvo, queSai(sem, d), 1e-9, "sem o mod, o nível mudou");
 				for (double fator : FATORES) {
 					AtenuacaoDoJogo.usarSoundPhysics(true, fator);
 					float com = VolumeDoDiretor.naDistancia(v0, d);
-					double nivel = VolumeDoDiretor.nivel(com, d);
+					double nivel = queSai(com, d);
 					assertEquals(alvo, nivel, 1e-3, String.format(Locale.ROOT,
 							"com o mod (o fator %.2f), o volume %.2f a %.1f blocos dá o nível %.3f, e sem ele %.3f (o volume do desenho daria %.3f)", fator,
-							v0, d, nivel, alvo, VolumeDoDiretor.nivel(v0, d)));
+							v0, d, nivel, alvo, queSai(v0, d)));
 				}
 			}
 		}
@@ -57,10 +66,10 @@ class VolumeDoDiretorTest {
 		for (float v0 : VOLUMES) {
 			for (double d = 16.0; d <= 40.0; d += 1.0) {
 				AtenuacaoDoJogo.usarSoundPhysics(false, 1.0);
-				double sem = VolumeDoDiretor.nivel(VolumeDoDiretor.naDistancia(v0, d), d);
+				double sem = queSai(VolumeDoDiretor.naDistancia(v0, d), d);
 				AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
 				float volumeCom = VolumeDoDiretor.naDistancia(v0, d);
-				double com = VolumeDoDiretor.nivel(volumeCom, d);
+				double com = queSai(volumeCom, d);
 				assertEquals(sem, com, 1e-3, String.format(Locale.ROOT, "o volume %.1f a %.0f blocos: %.3f sem o mod e %.3f com ele", v0, d, sem, com));
 				if (sem > 0.0) {
 					assertTrue(volumeCom < v0, String.format(Locale.ROOT, "com o mod, o volume %.2f não desceu de %.1f a %.0f blocos", volumeCom, v0, d));
@@ -82,17 +91,17 @@ class VolumeDoDiretorTest {
 	void oSinalDoMundoChegaNoSussurro() {
 		// o caso do pedido: a 30 blocos, a porta chega no sussurro, sem e com o mod (antes, o volume 0,268 × 2,175 = 0,58 não passava dos 16)
 		AtenuacaoDoJogo.usarSoundPhysics(false, 1.0);
-		assertEquals(ParametrosDaNoite.SUSSURRO_PORTA, VolumeDoDiretor.nivel(VolumeDoDiretor.doSinal(ParametrosDaNoite.SUSSURRO_PORTA, 30.0), 30.0), 1e-3,
+		assertEquals(ParametrosDaNoite.SUSSURRO_PORTA, queSai(VolumeDoDiretor.doSinal(ParametrosDaNoite.SUSSURRO_PORTA, 30.0), 30.0), 1e-3,
 				"a porta a 30 blocos não chega");
 		AtenuacaoDoJogo.usarSoundPhysics(true, 1.0);
-		assertEquals(ParametrosDaNoite.SUSSURRO_PORTA, VolumeDoDiretor.nivel(VolumeDoDiretor.doSinal(ParametrosDaNoite.SUSSURRO_PORTA, 30.0), 30.0), 1e-3,
+		assertEquals(ParametrosDaNoite.SUSSURRO_PORTA, queSai(VolumeDoDiretor.doSinal(ParametrosDaNoite.SUSSURRO_PORTA, 30.0), 30.0), 1e-3,
 				"a porta a 30 blocos, com o Sound Physics, não chega no sussurro");
 		for (float nivel : SUSSURROS) {
 			for (double d = 2.0; d <= 64.0; d += 1.0) {
 				for (double fator : new double[] { 0.0, 1.0, 0.75, 1.5 }) {
 					AtenuacaoDoJogo.usarSoundPhysics(fator > 0.0, fator > 0.0 ? fator : 1.0);
 					float v = VolumeDoDiretor.doSinal(nivel, d);
-					double chega = VolumeDoDiretor.nivel(v, d);
+					double chega = queSai(v, d);
 					String caso = String.format(Locale.ROOT, "o sussurro %.3f a %.0f blocos (%s): o volume %.2f", nivel, d,
 							fator > 0.0 ? "o fator " + fator : "sem o mod", v);
 					assertTrue(chega > 0.0, caso + ": não chega");
