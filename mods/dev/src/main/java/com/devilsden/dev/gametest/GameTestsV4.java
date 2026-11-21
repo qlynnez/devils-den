@@ -857,7 +857,7 @@ public class GameTestsV4 implements FabricGameTest {
 			}
 		}
 		CriaturaDoVirus fora = GameTestsV0.criatura(a, new BlockPos(1, 0, 2), sementeQueAtaca(0x5070L, 0, false));
-		CriaturaDoVirus coberta = GameTestsV0.criatura(a, new BlockPos(7, 0, 2), sementeQueAtaca(0x5080L, 0, false));
+		CriaturaDoVirus coberta = GameTestsV0.criatura(a, new BlockPos(7, 0, 2), sementeQueAtaca(0x50B0L, 0, false));
 		coberta.setNoAi(true);
 		long inicio = level.getGameTime();
 		long[] enterrou = {-1L};
