@@ -2,10 +2,11 @@ package com.devilsden.ruinas.guardam;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,34 +17,47 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
 /**
- * A PORTA DO CONTÊINER PELA GEOMETRIA (a 3ª onda da revisão independente da Alpha, 21/11/2026: o D16, o D24 e a porta atravessada do
- * integrador), sem o jogo: as pilhas montadas à mão, com a porta virada para o norte (z = 1) e o corpo atrás (z = 2), o chão em y = 0. A
- * esquerda de quem olha a porta de fora é o anti-horário da frente: o oeste (x menor). O GameTestsL3 prova o mesmo no jogo, no trem.
+ * A PORTA DO CONTÊINER PELA VOTAÇÃO (a 3ª onda da revisão independente da Alpha, 21/11/2026: o D16, o D24 e a porta atravessada do
+ * integrador; a 4ª onda: os cenários de borda da 3ª reverificação), sem o jogo: as pilhas montadas à mão, com a porta virada para o norte
+ * (z = 1) e o corpo atrás (z = 2 até z = 6: o contêiner de 6), o chão em y = 0. A "esquerda" é o anti-horário da frente: o oeste (x menor),
+ * a esquerda de quem olha para fora pela porta (para quem olha a porta de fora, é a direita). O bloco "posto pelo jogador" aqui não tem a
+ * marca (o Mundo não a conhece): a votação sozinha aguenta, e no jogo ele nem entra (o GameTestsL3 prova o mesmo no jogo, no trem).
  */
 class PortaDoConteinerTest {
 	private static final Direction NORTE = Direction.NORTH;
 
-	/** O mundo do teste: as peças pela posição; y < 1 é o chão; o resto, o ar. */
+	/** O mundo do teste: as peças pela posição; o resto é o chão (y < 1), a terra posta ou o ar. */
 	private static final class Mundo implements PortaDoConteiner.Leitor {
 		final Map<BlockPos, Peca> pecas = new HashMap<>();
+		/** A terra (ou a tocha) posta acima do chão. */
+		final Set<BlockPos> terra = new HashSet<>();
+		/** O chão cavado (y < 1). */
+		final Set<BlockPos> cavados = new HashSet<>();
 
 		@Override
 		public Peca peca(BlockPos p) {
 			return this.pecas.get(p);
 		}
 
-		@Override
+		/**
+		 * O ar. O leitor de antes (até a 3ª onda: a base descia pelo ar) também perguntava por ele; o de agora só pergunta pela peça. O Mundo
+		 * ainda responde para os mesmos casos rodarem no código de antes (o vermelho antes da 4ª onda).
+		 */
 		public boolean ar(BlockPos p) {
-			return p.getY() >= 1 && !this.pecas.containsKey(p);
+			if (this.pecas.containsKey(p)) {
+				return false;
+			}
+			return p.getY() >= 1 ? !this.terra.contains(p) : this.cavados.contains(p);
 		}
 
-		/** Um contêiner de porta ao norte, de x0 a x0+1, de y0 a y0+1, a porta 'parte' em z = 1 e o corpo em z = 2 e 3. */
+		/** Um contêiner de 6 de porta ao norte, de x0 a x0+1, de y0 a y0+1: a porta 'parte' em z = 1 e o corpo de z = 2 a z = 6. */
 		Mundo conteiner(int x0, int y0, String parte, String cor) {
 			for (int x = x0; x <= x0 + 1; x++) {
 				for (int y = y0; y <= y0 + 1; y++) {
 					this.pecas.put(new BlockPos(x, y, 1), new Peca(parte, NORTE, cor));
-					this.pecas.put(new BlockPos(x, y, 2), new Peca("lado", NORTE, cor));
-					this.pecas.put(new BlockPos(x, y, 3), new Peca("lado", NORTE, cor));
+					for (int z = 2; z <= 6; z++) {
+						this.pecas.put(new BlockPos(x, y, z), new Peca("lado", NORTE, cor));
+					}
 				}
 			}
 			return this;
@@ -52,6 +66,31 @@ class PortaDoConteinerTest {
 		/** Quebra o bloco da porta (ar). */
 		Mundo quebra(int x, int y) {
 			this.pecas.remove(new BlockPos(x, y, 1));
+			return this;
+		}
+
+		/** Quebra o bloco do corpo (ar). */
+		Mundo tira(int x, int y, int z) {
+			this.pecas.remove(new BlockPos(x, y, z));
+			return this;
+		}
+
+		/** Troca o bloco do corpo por terra (ou uma tocha): para o leitor de agora, o mesmo que o ar; para o de antes, o chão. */
+		Mundo terra(int x, int y, int z) {
+			this.pecas.remove(new BlockPos(x, y, z));
+			this.terra.add(new BlockPos(x, y, z));
+			return this;
+		}
+
+		/** Cava o chão debaixo de (x, z). */
+		Mundo cava(int x, int z) {
+			this.cavados.add(new BlockPos(x, 0, z));
+			return this;
+		}
+
+		/** O jogador põe um bloco de contêiner (o item põe o lado), aqui da mesma frente e da mesma cor do vizinho: o pior caso. */
+		Mundo poe(int x, int y, int z, String cor) {
+			this.pecas.put(new BlockPos(x, y, z), new Peca("lado", NORTE, cor));
 			return this;
 		}
 
@@ -71,120 +110,262 @@ class PortaDoConteinerTest {
 		}
 	}
 
-	private static void eA(Mundo m, int x, int y, int cx, int cy, boolean inteira, String caso) {
+	/** O bloco (x, y) acha a porta inteira de canto (cx, cy). */
+	private static void eA(Mundo m, int x, int y, int cx, int cy, String caso) {
 		Porta p = m.porta(x, y);
 		assertEquals(new BlockPos(cx, cy, 1), p.canto(), caso + ": o canto da porta do bloco (" + x + ", " + y + ")");
-		assertEquals(inteira, p.inteira(), caso + ": a porta do bloco (" + x + ", " + y + ") inteira");
+		assertEquals(true, p.inteira(), caso + ": a porta do bloco (" + x + ", " + y + ") inteira");
+	}
+
+	/** Os 4 blocos da porta de canto (cx, cy) acham essa porta, inteira. */
+	private static void todos(Mundo m, int cx, int cy, String caso) {
+		for (int x = cx; x <= cx + 1; x++) {
+			for (int y = cy; y <= cy + 1; y++) {
+				eA(m, x, y, cx, cy, caso);
+			}
+		}
+	}
+
+	/** O bloco (x, y) dá "já revirado" (a porta quebrada ou ambígua). */
+	private static void ja(Mundo m, int x, int y, String caso) {
+		assertFalse(m.porta(x, y).inteira(), caso + ": o bloco (" + x + ", " + y + ") achou uma porta inteira");
 	}
 
 	@Test
 	void aPortaSozinhaInteira() {
-		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul");
-		for (int x = 1; x <= 2; x++) {
-			for (int y = 1; y <= 2; y++) {
-				eA(m, x, y, 1, 1, true, "a porta sozinha");
-			}
-		}
+		todos(new Mundo().conteiner(1, 1, "porta", "azul"), 1, 1, "a porta sozinha");
 	}
 
 	/** A pilha de 2 fechados da MESMA cor: cada bloco é da porta do seu contêiner (nunca a de baixo em cima e a de cima embaixo). */
 	@Test
 	void aPilhaDeDoisFechadosDaMesmaCor() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul");
-		for (int x = 1; x <= 2; x++) {
-			eA(m, x, 1, 1, 1, true, "a pilha");
-			eA(m, x, 2, 1, 1, true, "a pilha");
-			eA(m, x, 3, 1, 3, true, "a pilha");
-			eA(m, x, 4, 1, 3, true, "a pilha");
-		}
+		todos(m, 1, 1, "a pilha, a de baixo");
+		todos(m, 1, 3, "a pilha, a de cima");
 	}
 
 	/** A porta com um bloco quebrado (o contêiner sozinho): nenhum bloco que sobra acha a porta inteira. */
 	@Test
 	void aPortaQuebradaNuncaEInteira() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").quebra(1, 1);
-		eA(m, 2, 1, 1, 1, false, "a quebrada");
-		eA(m, 1, 2, 1, 1, false, "a quebrada");
-		eA(m, 2, 2, 1, 1, false, "a quebrada");
+		ja(m, 2, 1, "a quebrada");
+		ja(m, 1, 2, "a quebrada");
+		ja(m, 2, 2, "a quebrada");
 	}
 
 	/** O D16: a pilha de 2, a de baixo vasculhada (aberta) e as DUAS colunas de baixo dela quebradas; a de cima, intacta, é inteira. */
 	@Test
 	void oD16APilhaComAsDuasColunasDeBaixoQuebradas() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul").abre(1, 1).quebra(1, 1).quebra(2, 1);
-		for (int x = 1; x <= 2; x++) {
-			eA(m, x, 3, 1, 3, true, "o D16");
-			eA(m, x, 4, 1, 3, true, "o D16");
-		}
+		todos(m, 1, 3, "o D16");
 	}
 
 	/** O D24: a pilha do pátio, a de baixo ABERTA de fábrica e a de cima fechada, os dois blocos mais baixos quebrados. */
 	@Test
 	void oD24ADeBaixoAbertaEOsDoisBlocosMaisBaixosQuebrados() {
 		Mundo m = new Mundo().conteiner(1, 1, "aberta", "verde").conteiner(1, 3, "porta", "verde").quebra(1, 1).quebra(2, 1);
-		for (int x = 1; x <= 2; x++) {
-			eA(m, x, 3, 1, 3, true, "o D24");
-			eA(m, x, 4, 1, 3, true, "o D24");
-		}
+		todos(m, 1, 3, "o D24");
 	}
 
 	/** O D16 de lado: dois lado a lado, o da esquerda vasculhado (aberto) e a coluna da esquerda dele quebrada inteira; o da direita é inteiro. */
 	@Test
 	void oD16DeLado() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").abre(1, 1).quebra(1, 1).quebra(1, 2);
-		for (int x = 3; x <= 4; x++) {
-			eA(m, x, 1, 3, 1, true, "o D16 de lado");
-			eA(m, x, 2, 3, 1, true, "o D16 de lado");
-		}
+		todos(m, 3, 1, "o D16 de lado");
 	}
 
 	/**
 	 * A PORTA ATRAVESSADA (o caso do integrador): A (x 1-2) e B (x 3-4) lado a lado, da mesma cor e frente, os dois fechados; A com a coluna x = 1
-	 * quebrada inteira. O quadrado {2-3} (meia A, meia B) é fechado e inteiro, mas não é o das âncoras: o bloco x = 2 é de A (quebrada, "já
-	 * revirado") e o x = 3 é de B (inteira, sorteia pelo {3-4}).
+	 * da porta quebrada. O quadrado {2-3} (meia A, meia B) é fechado e inteiro, mas o corpo vota contra ele: o resto de A dá "já revirado" e B
+	 * é achada pelo {3-4}.
 	 */
 	@Test
 	void aPortaAtravessadaNaoSorteia() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").quebra(1, 1).quebra(1, 2);
 		for (int y = 1; y <= 2; y++) {
-			eA(m, 2, y, 1, 1, false, "a atravessada: o resto de A");
-			eA(m, 3, y, 3, 1, true, "a atravessada: B");
-			eA(m, 4, y, 3, 1, true, "a atravessada: B");
+			ja(m, 2, y, "a atravessada: o resto de A");
 		}
+		todos(m, 3, 1, "a atravessada: B");
 	}
 
-	/** O espelho: B (x 3-4) com a coluna x = 4 quebrada inteira e A intacta: A sorteia pelo {1-2}; o resto de B, "já revirado". */
+	/** O espelho: B (x 3-4) com a coluna x = 4 da porta quebrada e A intacta: A é achada pelo {1-2}; o resto de B, "já revirado". */
 	@Test
 	void aPortaAtravessadaEspelhadaNaoSorteia() {
 		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").quebra(4, 1).quebra(4, 2);
+		todos(m, 1, 1, "a espelhada: A");
 		for (int y = 1; y <= 2; y++) {
-			eA(m, 1, y, 1, 1, true, "a espelhada: A");
-			eA(m, 2, y, 1, 1, true, "a espelhada: A");
-			eA(m, 3, y, 3, 1, false, "a espelhada: o resto de B");
+			ja(m, 3, y, "a espelhada: o resto de B");
 		}
 	}
 
-	/**
-	 * Sem o corpo atrás (quebrado), as âncoras são ambíguas e a porta dá "já revirado" (antes isso que um quadrado atravessado): o bloco sem o
-	 * corpo atrás e o vizinho dele na mesma altura (a fileira do corpo fica ímpar); na altura de cima, o corpo está inteiro e a porta é achada.
-	 */
+	/** Um bloco do corpo quebrado atrás do clicado (na 3ª onda: "sem o corpo atrás", "já revirado"): as outras fatias votam, e a porta é achada. */
 	@Test
-	void semOCorpoAtrasEJaRevirado() {
-		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul");
-		m.pecas.remove(new BlockPos(1, 1, 2));
-		assertFalse(m.porta(1, 1).inteira(), "sem o corpo atrás do bloco clicado");
-		assertFalse(m.porta(2, 1).inteira(), "a fileira do corpo de 1 (o vizinho quebrado) não diz de que lado é o par");
-		eA(m, 1, 2, 1, 1, true, "a altura de cima, com o corpo inteiro");
+	void oCorpoQuebradoAtrasDoBlocoNaoMataAPorta() {
+		todos(new Mundo().conteiner(1, 1, "porta", "azul").tira(1, 1, 2), 1, 1, "o corpo quebrado atrás de (1, 1)");
 	}
 
-	/** O corpo quebrado ao lado (o de A, junto de B): A fica ambígua nessa altura, B não; na altura de cima, A é achada. */
+	/** A primeira fatia do corpo cortada inteira (o túnel de 2 × 2 logo atrás da porta): sem o corpo atrás, "já revirado" em todo bloco. */
 	@Test
-	void aFileiraImparEAmbiguaSoNaAlturaDela() {
-		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul");
-		m.pecas.remove(new BlockPos(2, 1, 2));
-		assertFalse(m.porta(1, 1).inteira(), "a fileira do corpo de 1 (o 2 quebrado)");
-		assertFalse(m.porta(2, 1).inteira(), "sem o corpo atrás");
-		eA(m, 3, 1, 3, 1, true, "B, com a fileira do corpo dele inteira");
-		eA(m, 1, 2, 1, 1, true, "A pela altura de cima");
+	void semNenhumaFatiaDeCorpoAtrasEJaRevirado() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").tira(1, 1, 2).tira(2, 1, 2).tira(1, 2, 2).tira(2, 2, 2);
+		for (int x = 1; x <= 2; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(m, x, y, "sem o corpo atrás");
+			}
+		}
+	}
+
+	/** O corpo de A quebrado junto de B (na 3ª onda, a fileira ímpar e "já revirado" nessa altura): nada muda, A e B são achadas. */
+	@Test
+	void oCorpoQuebradoJuntoDoVizinhoNaoMudaNada() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").tira(2, 1, 2);
+		todos(m, 1, 1, "A");
+		todos(m, 3, 1, "B");
+	}
+
+	// ------------------------------------------------------------------------------------- a 4ª onda: os cenários de borda da 3ª reverificação
+
+	/**
+	 * O item 0 (a): A e B lado a lado, da mesma cor; a coluna de FORA do corpo de A quebrada na fatia logo atrás da porta, (1, 1, 2) e
+	 * (1, 2, 2). B, intacto, é achado (na 3ª onda: a fileira do corpo ímpar, "já revirado" para sempre); A também, pelas outras fatias.
+	 */
+	@Test
+	void oCorpoDeForaDeAQuebradoNaoMataB() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").tira(1, 1, 2).tira(1, 2, 2);
+		todos(m, 3, 1, "B");
+		todos(m, 1, 1, "A");
+	}
+
+	/** O item 0 (a'): o D16 de lado com o túnel de 1 × 2 na coluna x = 1 de A (a porta e a fatia do corpo): B, intacto, é achado. */
+	@Test
+	void oTunelNaColunaDeANaoMataB() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").abre(1, 1).quebra(1, 1).quebra(1, 2).tira(1, 1, 2)
+				.tira(1, 2, 2);
+		todos(m, 3, 1, "B");
+	}
+
+	/**
+	 * O item 0 (b) e o item 3 (a): dois blocos de contêiner postos encostados no corpo de A, sozinho, nas 2 alturas, de um lado e do outro
+	 * ((3, y, 2) e (0, y, 2)). A é achado nos dois casos (na 3ª onda: a fileira de 3, "já revirado" nos 4 blocos).
+	 */
+	@Test
+	void doisBlocosPostosEncostadosNoCorpoNaoMatamAPorta() {
+		todos(new Mundo().conteiner(1, 1, "porta", "azul").poe(3, 1, 2, "azul").poe(3, 2, 2, "azul"), 1, 1, "os postos à direita");
+		todos(new Mundo().conteiner(1, 1, "porta", "azul").poe(0, 1, 2, "azul").poe(0, 2, 2, "azul"), 1, 1, "os postos à esquerda");
+	}
+
+	/** O item 3 (a): A e B lado a lado; a coluna de FORA do corpo de B quebrada logo atrás da porta, (4, 1, 2) e (4, 2, 2): A é achado (antes, 0). */
+	@Test
+	void oCorpoDeForaDeBQuebradoNaoMataA() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").tira(4, 1, 2).tira(4, 2, 2);
+		todos(m, 1, 1, "A");
+		todos(m, 3, 1, "B");
+	}
+
+	/**
+	 * O item 3 (b) e o 101 (1), A ATRAVESSADA PELO CORPO: A e B da mesma cor; as duas colunas de fora do corpo quebradas na MESMA altura,
+	 * (1, 1, 2) e (4, 1, 2), ou dois blocos postos nas pontas, (0, 1, 2) e (5, 1, 2). Na 3ª onda o (2, 1) achava o quadrado {2-3}, inteiro, e
+	 * ele sorteava; agora a fatia de cima e as do fundo votam contra ele: A e B são achadas, cada uma pelo seu.
+	 */
+	@Test
+	void osDoisCorposDeForaNaMesmaAlturaNuncaAtravessam() {
+		Mundo quebrados = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").tira(1, 1, 2).tira(4, 1, 2);
+		todos(quebrados, 1, 1, "os quebrados: A");
+		todos(quebrados, 3, 1, "os quebrados: B");
+		Mundo postos = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").poe(0, 1, 2, "azul").poe(5, 1, 2, "azul");
+		todos(postos, 1, 1, "os postos: A");
+		todos(postos, 3, 1, "os postos: B");
+	}
+
+	/**
+	 * O item 1 (c) e a variante do item 5, sem o chão: a pilha de 2 da mesma cor com o corpo de baixo trocado por terra (ou uma tocha) logo
+	 * atrás da porta, em (1, 1, 2) e (2, 1, 2). Na 3ª onda a base parava na terra, e o 1º clique em (1, 2) achava o {y 2-3}, atravessado:
+	 * agora cada bloco acha a porta do seu contêiner.
+	 */
+	@Test
+	void aPilhaComOCorpoDeBaixoTrocadoNuncaAtravessa() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul").terra(1, 1, 2).terra(2, 1, 2);
+		eA(m, 1, 2, 1, 1, "o 1º clique, em (1, 2)");
+		todos(m, 1, 1, "a de baixo");
+		todos(m, 1, 3, "a de cima");
+	}
+
+	/**
+	 * O item 1 (c) e os itens 4 e 5: o chão CAVADO debaixo do corpo, numa coluna e nas duas, no contêiner sozinho e na pilha de 2 da mesma
+	 * cor. O leitor de agora nem vê o chão (o trecho para no último contêiner); o vermelho é o do código de antes, que descia pelo ar.
+	 */
+	@Test
+	void oChaoCavadoDebaixoDoCorpoNaoMudaNada() {
+		todos(new Mundo().conteiner(1, 1, "porta", "azul").cava(1, 2).cava(2, 2), 1, 1, "sozinho, as 2 colunas cavadas");
+		todos(new Mundo().conteiner(1, 1, "porta", "azul").cava(1, 2), 1, 1, "sozinho, a coluna x = 1 cavada");
+		Mundo pilha = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul").cava(1, 2);
+		eA(pilha, 1, 2, 1, 1, "a pilha, o 1º clique em (1, 2)");
+		todos(pilha, 1, 1, "a pilha, a de baixo");
+		todos(pilha, 1, 3, "a pilha, a de cima");
+	}
+
+	/**
+	 * O pedido do integrador (a 4ª onda): o PÁTIO inteiro, as 2 fileiras da mesma cor encostadas, em pilhas de 2, nada quebrado. Cada porta é
+	 * achada pelos seus 4 blocos: a votação não mata o caso comum.
+	 */
+	@Test
+	void oPatioInteiroDaMesmaCor() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").conteiner(1, 3, "porta", "azul")
+				.conteiner(3, 3, "porta", "azul");
+		todos(m, 1, 1, "embaixo à esquerda");
+		todos(m, 3, 1, "embaixo à direita");
+		todos(m, 1, 3, "em cima à esquerda");
+		todos(m, 3, 3, "em cima à direita");
+	}
+
+	/**
+	 * A pilha de 3 da mesma cor (o pórtico), a do meio intacta, com a de baixo e a de cima cortadas na mesma coluna (os dois lados do trecho)
+	 * em 2 das 5 fatias: essas 2 leituras erram, as outras 10 acertam, e a do meio é achada (a maioria; na concordância, ela morreria).
+	 */
+	@Test
+	void aPilhaDeTresComOsVizinhosCortadosEmDuasFatias() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(1, 3, "porta", "azul").conteiner(1, 5, "porta", "azul");
+		for (int z = 2; z <= 3; z++) {
+			m.tira(1, 1, z).tira(1, 6, z);
+		}
+		todos(m, 1, 3, "a do meio");
+	}
+
+	/** O vizinho de outra cor nunca entra na conta: B verde com a coluna de fora quebrada no comprimento inteiro, e A azul é achado. */
+	@Test
+	void oVizinhoDeOutraCorNaoEntraNaConta() {
+		Mundo m = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "verde");
+		for (int y = 1; y <= 2; y++) {
+			m.quebra(4, y);
+			for (int z = 2; z <= 6; z++) {
+				m.tira(4, y, z);
+			}
+		}
+		todos(m, 1, 1, "A, azul");
+	}
+
+	/**
+	 * O LIMITE (o doc 22 e a lista-l3): A, B e C lado a lado, da mesma cor, com as colunas de FORA de A e de C destruídas no comprimento
+	 * inteiro (a porta e as 5 fatias). O que sobra é, bloco a bloco, o mesmo que 2 contêineres inteiros em x 2-3 e x 4-5: o leitor não tem como
+	 * saber, e nenhuma regra sem um dado no próprio bloco tem. A resposta é a mesma nos dois mundos (os quadrados {2-3} e {4-5}); nunca sai loot
+	 * a mais: são 2 sorteios para 3 portas fechadas geradas.
+	 */
+	@Test
+	void oLimiteAsColunasDeForaDestruidasNoComprimentoInteiro() {
+		Mundo destruido = new Mundo().conteiner(1, 1, "porta", "azul").conteiner(3, 1, "porta", "azul").conteiner(5, 1, "porta", "azul");
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 1; z <= 6; z++) {
+				destruido.tira(1, y, z).tira(6, y, z);
+			}
+		}
+		Mundo inteiros = new Mundo().conteiner(2, 1, "porta", "azul").conteiner(4, 1, "porta", "azul");
+		assertEquals(inteiros.pecas, destruido.pecas, "os dois mundos não são iguais bloco a bloco");
+		for (int x = 2; x <= 5; x++) {
+			for (int y = 1; y <= 2; y++) {
+				assertEquals(inteiros.porta(x, y), destruido.porta(x, y), "o bloco (" + x + ", " + y + ")");
+			}
+		}
+		todos(destruido, 2, 1, "o limite");
+		todos(destruido, 4, 1, "o limite");
 	}
 }
