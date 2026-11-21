@@ -1646,6 +1646,9 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
   semente (só a velocidade), contra a lista (§1: "nada com cara de padrão"); toda criatura desabava com a cabeça e os braços do mesmo lado.
   FEITO: o lado fixo da criatura (canhota em 1.033 de 2.000 sementes) e a amplitude do tremor (de 0,700 a 1,300) em volta do fundo (7.6);
   o `JeitoDasAcoesTest` falhou com o comportamento de antes (0 de 2.000 espelhadas; a amplitude de 1,000 a 1,000) e passa com o conserto.
+  A emenda do fim do levantar no rastejar (o que o cético pediu para conferir), pela conta sobre os JSON: 0,00° com os dois do mesmo lado
+  (a base espelha junto), contra 53,6° na cabeça se o levantar espelhasse e a base não. A vitrine (o roteiro `alpha-aa-v3`) ficou pronta e
+  não rodou: a fila do cliente estava atrás do build do trem (21/11/2026, 04:42).
 - **21/11/2026, um achado de antes do conserto, não mexido:** a parte em laço do recuo tem a deriva do corpo (as mãos e os pés plantados
   andam ~6 px do modelo em relação à raiz em 1,17 s). Se a marca RECUANDO (20 a 40 tiques) passar da 1ª volta do laço (~1,3 a 1,7 s, pela
   velocidade), os alvos pulam ~6 px na volta e, quando a marca acaba, de novo até ~6 px (o `Acao.tempo` sem segurar vai ao fim da ação; a
