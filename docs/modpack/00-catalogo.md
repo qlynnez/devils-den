@@ -15,6 +15,10 @@ São as perguntas mais frequentes do dono ([[acervos-pelas-perguntas-do-dono]]).
 
 ## Estado em 20/11/2026
 
+## Estado em 03/10/2026 (e a Alpha, desde 20/11/2026)
+
+> Desde 20/11/2026 a Alpha jogável põe os primeiros mods de fora, cada um com a ficha (o sim do dono para baixar, a Q1).
+
 O pack tem **um mod nosso** (o jar único com os 8 módulos) e **uma dependência obrigatória** (o Fabric API). Os mods de fora
 baixados com o sim do dono em 20/11/2026 (o Sodium, o Iris, o Sound Physics Remastered e o YOSBR) só estão no zip de teste da
 fumaça ([[../curseforge/01-o-pacote]]): a ficha de cada um vem com a frente que o põe no pack (os gráficos, o som e a P1). O mod de
@@ -24,6 +28,8 @@ fumaça ([[../curseforge/01-o-pacote]]): a ficha de cada um vem com a frente que
 |---|---|---|---|---|---|
 | Devils Den (o jar único: núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos) | 0.1.0+1.20.1 | ambos (o gráficos só no cliente) | Fabric API | nenhum medido; o Sodium e o Iris na frente dos gráficos | [[devils-den]] |
 | Fabric API | 0.92.12+1.20.1 (CurseForge 306612, arquivo 8784061) | ambos | Fabric Loader | nenhum | [[fabric-api]] |
+
+| Sound Physics Remastered (a Alpha, a S1: o eco) | fabric-1.20.1-1.5.1 (a reserva: 1.4.10) | cliente (o `environment` é `*`) | o Fabric Loader 0.14.21+, o Java 17 (não pede o Fabric API) | o Linux com o JACK (o contorno no OpenAL; as issues #143 e #285); nenhum com o Sodium nem o Iris achado (19/11/2026); o custo no FPS medido: nenhum (20/11/2026) | [[sound-physics-remastered]] |
 
 ## Como se faz uma ficha de mod
 

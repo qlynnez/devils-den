@@ -1,0 +1,249 @@
+# A S1 da Alpha (o eco, 20/11/2026): o CUSTO, com e sem o Sound Physics (a chave -Pdevilsden.som): só o FPS livre de 5 min na
+# avenida e no metrô andando a mesma rota do alpha-s1-medida (o som ligado). A medida de novo: a do medida sem o mod saiu em janela. Gerado pela S1.
+limite 30
+volume musica 0
+mundo teste_alpha_s1_custo 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd criatura desligar
+distancia 12
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+# O CUSTO: o FPS livre por 5 min andando a mesma rota, com o som do jogo ligado (o vento, o clima, os passos), na avenida e no metrô
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2713.9 65 -4623.9 180 10
+sincronizar 200
+esperar 900
+sobrevivencia
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 0 true
+esperar 100
+medir_fps 300 s1c_fps_avenida fundo
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+andar 20 -2713.9 -4654
+andar 20 -2713.9 -4594
+esperar 200
+comando gamemode creative
+comando tp @s -2716.5 54.0 -4641.5 90 0
+sincronizar 6000
+esperar 600
+sobrevivencia
+esperar 100
+medir_fps 300 s1c_fps_metro fundo
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+andar 3 -2722.4 -4641.5
+andar 3 -2716.6 -4641.5
+esperar 200
+comando gamemode creative
+sair
