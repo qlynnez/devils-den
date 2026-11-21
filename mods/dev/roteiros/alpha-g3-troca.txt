@@ -1,0 +1,9 @@
+# A G3 da Alpha (21/11/2026): A TROCA DE VERSÃO DO SHADER. Antes da rodada, o lote da G3 põe em shaderpacks/ um DevilsDenShaders.zip de OUTRA
+# versão (o Photon cru b7a37418 com o nome do nosso) e um DevilsDenShaders.zip.txt conhecido, e deixa o shader desligado no iris.properties
+# (o Iris não regrava o .txt sem carregar o pacote). O que se prova: o preLaunch REGRAVA o zip (o log; o SHA-256 igual ao do jar depois) e o
+# .zip.txt fica byte a byte o mesmo; na 2ª rodada (nada mudou), IGUAL (o zip não se regrava).
+limite 10
+mundo teste_alpha_g3_troca 20261003
+esperar 200
+comando ddc graficos
+sair

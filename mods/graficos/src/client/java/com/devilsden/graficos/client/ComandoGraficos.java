@@ -16,6 +16,7 @@ import com.mojang.brigadier.context.CommandContext;
 
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.OptionsScreen;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -27,7 +28,9 @@ import net.minecraft.network.chat.Component;
  * ddc graficos degrau NOME         aplica o degrau (minimo, baixo, medio, alto, ultra; o mesmo caminho do botão) e grava a escolha
  * ddc graficos tela                abre a tela "Qualidade gráfica"
  * ddc graficos primeira            abre a tela da 1ª abertura (para a foto; a escolha nela aplica e grava)
+ * ddc graficos opcoes              abre a tela de opções do jogo (a foto do botão "Qualidade gráfica...")
  * </pre>
+ * O {@code degrau} fecha a nossa tela, se aberta (a do roteiro, que não clica): a próxima abertura mostra o degrau novo.
  * O aplicar e as telas vão pelo {@code Minecraft.tell} (no começo do tique seguinte): fora do meio do evento do tique, e depois de a tela do
  * chat fechar.
  */
@@ -48,7 +51,8 @@ final class ComandoGraficos {
 						})
 						.executes(ComandoGraficos::degrau)))
 				.then(literal("tela").executes(ctx -> abrir(ctx, false)))
-				.then(literal("primeira").executes(ctx -> abrir(ctx, true)))));
+				.then(literal("primeira").executes(ctx -> abrir(ctx, true)))
+				.then(literal("opcoes").executes(ComandoGraficos::opcoes))));
 	}
 
 	private static int degrau(CommandContext<FabricClientCommandSource> ctx) {
@@ -60,6 +64,9 @@ final class ComandoGraficos {
 		Minecraft mc = ctx.getSource().getClient();
 		mc.tell(() -> {
 			AplicaDegrau.Resultado r = AplicaDegrau.aplicar(mc, d.get(), "o comando");
+			if (mc.screen instanceof TelaPrimeiraAbertura || mc.screen instanceof TelaQualidadeGrafica) {
+				mc.setScreen(null);
+			}
 			mc.gui.getChat().addMessage(Component.literal("[graficos] o degrau " + d.get().nome + " aplicado"
 					+ (r.avisos().isEmpty() ? "" : "; avisos: " + r.avisos().stream().map(Component::getString).toList())));
 		});
@@ -69,6 +76,12 @@ final class ComandoGraficos {
 	private static int abrir(CommandContext<FabricClientCommandSource> ctx, boolean primeira) {
 		Minecraft mc = ctx.getSource().getClient();
 		mc.tell(() -> mc.setScreen(primeira ? new TelaPrimeiraAbertura(mc.screen) : new TelaQualidadeGrafica(mc.screen)));
+		return 1;
+	}
+
+	private static int opcoes(CommandContext<FabricClientCommandSource> ctx) {
+		Minecraft mc = ctx.getSource().getClient();
+		mc.tell(() -> mc.setScreen(new OptionsScreen(mc.screen, mc.options)));
 		return 1;
 	}
 
