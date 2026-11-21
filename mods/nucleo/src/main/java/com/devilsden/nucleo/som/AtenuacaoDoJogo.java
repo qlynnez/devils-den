@@ -10,8 +10,10 @@ package com.devilsden.nucleo.som;
  * <li><b>o jogo puro</b> ({@code Channel.linearAttenuation} do 1.20.1: o modelo linear, a referência 0, o rolloff 1): 1 − d/M;</li>
  * <li><b>com o Sound Physics Remastered</b> (1.4.10 e 1.5.1, conferido no javap do {@code SourceMixin}): o mod divide o M pelo
  * {@code attenuation_factor} (só com o {@code enabled}) e põe a distância de referência em M'/2 (sempre: a injeção no fim do
- * {@code linearAttenuation} não confere o {@code enabled}). O ganho vira 2·(1 − d/M'), cortado em 1 pelo AL_MAX_GAIN: o nível cheio até
- * M'/2 e +6 dB do jogo puro além dele.</li>
+ * {@code linearAttenuation} não confere o {@code enabled}). O fator da distância vira 2·(1 − d/M'): +6 dB do jogo puro em toda distância, e
+ * acima de 1 antes de M'/2 (até 2 no lugar). O modelo do jogo é o linear SEM trava (o {@code AL_LINEAR_DISTANCE}), e o AL_MAX_GAIN (1) corta
+ * o PRODUTO, o volume × o fator, não o fator sozinho: MEDIDO no WAV do jogo em 21/11/2026 (o volume pela trava errada saiu +2,5 dB a 8, 16
+ * e 32 blocos, onde o fator é 1,33, e igual a 64, onde é 0,67).</li>
  * </ul>
  * Quem toca um som e quer um nível pela distância divide o nível pedido pelo {@link #ganhoDoJogo} ({@link #volumePara}). O lado do cliente do
  * núcleo ({@code SoundPhysicsNoCliente}) liga a chave no início, pelo {@code FabricLoader} e pela configuração do mod.
@@ -47,13 +49,21 @@ public final class AtenuacaoDoJogo {
 		return 1.0 - distancia / atenuacao;
 	}
 
-	/** O ganho com o Sound Physics: 2·(1 − d/M'), M' = M / o fator, cortado entre 0 e 1. */
+	/**
+	 * O fator da distância com o Sound Physics: 2·(1 − d/M'), M' = M / o fator, cortado só em 0 (acima de 1 antes de M'/2: quem corta em 1
+	 * é o AL_MAX_GAIN, no produto com o volume; o {@link #nivelQueSai}).
+	 */
 	public static double ganhoComSoundPhysics(double distancia, double atenuacao, double fator) {
 		double m = atenuacao / (fator > 0.0 ? fator : 1.0);
-		return Math.max(0.0, Math.min(1.0, 2.0 * (1.0 - distancia / m)));
+		return Math.max(0.0, 2.0 * (1.0 - distancia / m));
 	}
 
-	/** O ganho que o OpenAL dá agora a um som com posição na distância (pela chave do {@link #usarSoundPhysics}). */
+	/** O nível que sai de um toque com o volume {@code volume} (0 a 1) na distância: o volume × o fator da distância, cortado em 1. */
+	public static double nivelQueSai(double volume, double distancia, double atenuacao) {
+		return Math.max(0.0, Math.min(1.0, volume * ganhoDoJogo(distancia, atenuacao)));
+	}
+
+	/** O fator da distância que o OpenAL dá agora a um som com posição (pela chave do {@link #usarSoundPhysics}; com o mod, pode passar de 1). */
 	public static double ganhoDoJogo(double distancia, double atenuacao) {
 		return soundPhysics ? ganhoComSoundPhysics(distancia, atenuacao, fatorDoSoundPhysics) : ganhoSemSoundPhysics(distancia, atenuacao);
 	}
