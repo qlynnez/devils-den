@@ -32,7 +32,7 @@ qual dos dois abriu.
 
 ## Parte 2 — o envio do projeto de mod (com o seu sim, na hora)
 
-A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está pronto. Só falta o seu sim.
+A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está pronto: o de 21/11/2026, do main de hoje (o MD5 de7db9998c55af29f8e3656c37f078d9); o de 20/11 ficou velho. Só falta o seu sim.
 
 1. Entre na CurseForge pelo navegador, na sua conta de autor.
 2. Clique em **Create Project**.
@@ -56,7 +56,7 @@ A Q15 está respondida ("ElevenLabs com crédito", 20/11/2026) e o arquivo está
 18. **Changelog:** cole o bloco de [[03-o-projeto-de-mod]] (ele já tem o crédito do ElevenLabs).
 19. Envie. O arquivo fica em revisão (a moderação não tem prazo; ~2.000 projetos novos por semana).
 20. Mande ao agente o número do projeto (Project ID) e o link: ele anota em [[00-curseforge]] e confere o MD5 do arquivo
-    (1325e74174fff6ca8543bbc6ef69db44).
+    (de7db9998c55af29f8e3656c37f078d9).
 
 Se a CurseForge recusar o nome, use **Devils Den Mods** e avise o agente.
 
