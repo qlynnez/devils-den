@@ -37,15 +37,202 @@ contêineres e das tabelas do save).
 
 ## 3. O medidor (a parte do mundo)
 
-(a preencher com o medido)
+**Quantas linhas:** as 17 listas do corte (sem a G0, que é da AA-1b, e sem a P0, a publicação) têm **836 linhas**; **304 são do mundo ou de
+uma medida** (M) e 532 só de teste de código (T: a JUnit, o GameTest, o compilador; o trem as prova verdes no `71ad5ffc`, 1.510 casos e o
+GameTest 72/72, e o GameTest de novo nesta auditoria, 72 de 72, a seção 6). A conta por lista (a classificação, 21/11/2026):
+
+| as listas | as linhas | M | T |
+|---|---|---|---|
+| V0, V1, V2, V3, V4 (o abrigo e a caça), V5, V6 | 297 | 58 | 239 |
+| L0, L1-p1, L1-p2, L2, L3 | 461 | 206 | 255 |
+| S0, S1, S2 | 56 | 20 | 36 |
+| E1 | 22 | 20 | 2 |
+
+(as linhas da L1-p2 são os 282 móveis da tabela dela; a L0 não tem linha M: o censo dela fica no `/dd loot censo`, a seção 4)
+
+**Conferidas de novo no mundo de hoje** (o ✓ e o ✗ são do medido aqui; o "—" diz por que não se refez):
+
+### 3.1 As criaturas (V0 a V6: 58 linhas M)
+
+| a linha | o que o mundo prova | hoje | a prova |
+|---|---|---|---|
+| V0-05 o desenho a 96 blocos | a vitrine vista a 40, 64 e 96 | — (a JUnit prova o corte a 95,9 e 96,1; uma foto a 96 blocos não decide um pixel) | — |
+| V0-25 o diretor mínimo | o contar ao meio-dia 0 e à meia-noite 1; a 24 a 64 blocos; na luz 0 | ✓ (à meia-noite `vivas=1`, CACA; ao meio-dia `vivas=0`; o nascer a 27,9 a 59,9, a luz 0) | as noites, a 5.1 |
+| V0-26 o estado da noite | a caçada, o salto de 2.000, o meio-dia e a volta: 0 vivas; 0 no disco | (a chamada 3) e ✓ no disco (0 entidades) | a seção 7 |
+| V0-27 a regra | o `desligar` recolhe | (a chamada 3) | — |
+| V0-28 o desenho | nenhum "Failed to load model"; a vitrine | ✓ no log (0 em todas as rodadas); a foto (a chamada 3) | os logs |
+| V0-29 o `/dd criatura` | as linhas `[dd] criatura` | ✓ (o contar, o diretor, a medida, a noite, o registrar, o tique, o invocar) | os logs |
+| V1.13, V2.63, V2.64 as pranchas do lab | fora do jogo | — (não são do mundo: o lab) | — |
+| V1.16 a biblioteca no jogo | lida, 0 recusadas | ✓ "a biblioteca de peças: 64 lidas, 0 recusadas" (a V1 media 1 lida: a V2 a abriu em 64 peças) | os logs |
+| V1.20 o cache das árvores | 3 árvores para as 6 da vitrine | — (nenhuma linha do log conta o cache; o teste da V1 o prova) | — |
+| V1.21 a vitrine sem o animador | a pose de partida | — (superada: o animador da V3 entrou) | — |
+| V1.24, V1.27, V1.28 a pele, a sombra, a vitrine | as fotos | (a chamada 3, a foto da vitrine de noite) | — |
+| V1.29, V2.66 o custo do desenho e o FPS da vitrine | o FPS | — (o FPS é da AA-1b, com a G) | — |
+| V2.65 a prancha das condições reais | os olhos | — (as pranchas do dono: a AA-1b) | — |
+| V3 P-01 as ações lidas | "16 lidas, 0 recusadas" | ✓ "as ações da criatura: 16 lidas", 0 recusadas | os logs |
+| V3 P-07 os erros | nenhum "Invalid rotation", "Failed to load model", NaN nem exceção nossa | ✓ (0 nas rodadas da AA-1a) | os logs |
+| V3 P-05, P-06, R-08 a R-10, A-01 a A-16 (21 linhas) | a captura de cada ação | — (a captura das ações, ação por ação, não se refez: as pranchas do dono, a AA-1b; o log mostra as 16 carregadas e nenhum erro) | — |
+| V4A-06 o custo de cada busca | o `[medida]` no log | — (o `MedidaDasBuscas` só escreve no GameTest: 0 linhas no mundo) | — |
+| V4C-05 a marca do posto sai e volta | o salto de 2.000 blocos | (a chamada 2) | — |
+| V4p1 M-04 a espreita | vê alguém a ≤ 6 blocos → caça | ✓ nas arenas (o único "achou" da ESPREITA, a 5,0 blocos); o mundo (a N5, a chamada 2) | o `sintetico.log` |
+| V4p1 M-08 a presença | o aviso e o bote depois de 20 a 40 s à vista | — (nenhuma linha do log a mostra) | — |
+| V5-05 os sinais | 4 a 8 por noite | ✓ 4 a 6 | a 5.1 |
+| V5-06 os vultos | 1 a 3, a 24 a 64 | ✓ fora (1 a 2, a 24,9 a 60,1); dentro 0 (aberto, a 8.11 do doc 21) | a 5.1 |
+| V5-07 a revelação da N1 | 100% das N1, de 12.650 a 13.100, a 32 a 48 blocos | (a chamada 2) | — |
+| V5-13 o lugar de nascer | 24 a 64; luz 0; fora do cone | ✓ | a 5.1 |
+| V5-30 o registro | as colunas do CSV | ✓ (os 4 `noite.csv` e o das arenas) | `run/saida/aa_*` |
+| V5-32 nada no disco | 0 criaturas gravadas | ✓ (0 no mundo das noites, 0 no do GameTest) | a seção 7 |
+| V5-P2-01 o dano virtual | o golpe virtual, a morte virtual, a graça | ✓ (as linhas `golpe_virtual` e `morte_virtual`; a vida e a fome voltam cheias) | a 5.1 |
+| V5-P2-02 a morte por caçada | o parado 40 a 70%; o corredor 10 a 25%; a tocha < 5%; a caixa ≥ 50% | ✗ o parado 100%; ✗ o corredor 46%; ✓ a tocha 0%; ✓ a caixa 104 de 104 | a seção 6 |
+| V5-P2-03 as noites medidas | o horário nas faixas | ✓ (as 4 da N3; a N1 natural na chamada 2) | a 5.1 |
+| V5-P2-04 o tempo presa | o p95 < 1 s | ✗ o p95 3 s (a avenida; igual à V5) | a 5.1 |
+| V5-P2-05 o custo do tique | 5 criaturas contra nenhuma | ✓ +0,70 ms (1,4% do tique) | a seção 7 |
+| V6-14 os passos | ≤ 5 por segundo; o som do chão | ✓ no máximo 3/s; a areia, a pedra, o cascalho, a grama, a lama | os logs |
+| V6-19 a silenciosa | nada a ≥ 8 blocos | (só se uma sair nas noites da chamada 2) | — |
+
+### 3.2 A estação (E1: 20 linhas M)
+
+| a linha | hoje |
+|---|---|
+| E1-3 o `brilho` | ✓ "brilho de 0.50 para 0.50" e "o brilho de volta a 0.50" |
+| E1-4 o `sobrevivencia` | ✓ (o modo virou em todas as noites) |
+| E1-5 o `limite` | ✓ "limite do roteiro: 70 min" (e 20 no tique) |
+| E1-7 o `olhar` | ✓ (as 5 direções do invocar no tique) |
+| E1-9, E1-11, E1-12 o jogador de teste (fugir, parado, desligar) | ✓ (os `jogador.csv`: o `fugindo` e o `parado` por tique; o resumo no desligar) |
+| E1-10 o `bater` | (a chamada 2) |
+| E1-1, E1-2, E1-6 o `medir_fps`, o FPS de base, o `andar` e o `correr` | — (não usados aqui: o FPS é da AA-1b) |
+| E1-13 a E1-21 o WAV, o `gravar_som`, o `gravar`, o peso da captura, o `volume`, o `captura.py`, o `analisa_som.py`, a estação, o kit | — (o som gravado e as capturas são o kit e as pranchas da AA-1b) |
+
+### 3.3 O som (S0 a S2: 20 linhas M)
+
+| a linha | hoje |
+|---|---|
+| S0 os 5 materiais novos "a ouvir" (o vidro, o plástico, o papel, a borracha, o saco) | — (o ouvido do dono: o kit da AA-1b) |
+| S1.1 o Sound Physics carrega | ✓ "Initializing Sound Physics", "EFX Extension recognized", 4 aux slots |
+| S1.2 fica o 1.5.1 | ✓ (o jar do cache pela chave `-Pdevilsden.som`) |
+| S1.3a o arquivo reescrito igual ao do pack | ✗ **no jogo de teste o arquivo é o padrão do mod**, sem as 15 tags `#devilsden_nucleo:som/*` (30 linhas a menos na oclusão e na refletividade): o achado A-03; depois de copiar o preset à mão, (a chamada 3) |
+| S1.3b, S1.3c nenhum "Block definition not found" | ✓ (0) |
+| S1.4, S1.4b o FPS | — (a AA-1b) |
+| S1.5a, S1.5b, S1.6 o RT60 e o kit | — (o WAV e o kit: a AA-1b) |
+| S1.7 o Presence Footsteps | — (reprovado pela S1; fora do pack) |
+| S2.16 nenhum `ambiente.vento` | ✓ pela conta dos canais (de noite, com a música cortada, o streaming fica em 2/8: a cama e a gêmea do motor; o laço do bioma daria um 3º); o log não nomeia o que toca |
+| S2.17 o roteiro chega ao `ddc som` | ✓ |
+| S2.18 o `e` dentro < 0,6; a música cortada às 12.000 | ✓ `e=0.26` dentro do mercado; a música `CORTADA` de noite e `DO_JOGO` de dia; a queda de 9,7 dB com o Medo 0,70 |
+| S2.19 a gravação de 10 min | — (o kit, a AA-1b) |
 
 ## 4. O censo
 
-(a preencher)
+### 4.1 Os baús do jogo: 0 (o mundo de dia, `alpha-aa-dia`, 21/11/2026, 11:49 a 11:57, a semente 20261003)
 
-## 5. As noites medidas
+O `dd loot conferir`: as receitas do baú, do barril e do baú com armadilha fora; os 3 avanços fora; o baú bônus é o `no_op` ✓. O `dd loot
+censo` em 6 lugares (a "amostra que tinha baús": a metrópole e a vila tinham os baús da `Construcao` antes da L0; a base e a indústria, os
+do paiol e do escritório):
 
-(a preencher)
+| o lugar (o centro) | o raio (os chunks) | os baús, com armadilha, barris | os guardados com a tabela / sem | os veículos (com a tabela) | os vasculháveis | a L0 e a L1-p1 (20/11) |
+|---|---|---|---|---|---|---|
+| a metrópole (-2720, -4573) | 256 (1.024) | **0, 0, 0** | 989 / 2.368 | 288 (93) | 11.151 | 989 / 2.400; 289 veículos (0 com tabela, antes da L2); 10.834 vasculháveis |
+| a vila (-1760, -5472) | 128 (256) | **0, 0, 0** | 95 / 175 | 46 (11) | 663 | 95 com a tabela |
+| a base (o posto da metrópole) | 160 (400) | **0, 0, 0** | 10 / 35 | 12 (5) | 19 | 10 de 45 |
+| a indústria | 160 (400) | **0, 0, 0** | 23 / 78 | 29 (7) | 602 | 23 de 107 |
+| o aeroporto (3232, -20560) | 160 (400) | **0, 0, 0** | 5 / 0 | 215 (65) | 421 | — |
+| o pátio da ferrovia | — | — | — | — | — | "só há 0 lugares (trem) da ferrovia a até 6.000 blocos" (a L2 achou o mesmo): o censo repetiu o aeroporto e não conta |
+
+**O save inteiro, sem o jogo** (`lab/conta_loot_moveis.py` e o leitor desta auditoria, 8.754 chunks): **0 baús, 0 baús com armadilha, 0
+barris, e nenhum outro contêiner do jogo** (o funil, o ejetor, o liberador, a fornalha, o defumador, o alto-forno, o suporte de poções, o
+vaso, a estante entalhada, a caixa de shulker, a areia e o cascalho suspeitos: 0 de cada); **0 estruturas do jogo** (nenhum
+`structures.starts` em 8.754 chunks: o mundo não gera nenhuma estrutura do jogo, nem mina com carrinho de baú); as entidades gravadas: 15
+blocos caindo e 6 itens no chão (o kit do jogador de teste morto na prova da cama), **nenhum carrinho com baú**. Os blocos com ficha por
+chunk: a mediana 0, o p99 13, o máximo 29, nenhum acima de 128.
+
+- **A geração não mudou desde a L1-p1** (a mesma semente e o mesmo centro): os 989 guardados com a tabela da metrópole e os 95 da vila são os
+  mesmos; os 2.368 sem a tabela (2.400 antes) e os 11.151 vasculháveis (10.834) mudaram com a L1-p2 e a L3 (a tag dos vasculháveis ganhou
+  os blocos das Ruínas: as gavetas do cofre, as caçambas, as lixeiras), e os veículos ganharam a tabela (a L2).
+
+### 4.2 O papel × nível no mundo (a meta do integrador: cada um dos 25 pelo menos uma vez)
+
+(o mundo de dia, a semente 20261003, 8.754 chunks: **17 dos 25**; os lugares raros na chamada 2, a 4.4)
+
+| o papel | T0 | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|---|
+| COMIDA | 299 | 82 | **0** | **0** | **0** |
+| GERAL | 462 | 297 | 1 | 5 | **0** |
+| ROUPA | 145 | 92 | **0** | 3 | 7 |
+| REMÉDIO | 56 | 5 | 30 | **0** | 1 |
+| ARMA | 12 | 9 | **0** | 2 | **0** |
+| o cofre fechado | **0** | | | | |
+
+### 4.3 Os vasculháveis (a decoração, o Carros e as Ruínas)
+
+- **A decoração** (o `dd loot moveis contar 192` no centro da metrópole, 729 chunks): **18 dos 23 guardados, 52 dos 75 vasculháveis e as 7
+  camas**: 3.195 guardados (746 com a tabela, 1.197 vazios pelo desenho), 8.551 vasculháveis (799 vazios pelo desenho), 636 camas; "só nas
+  formas vazias" o carro de limpeza, o forno de padaria, a lavadora industrial e o cofre arrombado (amostras de 1 a 11); as fichas por
+  chunk, a mediana 3, o p99 25, o máximo 29 ✓. É o mesmo número da L1-p2 (3.194, 8.551 e 636): a geração é a mesma. Faltam na metrópole os
+  guardados do quartel, da delegacia, do terminal e da indústria (o armário de bombeiro, o de provas, o baú de pé de cama, o guarda-volumes,
+  o tambor) e 23 vasculháveis do aeroporto, do hospital e do presídio (o contar dos lugares raros, a 4.4).
+- **O vasculhar no mundo** (40 lugares de cada, o clique do jogador; a conta: 25% × o "há algo" da tabela, de ~6% no lixo a ~24% na comida):
+
+  | o móvel (o papel) | revirados | com algo | os itens |
+  |---|---|---|---|
+  | a gôndola (comida) | 40 | 11 (28%) | maçã, pão, cenoura, biscoito, alga, melancia, batata, sementes de trigo e de abóbora, 1 batata venenosa (igual à L1-p2: a mesma semente e os mesmos 40 lugares) |
+  | o armário aéreo (comida) | 40 | 8 (20%) | batata assada, pão, cenoura, biscoito, alga, batata, 2 batatas venenosas |
+  | a prateleira de parede (geral) | 40 | 9 (23%) | maçã, biscoito, frutas vermelhas, 1 espada de pedra, 1 batata venenosa |
+  | a mesa de escritório (geral) | 40 | 6 (15%) | maçã, biscoito, frutas vermelhas, 1 carne podre, 1 batata venenosa |
+  | o balcão (geral) | 40 | 4 (10%) | maçã, biscoito, alga |
+  | a pia de cozinha (geral) | 40 | 4 (10%) | maçã, pão, 1 espada de pedra |
+  | o espelho de banheiro (remédio) | 40 | 8 (20%) | maçã, mel |
+  | a lixeira de poste (lixo) | 13 (todas a 192) | 2 (15%) | batatas venenosas |
+  | o carrinho de compras (comida) | 1 (o único que guarda a 192 blocos) | 0 | — |
+
+  Só itens da Alpha (a comida, as espadas, o mel; nada de papel, tocha, pederneira, pepita, arco, machado, diamante nem ouro) ✓.
+- **A cama marca o renascer** ✓: a de casal "usar" marcou o renascer forçado ao lado (-2643, 71, -4591); depois do `kill`, o jogador renasceu
+  ali.
+- **O Carros** (as duas vitrines e os miúdos, as mesmas da L2): a vitrine do pacote 1, **54 cliques e 47 abriram** (a L2: 47 em 54) ✓; a do
+  pacote 2, **128 cliques e 98 abriram** (a L2-p2: 98 em 128) ✓; **os miúdos** (20, 12 guardam, 40 de cada): **113 de 480 acharam algo
+  (23,5%)** contra a conta de ~22% (a L2-p2: 97 de 480), 0 itens no 2º clique, 0 itens nas formas vazias ✓. Os veículos do mundo contra a
+  chance da lista (o `dd loot veiculos medir 10`): a metrópole, **53 de 190 compartimentos (27,9%) contra 25,8%** ✓ (a L2: 27,6% contra
+  25,6%); o aeroporto, **80 de 274 (29,2%) contra 27,2%** ✓. No save, 245 de 914 veículos com a tabela, em 11 das 12 tabelas de veículo
+  (cabine 133, porta-malas 103, bagageiro 23, bauleto 10, caçamba 8, cozinha de bordo 3, viatura 2, militar 2, ambulância 1, bombeiro 1,
+  entrega 1; o carro-forte 0, raro) e a carga em 2.
+- **As Ruínas** (o `dd loot ruinas contar 160` na metrópole: 31 lugares que guardam; o revirar a 100%): a caixa militar do paiol, **ACHOU 1
+  peitoral de malha** e virou a forma 1 (o 2º revirar não acha lugar que guarda) ✓; a lixeira suspensa (cheia), **ACHOU 2 carnes podres** ✓;
+  a banca da feira (seca), **ACHOU 1 pão e 1 mel** ✓; o contêiner, não refeito ("só há 0 lugares (conteineres) a até 6.000 blocos" de onde o
+  roteiro estava, perto do aeroporto).
+
+## 5. As noites medidas (o ANTES da onda de consertos)
+
+### 5.1 As 4 noites da N3 forçada, com tudo junto (`alpha-aa-noites`, 21/11/2026, 04:43 a 05:23, a máquina sozinha)
+
+O mundo `medida_alpha_aa_2` (a semente 20261003, "criando o mundo: 1", nenhum ERRO, nenhum comando desconhecido, nenhuma exceção, nenhum
+"Failed to load model" nem "Invalid rotation"); o Sound Physics Remastered ligado ("Initializing Sound Physics", "EFX Extension recognized",
+4 aux slots); o modo de medida (o golpe virtual e a graça); o jogador de teste da E1; os mesmos 4 lugares da V5 (o `alpha-v5-medida` de
+20/11, antes da calibração da caça). A conta: `python lab/calibra_noite.py noites <pasta de build>/run/saida`.
+
+| a noite (o lugar, o jogador de teste) | os sinais (falsos; o aviso) | os vultos (a distância) | a 1ª pista | o nascer (s depois das 13.000; a distância; o lugar) | do aviso ao contato | os golpes | o desfecho | a V5 (20/11) |
+|---|---|---|---|---|---|---|---|---|
+| o ermo (a floresta morta), PARADO | 6 (2; 1) | 2 (24,9 a 56,0) | 72 s | 248 s; 43,7; o chão mole | 7 s + 12 s = 19 s | 9 (36,9) | **morreu** 26 s depois de nascer; a graça; o degrau 3 → 2 | morreu 17 s depois |
+| o ermo, FOGE (`fugir 48`) | 4 (2; 1) | 1 (60,1) | 53 s | 285 s; 33,6; o chão mole | 6 s + 12 s = 18 s | 10 (34,0) | **morreu** 51 s depois de nascer (fugiu 1.013 tiques); a fome no mínimo 14 | **sobreviveu** (1 golpe) |
+| a avenida da metrópole, FOGE | 6 (2; 1) | 1 (28,6) | 34 s | 292 s; 59,9; o escuro coberto | 10 s + 160 s | 0 | **sobreviveu** (os carros e os prédios no caminho; 8 pistas dosadas); "Noite 1 sobrevivida" | sobreviveu (7 golpes) |
+| DENTRO do mercado mobiliado (o `dd decoracao ir mercado 0`), PARADO | 5 (1; 1) | **0** (2 `sem_lugar`) | 68 s | 228 s; 27,9; o escuro coberto (a luz do céu 13 nos pés: o prédio tem aberturas) | 10 s + 8 s = 18 s | 6 (35,4) | **morreu** 18 s depois de nascer | o depósito de um mercado: morreu 39 s depois, o contato em 22 s |
+
+- **O horário do diretor contra as faixas da lista (a V5-05, 06, 13):** os sinais de 4 a 6 (a faixa 4 a 8) ✓; os vultos de 1 a 2 fora, a
+  24,9 a 60,1 blocos (1 a 3; 24 a 64) ✓; a 1ª pista de 34 a 72 s (a N3: 30 a 90) ✓; o nascer de 228 a 292 s (180 a 300) ✓, a 27,9 a 59,9
+  blocos (24 a 64) ✓, na luz de bloco 0 ✓; do aviso ao contato, 18 s ou mais (≥ 5 s) ✓. **Tudo dentro, como na V5.**
+- **Dentro, os vultos não acham lugar** (0 vultos e 2 `sem_lugar` no mercado, como no depósito da V5): fica aberto (o vulto ouvido e não
+  visto, a 8.11 do doc 21).
+- **A caça calibrada mata o corredor no ermo:** na V5 o jogador de teste que fugia no ermo sobreviveu com 1 golpe; no ANTES ele morreu 51 s
+  depois de ela nascer, com 10 golpes. Na avenida (os carros e os prédios), ele ainda sobrevive. É o mesmo sinal do jogador sintético (o
+  corredor em 46%, a seção 6).
+- **O contar** (a V0-25): à meia-noite, `vivas=1 (do diretor 1); por estado {CACA=1}`; ao meio-dia depois de cada noite, `vivas=0`. ✓
+- **O vento e a música** (o `ddc som` ao longo das noites; a S2 e a Q28, a Q41): a música `DO_JOGO` de dia e `CORTADA` em toda sonda da
+  noite ✓; na caçada da 1ª noite, com ela perto, o Medo 0,70 e a queda de **9,7 dB (MEDO)**, o ganho 0,33 ✓; o tom de fora 0,854 a 0,883 de
+  noite (0,85 a 0,9) ✓; os canais 2 a 5/247 + 2 a 4/8, **sem canal 0, perdidos 0** ✓.
+- **Os sons dela** (as linhas `[som]`, a V6): a voz áspera e os estalos nas três camadas (perto, médio, longe), a ferida, o alarme da família,
+  o bote, a terra e o enterrar; **os passos no máximo 3 por segundo** (a lista: ≤ 5) ✓, no som do chão (a areia, a pedra, o cascalho, a grama,
+  a lama).
+- **O tempo presa** (a V5-P2-04): 3 minutos de perseguição na avenida, os segundos presa por minuto com o p95 **3 s** (a média 1,7; a meta
+  PROPOSTA, < 1 s ✗): igual ao da V5 nos lugares densos (o p95 3 s). Nas outras 3 noites a perseguição acabou antes de fechar um minuto.
+- **Um aviso no log:** "Can't keep up! ... 6214ms or 124 ticks behind" às 05:05:00, no salto à avenida (o `dd ir` gera a cidade): é a
+  geração, não a criatura.
 
 ## 6. O jogador sintético (o ANTES da onda de consertos)
 
@@ -74,13 +261,44 @@ sintetico <pasta de build>/run-gametest/saida/sintetico/cacadas.csv`.
   meta de 10 a 25%**. O achado A-01 (a seção 8).
 - **As silenciosas** saíram em 38 das 520 caçadas (7,3%; a faixa da V2, 5 a 10%), todas na N3 e na N5.
 
-## 7. O custo do tique e nada no disco
+## 7. O custo do tique e nada no disco (o ANTES)
 
-(a preencher)
+**O custo do tique** (`alpha-aa-tique`, 21/11/2026, 05:23 a 05:31, a máquina sozinha, o Sound Physics ligado; a avenida em (-2715,5;
+-4623,9), à meia-noite parada, a regra `criaturasDaNoite` desligada, o modo imortal; `python lab/calibra_noite.py tique`):
 
-## 8. Os achados
+| a medida (1.200 tiques) | a média | a mediana | o p95 | o p99 | o pior | os tiques > 20 ms | contra o sem | a V5 (20/11) |
+|---|---|---|---|---|---|---|---|---|
+| sem criatura | 3,70 ms | 3,44 | 5,38 | 5,93 | 9,1 | 0 | — | 3,45 ms |
+| 5 caçando o jogador parado | 4,39 ms | 3,97 | 6,41 | 10,29 | **50,6** | 2 | **+0,70 ms** | 3,67 (+0,22) |
+| as 5 e o jogador fugindo | 4,41 ms | 3,96 | 6,53 | 10,81 | 30,8 | 2 | **+0,72 ms** | 4,14 (+0,69) |
+| sem criatura de novo (a deriva) | 3,99 ms | 3,52 | 5,99 | 7,90 | 42,4 | 2 | +0,29 ms | 3,52 (+0,07) |
 
-(a preencher)
+- As 5 criaturas custam ~0,7 ms por tique, paradas ou na perseguição (~0,14 ms cada; **1,4% dos 50 ms**) ✓. Paradas, custam mais que na V5
+  (+0,70 contra +0,22 ms): o main ganhou as sondas do abrigo (o `createPath` a cada 20 tiques) e o bote a cada tique.
+- **As pontas** (o pior tique de 50,6 ms com as 5, 1 em 1.200; e de 42,4 ms SEM nenhuma, na deriva): não são da criatura (a deriva tem a
+  dela), mas o tique de 50 ms é um tranco que o jogador sente. O servidor dedicado com vários jogadores fica para a integração final.
+
+**Nada no disco:** depois do meio-dia que fecha o `alpha-aa-tique` (o save do `sair`), `python lab/entidades_no_save.py
+<save>/medida_alpha_aa_2 devilsden_`: **0 entidades** em 14 arquivos `entities/*.mca` ✓. E o mundo do GameTest do jogador sintético (520
+caçadas, 72 testes): 0 entidades `devilsden_` em 26 arquivos ✓. O contar ao meio-dia: 0 vivas depois de cada noite ✓.
+
+## 8. Os achados (a lista que o integrador devolve às frentes)
+
+Cada um com a frente dona, a prova e o conserto sugerido. Os da caça e do diretor são do ANTES (o `71ad5ffc`): a onda de consertos pode
+mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
+
+| # | a frente dona | o achado | a prova | o conserto sugerido |
+|---|---|---|---|---|
+| A-01 | a V4 (a caça, V-e) e o integrador (a decisão) | **O corredor morre em 46% (37 a 56) no main**, não nos 37% da base da decisão (o `59cadc33`): o main ganhou as sondas sem efeito colateral (`57408c25`, `eb122115`) e o bote parado a cada tique (`9567d1a3`). A meta PROPOSTA é 10 a 25%. No mundo, o jogador de teste que fugia no ermo, que na V5 sobrevivia, agora morre (51 s depois de ela nascer). As mortes vêm das corredoras (18 de 29, 62%) | `run-gametest/saida/sintetico/cacadas.csv` (520 caçadas); `run/saida/aa_ermo_foge/noite.csv` | medir o DEPOIS (o PROCURA que não sabe onde ele está deve baixar o corredor); se seguir acima, as alavancas da 5.10 do doc 21 (a velocidade da corredora no máximo a corrida dele, 5,6; a caçada curta contra quem corre perto); ou a meta muda com o dono (a Q23) |
+| A-02 | a V5 (o diretor: o `saber`) e o dono | **O parado morre sempre, também DENTRO e coberto:** 100% na arena (a céu aberto); no mundo, no ermo (26 s depois de ela nascer) e dentro do mercado mobiliado, no escuro coberto (18 s; a V5, no depósito, 39 s). A meta de 40 a 70% "vale para o parado no escuro e coberto" (a 8.8 do doc 21): o coberto também não a cumpre | `run/saida/aa_mercado_parado/noite.csv`; a seção 6 | a pergunta de desenho do `saber` (o dono, a Q51 nova do integrador); o DEPOIS da onda (o PROCURA) medido no mesmo mercado |
+| A-03 | a S1 (o eco) e a B0 (a fábrica) | **O jogo de teste com `-Pdevilsden.som` não leva o preset do pack:** o `run/config/sound_physics_remastered/` fica com o padrão do mod, sem as 15 tags `#devilsden_nucleo:som/*` (30 linhas a menos na oclusão e na refletividade). Toda medida "com tudo junto" que não copia à mão (o doc 23, a linha 917, manda copiar) ouve o eco sem os materiais; as 4 noites e o tique desta auditoria rodaram assim (o horário, a caça e o tique não dependem disso), o resto com o preset copiado | o `diff` do `pack/config/yosbr/config/sound_physics_remastered/` contra o `run/config/` (a cópia de antes em `run/config/sound_physics_remastered-antes-do-preset/`) | o bloco `-Pdevilsden.som` do `mods/dev/build.gradle` copiar os 3 arquivos do preset para o `run/config/` antes do `runClient` (ou o `rodada_em.sh` com a chave) |
+| A-04 | a V5 e a V4 (aberto, já anotado) | O tempo presa nos lugares densos: o p95 3 s por minuto na avenida (a meta, < 1 s), igual à V5 | `run/saida/aa_rua_foge/noite.csv` (as linhas `presa`) | a navegação entre os móveis (a proposta da V5 à V4) |
+| A-05 | a V5 (aberto, já anotado) | Dentro de um prédio, 0 vultos (2 `sem_lugar`), como na V5 | `run/saida/aa_mercado_parado/noite.csv` | o vulto ouvido e não visto (a 8.11 do doc 21), depois da noite do dono |
+| A-06 | a V4 (a lista do abrigo) | A seção G da `lista-v4-abrigo.md` propõe os eventos 104 (roer) e 105 (bater); o código tem `ROER = 106` e `BATER = 107` (104 e 105 são o recuo e o sem efeito, como a V3 e a V6 usam) | `EventosDaCriatura.java:21-27` | a linha da lista |
+| A-07 | a V4 e a V2 (as listas) | A V4F-03 diz "a caixa dela (1,25) não cabe" no túnel de 1 bloco; com a escala da V2 (0,70 a 1,40) a caixa rastejando vai de 0,875 a 1,75: abaixo da escala 0,8 ela cabe e entra andando | `Genoma.java:56-62` e `:278-279` | a linha da lista; um GameTest com uma semente pequena, se o túnel precisar valer para todas |
+| A-08 | o integrador (o ambiente) | **O cache do Gradle perdeu o `net.fabricmc:intermediary`** (a pasta não existe em `~/.gradle/caches/modules-2/files-2.1/net.fabricmc/`; a limpeza automática do Gradle, o `gc.properties` de 21/11 00:36, tira o que ficou 30 dias sem uso, e o jar é de 03/10). Às 11:57 e às 12:01 três rodadas minhas não abriram (o `--offline`: "Failed to setup layered mappings" e "Could not download intermediary-1.20.1-v2.jar ... No cached version available for offline mode"); a G1 abriu às 12:03, depois de o Loom refazer o `layered` às 12:02 | `saida_alpha-aa-censo2-falhou-1157.log`, `saida_alpha-aa-noite1-falhou-1201.log` na pasta de build | o jar de volta ao cache (um build com a rede, pelo integrador: eu não baixo nada) e a limpeza automática do cache desligada (no Gradle de hoje, por um init script em `~/.gradle/init.d/`), para não perder os outros jars de 03/10 |
+
+(a completar com a chamada 2)
 
 ## 9. O que não foi feito
 

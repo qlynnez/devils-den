@@ -7,6 +7,8 @@
 #      também caça): a contraparte no mundo do ENCAIXOTADO da arena (a caixa rompida em >= 50% das N5; a V4-p1 mediu 92 de 104).
 # Depois, ao meio-dia: a marca do posto sai e volta com o chunk (a V4C-05): o "dd criatura abrigo postos" antes, o salto de 2.000 blocos
 # (a distância 2, a espera para o chunk descarregar), a volta e o postos de novo; o contar (0 vivas) e o save do sair (nada no disco).
+# E, de dia, O CENSO DOS LUGARES RAROS (o pedido do integrador; veio para cá às 12:00 de 21/11/2026, quando o alpha-aa-censo2 não abriu:
+# o erro do Loom "Failed to setup layered mappings" no 2º roteiro da chamada, com o trem na vaga1).
 # ⚑ SÓ COM A MÁQUINA SOZINHA:
 #   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
 # ⚑ O ANTES E O DEPOIS (o integrador, 21/11/2026): a 1ª rodada, no main 71ad5ffc, é o ANTES da onda de consertos da revisão
@@ -16,7 +18,7 @@
 #   rodada_em.sh só apaga os teste_*: sem apagar, o mundo velho reabre com o estado do diretor de antes) e mover o run/saida/aa_*
 #   do ANTES para uma pasta ao lado; a mesma chamada:
 #   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
-limite 35
+limite 60
 distancia 12
 mundo medida_alpha_aa_4 20261003
 brilho 0.5
@@ -102,5 +104,74 @@ esperar 300
 comando dd criatura abrigo postos
 distancia 12
 comando dd criatura medida desligar
+# ---------------------------------------------------------------- o censo dos lugares raros (o pedido do integrador, 21/11/2026 ~03:00: até
+# cada um dos 25 papel x nível aparecer pelo menos uma vez no mundo; faltaram na rodada B da L1-p1 o comida_t2, o comida_t3, o comida_t4, o
+# arma_t2, o geral_t4 e o remedio_t3): o T2 (os quartéis, as farmácias), o T3 (as delegacias, os presídios), o T4 (as bases com refeitório
+# e a base aérea); depois, sem o jogo, o lab/conta_loot_moveis.py no save (cada tabela e quantas vezes)
+comando gamerule doDaylightCycle false
+comando time set 54000
+comando dd decoracao4s ir epr 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa_quartel_0
+aguardar_arquivo saida/aa_quartel_0/PRONTO 3000
+comando dd loot moveis contar 64 aa_moveis_quartel_0
+sincronizar 1200
+comando dd decoracao4s ir epr 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa_quartel_1
+aguardar_arquivo saida/aa_quartel_1/PRONTO 3000
+comando dd decoracao ir farmacia 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa_farmacia_0
+aguardar_arquivo saida/aa_farmacia_0/PRONTO 3000
+comando dd decoracao ir farmacia 1
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa_farmacia_1
+aguardar_arquivo saida/aa_farmacia_1/PRONTO 3000
+comando dd decoracao4s ir grade_delegacia 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa_delegacia_0
+aguardar_arquivo saida/aa_delegacia_0/PRONTO 3000
+comando dd loot moveis contar 64 aa_moveis_delegacia_0
+sincronizar 1200
+comando dd decoracao4s ir grade_delegacia 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa_delegacia_1
+aguardar_arquivo saida/aa_delegacia_1/PRONTO 3000
+comando dd presidio ir 0 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa_presidio_0
+aguardar_arquivo saida/aa_presidio_0/PRONTO 4000
+comando dd loot moveis contar 112 aa_moveis_presidio_0
+sincronizar 1200
+comando dd presidio ir 1 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa_presidio_1
+aguardar_arquivo saida/aa_presidio_1/PRONTO 4000
+comando dd base ir refeitorio 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_base_refeitorio_0
+aguardar_arquivo saida/aa_base_refeitorio_0/PRONTO 6000
+comando dd base ir refeitorio 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_base_refeitorio_1
+aguardar_arquivo saida/aa_base_refeitorio_1/PRONTO 6000
+comando dd base_aerea ir inteira 0 cima 0 80
+sincronizar 8000
+esperar 200
+comando dd loot censo 192 aa_base_aerea
+aguardar_arquivo saida/aa_base_aerea/PRONTO 8000
+comando dd loot moveis contar 128 aa_moveis_base_aerea
+sincronizar 1200
 sincronizar 600
 sair

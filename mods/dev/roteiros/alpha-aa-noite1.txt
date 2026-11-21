@@ -1,9 +1,10 @@
-# A AA-1a da Alpha jogável (21/11/2026): AS 3 PRIMEIRAS NOITES DE UM MUNDO NOVO, como o jogador as vê, com tudo junto e sem shader (o main
+# A AA-1a da Alpha jogável (21/11/2026): AS 2 PRIMEIRAS NOITES DE UM MUNDO NOVO (a 3ª saiu às 12:00 para caber o censo dos lugares raros
+# na mesma chamada; a N3 forçada está no alpha-aa-noites), como o jogador as vê, com tudo junto e sem shader (o main
 # 71ad5ffc, o Sound Physics Remastered pela chave -Pdevilsden.som). Nada forçado: o diretor escolhe a N1 (a encenada: o kit, o chamado, o
 # título, a revelação, os vultos, os sinais, a caçada de ensino), a N2 e a N3 sozinho; o MODO DE MEDIDA DESLIGADO (o golpe dela fere e mata
 # de verdade: a mensagem de morte, a graça, o que cai dura até o dia, a noite seguinte um degrau abaixo), como na noite do dono (o
-# alpha-v5-dono). O jogador de teste da E1: PARADO na 1ª (o que não sabe o que fazer), FOGE na 2ª, PARADO na 3ª, sempre no ponto de nascer
-# do mundo, com o que o kit pôs na mão. O registro do diretor (saida/aa_n123/noite.csv) nas 3 noites; o "dd criatura diretor", o
+# alpha-v5-dono). O jogador de teste da E1: PARADO na 1ª (o que não sabe o que fazer), FOGE na 2ª, sempre no ponto de nascer
+# do mundo, com o que o kit pôs na mão. O registro do diretor (saida/aa_n123/noite.csv) nas 2 noites; o "dd criatura diretor", o
 # "dd criatura contar" e o "ddc som" ao longo de cada noite; o inventário (o kit) antes da 1ª e depois de cada noite; ao meio-dia, o
 # contar (0 vivas) e, no fim, o save do sair (nada no disco).
 # A conta: python lab/calibra_noite.py noites <pasta de build>/run/saida (e a lista da 8.9 do doc 21: o que deve acontecer em cada noite).
@@ -16,7 +17,7 @@
 #   rodada_em.sh só apaga os teste_*: sem apagar, o mundo velho reabre com o estado do diretor de antes) e mover o run/saida/aa_*
 #   do ANTES para uma pasta ao lado; a mesma chamada:
 #   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
-limite 50
+limite 35
 distancia 12
 mundo medida_alpha_aa_3 20261003
 brilho 0.5
@@ -80,29 +81,9 @@ comando data get entity @s Inventory
 comando time set 54000
 esperar 100
 comando dd criatura contar 256
-# ---------------------------------------------------------------- a 3ª noite (N3), parado
-comando time set 59000
-comando dd teste jogador parado 48 aa_n3_parado
-comando ddc som
-esperar 3600
-comando dd criatura diretor
-comando dd criatura contar 128
-comando ddc som
-esperar 2400
-comando dd criatura diretor
-comando dd criatura contar 128
-comando ddc som
-esperar 3600
-comando dd criatura diretor
-comando dd criatura contar 128
-comando ddc som
-esperar 3500
-comando dd criatura diretor
-comando dd teste jogador desligar
-comando data get entity @s Inventory
 comando dd criatura registrar parar
 # ---------------------------------------------------------------- o meio-dia: nada vivo, nada no disco
-comando time set 78000
+comando time set 54000
 esperar 200
 comando dd criatura contar 256
 sincronizar 600
