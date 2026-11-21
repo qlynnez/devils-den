@@ -1033,7 +1033,14 @@ do caminho e de onde ele parece vir.
   baixa: o build segue `--offline`. Sem a chave, nada muda. O jar falta, o Gradle para com "a S1: falta ... no cache".
 - O `rodada_em.sh` passa a chave ao Gradle (o B0): `bash rodada_em.sh <worktree> <BD> -Pdevilsden.som <roteiro>`.
 - **A config no jogo de teste** é a do `run/config/sound_physics_remastered/` da pasta de build (a `DEVILSDEN_BUILD`): o mod não lê o
-  `pack/`. Para medir com o preset, copie os 3 arquivos do `pack/config/yosbr/config/sound_physics_remastered/` para lá antes da rodada.
+  `pack/`. Desde 21/11/2026 (o A-03 da AA-1a; feito pela V6), o build a põe sozinho, com a chave: antes de o cliente abrir, o
+  `:dev:runClient` faz o que o YOSBR faz no jogador, copiando do `pack/config/yosbr/config/sound_physics_remastered/` o arquivo que falta, e
+  troca o que o mod escreveu sozinho numa rodada de antes (o que não tem as 15 tags de material e o preset tem). O arquivo com as tags fica
+  (o kit da S1, trocado entre as aberturas). A prova no log do jogo: "[som] o Sound Physics Remastered no jogo: ... (o fator 1.00); o preset
+  do Devils Den: 15 tags de material na refletividade e 15 na oclusão" (sem o preset: 0 e 0, com o aviso). Antes, as rodadas com a chave que
+  não copiavam à mão rodavam sem as tags: o eco dos nossos blocos no padrão do mod (0,5 e 1,0). O `soundphysics.properties` do preset tem os
+  padrões do mod, os mesmos que ele escreve sozinho (conferido no da rodada do WAV das 17:05: os mesmos valores): a lei da distância, o
+  reverb e os raios não mudavam.
 
 ### S1.3 O preset do Devils Den (`pack/config/yosbr/config/sound_physics_remastered/`)
 
@@ -1280,7 +1287,8 @@ O jar do cache (`PresenceFootsteps-1.10.1+1.20.1.jar`, lido em 20/11/2026):
 
 Os roteiros: `alpha-s1-ensaio` (o 1º olhar: as fotos, a rota, os lugares), `alpha-s1-medida` (o custo de 5 min e o kit), `alpha-s1-kit`
 (só o kit: um preset por abertura), `alpha-s1-custo` (só o custo de 5 min) e `alpha-s1-custo-curto` (o custo de 2 min, as variantes).
-O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`; o `performance_logging`
+O preset do jogo de teste é o `run/config/sound_physics_remastered/` da pasta de build (copiado do `pack/`, desde 21/11/2026 pelo build: a
+S1.2; o `performance_logging`
 ligado só lá).
 
 ### S1.13 O que não foi feito

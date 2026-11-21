@@ -28,15 +28,51 @@ public final class SoundPhysicsNoCliente {
 	private SoundPhysicsNoCliente() {
 	}
 
-	/** Liga a lei do ganho do {@link AtenuacaoDoJogo} pelo que está no jogo (chamado no início do cliente do núcleo). */
+	/** As linhas por tag dos materiais da S0 no preset do Devils Den (as chaves {@code #devilsden_nucleo:som/*}, 15 em 21/11/2026). */
+	public static final String TAG_DE_MATERIAL = "#devilsden_nucleo:som/";
+
+	/**
+	 * Liga a lei do ganho do {@link AtenuacaoDoJogo} pelo que está no jogo (chamado no início do cliente do núcleo). O log diz o fator e
+	 * quantas tags de material do preset do Devils Den estão na refletividade e na oclusão (o A-03 da AA-1a, 21/11/2026: sem elas, o eco dos
+	 * nossos blocos cai no padrão do mod; o preset chega ao jogador pelo YOSBR, e ao jogo de teste pelo build).
+	 */
 	public static void ligar() {
 		boolean comMod = FabricLoader.getInstance().isModLoaded(ID);
-		double fator = comMod ? fatorDoSoundPhysics(FabricLoader.getInstance().getConfigDir()) : 1.0;
+		Path config = FabricLoader.getInstance().getConfigDir();
+		double fator = comMod ? fatorDoSoundPhysics(config) : 1.0;
 		AtenuacaoDoJogo.usarSoundPhysics(comMod, fator);
 		if (comMod) {
+			int refletividade = tagsDeMaterial(config, "reflectivity.properties");
+			int oclusao = tagsDeMaterial(config, "occlusion.properties");
 			LOGGER.info(String.format(Locale.ROOT,
-					"[som] o Sound Physics Remastered no jogo: o ganho pela distância é o dele, a referência em M/2 (o fator %.2f)", fator));
+					"[som] o Sound Physics Remastered no jogo: o ganho pela distância é o dele, a referência em M/2 (o fator %.2f); o preset do"
+							+ " Devils Den: %d tags de material na refletividade e %d na oclusão%s", fator, refletividade, oclusao,
+					refletividade == 0 && oclusao == 0 ? " (o preset do pack não chegou: o eco dos nossos blocos no padrão do mod)" : ""));
 		}
+	}
+
+	/**
+	 * Quantas linhas por tag de material da S0 ({@link #TAG_DE_MATERIAL}) o arquivo do Sound Physics tem (o
+	 * {@code sound_physics_remastered/<arquivo>} da pasta de configuração); 0 sem o arquivo ou ilegível.
+	 */
+	public static int tagsDeMaterial(Path pastaDeConfig, String arquivo) {
+		Path p = pastaDeConfig.resolve("sound_physics_remastered").resolve(arquivo);
+		if (!Files.isRegularFile(p)) {
+			return 0;
+		}
+		Properties props = new Properties();
+		try (Reader r = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+			props.load(r);
+		} catch (IOException | IllegalArgumentException e) {
+			return 0;
+		}
+		int n = 0;
+		for (String chave : props.stringPropertyNames()) {
+			if (chave.startsWith(TAG_DE_MATERIAL)) {
+				n++;
+			}
+		}
+		return n;
 	}
 
 	/**
