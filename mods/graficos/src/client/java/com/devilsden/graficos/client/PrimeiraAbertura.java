@@ -36,7 +36,7 @@ final class PrimeiraAbertura {
 		TelaPrimeiraAbertura tela = new TelaPrimeiraAbertura(titulo);
 		DevilsDenGraficos.LOGGER.info("[{}] a 1ª abertura: sem o config/{}; a tela \"Escolha a qualidade gráfica\" aberta (a placa \"{}\", {}: a sugestão é o {}){}",
 				DevilsDenGraficos.MOD_ID, Preferencias.ARQUIVO, tela.placa(), tela.tipo(), tela.sugestao().nome,
-				ModsDeFora.IRIS ? "; o shader até a escolha: " + (PonteIris.ligado() ? "LIGADO" : "desligado") : "");
+				"; o Iris " + ComandoGraficos.iris());
 		mc.setScreen(tela);
 	}
 }

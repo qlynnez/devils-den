@@ -54,12 +54,25 @@ final class EstadoAtual {
 		if (o.biomeBlendRadius().get() != d.transicaoDeBiomas) {
 			dif.add("transição de biomas " + o.biomeBlendRadius().get());
 		}
-		if (ModsDeFora.SODIUM) {
-			String s = PonteSodium.diferencas(d);
-			if (!s.isEmpty()) {
-				dif.add(s);
+		try {
+			if (ModsDeFora.SODIUM) {
+				String s = PonteSodium.diferencas(d);
+				if (!s.isEmpty()) {
+					dif.add(s);
+				}
 			}
+		} catch (RuntimeException | LinkageError e) {
+			dif.add("o Sodium ilegível (" + e + ")");
 		}
+		try {
+			irisDiferencas(d, p.get(), dif);
+		} catch (RuntimeException | LinkageError e) {
+			dif.add("o Iris ilegível (" + e + ")");
+		}
+		return new Estado(Optional.of(d), !dif.isEmpty(), List.copyOf(dif));
+	}
+
+	private static void irisDiferencas(Degrau d, Preferencias guardada, List<String> dif) {
 		if (ModsDeFora.IRIS) {
 			boolean ligado = PonteIris.ligado();
 			if (ligado != d.comShader()) {
@@ -70,7 +83,7 @@ final class EstadoAtual {
 				} else {
 					try {
 						Map<String, String> agora = PonteIris.lerTxt(FabricLoader.getInstance().getGameDir().resolve("shaderpacks").resolve(PonteIris.TXT));
-						if (!agora.equals(p.get().opcoesDoShader())) {
+						if (!agora.equals(guardada.opcoesDoShader())) {
 							dif.add("ajustes finos do shader");
 						}
 					} catch (IOException e) {
@@ -79,6 +92,5 @@ final class EstadoAtual {
 				}
 			}
 		}
-		return new Estado(Optional.of(d), !dif.isEmpty(), List.copyOf(dif));
 	}
 }

@@ -85,6 +85,19 @@ final class ComandoGraficos {
 		return 1;
 	}
 
+	/** O estado do Iris em texto (o código interno que mudou vira texto, nunca a queda do jogo). */
+	static String iris() {
+		if (!ModsDeFora.IRIS) {
+			return "ausente";
+		}
+		try {
+			return "carregado, o shader " + (PonteIris.ligado() ? "ligado" : "desligado") + ", o pacote \"" + PonteIris.pacote() + "\", em uso "
+					+ PonteIris.emUso();
+		} catch (RuntimeException | LinkageError e) {
+			return "carregado, ilegível (" + e + ")";
+		}
+	}
+
 	private static int estado(CommandContext<FabricClientCommandSource> ctx) {
 		Minecraft mc = ctx.getSource().getClient();
 		EstadoAtual.Estado e = EstadoAtual.ler(mc);
@@ -96,10 +109,7 @@ final class ComandoGraficos {
 						+ SugestaoDaPlaca.sugestao(renderer, GlUtil.getVendor()).nome + ")",
 				"[graficos] a distância " + mc.options.renderDistance().get() + ", a simulação " + mc.options.simulationDistance().get() + ", as entidades "
 						+ mc.options.entityDistanceScaling().get() + ", o brilho " + mc.options.gamma().get(),
-				"[graficos] o Sodium " + (ModsDeFora.SODIUM ? "carregado" : "ausente") + "; o Iris " + (ModsDeFora.IRIS
-						? "carregado, o shader " + (PonteIris.ligado() ? "ligado" : "desligado") + ", o pacote \"" + PonteIris.pacote() + "\", em uso "
-								+ PonteIris.emUso()
-						: "ausente"),
+				"[graficos] o Sodium " + (ModsDeFora.SODIUM ? "carregado" : "ausente") + "; o Iris " + iris(),
 				"[graficos] o Desenho: veículo " + Desenho.fator(Desenho.Tipo.VEICULO) + ", avião " + Desenho.fator(Desenho.Tipo.AVIAO) + ", fios "
 						+ Desenho.fator(Desenho.Tipo.FIOS) + ", cancela " + Desenho.fator(Desenho.Tipo.CANCELA)};
 		for (String l : linhas) {

@@ -68,10 +68,15 @@ final class AplicaDegrau {
 		o.save();
 		// 2. o Sodium
 		if (ModsDeFora.SODIUM) {
-			PonteSodium.Aplicado s = PonteSodium.aplicar(d);
-			refazer |= s.mudouAsFolhas();
-			if (s.aviso() != null) {
-				avisos.add(Component.translatable("devilsden_graficos.aviso.sodium", s.aviso()));
+			try {
+				PonteSodium.Aplicado s = PonteSodium.aplicar(d);
+				refazer |= s.mudouAsFolhas();
+				if (s.aviso() != null) {
+					avisos.add(Component.translatable("devilsden_graficos.aviso.sodium", s.aviso()));
+				}
+			} catch (RuntimeException | LinkageError e) {
+				// o código interno do Sodium mudou (outra versão que não a 0.5.13): o aviso, nunca a queda do jogo
+				avisos.add(Component.translatable("devilsden_graficos.aviso.sodium", e.toString()));
 			}
 		}
 		// 3. o Desenho do núcleo
@@ -94,12 +99,17 @@ final class AplicaDegrau {
 				}
 			}
 			if (podeLigar) {
-				boolean ligadoAntes = PonteIris.ligado();
-				PonteIris.Aplicado i = PonteIris.aplicar(d, perfil, shaderpacks);
-				opcoesDoShader = i.opcoesDoShader();
-				recarregou = d.comShader() || ligadoAntes;
-				if (i.aviso() != null) {
-					avisos.add(Component.translatable("devilsden_graficos.aviso.iris", i.aviso()));
+				try {
+					boolean ligadoAntes = PonteIris.ligado();
+					PonteIris.Aplicado i = PonteIris.aplicar(d, perfil, shaderpacks);
+					opcoesDoShader = i.opcoesDoShader();
+					recarregou = d.comShader() || ligadoAntes;
+					if (i.aviso() != null) {
+						avisos.add(Component.translatable("devilsden_graficos.aviso.iris", i.aviso()));
+					}
+				} catch (RuntimeException | LinkageError e) {
+					// o código interno do Iris mudou (outra versão que não a 1.7.6): o aviso, nunca a queda do jogo
+					avisos.add(Component.translatable("devilsden_graficos.aviso.iris", e.toString()));
 				}
 			}
 		}
