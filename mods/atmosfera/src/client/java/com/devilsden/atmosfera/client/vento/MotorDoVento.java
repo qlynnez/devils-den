@@ -71,7 +71,7 @@ import net.minecraft.world.phys.Vec3;
  * a volta começa um segmento novo (a entrada de 4 s do arquivo).
  * <p>
  * A música do jogo à noite sai pelo {@link #musica} (o {@code MusicaDaNoiteMixin}); o estado e os testes no jogo pelo comando
- * {@code ddc som} ({@link ComandoDoVento}). Como funciona: {@code docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md}, a seção 1.8.
+ * {@code ddc som} ({@link ComandoDoVento}). Como funciona: {@code docs/arquitetura/23-o-som.md}, a seção 1.8.
  */
 public final class MotorDoVento {
 	private static final Logger LOG = DevilsDenAtmosfera.LOGGER;

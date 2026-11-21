@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.LugarDeNascer;
@@ -341,5 +343,96 @@ class MenteDaNoiteTest {
 		// o canto de cima (a 70° do olhar, para cima) também
 		double a = Math.toRadians(70.0);
 		assertTrue(LugarDeNascer.naTela(olho, olhar, new Vec3(0.0, Math.sin(a) * 40.0, Math.cos(a) * 40.0)), "o canto de cima");
+	}
+
+	// ---------------------------------------------------------------- a 2ª reverificação (21/11/2026, D9)
+
+	/**
+	 * O relógio que volta DENTRO da noite aberta (o /time set night no meio do aviso; a conta fica, a V5-AA-18) não estica o aviso: a mente
+	 * anda os prazos com o relógio, e a caçadora nasce no que faltava do aviso, que no todo fica nos 5 a 12 s (a V5-09). Antes, ela nascia
+	 * na hora velha: ~2 min depois do aviso, sem aviso novo.
+	 */
+	@Test
+	void oAvisoNaoEsticaComAVoltaDoRelogio() {
+		for (int k = 0; k < 30; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7500L + k), 3, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			int aviso = -1;
+			int r = ParametrosDaNoite.MENTE_DE;
+			for (; r <= JanelaDaNoite.CACADAS_FIM && aviso < 0; r += 20) {
+				for (Pedido p : m.passo(olhar(r, nenhuma(), 0F, false, false))) {
+					if (p.tipo() == Tipo.SINAL && p.vaga() != null) {
+						aviso = r;
+					}
+				}
+			}
+			assertTrue(aviso > 0, "o aviso não veio: " + plano.resumo());
+			// 2 s de aviso, e o /time set leva o relógio às 13.000
+			int salto = aviso + 40;
+			for (int t = aviso + 20; t <= salto; t += 20) {
+				assertTrue(de(m.passo(olhar(t, nenhuma(), 0F, false, false)), Tipo.NASCER).isEmpty(), "nasceu antes da volta");
+			}
+			int volta = JanelaDaNoite.CACADAS_INICIO;
+			m.relogioVoltou(salto - volta);
+			int nasceu = -1;
+			for (int t = volta + 20; t <= volta + 600 * 20 && nasceu < 0; t += 20) {
+				if (!de(m.passo(olhar(t, nenhuma(), 0F, false, false)), Tipo.NASCER).isEmpty()) {
+					nasceu = t;
+				}
+			}
+			assertTrue(nasceu > 0, "não nasceu depois da volta: " + plano.resumo());
+			int avisoReal = (salto - aviso) + (nasceu - volta);
+			assertTrue(avisoReal >= ParametrosDaNoite.AVISO_MIN && avisoReal <= ParametrosDaNoite.AVISO_MAX + 20, String.format(Locale.ROOT,
+					"o aviso durou %.1f s com a volta (a regra: 5 a 12 s); %s", avisoReal / 20.0, plano.resumo()));
+		}
+	}
+
+	/**
+	 * A volta do relógio no meio da caçada de ensino não a estica: ela acaba no que faltava dos 15 a 25 s (a V5-08). Antes, com o fim na hora
+	 * velha, ela caçava minutos.
+	 */
+	@Test
+	void oEnsinoNaoEsticaComAVoltaDoRelogio() {
+		for (int k = 0; k < 30; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(7600L + k), 1, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			VagaVista[] v = nenhuma();
+			int ativa = -1;
+			int r = ParametrosDaNoite.MENTE_DE;
+			for (; r <= JanelaDaNoite.CACADAS_FIM && ativa < 0; r += 20) {
+				for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO) {
+						// ela nasce e caça com a linha livre (o ensino acaba pelo tempo)
+						v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+					}
+					if (p.tipo() == Tipo.NASCEU && p.papel() == Papel.ENSINO) {
+						ativa = r;
+					}
+				}
+			}
+			assertTrue(ativa > 0, "o ensino não nasceu: " + plano.resumo());
+			// 5 s de caçada, e o /time set leva o relógio às 13.000
+			int salto = ativa + 100;
+			for (int t = ativa + 20; t <= salto; t += 20) {
+				m.passo(olhar(t, v, 0F, false, false));
+			}
+			int volta = JanelaDaNoite.CACADAS_INICIO;
+			m.relogioVoltou(salto - volta);
+			int fim = -1;
+			for (int t = volta + 20; t <= volta + 600 * 20 && fim < 0; t += 20) {
+				for (Pedido p : m.passo(olhar(t, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.ENTERRAR && p.papel() == Papel.ENSINO) {
+						fim = t;
+					}
+				}
+			}
+			assertTrue(fim > 0, "o ensino não acabou depois da volta: " + plano.resumo());
+			int ensinoReal = (salto - ativa) + (fim - volta);
+			int teto = MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MAX + 20;
+			assertTrue(ensinoReal <= teto, String.format(Locale.ROOT, "o ensino durou %.1f s com a volta (o teto: sair da terra e 25 s); %s",
+					ensinoReal / 20.0, plano.resumo()));
+			assertTrue(ensinoReal >= MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MIN - 20, String.format(Locale.ROOT,
+					"o ensino durou só %.1f s com a volta (o piso: sair da terra e 15 s); %s", ensinoReal / 20.0, plano.resumo()));
+		}
 	}
 }

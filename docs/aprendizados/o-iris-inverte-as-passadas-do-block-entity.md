@@ -1,6 +1,6 @@
 ---
 title: Com o Iris, mesmo sem shader, os tipos de desenho de um block entity saem na ordem inversa; as camadas na mesma face pedem o grupo da fila dele
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 forca: FORTE
 tema: jogo
 responde: "com o Iris (ou o shader), a camada de cima do modelo sumiu" · "a ferrugem (o decalque, a faixa) some só com o Iris" · "com o Sodium sozinho aparece, com o Iris não" · "vou desenhar o block entity em duas passadas (duas texturas) na mesma geometria" · "a entidade aparece certa e o block entity não" · "vou mudar a ordem das passadas"
@@ -55,5 +55,5 @@ ferrugem. Os números e as fotos de antes e depois: [[../arquitetura/09-os-carro
 [[../arquitetura/09-os-carros]] ("O desenho") ·
 `mods/carros/src/main/java/com/devilsden/carros/OrdemDasPassadas.java` ·
 `mods/carros/src/test/java/com/devilsden/carros/OrdemDasPassadasTest.java` ·
-`docs/design/estudos/alpha-jogavel/docs-novos/24-os-graficos.md` (a G0.16) ·
+[[../arquitetura/24-os-graficos]] (a G0.16) ·
 [[duas-faces-no-mesmo-plano-piscam]]

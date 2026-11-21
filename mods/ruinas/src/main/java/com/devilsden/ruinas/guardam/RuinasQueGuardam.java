@@ -68,8 +68,10 @@ public final class RuinasQueGuardam {
 	 * @param saida  a face por onde o achado sai
 	 * @param grupo  os blocos do lugar (a chave primeiro); os que passam à forma aberta
 	 * @param bloco  o bloco
+	 * @param inteira o lugar pode sortear: na porta do contêiner, a porta FECHADA inteira de um contêiner só, pelas âncoras do corpo (o
+	 *                PortaDoConteiner); nos outros grupos, sempre
 	 */
-	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato) {
+	public record Alvo(BlockPos chave, Forma forma, Direction saida, List<BlockPos> grupo, Block bloco, Candidato candidato, boolean inteira) {
 	}
 
 	/**
@@ -158,12 +160,12 @@ public final class RuinasQueGuardam {
 		Block bloco = estado.getBlock();
 		Direction clicada = face != null ? face : Direction.UP;
 		return switch (c.grupo()) {
-			case UM -> new Alvo(pos.immutable(), forma, saida(c, estado, clicada), List.of(pos.immutable()), bloco, c);
+			case UM -> new Alvo(pos.immutable(), forma, saida(c, estado, clicada), List.of(pos.immutable()), bloco, c, true);
 			case DUAS_ALTURAS -> {
 				// o de cima aponta para o de baixo (se o de baixo ainda é ele: senão, o próprio)
 				boolean cima = "true".equals(valor(estado, "cima")) && level.getBlockState(pos.below()).is(bloco);
 				BlockPos chave = cima ? pos.below() : pos.immutable();
-				yield new Alvo(chave, forma, saida(c, estado, clicada), List.of(chave, chave.above()), bloco, c);
+				yield new Alvo(chave, forma, saida(c, estado, clicada), List.of(chave, chave.above()), bloco, c, true);
 			}
 			case GRADE_3X2 -> grade(level, pos, estado, forma, c, clicada);
 			case PORTA_DO_CONTEINER -> portaDoConteiner(level, pos, estado, forma, c, face);
@@ -185,9 +187,10 @@ public final class RuinasQueGuardam {
 	}
 
 	/**
-	 * Vasculha o lugar (no servidor): se qualquer bloco do grupo já tem a marca, "já revirado"; senão, o Vasculhar da L0 no bloco-chave, com
-	 * a chance dada; no bloco de um só com a forma aberta, o Vasculhar a põe; no grupo, TODOS os blocos dele ficam marcados no anexo e os que
-	 * ainda guardam passam à forma aberta (se o desenho a tem).
+	 * Vasculha o lugar (no servidor). "Já revirado" em dois casos: qualquer bloco do grupo já tem a marca; ou a porta do contêiner não pode
+	 * sortear (quebrada, aberta ou ambígua pelas âncoras do corpo: o PortaDoConteiner), sem marca nenhuma. Senão, o Vasculhar da L0 no
+	 * bloco-chave, com a chance dada; no bloco de um só com a forma aberta, o Vasculhar a põe; no grupo, TODOS os blocos dele ficam marcados no
+	 * anexo e os que ainda guardam passam à forma aberta (se o desenho a tem).
 	 */
 	public static Resultado revirar(ServerLevel level, Alvo alvo, @Nullable Player jogador, double chance) {
 		// o GRUPO INTEIRO na conferência (a revisão independente de 21/11/2026, o achado 0 confirmado pelo cético): o bloco posto à mão nasce
@@ -198,10 +201,10 @@ public final class RuinasQueGuardam {
 				return Resultado.JA_VASCULHADO;
 			}
 		}
-		// a porta do contêiner só sorteia INTEIRA: as 4 posições são a porta FECHADA, virada para o mesmo lado (a decisão do integrador de
-		// 21/11/2026, a reverificação): na pilha com o de baixo aberto (18% por nível no pátio) ou com a chapa do lado (a indústria), quebrar o
-		// bloco mais baixo desloca os pares da coluna, e a porta fechada de cima viraria dois grupos sem marca, dois sorteios
-		if (alvo.candidato().grupo() == CandidatosDasRuinas.Grupo.PORTA_DO_CONTEINER && !portaInteira(level, alvo)) {
+		// a porta do contêiner só sorteia INTEIRA (a decisão do integrador de 21/11/2026): a porta FECHADA de um contêiner só, achada pela
+		// geometria de verdade, as âncoras no corpo atrás dela (o PortaDoConteiner; a 3ª onda, o D16 e o D24); a quebrada, a aberta e a
+		// ambígua dão "já revirado", e nunca um quadrado atravessado
+		if (!alvo.inteira()) {
 			return Resultado.JA_VASCULHADO;
 		}
 		Forma f = alvo.forma();
@@ -270,13 +273,13 @@ public final class RuinasQueGuardam {
 				}
 			}
 		}
-		return new Alvo(chave, forma, saida(c, estado, clicada), List.copyOf(grupo), estado.getBlock(), c);
+		return new Alvo(chave, forma, saida(c, estado, clicada), List.copyOf(grupo), estado.getBlock(), c, true);
 	}
 
 	/**
-	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. O par de cima e de
-	 * baixo sai da coluna (os blocos de contêiner abaixo, de 2 em 2, desde o chão da pilha); o par do lado, da fileira de portas da mesma face
-	 * (fechadas ou abertas, a mesma FACING), de 2 em 2 desde a beira do anti-horário. A chave é a de baixo à esquerda.
+	 * A porta do contêiner (2 × 2: a ponta de cada contêiner, que tem 2 de largura e 2 de altura). Só pela face da porta. A porta é a da
+	 * geometria de verdade, pelas âncoras no corpo atrás dela (o PortaDoConteiner: a altura pela pilha desde o chão, o lado pela fileira no
+	 * plano do corpo); a chave é a de baixo à esquerda (o anti-horário da frente). O Alvo diz se ela pode sortear.
 	 */
 	@Nullable
 	private static Alvo portaDoConteiner(Level level, BlockPos pos, BlockState estado, Forma forma, Candidato c, @Nullable Direction face) {
@@ -288,45 +291,23 @@ public final class RuinasQueGuardam {
 			return null;
 		}
 		Block bloco = estado.getBlock();
-		int abaixo = 0;
-		while (abaixo < 64 && level.getBlockState(pos.below(abaixo + 1)).is(bloco)) {
-			abaixo++;
-		}
-		BlockPos baixo = abaixo % 2 == 0 ? pos.immutable() : pos.below();
-		Direction esquerda = porta.getCounterClockWise();
-		int aEsquerda = 0;
-		while (aEsquerda < 64 && ehPorta(level.getBlockState(pos.relative(esquerda, aEsquerda + 1)), bloco, porta)) {
-			aEsquerda++;
-		}
-		BlockPos chave = aEsquerda % 2 == 0 ? baixo : baixo.relative(esquerda);
-		Direction direita = porta.getClockWise();
-		List<BlockPos> grupo = List.of(chave, chave.relative(direita), chave.above(), chave.relative(direita).above());
-		return new Alvo(chave, forma, porta, grupo, bloco, c);
-	}
-
-	/** A porta do contêiner está inteira e fechada: as 4 posições do grupo são a porta FECHADA, viradas para o mesmo lado que a chave. */
-	static boolean portaInteira(Level level, Alvo alvo) {
-		BlockState daChave = level.getBlockState(alvo.chave());
-		if (!daChave.is(alvo.bloco()) || !daChave.hasProperty(HorizontalDirectionalBlock.FACING)) {
-			return false;
-		}
-		Direction porta = daChave.getValue(HorizontalDirectionalBlock.FACING);
-		for (BlockPos p : alvo.grupo()) {
-			BlockState s = level.getBlockState(p);
-			if (!s.is(alvo.bloco()) || s.getValue(HorizontalDirectionalBlock.FACING) != porta || !alvo.forma().guarda(valor(s, alvo.forma().propriedade()))) {
-				return false;
+		PortaDoConteiner.Leitor leitor = new PortaDoConteiner.Leitor() {
+			@Override
+			public PortaDoConteiner.Peca peca(BlockPos p) {
+				BlockState s = level.getBlockState(p);
+				if (!s.is(bloco) || !s.hasProperty(HorizontalDirectionalBlock.FACING)) {
+					return null;
+				}
+				return new PortaDoConteiner.Peca(valor(s, "parte"), s.getValue(HorizontalDirectionalBlock.FACING), valor(s, "cor"));
 			}
-		}
-		return true;
-	}
 
-	/** A ponta da porta (fechada ou aberta) do contêiner, virada para 'porta'. */
-	private static boolean ehPorta(BlockState s, Block bloco, Direction porta) {
-		if (!s.is(bloco) || s.getValue(HorizontalDirectionalBlock.FACING) != porta) {
-			return false;
-		}
-		String parte = valor(s, "parte");
-		return "porta".equals(parte) || "aberta".equals(parte);
+			@Override
+			public boolean ar(BlockPos p) {
+				return level.getBlockState(p).isAir();
+			}
+		};
+		PortaDoConteiner.Porta achada = PortaDoConteiner.achar(leitor, pos, porta);
+		return new Alvo(achada.canto(), forma, porta, PortaDoConteiner.posicoes(achada.canto(), porta), bloco, c, achada.inteira());
 	}
 
 	private static boolean mesmaFrente(BlockState a, BlockState b) {

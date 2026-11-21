@@ -111,6 +111,20 @@ public final class TesteDoDiretor {
 		return DiretorDaNoite.escolher(level, ej, jogador, vaga, JanelaDaNoite.noite(level.getDayTime())).porque();
 	}
 
+	/** O estado da vaga na mente do jogador ("LIVRE", "AVISO", "NASCENDO", "ATIVA"...), ou null sem a mente. */
+	@Nullable
+	public static String estadoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.estado(vaga).name();
+	}
+
+	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
+	@Nullable
+	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
+		MenteDaNoite m = DiretorDaNoite.mundo(level).mentes.get(jogador);
+		return m == null ? null : m.prazo(vaga);
+	}
+
 	/** O sinal que o bloco daria (o nome do toque: "os cacos", "o metal"...), ou null se ele não soa. */
 	@Nullable
 	public static String toque(BlockState estado) {

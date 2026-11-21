@@ -258,8 +258,10 @@ public class GameTestsL3 implements FabricGameTest {
 
 	// ---------------------------------------------------------------------------------------------- a revisão independente de 21/11/2026
 	// O achado 0 (confirmado pelo cético): no bloco de vários (a banca de jornal, a caçamba de entulho, o guichê, a porta do contêiner), a
-	// chave do grupo cai fora do lugar que o gancho de colocação marcou; o revirar agora confere e marca o grupo inteiro. Os testes vão pelo
-	// caminho do item: o clique com o item na mão (o UseBlockCallback inteiro: o gancho da L0 e o clique da L3) e o BlockItem.place.
+	// chave do grupo cai fora do lugar que o gancho de colocação marcou; o revirar agora confere e marca o grupo inteiro. Os testes da banca,
+	// da caçamba e do guichê vão pelo caminho do item: o clique com o item na mão (o UseBlockCallback inteiro: o gancho da L0 e o clique da
+	// L3) e o BlockItem.place. Os da porta do contêiner (a quebrada, as pilhas, as lado a lado e a atravessada; a 3ª onda: a porta pela
+	// geometria do PortaDoConteiner) montam o contêiner pelo setBlock e clicam pelo alvo e pelo revirar, como o clique faz.
 
 	/** Põe o bloco pelo caminho do item, contra a face 'face' do bloco em 'contraRel'; devolve o lugar posto (absoluto). */
 	private static BlockPos porPelaMao(GameTestHelper t, Player jogador, Block bloco, BlockPos contraRel, Direction face) {
@@ -412,6 +414,136 @@ public class GameTestsL3 implements FabricGameTest {
 				t.assertTrue("aberta".equals(RuinasQueGuardam.valor(level.getBlockState(t.absolutePos(new BlockPos(x, y, 1))), "parte")),
 						"a porta de cima não abriu em (" + x + ", " + y + ")");
 			}
+		}
+		t.succeed();
+	}
+
+	// ---------------------------------------------------------------------------------------------- a 3ª onda (21/11/2026): a porta pela geometria
+	// O D16 e o D24: o grupo da porta saía da paridade no plano da porta, e o bloco de porta quebrado embaixo (ou ao lado) deslocava os pares:
+	// a porta INTEIRA ficava sem sorteio. Agora a porta sai das âncoras no corpo atrás dela (o PortaDoConteiner; o PortaDoConteinerTest, sem o
+	// jogo). E a atravessada (o caso do integrador): meia porta de um contêiner e meia do vizinho nunca sorteia.
+
+	/** Um contêiner de porta ao norte: a porta 'parte' de x0 a x0+1 e de y0 a y0+1 em z = 1, o corpo (o lado) em z = 2, a cor 'cor'. */
+	private static void conteiner(GameTestHelper t, int x0, int y0, String parte, String cor) {
+		BlockState base = com(com(com(bloco("conteiner").defaultBlockState(), "facing", "north"), "cor", cor), "parte", parte);
+		for (int x = x0; x <= x0 + 1; x++) {
+			for (int y = y0; y <= y0 + 1; y++) {
+				t.setBlock(new BlockPos(x, y, 1), base);
+				t.setBlock(new BlockPos(x, y, 2), com(base, "parte", "lado"));
+			}
+		}
+	}
+
+	/** Clica (pelo alvo e pelo revirar, a 100%) em cada bloco dado, pela face da porta; devolve quantos sorteios houve. */
+	private static int sorteios(GameTestHelper t, int[][] blocos) {
+		ServerLevel level = t.getLevel();
+		int n = 0;
+		for (int[] b : blocos) {
+			BlockPos abs = t.absolutePos(new BlockPos(b[0], b[1], 1));
+			RuinasQueGuardam.Alvo alvo = RuinasQueGuardam.alvo(level, abs, Direction.NORTH);
+			if (alvo == null) {
+				t.assertTrue(!"porta".equals(RuinasQueGuardam.valor(level.getBlockState(abs), "parte")), "o bloco fechado (" + b[0] + ", " + b[1]
+						+ ") não é um lugar");
+				continue;
+			}
+			RuinasQueGuardam.Resultado r = RuinasQueGuardam.revirar(level, alvo, null, 1.0);
+			t.assertTrue(r == RuinasQueGuardam.Resultado.ACHOU || r == RuinasQueGuardam.Resultado.JA_VASCULHADO, "o bloco (" + b[0] + ", "
+					+ b[1] + ") deu " + r);
+			n += r == RuinasQueGuardam.Resultado.ACHOU ? 1 : 0;
+		}
+		return n;
+	}
+
+	private static void abertas(GameTestHelper t, int x0, int y0, boolean abertas, String caso) {
+		for (int x = x0; x <= x0 + 1; x++) {
+			for (int y = y0; y <= y0 + 1; y++) {
+				String parte = RuinasQueGuardam.valor(t.getLevel().getBlockState(t.absolutePos(new BlockPos(x, y, 1))), "parte");
+				t.assertTrue(("aberta".equals(parte)) == abertas, caso + ": o bloco (" + x + ", " + y + ") está " + parte);
+			}
+		}
+	}
+
+	/** O D16: a pilha de 2 fechados, a de baixo vasculhada e as DUAS colunas de baixo dela quebradas; a de cima, intacta, sorteia UMA vez. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPilhaComAsDuasColunasDeBaixoQuebradasSorteiaUmaVez(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 1, 3, "porta", "azul");
+		t.assertTrue(sorteios(t, new int[][] {{1, 1}}) == 1, "a porta de baixo não sorteou");
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		t.setBlock(new BlockPos(2, 1, 1), Blocks.AIR);
+		int n = sorteios(t, new int[][] {{1, 3}, {2, 3}, {1, 4}, {2, 4}});
+		t.assertTrue(n == 1, "a porta de cima, intacta, sorteou " + n + " vezes (o D16: antes 0)");
+		abertas(t, 1, 3, true, "o D16");
+		t.succeed();
+	}
+
+	/** O D16 de lado: A e B lado a lado, A vasculhado e a coluna da esquerda dele quebrada inteira; B, intacto, sorteia UMA vez. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void asPortasLadoALadoSorteiamUmaVez(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.assertTrue(sorteios(t, new int[][] {{1, 1}}) == 1, "a porta de A não sorteou");
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		t.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
+		int n = sorteios(t, new int[][] {{3, 1}, {4, 1}, {3, 2}, {4, 2}});
+		t.assertTrue(n == 1, "a porta de B, intacta, sorteou " + n + " vezes (o D16 de lado: antes 0)");
+		abertas(t, 3, 1, true, "o D16 de lado");
+		t.succeed();
+	}
+
+	/** O D24: a de baixo ABERTA de fábrica, a de cima fechada, os dois blocos mais baixos quebrados: a de cima sorteia UMA vez. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPilhaComOsDoisBlocosMaisBaixosQuebradosSorteiaUmaVez(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "aberta", "verde");
+		conteiner(t, 1, 3, "porta", "verde");
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		t.setBlock(new BlockPos(2, 1, 1), Blocks.AIR);
+		int n = sorteios(t, new int[][] {{1, 3}, {1, 4}, {2, 3}, {2, 4}});
+		t.assertTrue(n == 1, "a porta de cima sorteou " + n + " vezes (o D24: antes 0)");
+		abertas(t, 1, 3, true, "o D24");
+		t.succeed();
+	}
+
+	/**
+	 * A PORTA ATRAVESSADA (o caso do integrador): A (x 1-2) e B (x 3-4) lado a lado, da mesma cor e frente, os dois fechados; A com a coluna
+	 * x = 1 quebrada inteira. O resto de A (x = 2) dá "já revirado" e fica fechado; B sorteia UMA vez, pelo {3-4}, e abre os 4 dele.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPortaAtravessadaNaoSorteia(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+		t.setBlock(new BlockPos(1, 2, 1), Blocks.AIR);
+		t.assertTrue(sorteios(t, new int[][] {{2, 1}, {2, 2}}) == 0, "o resto de A (a quebrada) sorteou");
+		int n = sorteios(t, new int[][] {{3, 1}, {4, 1}, {3, 2}, {4, 2}});
+		t.assertTrue(n == 1, "B sorteou " + n + " vezes");
+		abertas(t, 3, 1, true, "B");
+		for (int y = 1; y <= 2; y++) {
+			t.assertTrue("porta".equals(RuinasQueGuardam.valor(t.getLevel().getBlockState(t.absolutePos(new BlockPos(2, y, 1))), "parte")),
+					"o resto de A abriu (a porta atravessada)");
+		}
+		t.succeed();
+	}
+
+	/** O espelho: B com a coluna x = 4 quebrada inteira e A intacta: o resto de B não sorteia; A sorteia UMA vez, pelo {1-2}. */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aPortaAtravessadaEspelhadaNaoSorteia(GameTestHelper t) {
+		chao(t);
+		conteiner(t, 1, 1, "porta", "azul");
+		conteiner(t, 3, 1, "porta", "azul");
+		t.setBlock(new BlockPos(4, 1, 1), Blocks.AIR);
+		t.setBlock(new BlockPos(4, 2, 1), Blocks.AIR);
+		t.assertTrue(sorteios(t, new int[][] {{3, 1}, {3, 2}}) == 0, "o resto de B (a quebrada) sorteou");
+		int n = sorteios(t, new int[][] {{2, 1}, {1, 1}, {2, 2}, {1, 2}});
+		t.assertTrue(n == 1, "A sorteou " + n + " vezes");
+		abertas(t, 1, 1, true, "A");
+		for (int y = 1; y <= 2; y++) {
+			t.assertTrue("porta".equals(RuinasQueGuardam.valor(t.getLevel().getBlockState(t.absolutePos(new BlockPos(3, y, 1))), "parte")),
+					"o resto de B abriu (a porta atravessada)");
 		}
 		t.succeed();
 	}

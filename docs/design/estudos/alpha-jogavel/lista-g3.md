@@ -89,7 +89,7 @@ tem; a G3 não mexe no `mods/dev/build.gradle`): na rodada da pasta nova, a cóp
 
 ## 8. Os docs e a passagem
 
-- O doc 24 (`docs-novos/24-os-graficos.md`): a seção do menu (os degraus, a tela, a 1ª abertura, a entrega, os padrões, o FPS medido).
+- O doc 24 (`docs/arquitetura/24-os-graficos.md`): a seção do menu (os degraus, a tela, a 1ª abertura, a entrega, os padrões, o FPS medido).
 - O `python lab/t_docs.py` passa. As linhas do mapa, das lições e da memória vão na passagem ao integrador.
 
 ## 9. Os contratos (o que cruza outras frentes)

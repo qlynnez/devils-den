@@ -619,7 +619,7 @@ bolsas) com os itens exclusivos do modpack; a lógica de onde e quantos é o que
   grava). ⚑ Desde a Alpha jogável (a frente L0, 19/11/2026: "puramente [...] espadas, armadura e comida", o pedido do dono), os 14 ids são
   os mesmos e cada um é a MISTURA dos papéis do lugar (comida, roupa, arma, geral, remédio, no nível do prédio): só a comida do jogo, as
   espadas, as armaduras e o escudo, sempre gastos; o balde de água e as sementes, raros, só na comida. As tabelas de antes (o papel, o
-  barbante, a vela, as pepitas, as ferramentas, os discos) saíram. As categorias, os pesos e as faixas estão no doc 22 (em `docs/design/estudos/alpha-jogavel/docs-novos/22-o-loot.md` até a Q8).
+  barbante, a vela, as pepitas, as ferramentas, os discos) saíram. As categorias, os pesos e as faixas estão no doc 22 ([[22-o-loot]]).
 - **Os blocos das Ruínas que guardam** (a frente L3 da Alpha, 20/11/2026: "Todos os blocos de decoração que, teoricamente, conseguem guardar
   um item dentro deles também vão ter loot", o pedido do dono): nenhum é contêiner; o clique (o `UseBlockCallback`, no pacote `guardam`:
   a `RuinasQueGuardam` e os dados na `CandidatosDasRuinas`) vasculha 13 deles pelo `Vasculhar` da L0 (a porta fechada do contêiner, a caixa

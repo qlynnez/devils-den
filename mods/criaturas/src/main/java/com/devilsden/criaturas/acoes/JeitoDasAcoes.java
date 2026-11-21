@@ -33,7 +33,10 @@ public final class JeitoDasAcoes {
 	private JeitoDasAcoes() {
 	}
 
-	/** A criatura é "canhota": as ações presas à fase e a base tocam espelhadas. Metade das sementes, fixo por criatura. */
+	/**
+	 * A criatura é "canhota": TODA ação espelhável toca espelhada (as 16: as presas à fase, as de evento, o de pé, a base e o debater; o
+	 * {@link #espelhoDoLado}). Metade das sementes, fixo por criatura.
+	 */
 	public static boolean canhota(long semente) {
 		return (Passada.mistura(semente ^ SAL_LADO) & 1L) == 1L;
 	}

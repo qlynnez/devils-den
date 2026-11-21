@@ -48,12 +48,13 @@ public final class PonteDaEntidade {
 
 	/**
 	 * Ela se enterra, some e sai no destino (null: a escolha da entidade, perto do alvo e fora da vista). O som de terra no destino ANTES de
-	 * ela sair (o aviso ao jogador: o cavar e a espera da volta levam ~3 s). Devolve se começou (a entidade só enterra andando).
+	 * ela sair (o aviso ao jogador: o cavar e a espera da volta levam ~3 s), com ela como quem faz (a silenciosa só a menos de 8 blocos: a 3ª
+	 * onda da revisão independente, o D6). Devolve se começou (a entidade só enterra andando).
 	 */
 	public static boolean enterrarEVoltar(CriaturaDoVirus c, int tiquesSumida, @Nullable BlockPos destino) {
 		boolean comecou = c.enterrarEVoltar(tiquesSumida, destino);
 		if (comecou && destino != null) {
-			SonsDoAbrigo.tocador().terra(c.level(), destino);
+			SonsDoAbrigo.tocador().terra(c.level(), destino, c);
 		}
 		return comecou;
 	}
