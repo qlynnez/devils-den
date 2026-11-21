@@ -72,14 +72,19 @@ ROUPA.
 
 - **A porta do contêiner (2 × 2):** a porta é a ponta do contêiner (2 de largura e 2 de altura; as partes em `Conteiner.java:34`). O
   bloco-chave é o de baixo à esquerda; clicar em qualquer um dos 4 (pela face da porta) solta uma vez e abre os 4. ⚑ 21/11/2026, a regra
-  (a decisão do integrador e a 3ª onda da revisão): a porta sai da GEOMETRIA de verdade do contêiner (o `PortaDoConteiner`), pelas âncoras
-  no CORPO logo atrás dela, que o jogador não quebra ao quebrar a porta: a altura pela pilha desde o chão (a coluna do corpo, descendo
-  pelos contêineres e pelo ar, de 2 em 2) e o lado pela fileira de contêineres no plano do corpo (em par, de 2 de largura). O quadrado das
-  âncoras é a porta, e ela só sorteia INTEIRA: os 4 blocos a porta FECHADA, virada para o mesmo lado e da mesma cor. Qualquer outra coisa é
-  "já revirado": a porta quebrada ou aberta, e a conta ambígua (sem o corpo atrás, sem o chão, a fileira do corpo ímpar). Assim a porta
-  inteira e fechada sorteia uma vez em todo caso (a pilha com o de baixo aberto e os blocos de baixo quebrados, o D24; as duas colunas de
-  baixo quebradas e os lado a lado, o D16), a quebrada nunca, e nunca um quadrado atravessado (meia porta de um contêiner e meia do
-  vizinho da mesma cor, com a coluna do vizinho quebrada).
+  (a decisão do integrador; a 4ª onda da revisão): a porta sai da VOTAÇÃO do próprio contêiner (o `PortaDoConteiner`). Dos 4 quadrados
+  2 × 2 que contêm o bloco clicado, a porta é o único INTEIRO (os 4 blocos a porta FECHADA, virada para o mesmo lado e da mesma cor) que a
+  votação confirma: na fatia da porta e nas do corpo atrás dela, cada linha e cada coluna do quadrado vota pelo trecho seguido de blocos da
+  mesma frente e da mesma cor, sem a marca (o bloco posto pelo jogador e a porta já revirada ficam fora); o trecho par vota a favor ou
+  contra, o ímpar não vota; passa com 3 votos a mais a favor do que contra nas duas direções. Qualquer outra coisa é "já revirado", que não
+  marca nada: a porta quebrada ou aberta, e a dúvida (nenhum ou dois quadrados, sem o corpo atrás). Assim a porta intacta de um contêiner
+  gerado sorteia uma vez mesmo com o jogador mexendo em volta (o chão cavado debaixo do corpo, os blocos de contêiner encostados no corpo,
+  o corpo do vizinho quebrado; e o D16 e o D24 da 3ª onda), a quebrada nunca, e na dúvida vem o "já revirado", nunca o quadrado atravessado.
+  O limite, que nenhuma regra sem um dado no próprio bloco fecha: as colunas de fora dos vizinhos da mesma cor destruídas no comprimento
+  inteiro, a porta inclusive, deixam o que sobra igual a contêineres inteiros deslocados de 1 (dos dois lados, os deslocados sorteiam; de
+  um lado só, "já revirado"); o mesmo vale para o pátio muito destruído (com 15% ou mais de todo bloco em volta, de 0,03 a 1,05% das portas
+  intactas ficam sem sortear enquanto o estrago ficar como está; a medida no doc 22). Nunca sai loot a mais: cada sorteio gasta 4 portas
+  fechadas sem marca.
 - **A banca de jornal (3 × 2 por 2 de alto):** as partes 0 a 2 na frente, da esquerda (o anti-horário da FACING) para a direita, e 3 a 5
   atrás (`Sinalizacao.java:1599-1601`); o bloco-chave é a parte 1 de baixo; o loot sai pela frente.
 - **A caçamba de entulho (3 × 2):** as partes como a banca (`PontosDeColeta.java:121-147`); o bloco-chave é a parte 1; o loot sai por cima.
@@ -93,7 +98,11 @@ ROUPA.
 - `GameTestsL3` (no trem): para cada id que guarda, as propriedades e os valores da classe existem no bloco de verdade; o clique solta uma
   vez e passa à forma aberta (a caixa militar, o porta-objetos, a lixeira, a banca da feira); a marca no anexo nos sem forma aberta (as
   gavetas: o 2º clique "já foi revirado", o chunk marcado para salvar); a porta do contêiner abre os 4 com um sorteio só; a banca de jornal
-  abre as 12; o bloco posto pelo jogador nasce marcado.
+  abre as 12; o bloco posto pelo jogador nasce marcado. Desde a 4ª onda (21/11/2026), a porta do contêiner em cada cenário de borda da 3ª
+  reverificação (o corpo de fora do vizinho quebrado, o túnel, os blocos postos encostados e os que nem votam, os corpos de fora na mesma
+  altura, o chão cavado, o corpo de baixo trocado por terra) e o pátio inteiro da mesma cor, 4 sorteios, um por porta.
+- `PortaDoConteinerTest` e `VarreduraDaPortaTest` (as Ruínas, sem o jogo): a escolha da porta pela votação, os mesmos cenários e o limite
+  (22 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a tabela no doc 22).
 - A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar numa base, a lixeira cheia numa calçada, a banca da
   feira e a porta de um contêiner do pátio (a foto antes e depois, de perto, a 3 blocos); o contêiner sobrevive ao chunk descarregar e
   voltar; o `/dd loot censo` da L0 e o `/dd loot ruinas contar` numa metrópole.
