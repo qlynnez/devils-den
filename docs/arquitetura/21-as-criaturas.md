@@ -1398,7 +1398,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   ⚑ A 3ª reverificação (21/11/2026): a volta para o crepúsculo (12.600 a 12.999, ainda a noite aberta) não põe criatura antes das
   13.000: o aviso, o nascer e a volta da ausente esperam as caçadas (o `progredir`). O aviso que ainda cabe nos 12 s nasce às 13.000; o
   que não cabe, e o nascer que não achou lugar, ganham às 13.000 o reaviso curto (5 s) e nascem depois dele. O `nascerForaDaJanela`
-  conta todo nascer antes das 13.000. A busca que já rodava na hora da volta segue no tempo do jogo (o `gameTime`), como antes.
+  conta todo nascer antes das 13.000. A busca de lugar que já rodava na hora da volta também espera: a cada tique, o diretor pergunta à
+  mente (o `daBusca`), e a busca segue só se a vaga ainda espera o nascer e o relógio está nas caçadas; antes das 13.000 ela espera, e
+  sai se a vaga virou ausente (nada põe a criatura numa vaga ausente). O `/dd criatura encenar caca` no crepúsculo diz a hora de
+  verdade (às 13.000, ou o reaviso das 13.000 e o nascer às 13.100), pelo `MenteDaNoite.nascerDoForcado`.
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).

@@ -593,4 +593,76 @@ class MenteDaNoiteTest {
 			}
 		}
 	}
+
+	/**
+	 * A busca de lugar que já rodava na hora da volta para o crepúsculo não põe a criatura antes das 13.000 (o diretor pergunta à mente a
+	 * cada tique, o {@code daBusca}): ela espera as caçadas enquanto a vaga espera o nascer, e sai quando a vaga vira ausente (sem a corrida
+	 * da busca que poria a criatura numa vaga ausente). Antes, a busca seguia no tempo do jogo e a punha logo depois da volta.
+	 */
+	@Test
+	void aBuscaDaVoltaEsperaAsCacadasOuSai() {
+		int esperas = 0;
+		int saidas = 0;
+		for (int volta : new int[] { 12_700, 12_950 }) {
+			for (int k = 0; k < 20; k++) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8100L + k), 3, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				Vaga vaga = null;
+				int pedido = -1;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && vaga == null; r += 20) {
+					for (Pedido p : m.passo(olhar(r, nenhuma(), 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && vaga == null) {
+							vaga = p.vaga();
+							pedido = r;
+						}
+					}
+				}
+				assertTrue(vaga != null, "o nascer não veio: " + plano.resumo());
+				assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBusca(vaga, pedido), "a busca não segue no nascer: " + plano.resumo());
+				// 1 s de busca sem lugar, e o /time set leva o relógio ao crepúsculo
+				int salto = pedido + 20;
+				m.passo(olhar(salto, nenhuma(), 0F, false, false));
+				m.relogioVoltou(salto - volta);
+				for (int t = volta; t < JanelaDaNoite.CACADAS_INICIO; t += 20) {
+					if (t > volta) {
+						m.passo(olhar(t, nenhuma(), 0F, false, false));
+					}
+					MenteDaNoite.DaBusca d = m.daBusca(vaga, t);
+					assertTrue(d != MenteDaNoite.DaBusca.SEGUE, String.format(Locale.ROOT,
+							"a busca seguiria às %d, antes das 13.000 (a volta para %d); %s", t, volta, plano.resumo()));
+					esperas += d == MenteDaNoite.DaBusca.ESPERA ? 1 : 0;
+					saidas += d == MenteDaNoite.DaBusca.SAI ? 1 : 0;
+					if (d == MenteDaNoite.DaBusca.SAI) {
+						assertEquals(Estado.AUSENTE, m.estado(vaga), "a busca saiu sem a vaga ausente: " + plano.resumo());
+					}
+				}
+			}
+		}
+		assertTrue(esperas > 0 && saidas > 0, "os dois caminhos: " + esperas + " esperas e " + saidas + " saídas");
+	}
+
+	/**
+	 * O aviso forçado (o /dd criatura encenar caca) diz a hora de verdade do nascer: 5 s depois, nas caçadas; no crepúsculo, às 13.000 ou
+	 * depois do reaviso das 13.000 (o {@code nascerDoForcado}, que a mensagem usa, bate com a mente). Antes, a mensagem dizia "nasce em 5 s"
+	 * também no crepúsculo.
+	 */
+	@Test
+	void oEncenarNoCrepusculoDizAHoraDoNascer() {
+		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_920, 15_000 }) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8200L + r), 3, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, r).isEmpty(), "o aviso forçado não veio às " + r);
+			int nasceu = -1;
+			for (int t = r + 20; t <= r + 60 * 20 && nasceu < 0; t += 20) {
+				for (Pedido p : m.passo(olhar(t, nenhuma(), 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.vaga() == Vaga.PRINCIPAL) {
+						nasceu = t;
+					}
+				}
+			}
+			int dito = MenteDaNoite.nascerDoForcado(r);
+			assertTrue(nasceu >= dito && nasceu < dito + 20, String.format(Locale.ROOT,
+					"forçada às %d: a mensagem diz o nascer às %d, e ela nasceu às %d", r, dito, nasceu));
+		}
+	}
 }

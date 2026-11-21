@@ -67,6 +67,11 @@ public final class MenteDaNoite {
 		LIVRE, AVISO, NASCENDO, ATIVA, AUSENTE, ENCERRADA
 	}
 
+	/** O que a busca de lugar do nascer de uma vaga faz neste tique ({@link #daBusca}). */
+	public enum DaBusca {
+		SEGUE, ESPERA, SAI
+	}
+
 	/** O que a mente pede ao diretor do mundo. */
 	public enum Tipo {
 		CHAMADO, PRESSAGIO, SINAL, SINAL_FALSO, REAVISO, REVELACAO, VULTO, NASCER, NASCEU, CONTATO, SUMIU, PISTA, CONTER, SOLTAR, ENTERRAR, MEDO,
@@ -356,6 +361,34 @@ public final class MenteDaNoite {
 		}
 	}
 
+	/**
+	 * A busca de lugar do nascer de uma vaga (o diretor pergunta a cada tique; a 3ª reverificação, 21/11/2026): segue só se a mente ainda
+	 * espera o nascer dessa vaga e o relógio está nas caçadas. Antes das 13.000 (a busca que já rodava na volta para o crepúsculo), espera.
+	 * Se a vaga não espera mais o nascer (virou ausente na volta, desistiu, a graça), sai: nada põe no mundo a criatura de uma vaga ausente.
+	 */
+	public DaBusca daBusca(Vaga v, int r) {
+		if (this.estado[v.ordinal()] != Estado.NASCENDO) {
+			return DaBusca.SAI;
+		}
+		return r < JanelaDaNoite.CACADAS_INICIO ? DaBusca.ESPERA : DaBusca.SEGUE;
+	}
+
+	/**
+	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
+	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
+	 */
+	public static int nascerDoForcado(int r) {
+		if (r + AVISO_MIN >= JanelaDaNoite.CACADAS_INICIO) {
+			return r + AVISO_MIN;
+		}
+		return cabeAteAsCacadas(r) ? JanelaDaNoite.CACADAS_INICIO : JanelaDaNoite.CACADAS_INICIO + REAVISO;
+	}
+
+	/** O aviso começado em {@code comeco} ainda cabe nos 12 s se a criatura nascer às 13.000? */
+	private static boolean cabeAteAsCacadas(int comeco) {
+		return JanelaDaNoite.CACADAS_INICIO - comeco <= AVISO_MAX;
+	}
+
 	/** A vaga está em uso (o aviso, o nascer, a criatura viva)? */
 	public boolean ocupada(Vaga v) {
 		int i = v.ordinal();
@@ -571,7 +604,7 @@ public final class MenteDaNoite {
 	 * lugar, esperam ausentes, e às 13.000 vem o reaviso curto (5 s, a V5-09) e o nascer (a espreitadora, direto).
 	 */
 	private void esperarAsCacadas(int i, boolean noAviso) {
-		if (!noAviso || JanelaDaNoite.CACADAS_INICIO - this.desde[i] > AVISO_MAX) {
+		if (!noAviso || !cabeAteAsCacadas(this.desde[i])) {
 			this.estado[i] = Estado.AUSENTE;
 		}
 		this.ate[i] = JanelaDaNoite.CACADAS_INICIO;
