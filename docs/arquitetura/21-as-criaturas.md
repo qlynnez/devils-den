@@ -1144,6 +1144,13 @@ O conserto (aprovado pelo integrador, 21/11/2026 ~19:4x: ela cerca e rompe o abr
 - o pulo, a queda e a subida LIVRE (o pilar, a parede sem beiral) seguem como antes: a que escala sobe (V4F-01), e lá em cima, no chão, a
   conta é a de sempre.
 
+**A regra estreita, e o porquê** (aprovada pelo integrador, 21/11/2026 20:1x): "presa" é só a que não sobe mais, o gene de escalar, a marca
+ESCALANDO, fora do chão E a cabeça batendo em cima (no beiral ou no teto). A larga (toda escaladora na parede) quebraria a V4F-01 ("a que
+escala sobe"): no meio da subida do pilar, o chão debaixo dela não alcança o alvo lá em cima, e ela largaria a subida para ir roer a base. O
+caso que a regra deixa de fora, de propósito: a PAREDE SEM BEIRAL de um abrigo fechado (o telhado rente às paredes, o cômodo do
+`aEscaladoraNaParedeSemOPontoRoi`). Ali ela sobe livre ("no ar", na dúvida, alcança), chega ao telhado, e lá em cima, no chão, a olhada
+seguinte não acha caminho até ele e planeja a brecha do telhado.
+
 A prova (a lição do pilar da V6: o teste que passa no código antigo não prova nada): a `GameTestsV4Corrida` (a família dev-gt-v4-abrigo
 estava com a AA-V6), cada teste num lote próprio, com a escaladora da queda do cliente (a `4a02`) encostada na face de fora da parede, no
 ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no chão, na parede ou no ar, o y):
