@@ -1,0 +1,119 @@
+# A G1 da Alpha (20/11/2026): o "Devils Den Shaders" (o fork do Photon b7a374182227) contra o Minimo (o Sodium sem shader). As fotos
+# da Atmosfera debaixo do shader, da noite medida e dos nossos desenhistas com a guarda (a lista-g1.md, as secoes 3 a 5). Roda uma
+# vez por configuracao, pelo lote da G1: o Minimo (-Pdevilsden.render=sodium) e cada perfil (-Pdevilsden.render=iris, o
+# config/iris.properties com shaderPack=DevilsDenShaders e o shaderpacks/DevilsDenShaders.txt do perfil). O mundo e o mesmo em todas
+# (medida_alpha_g1_1, sem "teste_": o rodada_em.sh nao o apaga; o lote o apaga antes da 1a): os mesmos blocos em cada foto. Os
+# lugares sao os que o JOGO acha (o /dd), a partir da ancora da avenida da E1. A noite: SEM a visao noturna, no brilho 0,5 e no 1,0.
+limite 60
+mundo medida_alpha_g1_1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+distancia 12
+# G1.16-18 a noite igual: a rua da avenida a meia-noite (a mesma camera do alpha-g0-fps), sem tempestade; o brilho 0,5 e o 1,0
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+comando time set midnight
+esperar 600
+brilho 0.5
+esperar 40
+foto g1_noite_rua_05
+brilho 1.0
+esperar 40
+foto g1_noite_rua_10
+brilho 0.5
+esperar 20
+# o ceu da noite sozinho (a camera para cima, a mesma rua): a calibracao do ceu
+comando tp @s -2715.5 66.5 -4623.9 135.5 -55
+sincronizar 200
+esperar 40
+foto g1_noite_ceu
+# G1.13 dentro de casa na neblina da manha (6h): a loja mais perto da avenida, do meio do terreo virado para a vitrine
+comando time set 0
+comando dd ir_predio loja 0 dentro 0 2 0
+sincronizar 4000
+comando tp @s ~ ~ ~ ~180 5
+sincronizar 200
+esperar 300
+foto g1_dentro_manha
+# a mesma manha na rua da avenida
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 200
+foto g1_rua_manha
+# G1.12 a neblina da manha (40 blocos) no ermo da E1
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+comando time set 0
+esperar 300
+foto g1_neblina_manha
+# o mesmo ermo ao meio-dia (a manha some devagar) e a tempestade de poeira (18 blocos; so no ermo de pedra)
+comando time set noon
+esperar 300
+foto g1_ermo_meio_dia
+comando clima evento tempestade_de_poeira 900
+esperar 200
+foto g1_poeira
+comando clima parar tempestade_de_poeira
+esperar 200
+# G1.14 o ceu fechado dos raios secos (entra em ~5 s)
+comando clima evento raios_secos 120
+esperar 200
+foto g1_ceu_fechado
+comando clima parar raios_secos
+esperar 200
+# G1.12 a tempestade de areia (9 blocos; so no deserto queimado): antes, durante, 1 s e 10 s depois de parar
+comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
+sincronizar 8000
+# o ir_bioma pode cair num buraco (a 1a rodada, 21/11/2026): o jogador posto no chao, olhando quase reto
+comando spreadplayers ~ ~ 0 1 false @s
+sincronizar 400
+comando tp @s ~ ~ ~ ~ 8
+sincronizar 200
+esperar 400
+foto g1_areia_antes
+comando clima evento tempestade_de_areia 900
+esperar 200
+foto g1_areia
+comando clima parar tempestade_de_areia
+esperar 20
+foto g1_areia_parou
+esperar 200
+foto g1_areia_depois
+# G1.12 as cinzas da grande erupcao (2,5 blocos; so nas terras vulcanicas)
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 1 30 3
+sincronizar 8000
+esperar 300
+foto g1_vulcao_antes
+comando clima evento grande_erupcao 300
+esperar 200
+foto g1_cinzas
+comando clima parar grande_erupcao
+esperar 100
+# os nossos desenhistas com a guarda, ao meio-dia (a sombra dos BEs so no ULTRA): a cancela, os fios, um aviao
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd ferrovia ir passagem 0 lado 10 3
+sincronizar 4000
+esperar 300
+foto g1_cancela
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd energia ir poste 100 lado 16 4
+sincronizar 4000
+esperar 300
+foto g1_fios
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 400
+foto g1_aviao
+sair

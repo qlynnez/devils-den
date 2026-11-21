@@ -1,0 +1,52 @@
+# A G1 da Alpha (20/11/2026): o FPS de cada perfil do "Devils Den Shaders" (BAIXO, MEDIO, ALTO, ULTRA) contra o Sodium e o Photon cru
+# da G0. E o alpha-g0-fps passo a passo (o e1-fps-base da E1: as mesmas 3 cenas, os mesmos 60 s, livre e como o jogador, 12 chunks, a
+# criatura desligada), num mundo NOVO de nome unico. Roda uma vez por perfil, pelo lote da G1 (o config/iris.properties com
+# shaderPack=DevilsDenShaders e o shaderpacks/DevilsDenShaders.txt com as opcoes do perfil; a chave -Pdevilsden.render=iris).
+# SO COM A MAQUINA SOZINHA (sem build, sem outro cliente, sem o Blender da sessao de video):
+#   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh G1 bash <o lote da G1> fps BAIXO MEDIO ALTO ULTRA
+# Depois da cena (c), a foto da rua a meia-noite sem tempestade, sem a visao noturna, no brilho 0,5 e no 1,0 (a noite igual).
+limite 40
+mundo teste_alpha_g1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# (a) o ermo ao meio-dia
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 900
+foto g1_cena_ermo
+medir_fps 60 g1_ermo
+medir_fps 60 g1_ermo_jogador jogador
+# (b) a avenida da metrópole com veículos, ao meio-dia
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 900
+foto g1_cena_avenida
+medir_fps 60 g1_avenida
+medir_fps 60 g1_avenida_jogador jogador
+# (c) a mesma avenida à meia-noite com a tempestade
+comando time set midnight
+comando clima evento tempestade_de_poeira 900
+comando clima evento tempestade_de_areia 900
+esperar 300
+foto g1_cena_noite
+medir_fps 60 g1_noite
+medir_fps 60 g1_noite_jogador jogador
+comando clima parar tempestade_de_poeira
+comando clima parar tempestade_de_areia
+# a noite igual (a G0.17): a mesma vista, sem a tempestade, no brilho padrão
+esperar 300
+brilho 0.5
+foto g1_noite_rua
+esperar 40
+brilho 1.0
+esperar 40
+foto g1_noite_rua_10
+brilho 0.5
+sair
