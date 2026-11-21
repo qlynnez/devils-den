@@ -281,5 +281,7 @@
   "block.devilsden_decoracao.fuligem_na_parede": "Fuligem na parede",
   "block.devilsden_decoracao.pneu_pintado": "Pneu pintado",
   "block.devilsden_decoracao.balanca_decimal": "Balança decimal",
-  "block.devilsden_decoracao.skate": "Skate largado"
+  "block.devilsden_decoracao.skate": "Skate largado",
+  "devilsden_decoracao.cama.vai_acordar_aqui": "Você vai acordar aqui.",
+  "devilsden_decoracao.cama.sem_lugar_livre": "Não há lugar livre ao lado."
 }
