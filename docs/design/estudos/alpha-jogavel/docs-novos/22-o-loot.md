@@ -132,8 +132,10 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   Carros): por compartimento, um id da `TabelasDoLoot` e a semente, na chave `LootTable` e na `LootTableSeed` da etiqueta `loot` da ficha
   (o censo conta a ficha "com tabela" por elas), ou o vazio. O veículo de antes da L2 planeja na primeira abertura, pela mesma conta.
 - **O vazio do compartimento é da L2** (a Q37): a chance de ter loot vai de 15 a 45% pelo tipo; a tampa já aberta na geração deixa o
-  compartimento dela vazio ("o aberto é o vazio"); uma porta aberta ou faltando tira 30 pontos (nunca abaixo de 1/5); o destroço sem as
-  rodas fica com no máximo 7%.
+  compartimento dela vazio ("o aberto é o vazio"), e só ele; uma porta aberta ou faltando (a 0 ou a 1) tira 30 pontos de todos (nunca
+  abaixo de 1/5); o destroço sem as rodas fica com no máximo 7%. ⛑ 21/11/2026 (a revisão independente da Alpha): o código tirava os 30
+  pontos também com a tampa aberta; agora segue a lista-l2.md. O título de cada tela vai traduzido: a chave
+  `devilsden_carros.compartimento.<o título sem acento>` no `en_us.json` e no `pt_br.json` do Carros (o inglês é PROPOSTA).
 - **A tabela por categoria (o pacote 1):**
 
   | categoria | por trás | pela frente e pelo lado |
