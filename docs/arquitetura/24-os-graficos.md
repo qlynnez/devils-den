@@ -23,7 +23,7 @@ G0, o conjunto dos desenhados só se limpava no `WorldRenderEvents.START` (o com
 
 1. o Fabric dispara o `START` na cabeça do `renderLevel` e o `AFTER_SETUP` no RETURN do `setupRender`, com o frustum que o `setupRender`
    recebeu (o `WorldRendererMixin` do fabric-rendering-v1 3.0.10, o da Fabric API 0.92.12: o `afterTerrainSetup` faz
-   `context.setFrustum(frustum)` com o parâmetro);
+   o `setFrustum` do contexto com o frustum do parâmetro);
 2. no jogo, o `renderSky` vem antes do `setupRender` (`LevelRenderer.java` l. 1132 e `:1136`, pelo `lab/fonte_mc.py`);
 3. o Iris 1.7.6 desenha a sombra no `INVOKE` do `renderSky` (o `iris$renderTerrainShadows` do `MixinLevelRenderer`, lido no jar do cache
    pelo `javap`): antes do `setupRender` principal;
@@ -39,9 +39,9 @@ G0, o conjunto dos desenhados só se limpava no `WorldRenderEvents.START` (o com
 
 **Uma passada por `setupRender`.** A conta foi para a `ContaDaGuarda` (`mods/ruinas/src/main/java/com/devilsden/ruinas/bloco/`, pura: o
 teste a roda sem o jogo; o conjunto do cliente não entra nos testes): o `comecarQuadro()` (o `START`: ninguém desenhado, nenhum campo de
-visão), o `comecarPassada(campo)` (o `AFTER_SETUP`: ninguém desenhado NA PASSADA, o campo de visão dela) e o `desenhar(quem, caixa)` (só o
+visão), o `comecarPassada(...)` (o `AFTER_SETUP`: ninguém desenhado NA PASSADA, o campo de visão dela) e o `desenhar(Object quem, AABB caixa)` (só o
 1º pedido de cada BE na passada, e só com a caixa no campo de visão dela; sem campo, desenha). A `GuardaDoQuadro` (o cliente) só liga os
-dois eventos à conta; a assinatura do `desenhar(BlockEntity, AABB)` não mudou (a cancela, os fios e o `CarroRenderer` chamam igual).
+dois eventos à conta; a assinatura do `desenhar(BlockEntity be, AABB caixa)` não mudou (a cancela, os fios e o `CarroRenderer` chamam igual).
 
 - **Sem o Iris** nada muda: nada desenha BE entre o `START` e o `AFTER_SETUP`, e a proteção contra o desenho duplo do jogo continua.
 - **Com o Iris:** a sombra é uma passada (o frustum da sombra decide: o avião fora da tela ainda faz sombra na tela), e a imagem é outra (o
@@ -49,13 +49,13 @@ dois eventos à conta; a assinatura do `desenhar(BlockEntity, AABB)` não mudou 
 - **O teste** (`ContaDaGuardaTest`, 5 casos): sem shader, uma vez por quadro em 3 quadros seguidos; o campo de visão da passada decide;
   com a sombra, o BE desenhado na sombra é desenhado de novo na imagem e o pedido repetido na mesma passada é negado; o quadro novo esquece
   o campo de visão do anterior; e o cliente liga o `AFTER_SETUP` a uma passada nova (o teste lê o código, como o `LuzDaViaTest`).
-- **A alternativa que NÃO foi preciso:** o `IrisApi.getInstance().isRenderingShadowPass()` numa ponte no `devilsden_graficos` (o `modCompileOnly`
+- **A alternativa que NÃO foi preciso:** o `isRenderingShadowPass` da `IrisApi` numa ponte no `devilsden_graficos` (o `modCompileOnly`
   do Iris). O conserto pelo evento do Fabric não pede dependência nenhuma nas Ruínas.
 
 ### 1.3 A prova no jogo (20/11/2026, 22:03 e 22:09)
 
-O roteiro `alpha-g0-sombra` duas vezes, com os mesmos passos num mundo novo (`teste_alpha_g0_sombra`, a semente 20261003, às 9h: o sol
-mais baixo, as sombras compridas): o Iris com o Photon cru `b7a37418` e a sombra dos BEs ligada (`BLOCK_ENTITY_SHADOWS=true` no
+O roteiro `alpha-g0-sombra` duas vezes, com os mesmos passos num mundo novo (o teste_alpha_g0_sombra, a semente 20261003, às 9h: o sol
+mais baixo, as sombras compridas): o Iris com o Photon cru `b7a37418` e a sombra dos BEs ligada (a opção BLOCK_ENTITY_SHADOWS ligada no
 `shaderpacks/photon-b7a37418.zip.txt`; o Photon só a liga no perfil ULTRA). ANTES: um worktree congelado no WIP `6b51d962` (a chave do
 dev, sem o conserto), com a pasta de build própria; DEPOIS: o ramo `alpha-g0`. A prancha:
 `docs/design/estudos/alpha-jogavel/g0-sombra-antes-depois.jpg`.
@@ -86,9 +86,9 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
   bibliotecas do Iris (o `glsl-transformer` 2.0.1, o `antlr4-runtime` 4.13.1 e o `jcpp` 1.4.14) entram pelo `localRuntime`, lidas de
   dentro do próprio jar do Iris (o `zipTree`). Sem elas, o Iris não compilaria nenhum shader.
 - **O `run/` de cada configuração** (fora do Git; o lote da G0 o prepara antes de cada rodada): o `config/iris.properties`
-  (`enableShaders=false` para o Iris sem shader; `enableShaders=true` e `shaderPack=photon-b7a37418.zip` para o shader cru;
+  (`enableShaders=false` para o Iris sem shader; `enableShaders=true` e o `shaderPack` com o photon-b7a37418.zip para o shader cru;
   `disableUpdateMessage=true`), o `shaderpacks/photon-b7a37418.zip` (a cópia do cache) e o `shaderpacks/photon-b7a37418.zip.txt` (as opções
-  do pack: `BLOCK_ENTITY_SHADOWS=true`). O Sodium fica com o `config/sodium-options.json` de fábrica (o jogo o cria).
+  do pack: a BLOCK_ENTITY_SHADOWS ligada). O Sodium fica com o `config/sodium-options.json` de fábrica (o jogo o cria).
 - **O que não muda:** o pacote (o Sodium e o Iris entram pelo manifesto da CurseForge, nunca o jar no zip: a P0 e a P1), os nossos mods
   (nenhuma dependência nova; a ponte do Iris, se um dia precisar, mora no `devilsden_graficos`).
 - **O `run/options.txt`:** a pasta de build nova não tem um, e o jogo abre numa janela de 854 × 480 (a 1ª base da G0 deu 918 FPS no ermo,
@@ -105,7 +105,7 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
 - **Por quê** (lido nos jars): o `LWJGL3UpgradeLibraryProcessor` do Loom 1.18.4 troca o LWJGL de todo run para o 3.3.2 quando o Java da
   conta é o 19 ou mais novo e o LWJGL do jogo (o 3.3.1 do 1.20.1) não o suporta; a conta usa o `JavaVersion.current()` (o
   `getTargetRuntimeJavaVersion` do `MinecraftLibraryProvider`): o Java do GRADLE, o 25 que o Loom 1.18 exige
-  ([[../aprendizados/gradle-no-25-mod-no-17]]), e não o 17 em que o jogo roda. O LWJGL 3.3.2 diz "3.3.2-snapshot" no `Version.getVersion()`
+  ([[../aprendizados/gradle-no-25-mod-no-17]]), e não o 17 em que o jogo roda. O LWJGL 3.3.2 diz "3.3.2-snapshot" no `Version.getVersion` dele
   (a pasta `%TEMP%\lwjgl_pedro\3.3.2-snapshot` que a E1 achou). O Sodium 0.5.13 só aceita o 3.3.1 (o `PreLaunchChecks`, a checagem 2561 do
   `BugChecks`) e mostra a janela pelo `PlatformHelper.showCriticalErrorAndClose`.
 - **O caminho (aceito pelo integrador):** com a chave, o client roda com `-Dsodium.checks.issue2561=false`, a propriedade que o próprio
@@ -113,7 +113,7 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
   referências do Sodium e as 190 do Iris ao LWJGL existem no 3.3.2 (conferidas classe a classe nos jars do cache). **A vigia** do lote da G0
   acha o java do jogo pela pasta de build e o MATA antes da checagem se a propriedade faltar. As outras janelas do Sodium não valem nesta
   máquina: o driver Intel ou NVIDIA velho (a placa é AMD), o RivaTuner velho e o ASUS GPU Tweak III (nenhum dos dois roda).
-- **O que ficou de fora:** o LWJGL 3.3.1 no dev, pela propriedade `fabric.loom.runtimeJavaCompatibilityVersion=17` do Loom: os natives do
+- **O que ficou de fora:** o LWJGL 3.3.1 no dev, pela propriedade `fabric.loom.runtimeJavaCompatibilityVersion` do Loom (valendo 17): os natives do
   3.3.1 não estão no cache do Gradle (só os do 3.3.2), e o build é `--offline`. Fica o 3.3.2 (a decisão do integrador; o WAV da E1 usa o
   OpenAL dele).
 - **O jogador está a salvo:** o launcher roda o LWJGL 3.3.1 do 1.20.1, e a checagem passa calada. As janelas que sobram são as do próprio
@@ -122,7 +122,7 @@ O `mods/dev/build.gradle` põe os dois no `runClient` só com a chave (o `rodada
 ## 3. O FPS
 
 **A medida** (20/11/2026, das 19:35 às 20:15; o roteiro `alpha-g0-fps`, que é o `e1-fps-base` passo a passo, com a criatura desligada; o
-worktree da G0 no `c4085174`; um mundo novo por configuração, `teste_alpha_g0`, a semente 20261003; a 680M, a tela cheia de 1.920 × 1.200,
+worktree da G0 no `c4085174`; um mundo novo por configuração, o teste_alpha_g0, a semente 20261003; a 680M, a tela cheia de 1.920 × 1.200,
 12 chunks, Detalhado, as nuvens detalhadas, o `options.txt` da base da E1; **com a trava `maquina-sozinha`**: nas 85 amostras do retrato da
 máquina durante as 4 rodadas, nenhum outro java com CPU). 60 s cada; o FPS médio, e entre parênteses contra "sem nada" da mesma noite:
 
@@ -159,7 +159,7 @@ máquina durante as 4 rodadas, nenhum outro java com CPU). 60 s cada; o FPS méd
 
 ### 3.1 A noite igual (a regra do dono)
 
-A mesma rua da avenida à meia-noite, sem a tempestade, no brilho padrão (0,5), sem a visão noturna (a foto `g0_noite_rua`, a luma média
+A mesma rua da avenida à meia-noite, sem a tempestade, no brilho padrão (0,5), sem a visão noturna (a foto g0_noite_rua, a luma média
 da imagem inteira, de 0 a 255):
 
 | sem nada | o Sodium | o Iris, sem shader | o Photon cru |
@@ -171,7 +171,7 @@ alvo medido no Mínimo é a G1 ([crit-ter M4]).
 
 ## 4. As regressões
 
-O roteiro `alpha-g0-fotos` nas 4 configurações, no mesmo mundo (`medida_alpha_g0_1`, a semente 20261003, criado na 1ª rodada e reaberto
+O roteiro `alpha-g0-fotos` nas 4 configurações, no mesmo mundo (o medida_alpha_g0_1, a semente 20261003, criado na 1ª rodada e reaberto
 nas outras), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11/2026, das 20:43 às 22:28). "Sem nada" rodou duas
 vezes: a 1ª mostrou a vitrine da loja preta (a câmera a 6 blocos caía dentro do prédio da frente) e a água que a busca não achou; o
 roteiro foi consertado (a vitrine a 2 blocos, o tanque posto à mão) antes das outras 3, e "sem nada" rodou de novo no fim, no mesmo
@@ -198,7 +198,7 @@ mundo. A comparação é foto contra foto
 - ⚠ **O achado da G0: com o Iris instalado, mesmo SEM shader, os veículos perdem as camadas de cima.** O carro perde a ferrugem e os
   faróis; o avião perde as linhas e a sujeira das chapas; o caminhão da escada perde a pintura laranja. Fica só a 1ª passada (a pintura
   de base). Com o Sodium sozinho, tudo aparece. O `CarroRenderer` desenha cada veículo em 2 a 4 passadas coplanares de
-  `RenderType.entityCutoutNoCull(textura)`, uma textura por passada (a pintura, a pintura 2, os detalhes do vidro, a ferrugem ou o destroço
+  `RenderType.entityCutoutNoCull(...)`, uma textura por passada (a pintura, a pintura 2, os detalhes do vidro, a ferrugem ou o destroço
   e o queimado: o levantamento do cliente, §3.4). FATO, lido no jar: o Iris liga sempre, com ou sem shader, a sua fila de desenho de
   entidades (o `FullyBufferedMultiBufferSource` do `batchedentityrendering`, aberto no começo de todo `renderLevel`), que junta os desenhos
   e os separa por tipo de transparência (o OPAQUE antes do OPAQUE_DECAL). **A leitura (PROPOSTA, a provar):** a fila troca a ordem das
@@ -213,7 +213,7 @@ mundo. A comparação é foto contra foto
   grupo para as entidades, no `renderEntity`; o `Digraphs.toposort` devolve os soltos invertidos): a pintura saía por último e cobria o
   resto. Nenhum dos 3 caminhos foi preciso: o `CarroRenderer` abre o grupo da fila do Iris em volta das passadas de cada veículo (a
   `OrdemDasPassadas` do Carros, pela reflexão; sem o Iris, nada muda). A prova (o roteiro `alpha-g0b`, a vitrine desta seção no MESMO mundo
-  `medida_alpha_g0_1`, copiado daqui, e mais 5 fotos; 20 e 21/11/2026): com o Iris sem shader, a foto de DEPOIS difere 0,01 a 0,04 (de 0 a
+  medida_alpha_g0_1, copiado daqui, e mais 5 fotos; 20 e 21/11/2026): com o Iris sem shader, a foto de DEPOIS difere 0,01 a 0,04 (de 0 a
   255) da do Sodium nas 8 fotos, e a de ANTES (o mesmo build com a chave `-Ddevilsden.semOrdemNoIris=true`) difere 0,02 a 0,03 da do Iris
   desta seção: o mesmo defeito, e ele some com o grupo. Com o Photon cru e a sombra dos BEs, as camadas voltam e a sombra fica a
   mesma (a parte escura do chão: 27,79% e 27,82% no carro, 13,46% e 13,79% no avião; a sobreposição 0,95). A prancha: `docs/design/estudos/alpha-jogavel/g0b-camadas.jpg`.
@@ -242,7 +242,7 @@ mundo. A comparação é foto contra foto
 
   A G0 rodou as 4 seguidas por um lote fora do repo (`C:\Users\pedro\.devilsden-build-alpha-g0\g0_lote.sh`: prepara o `run/`, chama o
   `rodada_em.sh`, guarda as saídas por configuração e tira o retrato da máquina como a base da E1) e uma vigia (`vigia.ps1`, a seção 2.2).
-- **As regressões:** o `alpha-g0-fotos` nas 4 configurações, no mesmo mundo `medida_alpha_g0_1` (apagado antes da 1ª); a prova da guarda,
+- **As regressões:** o `alpha-g0-fotos` nas 4 configurações, no mesmo mundo medida_alpha_g0_1 (apagado antes da 1ª); a prova da guarda,
   o `alpha-g0-sombra` com o Photon e a sombra dos BEs ligada.
 - **Nenhum log com erro:** nas 4 rodadas do FPS, nenhum ERROR nem FATAL além da autenticação do dev (o 401 de sempre), nenhum erro de
   mixin, nenhum "Invalid rotation" nem "Failed to load model".
@@ -605,7 +605,7 @@ Os valores de partida da 2.4 do plano (o `Degrau`, conta pura; o `DegrauTest` co
 O `AplicaDegrau`, no fio do cliente:
 1. **as opções do jogo:** a distância, os gráficos, as partículas, as nuvens, as sombras das entidades, a transição de biomas; FATO: o
    `graphicsMode().set` não chama o `allChanged()` (`Options.java` l. 182-195), então ele é chamado à mão; o `save()` grava o `options.txt`;
-2. **o Sodium** pela `PonteSodium` (só com o Sodium; FATO pelo `javap` no jar do cache): `SodiumClientMod.options().quality` (a chuva, as folhas,
+2. **o Sodium** pela `PonteSodium` (só com o Sodium; FATO pelo `javap` no jar do cache): `SodiumClientMod.options()` (o `quality`: a chuva, as folhas,
    a vinheta) e o `writeToDisk`; a configuração só de leitura (o `isReadOnly()`, o `IllegalStateException`) vira aviso na tela, sem cair;
 3. **o `Desenho`** do núcleo: o fator dos 4 tipos;
 4. **o Iris** pela `PonteIris` (só com o Iris): as opções do perfil escritas no `shaderpacks/DevilsDenShaders.zip.txt` (só as chaves do
@@ -742,7 +742,7 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
 ### 8.10 Como medir de novo
 
 - **O lote da G3** (fora do Git): `C:\Users\pedro\.devilsden-build-alpha-g3\g3_lote.sh <worktree> <BD> primeira|troca|igual|fps` (prepara o
-  `run/`, a vigia da G0, o `rodada_em.sh` com `-Pdevilsden.render=iris`, as saídas em `<BD>\resultados\<tipo>\`); o `g3_tudo.sh` roda o igual,
+  `run/`, a vigia da G0, o `rodada_em.sh` com a chave `-Pdevilsden.render` valendo iris, as saídas em `<BD>\resultados\<tipo>\`); o `g3_tudo.sh` roda o igual,
   o fps, a 3ª 1ª abertura (o `g3_primeira3.sh`) e o fps na janela do tamanho da tela (o `g3_fps_tela.sh`) numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
 - **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
   `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
