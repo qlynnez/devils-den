@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4 e o diretor da V5)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas)
 ---
 
@@ -38,7 +38,7 @@ palavras do dono é PROPOSTA (os números, os textos).
 | as metas da caça | `goals/caca/MetasDaCaca.java` (o encaixe vazio) | V-e | a V4, pacote 1 |
 | as metas do abrigo | `goals/abrigo/MetasDoAbrigo.java` (o encaixe vazio) | V-f | a V4, pacote 2 |
 | a navegação | `navegacao/NavegacaoDaCriatura.java` (a do chão do jogo) | V-n | a V4, pacote 2 |
-| o genoma, as marcas | `genoma/Genoma`, `Genomas`, `Marcas` (provisórios) | V-g | a V2, pacote 1 |
+| o genoma, as marcas | `genoma/Genoma`, `Genomas`, `Marcas` (provisórios na V0; desde 20/11/2026 os da V2, com o `Assinaturas`, o `Temperamentos` e o `Fenotipo`: o §3) | V-g | a V2, pacote 1 (feito) |
 | os nomes dos ossos | `corpo/Ossos.java` | V-c | a V1 (a V2 e a V3 só leem) |
 | a janela, o diretor, o estado da noite, o sono, o tipo de dano | `noite/JanelaDaNoite`, `DiretorDaNoite`, `EstadoDaNoite`, `Sono`, `DanoDaCriatura` | V-d, V-adv | a V5 |
 | os ganchos do som | `som/SonsDaCriatura.java` (o silêncio) | V-som | a V6 |
@@ -52,19 +52,26 @@ palavras do dono é PROPOSTA (os números, os textos).
 Os recursos: o lang (pt_br e en_us), o tipo de dano `data/devilsden_criaturas/damage_type/criatura.json` e a pele provisória
 `assets/devilsden_criaturas/textures/entity/criatura/pele_provisoria.png` (64 × 64, o sRGB de 18 a 39, feita por código).
 
+O estado de cada peça na tabela (o "provisório", o "vazio") é o que a V0 deixou em 20/11/2026; o de hoje está na seção da frente que a
+herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
+
 ### 1.2 A entidade
 
 - **O tipo `devilsden_criaturas:criatura`:** `MONSTER` (o "há monstros por perto" da cama; a chuva ácida não a fere, `ChuvaAcida.java:62`),
   pelo `FabricEntityTypeBuilder.createMob()` com o **`disableSaving()`**: o tipo não serializa (`EntityType.canSerialize()` falso), e o
   chunk que descarrega não a grava. O rastreio de **6 chunks** (96 blocos). O `SpawnPlacements` não entra (nem o `/summon` nem o ovo o
   consultam); os biomas seguem vazios, e o `SemMobsComunsMixin` fica.
-- **A caixa:** 0,9 × 1,25 rastejando (o padrão) e 0,9 × 2,2 de pé (a marca `DE_PE`), × a escala do genoma (hoje de 0,90 a 1,10: a largura
-  fica abaixo de 1 bloco, ela passa na porta). Trocar a postura ou a semente chama o `refreshDimensions`.
+- **A caixa:** 0,9 × 1,25 rastejando (o padrão) e 0,9 × 2,2 de pé (a marca `DE_PE`), × a escala do genoma (de 0,70 a 1,40, a da V2: o
+  §3.2), com a LARGURA no teto de 0,99 (`Genoma.LARGURA_MAXIMA`, o `largura()` = mín(0,9 × a escala, 0,99)): é o teto, não a escala, que a
+  deixa abaixo de 1 bloco, e ela passa na porta em qualquer escala (sem o teto, a gigante teria 0,9 × 1,4 = 1,26). A altura rastejando vai
+  de 0,875 a 1,75 (`Genoma.ALTURA_MAXIMA_RASTEJANDO`); o lugar de nascer confere a maior caixa, 0,99 × 1,75 (o `LugarDeNascer.CAIXA_MAIOR`,
+  da V5). Trocar a postura ou a semente chama o `refreshDimensions`.
 - **Os atributos de partida:** a vida 40 (a barra do atordoamento), o dano 4, a velocidade 0,34 (× o modificador do genoma), o seguir 48, a
   resistência ao recuo 0,9 (a faixa do plano: 0,8 a 1,0); o degrau sem pulo de 1,0.
 - **O desenho a 96 blocos fixos**, em duas metades: (1) no cliente, o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos),
   sem o `viewScale` do jogo (a caixa × 64 × o degrau e a "Distância das entidades", `Entity.java:1524-1532`, `LevelRenderer.java:961`), e a
-  caixa de recorte é a caixa inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`); (2) no servidor, o rastreio fica nos 96
+  caixa de recorte é a caixa inflada pelo alcance do genoma (o molde do `Sniffer.java:441-443`; o alcance da V2 sai do braço mais longo e da
+  escala: de 0,70 a 2,49 blocos medidos, o §3.9); (2) no servidor, o rastreio fica nos 96
   blocos com qualquer escala (o `mixin/RastreioDaCriaturaMixin`, no `ChunkMap.TrackedEntity.getEffectiveRange`). ⚑ MEDIDO na rodada 1 da
   V0 (20/11/2026): sem a metade 2, a vitrine sumia a 64 blocos com a "Distância das entidades" em 50%, porque no mundo de um jogador o
   servidor escala o rastreio pela mesma opção do cliente (`IntegratedServer.java:241-243`: 96 × 0,5 = 48 blocos). O teto da distância de
@@ -73,10 +80,12 @@ Os recursos: o lang (pt_br e en_us), o tipo de dano `data/devilsden_criaturas/da
   cone de 60° para cada lado do olhar e sem bloco no caminho (a forma VISUAL: o vidro deixa ver). O diretor o usa para nascer fora da vista;
   a V2 (a memória do jogador) e a V5 (os vultos) também.
 - **Os dados sincronizados:** a SEMENTE (`LONG`), a FASE (`INT`, o ordinal), as MARCAS (`BYTE`: escalando 1, atordoada 2, recuando 4, no
-  teto 8, queimada 16, de pé 32) e a VOLTA (`COMPOUND_TAG`: o formato 1 só conta as voltas; a V2 o completa); a pose do jogo
-  (`EMERGING` saindo da terra, `DIGGING` se enterrando). **Os eventos de entidade** nossos: o bote 100, o grito 101, o giro 102, o
-  levantar 103 (os do jogo vão até 63); o cliente guarda o último (`ultimoEvento()`, `tiqueDoUltimoEvento()`) e chama o
-  `SonsDaCriatura.evento`.
+  teto 8, queimada 16, de pé 32; o `1 << 6` segue livre) e a VOLTA (`COMPOUND_TAG` no formato 2 da V2: as voltas, o estado de cada encaixe
+  (o toco, o broto), o quanto cada broto cresceu e a crosta; a V4 a escreve no atordoar e no levantar, o §3.5; o formato 1 da V0 só contava
+  as voltas e se lê igual); a pose do jogo (`EMERGING` saindo da terra, `DIGGING` se enterrando). **Os eventos de entidade** nossos
+  (`EventosDaCriatura`, de 100 a 107; os do jogo vão até 63): o bote 100, o grito 101, o giro 102 e o levantar 103 (da V0); o recuo do
+  facho 104, o golpe "sem efeito" 105, o roer 106 e o bater 107 (da V4). O cliente guarda o último (`ultimoEvento()`,
+  `tiqueDoUltimoEvento()`) e chama o `SonsDaCriatura.evento`.
 - **Não some sozinha:** o `removeWhenFarAway` falso e a persistência; no Pacífico, o `shouldDespawnInPeaceful` falso, e ela se ENTERRA
   (a própria criatura, no tique, e o diretor). Não monta (o `canRide` falso, o molde do `Warden.java:158-161`), sem coleira, imune a
   queda, sufocar e espinho (o cacto, a baga, o espinho), sem loot nem XP. O fogo fere: é a fraqueza (a V4 faz o atordoado longo).
@@ -91,9 +100,12 @@ O `Mob` cria a navegação e as metas DENTRO do construtor (`Mob.java:119-134`),
    modificador da velocidade (só no servidor). No cliente, o `onSyncedDataUpdated(SEMENTE)` chama o mesmo; o `readAdditionalSaveData`
    também (o `/summon` com dados).
 
-O genoma de hoje é PROVISÓRIO (`Genomas.sortear`): a forma (A, B, C, cada uma ~1/3), a escala (0,90 a 1,10), a velocidade (0,92 a 1,08),
-o alcance do desenho (= a escala, em blocos) e o escalador (falso). A assinatura provisória (`Genomas.assinatura`): a forma × 5 degraus da
-escala × 4 da velocidade = 60 classes. Conta pura, a mesma em qualquer máquina, toda semente em `long`.
+**O genoma é o da Alpha, da V2** (`Genomas.sortear`, o §3.2): os 27 eixos sorteados pela semente, cada grupo de genes com o seu sal e o
+seu fluxo; a escala de 0,70 a 1,40 (a gigante, a partir de 1,25, rara), a velocidade de 0,92 a 1,08 (pela idade), o alcance do desenho pelo
+braço mais longo e pela escala, o escalador em ~36% (pelo plano: o trailer 30%, a aranha 70%, a arrastada 15%). **A assinatura grossa**
+(`Genomas.assinatura`, o §3.3): 9 eixos, 11.289.600 classes (o efetivo pelos pesos, medido, ~2 milhões). Conta pura, a mesma em qualquer
+máquina, toda semente em `long`. Na V0 (20/11/2026), o genoma era o provisório (a forma, a escala de 0,90 a 1,10, a velocidade, o
+escalador falso) e a assinatura tinha 60 classes; a V2 o trocou no mesmo dia.
 
 ### 1.4 O "não morre" e a máquina de estados
 
