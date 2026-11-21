@@ -93,4 +93,25 @@ class FichaSemLootTest {
 		assertNull(be.loot(), "sem plano: planeja na primeira abertura");
 		assertFalse(be.saveWithoutMetadata().contains(LootDoVeiculo.ETIQUETA));
 	}
+
+	/**
+	 * O /setblock no bloco do meio (o Clearable.tryClear antes de pôr o bloco) esvazia sem derramar também o veículo de antes da L2 (a
+	 * revisão independente, 21/11/2026): a ficha sem plano passa ao loot VAZIO, e o derramar (o lootPlanejado) já não planeja nem solta.
+	 */
+	@Test
+	void oClearContentDoVeiculoDeAntesNaoDeixaDerramar() throws ReflectiveOperationException {
+		CompoundTag antes = fichaDoDisco();
+		antes.remove(LootDoVeiculo.ETIQUETA);
+		CarroBlockEntity be = fichaSemRegistro();
+		be.load(antes);
+		be.clearContent();
+		assertNotNull(be.loot(), "o vazio no lugar do sem plano");
+		assertTrue(be.loot().guardas().isEmpty(), "nenhum compartimento a derramar");
+		assertTrue(be.lootPlanejado(20261003L) == be.loot() && be.loot().guardas().isEmpty(), "o derramar não planeja de novo");
+		// e o veículo com o plano: a tabela sai, nada a sortear
+		CarroBlockEntity comPlano = fichaSemRegistro();
+		comPlano.load(fichaDoDisco());
+		comPlano.clearContent();
+		assertFalse(comPlano.loot().temTabela(), "o clearContent tira as tabelas");
+	}
 }

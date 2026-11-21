@@ -16,8 +16,9 @@ import net.minecraft.resources.ResourceLocation;
  * ela nasce (as 4 linhas do Estacionar) ou, no veículo de antes da L2, na primeira abertura: a mesma conta, a mesma resposta.
  * <p>
  * O QUE DECIDE: o tipo (a chance do compartimento, de 15 a 45%: a Q37) e o estado da ficha (a proposta da pesquisa-loot.md §5.6): o
- * compartimento atrás da tampa já aberta nasce vazio ("o aberto é o vazio"); uma porta aberta ou faltando tira 30 pontos de todos; o
- * destroço (sem as rodas; a ferrugem 4 e 5 do avião) fica com no máximo 7%. O LUGAR (a viatura na delegacia) não chega às 4 linhas do
+ * compartimento atrás da tampa já aberta nasce vazio ("o aberto é o vazio"); uma porta aberta ou faltando (a 0 ou a 1) tira 30 pontos
+ * de todos; o destroço (sem as rodas; a ferrugem 4 e 5 do avião) fica com no máximo 7%. ⛑ 21/11/2026 (a revisão independente da Alpha):
+ * a tampa aberta (a porta 2) só esvaziava o compartimento dela na lista, mas o código também tirava os 30 pontos dos outros; vale a lista. O LUGAR (a viatura na delegacia) não chega às 4 linhas do
  * Estacionar: a lista-l2.md, a seção 6.
  * <p>
  * A SEMENTE: a do mundo e a da posição do bloco da ficha, com os sais da faixa da L2 (0xA1FA_12NN, o SaisTest): nenhum sorteio da geração
@@ -72,7 +73,8 @@ public final class PlanoDoLoot {
 			return 0;
 		}
 		double p = k.chance();
-		if (c.portaAberta() >= 0 || c.portaFaltando() >= 0) {
+		// uma porta aberta ou faltando (a 0 ou a 1); a tampa (a 2) só esvazia o compartimento dela, acima
+		if (c.portaAberta() == 0 || c.portaAberta() == 1 || c.portaFaltando() >= 0) {
 			p = Math.max(p - VAZIO_DA_PORTA, p / 5);
 		}
 		if (destroco(c)) {

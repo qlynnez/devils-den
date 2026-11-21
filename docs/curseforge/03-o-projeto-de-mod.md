@@ -30,10 +30,10 @@ respondeu a Q15 em 20/11/2026, ~15:30: **"ElevenLabs com crédito"**. Desde ent�
 
 | | |
 |---|---|
-| o arquivo | `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66.040.058 bytes, montado em 20/11/2026) |
-| as digitais | sha256 `b98fbe95fcdb1d67080b678c2139c28039b20595557272a7ed2b58364f7c781b`; MD5 `1325e74174fff6ca8543bbc6ef69db44` (a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio) |
+| o arquivo | `C:\Users\pedro\.devilsden-build\curseforge\envio\devilsden-0.1.0+1.20.1.jar` (66.058.673 bytes, montado em 21/11/2026 do main `71ad5ffc`; o de 20/11/2026 ficou velho) |
+| as digitais | sha256 `9dc037a4ef3216c5238f39180df5307beb404def614bf50cdd385255d8f4da29`; MD5 `de7db9998c55af29f8e3656c37f078d9` (a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio) |
 | o que tem dentro | os 8 módulos em jar-in-jar (núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos); o dev nunca |
-| a versão | a do `mod_version` do build mais "+1.20.1": hoje 0.1.0; o plano pede o 0.2.0 (o integrador muda e o trem compila) |
+| a versão | a do `mod_version` do build mais "+1.20.1": 0.1.0 (a decisão do integrador, 20/11/2026: o dono envia o 0.1.0; a P1 sobe o 0.2.0) |
 | a prova | a trava do commit (cada jar é do main) e o servidor de fumaça de produção ([[01-o-pacote]]) |
 
 ## Os campos do formulário
@@ -145,7 +145,7 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 
 ## O que cada frase da descrição tem por trás (a conferência de 20/11/2026)
 
-Nenhuma frase promete o que o main `afc70385` não tem: a criatura, o "sem dormir", a contagem das noites e as conquistas
+Nenhuma frase promete o que o main `afc70385` não tem (conferido de novo no `71ad5ffc` em 21/11/2026, de onde sai o jar): a criatura, o "sem dormir", a contagem das noites e as conquistas
 (`mods/criaturas/src/main/resources/assets/devilsden_criaturas/lang/en_us.json`); o loot nos móveis e nos veículos e o fim dos baús
 (as frentes L0 a L3, os GameTests verdes do trem de 20/11); o clima (o `fabric.mod.json` da Atmosfera); nenhum mob do jogo e nada de
 Nether (os mixins da Terra); o som de cada material e o vento (as frentes S0 e S2, no main). O eco, o Sodium, o Iris e os shaders

@@ -1,5 +1,8 @@
 package com.devilsden.carros.loot;
 
+import java.text.Normalizer;
+import java.util.Locale;
+
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -16,6 +19,25 @@ public record Compartimento(String nome, String titulo, Zona zona, ResourceLocat
 	/** O compartimento que nenhum acessório abre (o do pacote 1). */
 	public Compartimento(String nome, String titulo, Zona zona, ResourceLocation tabela, int lugares, double chance, boolean tampa) {
 		this(nome, titulo, zona, tabela, lugares, chance, tampa, 0);
+	}
+
+	/** O prefixo das chaves de tradução dos títulos (o en_us.json e o pt_br.json do Carros). */
+	public static final String PREFIXO_DA_CHAVE = "devilsden_carros.compartimento.";
+
+	/**
+	 * A CHAVE DE TRADUÇÃO do título da tela (a revisão independente da Alpha, 21/11/2026: o título ia fixo em português): o prefixo e o
+	 * título sem acento, em minúsculas, com "_" no lugar do que não é letra nem número ("Porta-malas": porta_malas). Pelo título e não pelo
+	 * nome, porque o mesmo nome tem dois títulos ("entrega": o baú de entrega da moto e a caixa de entrega). O texto de cada língua fica no
+	 * en_us.json e no pt_br.json do Carros (o TitulosDosCompartimentosTest confere as duas).
+	 */
+	public String chave() {
+		return chaveDoTitulo(this.titulo);
+	}
+
+	/** A chave de tradução de um título (a conta do {@link #chave}). */
+	public static String chaveDoTitulo(String titulo) {
+		String semAcento = Normalizer.normalize(titulo, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+		return PREFIXO_DA_CHAVE + semAcento.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
 	}
 
 	/** O mesmo, aberto também pelos acessórios 'bits' (os do TipoDeCarro.bit). */

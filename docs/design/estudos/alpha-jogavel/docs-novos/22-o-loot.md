@@ -101,11 +101,20 @@ a rede de segurança" do `docs/arquitetura/14-a-decoracao.md`. Tudo é PROPOSTA 
   prédios, o `Mobiliar.industria`, o `InterioresDaBase.construir`, o `InterioresDoMetro.construir`) e na barricada da 3I. Os ids, só pela
   `TabelasDoLoot.doMovel` e a `TabelasDoLoot.COFRE_FECHADO`; o nível do prédio, pela `TabelasDoLoot.nivel(categoria)` (o tipo sem
   categoria, T1); a base T4; a indústria e o metrô T1; a barricada T0.
-- **O vazio do móvel inteiro** (a Q37): 0,20 + 0,15 × o estado do lugar (35% no inteiro, 20% no destruído); 15% nos saqueados (as cenas, a
-  vendinha, o paiol arrombado, a partida às pressas); 60% no paiol lacrado; 25% no metrô; 20% na barricada; o cofre fechado 80%; o aberto,
-  o tombado, o quebrado e a variante desenhada aberta ou arrombada, sempre vazios. No paiol, todo guardado é ARMA.
+- **O vazio do móvel inteiro** (a Q37), para tudo o que o `LootNosMoveis` grava (os prédios, a base, a indústria, o metrô e a barricada):
+  0,20 + 0,15 × o estado do lugar (35% no inteiro, 20% no destruído); 15% nos saqueados (as cenas, a vendinha, o paiol arrombado, a partida
+  às pressas); 60% no paiol lacrado; 25% no metrô; 20% na barricada; o cofre fechado 80%; o aberto, o tombado, o quebrado e a variante
+  desenhada aberta ou arrombada, sempre vazios. No paiol, todo guardado é ARMA.
 - **A troca:** os 14 de hoje que a `Construcao` grava viram o papel do móvel no mesmo nível (`TabelasDoLoot.nivel(ResourceLocation)`), com a
   mesma semente: as misturas dos 14 só ficam onde o móvel não tem ficha (nenhum, hoje).
+- ⚑ **A troca fica FORA da faixa da Q37** (a revisão independente da Alpha, 21/11/2026; os céticos confirmaram): o guardado que nasce no
+  lugar do baú do desenho fica com a chance da `Construcao`, **~85%** (só os 15% do `Construcao.SAQUEADO`, nas Ruínas, nascem sem tabela),
+  no prédio inteiro e no destruído, e também no cômodo saqueado: o `trocarTabela` só troca o id, e a linha da Q37
+  (`LootNosMoveis.CHANCE_NO_*`) não o alcança. São **~47% dos guardados com loot de uma metrópole** (462 de 989 na metrópole medida, raio
+  256). O prédio destruído tem menos só pela quantidade de baús (o `Arquiteto.guardar` mantém cada um com 0,45 + 0,55 × o estado), não por
+  móvel. Pôr a troca na faixa (o `planejar` com o lugar do prédio na troca; a `Construcao` não muda) levaria os guardados com loot da
+  metrópole de **989 para ~650 a 700** (os ~540 da troca passam de 85% para ~25 a 30%). Hoje o código fica como está: a pergunta é do dono
+  (o integrador a leva), porque mexe no equilíbrio antes das noites dele.
 - **A rede de segurança** (o fim do `Mobiliar` de cada chunk): o baú, o baú com armadilha e o barril que sobrarem viram o gaveteiro e o
   tambor, com a gravação inteira; o log diz onde e por quê.
 - **Os sais:** `0xA1FA_1101` a `0xA1FA_1105` (a faixa do pacote 1: `0xA1FA_1100` a `117F`; o pacote 2, `1180` a `11FF`).
@@ -132,8 +141,10 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   Carros): por compartimento, um id da `TabelasDoLoot` e a semente, na chave `LootTable` e na `LootTableSeed` da etiqueta `loot` da ficha
   (o censo conta a ficha "com tabela" por elas), ou o vazio. O veículo de antes da L2 planeja na primeira abertura, pela mesma conta.
 - **O vazio do compartimento é da L2** (a Q37): a chance de ter loot vai de 15 a 45% pelo tipo; a tampa já aberta na geração deixa o
-  compartimento dela vazio ("o aberto é o vazio"); uma porta aberta ou faltando tira 30 pontos (nunca abaixo de 1/5); o destroço sem as
-  rodas fica com no máximo 7%.
+  compartimento dela vazio ("o aberto é o vazio"), e só ele; uma porta aberta ou faltando (a 0 ou a 1) tira 30 pontos de todos (nunca
+  abaixo de 1/5); o destroço sem as rodas fica com no máximo 7%. ⛑ 21/11/2026 (a revisão independente da Alpha): o código tirava os 30
+  pontos também com a tampa aberta; agora segue a lista-l2.md. O título de cada tela vai traduzido: a chave
+  `devilsden_carros.compartimento.<o título sem acento>` no `en_us.json` e no `pt_br.json` do Carros (o inglês é PROPOSTA).
 - **A tabela por categoria (o pacote 1):**
 
   | categoria | por trás | pela frente e pelo lado |
@@ -205,7 +216,8 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
 - **O `LootNosMoveisTest`** (a amostra sem o jogo: 1.114 prédios de 24 tipos com a troca dos baús, 120 bases, 144 obras da indústria, o
   metrô de mentira): os 25 papel × nível com móvel com a tabela (os menores: o `cofre_fechado` 1, o `remedio_t3` 6, o `arma_t0` 6, o
   `comida_t2` 16); 12.474 guardados fechados e 6.120 vazios pelo desenho, nenhum vazio com tabela; a chance medida contra a conta: os
-  prédios 27,2% (29,5%), a base 27,0% (27,5%), a indústria 28,7% (29,6%); a troca, 1.424 de 1.681 baús com a tabela (84,7%); o cofre
+  prédios 27,2% (29,5%), a base 27,0% (27,5%), a indústria 28,7% (29,6%); a troca, 1.424 de 1.681 baús com a tabela (84,7%: fora da faixa
+  da Q37, acima); o cofre
   fechado, 79,9%; por casa, a média de 0,74 guardado com a tabela (o máximo 4; 76 de 160 casas sem nenhum); a comida esperada, ~15 pontos
   por prédio da amostra (a conta exata dos pesos, o `loot-alvos.json`).
 - **A rodada `alpha-l1p1`** (o mundo `teste_alpha_l1p1`, a semente 20261003, "criando o mundo" no log; o censo da L0 e o

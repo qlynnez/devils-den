@@ -1,7 +1,7 @@
 # A lista da S1: o eco e a reverberação (o Sound Physics Remastered, o preset, a medida, o RT60, o kit)
 
-atualizado: 20/11/2026
-cobre: a 1ª tarefa da frente S1 (o anel 2; o pedido 3 do dono): o mod no jogo de teste pela chave `-Pdevilsden.som` (o 1.5.1, o 1.4.10 de reserva, o Presence Footsteps só para o teste), o preset do Devils Den (os 4 arquivos, a linha por tag de cada um dos 15 materiais da S0), a medida do custo no FPS, a prova do eco pelo RT60 (dentro contra fora, com e sem o mod), o kit de escuta dos 3 presets (Q38), o teste do Presence Footsteps com a criatura (Q40), a ficha e o doc 23, cada linha com o onde, a medida e o critério
+atualizado: 21/11/2026
+cobre: a 1ª tarefa da frente S1 (o anel 2; o pedido 3 do dono): o mod no jogo de teste pela chave `-Pdevilsden.som` (o 1.5.1, o 1.4.10 de reserva, o Presence Footsteps só para o teste), o preset do Devils Den (os 3 arquivos no pack; o sound_rates fica com o padrão do mod; a linha por tag de cada um dos 15 materiais da S0), a medida do custo no FPS, a prova do eco pelo RT60 (dentro contra fora, com e sem o mod), o kit de escuta dos 3 presets (Q38), o teste do Presence Footsteps com a criatura (Q40), a ficha e o doc 23, cada linha com o onde, a medida e o critério
 
 > O que está aqui é **PROPOSTA do agente** (os números, os lugares, os critérios), salvo as palavras do dono ("dentro de um espaço fechado,
 > o barulho dos seus passos faz eco, e o barulho da criatura exibindo algum som também faz eco", `docs/design/03-alpha-jogavel.md:84-86`)
@@ -47,7 +47,7 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 | `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
 | `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
 | `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
-| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de areia e de cimento: absorve e abafa |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo, a sacola, a caixa de papelão e o fardo de reciclável (os 11 blocos da tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0); o fardo está em 4 tags e fica com a chapa (a 1ª em ordem alfabética) |
 | `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra (o valor do mod) |
 
 ## 3. A medida do custo (o FPS)

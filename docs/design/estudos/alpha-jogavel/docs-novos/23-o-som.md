@@ -1,6 +1,6 @@
 ---
 title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
@@ -915,7 +915,7 @@ do caminho e de onde ele parece vir.
   baixa: o build segue `--offline`. Sem a chave, nada muda. O jar falta, o Gradle para com "a S1: falta ... no cache".
 - O `rodada_em.sh` passa a chave ao Gradle (o B0): `bash rodada_em.sh <worktree> <BD> -Pdevilsden.som <roteiro>`.
 - **A config no jogo de teste** é a do `run/config/sound_physics_remastered/` da pasta de build (a `DEVILSDEN_BUILD`): o mod não lê o
-  `pack/`. Para medir com o preset, copie os 4 arquivos do `pack/config/yosbr/config/sound_physics_remastered/` para lá antes da rodada.
+  `pack/`. Para medir com o preset, copie os 3 arquivos do `pack/config/yosbr/config/sound_physics_remastered/` para lá antes da rodada.
 
 ### S1.3 O preset do Devils Den (`pack/config/yosbr/config/sound_physics_remastered/`)
 
@@ -951,7 +951,7 @@ móvel que muda de material com o estado) fica com a 1ª em ordem alfabética (o
 | `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
 | `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
 | `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
-| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de areia e de cimento absorve e abafa |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo, a sacola, a caixa de papelão e o fardo de reciclável (os 11 blocos da tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0); o fardo está em 4 tags e fica com a chapa (a 1ª em ordem alfabética) |
 | `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra |
 
 (As contagens de blocos somam 613 linhas de tag: os 46 blocos de mais de um material contam em cada.)
