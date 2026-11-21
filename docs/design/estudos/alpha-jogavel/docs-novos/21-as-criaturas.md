@@ -1092,6 +1092,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   (o que viu, o que ouviu, a região que o diretor apontou) e procura em volta; sem perceber por 6 a 12 s E a ≥ 20 a 32 blocos, ela o perde
   (a PROCURA). A caçada não para: só o atordoado, o amanhecer (o diretor) ou o sol. Rondando para o diretor (a ESPREITA), ela vê e vigia,
   mas só caça quem chega a 6 blocos; o barulho a manda procurar.
+- **Quem está na graça** (21/11/2026, com o conserto da graça da V5-p1): o jogador que uma criatura pegou nesta noite
+  (`DiretorDaNoite.emGraca`) não é escolhido como alvo novo (`Caca.acharQuemVe`) até o amanhecer: em grupo, a caçadora de outro jogador,
+  que volta em 10 a 30 s, não o caça de novo. O GameTest `naGracaNinguemOEscolheComoAlvo` (o lote `v4_graca`).
 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
