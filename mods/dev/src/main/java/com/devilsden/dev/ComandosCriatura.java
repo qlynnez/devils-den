@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import com.devilsden.atmosfera.TagsAtmosfera;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.genoma.Genoma;
@@ -22,21 +23,28 @@ import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
@@ -77,7 +85,12 @@ final class ComandosCriatura {
 						.then(Commands.argument("raio", IntegerArgumentType.integer(1, 100_000))
 								.executes(ComandosCriatura::contar)))
 				.then(Commands.literal("desligar").executes(ctx -> ligar(ctx, false)))
-				.then(Commands.literal("ligar").executes(ctx -> ligar(ctx, true)))));
+				.then(Commands.literal("ligar").executes(ctx -> ligar(ctx, true)))
+				// a prova do "nenhum mob do jogo" no canal do raio (a revisão da Alpha, 21/11/2026): ir aonde chove e a trovoada acelerada
+				.then(Commands.literal("chuva").executes(ComandosCriatura::chuva))
+				.then(Commands.literal("trovoada")
+						.then(Commands.argument("vezes", IntegerArgumentType.integer(1, 1_000_000))
+								.executes(ComandosCriatura::trovoada)))));
 	}
 
 	static List<String> nomesDasFases() {
@@ -215,6 +228,91 @@ final class ComandosCriatura {
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return vivas;
+	}
+
+	/** Os biomas onde chove no mundo Devils Den (a tag chuva_acida da Atmosfera: a Floresta Morta e o Leito Seco). */
+	static boolean chove(Holder<Biome> bioma) {
+		return bioma.is(TagsAtmosfera.CHUVA_ACIDA);
+	}
+
+	/**
+	 * {@code /dd criatura chuva}: leva quem chama ao chão a céu aberto do bioma com chuva mais perto (a Floresta Morta ou o Leito Seco), onde
+	 * o raio natural cai (o {@code isRainingAt} do {@code ServerLevel.tickChunk} pede a chuva no ponto).
+	 */
+	static int chuva(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		Pair<BlockPos, Holder<Biome>> achado = level.findClosestBiome3d(ComandosCriatura::chove, jogador.blockPosition(), 6400, 32, 64);
+		if (achado == null) {
+			ctx.getSource().sendFailure(Component.literal("[dd] criatura chuva: nenhum bioma com chuva a 6.400 blocos"));
+			return 0;
+		}
+		BlockPos p = achado.getFirst();
+		// o chão a céu aberto (o chunk é carregado agora, no fio principal: é um comando de teste)
+		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getX(), p.getZ());
+		jogador.teleportTo(level, p.getX() + 0.5, y, p.getZ() + 0.5, jogador.getYRot(), 0.0F);
+		String texto = String.format(Locale.ROOT, "[dd] criatura chuva: %s em (%d, %d, %d)",
+				achado.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?"), p.getX(), y, p.getZ());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * {@code /dd criatura trovoada VEZES}: a TROVOADA ACELERADA, a prova de que o raio natural não põe mob do jogo no mundo Devils Den (a
+	 * revisão da Alpha, 21/11/2026). Com a chuva e a trovoada ligadas, roda o {@code ServerLevel.tickChunk} de cada chunk que tica a até 6
+	 * chunks de quem chama, VEZES vezes, sem os tiques aleatórios dos blocos (o {@code randomTickSpeed} 0): o raio sai 1 vez em 100.000 por
+	 * chunk ({@code ServerLevel.java:444}) e, no jogo, a armadilha do cavalo-esqueleto em 1,5% a 4% deles ({@code :448-458}). Conta os raios e
+	 * os cavalos-esqueleto novos. Sem o {@code SemArmadilhaDoRaioMixin} da Terra, os cavalos aparecem; com ele, 0. A chuva e a trovoada
+	 * sobem aos poucos no jogo: o {@code /weather thunder} vem uns 300 tiques antes.
+	 */
+	static int trovoada(CommandContext<CommandSourceStack> ctx) {
+		CommandSourceStack fonte = ctx.getSource();
+		ServerLevel level = fonte.getLevel();
+		int vezes = IntegerArgumentType.getInteger(ctx, "vezes");
+		ChunkPos centro = new ChunkPos(BlockPos.containing(fonte.getPosition()));
+		List<LevelChunk> chunks = new ArrayList<>();
+		int comChuva = 0;
+		for (int dx = -6; dx <= 6; dx++) {
+			for (int dz = -6; dz <= 6; dz++) {
+				ChunkPos c = new ChunkPos(centro.x + dx, centro.z + dz);
+				LevelChunk chunk = level.getChunkSource().getChunkNow(c.x, c.z);
+				if (chunk != null && level.isPositionEntityTicking(c.getMiddleBlockPosition(64))) {
+					chunks.add(chunk);
+					if (chove(level.getBiome(c.getMiddleBlockPosition(64)))) {
+						comChuva++;
+					}
+				}
+			}
+		}
+		int raiosAntes = contar(level, EntityType.LIGHTNING_BOLT);
+		int cavalosAntes = contar(level, EntityType.SKELETON_HORSE);
+		long inicio = System.nanoTime();
+		for (int v = 0; v < vezes; v++) {
+			for (LevelChunk chunk : chunks) {
+				level.tickChunk(chunk, 0);
+			}
+		}
+		long ms = (System.nanoTime() - inicio) / 1_000_000L;
+		int raios = contar(level, EntityType.LIGHTNING_BOLT) - raiosAntes;
+		int cavalos = contar(level, EntityType.SKELETON_HORSE) - cavalosAntes;
+		String texto = String.format(Locale.ROOT, "[dd] criatura trovoada %d: %d chunks (%d com chuva), chovendo=%b, trovoada=%b, %d raios, "
+				+ "%d cavalos-esqueleto novos (armadilhas), doMobSpawning=%b, dificuldade %s, em %d ms: %s", vezes, chunks.size(), comChuva,
+				level.isRaining(), level.isThundering(), raios, cavalos, level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING),
+				level.getDifficulty().getKey(), ms, cavalos == 0 ? "nenhum mob do jogo" : "MOB DO JOGO NO MUNDO");
+		DevilsDenDev.LOGGER.info(texto);
+		fonte.sendSuccess(() -> Component.literal(texto), false);
+		return cavalos;
+	}
+
+	static int contar(ServerLevel level, EntityType<?> tipo) {
+		int n = 0;
+		for (Entity e : level.getAllEntities()) {
+			if (e.getType() == tipo && !e.isRemoved()) {
+				n++;
+			}
+		}
+		return n;
 	}
 
 	static int ligar(CommandContext<CommandSourceStack> ctx, boolean ligada) {

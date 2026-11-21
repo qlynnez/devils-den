@@ -902,7 +902,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (25 testes desde 21/11/2026: 22 com criatura, cada um num lote próprio; 3 sem criatura num lote só deles) | dev-gt-v4-abrigo |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (29 testes desde 21/11/2026: 25 com criatura, cada um num lote próprio; 4 sem criatura num lote só deles) | dev-gt-v4-abrigo |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt` | — |
 
@@ -973,9 +973,14 @@ depois da 1ª rachadura (ou batida) daquele plano, a reação do jogador. A rach
 **A luz parada não para o roer:** a que já estava lá quando ela começou não conta, perto ou longe da brecha; a casa 5 × 5 com as 4 tochas
 do kit se rói pela coluna ao lado da que segura cada tocha. Até 21/11/2026 qualquer luz no cubo a fazia largar, e as tochas de parede de
 dentro protegiam a casa para sempre: a opção (b) da Q12, que o dono não escolheu ("sem zona segura eterna" é a (a)). **O pilar:** roída a
-célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo; se um bloco que sai ou muda
-ao afundar segura uma luz (a tocha de parede no lado do topo), ela troca de parede antes de a base sair: o pilar com a luz presa no topo
-fica de pé enquanto a luz estiver lá.
+célula da coluna posta debaixo do alvo, a coluna afunda um bloco (as marcas descem junto) e ela rói de novo. A luz presa na coluna DESCE
+junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma face, uma altura abaixo, e a luz em pé fica em cima do bloco
+novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. A luz presa na BASE
+também não o deixa de pé (a 2ª decisão, 21/11/2026): no pilar que afunda (`RoerOAbrigo.doPilar`: a célula debaixo de onde ela acha que ele
+está, com a coluna posta em cima), a base que segura a luz se rói, inclusive no planejador, e a luz fica no mesmo lugar, presa no bloco que
+desce para a altura da base; sem apoio ali, desce junto. Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
+de bloco descem com a luz (a fogueira acesa no topo desce acesa, com a mesma lenha). O pilar com a luz não fica de pé (sem zona segura
+eterna), e ela não apaga nada.
 
 ### 4.6 As trapaças e a saída de emergência
 
@@ -985,7 +990,8 @@ fica de pé enquanto a luz estiver lá.
 - **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
 - **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
   fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (4.5), fora da
-  vista dele, de preferência no escuro. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
+  TELA dele (o cone de 80° do `LugarDeNascer.naTela`, o mesmo da V5 e da V4-p1, desde 21/11/2026; os 60° da `Visao.viu` caíam dentro da
+  tela com o FOV de 90 a 110 ou numa 21:9), de preferência no escuro. As flechas do alto preferem o lugar fora da tela pelo mesmo cone. Os tiques presa ficam no `EstadoDoAbrigo` (a V5 mede nos interiores densos).
 - **A queda, o sufocar e o cacto:** imune (a V0). **A emboscada no teto:** a parte 2 (declarada).
 
 O enterrar é o `enterrarEVoltar(tiques, destino)` da entidade (o pacote 1: o ENTERRANDO, a SUMIDA invisível e invulnerável, e o
@@ -1077,10 +1083,13 @@ conserto de cada um, no ramo `alpha-aa-v4p2`, com o teste que falha sem ele (o c
 |---|---|---|
 | a tocha de parede por dentro protegia a casa para sempre (gravidade alta) | a luz na brecha só em três casos e a luz parada não conta; a célula que segura a luz não se rói (4.5) | GameTest `aCasaComAsTochasDoKitSeRoi` (a casa 5 × 5 com as 4 tochas do kit, N2) |
 | na PROCURA o abrigo sabia onde ele estava (média) | o abrigo, o cavar e a saída sobre o `ondeEle` (4.5) | GameTest `naProcuraElaNaoSabeOndeEleEsta` (a caixa a 25 blocos, a pista a 20 do outro lado, 600 tiques) |
-| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa num bloco que sai ou muda ao afundar está na brecha (4.5) | GameTest `oPilarComTochaNoTopoNaoAfunda` |
+| o pilar derrubava a tocha presa no lado do topo (baixa) | a luz presa na coluna DESCE junto ao afundar; sem lugar novo, fica no lugar de antes, sem cair (4.5; a decisão do integrador, no ramo `alpha-aa-v4p2b`: no 1º conserto, o `449c80e6`, ela trocava de parede e o pilar ficava de pé, a zona segura que a Q12 (a) proíbe) | GameTests `oPilarComTochaNoTopoAfundaComALuz` (a coluna afunda e a tocha desce acesa) e `oPilarComTochaSemLugarNovoAfundaEATochaFica` |
+| a luz presa na BASE mantinha o pilar de pé (a 2ª decisão do integrador, no ramo `alpha-aa-v4p2c`) | no pilar que afunda (`doPilar`), a base que segura a luz se rói, também no planejador; a luz fica no mesmo lugar, presa no bloco que desce (sem apoio, desce junto) | GameTest `oPilarComTochaNaBaseAfunda` |
+| a fogueira em cima do topo descia com os dados, sem teste (a cobertura) | — | GameTest `oPilarComAFogueiraNoTopoAfundaComALenha` (a coluna de 8 afunda; a fogueira desce acesa, com a mesma lenha) |
 | as fontes de calor se refaziam ~1 vez por tique na caça (baixa) | um centro do alvo em todas as chamadas (`NavegacaoDaCriatura.centroDoAlvo`) | GameTest `asFontesSeRefazemACada10Tiques` (≤ 36 varreduras em 300 tiques, e o `[medida]`) |
 | duas asserções do GameTest não podiam falhar (baixa) | a bandeira do chunk limpa antes de cada mudança de marca sem mudança de bloco; a meta de 200 nós no corredor | `oAnexoGravaOPostoEApagaOQuebrado` e `oCorredorComFogueira` |
 | o vidro da decoração (o VIDRO da S0) não contava como vidro (baixa) | o `TempoDeRoer.vidro` aceita o VIDRO da S0 | GameTest `oVidroDaDecoracaoEVidro` |
+| o "fora da vista" da saída de emergência pelos 60° da `Visao` (o pedido do integrador, no ramo `alpha-aa-v4p2b`) | o `LugaresDeSair.visto` pelo cone de 80° do `LugarDeNascer.naTela` (o fora da TELA, o mesmo da V5 e da V4-p1) | GameTest `oForaDaVistaDaSaidaEOForaDaTela` (a ~70° do olhar conta como visto; a ~84°, não) |
 | as mensagens da fogueira sem a chave nas duas línguas (baixa) | o `Component.translatable` e as chaves no `en_us.json` e no `pt_br.json` | JUnit `LinguasDasCriaturasTest` (o módulo inteiro: o pedido do integrador, da proposta da V4-p1; antes do conserto, só as duas da fogueira faltavam) |
 
 O que muda fora daqui: na PROCURA, a caixa (o ENCAIXOTADO da calibração da V5-p2) só cai quando ela o percebe (a vista, o faro, o som) ou

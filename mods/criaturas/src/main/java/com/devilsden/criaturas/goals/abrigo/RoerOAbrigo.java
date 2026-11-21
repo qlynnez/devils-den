@@ -1,6 +1,7 @@
 package com.devilsden.criaturas.goals.abrigo;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -13,6 +14,8 @@ import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -47,8 +51,10 @@ import net.minecraft.world.phys.Vec3;
  * a outra parede. A luz PARADA (a que já estava lá: a tocha de dentro, as do kit) não para o roer; só a célula que a segura não se rói
  * ({@link TempoDeRoer#seguraLuz});</li>
  * <li><b>o pilar</b>: roída a base da coluna posta em que o alvo está, a coluna afunda um bloco (as marcas descem junto), e ela rói a base de
- * novo; se um bloco que sai ou muda ao afundar segura uma luz (a tocha de parede no lado do topo), a luz está na brecha: ela troca de
- * parede antes de a base sair (ela nunca apaga nada).</li>
+ * novo. A luz presa na coluna DESCE junto (a decisão do integrador, 21/11/2026: sem zona segura eterna, e ela nunca apaga nada): a tocha
+ * de parede fica na mesma face, uma altura abaixo, e a luz em pé fica em cima do bloco novo do topo; sem lugar novo, ela fica no lugar de
+ * antes, sem cair como item ({@link #afundarColuna}). A luz presa na BASE não impede o roer ({@link #doPilar}): ela fica no mesmo lugar,
+ * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
  * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante).
  */
@@ -126,7 +132,8 @@ public class RoerOAbrigo extends Goal {
 		this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
 		DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] plano: ficar em %s, %d células (a 1ª %s %s), chega %b; a criatura %x",
 				this.plano.ondeFicar().toShortString(), this.plano.celulas().size(), this.plano.celulas().get(0).toShortString(),
-				TempoDeRoer.tipo((ServerLevel) this.c.level(), this.plano.celulas().get(0), this.c.level().getBlockState(this.plano.celulas().get(0))),
+				TempoDeRoer.tipo((ServerLevel) this.c.level(), this.plano.celulas().get(0), this.c.level().getBlockState(this.plano.celulas().get(0)),
+						doPilar((ServerLevel) this.c.level(), this.plano.celulas().get(0), ponto)),
 				this.plano.chega(), this.c.getSemente()));
 		return true;
 	}
@@ -181,20 +188,20 @@ public class RoerOAbrigo extends Goal {
 			this.plano = null;
 			return;
 		}
-		if (this.celula == null && !this.proximaCelula(level)) {
+		if (this.celula == null && !this.proximaCelula(level, ponto)) {
 			this.acabouOPlano(level, ponto);
 			return;
 		}
 		BlockPos cel = this.celula;
 		boolean aoLado = this.perto(cel);
-		if (aoLado && this.luzNaBrecha(level, cel, alvo, ponto)) {
+		if (aoLado && this.luzNaBrecha(level, cel, alvo)) {
 			// antes do tipo: a tocha que o jogador prendeu na célula rachada a faz largar (e não só passar à célula seguinte)
 			this.c.getNavigation().stop();
 			this.trocarDeParede(level, cel, EVITAR_PELA_LUZ);
 			return;
 		}
 		BlockState s = level.getBlockState(cel);
-		TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s);
+		TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s, doPilar(level, cel, ponto));
 		if (tipo == null) {
 			// a célula saiu (aberta, quebrada pelo jogador) ou mudou: a próxima
 			this.limparRachadura();
@@ -243,11 +250,11 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/** A próxima célula do plano que ela ainda pode abrir (o tempo dela sorteado). */
-	private boolean proximaCelula(ServerLevel level) {
+	private boolean proximaCelula(ServerLevel level, Vec3 ponto) {
 		while (this.plano != null && this.indice < this.plano.celulas().size()) {
 			BlockPos cel = this.plano.celulas().get(this.indice);
 			BlockState s = level.getBlockState(cel);
-			TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s);
+			TempoDeRoer.Tipo tipo = TempoDeRoer.tipo(level, cel, s, doPilar(level, cel, ponto));
 			if (tipo != null) {
 				float dureza = s.getDestroySpeed(level, cel);
 				this.celula = cel;
@@ -350,6 +357,9 @@ public class RoerOAbrigo extends Goal {
 		}
 		this.limparRachadura();
 		level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, cel, Block.getId(s));
+		// o pilar: a luz presa na base sai antes, sem soltar item, e volta presa no bloco que desce para o lugar da base (o afundarColuna)
+		boolean pilar = doPilar(level, cel, ponto);
+		List<LuzPresa> daBase = pilar ? tirarSemSoltar(level, luzesPresas(level, List.of(cel))) : List.of();
 		level.removeBlock(cel, false);
 		MarcaDoPosto.desmarcar(level, cel);
 		if (tipo == TempoDeRoer.Tipo.VIDRO) {
@@ -362,7 +372,7 @@ public class RoerOAbrigo extends Goal {
 			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.BRECHA, cel, this.progresso);
 		}
 		this.celula = null;
-		if (alvoNaColuna(cel, ponto) && afundarColuna(level, cel)) {
+		if (pilar && afundarColuna(level, cel, daBase)) {
 			// o pilar: a coluna desceu um bloco; a base de novo (o mundo em volta mudou por ela: as luzes de agora são as paradas)
 			AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.COLUNA_AFUNDOU, cel, 0);
 			this.indice = 0;
@@ -370,6 +380,20 @@ public class RoerOAbrigo extends Goal {
 		} else {
 			this.indice++;
 		}
+	}
+
+	/**
+	 * A célula é do PILAR QUE AFUNDA (a decisão do integrador, 21/11/2026): está na coluna debaixo de onde ela acha que ele está (a ≥ 1,9
+	 * bloco abaixo) e tem bloco posto em cima, sem entidade de bloco (a coluna desce para o lugar dela). Nela, a luz presa não impede o roer
+	 * ({@code TempoDeRoer.tipo(..., true)}): a luz fica presa no bloco que desce. O planejador da brecha também a enxerga assim.
+	 */
+	static boolean doPilar(ServerLevel level, BlockPos cel, Vec3 ponto) {
+		if (!alvoNaColuna(cel, ponto)) {
+			return false;
+		}
+		BlockPos acima = cel.above();
+		BlockState s = level.getBlockState(acima);
+		return !s.isAir() && !s.hasBlockEntity() && MarcaDoPosto.posto(level, acima, s);
 	}
 
 	/** Onde ela acha que ele está fica em cima da coluna desta célula (o pilar)? */
@@ -392,44 +416,117 @@ public class RoerOAbrigo extends Goal {
 		return coluna;
 	}
 
-	/**
-	 * O pilar: a coluna posta acima da base roída desce um bloco (as marcas descem junto: ela rói a base de novo). Devolve se algo desceu.
-	 */
-	static boolean afundarColuna(ServerLevel level, BlockPos base) {
-		List<BlockPos> coluna = coluna(level, base);
-		if (coluna.isEmpty()) {
-			return false;
-		}
-		for (BlockPos de : coluna) {
-			BlockState s = level.getBlockState(de);
-			level.setBlock(de.below(), s, Block.UPDATE_ALL);
-			MarcaDoPosto.marcar(level, de.below(), s.getBlock());
-		}
-		BlockPos topo = coluna.get(coluna.size() - 1);
-		level.removeBlock(topo, false);
-		MarcaDoPosto.desmarcar(level, topo);
-		return true;
+	/** Os bits do setBlock que não mexem nos vizinhos: só o cliente fica sabendo (sem a forma dos vizinhos e sem soltar item). */
+	static final int SEM_VIZINHOS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+
+	/** Uma luz de fora da coluna presa num bloco dela: o lugar, o estado, os dados da entidade de bloco (a fogueira e a lenha) e a marca. */
+	record LuzPresa(BlockPos onde, BlockState estado, @Nullable CompoundTag dados, boolean posta) {
 	}
 
 	/**
-	 * O pilar com a luz presa (a revisão independente, 21/11/2026; a V4B-05): algum bloco da coluna que, ao afundar, sai (o topo) ou troca
-	 * de bloco segura uma luz de fora da coluna (a tocha de parede no lado do topo)? A luz que está NA coluna (a tocha em pé em cima do topo,
-	 * posta) desce junto e não conta.
+	 * O pilar: a coluna posta acima da base roída desce um bloco (as marcas descem junto: ela rói a base de novo). Devolve se algo desceu.
+	 * <p>
+	 * A LUZ DESCE JUNTO (a decisão do integrador, 21/11/2026, depois da revisão independente: o pilar com a luz no topo não pode ficar de pé,
+	 * a Q12 (a), "sem zona segura eterna"; e apagar a luz também não, "ela nunca apaga nada"). A luz presa num bloco da coluna
+	 * ({@link TempoDeRoer#presa}: a tocha de parede no lado, a luz em pé em cima do topo) sai antes, sem soltar item e sem avisar os
+	 * vizinhos; a coluna desce; e a luz volta uma altura abaixo, de baixo para cima: a tocha de parede na mesma face do mesmo bloco, a luz em
+	 * pé em cima do bloco novo do topo, com a marca e os dados da entidade de bloco. Se o lugar novo não a aceita (ocupado, ou sem apoio), ela
+	 * volta ao lugar de antes sem avisar os vizinhos: sem o apoio, não cai como item. O jogador desce com a coluna (a física dele).
 	 */
-	static boolean colunaSeguraLuz(ServerLevel level, BlockPos base) {
+	static boolean afundarColuna(ServerLevel level, BlockPos base) {
+		return afundarColuna(level, base, List.of());
+	}
+
+	/**
+	 * O mesmo, com as luzes que estavam presas na BASE roída ({@code daBase}, já tiradas sem soltar item antes de a base sair): elas voltam
+	 * primeiro, no MESMO lugar, presas no bloco que desceu para a altura da base, na mesma face; sem apoio ali, uma altura abaixo, como as do
+	 * topo; sem lugar nenhum, no lugar de antes sem avisar os vizinhos (não caem como item). Devolve se algo desceu.
+	 */
+	static boolean afundarColuna(ServerLevel level, BlockPos base, List<LuzPresa> daBase) {
 		List<BlockPos> coluna = coluna(level, base);
-		if (coluna.isEmpty()) {
-			return false;
+		List<LuzPresa> luzes = coluna.isEmpty() ? List.of() : tirarSemSoltar(level, luzesPresas(level, coluna));
+		if (!coluna.isEmpty()) {
+			for (BlockPos de : coluna) {
+				BlockState s = level.getBlockState(de);
+				level.setBlock(de.below(), s, Block.UPDATE_ALL);
+				MarcaDoPosto.marcar(level, de.below(), s.getBlock());
+			}
+			BlockPos topo = coluna.get(coluna.size() - 1);
+			level.removeBlock(topo, false);
+			MarcaDoPosto.desmarcar(level, topo);
 		}
-		Set<BlockPos> naColuna = new HashSet<>(coluna);
-		for (int i = 0; i < coluna.size(); i++) {
-			Block agora = level.getBlockState(coluna.get(i)).getBlock();
-			Block depois = i + 1 < coluna.size() ? level.getBlockState(coluna.get(i + 1)).getBlock() : Blocks.AIR;
-			if (agora != depois && TempoDeRoer.seguraLuz(level, coluna.get(i), naColuna::contains)) {
-				return true;
+		for (LuzPresa l : daBase) {
+			porDeVolta(level, l, l.onde(), l.onde().below());
+		}
+		for (LuzPresa l : luzes) {
+			porDeVolta(level, l, l.onde().below());
+		}
+		return !coluna.isEmpty();
+	}
+
+	/** Tira as luzes sem soltar item e sem avisar os vizinhos (sem a entidade de bloco antes: a fogueira não solta o que cozinha). */
+	static List<LuzPresa> tirarSemSoltar(ServerLevel level, List<LuzPresa> luzes) {
+		for (LuzPresa l : luzes) {
+			if (l.dados() != null) {
+				level.removeBlockEntity(l.onde());
+			}
+			level.setBlock(l.onde(), Blocks.AIR.defaultBlockState(), SEM_VIZINHOS);
+		}
+		return luzes;
+	}
+
+	/**
+	 * Põe a luz de volta no 1º lugar livre (o ar) onde ela se segura, na ordem dada, com a marca e os dados da entidade de bloco; sem lugar,
+	 * no lugar de antes, sem avisar os vizinhos (sem o apoio, ela não cai como item).
+	 */
+	static void porDeVolta(ServerLevel level, LuzPresa l, BlockPos... lugares) {
+		BlockPos onde = null;
+		for (BlockPos t : lugares) {
+			if (level.getBlockState(t).isAir() && l.estado().canSurvive(level, t)) {
+				onde = t;
+				break;
 			}
 		}
-		return false;
+		boolean apoiada = onde != null;
+		if (onde == null) {
+			onde = l.onde();
+		}
+		level.setBlock(onde, l.estado(), apoiada ? Block.UPDATE_ALL : SEM_VIZINHOS);
+		BlockEntity be = l.dados() == null ? null : level.getBlockEntity(onde);
+		if (be != null) {
+			be.load(l.dados());
+			be.setChanged();
+		}
+		if (l.posta() && !onde.equals(l.onde())) {
+			MarcaDoPosto.desmarcar(level, l.onde());
+			MarcaDoPosto.marcar(level, onde, l.estado().getBlock());
+		}
+	}
+
+	/**
+	 * As luzes de fora dos blocos dados presas neles (a coluna; ou a base sozinha), de baixo para cima (a de cima vai para o lugar que a de
+	 * baixo deixou).
+	 */
+	static List<LuzPresa> luzesPresas(ServerLevel level, List<BlockPos> coluna) {
+		Set<BlockPos> naColuna = new HashSet<>(coluna);
+		Set<BlockPos> vistas = new HashSet<>();
+		List<LuzPresa> luzes = new ArrayList<>();
+		for (BlockPos p : coluna) {
+			for (Direction d : Direction.values()) {
+				BlockPos v = p.relative(d);
+				if (naColuna.contains(v) || vistas.contains(v)) {
+					continue;
+				}
+				BlockState s = level.getBlockState(v);
+				if ((s.getLightEmission() > 0 || s.is(BlockTags.FIRE)) && TempoDeRoer.presa(level, v, s, d.getOpposite())) {
+					vistas.add(v);
+					BlockEntity be = level.getBlockEntity(v);
+					luzes.add(new LuzPresa(v.immutable(), s, be == null ? null : be.saveWithoutMetadata(), MarcaDoPosto.posto(level, v, s)));
+				}
+			}
+		}
+		luzes.sort(Comparator.comparingInt(l -> l.onde().getY()));
+		return luzes;
 	}
 
 	/** Larga a parede: a rachadura some, o lugar fica evitado, e o próximo plano vai a outra. */
@@ -445,10 +542,10 @@ public class RoerOAbrigo extends Goal {
 	/**
 	 * A LUZ NA BRECHA (reescrita na revisão independente, 21/11/2026; o pedido V4: "a luz na mão ou o fogo NA BRECHA"; "a luz parada não para o
 	 * roer"): o fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; a luz que apareceu no cubo depois que ela começou (a reação do
-	 * jogador; a que já estava lá é a luz parada); o alvo a ≤ 3 blocos dela com luz na mão; e o pilar cuja coluna, ao afundar, tiraria o
-	 * apoio de uma luz presa ({@link #colunaSeguraLuz}).
+	 * jogador; a que já estava lá é a luz parada); o alvo a ≤ 3 blocos dela com luz na mão. O pilar com a luz presa não é caso de troca: a luz
+	 * desce com a coluna ({@link #afundarColuna}, a decisão do integrador de 21/11/2026).
 	 */
-	boolean luzNaBrecha(ServerLevel level, BlockPos cel, LivingEntity alvo, Vec3 ponto) {
+	boolean luzNaBrecha(ServerLevel level, BlockPos cel, LivingEntity alvo) {
 		for (BlockPos p : BlockPos.betweenClosed(cel.offset(-1, -1, -1), cel.offset(1, 1, 1))) {
 			if (p.equals(cel)) {
 				continue;
@@ -461,10 +558,7 @@ public class RoerOAbrigo extends Goal {
 				return true;
 			}
 		}
-		if (luzNaMao(alvo) && alvo.getEyePosition().distanceToSqr(Vec3.atCenterOf(cel)) <= PERTO_DA_BRECHA * PERTO_DA_BRECHA) {
-			return true;
-		}
-		return alvoNaColuna(cel, ponto) && colunaSeguraLuz(level, cel);
+		return luzNaMao(alvo) && alvo.getEyePosition().distanceToSqr(Vec3.atCenterOf(cel)) <= PERTO_DA_BRECHA * PERTO_DA_BRECHA;
 	}
 
 	/** As luzes no cubo 3 × 3 × 3 de cada célula do plano (a foto do começo: a luz parada). */
