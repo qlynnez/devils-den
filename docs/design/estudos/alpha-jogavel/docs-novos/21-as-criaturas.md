@@ -1084,14 +1084,20 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
 - **A investida** (a CACA): segue o jogador na velocidade da caça (5,0 a 5,8 blocos/s pela velocidade do genoma, −30 a −50% na luz de bloco
-  ≥ 8 nos pés dela); de 3 a 7 blocos, com a linha livre e fora do facho, o AVISO (12 a 20 tiques, parada, de frente, o evento 102) e o BOTE
-  (7,0 a 7,5 blocos/s em linha reta por 20 a 30 tiques, o evento 100); encostada, o golpe a cada 20 a 30 tiques.
+  ≥ 8 nos pés dela); de 3 a 7 blocos, com a linha do golpe e fora do facho, o AVISO (12 a 20 tiques, parada, de frente, o evento 102) e o
+  BOTE (7,0 a 7,5 blocos/s em linha reta por 20 a 30 tiques, o evento 100); encostada, o golpe a cada 20 a 30 tiques.
 - **O facho:** a luz na mão afasta só no cone de ±35° do olhar e a ≤ 8 blocos: ela recua (20 a 40 tiques, a marca RECUANDO, o evento 104;
   3 a 5 s até poder recuar de novo) e flanqueia: vai direto ao ponto a ~115° do olhar dele, a 4 a 6 blocos, pelo lado em que já está (o
   caminho fica fora do cone); nas costas (≥ 100°), o aviso e o bote. Quem a encara com a luz a ≤ 12 blocos é flanqueado sem ela entrar no
   facho.
-- **A presença:** 20 a 40 s (pela semente) à vista dele a menos de 12 blocos, sem recuar, viram o aviso e o bote mesmo no facho. Não há
-  "recolher" por presença.
+- **A presença:** 20 a 40 s (pela semente) à vista dele a menos de 12 blocos, sem recuar, viram o aviso e o bote mesmo no facho (nunca com
+  a fogueira acesa, abaixo). Não há "recolher" por presença.
+- **A fogueira acesa segura o bote** (21/11/2026, a revisão independente; o achado grave: o raio só existia no caminho, e o bote, pelo
+  controle do corpo, entrava nele e golpeava quem estava ao lado da fogueira): com o alvo no raio de uma fogueira acesa (de 4 a 6 blocos,
+  o mesmo do caminho, `CustosDoCaminho.raioDaFogueira`; o `FontesDeCalor` da V-n, só lido) ou com a reta dela até ele passando pelo raio,
+  nada de aviso nem de bote, nem o do flanco, nem com a presença estourada: ela espera na borda (o caminho fecha os nós do raio; o destino
+  da aranha se apaga, para a que escala não seguir reto para dentro). O bote para no tique em que o próximo passo entraria no raio; o
+  flanco escolhe pontos fora dele; de dentro do raio, nenhum golpe (`Caca.fogueiraSegura`, `noRaioDaFogueira`, `foraDoRaio`).
 - **A busca** (a PROCURA): vai à pista e procura em volta, em pontos a 4 a 10 blocos, de 3 a 6 s cada, na velocidade de 3,5 a 4,0.
 - **Rondar** (a ESPREITA): pontos a até 16 blocos, fora da vista de todo jogador, o escuro primeiro, as poses de espera de 3 a 8 s (a pose
   é da V3), a 2,5 a 3,0 blocos/s.
@@ -1119,7 +1125,13 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 ### 5.5 O golpe, o escudo, a armadura e a escalada
 
 - **O golpe:** de 3 a 6 por criatura (pela semente; um modificador sobre o dano 4 da V0, que fica a base), 1 a cada 20 a 30 tiques, o alcance
-  2,2 blocos; a armadura conta (o tipo de dano da V0).
+  2,2 blocos de centro a centro; a armadura conta (o tipo de dano da V0).
+- **A linha do golpe** (21/11/2026, a revisão independente: o golpe atravessava a parede de 1 bloco, com os dois colados, os pés a 2,0
+  blocos, e o faro dava o "ver"): o golpe, o aviso e o bote pedem a linha de COLISÃO do olho dela ao olho ou ao meio do corpo dele
+  (`Percepcao.linhaDoGolpe`; a parede, a porta fechada, o vidro e o painel a cortam: o vidro e o painel têm a forma VISUAL vazia). O "ver"
+  segue pela VISUAL e pelo faro: ela o vê pela janela e o sente através da parede, mas não golpeia através delas. Colada na parede sem a
+  linha, ela segue o caminho (dá a volta pela passagem) em vez de parar ali; esperando (na parede sem passagem, ou na borda da fogueira),
+  o caminho se refaz a cada 10 tiques.
 - **A armadura gasta × 3** (Q25, `GASTO_DA_ARMADURA`): o que o golpe do jogo gastou de cada peça, mais 2 vezes isso (o encantamento da
   durabilidade vale).
 - **O escudo:** no bote, o `canDisableShield` é verdadeiro: o golpe que bate no escudo erguido o desarma (o `Player.disableShield(true)`, 100
@@ -1168,6 +1180,7 @@ silenciosa (`silenciosa()`) é para a V6.
 | os GameTests no 3º expresso (`expresso-3-trem`, `ca45dc0a`, 20/11/2026 06:17) | 8 de 10 verdes (o acumulado, o grande, o fogo, o sem efeito, o facho e o flanco, o escudo, a velocidade, a escuta); os 10 da V0 verdes com a caça. As 2 falhas eram do TESTE, consertadas sem afrouxar: (1) a armadura vestida no jogador de teste não protegia, porque o jogo só aplica os atributos dela no tique do ser vivo (o `detectEquipmentUpdates`) e ele não tica: agora o teste aplica os atributos ao vestir e confere os 15 de armadura; (2) na sala recém-fechada, o motor de luz leva alguns tiques para tirar a luz do céu, e nesses tiques o jogador estava na penumbra da meia-noite (12 blocos agachado): agora os sentidos dela só ligam com a sala escura. O conserto vai no próximo expresso |
 | o 6º expresso (20/11/2026 ~10:40, com o abrigo, o corpo em Java e o som de cada material) | o `obotedesarmaoescudo` falhou: a semente do teste (20261120) ESCALA, e com o abrigo ela ganhou a navegação da aranha (o `WallClimberNavigation`), que guarda o último destino pedido e, sem caminho, empurra o controle de movimento até ele a cada tique, na velocidade velha (`WallClimberNavigation.java:43-60`); o `stop()` não o apaga. No jogo, a que escala andava no aviso (que é parado) e corria o bote na velocidade da caça, para o canto do bloco do alvo; perto, o golpe comum (sem o bote) não desarma o escudo. O conserto na caça: o `Caca.pararANavegacao()` (o `stop()` e o destino guardado apagado pelo `mixin/AlvoDaAranhaAcessor`) onde a caça assume o movimento. E o jogador de teste agora fica de pé num chão de pedra (ele não tica, então não cai: posto no ar, o caminho até ele não fecha, e o abrigo leria a trapaça do buraco) |
 | o 11º expresso (20/11/2026 21:13, `6986ce08`, com o bote contra quem foge) | o `obotedesarmaoescudo` falhou de novo, por tempo (500 tiques sem desarmar), e a causa NÃO era o bote contra quem foge: o jogador de teste não tica (nem anda nem cai; o recuo do golpe só muda a velocidade dele), o teste o repõe no mesmo ponto, e o `alvoFoge()` fica falso. A causa: o conserto do 6º apagava o destino da aranha no aviso e no recobrar, mas NÃO a cada tique do bote, e a sonda do abrigo (o `MetasDoAbrigo.alcanca`, o `createPath` do `RoerOAbrigo.canUse` a cada 20 tiques) o guarda de novo; o tick da navegação, que roda depois das metas (`Mob.serverAiStep`), reapontava o bote para o canto do bloco do alvo na velocidade DELA (`WallClimberNavigation.java:47-54`): a da caça, ou 0 na navegação que nunca andou (o aviso logo à vista, ~1 em 8 pelas fases do tique; o `speedModifier` só muda num `moveTo` que deu certo). Com 0, o bote parou no lugar; parado a menos de 3 blocos, ela chega encostada e fica no golpe comum, que não desarma, contra um jogador que nunca se afasta. Era sorte: 7 rodadas verdes antes (os expressos 7 a 10, as 2 arenas, a fumaça), mas 3 delas (o expresso 10 e a fumaça com 8 barras do progresso, a arena 1 com 7; uma barra a cada 20 tiques) levaram de ~54 a ~114 tiques na caça, mais do que um aviso e um bote (~20 a 40): pela conta, o bote travado que parou a 3 blocos ou mais e deu lugar a um 2º aviso. O conserto: o `Caca.pararANavegacao()` a cada tique do bote parado; o teste agora sonda a cada tique e confere o 1º bote, a velocidade e o alvo de cada tique do bote e o jogador nunca lido como quem foge (sem o conserto, falha sempre no 1º tique do bote) |
+| a revisão independente (21/11/2026, o workflow `wf_26b31566-1ea` e os céticos `wf_3e7398bf-403`, sobre o main `71ad5ffc`) | 4 achados da caça, CONFIRMADOS: (1) a fogueira acesa não segurava o bote (grave): o conserto acima, e os GameTests M-G5 (os raios 4, 5 com a que escala, e 6; o jogador a céu aberto a 1 bloco da fogueira, ela a 8); (2) o golpe atravessava a parede de 1 bloco: a linha do golpe, e os GameTests M-G6 (a parede de pedregulho na N1 e na N2, o painel de vidro na N1 e na N2) e M-G7 (o cômodo com a passagem: todo dano com ela dentro, e ela entra); (3) o sol sem teste que falhe: o GameTest A-G5 (`v4_sol`, ao meio-dia; o grito, o ENTERRANDO em ≤ 20 tiques, fora do mundo em ≤ 80; a coberta fica), com o tique de cada evento guardado no servidor (`CriaturaDoVirus.emitidoEm`); (4) as mensagens fixas em português: nenhuma no código da caça (as do abrigo são da V4-p2). Os GameTests provam-se no trem |
 
 ### 5.10 A calibração do jogador sintético (a V5-p2, 20/11/2026)
 
