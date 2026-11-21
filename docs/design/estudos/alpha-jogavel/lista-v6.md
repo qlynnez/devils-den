@@ -36,7 +36,7 @@ cobre: a 1ª tarefa da frente V6 (os sons da criatura da Alpha jogável): cada e
 
 O volume de cada toque segue UMA curva pela distância (−5 dB a cada distância dobrada a partir de 4 blocos), descontada a atenuação linear do
 OpenAL da camada (`Channel.linearAttenuation`, `SoundEngine.java:338`; com o Sound Physics Remastered, a referência em M/2 que ele põe: o
-ganho 2·(1 − d/M), desde 21/11/2026): o nível não pula na troca de camada (16 e 32 blocos). Além de 96
+fator 2·(1 − d/M), que passa de 1 antes de M/2, com o produto pelo volume cortado em 1, desde 21/11/2026): o nível não pula na troca de camada (16 e 32 blocos). Além de 96
 blocos, nada (a criatura é desenhada e rastreada até 96: a V0).
 
 ## 3. As linhas
