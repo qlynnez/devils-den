@@ -166,6 +166,68 @@ class JeitoDasAcoesTest {
 		assertTrue(anda <= 0.5, "as mãos e os pés do recuo andam " + anda + " px dentro do laço");
 	}
 
+	/**
+	 * AS EMENDAS COM A BASE (a 2ª onda, o N12, 21/11/2026): a base (o rastejar) toca do LADO da criatura, e toda ação que sai dela ou volta a
+	 * ela tem de tocar do mesmo lado; senão a emenda abre o espelho inteiro (a cabeça de −25° a +25° em Y, o broto_1 61,7°). Nas quatro
+	 * transições de fase (o fim do sair da terra no EMERGINDO, o começo do enterrar no ENTERRANDO e na SUMIDA, o começo do atordoado, o fim
+	 * do levantar) a emenda é 0° nos dois lados; em toda ação, as duas pontas da canhota emendam igual às da destra (o lado não abre nada).
+	 */
+	@Test
+	void asEmendasComABaseFicamDoMesmoLado() throws Exception {
+		Map<String, Acao> acoes = EsqueletoDoPlano.acoes(null);
+		Acao base = acoes.get("rastejar");
+		long destra = 1L;
+		while (JeitoDasAcoes.canhota(destra)) {
+			destra++;
+		}
+		long canhota = 1L;
+		while (!JeitoDasAcoes.canhota(canhota)) {
+			canhota++;
+		}
+		String[][] fases = {{"sair_da_terra", "fim"}, {"enterrar", "começo"}, {"atordoado", "começo"}, {"levantar", "fim"}};
+		for (long s : new long[] {destra, canhota}) {
+			for (String[] f : fases) {
+				double e = emenda(acoes.get(f[0]), f[1].equals("fim"), base, s);
+				System.out.printf(Locale.ROOT, "[V3] a emenda do %s de %s com a base, na %s: %.2f°%n", f[1], f[0], s == canhota ? "canhota" : "destra", e);
+				assertTrue(e <= 0.01, "a emenda do " + f[1] + " de " + f[0] + " com a base (" + (s == canhota ? "canhota" : "destra") + "): " + e + "°");
+			}
+		}
+		for (Acao a : acoes.values()) {
+			if (a == base || a.soma()) {
+				continue;                                // o debater soma por cima do andar: não emenda com ele
+			}
+			for (boolean fim : new boolean[] {false, true}) {
+				double d = emenda(a, fim, base, destra);
+				double c = emenda(a, fim, base, canhota);
+				assertEquals(d, c, 0.01, "a " + (fim ? "saída" : "entrada") + " de " + a.nome() + ": a canhota emenda igual à destra");
+			}
+		}
+	}
+
+	/**
+	 * A emenda da ponta da ação com o rastejar(0), as duas tocadas do lado da criatura: o maior desvio (graus) nos ossos que as duas giram.
+	 */
+	private static double emenda(Acao a, boolean fim, Acao base, long semente) {
+		Acao ac = JeitoDasAcoes.espelhoNaFase(semente, a) ? a.espelhada() : a;
+		Acao b = JeitoDasAcoes.espelhoNaFase(semente, base) ? base.espelhada() : base;
+		float t = fim ? ac.duracao() : 0.0F;
+		double pior = 0.0;
+		float[] va = new float[3];
+		float[] vb = new float[3];
+		for (Map.Entry<String, Acao.Canais> e : ac.ossos().entrySet()) {
+			Acao.Canais cb = b.ossos().get(e.getKey());
+			if (e.getValue().rotacao() == null || cb == null || cb.rotacao() == null) {
+				continue;
+			}
+			LeitorDeAcoes.avaliar(e.getValue().rotacao(), t, va);
+			LeitorDeAcoes.avaliar(cb.rotacao(), 0.0F, vb);
+			for (int k = 0; k < 3; k++) {
+				pior = Math.max(pior, Math.abs(va[k] - vb[k]));
+			}
+		}
+		return pior;
+	}
+
 	/** Os canais da ação: a rotação e a posição de cada osso, e cada alvo. */
 	private static Map<String, float[][]> canaisDe(Acao a) {
 		Map<String, float[][]> m = new LinkedHashMap<>();
