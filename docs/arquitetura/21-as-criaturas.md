@@ -990,9 +990,10 @@ junto (a decisão do integrador, 21/11/2026): a tocha de parede fica na mesma fa
 novo do topo; se o lugar novo não a aceita (ocupado, ou sem apoio), ela fica no lugar de antes, sem cair como item. A luz presa na BASE
 também não o deixa de pé (a 2ª decisão, 21/11/2026): no pilar que afunda (`RoerOAbrigo.doPilar`: a célula debaixo de onde ela acha que ele
 está, com a coluna posta em cima), a base que segura a luz se rói, inclusive no planejador, e a luz fica no mesmo lugar, presa no bloco que
-desce para a altura da base; sem apoio ali, desce junto. O pendurado preso na base (a moldura, o quadro, o nó da guia) fica do mesmo
-jeito, preso no bloco que desce, com a comum e com a silenciosa (a 4ª onda da revisão, 21/11/2026: a zona calada da base não o procura
-antes de a coluna descer; o doc 23, V6.4). Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
+desce para a altura da base; sem apoio ali, desce junto. O pendurado preso na base (a moldura, o quadro, o nó da guia) fica preso no
+bloco que desce, se ele o segura (o vaso de flor, por exemplo, não segura a moldura; o nó só fica se o que desce é outra cerca), com a
+comum e com a silenciosa; senão, cai como no jogo (com a silenciosa, na hora, depois de a coluna descer). A zona calada da base não o
+procura antes de a coluna descer (a 4ª onda da revisão, 21/11/2026; a 5ª, a condição; o doc 23, V6.4). Nas paredes, a célula que segura a luz continua sem se roer. Os dados da entidade
 de bloco descem com a luz (a fogueira acesa no topo desce acesa, com a mesma lenha). O pilar com a luz não fica de pé (sem zona segura
 eterna), e ela não apaga nada.
 

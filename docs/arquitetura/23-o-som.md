@@ -776,7 +776,11 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
     caem na hora (o jogo os derrubava no tique deles, com o som a 16 blocos), com o item igual e o som só a menos de 8, nas mesmas condições
     do jogo (o quadro só soa com o `doEntityDrops` ligado; o pendurado que já era calado cai mudo). No pilar que afunda (a 4ª onda), a base
     tirada vai sem a procura dos pendurados: a coluna a enche de novo no mesmo tique, e o pendurado preso nela fica, no bloco que desceu, como
-    no jogo; só cai o que continuou sem apoio (a moldura no lado do topo). Fica de fora o que quebra num tique depois, pelo tique agendado (a cana, o cacto, o bambu, as trepadeiras que crescem em fileira e o bloco que cai): no abrigo, raro.
+    no jogo; só cai o que continuou sem apoio (a moldura no lado do topo). Fica de fora o que quebra num tique depois, pelo tique agendado
+    (o `updateShape` agenda, e o `destroyBlock` vem no tique, fora da zona; a lista inteira da 1.20.1, a 5ª onda): a cana-de-açúcar, o cacto,
+    o bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a planta e a flor do coro, o caule da plantaforma grande, o
+    andaime, o espeleotema pontiagudo em pé e o bloco que cai. A muda de bambu e a trepadeira comum quebram na hora e já saem caladas. No
+    abrigo, raro.
   O sinal do diretor que tocaria a voz dela é da V5 (o `algumaQueSoa` a pula). Os GameTests: a mesma porta (a comum e a silenciosa) na
   `GameTestsV6`; a porta que ela abre (separada do rangido pelo tom, o D13), o bloco roído, a borda da brecha de cima, a terra com a comum se
   enterrando, a porta de ferro, o que cai por tabela (com a papoula), o pendurado que soa como no jogo e os pendurados na base do pilar na
