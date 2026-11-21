@@ -1,8 +1,6 @@
 package com.devilsden.ruinas.client;
 
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.Set;
+import com.devilsden.ruinas.bloco.ContaDaGuarda;
 
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -17,14 +15,15 @@ import net.minecraft.world.phys.AABB;
  *   a global), e o LevelRenderer desenha as duas: numa seção visível, ele é desenhado duas vezes por quadro;
  * - a lista global não passa pelo frustum (só pela distância, BlockEntityRenderer.shouldRender): o que está atrás
  *   da câmera também é desenhado.
- * A guarda deixa desenhar uma vez por quadro (o primeiro pedido) e só se a caixa do desenho estiver no campo de
- * visão. O quadro e o frustum vêm dos eventos do Fabric (WorldRenderEvents.START e AFTER_SETUP).
- * ⚠ Supõe um desenho do mundo por quadro: um mod de sombras que desenhe o mundo duas vezes no mesmo quadro
- * pularia o segundo.
+ * A guarda deixa desenhar uma vez por PASSADA (o primeiro pedido) e só se a caixa do desenho estiver no campo de visão
+ * dela. A conta é a ContaDaGuarda (pura, testada); aqui só os eventos do Fabric: o WorldRenderEvents.START começa o
+ * quadro, e o AFTER_SETUP (o RETURN de cada setupRender) começa uma passada com o frustum dela.
+ * A SOMBRA DO IRIS (a G0 da Alpha, 20/11/2026): o Iris desenha a sombra antes do setupRender principal, chamando o
+ * setupRender com o frustum da sombra, e desenha os BEs nela. Por isso a passada se abre no AFTER_SETUP, e não só no
+ * START: com o conjunto limpo só no START, a sombra marcava a cancela, os fios e os aviões, e a imagem os recusava.
  */
 public final class GuardaDoQuadro {
-	private static final Set<BlockEntity> DESENHADOS = Collections.newSetFromMap(new IdentityHashMap<>());
-	private static Frustum frustum;
+	private static final ContaDaGuarda CONTA = new ContaDaGuarda();
 	private static boolean iniciada;
 
 	private GuardaDoQuadro() {
@@ -36,19 +35,15 @@ public final class GuardaDoQuadro {
 			return;
 		}
 		iniciada = true;
-		WorldRenderEvents.START.register(contexto -> {
-			DESENHADOS.clear();
-			frustum = null;
+		WorldRenderEvents.START.register(contexto -> CONTA.comecarQuadro());
+		WorldRenderEvents.AFTER_SETUP.register(contexto -> {
+			Frustum f = contexto.frustum();
+			CONTA.comecarPassada(f == null ? null : f::isVisible);
 		});
-		WorldRenderEvents.AFTER_SETUP.register(contexto -> frustum = contexto.frustum());
 	}
 
-	/** Desenhar o BE agora? Só a primeira vez no quadro e só se a caixa (no mundo) estiver no campo de visão. */
+	/** Desenhar o BE agora? Só a primeira vez na passada e só se a caixa (no mundo) estiver no campo de visão dela. */
 	public static boolean desenhar(BlockEntity be, AABB caixa) {
-		if (!DESENHADOS.add(be)) {
-			return false;
-		}
-		Frustum f = frustum;
-		return f == null || f.isVisible(caixa);
+		return CONTA.desenhar(be, caixa);
 	}
 }
