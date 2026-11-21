@@ -106,7 +106,15 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public boolean canUse() {
-		if (!MetasDoAbrigo.cacando(this.c) || PonteDaEntidade.enterrando(this.c)) {
+		// O DIAGNÓSTICO (21/11/2026, as quedas só no cliente: a criatura nunca planejou a brecha, e nenhuma linha dela saiu no log): cada saída
+		// deixa o porquê no estado.motivo, que os GameTests mostram na falha; a do "no ar" e a de sem alvo ou sem ponto também vão ao log (a
+		// cada 10 s por criatura, no máximo). A da caçada que alcança fica só no motivo: é o jogo de sempre, e o log não se enche.
+		if (!MetasDoAbrigo.cacando(this.c)) {
+			this.estado.motivo = "não caça (a fase " + this.c.fase() + ", livre " + this.c.caca().livre() + ")";
+			return false;
+		}
+		if (PonteDaEntidade.enterrando(this.c)) {
+			this.estado.motivo = "se enterrando (a fase " + this.c.fase() + ")";
 			return false;
 		}
 		long agora = this.c.level().getGameTime();
@@ -116,14 +124,27 @@ public class RoerOAbrigo extends Goal {
 		this.proximoPlano = agora + 20;
 		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
 		Vec3 ponto = MetasDoAbrigo.ondeEle(this.c);
-		if (alvo == null || ponto == null || this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
+		if (alvo == null || ponto == null) {
+			this.estado.motivo = alvo == null ? "sem alvo (o getTarget " + (this.c.getTarget() == null ? "nulo" : "fora: " + this.c.getTarget().getName().getString()) + ")"
+					: "sem ponto (a fase " + this.c.fase() + ", visto " + this.c.caca().alvoVisto() + ")";
+			this.diagnostico(agora, ponto != null ? ponto : this.c.position(), this.estado.motivo);
+			return false;
+		}
+		if (this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
+			this.estado.motivo = String.format(Locale.ROOT, "longe: %.1f blocos de onde acha que ele está", Math.sqrt(this.c.distanceToSqr(ponto)));
 			return false;
 		}
 		if (FugirDoCalor.calorAqui(this.c) != null) {
-			this.diagnostico(agora, ponto, "no raio de uma fogueira acesa");
+			this.estado.motivo = "no raio de uma fogueira acesa";
+			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
-		if (MetasDoAbrigo.alcanca(this.c, BlockPos.containing(ponto))) {
+		String alcanca = MetasDoAbrigo.alcancaPorque(this.c, BlockPos.containing(ponto));
+		if (alcanca != null) {
+			this.estado.motivo = "a caçada alcança: " + alcanca;
+			if (!this.c.onGround()) {
+				this.diagnostico(agora, ponto, this.estado.motivo);
+			}
 			return false;
 		}
 		this.plano = PlanoDaBrecha.planejar(this.c, ponto, this.estado);
@@ -248,8 +269,9 @@ public class RoerOAbrigo extends Goal {
 	private void diagnostico(long agora, Vec3 ponto, String motivo) {
 		if (agora - this.estado.ultimoMotivoNoLog >= 200) {
 			this.estado.ultimoMotivoNoLog = agora;
-			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s, a %.1f blocos de onde acha que ele está, a noite %d",
-					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), Math.sqrt(this.c.distanceToSqr(ponto)), PonteDaEntidade.noite(this.c)));
+			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s (no chão %b), a %.1f blocos de onde acha que ele está, a noite %d",
+					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), this.c.onGround(), Math.sqrt(this.c.distanceToSqr(ponto)),
+					PonteDaEntidade.noite(this.c)));
 		}
 	}
 

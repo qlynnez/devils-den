@@ -81,17 +81,26 @@ public final class MetasDoAbrigo {
 	 * ({@link #ondeEle}); nas flechas do alto, o do atirador (ferida, ela sente de onde veio).
 	 */
 	static boolean alcanca(CriaturaDoVirus c, BlockPos lugar) {
+		return alcancaPorque(c, lugar) != null;
+	}
+
+	/**
+	 * Por que a caçada alcança o lugar, ou null se não alcança (o mesmo do {@link #alcanca}, com o porquê: o diagnóstico do abrigo, as quedas
+	 * só no cliente de 21/11/2026, em que a criatura nunca chegou a planejar a brecha).
+	 */
+	@Nullable
+	static String alcancaPorque(CriaturaDoVirus c, BlockPos lugar) {
 		if (!c.onGround() && !c.isInWaterOrBubble()) {
 			// no ar (o pulo, a queda, o sair da terra) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por engano)
-			return true;
+			return c.onClimbable() ? "no ar, escalando (na dúvida, alcança)" : "no ar (na dúvida, alcança)";
 		}
 		Path atual = c.getNavigation().getPath();
 		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(lugar, 2.5)) {
-			return true;
+			return "o caminho de agora chega a ≤ 2,5 blocos (" + atual.getTarget().toShortString() + ")";
 		}
 		// o createPath(BlockPos) e o createPath(Entity) do chão e da aranha buscam o mesmo bloco (GroundPathNavigation.java:74-77)
 		Path caminho = sondar(c.getNavigation(), lugar, 0);
-		return caminho != null && caminho.canReach();
+		return caminho != null && caminho.canReach() ? "o caminho chega (" + caminho.getNodeCount() + " nós)" : null;
 	}
 
 	/**
