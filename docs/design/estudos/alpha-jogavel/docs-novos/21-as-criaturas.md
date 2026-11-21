@@ -1503,7 +1503,7 @@ levantar, a base e o debater) e `030A` (a amplitude do tremor); o `0306` (o espe
  "cabeca": "jogador" | "acao",                              # a cabeça segue o jogador por cima, ou a ação manda nela
  "apoios": true | false,                                    # o IK dos apoios por baixo (o JSON não traz os ossos das cadeias)
  "espelhavel": true | false, "camada": "corpo" | "soma",    # a "soma" vai por cima do andar (o debater)
- "tremor": {"de": <s>, "ate": <s>},                        # a parte do tremor: o jogo escala o desvio dela em volta da média (× 0,7 a 1,3)
+ "tremor": {"de": <s>, "ate": <s>},                        # a parte do tremor: o jogo escala o desvio dela em volta do fundo (× 0,7 a 1,3)
  "ossos": {"<osso>": {"rotacao": [[t, x, y, z], ...], "posicao": [[t, x, y, z], ...]}, ...},
  "alvos": {"a_e": [[t, X, Y, Z], ...], ...}}               # os punhos no espaço da raiz (X para a esquerda, Y para BAIXO, Z para trás, px)
 ```
@@ -1581,11 +1581,13 @@ A velocidade das ações × 0,88 a 1,12 pela semente (as ações presas à fase,
 criatura** (`JeitoDasAcoes.canhota`, fixo pela semente, metade das sementes): o atordoado e o levantar espelham juntos (ela cai e levanta do
 mesmo lado), e a base (o rastejar e as esperas) e o debater seguem o mesmo lado (o fim do levantar emenda no rastejar sem a cabeça trocar de
 lado); o espelho das ações de EVENTO segue por semente e por evento (a mesma criatura varia o lado do bote); **a amplitude do tremor** ×
-0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta da MÉDIA da parte do tremor (o `"tremor"` do JSON: o
-atordoado e o recuo na parte em laço, o levantar no começo): no jogo, a média × (1 − f) mais a ação × f, a pose da queda inteira, a borda de
-0,08 s na entrada (e na saída, fora do laço); os alvos do IK, do mesmo jeito; a espera escolhida a cada parada (`espera` ou
-`espera_baixa`); o balanço dos braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene da V2 (a ordem, o tempo no chão, o
-passo, a altura, a cadência, o manco).
+0,7 a 1,3 pela semente (`JeitoDasAcoes.amplitudeDoTremor`), só no DESVIO em volta do FUNDO da parte do tremor (o `"tremor"` do JSON: o
+atordoado e o recuo na parte em laço, o levantar no começo). O fundo (`JeitoDasAcoes.media`) é a reta entre as pontas da parte mais a
+média do resto: na parte parada (o atordoado), é a média; no recuo, a reta segue o corpo que se afasta das mãos plantadas (essa deriva
+fica inteira, só o tremor escala). No jogo, o fundo × (1 − f) mais a ação × f, no mesmo tempo: a pose da queda inteira, a borda de 0,08 s
+na entrada (e na saída, fora do laço), e a volta do laço pula só o que a ação assada pula; os alvos do IK, do mesmo jeito. A espera
+escolhida a cada parada (`espera` ou `espera_baixa`); o balanço dos braços soltos (0,4 a 0,7 Hz, 6 a 12°) pela semente; o andar pelo gene
+da V2 (a ordem, o tempo no chão, o passo, a altura, a cadência, o manco).
 
 ### 7.7 Os contratos
 
@@ -1642,8 +1644,12 @@ preta tomando a esquerda da tela no bote, a câmera indo ao chão com o golpe.
 - **21/11/2026, o conserto da revisão independente** (o workflow `wf_26b31566-1ea`, confirmado pelo cético `wf_3e7398bf-403`; o ramo
   `alpha-aa-v3`): o atordoado e o levantar NUNCA espelhavam (o `daFase` tocava sempre a versão sem espelho) e o tremor não variava pela
   semente (só a velocidade), contra a lista (§1: "nada com cara de padrão"); toda criatura desabava com a cabeça e os braços do mesmo lado.
-  FEITO: o lado fixo da criatura e a amplitude do tremor em volta da média (7.6); o `JeitoDasAcoesTest` falhou com o comportamento de antes
-  e passa com o conserto.
+  FEITO: o lado fixo da criatura (canhota em 1.033 de 2.000 sementes) e a amplitude do tremor (de 0,700 a 1,300) em volta do fundo (7.6);
+  o `JeitoDasAcoesTest` falhou com o comportamento de antes (0 de 2.000 espelhadas; a amplitude de 1,000 a 1,000) e passa com o conserto.
+- **21/11/2026, um achado de antes do conserto, não mexido:** a parte em laço do recuo tem a deriva do corpo (as mãos e os pés plantados
+  andam ~6 px do modelo em relação à raiz em 1,17 s). Se a marca RECUANDO (20 a 40 tiques) passar da 1ª volta do laço (~1,3 a 1,7 s, pela
+  velocidade), os alvos pulam ~6 px na volta e, quando a marca acaba, de novo até ~6 px (o `Acao.tempo` sem segurar vai ao fim da ação; a
+  saída leva 0,25 s). Com a marca mais curta, nada pula. O conserto do tremor não aumenta esse pulo (o fundo segue a deriva).
 
 - **O julgamento dos olhos do dono e do integrador** sobre as capturas (as folhas e os vídeos acima). A vitrine mostra uma criatura por ação em
   laço; o aviso e o bote VISTOS DE FRENTE numa caçada de verdade, à noite e sem a visão noturna, pedem o jogador que vira a câmera para ela (o

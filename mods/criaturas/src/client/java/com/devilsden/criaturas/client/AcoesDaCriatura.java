@@ -39,8 +39,8 @@ public final class AcoesDaCriatura implements SimpleSynchronousResourceReloadLis
 	private static final String EXTENSAO = ".json";
 
 	/**
-	 * Uma ação pronta: a pura e a do jogo; a espelhada (ou null); e a POSE MÉDIA da parte do tremor, a dela e a da espelhada (ou null: a
-	 * amplitude do tremor pela semente, {@code JeitoDasAcoes}).
+	 * Uma ação pronta: a pura e a do jogo; a espelhada (ou null); e o FUNDO da parte do tremor, o dela e o da espelhada (ou null: a
+	 * amplitude do tremor pela semente, {@code JeitoDasAcoes.media}).
 	 */
 	public record Pronta(Acao acao, AnimationDefinition definicao, @Nullable Acao espelho, @Nullable AnimationDefinition definicaoDoEspelho,
 			@Nullable Acao media, @Nullable AnimationDefinition definicaoDaMedia, @Nullable Acao mediaDoEspelho,

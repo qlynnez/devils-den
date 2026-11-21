@@ -13,9 +13,10 @@ import java.util.Map;
  * fase nunca espelhavam, e toda criatura desabava com a cabeça e os braços do mesmo lado. As ações de evento (o bote, o aviso...) seguem
  * espelhando por semente e por evento (a mesma criatura varia o lado do bote).
  * <p>
- * <b>A amplitude do tremor</b> ({@link #amplitudeDoTremor}, × 0,7 a 1,3): só o DESVIO da parte do tremor em torno da MÉDIA dela escala; a
- * pose da queda fica inteira (o peso do {@code animate} escalaria a pose toda: a criatura cairia menos). No jogo, pela soma do
- * {@code KeyframeAnimations}: a média × (1 − f) mais a ação × f ({@link #media}, {@link #fatorDoTremor}).
+ * <b>A amplitude do tremor</b> ({@link #amplitudeDoTremor}, × 0,7 a 1,3): só o DESVIO da parte do tremor em torno do FUNDO dela escala
+ * ({@link #media}: a reta entre as pontas da parte mais a média do resto; a média, na parte parada; no recuo, a reta segue o corpo que se
+ * afasta das mãos plantadas); a pose da queda e a deriva ficam inteiras (o peso do {@code animate} escalaria a pose toda: a criatura cairia
+ * menos). No jogo, pela soma do {@code KeyframeAnimations}: o fundo × (1 − f) mais a ação × f, no mesmo tempo ({@link #fatorDoTremor}).
  */
 public final class JeitoDasAcoes {
 	public static final long SAL_LADO = 0xA1FA_0309L;
@@ -63,9 +64,12 @@ public final class JeitoDasAcoes {
 	}
 
 	/**
-	 * A POSE MÉDIA da parte do tremor: cada canal (e cada alvo) amostrado a {@link #QPS} de {@code tremorDe} a {@code tremorAte} e a média dos
-	 * três números, num quadro-chave só no tempo 0 (os valores do tremor são o Euler desenrolado: perto um do outro, a média é a pose do
-	 * meio). Null sem a parte do tremor.
+	 * O FUNDO da parte do tremor, em volta do qual o tremor desvia: em cada canal (e cada alvo), a RETA entre as pontas da parte
+	 * ({@code tremorDe} e {@code tremorAte}) mais a média do que sobra, amostrada a {@link #QPS} nos tempos da própria ação (o jogo toca o
+	 * fundo no tempo dela). Na parte parada (o atordoado: o fim igual ao começo), a reta é plana e o fundo é a média; no recuo, a reta segue o
+	 * corpo que se afasta das mãos plantadas, e essa deriva fica inteira. Nas pontas, o fundo pula o mesmo que a ação: na volta do laço, o
+	 * escalado pula só o que a ação assada pula. Os valores são o Euler desenrolado do assado (perto um do outro: a reta e a média valem).
+	 * Null sem a parte do tremor.
 	 */
 	public static Acao media(Acao a) {
 		if (!a.temTremor()) {
@@ -81,23 +85,37 @@ public final class JeitoDasAcoes {
 		for (Map.Entry<String, float[][]> e : a.alvos().entrySet()) {
 			alvos.put(e.getKey(), mediaDe(e.getValue(), a, n));
 		}
-		return new Acao(a.nome() + "#media", 0.0F, false, -1.0F, -1.0F, List.of(), 0.0F, 0.0F, a.cabecaLivre(), a.apoios(), false, a.soma(), ossos,
-				alvos, a.ikDosAlvos(), -1.0F, -1.0F);
+		return new Acao(a.nome() + "#fundo", a.tremorAte(), false, -1.0F, -1.0F, List.of(), 0.0F, 0.0F, a.cabecaLivre(), a.apoios(), false, a.soma(),
+				ossos, alvos, a.ikDosAlvos(), -1.0F, -1.0F);
 	}
 
 	private static float[][] mediaDe(float[][] chaves, Acao a, int n) {
 		if (chaves == null) {
 			return null;
 		}
+		float de = a.tremorDe();
+		float ate = a.tremorAte();
+		float[] v0 = new float[3];
+		float[] v1 = new float[3];
 		float[] v = new float[3];
-		double[] soma = new double[3];
+		LeitorDeAcoes.avaliar(chaves, de, v0);
+		LeitorDeAcoes.avaliar(chaves, ate, v1);
+		double[] resto = new double[3];
 		for (int i = 0; i < n; i++) {
-			float t = a.tremorDe() + (a.tremorAte() - a.tremorDe()) * i / (n - 1);
-			LeitorDeAcoes.avaliar(chaves, t, v);
-			soma[0] += v[0];
-			soma[1] += v[1];
-			soma[2] += v[2];
+			float u = (float) i / (n - 1);
+			LeitorDeAcoes.avaliar(chaves, i == n - 1 ? ate : de + (ate - de) * u, v);
+			for (int k = 0; k < 3; k++) {
+				resto[k] += v[k] - (v0[k] + (v1[k] - v0[k]) * u);
+			}
 		}
-		return new float[][] {{0.0F, (float) (soma[0] / n), (float) (soma[1] / n), (float) (soma[2] / n)}};
+		float[][] saida = new float[n][4];
+		for (int i = 0; i < n; i++) {
+			float u = (float) i / (n - 1);
+			saida[i][0] = i == n - 1 ? ate : de + (ate - de) * u;
+			for (int k = 0; k < 3; k++) {
+				saida[i][k + 1] = (float) (v0[k] + (v1[k] - v0[k]) * u + resto[k] / n);
+			}
+		}
+		return saida;
 	}
 }

@@ -315,17 +315,17 @@ public final class AnimadorDaCriatura {
 	}
 
 	/**
-	 * Toca a ação; na parte do TREMOR, só o desvio em torno da média escala pela amplitude da criatura ({@link JeitoDasAcoes}): a média ×
-	 * (1 − f) mais a ação × f (tudo soma no {@code KeyframeAnimations}); a pose da queda fica inteira.
+	 * Toca a ação; na parte do TREMOR, só o desvio em torno do fundo escala pela amplitude da criatura ({@link JeitoDasAcoes#media}): o fundo
+	 * × (1 − f) mais a ação × f, no mesmo tempo (tudo soma no {@code KeyframeAnimations}); a pose da queda e a deriva ficam inteiras.
 	 */
 	private static void tocar(ModeloDaCriatura m, Tocando t, float agora, float peso, CriaturaDoVirus c) {
 		Acao a = t.pronta.acao(t.espelho);
 		float dec = (agora - t.inicio) / 20.0F * t.escala;
 		float tempo = a.tempo(dec, segura(a, c));
-		AnimationDefinition media = t.pronta.definicaoDaMedia(t.espelho);
-		float f = media == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
+		AnimationDefinition fundo = t.pronta.definicaoDaMedia(t.espelho);
+		float f = fundo == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
 		if (Math.abs(f - 1.0F) > 1e-4F) {
-			animar(m, media, 0.0F, peso * (1.0F - f));
+			animar(m, fundo, tempo, peso * (1.0F - f));
 			animar(m, t.pronta.definicao(t.espelho), tempo, peso * f);
 		} else {
 			animar(m, t.pronta.definicao(t.espelho), tempo, peso);
@@ -405,9 +405,10 @@ public final class AnimadorDaCriatura {
 		}
 		float dec = (agora - t.inicio()) / 20.0F * t.escala();
 		float tempo = a.tempo(dec, segura(a, c));
-		Acao media = t.pronta().media(t.espelho());
-		float f = media == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
+		Acao fundo = t.pronta().media(t.espelho());
+		float f = fundo == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
 		float[] v = new float[3];
+		float[] vf = new float[3];
 		double[] rt = Esqueleto.transposta(rRaiz);
 		for (Map.Entry<String, int[]> k : e.cadeias.entrySet()) {
 			String enc = k.getKey();
@@ -424,10 +425,11 @@ public final class AnimadorDaCriatura {
 				continue;
 			}
 			com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(chaves, tempo, v);
-			float[][] mediaDoAlvo = media == null ? null : media.alvos().get(trilha);
-			if (Math.abs(f - 1.0F) > 1e-4F && mediaDoAlvo != null) {
+			float[][] fundoDoAlvo = fundo == null ? null : fundo.alvos().get(trilha);
+			if (Math.abs(f - 1.0F) > 1e-4F && fundoDoAlvo != null) {
+				com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(fundoDoAlvo, tempo, vf);
 				for (int i = 0; i < 3; i++) {
-					v[i] = mediaDoAlvo[0][i + 1] + f * (v[i] - mediaDoAlvo[0][i + 1]);
+					v[i] = vf[i] + f * (v[i] - vf[i]);
 				}
 			}
 			double[] alvo = noMundo(rRaiz, pRaiz, v[0], v[1], v[2]);
