@@ -25,3 +25,21 @@ dependencies {
 	modCompileOnly files(new File(cacheDeMods, 'sodium-mc1.20.1-0.5.13-fabric/sodium-fabric-0.5.13+mc1.20.1.jar'))
 	modCompileOnly files(new File(cacheDeMods, 'iris-1.7.6+1.20.1/iris-1.7.6+mc1.20.1.jar'))
 }
+
+// A entrega do shader (a G3, 21/11/2026; o plano da Alpha, 2.4 e 5.4): o "Devils Den Shaders" da G1 (pack/shaderpacks/DevilsDenShaders/) vai
+// DENTRO do jar, montado num zip, em devilsden_graficos/DevilsDenShaders.zip; o mod o copia para shaderpacks/ no preLaunch e o regrava quando
+// o SHA-256 muda (a EntregaDoShader). O zip é reprodutível (sem as datas dos arquivos, na ordem do nome): o mesmo shader dá o mesmo hash, e
+// o jogador só recebe o arquivo de novo quando o shader mudou. Sem a pasta (um ramo sem a G1), o zip sai vazio e o mod não copia nada.
+def pastaDoShader = rootProject.file('../pack/shaderpacks/DevilsDenShaders')
+def zipDoShader = tasks.register('zipDoShader', Zip) {
+	from(pastaDoShader)
+	archiveFileName = 'DevilsDenShaders.zip'
+	destinationDirectory = layout.buildDirectory.dir('shader')
+	preserveFileTimestamps = false
+	reproducibleFileOrder = true
+}
+tasks.named('processClientResources') {
+	from(zipDoShader) {
+		into 'devilsden_graficos'
+	}
+}
