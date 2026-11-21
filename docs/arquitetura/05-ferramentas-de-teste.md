@@ -1559,10 +1559,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   ([[../aprendizados/a-janela-do-teste-recebe-o-teclado]]).
 - **Onde saiu cada foto.** Antes de cada foto, o log escreve a posição e o ângulo da câmera: "câmera
   de NOME em (x, y, z), yaw, pitch".
-- **Tela de acessibilidade e pausa automática.** O executor desliga a tela de acessibilidade da
-  primeira vez e a **pausa automática** quando a janela perde o foco
-  (`mc.options.pauseOnLostFocus = false`). Sem isso, o mundo de um jogador para e o roteiro
-  trava.
+- **Tela de acessibilidade e pausa automática.** O executor desliga a **pausa automática** quando a
+  janela perde o foco (`mc.options.pauseOnLostFocus = false`): sem isso, o mundo de um jogador para e
+  o roteiro trava. A tela de acessibilidade da 1ª abertura de uma pasta nova ele não evita: o
+  `onboardAccessibility = false` dele chega tarde (o construtor do jogo já escolheu a 1ª tela, e o
+  `CLIENT_STARTED` dispara depois), e o roteiro cria o mundo com ela à vista do mesmo jeito. Para ver
+  o título numa pasta nova, a linha `onboardAccessibility:false` no `options.txt` antes de abrir (a
+  lição [[../aprendizados/a-tela-de-acessibilidade-vem-antes-do-titulo]]; corrigido em 21/11/2026).
 - **Dados dos mods ligados.** O mundo nasce com
   `ModResourcePackUtil.createDefaultDataConfiguration()`, que é o que liga os dados dos mods.
   ⚠ É uma classe interna da Fabric API, usada só aqui.
@@ -2195,4 +2198,4 @@ num Java mínimo com o mesmo `OpenAL.dll`: o tom de 440 Hz no WAV, no lugar cert
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 
-Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]] · [[10-a-ferrovia]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]] · [[10-a-ferrovia]] · [[21-as-criaturas]] (o /dd criatura, os GameTests e os roteiros da Alpha) · [[22-o-loot]] (o censo e as medidas do loot)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

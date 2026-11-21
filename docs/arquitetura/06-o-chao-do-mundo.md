@@ -271,4 +271,4 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   teste junto.
 - **Minério de volta:** só quando o dono explicar a lógica dele ([[sem-minerios-por-enquanto]]).
 
-Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[agua-nao-gerada]] · [[sem-mobs-comuns]] · [[liquidos-do-ermo]] · [[sem-minerios-por-enquanto]] · [[ambientacao-e-a-base]]
+Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[22-o-loot]] (as receitas do baú e o baú bônus fora da Terra, em "Nenhum baú do jogo")   Origem: [[agua-nao-gerada]] · [[sem-mobs-comuns]] · [[liquidos-do-ermo]] · [[sem-minerios-por-enquanto]] · [[ambientacao-e-a-base]]

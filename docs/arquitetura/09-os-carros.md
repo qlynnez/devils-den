@@ -2422,4 +2422,4 @@ tabela por tipo (os compartimentos, os cortes, as chances, a razão de cada um q
   Frota, a rotatória e as vagas (o `Estacionar.decorar`): a frente dos prédios, a oficina, o presídio e os bloqueios ficam como estão. Se a
   digital da Frota, dos pneus ou do `FrotaSemAQuedaTest` mudar, a variação vazou para a Frota: parar e achar onde.
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[21-as-criaturas]] (a biblioteca de peças da criatura, lida no recarregar como os modelos dos carros) · [[24-os-graficos]] (as passadas com o Iris, a G0)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

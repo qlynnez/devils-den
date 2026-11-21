@@ -684,8 +684,6 @@ de +1,2 a +6 dB), mas quem o toca é o jogo (o `mood_sound`, com o volume 1): n�
 ouvido. A rodada no jogo com o mod (a medida das rajadas no WAV, com e sem o `-Pdevilsden.som`) fica para o integrador combinar: a conta é
 a mesma da voz da V6, que o `RevisaoDosSonsTest` cobre.
 
-Vizinhos: [[07-a-atmosfera]] · [[01-ambiente]] · [[21-as-criaturas]] · [[22-o-loot]]
-
 ## Os sons da criatura (a V6)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/design/estudos/alpha-jogavel/lista-v6.md`.
@@ -1298,5 +1296,6 @@ ligado só lá).
   da P1.
 
 Vizinhos: [[00-mapa]] · [[07-a-atmosfera]] (o motor do vento) · [[21-as-criaturas]] (a criatura e o diretor, que tocam os sons) ·
-[[14-a-decoracao]] (o material de cada móvel) · [[08-cidades-e-estradas]] e [[09-os-carros]] (o material das Ruínas e do Carro) ·
-[[../modpack/sound-physics-remastered]] (o eco)   Origem: [[pedido-alpha-jogavel]] · [[narracao-pelo-elevenlabs]]
+[[14-a-decoracao]] (o material de cada móvel) · [[09-os-carros]] (o material do Carro) · [[08-cidades-e-estradas]] (os blocos das Ruínas)
+· [[22-o-loot]] · [[01-ambiente]] (os scripts do lab) · [[../modpack/sound-physics-remastered]] (o eco)   Origem: [[pedido-alpha-jogavel]] ·
+[[narracao-pelo-elevenlabs]]

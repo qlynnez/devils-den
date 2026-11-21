@@ -1,6 +1,6 @@
 ---
 title: A mancha grande de desgaste vira pele de onça; o objeto parado se desgasta em ponto, linha e escorrido
-atualizado: 08/10/2026
+atualizado: 21/11/2026
 forca: FORTE
 tema: jogo
 responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece camuflagem" · "mais enferrujado" · "o veículo novo precisa de ferrugem" · "o queimado (a fuligem) parece camuflagem"
@@ -61,3 +61,5 @@ responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece c
 `lab/veiculos/_aviao.py` ("o desgaste": desgaste, GRAUS, RegraDoDesgaste) · `lab/gera_carros.py` (propensao) ·
 [[../arquitetura/13-os-avioes]] · [[../arquitetura/09-os-carros]] · [[../design/01-capitulo-1-ambientacao]] ·
 [[nada-com-cara-de-padrao]] · [[o-detalhe-de-todos-vira-padrao]]
+
+Onde valeu de novo: [[../arquitetura/21-as-criaturas]] (a pele da criatura, a 2.8).

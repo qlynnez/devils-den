@@ -1,6 +1,6 @@
 ---
 title: O Gradle roda no Java 25; o mod compila e roda no 17
-atualizado: 03/10/2026
+atualizado: 21/11/2026
 forca: FUNDAMENTAL
 tema: build
 responde: "qual Java eu uso para compilar?" · "o build reclamou da versão do Java" · "dá para usar só o Java 17?"
@@ -46,3 +46,5 @@ mas sem garantia na próxima atualização.
 ## De onde veio
 [[fabric-1-20-1]] · primeiro build de `lab/mod-teste` em 03/10/2026 ·
 https://docs.gradle.org/current/userguide/compatibility.html
+
+Onde valeu de novo: [[../arquitetura/24-os-graficos]] (o LWJGL do dev e a janela do Sodium, a 2.2).

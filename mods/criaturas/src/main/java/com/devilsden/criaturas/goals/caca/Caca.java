@@ -55,7 +55,7 @@ import org.jetbrains.annotations.Nullable;
  * IMUNIDADE de 8 a 15 s pela mesma classe (o DANO ou o FOGO) desde a volta, com o golpe "sem efeito" ({@link #imune}).</li>
  * <li><b>A volta mudada</b> pelas regras da V2: a marca do atordoar no começo ({@link #marcarOAtordoar}: a crosta, o toco novo) e a do
  * levantar na volta ({@link #registrarVolta}: o toco que vira broto, o broto que cresce); a QUEIMADA no fogo. Na volta ela retoma o último
- * alvo ({@link #aoVoltar}).</li>
+ * alvo, se ele está fora da graça ({@link #aoVoltar}).</li>
  * <li><b>O sol</b>: fora da faixa da noite do relógio e com o céu à vista, grita e se enterra (sai do mundo).</li>
  * </ul>
  */
@@ -94,7 +94,7 @@ public final class Caca {
 	public static final double PRESENCA_PERTO = 12.0;
 	/** Na ESPREITA (rondando para o diretor), ela só caça quem ela percebe a até 6 blocos. */
 	public static final double ESPREITA_CACA_A = 6.0;
-	/** Na volta, ela retoma o último alvo a até 64 blocos. */
+	/** Na volta, ela retoma o último alvo a até 64 blocos, se ele está fora da graça ({@link #retomavel}). */
 	public static final double RETOMA_ATE = 64.0;
 	/** Quem anda para longe dela a 2 blocos/s ou mais foge (o bote sem o aviso parado e sem o recobrar). */
 	public static final double FOGE_DESDE = 0.1;

@@ -1489,4 +1489,4 @@ que o `Interiores` põe é do pacote 1 (o `Mobiliar` e os `Interiores*`); aqui, 
   `decoracao3_dentro` do medidor (os móveis novos por ambiente, o fora da lista e as cenas novas por caminhada).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · a lição [[../aprendizados/a-parede-do-piso-nao-e-a-de-cima]] (o que se pendura confere a parede no bloco dele)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · a lição [[../aprendizados/a-parede-do-piso-nao-e-a-de-cima]] (o que se pendura confere a parede no bloco dele) · [[22-o-loot]] (o loot dos móveis, a L1)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]

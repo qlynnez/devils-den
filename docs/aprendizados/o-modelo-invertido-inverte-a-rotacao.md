@@ -1,6 +1,6 @@
 ---
 title: No modelo de entidade, o X invertido inverte também o sentido da rotação das partes
-atualizado: 06/10/2026
+atualizado: 21/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "a porta (a tampa, o braço) gira para o lado errado" · "a parte aberta sumiu dentro do modelo" · "o que abre para fora no Blockbench abre para dentro no jogo" · "girei um cubo no Blockbench e no jogo ele ficou reto"
@@ -49,3 +49,5 @@ responde: "a porta (a tampa, o braço) gira para o lado errado" · "a parte aber
 `mods/carros/src/client/java/com/devilsden/carros/client/CarroRenderer.java` ·
 `mods/carros/src/client/java/com/devilsden/carros/client/ModeloDoCarro.java` ·
 [[../arquitetura/09-os-carros]]
+
+Onde valeu de novo: [[../arquitetura/21-as-criaturas]] (a pose do corpo da criatura conferida pela geometria, a 2.5).
