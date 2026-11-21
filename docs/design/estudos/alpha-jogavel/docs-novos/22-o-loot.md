@@ -94,7 +94,9 @@ ids desta página. A lista executável, com as faixas, é a `docs/design/estudos
   armadura e de escudo, o máximo de pilhas contra o menor e o fogo nas espadas de ferro.
 - `/dd loot censo RAIO NOME`: o MUNDO, chunk a chunk (gera o que faltar, até 40 ms por tique): os baús, os baús com armadilha e os barris do
   jogo (com o lugar e a tabela de cada um em `censo_baus.csv`), os guardados por tipo de ficha (com tabela e sem), os veículos (com tabela
-  e sem: a etiqueta `LootTable` em qualquer profundidade da ficha, o contrato com a L2), os vasculháveis e os vasculhados; `censo.csv`, um
+  e sem: a etiqueta `LootTable` em qualquer profundidade da ficha, o contrato com a L2), os vasculháveis (os blocos da tag) e as POSIÇÕES vasculhadas (⛑ 21/11/2026, o N31: as marcas do anexo, não os lugares: um grupo
+  vasculhado das Ruínas marca todas as posições dele, a banca de jornal 12, a caçamba 6, a porta do contêiner 4, o guichê 2; a coluna
+  `posicoes_vasculhadas`; o `GameTestsL0.oCensoContaAsPosicoesVasculhadas` prova); `censo.csv`, um
   chunk por linha.
   ⛑ 21/11/2026 (a revisão independente): o censo de antes contava pelo `getBlockEntities()`, que só tem as fichas já criadas; a ficha que a
   geração deixa PENDENTE (o chunk carregado sem tique, fora da distância de visão + 1: ~295 dos 1.024 chunks da amostra de raio 256) não
@@ -225,7 +227,7 @@ seção "O loot nos veículos" do doc 09. Tudo além das palavras do dono é **P
   "carregado" e JA_VASCULHADO, com a marca no anexo (1). O `VasculharTest` prova o mesmo caminho sem o jogo.
 - **O censo do MUNDO:** o centro da metrópole em (-2720, -4573), raio 256 (1.024 chunks, 25 s): **0 baús do jogo, 0 com armadilha, 0
   barris**; 2.821 guardados da decoração (462 com tabela, 2.359 sem: os dos `Interiores` nascem vazios até a L1); 288 veículos (nenhum com
-  tabela até a L2); 1 lugar vasculhado (o da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
+  tabela até a L2); 1 posição vasculhada (o lugar da prova). Uma vila em (-1760, -5472), raio 128 (256 chunks): **0 baús, 0 barris**; 254 guardados
   (59 com tabela); 46 veículos. A troca do `Mobiliar` de hoje não deixou baú nenhum nas duas amostras; a rede de segurança é da L1.
   ⛑ 21/11/2026: este censo é o de antes (as fichas criadas; os "sem tabela", um piso). O **"0 baús" tem duas provas**: o censo e o save (o
   `lab/conta_loot_moveis.py` da L1 lê as regiões, e o salvar promove toda ficha pendente: 0 baús nas 4 amostras da L1, abaixo).
