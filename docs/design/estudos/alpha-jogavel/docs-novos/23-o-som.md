@@ -892,7 +892,7 @@ eco, e o barulho da criatura exibindo algum som também faz eco. Tem essa quest�
 **Sound Physics Remastered** (a ficha: [[../modpack/sound-physics-remastered]]), com o preset nosso; nenhum código nosso muda. O
 pedido é `pedidos/S1.md`; a lista, `lista-s1.md`. Tudo além das palavras do dono é **PROPOSTA do agente**.
 
-**Em resumo (20/11/2026):** com o mod, todo lugar fechado tem eco e o ar livre não (o EDT de um estalo de 0,07 a 1,5 s dentro contra
+**Em resumo (20/11/2026):** com o mod, todo lugar fechado tem eco e o ar livre não (o EDT de um estalo de 0,07 a 1,2 s dentro, no padrão, contra
 0,031 s fora; sem o mod, todo lugar soa igual ao ar livre); os passos e a voz da criatura ganham a cauda da sala; o custo no FPS é
 nenhum no dispositivo de som de verdade; o preset "padrão" vai ao pack com as 15 linhas por tag dos materiais da S0; o kit dos 3
 presets está com o dono (Q38); o Presence Footsteps fica fora (Q40: soma o passo dele ao da criatura).
