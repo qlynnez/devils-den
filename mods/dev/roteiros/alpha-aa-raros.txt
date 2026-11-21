@@ -1,0 +1,113 @@
+# A AA-1a da Alpha jogável (21/11/2026, depois do conserto do cache do Gradle, o A-08): O CENSO DOS LUGARES RAROS E DOS PÁTIOS na semente
+# 20261003 (a das frentes; a 20261122 é o alpha-aa-censo2), num mundo novo medida_alpha_aa_6. O pedido do integrador (21/11/2026 ~03:00 e
+# 19:03): até cada um dos 25 papel x nível aparecer pelo menos uma vez no mundo; nunca apareceram (nem no alpha-aa-dia, nem na rodada B da
+# L1-p1) o comida_t2, o comida_t3, o comida_t4, o arma_t2, o geral_t4 e o remedio_t3, e o cofre fechado só na L1-p1-B. As buscas do /dd:
+#   - os pátios a partir do centro da metrópole (a busca da ferrovia vai a 6.000 blocos; do aeroporto, no alpha-aa-dia, não achou nenhum):
+#     o pátio (o dd ferrovia ir patio), o trem e os contêineres do terminal, com o censo, os veículos contra a chance da lista e o
+#     contêiner revirado (a L3);
+#   - o T2 (os quartéis, as farmácias), o T3 (as delegacias, os presídios), o T4 (as bases com refeitório e a base aérea), com o censo e,
+#     em 4 deles, o contar dos móveis por tipo.
+# Depois, sem o jogo: python lab/conta_loot_moveis.py <save> (cada tabela e quantas vezes) e o leitor do save desta auditoria.
+# ⚑ A chamada: bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-censo2 alpha-aa-raros
+limite 45
+distancia 12
+mundo medida_alpha_aa_6 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+# ---------------------------------------------------------------- os pátios, a partir do centro da metrópole
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd ferrovia ir patio 0 cima 0 40
+sincronizar 8000
+esperar 200
+comando dd loot censo 96 aa6_patio
+aguardar_arquivo saida/aa6_patio/PRONTO 4000
+comando dd loot veiculos medir 6 aa6_veiculos_patio
+sincronizar 1200
+comando dd ferrovia ir trem 0 cima 0 40
+sincronizar 8000
+esperar 200
+comando dd loot veiculos medir 6 aa6_veiculos_trem
+sincronizar 1200
+comando dd ferrovia ir conteineres 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa6_conteineres
+aguardar_arquivo saida/aa6_conteineres/PRONTO 3000
+comando dd loot ruinas achar conteiner 12
+sincronizar 4000
+esperar 60
+comando dd loot ruinas revirar 100
+sincronizar 200
+# ---------------------------------------------------------------- o censo dos lugares raros (o pedido do integrador, 21/11/2026 ~03:00: até
+# cada um dos 25 papel x nível aparecer pelo menos uma vez no mundo; faltaram na rodada B da L1-p1 o comida_t2, o comida_t3, o comida_t4, o
+# arma_t2, o geral_t4 e o remedio_t3): o T2 (os quartéis, as farmácias), o T3 (as delegacias, os presídios), o T4 (as bases com refeitório
+# e a base aérea); depois, sem o jogo, o lab/conta_loot_moveis.py no save (cada tabela e quantas vezes)
+comando dd decoracao4s ir epr 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa6_quartel_0
+aguardar_arquivo saida/aa6_quartel_0/PRONTO 3000
+comando dd loot moveis contar 64 aa6_moveis_quartel_0
+sincronizar 1200
+comando dd decoracao4s ir epr 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa6_quartel_1
+aguardar_arquivo saida/aa6_quartel_1/PRONTO 3000
+comando dd decoracao ir farmacia 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa6_farmacia_0
+aguardar_arquivo saida/aa6_farmacia_0/PRONTO 3000
+comando dd decoracao ir farmacia 1
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa6_farmacia_1
+aguardar_arquivo saida/aa6_farmacia_1/PRONTO 3000
+comando dd decoracao4s ir grade_delegacia 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa6_delegacia_0
+aguardar_arquivo saida/aa6_delegacia_0/PRONTO 3000
+comando dd loot moveis contar 64 aa6_moveis_delegacia_0
+sincronizar 1200
+comando dd decoracao4s ir grade_delegacia 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa6_delegacia_1
+aguardar_arquivo saida/aa6_delegacia_1/PRONTO 3000
+comando dd presidio ir 0 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa6_presidio_0
+aguardar_arquivo saida/aa6_presidio_0/PRONTO 4000
+comando dd loot moveis contar 112 aa6_moveis_presidio_0
+sincronizar 1200
+comando dd presidio ir 1 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa6_presidio_1
+aguardar_arquivo saida/aa6_presidio_1/PRONTO 4000
+comando dd base ir refeitorio 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa6_base_refeitorio_0
+aguardar_arquivo saida/aa6_base_refeitorio_0/PRONTO 6000
+comando dd base ir refeitorio 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa6_base_refeitorio_1
+aguardar_arquivo saida/aa6_base_refeitorio_1/PRONTO 6000
+comando dd base_aerea ir inteira 0 cima 0 80
+sincronizar 8000
+esperar 200
+comando dd loot censo 192 aa6_base_aerea
+aguardar_arquivo saida/aa6_base_aerea/PRONTO 8000
+comando dd loot moveis contar 128 aa6_moveis_base_aerea
+sincronizar 1200
+sincronizar 600
+sair
