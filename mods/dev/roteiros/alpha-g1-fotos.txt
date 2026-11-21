@@ -30,6 +30,11 @@ esperar 40
 foto g1_noite_rua_10
 brilho 0.5
 esperar 20
+# o ceu da noite sozinho (a camera para cima, a mesma rua): a calibracao do ceu
+comando tp @s -2715.5 66.5 -4623.9 135.5 -55
+sincronizar 200
+esperar 40
+foto g1_noite_ceu
 # G1.13 dentro de casa na neblina da manha (6h): a loja mais perto da avenida, do meio do terreo virado para a vitrine
 comando time set 0
 comando dd ir_predio loja 0 dentro 0 2 0
@@ -67,6 +72,11 @@ esperar 200
 # G1.12 a tempestade de areia (9 blocos; so no deserto queimado): antes, durante, 1 s e 10 s depois de parar
 comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
 sincronizar 8000
+# o ir_bioma pode cair num buraco (a 1a rodada, 21/11/2026): o jogador posto no chao, olhando quase reto
+comando spreadplayers ~ ~ 0 1 false @s
+sincronizar 400
+comando tp @s ~ ~ ~ ~ 8
+sincronizar 200
 esperar 400
 foto g1_areia_antes
 comando clima evento tempestade_de_areia 900

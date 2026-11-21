@@ -88,13 +88,14 @@ float dd_nublado(float f_lido, float f_esperado) {
 	return clamp((n - zona) / (1.0 - zona), 0.0, 1.0);
 }
 
-// Quanto o mundo do jogo clareia ou escurece agora contra o padrao (o brilho 0,5 sem o ceu fechado), no texel do ceu 15,
-// em luz linear (o mapa de luz vale na tela, e a tela e ~linear^(1/2,2)).
+// Quanto o mundo do jogo clareia ou escurece agora contra o padrao (o brilho 0,5 sem o ceu fechado), no texel do ceu 15. O mapa de
+// luz multiplica a cor na tela; no shader, a luma media da rua a noite seguiu o HDR^(1/1,42) (a 1a rodada, 21/11/2026: o HDR x2,26
+// deu a rua x1,77): o expoente 1,45 leva a razao da tela do jogo ao HDR.
 float dd_mul_do_jogo(float f_agora, float g_agora, float f_padrao) {
 	vec2 agora  = dd_lm_ceu15(f_agora, g_agora);
 	vec2 padrao = dd_lm_ceu15(f_padrao, 0.5);
 	float q = (agora.x + agora.y) / max(padrao.x + padrao.y, 1e-3);
-	return pow(q, 2.2);
+	return pow(q, 1.45);
 }
 
 // A neblina do jogo (o fog.glsl do 1.20.1: o linear_fog com o smoothstep)

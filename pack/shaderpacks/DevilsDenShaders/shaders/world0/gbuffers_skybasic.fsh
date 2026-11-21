@@ -23,6 +23,10 @@ void main() {
 	ivec2 p = ivec2(gl_FragCoord.xy);
 	if (p.y != 0 || p.x > 4) discard;
 
+	// as estrelas se desenham sem neblina (o FogRenderer.setupNoFog do jogo poe o comeco em Float.MAX_VALUE): esse desenho nao conta
+	// (a 1a rodada, 21/11/2026: com as estrelas da madrugada, a neblina da manha sumia)
+	if (fogStart > 1e20 || fogStart > fogEnd) discard;
+
 	if      (p.x == 0) dd_sonda = fogStart;
 	else if (p.x == 1) dd_sonda = fogEnd;
 	else if (p.x == 2) dd_sonda = fogColor.r;

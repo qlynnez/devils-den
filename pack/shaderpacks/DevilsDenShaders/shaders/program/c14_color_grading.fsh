@@ -53,7 +53,7 @@ flat in vec4 dd_neblina;     // o comeco, o fim, a forca (0..1) da neblina da At
 flat in vec3 dd_neblina_cor; // a cor da neblina do jogo, na tela (sRGB)
 flat in vec4 dd_ceu;         // o ceu fechado (0..1), o fator do mundo, o fator do ceu, 0
 
-uniform sampler2D depthtex0;
+uniform sampler2D depthtex1; // a profundidade sem os translucidos (as particulas, o vidro): a neblina pelo fundo
 uniform mat4 gbufferProjectionInverse;
 uniform mat4 gbufferModelViewInverse;
 uniform vec3 skyColor;
@@ -371,7 +371,9 @@ void main() {
 
 #ifdef DD_ATIVO
 	// Devils Den: a noite pelo alvo medido e o brilho do jogo (o ceu e o mundo separados pela profundidade)
-	float dd_depth = texelFetch(depthtex0, ivec2(gl_FragCoord.xy * taau_render_scale), 0).x;
+	// a profundidade SEM os translucidos: com o depthtex0, cada particula da tempestade virava um buraco para o ceu sem neblina
+	// (a 1a rodada, 21/11/2026); com o depthtex1, a particula perto some na neblina do fundo, como quase some no jogo
+	float dd_depth = texelFetch(depthtex1, ivec2(gl_FragCoord.xy * taau_render_scale), 0).x;
 	bool dd_e_ceu = dd_depth >= 1.0;
 	scene_color *= dd_e_ceu ? dd_ceu.z : dd_ceu.y;
 #endif
