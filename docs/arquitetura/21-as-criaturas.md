@@ -1195,8 +1195,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
   crosta e conta a queima; o grande tira um braço, o toco novo; o acumulado e o sol não marcam na hora); na volta (o LEVANTOU do acumulado e
   o sair da terra do grande e do fogo), o `Marcas.aoLevantar(volta, genoma)` (+1 volta, o toco vira broto, o broto cresce); a marca QUEIMADA
   no fogo. As `queimas` da V2 dão o −25% (a VOLTA viaja no `EstadoDaNoite`: a recriada na mesma noite lembra; com a Q14 desligada, a conta
-  fica na criatura). Na volta, ela retoma o último alvo (vivo, no mesmo mundo, a ≤ 64 blocos: a CACA do ponto em que ele está); senão, a
-  PROCURA no último ponto.
+  fica na criatura). Na volta, ela retoma o último alvo (vivo, no mesmo mundo, a ≤ 64 blocos e fora da graça: a CACA do ponto em que ele
+  está); senão, a PROCURA no último ponto. Quem está na graça (o `DiretorDaNoite.emGraca`) não volta a ser alvo, nem o de agora nem o último
+  (o `Caca.aoVoltar` e o `alvoParaAVolta`; a reverificação de 21/11/2026, o N24; o GameTest `aGracaValeNaVolta`).
 
 ### 5.5 O golpe, o escudo, a armadura e a escalada
 

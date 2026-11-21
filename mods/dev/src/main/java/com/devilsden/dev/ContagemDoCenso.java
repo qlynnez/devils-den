@@ -42,7 +42,9 @@ public final class ContagemDoCenso {
 	/**
 	 * 0 baús, 1 com armadilha, 2 barris, 3 guardados com tabela, 4 sem, 5 veículos, 6 veículos com tabela, 7 vasculháveis (os BLOCOS da tag), 8
 	 * as POSIÇÕES vasculhadas (as marcas do anexo do chunk: um grupo vasculhado das Ruínas marca todas as posições dele, a banca de jornal 12,
-	 * a caçamba 6, a porta do contêiner 4, o guichê 2, os outros 1; o lugar posto à mão, 1). As duas colunas contam blocos, não lugares.
+	 * a caçamba 6, a porta do contêiner 4, o guichê 2; os outros, 1, menos o bloco que passa à forma aberta (a caixa militar, o porta-objetos,
+	 * a banca da feira seca; o móvel e o miúdo com o desenho aberto), que fica sem marca e soma 0: a forma é a marca; o lugar posto à mão, 1).
+	 * As duas colunas contam blocos, não lugares.
 	 */
 	public static final int COLUNAS = 9;
 
