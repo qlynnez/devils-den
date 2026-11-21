@@ -5,9 +5,19 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,6 +26,8 @@ import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.MarcasDoChunk;
 import com.devilsden.criaturas.goals.abrigo.TempoDeRoer;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -148,5 +160,47 @@ class AbrigoTest {
 		assertEquals(5, deVolta.tamanho());
 		assertTrue(deVolta.desmarcar(new BlockPos(3, 64, 5).asLong()) && !deVolta.desmarcar(new BlockPos(3, 64, 5).asLong()), "o desmarcar");
 		System.out.printf(Locale.ROOT, "[medida] o anexo do chunk com 5 marcas: %s%n", chunk);
+	}
+
+	/**
+	 * AS MENSAGENS DO ABRIGO NAS DUAS LÍNGUAS (a revisão independente, 21/11/2026; o molde do {@code KitDaPrimeiraNoite}): toda chave que o código
+	 * do abrigo e da navegação passa ao {@code Component.translatable} existe no {@code en_us.json} e no {@code pt_br.json} das criaturas, e
+	 * nenhum texto fixo ({@code Component.literal}) vai ao jogador. O {@code ComandosDoAbrigo} (o {@code /dd criatura abrigo}, só com o mod de
+	 * teste, que nunca vai ao pack) fica de fora. Para o módulo inteiro, basta pôr as outras pastas na lista {@code pastas}.
+	 */
+	@Test
+	void asMensagensDoAbrigoTemAChaveNasDuasLinguas() throws Exception {
+		Path raiz = Path.of("src/main/java/com/devilsden/criaturas");
+		List<String> pastas = List.of("goals/abrigo", "navegacao");
+		List<Path> fontes = new ArrayList<>();
+		for (String pasta : pastas) {
+			try (Stream<Path> s = Files.list(raiz.resolve(pasta))) {
+				s.filter(p -> p.toString().endsWith(".java")).forEach(fontes::add);
+			}
+		}
+		assertTrue(fontes.size() >= 20, "o código do abrigo não foi achado (a pasta de trabalho é o módulo?): " + fontes.size() + " arquivos");
+		Pattern chave = Pattern.compile("Component\\.translatable(?:WithFallback)?\\(\\s*\"([^\"]+)\"");
+		Pattern literal = Pattern.compile("Component\\.literal\\(");
+		Set<String> chaves = new TreeSet<>();
+		for (Path f : fontes) {
+			String texto = Files.readString(f, StandardCharsets.UTF_8);
+			Matcher m = chave.matcher(texto);
+			while (m.find()) {
+				chaves.add(m.group(1));
+			}
+			if (!f.getFileName().toString().equals("ComandosDoAbrigo.java")) {
+				assertFalse(literal.matcher(texto).find(), "texto fixo ao jogador em " + f.getFileName() + " (o Component.translatable, com a chave)");
+			}
+		}
+		assertTrue(chaves.contains("devilsden_criaturas.fogueira.cheia") && chaves.contains("devilsden_criaturas.fogueira.lenha"),
+				"as chaves da fogueira não foram achadas: " + chaves);
+		for (String lingua : List.of("en_us", "pt_br")) {
+			Path arquivo = Path.of("src/main/resources/assets/devilsden_criaturas/lang/" + lingua + ".json");
+			JsonObject json = JsonParser.parseString(Files.readString(arquivo, StandardCharsets.UTF_8)).getAsJsonObject();
+			for (String k : chaves) {
+				assertTrue(json.has(k) && !json.get(k).getAsString().isBlank(), "a chave " + k + " não está no " + lingua + ".json");
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as mensagens do abrigo: %d chaves (%s), nas duas línguas%n", chaves.size(), chaves);
 	}
 }

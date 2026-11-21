@@ -33,10 +33,23 @@ public final class FontesDeCalor {
 	private BlockPos centroDela;
 	@Nullable
 	private BlockPos centroDoAlvo;
+	/** A medida (a revisão independente, 21/11/2026): quantas varreduras, e o tempo delas. */
+	private int varreduras;
+	private long nanosDeVarrer;
 
 	/** As fogueiras acesas da última varredura (não mexa na lista). */
 	public List<BlockPos> fogueiras() {
 		return this.fogueiras;
+	}
+
+	/** Quantas vezes a lista se refez (o GameTest {@code asFontesSeRefazemACada10Tiques} e o {@code [medida]}). */
+	public int varreduras() {
+		return this.varreduras;
+	}
+
+	/** O tempo médio de uma varredura, em microssegundos. */
+	public double mediaMicros() {
+		return this.varreduras == 0 ? 0.0 : this.nanosDeVarrer / 1000.0 / this.varreduras;
 	}
 
 	/** Refaz a lista se passaram {@link #REFAZ_A_CADA} tiques, ou se o alvo mudou de lugar mais de 4 blocos. */
@@ -51,6 +64,7 @@ public final class FontesDeCalor {
 
 	/** Refaz a lista agora. */
 	public void refazer(ServerLevel level, BlockPos dela, @Nullable BlockPos alvo) {
+		long t0 = System.nanoTime();
 		this.feitaEm = level.getGameTime();
 		this.centroDela = dela.immutable();
 		this.centroDoAlvo = alvo == null ? null : alvo.immutable();
@@ -59,6 +73,8 @@ public final class FontesDeCalor {
 		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
 			varrer(level, alvo, this.fogueiras);
 		}
+		this.varreduras++;
+		this.nanosDeVarrer += System.nanoTime() - t0;
 	}
 
 	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */
