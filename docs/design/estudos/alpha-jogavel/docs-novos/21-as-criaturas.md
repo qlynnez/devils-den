@@ -2093,9 +2093,9 @@ ENTREGA o jogo de dia, no ponto de nascer, em sobrevivência, no Normal, com o m
 noite anterior começou** (a atração por ficar, o teto +2; sair dali zera) **e mais 1 no Difícil**. A sessão é no Normal, mas a atração entra:
 **se o senhor se abrigar perto de onde passou a 1ª noite, a 2ª noite é a N3 e a 3ª é a N5** (e a 4ª, a N6); se mudar de lugar a cada noite,
 a 2ª é a N2 e a 3ª a N3; se mudar na 2ª e ficar na 3ª, a 3ª é a N4. **A morte** (a regra desde a V5-AA-04): se foi ELA (o golpe dela, ou a
-morte com uma caçadora na caça atrás do senhor a menos de 16 blocos: a queda na fuga), todas as dele se enterram, daí até o amanhecer só
-sinais (a graça) e a noite seguinte vem um degrau abaixo (nunca abaixo de 2); nas outras mortes de noite (a queda longe dela, a fome, o fogo
-do senhor), não há graça: a caçada segue e o degrau não desce (se a noite contou, ainda sobe). Em toda morte a sequência zera, e a noite da
+morte com uma caçadora na caça atrás do senhor a menos de 16 blocos: a queda na fuga), as criaturas que caçavam o senhor se enterram, daí
+até o amanhecer só sinais (a graça) e a noite seguinte vem um degrau abaixo (nunca abaixo de 2); nas outras mortes de noite, longe dela (a
+queda, a fome, o fogo do senhor), não há graça: a caçada segue e o degrau não desce (se a noite contou, ainda sobe). Em toda morte a sequência zera, e a noite da
 morte não sai como sobrevivida. A noite com menos de 90% de presença não sobe o degrau. O CSV mostra o degrau e a noite de verdade de cada
 noite (a linha "abre a noite ...: degrau N (o do jogador D, ficou F); a noite K do jogador"). **O que conta as noites de verdade e o que conta
 o degrau:** a silenciosa (a Q26, "nunca nas 2 primeiras noites") já conta as noites de verdade (a noite do calendário do jogador, desde a
