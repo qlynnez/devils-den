@@ -41,6 +41,7 @@ cobre: a ficha do Iris 1.7.6+mc1.20.1 (a Alpha jogável, o pedido 4: os gráfico
   placa a 96% do quadro; o jogador vê 38 no ermo e 18 na cidade, com o 1% mais lento a 7 e 8 FPS. Não cabe na 680M assim: os perfis de
   baixo e o upscaling são da G1. A noite do Photon cru é 17% mais clara que a do jogo (a G1 a casa com o alvo do Mínimo).
 - **A sombra:** o defeito da guarda do quadro (a cancela, os fios e os aviões só na sombra) e a prova antes e depois: o doc 24 da G0.
+- ⚠ **Os veículos perdem as camadas de cima com o Iris, mesmo sem shader** (a G0, 20/11/2026: o carro sem a ferrugem e os faróis, o avião sem as linhas e a sujeira, o caminhão da escada sem a pintura laranja; com o Sodium sozinho, tudo aparece). O Iris liga sempre a fila de desenho de entidades dele (o `batchedentityrendering`), e o desenhista do Carros põe 2 a 4 passadas coplanares por veículo: a leitura é a ordem trocada. O conserto é do desenhista do Carros (o doc 24 da G0, a seção 4).
 
 ## Por que está no pack
 

@@ -171,8 +171,11 @@ alvo medido no Mínimo é a G1 ([crit-ter M4]).
 
 ## 4. As regressões
 
-O roteiro `alpha-g0-fotos` nas 4 configurações, no mesmo mundo (`medida_alpha_g0_1`, a semente 20261003; as 3 de cima reabriram o mundo
-da 1ª), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11/2026, das 20:43 às 22:03). A comparação é foto contra foto
+O roteiro `alpha-g0-fotos` nas 4 configurações, no mesmo mundo (`medida_alpha_g0_1`, a semente 20261003, criado na 1ª rodada e reaberto
+nas outras), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11/2026, das 20:43 às 22:28). "Sem nada" rodou duas
+vezes: a 1ª mostrou a vitrine da loja preta (a câmera a 6 blocos caía dentro do prédio da frente) e a água que a busca não achou; o
+roteiro foi consertado (a vitrine a 2 blocos, o tanque posto à mão) antes das outras 3, e "sem nada" rodou de novo no fim, no mesmo
+mundo. A comparação é foto contra foto
 (a diferença média dos pixels, de 0 a 255, e a parte da imagem com mais de 30 de diferença) e de olho, nas pranchas. A prancha:
 `docs/design/estudos/alpha-jogavel/g0-regressoes.jpg`; as fotos inteiras ficam fora do Git
 (`C:\Users\pedro\.devilsden-build-alpha-g0\resultados\fotos-<config>\`).
@@ -181,15 +184,15 @@ da 1ª), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11
 |---|---|---|---|---|
 | G0.8 | a luz da face rente da via (a divisa, de lado) | igual (a diferença média 0,6; 0,5% da imagem, as partículas e as nuvens) | igual | o sol e a sombra do shader |
 | G0.9 | a variante do trilho (ao longo) | igual: as mesmas peças nos mesmos lugares (0,65; 0,3%) | igual | idem |
-| G0.10 | os translúcidos (a vidraça trincada; a vitrine furada da loja) | igual (0,8; 0,2%) | igual | o vidro com a luz do shader |
-| G0.11 | as águas tingidas (um tanque posto à mão no ermo: a busca a 32 chunks da Floresta Morta não achou nenhuma) | a contaminada oliva e a radioativa verde, como sem nada | igual | as mesmas cores |
-| G0.12 | a neblina da manhã (6h, o ermo) | **fica**: a vista fecha na mesma cor | fica | **some**: o céu limpo do Photon |
-| G0.13 | a tempestade de areia (9 blocos) e o depois | **fica**; 1 s e 10 s depois do `clima parar`, tudo de volta, nenhum chunk faltando | fica | **some**: o deserto limpo |
+| G0.10 | os translúcidos (a vidraça trincada; a vitrine furada da loja) | igual (0,8 e 0,4; 0,2% e 0,1%) | igual | o vidro com a luz do shader |
+| G0.11 | as águas tingidas (um tanque posto à mão no ermo: a busca a 32 chunks da Floresta Morta não achou nenhuma) | a contaminada oliva e a radioativa verde, como sem nada (0,9; 0,2%) | igual | as mesmas cores |
+| G0.12 | a neblina da manhã (6h, o ermo) | **fica**: a vista fecha na mesma cor (1,45; 0,6%: as nuvens) | fica | **some**: o céu limpo do Photon |
+| G0.13 | a tempestade de areia (9 blocos) e o depois | **fica** (0,2; 0,1%); 1 s e 10 s depois do `clima parar`, tudo de volta, nenhum chunk faltando (0,95; 0,3%) | fica | **some**: o deserto limpo |
 | G0.14 | o céu fechado dos raios secos | **fica**: o cinza escuro | fica | **some**: o céu azul com nuvens |
-| G0.15 | o tremor (o `gravar` de 3 s, o deslocamento entre quadros pela correlação de fase) | treme: 27 de 30 pares, até 8 px, a média 3,8 px (sem nada: 23 de 29, 8 px, 3,2 px) | treme: 27 de 29, 8 px, 3,9 px | treme: 28 de 29, 11 px, 5,5 px |
+| G0.15 | o tremor (o `gravar` de 3 s, o deslocamento entre quadros pela correlação de fase) | treme: 27 de 30 pares, até 8 px, a média 3,8 px (sem nada: 27 de 29, 7 px, 3,7 px) | treme: 27 de 29, 8 px, 3,9 px | treme: 28 de 29, 11 px, 5,5 px |
 | G0.16 | **os carros desenhados com a escala −1** | **iguais**: inteiros, a ferrugem, os faróis, nada do avesso (a 0.5.13) | ⚠ **AS CAMADAS DE CIMA SOMEM** (abaixo) | ⚠ idem |
 | G0.17 | a noite igual | +0,9% (a seção 3.1) | +1,2% | +17,2% |
-| G0.18 | a criatura (a vitrine da V1, com a visão noturna) | inteira, igual | inteira, igual | inteira |
+| G0.18 | a criatura (a vitrine da V1, com a visão noturna) | inteira, igual (a foto difere em 12%: as nuvens da noite, que o Sodium cobre de névoa) | inteira, igual | inteira |
 | — | a cancela, os fios e o avião ao meio-dia (os nossos desenhistas com a guarda) | à vista (0,4 a 0,55; 0,1%) | à vista | à vista, com a sombra |
 
 - ⚠ **O achado da G0: com o Iris instalado, mesmo SEM shader, os veículos perdem as camadas de cima.** O carro perde a ferrugem e os
@@ -208,7 +211,18 @@ da 1ª), os lugares que o jogo achou a partir da âncora da avenida da E1 (20/11
 - **O Photon cru apaga a Atmosfera inteira** (a neblina da manhã, a areia, o céu fechado): o previsto no plano (2.4: "um pack que desenhe
   a própria névoa apaga"). Ler os uniforms `fogStart`, `fogEnd`, `fogColor` e o `skyColor` no "Devils Den Shaders" é a G1.
 
-## 5. Como medir de novo
+## 5. O que fica para as outras frentes
+
+- **Os veículos sem as camadas de cima com o Iris** (G0.16): o conserto no `CarroRenderer` (o Carros) e a foto de novo com o Iris; até
+  lá, a P1 e a página não podem prometer os veículos enferrujados com o pack inteiro.
+- **A Atmosfera debaixo do shader** (a neblina da manhã, a areia, as cinzas, o céu fechado) e **a noite do shader** (+17% com o Photon cru):
+  a G1.
+- **Os degraus** (a G3): o Mínimo com o Sodium sozinho dá os 60 FPS da tela na cidade; o Photon cru de fábrica não cabe na 680M.
+- **A criatura com o Sodium** (a V1): a coluna do Sodium da seção 3 é a base dela.
+- **O javadoc do `CarroRenderer`** (`mods/carros/src/client/java/com/devilsden/carros/client/CarroRenderer.java:49`) ainda avisa que a guarda
+  pula o segundo desenho com um mod de sombras: deixou de valer com a G0 (o Carros, outra família).
+
+## 6. Como medir de novo
 
 - **O FPS** (só com a máquina sozinha): o `options.txt` da base da E1 no `run/` da pasta de build (a tela cheia); para o Iris, o
   `config/iris.properties` de cada configuração (a seção 2.1); e, para cada uma, uma chamada:

@@ -32,7 +32,7 @@ manifesto da CurseForge, nunca o jar no zip.
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
 | Sodium | `mc1.20.1-0.5.13-fabric` (PolyForm Shield 1.0.0) | cliente | o Loader ≥ 0.12.0; 2 módulos da Fabric API | nenhum com os nossos mods (a G0, 20/11/2026: o FPS e as regressões na ficha) | [[sodium]] |
-| Iris | `1.7.6+1.20.1` (LGPL-3.0) | cliente | o Sodium 0.5.x; o Loader ≥ 0.12.3 | a sombra dele apagava a cancela, os fios e os aviões (a guarda do quadro): consertado na G0, 20/11/2026 | [[iris]] |
+| Iris | `1.7.6+1.20.1` (LGPL-3.0) | cliente | o Sodium 0.5.x; o Loader ≥ 0.12.3 | a sombra dele apagava a cancela, os fios e os aviões (a guarda do quadro): consertado na G0, 20/11/2026; ⚠ com ele (mesmo sem shader) os veículos perdem as camadas de cima (a ferrugem, a pintura 2, os detalhes): a consertar no desenhista do Carros (a G0, 20/11/2026) | [[iris]] |
 
 ## Como se faz uma ficha de mod
 
