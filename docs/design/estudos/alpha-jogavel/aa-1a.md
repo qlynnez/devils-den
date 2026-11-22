@@ -445,6 +445,11 @@ mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
 5. O censo na 2ª semente: `bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-censo2` (~35 min); depois
    `python lab/conta_loot_moveis.py <save>` em cada save (os 25 papel × nível).
 
+> ⚑ 22/11/2026: o worktree e a pasta de build da AA-1a foram apagados na limpeza do disco, com o sim do dono. Os logs (os
+> `saida_alpha-aa-*.log`, os `chamada*.log`, os `sintetico*.log` e os `depois*.log`) estão guardados em
+> `C:\Users\pedro\.devilsden-build\arquivo-alpha\aa-build-logs\`; o `run/saida/aa_*`, os saves e as fotos de `run/screenshots/`
+> não ficaram (as pranchas `aa-1a-*.jpg` estão no Git). O parágrafo abaixo descreve a pasta como era.
+
 **A pasta de build** (fora do OneDrive, fora do Git): `C:/Users/pedro/.devilsden-build/wt-alpha-aa-build` (os logs `saida_alpha-aa-*.log`,
 `chamada*.log` e `sintetico.log`; o `run/saida/aa_*`, os saves `medida_alpha_aa_1` e `_2`, as fotos em `run/screenshots/`; o
 `run-gametest/` do sintético).

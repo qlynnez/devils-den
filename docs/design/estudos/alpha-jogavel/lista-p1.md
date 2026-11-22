@@ -19,6 +19,9 @@ cobre: a 1ª tarefa da frente P1 (a publicação, 2ª parte): o roteiro da insta
 
 ## 1. A instalação limpa (o senhor; ~1 h 20 min)
 
+> ⚑ 22/11/2026: a parte A foi feita pelo agente (o perfil "Devils Den teste 20261122", com 6.144 MB) e a parte B na máquina, às
+> 17:16 (a tela da qualidade gráfica apareceu; o Mínimo foi escolhido). O resto vai junto das noites do dono, pelo [[guia-para-jogar]].
+
 **Antes (o agente):** o zip pronto em `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.0.zip`, com o jar
 exato que vai à CurseForge; a máquina livre (nenhum build, nenhum outro jogo, a sessão de vídeo avisada). O agente diz "pode começar".
 

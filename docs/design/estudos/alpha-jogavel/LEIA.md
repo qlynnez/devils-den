@@ -17,9 +17,9 @@ envelhece).
 - **A autoauditoria fechou:** a [[aa-1a]] e a [[aa-1b]], e 10 ondas de conserto pelas revisões independentes. A última revisão (22/11)
   não achou nada alto nem médio. O que ficou, de gravidade baixa, está na [[lista-do-depois]].
 - **O que é do dono, nesta ordem:**
-  1. a 2ª noite (a seção 8 da [[aa-1b]]);
+  1. jogar as noites pelo perfil da CurseForge, com o [[guia-para-jogar]] (a 2ª noite da seção 8 da [[aa-1b]] fica como alternativa);
   2. as respostas da Q46 à Q54 ([[perguntas-ao-dono]]), cada uma com o padrão;
-  3. a instalação limpa (a seção 1 da [[lista-p1]], ~1 h 20 min);
+  3. a instalação limpa (a seção 1 da [[lista-p1]]): a importação e a 1ª abertura feitas em 22/11/2026; o resto vai junto das noites;
   4. os envios à CurseForge, só com o sim dele.
 - O plano de 19/11, abaixo, fica como registro.
 
@@ -89,4 +89,5 @@ Os outros nomes:
 | `levantamento-*.md` | os 6 levantamentos do código: a criatura, as entidades, o loot, o som, o cliente e o pacote, o processo |
 | `pesquisa-*.md` | as 6 pesquisas na web: o mob no Fabric, o terror, os shaders, o som, o loot, o pacote |
 | `lista-<id>.md` | a lista de cada frente, escrita por ela (a 1ª tarefa de cada uma) |
+| [[guia-para-jogar]] | o passo a passo do dono para jogar pelo perfil da CurseForge, e o registro da instalação limpa (22/11/2026) |
 | [[lista-do-depois]] | o que ficou conhecido, de gravidade baixa, depois do main final (22/11/2026) |

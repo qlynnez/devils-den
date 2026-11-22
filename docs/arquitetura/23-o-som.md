@@ -1,6 +1,6 @@
 ---
 title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
-atualizado: 21/11/2026
+atualizado: 22/11/2026
 cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
@@ -591,7 +591,7 @@ código (ruído); nada de gota d'água". Feito no pacote 2 porque a cota sobrou 
   dono decide ouvindo.
 - **As figuras e o resumo** (fora do Git): `C:\Users\pedro\.devilsden-build\previas\vento\jogo\` (fora) e
   `C:\Users\pedro\.devilsden-build\previas\vento\dentro\jogo\` (dentro), o `autocorrelacao.png` e o `prova_wav.json`; o `fora_vento_e1.png`
-  (a medida da E1). O WAV fica em `C:\Users\pedro\.devilsden-build\wt-alpha-s2p2-build\som\jogo.wav` e os trechos em
+  (a medida da E1). O WAV fica em `C:\Users\pedro\.devilsden-build\arquivo-alpha\s2p2-som\jogo.wav` (desde 22/11/2026) e os trechos em
   `C:\Users\pedro\.devilsden-build\previas\vento\trechos\`.
 
 ### 1.13 O que não foi feito (o pacote 2)
@@ -976,7 +976,7 @@ A licença é a mesma (o plano gratuito: V6.9). Se o dono gerar num plano pago, 
 | o teste (`:criaturas:compileClientJava :criaturas:test --tests com.devilsden.criaturas.SonsDaCriaturaTest`, a vaga leve, 20/11/2026 08:29) | 6 de 6 verdes: 159 .ogg mono de 44,1 kHz, cada um com a linha de crédito e o "elevenlabs.io"; as 3 longas ≤ 4,0 s, as outras ≤ 2,0 s; nenhum arquivo, crédito ou linha da lista com a música do trailer; o `sounds.json`, o catálogo do Java e a lista do lab com os mesmos 46 eventos (25 sons × as camadas); as camadas de cada som com os mesmos cortes na mesma ordem; as 25 legendas nas duas línguas; em 10.000 genomas, **o timbre da família 70,2%** (a fatia: 60 a 80%), **a silenciosa 7,9%**, as faixas 26,5/26,2/25,7/21,7%, os passos 40,1/29,8/30,1%, o intervalo de 23 a 549 tiques, nenhum pedaço em mais de 75% das criaturas da faixa, os 16 alarmes só dela distintos; as camadas trocam a 16 e a 32 blocos sem pulo (≤ 1,5 dB) e o nível sempre cai |
 | a curva (o nível que sai, em relação ao de 4 blocos) | 5 blocos −2,0 dB; 10, −6,6; 16, −10,0 (a troca para o médio); 32, −15,0 (a troca para o longe); 60, −19,5; 90, −24,1; a 95, nada |
 | a compilação e a suíte | o comum e o cliente da V6 compilam (o `:criaturas:compileClientJava`); o `:criaturas:test` inteiro, 65 de 65 nas 12 classes (a vaga leve, 08:37, e de novo às 12:18, depois do `creditos.txt` em minúsculas e dos merges: os da V0, da V2, da V4, pacote 1, e os 6 da V6); o `SaisTest` (os sais `0xA1FA_0600L` a `0604L` sem dono repetido) e o `RoteiroTest` (10 de 10: o `alpha-v6.txt` se lê) do dev, verdes (08:44); de novo depois do merge do main (o 4º expresso) e do `alpha-e1p2` (o `volume` e o `gravar_som` do roteiro): o `SaisTest` e o `RoteiroTest` 22 de 22 (10:34) |
-| o kit de escuta do dono (fora do Git: `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit\`) | 41 faixas, 1,5 MB: cada evento na camada perto (a voz e o grito também no médio e no longe; os do diretor), e 6 criaturas, cada uma com as 6 primeiras vozes do subconjunto dela no tom dela e o alarme no fim; o `LEIA.txt` diz o que ouvir |
+| o kit de escuta do dono (fora do Git: `C:\Users\pedro\.devilsden-build\kit-escuta\V6\`) | 41 faixas, 1,5 MB: cada evento na camada perto (a voz e o grito também no médio e no longe; os do diretor), e 6 criaturas, cada uma com as 6 primeiras vozes do subconjunto dela no tom dela e o alarme no fim; o `LEIA.txt` diz o que ouvir |
 
 **A rodada 1** (o roteiro `alpha-v6`, o mundo `teste_alpha_v6`, a semente 20261003, 20/11/2026 das 10:52 às 10:58, com a máquina sozinha e
 o escritor "wave": "criando o mundo" no log) — o que o LOG provou (as 119 linhas `[som]`: 71 toques e 48 passos):
@@ -1007,7 +1007,7 @@ escritor "wave"; os trechos medidos pelo `python lab/analisa_som.py tudo <BD>/ru
 | os eventos; o grande e o fogo | 9 e 8 eventos; o centroide do fogo 3.878 Hz (o grito e o chiado) |
 
 A prancha: `docs/design/estudos/alpha-jogavel/v6-rodada-2.png` (os 6 trechos, de 0 a 8 kHz). O kit de escuta do dono com o som do JOGO (os
-10 trechos, os WAV e os espectrogramas, com o `OUVIR.txt`): `C:\Users\pedro\.devilsden-build\wt-alpha-v6-build\v6\kit-jogo\` (fora do Git).
+10 trechos, os WAV e os espectrogramas, com o `OUVIR.txt`): `C:\Users\pedro\.devilsden-build\kit-escuta\V6-jogo\` (fora do Git).
 O eco (dentro e fora de casa) não está aqui: é da S1, e o jogo de teste não tem o Sound Physics.
 
 ## O eco (a S1)

@@ -1,0 +1,71 @@
+# Como jogar a Alpha: o guia do dono
+
+atualizado: 22/11/2026
+cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde estão os mods, como abrir, a 1ª abertura, o mundo novo, as 3 noites e as notas), escrito a pedido do dono em 22/11/2026, e o registro da instalação limpa feita nesse dia
+
+> O pedido do dono (22/11/2026): "me deixa um guia passo a passo que me mostra como é que eu faço para jogar. Onde é que estão os
+> mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
+> do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
+
+## Onde estão os mods
+
+- **Não ficam na `.minecraft\mods`.** Estão no perfil **Devils Den teste 20261122** do app da CurseForge, na pasta
+  `C:\Users\pedro\curseforge\minecraft\Instances\Devils Den teste 20261122\`, importado do zip de teste em 22/11/2026.
+- O perfil tem tudo: o Fabric 0.19.5, o Fabric API, o Sodium, o Iris, o Sound Physics Remastered, o YOSBR e o Devils Den 0.2.0. O jar
+  é o mesmo provado no servidor (MD5 `3cf0fdcbca968e8cd3f5e5769714f7ac`). O shader vem dentro do jar, e o jogo o copia sozinho para a
+  pasta `shaderpacks` na 1ª abertura.
+- A memória do perfil é de 6.144 MB. A memória global do app ficou como estava (12.288 MB).
+- **Nunca** pôr ou tirar arquivo à mão na pasta `mods`, mexer na memória global do app ou abrir o perfil do Chocolate Edition.
+
+## Como abrir
+
+1. Abra o app da CurseForge e vá em **Minecraft → My Modpacks**.
+2. Clique no perfil **Devils Den teste 20261122** e depois em **Play**.
+3. Só na 1ª vez aparecem duas telas:
+   - a de acessibilidade do próprio jogo (**Continue**);
+   - a nossa **Choose your graphics quality** (Escolha a qualidade gráfica), com os 5 degraus. Para a placa do notebook, a sugestão é o
+     **Low** (o Baixo).
+
+   Para trocar o degrau depois: **Options → Graphics Quality...**. A noite e as criaturas são iguais em todos os degraus. O Mínimo não
+   tem shader e é o mais rápido; o Low tem o shader mais leve.
+4. Para jogar em português: **Options → Language → Português (Brasil)**. O pack não escolhe a língua.
+
+## O mundo novo
+
+5. **Singleplayer → Create New World**: **Survival**, **Normal**. A semente é opcional; a `20261122` é a da 2ª noite preparada.
+   Clique em **Create**.
+6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta, o
+   ermo seco, sem nenhum mob do Minecraft.
+
+## As 3 noites (~1 h)
+
+7. A 1ª noite cai ~10 min depois de nascer. Use fones: o som conta muito.
+8. Jogue como jogador: esconda-se, corra, lute, construa, acenda fogo. A cama não deixa dormir ("You can't sleep. The night has to
+   pass."). Não use comandos de tempo: a noite conta.
+9. Ao fim de cada noite, diga ao agente, por voz:
+   - **o medo**, de 1 a 5 (1 nenhum, 5 muito);
+   - **o tédio**, de 1 a 5;
+   - **a frustração**, de 1 a 5;
+   - o que o senhor fez (escondeu, correu, lutou, construiu, acendeu fogo) e o degrau gráfico em que estava.
+
+## Se algo der errado
+
+- **O jogo não abre, trava ou fecha:** diga ao agente. Ele lê sozinho o `latest.log` e os relatórios de erro do perfil.
+- **Se o perfil não abrir de jeito nenhum:** importe de novo com o `DevilsDen-teste-0.2.0-minimo.zip` (a mesma pasta do outro zip,
+  `C:\Users\pedro\.devilsden-build\curseforge\teste\`), como diz a seção 1 da [[lista-p1]].
+- **A alternativa do desenvolvimento:** diga "abre a 2ª noite", e o agente abre o jogo de teste com o mundo `dono_alpha_2` (a seção 8 da
+  [[aa-1b]]).
+
+## O registro da instalação limpa (22/11/2026)
+
+- **A parte A (a importação):** feita pelo agente, pelo controle do computador, às 17:13. O app avisou do arquivo de fora da CurseForge (o
+  nosso jar) e o perfil saiu com os 6 mods; o jar no perfil tem o MD5 do envio. A memória do perfil foi para 6.144 MB pelas **Profile
+  Options**.
+- **A parte B (a 1ª abertura):** às 17:16, sem o agente clicar. O log mostra:
+  - o YOSBR copiou o `options.txt` do pack (o áudio direcional ligado, `directionalAudio:true`), o `iris.properties` e os 3 arquivos do
+    Sound Physics;
+  - o shader foi entregue em `shaderpacks/`;
+  - a tela da qualidade gráfica abriu às 17:16:22, com a placa "AMD Radeon(TM) Graphics", integrada, e a sugestão do Baixo;
+  - às 17:16:28 o degrau escolhido foi o Mínimo;
+  - logo depois, um mundo novo começou a ser criado.
+- **O resto** (o loot, o eco, as noites, a memória): vai junto das noites do dono, e o agente lê o log depois.
