@@ -138,16 +138,17 @@ public final class PlanoDaBrecha {
 	}
 
 	/**
-	 * O plano sai com o CALOR DESLIGADO? (a 7ª onda da revisão, 22/11/2026, o item 3: o "sem plano" passageiro pela CAUSA, não pela distância
-	 * da fogueira). A mesma busca do {@link #planejar}, com as fogueiras da busca vazias no avaliador da brecha; o motivo de antes volta. Só o
-	 * {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
+	 * O plano com as FOGUEIRAS APAGADAS (a 7ª onda da revisão, 22/11/2026, o item 3: o "sem plano" passageiro pela CAUSA, não pela distância
+	 * da fogueira): a mesma busca do {@link #planejar} com o calor desligado no avaliador da brecha (as fogueiras da busca vazias e a luz de
+	 * perto delas sem custo); o motivo de antes volta. Devolve "" se o plano sai assim (o nulo de agora é das fogueiras), ou o motivo dessa
+	 * busca. Só o {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
 	 */
-	static boolean saiSemCalor(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+	static String motivoSemCalor(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
 		String motivo = estado.motivo;
 		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
 		avaliador.definirSemCalor(true);
 		try {
-			return planejar(c, ponto, estado) != null;
+			return planejar(c, ponto, estado) != null ? "" : estado.motivo;
 		} finally {
 			avaliador.definirSemCalor(false);
 			estado.motivo = motivo;

@@ -176,9 +176,14 @@ public class RoerOAbrigo extends Goal {
 			// CAUSA (a 7ª onda da revisão, o item 3): com alguma fogueira acesa na lista, a mesma busca com o calor desligado; se o plano sai, foi
 			// o calor. Antes, pela distância (a fogueira a ≤ o raio + 2 dela ou do ponto): a que fecha a única porta longe dos dois armava o
 			// cavar com a brecha posta lá, e a perto que não fecha nada segurava o cavar sem brecha nenhuma
-			if (!this.estado.avaliadorDaBrecha().fontes().fogueiras().isEmpty() && PlanoDaBrecha.saiSemCalor(this.c, ponto, this.estado)) {
+			String semCalor = this.estado.avaliadorDaBrecha().fontes().fogueiras().isEmpty() ? null
+					: PlanoDaBrecha.motivoSemCalor(this.c, ponto, this.estado);
+			if (semCalor != null && semCalor.isEmpty()) {
 				this.estado.motivo = this.estado.motivo + " (pelo calor: sem as fogueiras o plano sai; passageiro, o cavar não arma)";
 			} else {
+				if (semCalor != null) {
+					this.estado.motivo = this.estado.motivo + " (sem as fogueiras também: " + semCalor + ")";
+				}
 				this.estado.semPlanoEm = agora;
 			}
 			this.diagnostico(agora, ponto, this.estado.motivo);
