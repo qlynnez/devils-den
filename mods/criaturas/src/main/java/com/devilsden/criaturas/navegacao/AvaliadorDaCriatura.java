@@ -60,10 +60,12 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	private int raio = CustosDoCaminho.RAIO_MIN;
 	private boolean brechaLigada;
 	/**
-	 * O calor desligado nesta busca (a do "sem plano pela causa", a 7ª onda, 22/11/2026): as fogueiras da busca ficam vazias, e a luz de perto
-	 * das fogueiras acesas da lista não custa (a busca de quando elas apagarem).
+	 * O calor desligado nesta busca (a do "sem plano pela causa", a 7ª onda, 22/11/2026): as fogueiras da busca ficam vazias, e a luz que as
+	 * fogueiras acesas da lista explicam não custa (a busca de quando elas apagarem; a 8ª onda, o item 6: só a luz delas).
 	 */
 	private boolean semCalor;
+	/** O nó que o A* expande agora é uma passagem da brecha (a 8ª onda da revisão, 22/11/2026, o item 1). */
+	private boolean expandindoBrecha;
 	private int visitados;
 	private int buscasFeitas;
 
@@ -99,7 +101,7 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	}
 
 	/**
-	 * Desliga (ou religa) o calor nas buscas seguintes: as fogueiras da busca ficam vazias no {@link #prepare}, e a luz de perto delas não
+	 * Desliga (ou religa) o calor nas buscas seguintes: as fogueiras da busca ficam vazias no {@link #prepare}, e a luz que elas explicam não
 	 * custa (a lista das fontes não muda). O {@code PlanoDaBrecha.motivoSemCalor} pergunta assim se o plano nulo é das fogueiras acesas (a 7ª
 	 * onda da revisão, 22/11/2026).
 	 */
@@ -142,12 +144,27 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	@Override
 	public int getNeighbors(Node[] vizinhos, Node node) {
 		this.visitados++;
-		return super.getNeighbors(vizinhos, node);
+		boolean antes = this.expandindoBrecha;
+		this.expandindoBrecha = this.modoBrecha && node.type == BlockPathTypes.BREACH;
+		try {
+			return super.getNeighbors(vizinhos, node);
+		} finally {
+			this.expandindoBrecha = antes;
+		}
 	}
 
 	@Override
 	@Nullable
 	protected Node findAcceptedNode(int x, int y, int z, int degrau, double chao, Direction direcao, BlockPathTypes tipoDaqui) {
+		if (this.expandindoBrecha && (tipoDaqui == BlockPathTypes.DOOR_WOOD_CLOSED || tipoDaqui == BlockPathTypes.DOOR_IRON_CLOSED
+				|| tipoDaqui == BlockPathTypes.FENCE)) {
+			// o nó da passagem (a porta, o portão ou a cerca postos fechados) é expandido pelo jogo com o tipo do cache do jogo, de colisão
+			// parcial: cada vizinho passava pela varredura da caixa DELA a partir do lugar onde ela está (o canReachWithoutCollision,
+			// WalkNodeEvaluator.java:192-196 e :246-248), que batia na folha, na verga ou na parede, e a porta virava beco: com ele longe da
+			// porta, o plano não saía e ela cavava para dentro do prédio (a 8ª onda da revisão, 22/11/2026, o item 1, a alta). Na passagem,
+			// os vizinhos contam como os de um nó livre
+			tipoDaqui = BlockPathTypes.BREACH;
+		}
 		// o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" (o closed do A*, WalkNodeEvaluator.java:316-321) para ninguém
 		// passar; a passagem da brecha usa o MESMO nó: guarda quem já estava fechado antes desta chamada (o A* fecha o nó que já tirou da fila)
 		boolean fechadoAntes = this.fechado(x, y, z);
@@ -179,19 +196,47 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	}
 
 	/**
-	 * O custo da luz de bloco do nó (ela prefere o escuro). Com o calor desligado, a luz de perto de uma fogueira acesa da lista (a soma dos
-	 * eixos até 7: a luz 15 dela chega a 8 ali) não custa: a busca é a de depois que ela apagar, e o caminho que paga a luz dela custava mais
-	 * que o teto de nós (a 7ª onda, 22/11/2026: a porta guardada pelo fogo).
+	 * O custo da luz de bloco do nó (ela prefere o escuro). Com o calor desligado, a luz que uma fogueira acesa da lista EXPLICA não custa: a
+	 * luz do nó até a emissão dela menos a distância pela soma dos eixos (15 na comum, 10 na das almas): a busca é a de depois que ela apagar,
+	 * e o caminho que paga a luz dela custava mais que o teto de nós (a 7ª onda, 22/11/2026: a porta guardada pelo fogo). A luz de outra fonte
+	 * (a tocha, a lanterna) segue custando (a 8ª onda, o item 6: antes, todo nó a até 7 de uma fogueira saía de graça). A sobra: o nó em que a
+	 * fogueira ilumina tanto quanto outra fonte (as duas acima de 8) sai de graça.
 	 */
 	private float custoDaLuz(Node node) {
-		if (this.semCalor) {
+		BlockPos p = new BlockPos(node.x, node.y, node.z);
+		int luz = this.servidor.getBrightness(LightLayer.BLOCK, p);
+		if (this.semCalor && luz >= CustosDoCaminho.LUZ_QUE_CUSTA) {
 			for (BlockPos f : this.fontes.fogueiras()) {
-				if (Math.abs(node.x - f.getX()) + Math.abs(node.y - f.getY()) + Math.abs(node.z - f.getZ()) <= 15 - CustosDoCaminho.LUZ_QUE_CUSTA) {
+				int distancia = Math.abs(node.x - f.getX()) + Math.abs(node.y - f.getY()) + Math.abs(node.z - f.getZ());
+				if (luz <= this.servidor.getBlockState(f).getLightEmission() - distancia) {
 					return 0.0F;
 				}
 			}
 		}
-		return CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
+		return CustosDoCaminho.custoDaLuz(luz);
+	}
+
+	/**
+	 * O custo da luz do lugar como a busca o vê, com ou sem o calor (o gancho dos GameTests; a 8ª onda da revisão, 22/11/2026, o item 6). A
+	 * lista das fontes é a deste avaliador (o teste a refaz pelo {@link #fontes()}).
+	 */
+	public float custoDaLuzNoTeste(ServerLevel level, BlockPos pos, boolean semCalor) {
+		ServerLevel antes = this.servidor;
+		boolean semAntes = this.semCalor;
+		this.servidor = level;
+		this.semCalor = semCalor;
+		try {
+			return this.custoDaLuz(new Node(pos.getX(), pos.getY(), pos.getZ()));
+		} finally {
+			this.servidor = antes;
+			this.semCalor = semAntes;
+		}
+	}
+
+	/** O nó desta posição na última busca, para o GameTest (o tipo, o custo, fechado, o g), ou "nenhum": a sonda da 8ª onda. */
+	public String noNoTeste(int x, int y, int z) {
+		Node n = this.nodes.get(Node.createHash(x, y, z));
+		return n == null ? "nenhum" : String.format(java.util.Locale.ROOT, "%s, custo %.1f, fechado %b, g %.1f, andado %.1f, na fila %b", n.type, n.costMalus, n.closed, n.g, n.walkedDistance, n.inOpenSet());
 	}
 
 	/** O nó desta posição já existe e está fechado? */
@@ -252,7 +297,7 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 
 	@Override
 	public BlockPathTypes getBlockPathType(BlockGetter getter, int x, int y, int z) {
-		BlockPathTypes tipo = super.getBlockPathType(getter, x, y, z);
+		BlockPathTypes tipo = daFolha(getter, x, y, z, super.getBlockPathType(getter, x, y, z));
 		if (!this.brechaLigada || this.servidor == null || this.abertura == null) {
 			return tipo;
 		}
@@ -264,5 +309,28 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 			}
 		}
 		return tipo;
+	}
+
+	/**
+	 * A folha da porta e do alçapão pela posição (a 8ª onda da revisão, 22/11/2026, o item 2; o {@link Folhas}): a folha aberta de TRAVÉS no
+	 * vão fecha a passagem (o modo brecha a troca pela passagem, se ela pode forçá-la), e a porta de lado FECHADA com a folha encostada é
+	 * passagem, como a aberta no batente. O resto como o jogo (o alçapão fechado, o chão e o tampão; a porta comum fechada).
+	 */
+	private static BlockPathTypes daFolha(BlockGetter getter, int x, int y, int z, BlockPathTypes tipo) {
+		boolean aberta = tipo == BlockPathTypes.DOOR_OPEN || tipo == BlockPathTypes.TRAPDOOR;
+		boolean fechada = tipo == BlockPathTypes.DOOR_WOOD_CLOSED || tipo == BlockPathTypes.DOOR_IRON_CLOSED;
+		if (!aberta && !fechada) {
+			return tipo;
+		}
+		BlockPos p = new BlockPos(x, y, z);
+		BlockState estado = getter.getBlockState(p);
+		if (Folhas.lado(estado) == null) {
+			return tipo;
+		}
+		boolean encostada = Folhas.encostada(getter, p, estado);
+		if (aberta) {
+			return encostada ? tipo : BlockPathTypes.BLOCKED;
+		}
+		return encostada ? BlockPathTypes.DOOR_OPEN : tipo;
 	}
 }
