@@ -94,7 +94,7 @@ comando tp @s ~ ~2.6 ~ ~ 38
 sincronizar 100
 esperar 40
 foto b5_sem_vidro_cima
-# 3. o hatch do teto cortado (x 16), aberto pelo provar: da altura do olho, de 3/4 e de lado
+# 3. o hatch do teto cortado (x 16), aberto pelo abrir: da altura do olho, de 3/4 e de lado
 comando dd loot veiculos ver 16 200 0 tras 4
 sincronizar 100
 esperar 60
