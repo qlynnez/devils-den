@@ -38,8 +38,9 @@ comando tp @s -3080 128 900 facing -3038 100 898
 sincronizar 2000
 esperar 300
 foto b2_oeste
-# ---------------------------------------------------------------- de cima (os lotes da ruína inteira: o raio vai até 34)
-comando tp @s -3038 230 898 -180 90
+# ---------------------------------------------------------------- de cima (os lotes da ruína inteira: o raio vai até 34; de 230 a névoa
+# e as nuvens lavam a foto, 22/11/2026)
+comando tp @s -3038 170 898 -180 90
 sincronizar 2000
 esperar 300
 foto b2_de_cima
@@ -49,22 +50,35 @@ sincronizar 2000
 esperar 300
 foto b2_vista_2
 # ---------------------------------------------------------------- os prédios mais perto do espigão: o lote de cada um vai ao log ("[dd] CASA
-# 0 de N: lote (x0, z0) a (x1, z1)..."), para a medida no save; o ir_predio ordena pela distância a quem chama (volta ao espigão antes)
+# 0 de N: lote (x0, z0) a (x1, z1)..."), e a posição da câmera (o piso + 1 + 8) pelo "data get"; a foto de cada um, de frente; o
+# ir_predio ordena pela distância a quem chama (a volta ao espigão antes de cada um)
 comando tp @s -3038 150 898 0 90
 sincronizar 400
 comando dd ir_predio casa 0 frente 16 8 20
 sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_casa0
 comando tp @s -3038 150 898 0 90
 sincronizar 400
 comando dd ir_predio casa 1 frente 16 8 20
 sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_casa1
 comando tp @s -3038 150 898 0 90
 sincronizar 400
 comando dd ir_predio esqueleto 0 frente 16 8 20
 sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_esqueleto0
 comando tp @s -3038 150 898 0 90
 sincronizar 400
 comando dd ir_predio muro 0 frente 16 8 20
 sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_muro0
 esperar 100
 sair
