@@ -21,6 +21,7 @@ envelhece).
   2. as respostas da Q46 à Q54 ([[perguntas-ao-dono]]), cada uma com o padrão;
   3. a instalação limpa (a seção 1 da [[lista-p1]]): a importação e a 1ª abertura feitas em 22/11/2026; o resto vai junto das noites;
   4. os envios à CurseForge, só com o sim dele.
+- **22/11/2026, ~18:00:** o dono jogou a Alpha pelo perfil da CurseForge, respondeu a Q46 à Q54, aprovou o som ("10/10") e pediu ajustes: os 5 defeitos dos prints, o nascimento pela dificuldade, os assentamentos 30% maiores, o susto que mata no escuro e as tochas que apagam ([[../../04-ajustes-da-alpha]]). O escopo de cada um (o workflow `wf_a7047263-b7c`, só leitura) vai ao dono antes de qualquer código.
 - O plano de 19/11, abaixo, fica como registro.
 
 ## O plano em 19/11/2026, ~23:20

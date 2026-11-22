@@ -1,6 +1,6 @@
 ---
 title: Design — a porta de entrada
-atualizado: 19/11/2026
+atualizado: 22/11/2026
 cobre: o que o dono quer que o jogo tenha, capítulo por capítulo, e em que ordem vamos construir
 ---
 
@@ -25,7 +25,7 @@ publicar esse mod pack": a Alpha jogável vem antes de fechar a ambientação, q
 | capítulo | estado | documentos |
 |---|---|---|
 | **1 — Ambientação** | em andamento desde 03/10/2026; desde 14/11/2026, a rota nova (as megalópoles, as estruturas fora das cidades, as águas secas), com o plano antigo em espera | [[01-capitulo-1-ambientacao]] (o pedido) · [[02-roteiro-capitulo-1]] (os mods e os marcos) |
-| **2 — A Alpha jogável** | em andamento desde 19/11/2026: as criaturas da noite, o loot nos móveis e nos veículos, o som e os gráficos; a ambientação em espera | [[03-alpha-jogavel]] (o pedido); o plano em `docs/design/estudos/alpha-jogavel/` |
+| **2 — A Alpha jogável** | em andamento desde 19/11/2026: as criaturas da noite, o loot nos móveis e nos veículos, o som e os gráficos; a ambientação em espera; ⚑ 22/11/2026: a Alpha 0.2.0 pronta do lado do agente, o dono jogou e pediu os ajustes | [[03-alpha-jogavel]] (o pedido); [[04-ajustes-da-alpha]] (os ajustes de 22/11/2026); o plano em `docs/design/estudos/alpha-jogavel/` |
 | depois da ambientação | não começado | NPCs, lutas, itens especiais, o que dropa, visual, jogabilidade, boss, objetivo e a ligação entre tudo (lista do dono, 03/10/2026) |
 
 | documento | responde |
