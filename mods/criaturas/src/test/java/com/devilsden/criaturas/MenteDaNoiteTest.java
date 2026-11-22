@@ -961,4 +961,17 @@ class MenteDaNoiteTest {
 			assertEquals(0, depois, "a pista do ensino seguiu depois do contato; " + plano.resumo());
 		}
 	}
+
+	/**
+	 * A revelação sai até as 12.900 (a rodada do A-11d, 22/11/2026: a sorteada às 13.066 tinha 6,7 s de busca e saiu em "nenhum lugar
+	 * serviu a tempo"): pelo menos 15 s (300 tiques) de busca antes das 13.200, em 2.000 planos da N1.
+	 */
+	@Test
+	void aRevelacaoSaiComPeloMenos15sDeBusca() {
+		for (int k = 0; k < 2000; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(9100L + k), 1, ParametrosDaNoite.NORMAL, false);
+			assertTrue(plano.revelacao >= 12_650 && JanelaDaNoite.REVELACAO_FIM - plano.revelacao >= 300,
+					"a revelação às " + plano.revelacao + ", com " + (JanelaDaNoite.REVELACAO_FIM - plano.revelacao) + " tiques de busca; " + plano.resumo());
+		}
+	}
 }

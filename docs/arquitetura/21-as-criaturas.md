@@ -1581,7 +1581,8 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 
 - **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da TELA de todos (o cone de 80°, a seção do vulto abaixo), a ≥ 24 de todo
   jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da
-  terra) e o escuro coberto. O ensino, de 24 a 32, e só onde o chão leva até ele (a linha do chão, a 6.5; o A-11d). As buscas são
+  terra) e o escuro coberto. O ensino, de 24 a 32, e só onde o chão leva até ele (a linha do chão, a 6.5; o A-11d; a altura dele só até
+  a metade da busca). As buscas são
   espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
   escolha da V2 (`Assinaturas.escolher`, a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a
   memória do jogador e o filtro do lugar (a que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e
@@ -1602,7 +1603,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   lugar até o preferir, o sorteio vai ao olhar inteiro do "à vista" (60°, antes 45°), e 1 em cada 3 sorteios (o 2º dos 3 de cada busca por tique)
   vai a toda a volta
   atrás de um lugar só na linha livre, que fica GUARDADO e dispara quando ele vira para lá (conferido de novo, à vista: o à vista, o
-  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200. Quem não vira nunca para um lugar à
+  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200 (⚑ e a hora dela sai de 12.650 a
+  12.900, pelo menos 15 s de busca antes das 13.200: na rodada do A-11d, 22/11/2026, a sorteada às 13.066 tinha 6,7 s e saiu em "nenhum
+  lugar serviu a tempo"; antes, até as 13.100; o sorteio é o mesmo, e o resto do plano não muda). Quem não vira nunca para um lugar à
   vista não ganha a encenação: o "à vista" é a regra.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
@@ -1672,7 +1675,12 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   ela depois da perda). Agora a busca do lugar do ensino (o `LugarDeNascer.doEnsino`) anda a linha reta do lugar até os pés dele, coluna a
   coluna e só em chunk que tica: o chão que cai mais de 5 blocos recusa o lugar (o `ENSINO_QUEDA_MAX`); a parede não (a linha segue na
   altura de antes: ela escala ou contorna); e a linha tem de chegar à altura dele, ±5 (o lugar no fundo de um buraco não serve). No save
-  da AA-1b, o lugar onde ela nasceu cai na borda da ravina, e o anel de 24 a 32 serve só do lado dele. E até o contato a mente dá a ela a
+  da AA-1b, o lugar onde ela nasceu cai na borda da ravina, e o anel de 24 a 32 serve só do lado dele. ⚑ A volta da altura (o
+  integrador, 22/11/2026): a exigência da altura vale até a metade da busca (os 24 a 32); sem lugar até ali, ela cai e fica só a da queda,
+  e quem está num telhado a mais de 5 blocos da rua também ganha o ensino: ela nasce no chão perto do prédio e o procura. O LIMITE: depois
+  da metade, sem lugar na altura dele, o fundo de um buraco ou de uma ravina pode servir (a linha de lá só sobe, e a parede não recusa); o
+  outro lado da ravina segue recusado pela queda. Na rodada da AA-1b com o conserto (o `alpha-aa1b-n1-v`, 22/11/2026) ela nasceu do lado
+  dele, a 28,3 blocos, e fez contato em 5,0 s. E até o contato a mente dá a ela a
   pista exata (o raio 0) a cada segundo, como a revelação sabe onde ele olha: a perdida não fica só com a pista da hora da perda. A
   caçada comum fica como era.
   ⚑ A prova da AA-1b (22/11/2026): o ensino dava só 1 golpe e ia embora 7 a 9 s depois do contato (o "sumiu" do registro é o texto de

@@ -72,7 +72,8 @@ public final class TesteDoDiretor {
 	@Nullable
 	public static BlockPos lugarDoEnsino(ServerLevel level, ServerPlayer jogador, boolean comOChao) {
 		LugarDeNascer.Achado a = comOChao
-				? LugarDeNascer.doEnsino(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE)
+				? LugarDeNascer.doEnsino(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE,
+						true)
 				: LugarDeNascer.daCacada(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE);
 		return a == null ? null : a.pos();
 	}

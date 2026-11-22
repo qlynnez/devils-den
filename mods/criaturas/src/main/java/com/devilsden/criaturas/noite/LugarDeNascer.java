@@ -86,11 +86,22 @@ public final class LugarDeNascer {
 				Vec3.atBottomCenterOf(p))), mole ? ", o chão mole" : "", coberto ? ", o escuro coberto" : ""));
 	}
 
-	/** A tentativa do lugar do ensino: a da caçada, e o chão leva até ele ({@link #chaoAteEle}). */
+	/**
+	 * A tentativa do lugar do ensino: a da caçada, e o chão leva até ele ({@link #chaoAte}); sem {@code comAAltura} (a volta: depois da
+	 * metade da busca sem lugar), só a queda.
+	 */
 	@Nullable
-	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe) {
+	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean comAAltura) {
 		Achado a = daCacada(level, jogador, r, perto, longe);
-		return a != null && chaoAteEle(level, a.pos(), jogador) ? a : null;
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		return a != null && chaoAte(a.pos(), jogador.position(), comAAltura, (x, y, z) -> !level.isPositionEntityTicking(p.set(x, y, z)) ? -1
+				: level.getBlockState(p).getCollisionShape(level, p).isEmpty() ? 0 : 1) ? a : null;
+	}
+
+	/** O que a linha do chão lê de um bloco: 1 com colisão, 0 sem, -1 fora de chunk que tica (a conta pura: o JUnit a alcança). */
+	@FunctionalInterface
+	public interface Chao {
+		int em(int x, int y, int z);
 	}
 
 	/**
@@ -98,40 +109,36 @@ public final class LugarDeNascer {
 	 * para o jogador parado e ficou no fundo até o teto, sabendo onde ele estava). Na linha reta do lugar até os pés dele, coluna a coluna e
 	 * só em chunk que tica, o chão de cada coluna perto do da anterior (de {@link ParametrosDaNoite#ENSINO_DEGRAU_DA_LINHA} acima a
 	 * {@link ParametrosDaNoite#ENSINO_QUEDA_MAX} abaixo): o chão que cai mais que isso recusa; a parede não recusa (a linha segue na altura de
-	 * antes: ela escala ou contorna); e a linha tem de chegar à altura dele (o lugar no fundo de um buraco não serve).
+	 * antes: ela escala ou contorna); e, com {@code comAAltura}, a linha tem de chegar à altura dele (o lugar no fundo de um buraco não serve;
+	 * sem ela, o ensino nasce na rua para quem está num telhado).
 	 */
-	static boolean chaoAteEle(ServerLevel level, BlockPos lugar, ServerPlayer jogador) {
+	public static boolean chaoAte(BlockPos lugar, Vec3 ele, boolean comAAltura, Chao mundo) {
 		double x0 = lugar.getX() + 0.5;
 		double z0 = lugar.getZ() + 0.5;
-		double dx = jogador.getX() - x0;
-		double dz = jogador.getZ() - z0;
+		double dx = ele.x - x0;
+		double dz = ele.z - z0;
 		int passos = Mth.ceil(Math.sqrt(dx * dx + dz * dz));
 		int y = lugar.getY();
-		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		for (int s = 1; s <= passos; s++) {
 			int x = Mth.floor(x0 + dx * s / passos);
 			int z = Mth.floor(z0 + dz * s / passos);
-			if (!level.isPositionEntityTicking(p.set(x, y, z))) {
+			if (mundo.em(x, y, z) < 0) {
 				return false;
 			}
 			int chao = Integer.MIN_VALUE;
 			for (int h = y + ENSINO_DEGRAU_DA_LINHA; h >= y - ENSINO_QUEDA_MAX && chao == Integer.MIN_VALUE; h--) {
-				if (solido(level, p.set(x, h - 1, z)) && !solido(level, p.set(x, h, z))) {
+				if (mundo.em(x, h - 1, z) > 0 && mundo.em(x, h, z) == 0) {
 					chao = h;
 				}
 			}
 			if (chao != Integer.MIN_VALUE) {
 				y = chao;
-			} else if (!solido(level, p.set(x, y, z))) {
+			} else if (mundo.em(x, y, z) == 0) {
 				// o ar de y até 6 abaixo: o chão caiu mais de 5 (a ravina, o buraco); senão, a parede, e a linha segue na altura de antes
 				return false;
 			}
 		}
-		return Math.abs(y - Mth.floor(jogador.getY())) <= ENSINO_QUEDA_MAX;
-	}
-
-	private static boolean solido(ServerLevel level, BlockPos p) {
-		return !level.getBlockState(p).getCollisionShape(level, p).isEmpty();
+		return !comAAltura || Math.abs(y - Mth.floor(ele.y)) <= ENSINO_QUEDA_MAX;
 	}
 
 	/**
