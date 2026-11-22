@@ -1,6 +1,6 @@
 ---
 title: A face sem a UV explícita de um elemento que passa do bloco lê o vizinho no atlas
-atualizado: 14/11/2026
+atualizado: 21/11/2026
 forca: FORTE
 tema: jogo
 responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu cortada ou de outro bloco" · "o elemento passa da borda do bloco" · "o gerador do modelo"
@@ -40,3 +40,5 @@ responde: "apareceu roxo e preto num pedaço do modelo" · "a textura saiu corta
 ## De onde veio
 O `lab/r4_base.py` (o `uv_dentro`) e a conferência do `lab/gera_4r.py` · a frente 4R no `docs/design/estudos/decoracao3/LEIA.md` ·
 [[o-icone-pequeno-engana]]
+
+Onde valeu de novo: [[../arquitetura/21-as-criaturas]] (o formato 1 da biblioteca de peças da criatura, a 2.4).

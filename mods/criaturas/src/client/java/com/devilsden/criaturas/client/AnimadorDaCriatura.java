@@ -11,6 +11,7 @@ import org.joml.Vector3f;
 
 import com.devilsden.criaturas.acoes.Acao;
 import com.devilsden.criaturas.acoes.Esqueleto;
+import com.devilsden.criaturas.acoes.JeitoDasAcoes;
 import com.devilsden.criaturas.acoes.Passada;
 import com.devilsden.criaturas.corpo.Ossos;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -39,22 +40,25 @@ import net.minecraft.util.Mth;
  * não são apoio e a CABEÇA que segue o jogador (o {@code cabecaYaw} e o {@code cabecaPitch} como giros no mundo, repartidos no pescoço e na
  * cabeça).</li>
  * </ol>
- * <b>Nada com cara de padrão</b> (os sais {@code 0xA1FA_03NN}): a velocidade das ações × 0,88 a 1,12 pela semente; o espelho (esquerda pela
- * direita) por semente e por evento; a espera escolhida a cada parada; o balanço dos braços soltos; o andar pelo gene da V2.
+ * <b>Nada com cara de padrão</b> (os sais {@code 0xA1FA_03NN}; o {@link JeitoDasAcoes}): a velocidade das ações × 0,88 a 1,12 pela semente;
+ * o LADO da criatura (o espelho, a esquerda pela direita, em metade das sementes), fixo, em TODA ação espelhável (as presas à fase, as de
+ * evento, o de pé, a base e o debater: toda ação sai da base e volta a ela do mesmo lado, e a emenda não abre o espelho); a AMPLITUDE do
+ * tremor × 0,7 a 1,3 pela semente, só no desvio em volta do fundo da parte do tremor ({@link #tocar}); a espera escolhida a cada parada; o
+ * balanço dos braços soltos; o andar pelo gene da V2. Na vitrine ({@code dd_acao:<ação>}), a ação toca do lado da criatura, como no jogo, e o
+ * {@code :espelho} mostra o outro lado.
  * <p>
  * Sem nenhuma ação lida (a pasta vazia, o JSON recusado), nada muda: a pose de partida da biblioteca fica.
  */
 public final class AnimadorDaCriatura {
 	static final long SAL_VELOCIDADE = 0xA1FA_0300L;
-	static final long SAL_ESPELHO = 0xA1FA_0301L;
 	static final long SAL_ESPERA = 0xA1FA_0304L;
 	static final long SAL_BALANCO = 0xA1FA_0305L;
-	static final long SAL_DEBATER = 0xA1FA_0306L;
 	static final long SAL_BALANCO_FORCA = 0xA1FA_0307L;
 	static final long SAL_BALANCO_FASE = 0xA1FA_0308L;
 	/**
 	 * A VITRINE DAS AÇÕES (a prova da V3 no jogo, o roteiro {@code alpha-v3}): a criatura SEM IA (a vitrine do {@code /dd criatura vitrine})
-	 * com o nome {@code dd_acao:<ação>} toca a ação em laço (com {@code :espelho}, a espelhada); {@code dd_acao:rastejar:<blocos/s>} e
+	 * com o nome {@code dd_acao:<ação>} toca a ação em laço do LADO da criatura, como no jogo, e {@code :espelho} INVERTE o lado (na destra, a
+	 * espelhada; na canhota, a sem espelho); {@code dd_acao:rastejar:<blocos/s>} e
 	 * {@code dd_acao:debater:<blocos/s>} andam no lugar (a esteira), {@code dd_acao:espera} e {@code dd_acao:espera_baixa} param. Fora do
 	 * comando, o jogador não tem criatura sem IA: no jogo de verdade, nada muda.
 	 */
@@ -168,7 +172,7 @@ public final class AnimadorDaCriatura {
 		}
 		AcoesDaCriatura.Pronta debater = AcoesDaCriatura.primeira("fase:FUGINDO");
 		if (debater != null && s.wDebater > 1e-3F) {
-			boolean esp = debater.espelho() != null && (Passada.mistura(semente ^ SAL_DEBATER) & 1L) == 1L;
+			boolean esp = debater.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, debater.acao());
 			animar(modelo, debater.definicao(esp), debater.acao().tempo(idade / 20.0F, true), s.wDebater);
 		}
 
@@ -224,20 +228,21 @@ public final class AnimadorDaCriatura {
 				}
 				float volta = (p.acao().duracao() + PAUSA_DA_VITRINE) * 20.0F;
 				float inicio = s.desdeVitrine + volta * (float) Math.floor((agora - s.desdeVitrine) / volta);
-				boolean esp = p.espelho() != null && List.of(vit).contains("espelho");
+				// a ação toca do LADO da criatura, como no jogo; o ":espelho" mostra o outro lado
+				boolean esp = p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()) != List.of(vit).contains("espelho");
 				return new Tocando(p, esp, inicio, 1.0F);
 			}
 		}
 		switch (c.fase()) {
 			case EMERGINDO:
-				return daFase("fase:EMERGINDO", s.desdeFase, 1.0F);
+				return daFase("fase:EMERGINDO", s.desdeFase, 1.0F, semente);
 			case ENTERRANDO:
 			case SUMIDA:
-				return daFase("fase:ENTERRANDO", s.desdeEnterrar, 1.0F);
+				return daFase("fase:ENTERRANDO", s.desdeEnterrar, 1.0F, semente);
 			case ATORDOADA:
-				return daFase("fase:ATORDOADA", s.desdeFase, vel);
+				return daFase("fase:ATORDOADA", s.desdeFase, vel, semente);
 			case LEVANTANDO:
-				return daFase("fase:LEVANTANDO", s.desdeFase, 1.0F);
+				return daFase("fase:LEVANTANDO", s.desdeFase, 1.0F, semente);
 			default:
 				break;
 		}
@@ -248,7 +253,7 @@ public final class AnimadorDaCriatura {
 			if (p != null && p.acao().gatilhos().stream().noneMatch(g -> g.startsWith("fase:"))) {
 				float dec = (agora - te) / 20.0F * vel;
 				if (dec < p.acao().duracao() || segura(p.acao(), c)) {
-					boolean esp = p.espelho() != null && espelho(semente, te);
+					boolean esp = p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao());
 					return new Tocando(p, esp, te, vel);
 				}
 			}
@@ -256,7 +261,7 @@ public final class AnimadorDaCriatura {
 		if (Marcas.tem(c.marcas(), Marcas.DE_PE)) {
 			AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira("marca:DE_PE");
 			if (p != null) {
-				return new Tocando(p, false, s.desdeDePe, vel);
+				return new Tocando(p, p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()), s.desdeDePe, vel);
 			}
 		}
 		return Tocando.BASE;
@@ -274,9 +279,13 @@ public final class AnimadorDaCriatura {
 		return n.startsWith(VITRINE) && n.length() > VITRINE.length() ? n.substring(VITRINE.length()).split(":") : null;
 	}
 
-	private static Tocando daFase(String gatilho, float desde, float escala) {
+	/**
+	 * A ação presa à fase, do LADO da criatura ({@link JeitoDasAcoes#espelhoDoLado}: fixo pela semente, como toda ação; o sair da terra e o
+	 * enterrar emendam na base do mesmo lado; o conserto da revisão independente e a 2ª onda, 21/11/2026: antes, nunca espelhava).
+	 */
+	private static Tocando daFase(String gatilho, float desde, float escala, long semente) {
 		AcoesDaCriatura.Pronta p = AcoesDaCriatura.primeira(gatilho);
-		return p == null ? Tocando.BASE : new Tocando(p, false, desde, escala);
+		return p == null ? Tocando.BASE : new Tocando(p, p.espelho() != null && JeitoDasAcoes.espelhoDoLado(semente, p.acao()), desde, escala);
 	}
 
 	/** A parte em laço vale enquanto a fase ou a marca do gatilho vale (o tremor do atordoado, o do recuo). */
@@ -289,28 +298,36 @@ public final class AnimadorDaCriatura {
 		return (float) (0.88 + 0.24 * Passada.fracao(semente, SAL_VELOCIDADE));
 	}
 
-	/** O espelho da ação: pela semente e pelo tique do evento (a mesma criatura varia o lado). */
-	public static boolean espelho(long semente, int tique) {
-		return (Passada.mistura(semente ^ SAL_ESPELHO ^ ((long) tique * 0x9E3779B97F4A7C15L)) & 1L) == 1L;
-	}
-
 	private static void base(ModeloDaCriatura m, Estado s, AcoesDaCriatura.Pronta andar, float agora, float wBase) {
+		boolean lado = JeitoDasAcoes.canhota(s.semente);
 		float wa = s.wAndar * wBase;
 		if (wa > 1e-3F) {
 			double f = s.u - Math.floor(s.u);
-			animar(m, andar.definicao(), (float) (f * andar.acao().duracao()), wa);
+			animar(m, andar.definicao(lado), (float) (f * andar.acao().duracao()), wa);
 		}
 		float we = (1.0F - s.wAndar) * wBase;
 		AcoesDaCriatura.Pronta esp = s.espera != null ? s.espera : andar;
 		if (we > 1e-3F) {
-			animar(m, esp.definicao(), esp.acao().tempo((agora - s.desdeEspera) / 20.0F, true), we);
+			animar(m, esp.definicao(lado), esp.acao().tempo((agora - s.desdeEspera) / 20.0F, true), we);
 		}
 	}
 
+	/**
+	 * Toca a ação; na parte do TREMOR, só o desvio em torno do fundo escala pela amplitude da criatura ({@link JeitoDasAcoes#media}): o fundo
+	 * × (1 − f) mais a ação × f, no mesmo tempo (tudo soma no {@code KeyframeAnimations}); a pose da queda e a deriva ficam inteiras.
+	 */
 	private static void tocar(ModeloDaCriatura m, Tocando t, float agora, float peso, CriaturaDoVirus c) {
 		Acao a = t.pronta.acao(t.espelho);
 		float dec = (agora - t.inicio) / 20.0F * t.escala;
-		animar(m, t.pronta.definicao(t.espelho), a.tempo(dec, segura(a, c)), peso);
+		float tempo = a.tempo(dec, segura(a, c));
+		AnimationDefinition fundo = t.pronta.definicaoDaMedia(t.espelho);
+		float f = fundo == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
+		if (Math.abs(f - 1.0F) > 1e-4F) {
+			animar(m, fundo, tempo, peso * (1.0F - f));
+			animar(m, t.pronta.definicao(t.espelho), tempo, peso * f);
+		} else {
+			animar(m, t.pronta.definicao(t.espelho), tempo, peso);
+		}
 	}
 
 	private static void animar(ModeloDaCriatura m, AnimationDefinition d, float t, float peso) {
@@ -384,8 +401,12 @@ public final class AnimadorDaCriatura {
 		if (a.alvos().isEmpty()) {
 			return;
 		}
-		float tempo = a.tempo((agora - t.inicio()) / 20.0F * t.escala(), segura(a, c));
+		float dec = (agora - t.inicio()) / 20.0F * t.escala();
+		float tempo = a.tempo(dec, segura(a, c));
+		Acao fundo = t.pronta().media(t.espelho());
+		float f = fundo == null ? 1.0F : JeitoDasAcoes.fatorDoTremor(a, tempo, dec, JeitoDasAcoes.amplitudeDoTremor(c.getSemente()));
 		float[] v = new float[3];
+		float[] vf = new float[3];
 		double[] rt = Esqueleto.transposta(rRaiz);
 		for (Map.Entry<String, int[]> k : e.cadeias.entrySet()) {
 			String enc = k.getKey();
@@ -402,6 +423,13 @@ public final class AnimadorDaCriatura {
 				continue;
 			}
 			com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(chaves, tempo, v);
+			float[][] fundoDoAlvo = fundo == null ? null : fundo.alvos().get(trilha);
+			if (Math.abs(f - 1.0F) > 1e-4F && fundoDoAlvo != null) {
+				com.devilsden.criaturas.acoes.LeitorDeAcoes.avaliar(fundoDoAlvo, tempo, vf);
+				for (int i = 0; i < 3; i++) {
+					v[i] = vf[i] + f * (v[i] - vf[i]);
+				}
+			}
 			double[] alvo = noMundo(rRaiz, pRaiz, v[0], v[1], v[2]);
 			if (!trilha.equals(enc)) {
 				int[] dela = e.cadeias.get(trilha);
@@ -660,7 +688,7 @@ public final class AnimadorDaCriatura {
 				antes[i] = new float[] {p.x, p.y, p.z, p.xRot, p.yRot, p.zRot};
 			}
 			try {
-				KeyframeAnimations.animate(modelo, andar.definicao(), 0L, 1.0F, VETOR);
+				KeyframeAnimations.animate(modelo, andar.definicao(JeitoDasAcoes.canhota(c.getSemente())), 0L, 1.0F, VETOR);
 				ArvoreDaCriatura arvore = CacheDeArvores.de(c);
 				Map<String, String> pais = new HashMap<>();
 				Map<String, List<float[]>> caixas = new HashMap<>();

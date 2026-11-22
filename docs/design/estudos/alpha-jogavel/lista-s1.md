@@ -1,7 +1,7 @@
 # A lista da S1: o eco e a reverberação (o Sound Physics Remastered, o preset, a medida, o RT60, o kit)
 
-atualizado: 20/11/2026
-cobre: a 1ª tarefa da frente S1 (o anel 2; o pedido 3 do dono): o mod no jogo de teste pela chave `-Pdevilsden.som` (o 1.5.1, o 1.4.10 de reserva, o Presence Footsteps só para o teste), o preset do Devils Den (os 4 arquivos, a linha por tag de cada um dos 15 materiais da S0), a medida do custo no FPS, a prova do eco pelo RT60 (dentro contra fora, com e sem o mod), o kit de escuta dos 3 presets (Q38), o teste do Presence Footsteps com a criatura (Q40), a ficha e o doc 23, cada linha com o onde, a medida e o critério
+atualizado: 21/11/2026
+cobre: a 1ª tarefa da frente S1 (o anel 2; o pedido 3 do dono): o mod no jogo de teste pela chave `-Pdevilsden.som` (o 1.5.1, o 1.4.10 de reserva, o Presence Footsteps só para o teste), o preset do Devils Den (os 3 arquivos no pack; o sound_rates fica com o padrão do mod; a linha por tag de cada um dos 15 materiais da S0), a medida do custo no FPS, a prova do eco pelo RT60 (dentro contra fora, com e sem o mod), o kit de escuta dos 3 presets (Q38), o teste do Presence Footsteps com a criatura (Q40), a ficha e o doc 23, cada linha com o onde, a medida e o critério
 
 > O que está aqui é **PROPOSTA do agente** (os números, os lugares, os critérios), salvo as palavras do dono ("dentro de um espaço fechado,
 > o barulho dos seus passos faz eco, e o barulho da criatura exibindo algum som também faz eco", `docs/design/03-alpha-jogavel.md:84-86`)
@@ -47,7 +47,7 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 | `som/plastico` | 77 | o nosso | 0,5 e 1,0 | 0,4 | 0,5 | a pesquisa, §3.9 |
 | `som/papel` | 28 | o nosso | 0,5 e 1,0 | 0,2 | 0,3 | a pesquisa, §3.9 |
 | `som/borracha` | 12 | o nosso | 0,5 e 1,0 | 0,15 | 0,8 | a pesquisa, §3.9 |
-| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de areia e de cimento: absorve e abafa |
+| `som/saco` | 11 | o nosso | 0,5 e 1,0 | 0,2 | 1,25 | o saco de lixo e a sacola (os 7 blocos que só estão nesta tag; o saco de areia é tecido, e o de cimento, papel): macios e leves, refletem pouco e abafam como a lã, um pouco menos (PROPOSTA a ouvir). São blocos de forma parcial: o mod multiplica a oclusão deles pelo `non_full_block_occlusion_factor` 0,25 (~0,31 por bloco, menos que a parede de concreto, 1,0). Os outros 4 da tag estão em mais de uma e ficam com a 1ª em ordem alfabética: a caixa de papelão com o papel; o fardo de reciclável, a lixeira de coleta seletiva e os produtos no chão com a chapa (a reverificação, 21/11/2026) |
 | `som/entulho` | 80 | STONE | 1,5 e 1,0 | 1,5 | 1,0 | o concreto, o asfalto e o entulho refletem como a pedra (o valor do mod) |
 
 ## 3. A medida do custo (o FPS)
@@ -81,7 +81,7 @@ ordem alfabética (o mapa das tags é ordenado pela chave).
 | id | o quê | o onde |
 |---|---|---|
 | S1.8 | a ficha do Sound Physics Remastered (a versão, o lado, o depende de, os mixins, a licença GPL-3.0, os conflitos com a fonte e a data, o aviso do Linux com o JACK: o contorno `ALSOFT_DRIVERS=pulse`, para a página da P1) e a linha no catálogo | `docs/modpack/` |
-| S1.9 | a seção da S1 (o eco) | `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, sem apagar as outras |
+| S1.9 | a seção da S1 (o eco) | `docs/arquitetura/23-o-som.md`, sem apagar as outras |
 | S1.10 | os roteiros da medida | `mods/dev/roteiros/alpha-s1-*.txt` |
 
 ## 8. O pronto

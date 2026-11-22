@@ -129,6 +129,8 @@ public class CriaturaDoVirus extends Monster {
 	private UUID dono;
 	private byte ultimoEvento;
 	private int tiqueDoUltimoEvento = -1;
+	/** (a V4) No servidor: o tique do jogo da última saída de cada evento nosso, pelo código − 100 (−1: nunca). */
+	private final long[] emitidoEm = {-1L, -1L, -1L, -1L, -1L, -1L, -1L, -1L};
 	/** (a V4) A caça (a percepção, a memória, os degraus, a imunidade): criada na 1ª vez que se pede. */
 	@Nullable
 	private Caca caca;
@@ -224,8 +226,8 @@ public class CriaturaDoVirus extends Monster {
 	}
 
 	/**
-	 * Aplica o genoma: a caixa (os dois lados); a navegação e o modificador da velocidade (só no servidor). Chamado no {@link #setSemente},
-	 * no {@link #readAdditionalSaveData} e, no cliente, quando a semente chega.
+	 * Aplica o genoma: a caixa (os dois lados); a navegação, o modificador da velocidade e o do golpe (o dano de 3 a 6 pela semente, a V4)
+	 * (só no servidor). Chamado no {@link #setSemente}, no {@link #readAdditionalSaveData} e, no cliente, quando a semente chega.
 	 */
 	public void aplicarGenoma() {
 		this.genoma = Genomas.sortear(this.getSemente());
@@ -738,7 +740,15 @@ public class CriaturaDoVirus extends Monster {
 		}
 	}
 
-	/** O lugar da volta perto do alvo: a 12 a 24 blocos, fora da vista dele, o escuro primeiro; null se nenhum serve. */
+	/**
+	 * (a V4) O jogador pode ter o lugar da volta (os pés, + 0,6 e + 1,2) na TELA? O cone largo de 80° ({@code Visao.naTela}): ela nunca
+	 * reaparece no campo de visão (o integrador, 21/11/2026; antes, os 60° do "viu de fato", que caem dentro da tela no FOV de 90 a 110).
+	 */
+	public static boolean pesNaTela(ServerPlayer jogador, Vec3 pes) {
+		return Visao.naTela(jogador, pes.add(0.0, 0.6, 0.0)) || Visao.naTela(jogador, pes.add(0.0, 1.2, 0.0));
+	}
+
+	/** O lugar da volta perto do alvo: a 12 a 24 blocos, fora da tela dele ({@link #pesNaTela}), o escuro primeiro; null se nenhum serve. */
 	@Nullable
 	private Vec3 lugarDaVolta(ServerLevel s, LivingEntity alvo) {
 		RandomSource r = this.random;
@@ -760,7 +770,7 @@ public class CriaturaDoVirus extends Monster {
 					continue;
 				}
 				Vec3 pes = Vec3.atBottomCenterOf(p);
-				if (alvo instanceof ServerPlayer sp && (Visao.viu(sp, pes.add(0.0, 0.6, 0.0)) || Visao.viu(sp, pes.add(0.0, 1.2, 0.0)))) {
+				if (alvo instanceof ServerPlayer sp && pesNaTela(sp, pes)) {
 					break;
 				}
 				if (s.getBrightness(LightLayer.BLOCK, p) <= 7) {
@@ -840,9 +850,19 @@ public class CriaturaDoVirus extends Monster {
 		super.handleEntityEvent(evento);
 	}
 
-	/** Manda um evento nosso aos clientes (o bote, o grito, o giro, o levantar). */
+	/** Manda um evento nosso aos clientes (o bote, o grito, o giro, o levantar); no servidor, guarda o tique do jogo em que saiu. */
 	public void emitir(byte evento) {
+		int i = evento - EventosDaCriatura.BOTE;
+		if (!this.level().isClientSide && i >= 0 && i < this.emitidoEm.length) {
+			this.emitidoEm[i] = this.level().getGameTime();
+		}
 		this.level().broadcastEntityEvent(this, evento);
+	}
+
+	/** O tique do jogo da última vez que o evento nosso saiu do servidor (−1: nunca). Os GameTests conferem o grito do sol. */
+	public long emitidoEm(byte evento) {
+		int i = evento - EventosDaCriatura.BOTE;
+		return i >= 0 && i < this.emitidoEm.length ? this.emitidoEm[i] : -1L;
 	}
 
 	/** O último evento nosso que chegou ao cliente (a V3 anima por ele) e o tique em que chegou (-1: nenhum). */

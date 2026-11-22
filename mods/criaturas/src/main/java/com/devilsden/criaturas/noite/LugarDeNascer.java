@@ -7,6 +7,8 @@ import java.util.Locale;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,11 +17,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -32,12 +33,14 @@ import org.jetbrains.annotations.Nullable;
  * SÓ em chunk que tica (o {@code isPositionEntityTicking} antes de ler qualquer bloco: ler bloco de chunk não carregado o carrega no fio
  * principal), uma coluna por tentativa, espalhadas pelos tiques ({@link DiretorDaNoite#LUGARES_POR_TIQUE} por tique).
  * <ul>
- * <li><b>a caçada</b> ({@link #daCacada}): a 24 a 64 blocos, fora da vista de todos, a ≥ 24 de todo jogador e do ponto de nascer do mundo, na
- * luz de bloco 0; a nota prefere o chão mole (ela sai da terra) e o escuro de uma estrutura (coberto). Nunca a menos de 16;</li>
+ * <li><b>a caçada</b> ({@link #daCacada}): a 24 a 64 blocos, fora da TELA de todos (o cone largo, {@link #naTela}), a ≥ 24 de todo jogador
+ * e do ponto de nascer do mundo, na luz de bloco 0; a nota prefere o chão mole (ela sai da terra) e o escuro de uma estrutura (coberto).
+ * Nunca a menos de 16;</li>
  * <li><b>a encenação</b> ({@link #daEncenacao}: o vulto e a revelação): no cone do jogador e À VISTA dele (a cabeça dela), a 24 a 64 (a
- * revelação, 32 a 48), a ≥ 24 de todos; a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do olho, com nada atrás), o crepúsculo,
- * o fogo perto, a borda da luz, o chão mole;</li>
- * <li><b>a saída</b> ({@link #saida}): para longe do jogador, fora da vista dele e para o escuro, com caminho;</li>
+ * revelação, 32 a 48), a ≥ 24 de todos, NUNCA na luz de bloco ≥ 8 nem no raio da fogueira acesa (6) nem a ≤ 4 do fogo do chão (o padrão
+ * do plano 1.2 até o dono responder; a revisão independente, 21/11/2026); a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do
+ * olho, com nada atrás), o crepúsculo, a borda da luz (1 a 6), o chão mole;</li>
+ * <li><b>a saída</b> ({@link #saida}): para longe do jogador, fora da TELA dele e para o escuro, com caminho;</li>
  * <li><b>o contexto do jogador</b> ({@link #contexto}): o interior e a largura do corredor, o alto, o buraco fechado.</li>
  * </ul>
  */
@@ -89,6 +92,15 @@ public final class LugarDeNascer {
 		if (p == null) {
 			return null;
 		}
+		return avaliarEncenacao(level, jogador, p, perto, crepusculo);
+	}
+
+	/**
+	 * O lugar achado serve à encenação (o {@code TesteDoDiretor.lugarDaEncenacao} o confere no GameTest)? À vista do jogador, longe do ponto de
+	 * nascer e de todo jogador, fora da luz e do fogo; a nota pelo lugar onde se lê. Null se não serve.
+	 */
+	@Nullable
+	static Achado avaliarEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos p, int perto, boolean crepusculo) {
 		Vec3 pes = Vec3.atBottomCenterOf(p);
 		Vec3 cabeca = pes.add(0.0, 1.0, 0.0);
 		if (!Visao.viu(jogador, cabeca) || level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
@@ -100,18 +112,18 @@ public final class LugarDeNascer {
 				return null;
 			}
 		}
+		// o padrão do plano 1.2 até o dono responder: a luz de bloco ≥ 8 impede o nascer ali, e a fogueira acesa e o fogo do chão afastam
+		int luz = level.getBrightness(LightLayer.BLOCK, p);
+		if (luz >= LUZ_QUE_IMPEDE_A_ENCENACAO || fogueiraNoRaio(level, p) || fogoDoChaoPerto(level, p)) {
+			return null;
+		}
 		boolean mole = chaoMole(level, p);
 		boolean ceu = ceuAtras(level, jogador, cabeca);
-		boolean fogo = fogoPerto(level, p);
-		int luz = level.getBrightness(LightLayer.BLOCK, p);
 		boolean borda = luz >= 1 && luz <= 6;
-		int nota = (ceu ? 3 : 0) + (crepusculo && ceu ? 2 : 0) + (fogo ? 2 : 0) + (borda ? 1 : 0) + (mole ? 1 : 0);
+		int nota = (ceu ? 3 : 0) + (crepusculo && ceu ? 2 : 0) + (borda ? 1 : 0) + (mole ? 1 : 0);
 		StringBuilder porque = new StringBuilder(String.format(Locale.ROOT, "a %.1f blocos, à vista", Math.sqrt(jogador.distanceToSqr(pes))));
 		if (ceu) {
 			porque.append(crepusculo ? ", contra o céu do crepúsculo" : ", contra o céu");
-		}
-		if (fogo) {
-			porque.append(", perto do fogo");
 		}
 		if (borda) {
 			porque.append(", na borda da luz");
@@ -156,7 +168,7 @@ public final class LugarDeNascer {
 		return level.noCollision(caixa) && !level.containsAnyLiquid(caixa);
 	}
 
-	/** Fora da vista e longe: a ≥ 24 de todo jogador, a ≥ 24 do ponto de nascer do mundo e fora da vista de todos. */
+	/** Fora da vista e longe: a ≥ 24 de todo jogador, a ≥ 24 do ponto de nascer do mundo e fora da TELA de todos (o cone largo). */
 	static boolean foraDaVistaDeTodos(ServerLevel level, BlockPos p) {
 		Vec3 pes = Vec3.atBottomCenterOf(p);
 		if (level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
@@ -167,11 +179,40 @@ public final class LugarDeNascer {
 			if (outro.isSpectator()) {
 				continue;
 			}
-			if (outro.distanceToSqr(pes) < min || Visao.viu(outro, pes.add(0.0, 0.6, 0.0)) || Visao.viu(outro, pes.add(0.0, 1.2, 0.0))) {
+			if (outro.distanceToSqr(pes) < min || naTelaDe(outro, pes.add(0.0, 0.6, 0.0)) || naTelaDe(outro, pes.add(0.0, 1.2, 0.0))) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * O ponto está no cone da TELA ({@link ParametrosDaNoite#CONE_DA_TELA_GRAUS}: 80° para cada lado do olhar)? Conta pura (o olho, a direção
+	 * do olhar normalizada, o ponto). As decisões de tirar do mundo e o nascer fora da vista usam este cone, não os 60° da {@code Visao}: o
+	 * campo de visão do jogo é vertical, e a borda da tela larga passa dos 60° acima do FOV ~81 (a revisão independente, 21/11/2026).
+	 */
+	public static boolean naTela(Vec3 olho, Vec3 olhar, Vec3 ponto) {
+		Vec3 ate = ponto.subtract(olho);
+		double d = ate.length();
+		if (d < 1.0E-6) {
+			return true;
+		}
+		return ate.dot(olhar) / d >= COS_DO_CONE_DA_TELA;
+	}
+
+	/** O jogador pode ter o ponto na tela: a até 96 blocos do olho (a {@code Visao}), no cone largo e sem bloco no caminho. */
+	static boolean naTelaDe(ServerPlayer jogador, Vec3 ponto) {
+		Vec3 olho = jogador.getEyePosition();
+		if (olho.distanceToSqr(ponto) > Visao.DISTANCIA_QUADRADA || !naTela(olho, jogador.getViewVector(1.0F), ponto)) {
+			return false;
+		}
+		return jogador.level().clip(new ClipContext(olho, ponto, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType()
+				== HitResult.Type.MISS;
+	}
+
+	/** O jogador pode ter a entidade na tela: o olho dela ou o meio do corpo (o par da {@code Visao.viu}, no cone largo). */
+	static boolean naTelaDe(ServerPlayer jogador, Entity entidade) {
+		return naTelaDe(jogador, entidade.getEyePosition()) || naTelaDe(jogador, entidade.position().add(0.0, entidade.getBbHeight() * 0.5, 0.0));
 	}
 
 	/** O chão mole embaixo (o que a pá cava: a terra, a areia, o cascalho, a cinza): ela sai da terra e se enterra ali. */
@@ -197,11 +238,21 @@ public final class LugarDeNascer {
 		return level.clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType() == HitResult.Type.MISS;
 	}
 
-	/** Um fogo aceso a ≤ 4 blocos (a fogueira, o fogo do chão): ela se lê na luz dele. */
-	static boolean fogoPerto(ServerLevel level, BlockPos p) {
-		for (BlockPos q : BlockPos.betweenClosed(p.offset(-4, -1, -4), p.offset(4, 2, 4))) {
-			BlockState s = level.getBlockState(q);
-			if (s.is(BlockTags.FIRE) || (s.is(BlockTags.CAMPFIRES) && s.getValue(CampfireBlock.LIT))) {
+	/**
+	 * Uma fogueira acesa (a do jogo, a das almas) com o lugar dentro do raio dela ({@code CustosDoCaminho.RAIO_MAX}, 6: o maior que a
+	 * navegação dela fecha), pela varredura das entidades de bloco dos chunks já carregados (o {@code FontesDeCalor} da V4).
+	 */
+	static boolean fogueiraNoRaio(ServerLevel level, BlockPos p) {
+		FontesDeCalor fontes = new FontesDeCalor();
+		fontes.refazer(level, p, null);
+		return fontes.dentro(p, CustosDoCaminho.RAIO_MAX) != null;
+	}
+
+	/** Um fogo do chão (o do jogo, o radioativo da Terra: a tag do fogo) a ≤ 4 blocos (a caixa de 9 × 4 × 9 em volta dos pés). */
+	static boolean fogoDoChaoPerto(ServerLevel level, BlockPos p) {
+		for (BlockPos q : BlockPos.betweenClosed(p.offset(-FOGO_DO_CHAO_PERTO, -1, -FOGO_DO_CHAO_PERTO), p.offset(FOGO_DO_CHAO_PERTO, 2,
+				FOGO_DO_CHAO_PERTO))) {
+			if (level.isLoaded(q) && level.getBlockState(q).is(BlockTags.FIRE)) {
 				return true;
 			}
 		}
@@ -229,7 +280,7 @@ public final class LugarDeNascer {
 				continue;
 			}
 			int nota = 0;
-			if (!Visao.viu(jogador, Vec3.atBottomCenterOf(p).add(0.0, 1.0, 0.0))) {
+			if (!naTelaDe(jogador, Vec3.atBottomCenterOf(p).add(0.0, 1.0, 0.0))) {
 				nota += 4;
 			}
 			nota += (15 - level.getBrightness(LightLayer.BLOCK, p)) / 5;
@@ -247,14 +298,17 @@ public final class LugarDeNascer {
 		return melhor;
 	}
 
-	/** O contexto do jogador para a seleção (o interior e o corredor, o alto, o buraco fechado). */
-	static SelecaoPeloContexto.Contexto contexto(ServerLevel level, ServerPlayer jogador, int degrau) {
+	/**
+	 * O contexto do jogador para a seleção (o interior e o corredor, o alto, o buraco fechado), com o degrau da noite (o peso do crescer) e a
+	 * noite do calendário dele (o filtro da silenciosa).
+	 */
+	static SelecaoPeloContexto.Contexto contexto(ServerLevel level, ServerPlayer jogador, int degrau, int noite) {
 		BlockPos p = jogador.blockPosition();
 		boolean interior = !level.canSeeSky(p.above());
 		double corredor = interior ? largura(level, p) : 99.0;
 		boolean noAlto = noAlto(level, jogador);
 		boolean buraco = interior && corredor <= 3.0 && fechado(level, p);
-		return new SelecaoPeloContexto.Contexto(interior, corredor, noAlto, buraco, degrau);
+		return new SelecaoPeloContexto.Contexto(interior, corredor, noAlto, buraco, degrau, noite);
 	}
 
 	/** A largura livre em volta dos pés (o menor dos dois eixos, até 8 para cada lado). */

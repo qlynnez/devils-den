@@ -2,7 +2,12 @@ package com.devilsden.criaturas.noite;
 
 import java.util.Locale;
 
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -22,19 +27,23 @@ import org.jetbrains.annotations.Nullable;
  * longe do jogador (o alarme falso, o mundo se assentando): a porta que range, os cacos do vidro, o metal de um veículo, o móvel de madeira que
  * cai. É o som do próprio jogo (o do bloco), não o da criatura: o som orgânico dela é da V6 ({@link SonsDoDiretor}). Lê só em chunk que tica.
  * <p>
- * O volume cobre a distância até o jogador (o alcance de um som é 16 × o volume), sempre baixo de perto: o sinal é um sussurro do mundo, não
- * um susto.
+ * O som vai SÓ ao jogador da noite (o pacote direto, não o mundo inteiro), no nível do SUSSURRO a qualquer distância (o
+ * {@code ParametrosDaNoite.SUSSURRO_*}: o pico de cada toque no ouvido no nível do vento calmo; o volume que cobre a distância pelo
+ * {@link VolumeDoDiretor#doSinal}, com e sem o Sound Physics): o sinal é um sussurro do mundo, não um susto. ⚑ Até 21/11/2026, o volume ia
+ * de 0,25 a 0,8 × (d/16 + 0,3) pelo {@code level.playSound}, e o alcance de um som é 16 × o volume: além de ~16 a 28 blocos, o jogador nem
+ * recebia o pacote (o pedido V5, item 6, quer os sinais OUVIDOS; o integrador aprovou o conserto).
  */
 final class SinaisDaNoite {
-	/** Um toque: o nome (o registro), o som, o volume de base e o tom. */
-	record Toque(String nome, SoundEvent som, float volume, float tomMin, float tomMax) {
+	/** Um toque: o nome (o registro), o som, o nível do sussurro no ouvido (o {@code ParametrosDaNoite.SUSSURRO_*}) e o tom. */
+	record Toque(String nome, SoundEvent som, float nivel, float tomMin, float tomMax) {
 	}
 
-	static final Toque PORTA = new Toque("a porta que range", SoundEvents.WOODEN_DOOR_OPEN, 0.8F, 0.45F, 0.65F);
-	static final Toque PORTA_DE_FERRO = new Toque("a porta de ferro que range", SoundEvents.IRON_DOOR_OPEN, 0.8F, 0.45F, 0.6F);
-	static final Toque CACOS = new Toque("os cacos", SoundEvents.GLASS_BREAK, 0.35F, 0.6F, 0.9F);
-	static final Toque METAL = new Toque("o metal", SoundEvents.ANVIL_LAND, 0.25F, 0.45F, 0.7F);
-	static final Toque MOVEL = new Toque("o móvel que cai", SoundEvents.WOOD_BREAK, 0.7F, 0.5F, 0.7F);
+	static final Toque PORTA = new Toque("a porta que range", SoundEvents.WOODEN_DOOR_OPEN, ParametrosDaNoite.SUSSURRO_PORTA, 0.45F, 0.65F);
+	static final Toque PORTA_DE_FERRO = new Toque("a porta de ferro que range", SoundEvents.IRON_DOOR_OPEN, ParametrosDaNoite.SUSSURRO_PORTA_DE_FERRO,
+			0.45F, 0.6F);
+	static final Toque CACOS = new Toque("os cacos", SoundEvents.GLASS_BREAK, ParametrosDaNoite.SUSSURRO_CACOS, 0.6F, 0.9F);
+	static final Toque METAL = new Toque("o metal", SoundEvents.ANVIL_LAND, ParametrosDaNoite.SUSSURRO_METAL, 0.45F, 0.7F);
+	static final Toque MOVEL = new Toque("o móvel que cai", SoundEvents.WOOD_BREAK, ParametrosDaNoite.SUSSURRO_MOVEL, 0.5F, 0.7F);
 
 	private SinaisDaNoite() {
 	}
@@ -58,23 +67,31 @@ final class SinaisDaNoite {
 			if (t == null) {
 				continue;
 			}
-			double dist = Math.sqrt(jogador.distanceToSqr(Vec3.atCenterOf(p)));
-			float volume = (float) Math.max(t.volume(), t.volume() * (dist / 16.0 + 0.3));
+			Vec3 onde = Vec3.atCenterOf(p);
+			double dist = jogador.getEyePosition().distanceTo(onde);
+			// só ao jogador (o pacote direto: sem o corte do servidor em 16 × o volume), no sussurro a qualquer distância
+			float volume = VolumeDoDiretor.doSinal(t.nivel(), dist);
 			float tom = Mth.lerp(r.nextFloat(), t.tomMin(), t.tomMax());
-			level.playSound(null, p, t.som(), SoundSource.BLOCKS, volume, tom);
-			return String.format(Locale.ROOT, "%s em (%d, %d, %d), a %.0f blocos", t.nome(), p.getX(), p.getY(), p.getZ(), dist);
+			jogador.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(t.som()), SoundSource.BLOCKS, onde.x, onde.y,
+					onde.z, volume, tom, r.nextLong()));
+			return String.format(Locale.ROOT, "%s em (%d, %d, %d), a %.0f blocos, o volume %.2f (o sussurro %.3f no ouvido)", t.nome(), p.getX(),
+					p.getY(), p.getZ(), dist, volume, t.nivel());
 		}
 		return null;
 	}
 
-	/** O toque de um bloco, pelo que ele é (a porta) ou pelo som dele (o vidro, o metal, a madeira); null se não soa. */
+	/**
+	 * O toque de um bloco, pelo que ele é (a porta) ou pelo som dele (o vidro, o metal, a madeira); null se não soa. O vidro é o do jogo (a
+	 * vidraça das Ruínas) e o nosso da S0 ({@code SonsDosMateriais.tipo(Material.VIDRO)}: os cacos de vidro, as garrafas, o balcão de vidro,
+	 * o box, os espelhos; a revisão independente, 21/11/2026).
+	 */
 	@Nullable
 	static Toque toque(BlockState s) {
 		if (s.is(BlockTags.DOORS) || s.is(BlockTags.TRAPDOORS) || s.is(BlockTags.FENCE_GATES)) {
 			return s.getSoundType() == SoundType.METAL ? PORTA_DE_FERRO : PORTA;
 		}
 		SoundType t = s.getSoundType();
-		if (t == SoundType.GLASS) {
+		if (t == SoundType.GLASS || t == SonsDosMateriais.tipo(Material.VIDRO)) {
 			return CACOS;
 		}
 		if (t == SoundType.METAL || t == SoundType.ANVIL || t == SoundType.CHAIN || t == SoundType.LANTERN || t == SoundType.COPPER

@@ -1,0 +1,7 @@
+# O preset do eco no jogo de teste (o A-03 da AA-1a, 21/11/2026; feito pela V6): só abre um mundo com o Sound Physics (o -Pdevilsden.som) e
+# sai. A prova no log do jogo: a linha "[som] o Sound Physics Remastered no jogo: ... (o fator 1.00); o preset do Devils Den: 15 tags de
+# material na refletividade e 15 na oclusão"; e, no run/config/sound_physics_remastered/ da pasta de build, os 3 arquivos do preset.
+distancia 8
+mundo teste_alpha_aa_v6e 20261003
+sincronizar 200
+esperar 100

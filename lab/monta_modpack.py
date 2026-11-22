@@ -30,10 +30,14 @@
                                            0.19.5 e as bibliotecas do app da CurseForge, o Java 17 do app, o servidor 1.20.1 do cache
                                            do Loom, o Fabric API 0.92.12 do cache do Gradle). A rodada A (só o pacote) carrega os mods
                                            e para no aviso do EULA (nada se aceita); a B (--gametest: o pacote e o jar do dev) roda os
-                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. O jeito certo é pela fila,
-                                           por dentro da trava: bash <integrador>/maquina_sozinha.sh P0 python lab/monta_modpack.py
-                                           servidor --gametest (com DD_SENHA_DESDE para guardar a hora). Sozinho, toma uma vaga leve e
-                                           recusa (ou espera, com --espera) durante o build inteiro e a medida da máquina sozinha.
+                                           GameTests do dev no modo de teste do Fabric, o mesmo do trem. O jar provado é SEMPRE o
+                                           montado dos jars do commit que a trava validou (em <saída>/servidor/, com o commit no nome;
+                                           nunca o teste/ de antes), e tem de ser o mesmo arquivo do envio/, se ele existir (senão
+                                           recusa: monte o envio de novo); a saída diz o commit, o sha256 e o MD5 dele junto do
+                                           PASSOU. O jeito certo é pela fila, por dentro da trava: bash <integrador>/maquina_sozinha.sh
+                                           P0 python lab/monta_modpack.py servidor --gametest (com DD_SENHA_DESDE para guardar a
+                                           hora). Sozinho, toma uma vaga leve e recusa (ou espera, com --espera) durante o build
+                                           inteiro e a medida da máquina sozinha.
   opções: --build PASTA (padrão: a pasta do build do trem), --saida PASTA (padrão: C:\\Users\\pedro\\.devilsden-build\\curseforge),
           --commit-do-build HASH (quando a pasta do build não tem o relatório do trem)
 
@@ -548,10 +552,32 @@ def junit_resumo(p):
     return f"{casos} casos, {falhas} falhas, {erros} erros"
 
 
+def jar_da_prova(copiados, versao, commit, saida):
+    """O jar que a fumaça prova: SEMPRE montado dos jars do commit que a trava acabou de validar, num caminho com o commit (nunca o
+    teste/ de uma montagem anterior: o nome dele não leva o commit, e o mod_version fica igual entre os trens). A montagem é
+    reprodutível: o mesmo commit dá o mesmo arquivo do modo envio. Devolve o caminho, o sha256 e o MD5."""
+    jar = monta_jar(copiados, versao, commit, saida / "servidor" / f"devilsden-{versao}+{MINECRAFT}-{commit}.jar")
+    dados = jar.read_bytes()
+    return jar, hashlib.sha256(dados).hexdigest(), hashlib.md5(dados).hexdigest()
+
+
+def confere_envio(saida, versao, sha):
+    """O jar de envio, se já existe, tem de ser o mesmo arquivo do provado; senão a fumaça provaria um jar que não é o que se envia."""
+    envio = saida / "envio" / f"devilsden-{versao}+{MINECRAFT}.jar"
+    if not envio.exists():
+        return f"o de envio ainda não existe ({envio})"
+    sha_envio = hashlib.sha256(envio.read_bytes()).hexdigest()
+    if sha_envio != sha:
+        raise Recusa(f"o jar de envio ({envio}, sha256 {sha_envio[:12]}…) não é o do commit validado (sha256 {sha[:12]}…): monte "
+                     "o envio de novo (python lab/monta_modpack.py envio) antes da fumaça")
+    return f"é o mesmo arquivo do de envio ({envio})"
+
+
 def servidor_de_fumaca(a, commit, versao, copiados):
-    jar = a.saida / "teste" / f"devilsden-{versao}+{MINECRAFT}.jar"
-    if not jar.exists():
-        jar = monta_jar(copiados, versao, commit, jar)
+    jar, sha, md5 = jar_da_prova(copiados, versao, commit, a.saida)
+    sobre_o_envio = confere_envio(a.saida, versao, sha)
+    provado = f"o jar provado: {jar.name} (o commit {commit}; sha256 {sha}; MD5 {md5}); {sobre_o_envio}"
+    print(provado, flush=True)
     dev = a.build / "mods" / "dev" / "libs" / f"devilsden-dev-{versao}.jar"
     if a.gametest:
         if not dev.exists():
@@ -599,6 +625,7 @@ def servidor_de_fumaca(a, commit, versao, copiados):
             passou = r["codigo"] == 0 and r["junit"].exists() and " 0 falhas, 0 erros" in resumo_j and not faltam
             print(f"  o junit: {resumo_j}; " + ("PASSOU" if passou else "NÃO PASSOU"))
         ok = ok and passou
+    print(f"\n{'PASSOU' if ok else 'NÃO PASSOU'}: {provado}")
     return 0 if ok else 1
 
 

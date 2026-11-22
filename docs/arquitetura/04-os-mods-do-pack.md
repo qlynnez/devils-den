@@ -1,7 +1,7 @@
 ---
 title: Os mods do pack — o build multi-projeto em mods/
-atualizado: 06/10/2026
-cobre: mods/settings.gradle, mods/gradle.properties, mods/build.gradle, os build.gradle de nucleo, terra, atmosfera, ruinas, carros e dev; onde ficam os jars e tudo o que é gerado
+atualizado: 21/11/2026
+cobre: mods/settings.gradle, mods/gradle.properties, mods/build.gradle, os build.gradle de nucleo, terra, atmosfera, ruinas, carros, decoracao, criaturas, graficos e dev; onde ficam os jars e tudo o que é gerado
 ---
 
 # Os mods do pack
@@ -13,7 +13,7 @@ jar, e o `dev` abre o jogo de teste com todos juntos. A lista de mods planejados
 conversam estão em [[../design/02-roteiro-capitulo-1]]. O molde de mod sozinho continua sendo o
 `lab/mod-teste/` ([[02-anatomia-de-um-mod]]).
 
-Estado em 06/10/2026 (M4a):
+Estado em 06/10/2026 (M4a), com as linhas da decoração (15/10/2026) e da Alpha jogável (as criaturas e os gráficos, 21/11/2026):
 
 | subprojeto | mod (id) | o que tem hoje | depende de |
 |---|---|---|---|
@@ -23,6 +23,8 @@ Estado em 06/10/2026 (M4a):
 | `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]); desde o M4A1a, os blocos da ferrovia: o trilho em bloco dono, as curvas, a passagem de nível, o para-choque ([[10-a-ferrovia]]) | núcleo, terra |
 | `mods/carros` | devilsden_carros | os veículos abandonados (M4a): quinze tipos nas rodovias, nas ruas, nas avenidas, nos estacionamentos, nos postos e nos pontos de ônibus, com a pose, os amassados e a colisão, desenhados a partir dos modelos do Blockbench ([[09-os-carros]]) | núcleo, terra, ruínas |
 | `mods/decoracao` | devilsden_decoracao | os móveis dos interiores das cidades (a 1ª e a 2ª leva, 15/10/2026): o escritório, a vendinha, o mercado, a farmácia, o hospital, a praça, o shopping, as caras da loja (o bar, o restaurante, a lanchonete, a loja de roupa), a escola, a igreja e a casa, e o lixo nas calçadas, postos pelo gancho das Ruínas sem mudar os prédios ([[14-a-decoracao]]) | núcleo, terra, ruínas, carros |
+| `mods/criaturas` | devilsden_criaturas | as criaturas da noite da Alpha jogável (19 a 21/11/2026): a entidade sem disco, o genoma e a variedade, o corpo e as ações, a caça e o abrigo, o diretor da noite e os sons da criatura ([[21-as-criaturas]]) | núcleo, terra |
+| `mods/graficos` | devilsden_graficos | só cliente: o menu "Qualidade gráfica" com os 5 degraus e a entrega do shader (a G3 da Alpha, feita em 21/11/2026: [[24-os-graficos]], a seção 8) | núcleo |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 
 - **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e

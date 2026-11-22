@@ -1,5 +1,6 @@
 package com.devilsden.criaturas.goals.caca;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -14,7 +15,11 @@ import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.mixin.AlvoDaAranhaAcessor;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
+import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
+import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
@@ -50,7 +55,7 @@ import org.jetbrains.annotations.Nullable;
  * IMUNIDADE de 8 a 15 s pela mesma classe (o DANO ou o FOGO) desde a volta, com o golpe "sem efeito" ({@link #imune}).</li>
  * <li><b>A volta mudada</b> pelas regras da V2: a marca do atordoar no começo ({@link #marcarOAtordoar}: a crosta, o toco novo) e a do
  * levantar na volta ({@link #registrarVolta}: o toco que vira broto, o broto que cresce); a QUEIMADA no fogo. Na volta ela retoma o último
- * alvo ({@link #aoVoltar}).</li>
+ * alvo, se ele está fora da graça ({@link #aoVoltar}).</li>
  * <li><b>O sol</b>: fora da faixa da noite do relógio e com o céu à vista, grita e se enterra (sai do mundo).</li>
  * </ul>
  */
@@ -89,7 +94,7 @@ public final class Caca {
 	public static final double PRESENCA_PERTO = 12.0;
 	/** Na ESPREITA (rondando para o diretor), ela só caça quem ela percebe a até 6 blocos. */
 	public static final double ESPREITA_CACA_A = 6.0;
-	/** Na volta, ela retoma o último alvo a até 64 blocos. */
+	/** Na volta, ela retoma o último alvo a até 64 blocos, se ele está fora da graça ({@link #retomavel}). */
 	public static final double RETOMA_ATE = 64.0;
 	/** Quem anda para longe dela a 2 blocos/s ou mais foge (o bote sem o aviso parado e sem o recobrar). */
 	public static final double FOGE_DESDE = 0.1;
@@ -326,14 +331,20 @@ public final class Caca {
 		return (this.velDoAlvo.x * dx + this.velDoAlvo.z * dz) / d >= FOGE_DESDE;
 	}
 
-	/** O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. */
+	/**
+	 * O jogador que ela vê, o mais perto, até {@code ate} blocos; null se nenhum. Quem está na graça (uma criatura o pegou nesta noite: a V5,
+	 * {@code DiretorDaNoite.emGraca}) não é escolhido: em grupo, a caçadora de outro jogador não volta a caçá-lo até o amanhecer (a revisão
+	 * independente, 21/11/2026).
+	 */
 	@Nullable
 	private Player acharQuemVe(double ate) {
 		Player melhor = null;
 		double melhorD = ate * ate;
+		ServerLevel mundo = this.c.level() instanceof ServerLevel s ? s : null;
 		for (Player p : this.c.level().players()) {
 			double d = p.distanceToSqr(this.c);
-			if (d < melhorD && d <= Percepcao.CLARO_MAX * Percepcao.CLARO_MAX && Percepcao.ve(this.c, p)) {
+			if (d < melhorD && d <= Percepcao.CLARO_MAX * Percepcao.CLARO_MAX && (mundo == null || !DiretorDaNoite.emGraca(mundo, p.getUUID()))
+					&& Percepcao.ve(this.c, p)) {
 				melhor = p;
 				melhorD = d;
 			}
@@ -607,7 +618,8 @@ public final class Caca {
 
 	/**
 	 * Ela voltou a andar depois de um atordoado ou de um enterrar: a imunidade pela classe do degrau (de 8 a 15 s) e o alvo de volta (o
-	 * último, se vivo e a até 64 blocos: a CACA; senão a PROCURA no último ponto).
+	 * último, se vivo, a até 64 blocos e fora da graça: a CACA; senão a PROCURA no último ponto). Quem está na graça
+	 * ({@code DiretorDaNoite.emGraca}) não volta a ser alvo, nem o de agora nem o último (a reverificação, 21/11/2026, N24).
 	 */
 	public void aoVoltar(MaquinaDaCriatura.Degrau degrau) {
 		RandomSource r = this.c.getRandom();
@@ -619,9 +631,14 @@ public final class Caca {
 			this.imuneDanoAte = t + imune;
 		}
 		LivingEntity alvo = this.c.getTarget();
+		if (alvo instanceof Player p && this.naGraca(p)) {
+			// na graça (ela ou outra o pegou nesta noite): ninguém o caça até o amanhecer, nem na volta
+			this.c.setTarget(null);
+			alvo = null;
+		}
 		if ((alvo == null || !alvo.isAlive()) && this.ultimoAlvo != null) {
 			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
-			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+			if (this.retomavel(p)) {
 				this.c.setTarget(p);
 				alvo = p;
 			}
@@ -653,25 +670,125 @@ public final class Caca {
 		}
 	}
 
+	/** Apaga só o destino guardado da aranha, sem parar o caminho de agora (ela segue o caminho até o fim e para lá, sem ir reto depois). */
+	public void apagarDestinoDaAranha() {
+		if (this.c.getNavigation() instanceof WallClimberNavigation aranha) {
+			((AlvoDaAranhaAcessor) aranha).devilsden$setPathToPosition(null);
+		}
+	}
+
+	// ---------------------------------------------------------------- a fogueira acesa (a revisão independente, 21/11/2026)
+
+	/** O raio da fogueira acesa para ela: o mesmo do caminho (de 4 a 6 blocos, pela semente: {@code CustosDoCaminho.raioDaFogueira}). */
+	public int raioDaFogueira() {
+		return CustosDoCaminho.raioDaFogueira(this.c.getSemente());
+	}
+
+	/** As fogueiras acesas perto dela e do alvo (a lista da navegação, refeita a cada 10 tiques; vazia se a navegação não é a nossa). */
+	private List<BlockPos> fogueiras() {
+		FontesDeCalor fontes = NavegacaoDaCriatura.fontes(this.c);
+		return fontes == null ? List.of() : fontes.fogueiras();
+	}
+
+	/** O ponto está no raio de uma fogueira acesa? A conta do caminho (a célula do ponto e a da fogueira, {@code dentroDoRaio}). */
+	public boolean noRaioDaFogueira(Vec3 ponto) {
+		BlockPos p = BlockPos.containing(ponto);
+		int raio = this.raioDaFogueira();
+		for (BlockPos f : this.fogueiras()) {
+			if (CustosDoCaminho.dentroDoRaio(p.getX(), p.getY(), p.getZ(), f.getX(), f.getY(), f.getZ(), raio)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A FOGUEIRA SEGURA O ALVO: ele está no raio de uma fogueira acesa, ou a reta dela até ele passa pelo raio. Então nada de aviso nem de
+	 * bote: o raio de 4 a 6 blocos fecha os nós do caminho, mas o bote vai pelo controle do corpo, sem caminho, e entrava no raio (a
+	 * revisão independente, 21/11/2026; o plano: "a fogueira acesa e alimentada afasta num raio de 4 a 6 blocos enquanto queima").
+	 */
+	public boolean fogueiraSegura(LivingEntity alvo) {
+		int raio = this.raioDaFogueira();
+		List<BlockPos> lista = this.fogueiras();
+		if (lista.isEmpty()) {
+			return false;
+		}
+		BlockPos dele = alvo.blockPosition();
+		Vec3 de = this.c.position();
+		Vec3 ate = alvo.position();
+		for (BlockPos f : lista) {
+			if (CustosDoCaminho.dentroDoRaio(dele.getX(), dele.getY(), dele.getZ(), f.getX(), f.getY(), f.getZ(), raio)) {
+				return true;
+			}
+			if (distanciaAoSegmentoSq(new Vec3(f.getX() + 0.5, f.getY(), f.getZ() + 0.5), de, ate) <= (double) raio * raio) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O quadrado da distância do ponto ao segmento de {@code a} a {@code b}. */
+	public static double distanciaAoSegmentoSq(Vec3 p, Vec3 a, Vec3 b) {
+		Vec3 ab = b.subtract(a);
+		double l2 = ab.lengthSqr();
+		double t = l2 < 1.0E-9 ? 0.0 : Math.max(0.0, Math.min(1.0, p.subtract(a).dot(ab) / l2));
+		return p.distanceToSqr(a.add(ab.scale(t)));
+	}
+
+	/** O ponto, ou, se ele cai no raio de uma fogueira acesa, o mesmo rumo a partir dela até 1,5 bloco além do raio (o flanco por fora). */
+	public Vec3 foraDoRaio(Vec3 ponto) {
+		int raio = this.raioDaFogueira();
+		Vec3 p = ponto;
+		for (BlockPos f : this.fogueiras()) {
+			BlockPos b = BlockPos.containing(p);
+			if (!CustosDoCaminho.dentroDoRaio(b.getX(), b.getY(), b.getZ(), f.getX(), f.getY(), f.getZ(), raio)) {
+				continue;
+			}
+			Vec3 meio = new Vec3(f.getX() + 0.5, p.y, f.getZ() + 0.5);
+			Vec3 rumo = p.subtract(meio);
+			if (rumo.lengthSqr() < 1.0E-6) {
+				rumo = this.c.position().subtract(meio).multiply(1.0, 0.0, 1.0);
+			}
+			if (rumo.lengthSqr() < 1.0E-6) {
+				rumo = new Vec3(1.0, 0.0, 0.0);
+			}
+			p = meio.add(rumo.normalize().scale(raio + 1.5));
+		}
+		return p;
+	}
+
 	/** As metas da caça podem movê-la? Não quando o diretor a encena (o vulto, a revelação: a V5 a move sozinha). */
 	public boolean livre() {
 		return !ContextoDaNoite.encenada(this.c);
 	}
 
-	/** O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. */
+	/**
+	 * O alvo para a volta: o de agora, se vivo; senão o último, se é jogador válido a até 64 blocos; null se nenhum. Quem está na graça
+	 * ({@code DiretorDaNoite.emGraca}) não volta a ser alvo, nem o de agora nem o último (a reverificação, 21/11/2026, N11 e N24).
+	 */
 	@Nullable
 	public LivingEntity alvoParaAVolta() {
 		LivingEntity alvo = this.c.getTarget();
-		if (alvo != null && alvo.isAlive() && alvo.level() == this.c.level()) {
+		if (alvo != null && alvo.isAlive() && alvo.level() == this.c.level() && !(alvo instanceof Player p && this.naGraca(p))) {
 			return alvo;
 		}
 		if (this.ultimoAlvo != null) {
 			Player p = this.c.level().getPlayerByUUID(this.ultimoAlvo);
-			if (p != null && Percepcao.alvoValido(p) && p.distanceTo(this.c) <= RETOMA_ATE) {
+			if (this.retomavel(p)) {
 				return p;
 			}
 		}
 		return null;
+	}
+
+	/** O último alvo serve para a volta: jogador válido, fora da graça e a até {@link #RETOMA_ATE} blocos. */
+	private boolean retomavel(@Nullable Player p) {
+		return p != null && Percepcao.alvoValido(p) && !this.naGraca(p) && p.distanceTo(this.c) <= RETOMA_ATE;
+	}
+
+	/** O jogador está na graça (uma criatura o pegou nesta noite: a V5, {@code DiretorDaNoite.emGraca})? */
+	private boolean naGraca(Player p) {
+		return this.c.level() instanceof ServerLevel s && DiretorDaNoite.emGraca(s, p.getUUID());
 	}
 
 	/** O tempo que falta de imunidade da classe (0: nenhuma). Para o {@code /dd} e os testes. */

@@ -144,6 +144,23 @@ public final class Percepcao {
 		return quem.level().clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, quem)).getType() == HitResult.Type.MISS;
 	}
 
+	/**
+	 * A LINHA DO GOLPE (a revisão independente, 21/11/2026): nenhum bloco com colisão do olho dela ao olho ou ao meio do corpo dele (a forma
+	 * COLLIDER: a parede, a porta fechada, o vidro e o painel de vidro contam; o vidro e o painel têm a forma VISUAL vazia,
+	 * {@code AbstractGlassBlock.java:17-19}, {@code IronBarsBlock.java:63-65}). O golpe, o aviso e o bote pedem esta linha; o "ver" (o
+	 * {@link #ve}) segue pela VISUAL e pelo faro: ela vê pela janela e sente através da parede, mas não golpeia nem dá o bote através delas.
+	 */
+	public static boolean linhaDoGolpe(Entity quem, Entity alvo) {
+		Vec3 olho = quem.getEyePosition();
+		return linhaSemColisao(quem, olho, alvo.getEyePosition())
+				|| linhaSemColisao(quem, olho, alvo.position().add(0.0, alvo.getBbHeight() * 0.5, 0.0));
+	}
+
+	/** Nenhum bloco com colisão no caminho (a forma COLLIDER). */
+	public static boolean linhaSemColisao(Entity quem, Vec3 de, Vec3 ate) {
+		return quem.level().clip(new ClipContext(de, ate, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, quem)).getType() == HitResult.Type.MISS;
+	}
+
 	/** O cosseno do ângulo entre o olhar do jogador e o ponto (1: bem no meio do olhar; −1: nas costas), em 3D. */
 	public static double cossenoDoOlhar(Entity jogador, Vec3 ponto) {
 		Vec3 ate = ponto.subtract(jogador.getEyePosition());

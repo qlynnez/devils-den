@@ -8,6 +8,7 @@
 		"FogueiraMixin",
 		"FogueiraDoBlocoMixin",
 		"OuvidoDoMundoMixin",
+		"QuebraCaladaMixin",
 		"AlvoDaAranhaAcessor",
 		"EstadoDoCaminhoAcessor"
 	],

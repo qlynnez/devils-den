@@ -1,0 +1,8 @@
+version:3465
+renderDistance:8
+graphicsMode:1
+particles:1
+renderClouds:"fast"
+entityShadows:false
+biomeBlendRadius:1
+directionalAudio:true

@@ -45,6 +45,7 @@ class CandidatosDasRuinasTest {
 	private static final Path TAG = RECURSOS.resolve("data/devilsden_ruinas/tags/blocks/vasculhaveis.json");
 	private static final Path ESTADOS = RECURSOS.resolve("assets/devilsden_ruinas/blockstates");
 	private static final Path LISTA = Path.of("../../docs/design/estudos/alpha-jogavel/lista-l3.md");
+	private static final Path LINGUAS = RECURSOS.resolve("assets/devilsden_ruinas/lang");
 
 	@Test
 	void todoCandidatoTemADecisaoEARazao() {
@@ -146,6 +147,21 @@ class CandidatosDasRuinasTest {
 			assertEquals(c.guarda(), naLista.get(c.id()), c.id() + ": a decisão da lista e a da classe");
 		}
 		assertEquals(CandidatosDasRuinas.TODOS.size(), naLista.size(), "a lista e a classe têm os mesmos");
+	}
+
+	/**
+	 * As mensagens ao jogador (a revisão independente de 21/11/2026: nada fixo em português): as chaves que o clique usa existem nas duas
+	 * línguas das Ruínas, com o texto não vazio (as chaves e os textos são da L0, a decisão do integrador).
+	 */
+	@Test
+	void asMensagensTemAChaveNasDuasLinguas() throws IOException {
+		for (String lingua : List.of("en_us.json", "pt_br.json")) {
+			JsonObject textos = JsonParser.parseString(Files.readString(LINGUAS.resolve(lingua), StandardCharsets.UTF_8)).getAsJsonObject();
+			for (String chave : List.of(RuinasQueGuardam.MENSAGEM_NADA, RuinasQueGuardam.MENSAGEM_JA_REVIRADO)) {
+				assertTrue(textos.has(chave), "a chave " + chave + " falta no " + lingua);
+				assertFalse(textos.get(chave).getAsString().isBlank(), "a chave " + chave + " vazia no " + lingua);
+			}
+		}
 	}
 
 	/** As propriedades do bloco pelas variantes do blockstate: {propriedade: os valores}. */

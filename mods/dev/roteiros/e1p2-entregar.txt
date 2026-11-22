@@ -1,0 +1,23 @@
+# A revisão independente da Alpha (21/11/2026), o conserto da E1-p2: o entregar desliga o jogador de teste (antes, ligado, ele seguia
+# tomando o teclado do dono a cada tique). O ensaio: o jogador de teste foge de um husk (a entrada do roteiro no lugar do teclado), o husk
+# sai, o brilho 0.5 (o molde da noite do dono), o entregar; 2 s depois, o log confere que a entrada do jogador é o teclado do dono (o
+# KeyboardInput do jogo). O jogo fica aberto depois do entregar (é o passo): o vigia do ensaio o fecha depois da conferência.
+limite 10
+mundo teste_alpha_aa_e1p2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando dd ir 289 338 2 0 0
+sincronizar 4000
+esperar 100
+sobrevivencia
+comando give @s minecraft:iron_sword
+comando summon minecraft:husk ~6 ~ ~
+sincronizar 200
+comando dd teste jogador fugir 48 aa_e1p2_entregar
+esperar 60
+comando kill @e[type=minecraft:husk]
+sincronizar 200
+esperar 20
+brilho 0.5
+entregar

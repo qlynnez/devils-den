@@ -94,11 +94,21 @@ public final class LeitorDeAcoes {
 		if (Math.abs(ultimo - duracao) > 1e-3F) {
 			throw new IllegalArgumentException(arquivo + ": o último quadro em " + ultimo + " s e a duração " + duracao + " s");
 		}
+		float tremorDe = -1.0F;
+		float tremorAte = -1.0F;
+		JsonElement tr = json.get("tremor");
+		if (tr != null && tr.isJsonObject()) {
+			tremorDe = tr.getAsJsonObject().get("de").getAsFloat();
+			tremorAte = tr.getAsJsonObject().get("ate").getAsFloat();
+			if (!(tremorDe >= 0.0F && tremorAte > tremorDe && tremorAte <= duracao + 1e-4F)) {
+				throw new IllegalArgumentException(arquivo + ": o tremor de " + tremorDe + " a " + tremorAte + " fora da duração " + duracao);
+			}
+		}
 		if (ikDosAlvos && alvos.isEmpty()) {
 			throw new IllegalArgumentException(arquivo + ": o \"ik\": \"alvos\" sem os alvos");
 		}
 		return new Acao(nome, duracao, laco, de, ate, List.copyOf(gatilhos), entra, sai, cabecaLivre, apoios, espelhavel, soma, ossos, alvos,
-				ikDosAlvos);
+				ikDosAlvos, tremorDe, tremorAte);
 	}
 
 	private static float fim(float[][] k) {

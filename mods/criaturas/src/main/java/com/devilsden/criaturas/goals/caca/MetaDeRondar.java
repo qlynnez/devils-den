@@ -12,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 
@@ -100,7 +101,7 @@ public final class MetaDeRondar extends Goal {
 		Vec3 claro = null;
 		for (int i = 0; i < TENTATIVAS; i++) {
 			Vec3 p = DefaultRandomPos.getPos(this.c, PONTO_RAIO, PONTO_ALTURA);
-			if (p == null || this.vistoPorAlguem(p)) {
+			if (p == null || vistoPorAlguem(this.c.level(), p)) {
 				continue;
 			}
 			if (this.c.level().getBrightness(LightLayer.BLOCK, BlockPos.containing(p)) <= ESCURO_ATE) {
@@ -113,9 +114,13 @@ public final class MetaDeRondar extends Goal {
 		return claro;
 	}
 
-	private boolean vistoPorAlguem(Vec3 p) {
-		for (Player j : this.c.level().players()) {
-			if (j instanceof ServerPlayer sp && Visao.viu(sp, p.add(0.0, 0.6, 0.0))) {
+	/**
+	 * Algum jogador pode ter o ponto (os pés, + 0,6) na TELA? O cone largo de 80° ({@code Visao.naTela}), não os 60° do "viu de fato": ela
+	 * nunca aparece no campo de visão (o integrador, 21/11/2026: com o FOV de 90 a 110 ou na tela 21:9, os 60° caem dentro da tela).
+	 */
+	public static boolean vistoPorAlguem(Level mundo, Vec3 p) {
+		for (Player j : mundo.players()) {
+			if (j instanceof ServerPlayer sp && Visao.naTela(sp, p.add(0.0, 0.6, 0.0))) {
 				return true;
 			}
 		}

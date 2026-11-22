@@ -85,7 +85,12 @@ class DegrausDaNoiteTest {
 
 	@Test
 	void oMedoDaCacadaPertoNaoMandaACada3s() {
-		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(77L), 3, ParametrosDaNoite.NORMAL, false);
+		// a caçadora que tirou o Medo do aviso (as ~80% do plano): desde a revisão independente (21/11/2026) só ela tem o vento da caçada perto
+		// (a semente 77 é das ~20% sem ele; a 1ª com ele a partir dela)
+		PlanoDaNoite plano = null;
+		for (long k = 77L; plano == null || !plano.cacadas.get(0).comMedo(); k++) {
+			plano = PlanoDaNoite.gerar(Genomas.mistura(k), 3, ParametrosDaNoite.NORMAL, false);
+		}
 		MenteDaNoite m = new MenteDaNoite(plano, false);
 		int r0 = 13_500;
 		m.adotar(Vaga.PRINCIPAL, Papel.CACADORA, r0);
@@ -112,5 +117,44 @@ class DegrausDaNoiteTest {
 		assertTrue(medosNoTeto >= 60 / (segundosAteONovo + 3) && medosNoTeto <= 60 / segundosAteONovo + 1,
 				"o Medo no teto da intensidade: " + medosNoTeto + " envios em 60 s (o total " + medos + ")");
 		assertTrue(medosNoTeto <= 8, "o Medo ainda manda a cada ~3 s: " + medosNoTeto + " em 60 s");
+	}
+
+	/**
+	 * A hora da 1ª caçadora por degrau (a lista da V5, V5-09; a reverificação de 21/11/2026, o N27): em 1.000 planos de cada degrau (o Normal, com
+	 * e sem a noite pesada), a 1ª caçadora nasce DENTRO da faixa da lista, em segundos depois das 13.000: a N2 de 240 a 360, a N3 de 180 a 300,
+	 * da N4 em diante de 150 a 300; e os planos usam a faixa inteira (as pontas a ≤ 10 s). As faixas estão AQUI de propósito (o contrato da lista):
+	 * a troca no {@code degraus.csv} ou no {@code PlanoDaNoite} que tirar o nascer da faixa derruba o teste, e a lista e o código voltam a andar
+	 * juntos.
+	 */
+	@Test
+	void aPrimeiraCacadoraNasceNaFaixaDaLista() {
+		int[][] faixas = { { 2, 240, 360 }, { 3, 180, 300 }, { 4, 150, 300 }, { 5, 150, 300 }, { 6, 150, 300 }, { 7, 150, 300 }, { 8, 150, 300 },
+				{ 12, 150, 300 } };
+		for (int[] f : faixas) {
+			int degrau = f[0];
+			for (boolean pesada : new boolean[] { false, true }) {
+				int min = Integer.MAX_VALUE;
+				int max = Integer.MIN_VALUE;
+				int comCacada = 0;
+				for (int k = 0; k < 1_000; k++) {
+					PlanoDaNoite p = PlanoDaNoite.gerar(Genomas.mistura(0xA1FA_05C0L + 7_919L * k + 104_729L * degrau), degrau, ParametrosDaNoite.NORMAL,
+							pesada);
+					if (p.cacadas.isEmpty()) {
+						continue;
+					}
+					comCacada++;
+					int nascer = p.cacadas.get(0).nascer();
+					int depois = nascer - 13_000;
+					assertEquals(0, depois % ParametrosDaNoite.SEGUNDO, "a hora não cai num segundo inteiro: N" + degrau);
+					int s = depois / ParametrosDaNoite.SEGUNDO;
+					assertTrue(s >= f[1] && s <= f[2], "a 1ª caçadora da N" + degrau + (pesada ? " pesada" : "") + " nasceu " + s
+							+ " s depois das 13.000 (a faixa da lista: " + f[1] + " a " + f[2] + ")");
+					min = Math.min(min, s);
+					max = Math.max(max, s);
+				}
+				assertTrue(comCacada > (degrau == 2 ? 600 : 990), "poucos planos com caçada na N" + degrau + ": " + comCacada);
+				assertTrue(min <= f[1] + 10 && max >= f[2] - 10, "a N" + degrau + " não usa a faixa inteira: de " + min + " a " + max + " s");
+			}
+		}
 	}
 }

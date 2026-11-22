@@ -1,16 +1,29 @@
 package com.devilsden.criaturas.goals.abrigo;
 
+import java.util.function.Predicate;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.nucleo.som.Material;
+import com.devilsden.nucleo.som.SonsDosMateriais;
 
 import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CaveVines;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.RedstoneWallTorchBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /**
  * O TEMPO DE ROER (a V4, pacote 2; o plano da Alpha, 2.1 "A noite como jogo" 3 e 9; a lista {@code lista-v4-abrigo.md}, D e E): o que ela pode
@@ -18,9 +31,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  * 2,5, de 15 a 30 s; acima de 2,5 e abaixo de 10, de 45 a 90 s; de 10 em diante (e o inquebrável), nunca. A porta de madeira (a porta, o
  * alçapão, o portão da cerca), da N2, ela abre em 6 a 10 s; o vidro quebra em 1 a 2 s. Na noite pesada, tudo 30% mais rápido (o tempo ÷ 1,3).
  * <p>
- * O que dá luz não se rói (a lanterna na parede, a abóbora acesa, a fogueira acesa): é a fraqueza dela. O que não colide (a tocha, a flor)
- * não fecha nada: não há o que roer. Os números são PROPOSTA; o sorteio dentro da faixa sai da semente dela e da posição (o mesmo bloco, a
- * mesma criatura, o mesmo tempo).
+ * O que dá luz não se rói (a lanterna na parede, a abóbora acesa, a fogueira acesa): é a fraqueza dela. A célula que SEGURA uma luz também
+ * não ({@link #seguraLuz}: a tocha de parede presa nela, a luz em pé em cima, a lanterna pendurada embaixo): ela nunca apaga nada (a revisão
+ * independente, 21/11/2026). O que não colide (a tocha, a flor) não fecha nada: não há o que roer. Os números são PROPOSTA; o sorteio
+ * dentro da faixa sai da semente dela e da posição (o mesmo bloco, a mesma criatura, o mesmo tempo).
  */
 public final class TempoDeRoer {
 	/** As faixas de dureza (em segundos). */
@@ -113,10 +127,15 @@ public final class TempoDeRoer {
 		return estado.is(BlockTags.WOODEN_DOORS) || estado.is(BlockTags.WOODEN_TRAPDOORS) || estado.is(BlockTags.FENCE_GATES);
 	}
 
-	/** O vidro: as tags de vidro (os blocos e os painéis) ou o som de vidro. */
+	/**
+	 * O vidro: o som de vidro do jogo ({@code SoundType.GLASS}), o VIDRO da S0 ({@code SonsDosMateriais.tipo(Material.VIDRO)}, outro objeto,
+	 * sempre o mesmo: o balcão, o box e as garrafas da decoração; a revisão independente, 21/11/2026) ou as tags de vidro da convenção (os
+	 * blocos e os painéis).
+	 */
 	public static boolean vidro(BlockState estado) {
-		return estado.is(ConventionalBlockTags.GLASS_BLOCKS) || estado.is(ConventionalBlockTags.GLASS_PANES)
-				|| estado.getSoundType() == SoundType.GLASS;
+		SoundType som = estado.getSoundType();
+		return som == SoundType.GLASS || som == SonsDosMateriais.tipo(Material.VIDRO) || estado.is(ConventionalBlockTags.GLASS_BLOCKS)
+				|| estado.is(ConventionalBlockTags.GLASS_PANES);
 	}
 
 	/** Fechada (a porta, o alçapão e o portão têm a propriedade OPEN). */
@@ -125,31 +144,94 @@ public final class TempoDeRoer {
 	}
 
 	/**
-	 * O que ela faz com a célula, ou null se não pode (não foi o jogador que pôs, dá luz, não colide, é dura demais). Só no servidor.
+	 * O que ela faz com a célula, ou null se não pode (não foi o jogador que pôs, dá luz, segura uma luz, não colide, é dura demais). Só no
+	 * servidor.
 	 */
 	@Nullable
 	public static Tipo tipo(ServerLevel level, BlockPos pos, BlockState estado) {
+		return tipo(level, pos, estado, false);
+	}
+
+	/**
+	 * O mesmo, com {@code doPilar}: a célula é do pilar que afunda ({@code RoerOAbrigo.doPilar}: debaixo de onde ela acha que ele está, com a
+	 * coluna posta em cima). Nela, a luz presa não impede o roer (a decisão do integrador, 21/11/2026): a coluna desce para o lugar dela, e a
+	 * luz fica presa no bloco que desce. A regra "a célula que segura uma luz não se rói" continua nas paredes.
+	 */
+	@Nullable
+	public static Tipo tipo(ServerLevel level, BlockPos pos, BlockState estado, boolean doPilar) {
 		if (estado.isAir() || estado.getLightEmission() > 0) {
 			return null;
 		}
 		if (portaDeMadeira(estado)) {
-			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) ? Tipo.PORTA : null;
+			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? Tipo.PORTA : null;
 		}
 		if (estado.getCollisionShape(level, pos).isEmpty()) {
 			return null;
 		}
-		if (vidro(estado)) {
-			return MarcaDoPosto.posto(level, pos, estado) ? Tipo.VIDRO : null;
-		}
-		if (faixa(estado.getDestroySpeed(level, pos)) == Faixa.NUNCA) {
-			return null;
-		}
-		return MarcaDoPosto.posto(level, pos, estado) ? Tipo.ROER : null;
+		Tipo t = vidro(estado) ? Tipo.VIDRO : faixa(estado.getDestroySpeed(level, pos)) == Faixa.NUNCA ? null : Tipo.ROER;
+		return t != null && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? t : null;
 	}
 
 	/** Os segundos médios de abrir a célula (o custo do caminho da brecha), ou -1 se ela não pode. */
 	public static float segundosParaAbrir(ServerLevel level, BlockPos pos, BlockState estado) {
-		Tipo t = tipo(level, pos, estado);
+		return segundosParaAbrir(level, pos, estado, false);
+	}
+
+	/** O mesmo, na célula do pilar que afunda ({@code doPilar}: a luz presa não impede). */
+	public static float segundosParaAbrir(ServerLevel level, BlockPos pos, BlockState estado, boolean doPilar) {
+		Tipo t = tipo(level, pos, estado, doPilar);
 		return t == null ? -1.0F : segundosMedios(t, estado.getDestroySpeed(level, pos));
+	}
+
+	/**
+	 * A célula SEGURA uma luz (a revisão independente, 21/11/2026): uma luz vizinha (ou o fogo) que perde o apoio se a célula sair. "Ela nunca
+	 * apaga nada" só pede isto: que ela não roa a célula que segura a luz. A luz parada em volta (a tocha de dentro, as do kit) não protege
+	 * mais as 9 células do cubo: a brecha sai pela coluna ao lado.
+	 */
+	public static boolean seguraLuz(BlockGetter level, BlockPos pos) {
+		return seguraLuz(level, pos, p -> false);
+	}
+
+	/** O mesmo, sem contar as luzes em {@code ignorar} (o pilar: a luz que desce junto com a coluna não perde o apoio). */
+	public static boolean seguraLuz(BlockGetter level, BlockPos pos, Predicate<BlockPos> ignorar) {
+		for (Direction d : Direction.values()) {
+			BlockPos v = pos.relative(d);
+			BlockState s = level.getBlockState(v);
+			if ((s.getLightEmission() > 0 || s.is(BlockTags.FIRE)) && !ignorar.test(v) && presa(level, v, s, d.getOpposite())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A luz {@code s} em {@code v} está presa no vizinho do lado {@code lado} (a direção da luz para ele)? A presa pela face: a tocha de parede
+	 * (a do jogo, a das almas, a de redstone: o FACING aponta para fora do apoio), o que tem o FACING de 6 lados (a drusa de ametista, a vara do
+	 * End), o que marca a face (o líquen brilhante, o fogo do lado: as propriedades do {@code PipeBlock}); a pendurada (a lanterna, as
+	 * trepadeiras das cavernas), no de cima; o resto que não é bloco cheio, em pé no de baixo (a tocha, a vela, a lanterna no chão, o fogo, a
+	 * fogueira). O bloco de luz cheio (a abóbora acesa, a pedra luminosa) fica de pé sozinho.
+	 */
+	static boolean presa(BlockGetter level, BlockPos v, BlockState s, Direction lado) {
+		if (s.isCollisionShapeFullBlock(level, v)) {
+			return false;
+		}
+		Block b = s.getBlock();
+		if (b instanceof WallTorchBlock || b instanceof RedstoneWallTorchBlock) {
+			return lado.getAxis().isHorizontal() && s.getValue(HorizontalDirectionalBlock.FACING) == lado.getOpposite();
+		}
+		if (s.hasProperty(BlockStateProperties.FACING)) {
+			return s.getValue(BlockStateProperties.FACING) == lado.getOpposite();
+		}
+		if (s.hasProperty(BlockStateProperties.HANGING)) {
+			return s.getValue(BlockStateProperties.HANGING) ? lado == Direction.UP : lado == Direction.DOWN;
+		}
+		if (b instanceof CaveVines) {
+			return lado == Direction.UP;
+		}
+		BooleanProperty face = PipeBlock.PROPERTY_BY_DIRECTION.get(lado);
+		if (s.hasProperty(face)) {
+			return s.getValue(face);
+		}
+		return lado == Direction.DOWN;
 	}
 }

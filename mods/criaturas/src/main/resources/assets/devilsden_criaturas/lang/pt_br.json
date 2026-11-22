@@ -8,6 +8,8 @@
 	"devilsden_criaturas.noite.sobrevivida": "Noite %s sobrevivida",
 	"devilsden_criaturas.noite.recorde": "recorde: %s",
 	"devilsden_criaturas.noite.kit": "Para a primeira noite: quatro tochas e dois pães.",
+	"devilsden_criaturas.fogueira.cheia": "A fogueira está cheia.",
+	"devilsden_criaturas.fogueira.lenha": "Lenha para uns %s min.",
 	"devilsden_criaturas.conquista.raiz.titulo": "Devils Den",
 	"devilsden_criaturas.conquista.raiz.descricao": "Sobreviver às noites.",
 	"devilsden_criaturas.conquista.primeira_noite.titulo": "A primeira noite",

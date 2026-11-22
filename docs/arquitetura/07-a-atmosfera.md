@@ -1,6 +1,6 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
-atualizado: 20/11/2026
+atualizado: 21/11/2026
 cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede, vento e client, com o client.vento: o motor do vento que não se repete da Alpha, o comando de cliente ddc som; os mixins ChuvaNoChao, Neblina, Tremor, CeuNublado e MusicaDaNoite), lab/gera_sons.py (com lab/vento/: os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
@@ -172,7 +172,7 @@ o `CatalogoNoCliente`). A lógica pura fica no pacote `vento/` do `src/main` (o 
   tempestade V 0,94 e ~17 rajadas por minuto; o chamado 5,7 dB; o presságio, o ganho 0; a noite, o tom 0,88; o aviso, 9,9 dB; a música
   cortada às 12.000; o streaming 2 a 4 de 8) e a gravação de 10 min no jogo (o WAV, a máquina sozinha): a autocorrelação da textura no
   máximo 0,058, sem pico de repetição (o vento de hoje em laço dá 1,0 em 12 s).
-- O como inteiro, as provas e o contrato com a V5 e a V6: `docs/design/estudos/alpha-jogavel/docs-novos/23-o-som.md`, a seção 1.8.
+- O como inteiro, as provas e o contrato com a V5 e a V6: [[23-o-som]], a seção 1.8.
 
 ### Medido em 03/10/2026 (rodadas m2-atmosfera e m2-chuva, mundo teste_m2, semente 20261003)
 
@@ -227,4 +227,4 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
   que lê o manifesto de verdade contra o sounds.json. Mudar as horas do presságio ou do chamado na V5 (o `ParametrosDaNoite`) pede
   mudar as constantes da `QuedaDoVento` junto. Os números do motor são PROPOSTA até a gravação de 10 min no jogo (o WAV da E1).
 
-Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[21-as-criaturas]] (o Medo do diretor, que o vento lê) · [[24-os-graficos]] (a neblina e o céu debaixo do shader)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

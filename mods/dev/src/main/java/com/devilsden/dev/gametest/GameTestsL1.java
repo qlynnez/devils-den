@@ -6,12 +6,14 @@ import com.devilsden.decoracao.BlocosDaDecoracao;
 import com.devilsden.decoracao.GuardaDaMobilia;
 import com.devilsden.decoracao.Mobilia;
 import com.devilsden.decoracao.Mobiliar;
+import com.devilsden.decoracao.bloco.BlocoGuardadoDuplo;
 import com.devilsden.decoracao.bloco.BlocoMovel;
 import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
 import com.devilsden.decoracao.bloco.GuardadoBlockEntity;
 import com.devilsden.decoracao.bloco.UsoDaMobilia;
 import com.devilsden.ruinas.loot.Vasculhar;
 
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,6 +30,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.DispenserMenu;
 import net.minecraft.world.inventory.HopperMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -195,6 +199,41 @@ public class GameTestsL1 implements FabricGameTest {
 			ServerPlayer novo = level.getServer().getPlayerList().respawn(p, false);
 			p = novo;
 			t.assertTrue(novo.blockPosition().equals(esperado), "o jogador renasceu em " + novo.blockPosition() + ", não em " + esperado);
+		} finally {
+			tirar(t, p);
+		}
+		t.succeed();
+	}
+
+	/**
+	 * O VASCULHÁVEL DE DOIS BLOCOS POSTO À MÃO nasce "já revirado" NA CABECEIRA (o conserto da revisão independente da Alpha, 21/11/2026: o
+	 * gancho da L0 marca o lugar clicado, que no BlocoMovelDuplo é o dos PÉS, e o UsoDaMobilia sorteia e marca na cabeceira). O caminho do jogo:
+	 * o UseBlockCallback (o gancho do Vasculhar.registrar) e o BlockItem.place (o setPlacedBy põe a cabeceira um bloco adiante). Confere a
+	 * marca, não o loot: o item põe a variante 0 da esteira, que já é vazia pelo desenho.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE)
+	public void aEsteiraPostaAMaoNasceReviradaNaCabeceira(GameTestHelper t) {
+		chao(t);
+		ServerLevel level = t.getLevel();
+		BlockPos chao = t.absolutePos(new BlockPos(3, 0, 3));
+		BlockHitResult acerto = new BlockHitResult(Vec3.atCenterOf(chao).add(0, 0.5, 0), Direction.UP, chao, false);
+		// o jogador a 2 blocos, olhando para o sul (o yRot 0): os pés no bloco clicado, a cabeceira um bloco ao sul
+		ServerPlayer p = jogador(t, chao.above().north(2));
+		try {
+			ItemStack item = new ItemStack(BlocosDaDecoracao.bloco(Mobilia.ESTEIRA_DE_RAIO_X).asItem());
+			p.setItemInHand(InteractionHand.MAIN_HAND, item);
+			UseBlockCallback.EVENT.invoker().interact(p, level, InteractionHand.MAIN_HAND, acerto);
+			item.useOn(new UseOnContext(p, InteractionHand.MAIN_HAND, acerto));
+			BlockPos pes = chao.above();
+			BlockState e = level.getBlockState(pes);
+			t.assertTrue(e.getBlock() == BlocosDaDecoracao.bloco(Mobilia.ESTEIRA_DE_RAIO_X) && e.getValue(BlocoMovelDuplo.PARTE) == BlocoMovelDuplo.Parte.PES,
+					"a esteira não foi posta (os pés no lugar clicado): " + e);
+			BlockPos cabeceira = BlocoGuardadoDuplo.cabeceira(e, pes);
+			BlockState c = level.getBlockState(cabeceira);
+			t.assertTrue(c.getBlock() == e.getBlock() && c.getValue(BlocoMovelDuplo.PARTE) == BlocoMovelDuplo.Parte.CABECEIRA,
+					"a cabeceira não foi posta: " + c + " em " + cabeceira.toShortString());
+			t.assertTrue(Vasculhar.jaVasculhado(level, cabeceira),
+					"a cabeceira da esteira posta à mão nasceu sem a marca (o gancho marcou os pés: " + Vasculhar.jaVasculhado(level, pes) + ")");
 		} finally {
 			tirar(t, p);
 		}

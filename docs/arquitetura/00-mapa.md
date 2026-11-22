@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 14/11/2026
+atualizado: 21/11/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -43,6 +43,53 @@ Comece aqui:
 - "que metrópole tem presídio, onde ele fica (fora da cidade, na franja dela, desde 16/10/2026), longe de quê, como é o acesso, a cerca de
   fora, a faixa de segurança, a esplanada com o bloqueio policial e o presídio murado?" → [[08-cidades-e-estradas]], "O presídio fora da
   cidade"; os veículos dele (o ônibus de presos, as viaturas, os carros dos visitantes) → [[09-os-carros]].
+- "como a criatura da noite nasce, some e não morre (a entidade sem disco, o diretor mínimo, a noite por faixa do relógio, o sono, o /dd
+  criatura) e quais são os contratos e os encaixes que a V1 a V6 completam?" → [[21-as-criaturas]] (a seção 1).
+- "como a criatura da noite vira modelo do jogo (o corpo do Trailer 3, as formas A, B e C, as poses), em que formato a biblioteca de peças
+  é escrita, e como ela é desenhada no jogo (a biblioteca lida no recarregar, a árvore por indivíduo, a pele preta em cinza × a tinta dos
+  genes, o nível de detalhe, o custo medido)?" → [[21-as-criaturas]] (a seção 2).
+- "como a criatura da noite nunca é a mesma duas vezes (o genoma, a assinatura grossa, a memória do jogador, os temperamentos, o crescer
+  pelas noites) e como ela volta mudada do atordoamento?" → [[21-as-criaturas]] (a seção 3).
+- "o que a criatura faz com o abrigo do jogador (o roer só do que ele pôs, as portas e o vidro por noite, a fogueira que queima lenha, o
+  caminho que foge do calor e prefere o escuro, as trapaças e a saída de emergência)?" → [[21-as-criaturas]] (a seção 4).
+- "como a criatura caça (a percepção, as metas, o atordoado em degraus e a imunidade, o golpe, o escudo e a armadura, os temperamentos no
+  jeito de caçar)?" → [[21-as-criaturas]] (a seção 5).
+- "como o diretor faz a noite (a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, os vultos e os sinais, o
+  Medo, a graça) e como a noite aparece ao jogador (os títulos, as conquistas, o kit, o que cai de noite, o CSV do /dd criatura registrar)?"
+  → [[21-as-criaturas]] (a seção 6).
+- "como a criatura se mexe (as ações do trailer como dado, o formato 1 das ações, o animador por quadro, o rastejar procedural, o lado e o
+  tremor pela semente)?" → [[21-as-criaturas]] (a seção 7, a das ações).
+- "como a noite foi calibrada (o modo de medida, o jogador sintético, as noites medidas, os parâmetros antes e depois) e o que olhar na
+  1ª noite do dono?" → [[21-as-criaturas]] (a seção 8).
+- "quais tabelas de loot existem, que id cada móvel, veículo ou bloco grava, e como se vasculha um bloco sem ficha?" → [[22-o-loot]].
+- "como os móveis da decoração ganham loot (os fechados e a rede de segurança; os que guardam, os que se vasculham e o renascer marcado)
+  e o que os veículos guardam?" → [[22-o-loot]] (as seções da L1 e a da L2) e [[09-os-carros]] ("O loot nos veículos").
+- "que bloco das Ruínas guarda loot (o contêiner, a caixa militar, as lixeiras...), qual não guarda e por quê?" → [[22-o-loot]] (a seção
+  da L3).
+- "que material (e que som) tem cada móvel da decoração, cada variante e cada bloco das Ruínas e do Carro, e como a estimativa decide? que
+  som toca cada material (o passo, o quebrar, o abrir e o fechar), e como se mede?" → [[23-o-som]] (a seção "O som de cada material":
+  "Os materiais" e "O som medido").
+- "por que o vento repetia, como o vento novo não se repete (a cama em segmentos, as gêmeas de dentro, o assobio em laços primos, as
+  rajadas) e como o motor do cliente o toca (a gêmea pela exposição, a altura, a tempestade, a noite; a queda pelo Medo, o presságio e o
+  chamado)?" → [[23-o-som]] (a seção 1; o motor, de 1.8 a 1.10 e 1.14).
+- "a música do jogo toca à noite? o que o escuro das ruínas e das cavernas tocam no lugar do ambient.cave?" → [[23-o-som]] (as seções
+  1.10 e 1.11).
+- "como a criatura soa (a voz pelo genoma, as 3 camadas pela distância, a silenciosa, os passos com o material do chão), de onde vêm os
+  sons e como se troca um som (o portão da licença, a Q15)?" → [[23-o-som]] (a seção da V6).
+- "por que o jogo não tinha eco, como o Sound Physics Remastered entra no pack (o preset, os 3 presets da Q38) e quanto ele custa?" →
+  [[23-o-som]] (a seção da S1, "O eco"; a ficha [[../modpack/sound-physics-remastered]]).
+- "por que a cancela, os fios e os aviões sumiam com a sombra do Iris, e como a guarda do quadro abre uma passada em cada setupRender?"
+  → [[24-os-graficos]] (a seção 1).
+- "como pôr o Sodium e o Iris no jogo de teste (a chave -Pdevilsden.render, o cache local, as bibliotecas que o Loom tira), quanto FPS
+  eles dão nas 3 cenas da E1 e o que quebra com eles (a neblina, a Atmosfera, os nossos desenhistas)?" → [[24-os-graficos]] (as seções
+  2 a 5).
+- "o que é o Devils Den Shaders (o fork do Photon, os perfis, a Atmosfera debaixo do shader, a noite) e quanto FPS ele dá na 680M?" →
+  [[24-os-graficos]] (a seção 7).
+- "como o jogador escolhe a qualidade gráfica (os 5 degraus do Mínimo ao Ultra, o que cada um muda, o Personalizado), o que a 1ª abertura
+  sugere pela placa, e por que nenhum degrau mexe na simulação, nas entidades ou no brilho?" → [[24-os-graficos]] (a seção 8, de 8.1 a
+  8.4).
+- "como o Devils Den Shaders chega ao jogador e se atualiza (o zip dentro do jar do devilsden_graficos, o preLaunch, o hash, o .zip.txt
+  intocado), e quais padrões o YOSBR põe na 1ª abertura?" → [[24-os-graficos]] (a seção 8, 8.5 e 8.6).
 
 | documento | responde |
 |---|---|
@@ -66,73 +113,26 @@ Comece aqui:
 | [[18-a-energia]] | a energia (a frente 1E da atualização de variação, **entregue** e integrada em 17/10/2026; mods Ruínas e Carros): os postes com fio nas rodovias por regime (de metal perto das metrópoles, de madeira perto das vilas), as subestações das cidades, as linhas de alta tensão, a subestação de cada planta industrial e o carro no poste de madeira; as fotos no jogo ainda não rodadas; a base 7 dos fios (a fita zebrada, as pontas fora dos postes, os enfeites, o estai; 30/10/2026); desde 31/10/2026, o transformador de poste e a seccionadora (a 3O); desde 05/11/2026, o transformador estourado preto de fuligem (o `TransformadorEstouradoTest`); desde 13/11/2026, o preso no fio (a 4R: a pipa, o tênis e a sacola, pela `FichaDosFios.doPoste` e o `Rua4R.fioEnfeitado`) |
 | [[19-o-vidro]] | o vidro (a frente 2G da atualização de variação, **entregue** e integrada em 17/10/2026, no ramo da integração da onda 2; mod Ruínas): a vidraça que trinca, fura, parte ao meio ou estilhaça no ponto do golpe, as fachadas com o vidro quebrado nessas formas, a indústria, o metrô, o abrigo, as bases, o aterro sanitário e a energia pela posição; as fotos no jogo ainda não rodadas |
 | [[20-a-mineradora]] | a mineradora (a frente 1M da decoração parte 3, 18/10/2026; mod Ruínas): a pedreira de brita parada na franja de ~31% das metrópoles (a chance do aterro, o pedido do dono), a cava em bancadas com a rampa, o britador com os volantes, as correias inclinadas, as pilhas e o minério de ferro empobrecido do dono nas faces e na pilha; as fotos no jogo ainda não rodadas; desde 31/10/2026, a 3O na mina (a peneira, o pneu gigante, a drenagem); desde 31/10/2026, a 3C na mina (a escavadeira, a pá, o basculado e o sem pneu); desde 06/11/2026, a perfuratriz e o caminhão-pipa da 4C (o `NaMineradora4C`); desde 13/11/2026, a caçamba solta na oficina e a malha de furos (a 4R, o `DesenhosDaMineradora.cacambaNaOficina` e o `Malha4R`) |
+| [[21-as-criaturas]] | as criaturas da noite (a Alpha jogável, desde 19/11/2026; o mod Criaturas): o tronco da V0 (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre", o desenho a 96 blocos, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, os contratos e os encaixes, o GameTest); o corpo da V1 (o corpo do Trailer 3 com os 44 ossos, os 47 caroços, as formas A, B e C e as 4 poses; o formato 1 da biblioteca de peças em `.bbmodel`; a biblioteca lida em tempo de jogo, a árvore por indivíduo, a pele de 4 bases e 4 camadas úmidas, o nível de detalhe, a vitrine e o custo medido); a variedade da V2 (o genoma de 27 eixos e 12 encaixes, a assinatura grossa de 11,3 milhões de classes, a memória por jogador, os 5 temperamentos, o timbre, a volta mudada); o abrigo da V4, o pacote 2 (a navegação e o avaliador do calor e da luz, a fogueira com lenha, a marca do posto, o roer, as portas e o vidro por noite, as trapaças, a saída de emergência); a caça da V4, o pacote 1 (a percepção, as metas, o atordoado em degraus, o golpe, os temperamentos); o diretor da V5 (a mente e o plano por semente, a escalada, a noite pesada, a caçada que não para, a pista dosada, a graça, o vulto e a revelação, os sinais, o Medo, a Escuridão no auge, os títulos, as 8 conquistas, o kit, o registro) e a calibração dele (o modo de medida, o jogador sintético, as noites medidas, os parâmetros); as ações da V3; os sons da V6 estão no [[23-o-som]] |
+| [[22-o-loot]] | o loot da Alpha jogável (desde 19/11/2026; o gerador `lab/gera_loot.py`, as Ruínas, a Terra e o dev): as 68 tabelas (os 14 ids de hoje como a mistura dos papéis do lugar, o papel × o nível, o cofre fechado, o vasculhar, os veículos, a carga), só comida, espadas, armaduras e o escudo, sempre gastos; os ids na `TabelasDoLoot`; o vasculhar comum (`Vasculhar`: a marca no anexo do chunk com o `setUnsaved`); as receitas do baú e o baú bônus fora; o censo do mundo (`/dd loot censo`); os móveis da L1 (os fechados e a rede de segurança; os que guardam, os que se vasculham e o renascer marcado) e os veículos da L2 (o resumo; o detalhe em [[09-os-carros]]); as Ruínas guardam (a L3, 20/11/2026): os 23 candidatos guarda ou não e por quê, o clique pelo `UseBlockCallback` no pacote `guardam` (a porta do contêiner 2 × 2, a banca de jornal, a caçamba de entulho e o guichê num sorteio só), o `/dd loot ruinas` |
+| [[23-o-som]] | o som da Alpha jogável (desde 20/11/2026): o som de cada material (a S0: o material de cada bloco pelo `lab/materiais_da_decoracao.py`, a tabela `.tsv` e as 5 dúvidas do dono; o `SonsDosMateriais` do núcleo com os 10 SoundTypes do jogo e os 5 nossos, o abrir e o fechar, as tags `devilsden_nucleo:som/*`, o `SomDoEstado`; o `MateriaisDaMobilia` gerado; a medida da fonte); o vento que não se repete (a S2: o gerador `lab/gera_sons.py vento`, com a cama de 24 segmentos, as gêmeas de dentro, o assobio em laços de 31, 37 e 43 s e as 36 rajadas; o motor no cliente da Atmosfera, a queda pelo Medo, o presságio e o chamado, a música do jogo fora à noite, o humor das ruínas, o `ddc som`); os sons da criatura (a V6: o cliente de quem ouve decide a camada, o volume pela curva, a silenciosa, o tom e o pedaço pelo genoma, os passos com o material do chão, os .ogg com os créditos, o portão da licença); o eco (a S1: o Sound Physics Remastered no pack, o preset do Devils Den, a prova pelo RT60, os 3 presets da Q38, o custo no FPS, o Presence Footsteps) |
+| [[24-os-graficos]] | os gráficos da Alpha jogável (desde 20/11/2026): a base da G0 (a guarda do quadro consertada para a sombra do Iris, com a `ContaDaGuarda` pura e o teste, e a prova antes e depois; a chave `-Pdevilsden.render` do dev, que põe o Sodium 0.5.13 e o Iris 1.7.6 do cache local no `runClient`; o FPS das 3 cenas da E1 com cada um contra a base; as regressões lado a lado e o como medir de novo); o shader da G1 (o "Devils Den Shaders", o fork do Photon: a licença, os perfis, a Atmosfera debaixo do shader, a noite, o FPS na 680M); o menu "Qualidade gráfica" da G3, no mod devilsden_graficos (os 5 degraus, a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, as pontes do Sodium e do Iris, a entrega do shader no `preLaunch` com o hash, os padrões do YOSBR, o `ddc graficos`, o FPS dos degraus nas 3 cenas) |
 
-## Estado em 06/10/2026
+## O estado (21/11/2026)
 
-- **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
-  [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
-- **M1 (o chão do mundo) aprovado**, com os refinamentos M1d, M1g e M1h (o vulcão): ver
-  [[06-o-chao-do-mundo]].
-- **M2 (atmosfera e clima) feito, com os ajustes do dono:** ver [[07-a-atmosfera]].
-- **M3a (povoados e estradas) aprovado pelo dono:** ver [[08-cidades-e-estradas]].
-- **M3b (vilas e ruínas) aprovado pelo dono.**
-- **M3c1 (prédios completos e variados) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
-- **M3c2 (os estabelecimentos) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
-- **M3c3 (as metrópoles) APROVADO em 06/10/2026, com o ajuste do estrago das torres** (o aço em
-  qualquer andar, não em todas, e os prédios desabados de um lado). Ver [[08-cidades-e-estradas]].
-- **M3d (o loot) APROVADO em 06/10/2026:** baús e barris dentro dos prédios, com itens do jogo por
-  tipo de prédio, provisórios até o overhaul (móveis e itens próprios). Ver [[08-cidades-e-estradas]].
-- **M4 (carros abandonados) em andamento:** o M4a (os carros no mundo: nas rodovias, nas ruas, nas
-  avenidas, nos estacionamentos e nos postos) feito em 06/10/2026, esperando o dono. Ver
-  [[09-os-carros]].
-- **M4A1a (a ferrovia) feito e visto no jogo em 07/10/2026**, com as decisões do dono do mesmo dia (fotos em
-  `docs/design/fotos/m4a1a/`). Os modelos dos trens e do maquinário (a arte do M4A1b) estão no mod Carros; os
-  galpões, as estações e os trens no mundo estão em andamento. Ver [[10-a-ferrovia]].
-- **M4A1c (o metrô) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1c/`); os trens parados (o vagão
-  do metrô, no mod Carros) feitos na conta no mesmo dia, sem fotos. Ver [[11-o-metro]].
-- **M4A1d (os aeroportos) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1d/`): o sítio nas maiores metrópoles, o chão,
-  a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
-- **M4A2a (a base dos aviões e a fatia vertical, o jato_medio) feito e fotografado em 08/10/2026** (fotos em
-  `docs/design/fotos/m4a2a/`); o dono escolheu o casco de placas e a ferrugem "Mais fina e menos": o desgaste refeito na conta no
-  mesmo dia (o parado em pontos e escorridos, o destroço numa camada própria e, na revisão, a fuligem do queimado em outra, com a
-  regra dela: o fogo sobe), sem fotos (o roteiro
-  `mods/dev/roteiros/m4a2a-ferrugem.txt`). Ver [[13-os-avioes]].
-- **M4A2b, c, d e e2 (as outras cinco famílias e os aviões nos aeroportos) feitos na conta em 08/10/2026 e juntados na integração**
-  (o build inteiro passa): há aviões nos aeroportos, vistos no jogo em 09/10/2026 (o roteiro da integração,
-  `mods/dev/roteiros/m4a2-integracao.txt`; as pranchas em `docs/design/fotos/m4a2/`). Ver [[13-os-avioes]], "A integração do M4A2".
-- **M4A2f e g (as quedas de avião fora dos aeroportos e as pistas de terra) feitos na conta em 09/10/2026 e juntados na integração do
-  mesmo dia** (o build inteiro passa; a queda foge da pista de terra; pelas duas medidas do jogo do mesmo dia, o chão das quedas é a
-  regra dos assentos com o teto do campo): vistos no jogo em 09/10/2026 (o roteiro das duas, `mods/dev/roteiros/m4a2-fg.txt`, no
-  teste_m4u: 12 de 15 quedas sorteadas acharam lugar, cada pedaço do chão no teto dele); dois defeitos das fotos corrigidos na conta
-  no mesmo dia, o assento redondo com os anéis da volta e a asa inteira do teco-teco de pé como um poste (o contorno irregular do
-  assento e as seções soltas deitadas; refeitos na revisão do mesmo dia: o assento da primeira correção ainda era um círculo
-  deslocado, e a deriva em T e a cabine do teco-teco ainda ficavam de lado; e na segunda revisão: os degraus da volta ainda eram
-  anéis paralelos à beira, e as seções soltas ainda ficavam numa ponta, agora o perfil da volta e a seção solta acomodada; e na
-  terceira: as soltas ainda pairavam encostadas na beira de um degrau, agora apoiadas no chão de verdade); juntados em 10/10/2026 com
-  as quantidades do dono (~1 queda a cada ~170 km² no ermo, a metade das pistas de terra; o build inteiro passa e a junção foi medida),
-  esperando as fotos de novo, no mundo novo teste_m4v. Ver [[12-os-aeroportos]] e
-  [[13-os-avioes]], "A integração do M4A2f e g".
-- **M4A2h (a queda de avião dentro das metrópoles, 1 em 20) feito na conta em 10/10/2026, nas partes a (o plano), b (os prédios
-  cortados), c (o chão, os postes e o mobiliário) e d (o avião e os carros), e juntado na integração do mesmo dia** (o build inteiro
-  passa; as decisões que cruzavam as partes, medidas: a silhueta legível, o centro do fogo atrás do nariz, o leito da cauda presa, a laje
-  solta da beira, a tabela da faixa pelo desenho; revistas em 11/10/2026: a beira quebrada do leito, a cauda deitada no leito, a laje só
-  na pista, os 3 apoios medidos na pose posta; e de novo no mesmo dia: a beira que sobe pelo alto do corte, o grupo da cauda
-  inteiro, a prova da laje pelo contrato): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
-  metrópole (M4A2h)", e [[13-os-avioes]], "O avião e os carros da queda na metrópole".
-- **M4A5 (os distritos industriais, a 1ª rodada) feito na conta em 16/10/2026** (o build inteiro passa): ~1/3 das metrópoles com
-  distrito, as quatro plantas (a metalúrgica, a química, os silos, a subestação) e o armazém, o estrago, os veículos parados; vistos só
-  nas prévias da conta, sem rodada no jogo (o roteiro `industriais.txt`). Ver [[15-a-industria]].
-- **As bases militares e os bloqueios militares das rodovias (a 1ª rodada) feitos na conta em 16/10/2026**: ~15% das metrópoles com
-  base (o posto, o batalhão e a base aérea), os bloqueios nas entradas das metrópoles e nos acessos das bases (1 para cada ~8,7 da
-  polícia), os sacos de areia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `militares-bases.txt`). Ver
-  [[16-as-bases-militares]]. **A 2ª rodada (16/10/2026, as ressalvas do dono):** a base aérea em ~1/3 das bases, com a pista maior, os
-  caças em fila, os hangares com o caça, a torre de controle e os helicópteros; o acampamento dos soldados (as barracas de lona, o ninho
-  de metralhadora vazio, a mesa, as caixas, os galões, o varal) nos bloqueios e nas bases; a roda solta sempre deitada ([[09-os-carros]]).
-- **O presídio fora da cidade (a ressalva 1 do dono de 16/10/2026) feito na conta em 16/10/2026**: o presídio saiu do quarteirão da
-  metrópole (a planta dela voltou à de antes do M4A3) e fica na franja da cidade, com a cerca de fora, a faixa de segurança, a esplanada
-  com o bloqueio policial e o acesso próprio até a rodovia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `m4a3.txt`, num
-  mundo novo). Ver [[08-cidades-e-estradas]], "O presídio fora da cidade".
-- **O pack está vazio**: ver [[../modpack/00-catalogo]].
+Esta porta diz onde está o "como funciona". A situação de cada marco (o que o dono aprovou, o que falta, a ordem) mora no roteiro,
+[[../design/02-roteiro-capitulo-1]], e o pedido de cada capítulo em [[../design/00-capitulos]]. A lista que ficava aqui (o estado de 06 a
+16/10/2026, do M0 ao presídio fora da cidade) saiu em 21/11/2026: ela parou em 16/10, e o roteiro e o doc de cada marco já a têm.
+
+- **O capítulo 1, a ambientação** (desde 03/10/2026): o chão, a atmosfera, as cidades e as estradas, os carros, a ferrovia, o metrô, os
+  aeroportos e os aviões, a decoração, a indústria, as bases, o lixo, a energia, o vidro e a mineradora: os docs de 06 a 20 (a tabela
+  acima).
+- **A Alpha jogável** (o pedido do dono de 19/11/2026, [[../design/03-alpha-jogavel]]): as criaturas da noite ([[21-as-criaturas]]), o
+  loot ([[22-o-loot]]), o som ([[23-o-som]]) e os gráficos ([[24-os-graficos]]). Desde a L0 e a L1 (19 e 20/11/2026), nenhum baú do
+  jogo: os baús e os barris do desenho das Ruínas (o loot do M3d) viram móveis no `Mobiliar`, e a rede de segurança troca o que sobrar.
+- **O pack:** os obrigatórios, o jar único nosso (os 8 módulos) e o Fabric API, desde 20/11/2026; os mods de fora da Alpha (o Sodium, o
+  Iris, o Sound Physics Remastered e o YOSBR) entram pelo manifesto da CurseForge no pack da P1, ainda não montado (hoje estão nos zips
+  de teste da fumaça: o completo leva os 4, o mínimo só o YOSBR), com a config em `pack/config/yosbr/`: [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 
 ## Os outros acervos

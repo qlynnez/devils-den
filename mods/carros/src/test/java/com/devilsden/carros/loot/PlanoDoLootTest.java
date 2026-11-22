@@ -78,8 +78,9 @@ class PlanoDoLootTest {
 		assertEquals("portamalas", portaMalas.nome());
 		assertEquals(0.45, PlanoDoLoot.chance(portaMalas, carro(TipoDeCarro.SEDA, 0, -1, -1, 0)), 1e-12, "fechado: a chance do tipo");
 		assertEquals(0.0, PlanoDoLoot.chance(portaMalas, carro(TipoDeCarro.SEDA, 0, 2, -1, 0)), 1e-12, "a tampa aberta: o aberto é o vazio");
-		assertEquals(0.06, PlanoDoLoot.chance(portaLuvas, carro(TipoDeCarro.SEDA, 0, 2, -1, 0)), 1e-12,
-				"a cabine com a tampa aberta: 30 pontos a menos, nunca abaixo de 1/5");
+		// ⛑ 21/11/2026 (a revisão independente): a tampa aberta só esvazia o compartimento dela; a cabine fica com a chance do tipo
+		assertEquals(0.30, PlanoDoLoot.chance(portaLuvas, carro(TipoDeCarro.SEDA, 0, 2, -1, 0)), 1e-12,
+				"a cabine com a tampa aberta: a chance do tipo (a lista-l2.md: o -30 é só das portas 0 e 1 e da faltando)");
 		assertEquals(0.15, PlanoDoLoot.chance(portaMalas, carro(TipoDeCarro.SEDA, 0, 0, -1, 0)), 1e-12, "a porta aberta: 30 pontos a menos");
 		assertEquals(0.15, PlanoDoLoot.chance(portaMalas, carro(TipoDeCarro.SEDA, 0, -1, 1, 0)), 1e-12, "a porta faltando: 30 pontos a menos");
 		assertEquals(0.06, PlanoDoLoot.chance(portaLuvas, carro(TipoDeCarro.SEDA, 0, 0, -1, 0)), 1e-12, "nunca abaixo de 1/5 da do tipo");

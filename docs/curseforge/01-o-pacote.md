@@ -47,9 +47,9 @@ do Loom gera, sem mudar o build. O de fora: o id `devilsden`, o nome Devils Den,
 reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft 1.20.1, java 17 e fabric-api. A versão é a do
 `mod_version` do build mais "+1.20.1".
 
-| em 20/11/2026 (o main `afc70385`, o build `5c5cb7b0`) | tamanho |
+| em 21/11/2026 (o main `71ad5ffc`, o build `ffa13a91`) | tamanho |
 |---|---|
-| o jar único `devilsden-0.1.0+1.20.1.jar` (o de envio e o de teste são o mesmo arquivo) | 66,0 MB (66.040.058 bytes; sha256 `b98fbe95…`) |
+| o jar único `devilsden-0.1.0+1.20.1.jar` (o de envio e o de teste são o mesmo arquivo; **intermediário**: o final é da P1) | 66,1 MB (66.058.673 bytes; sha256 `9dc037a4…`; MD5 `de7db999…`). O de 20/11/2026 (66.040.058 bytes, MD5 `1325e741…`, do main `afc70385`) ficou velho |
 | dentro: o Carros | 45,0 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
 | dentro: a Atmosfera, as Ruínas, a decoração, as criaturas | 8,3 / 6,0 / 4,3 / 2,2 MB |
 | dentro: a terra, o núcleo, os gráficos | 134 / 17 / 2 KB |
@@ -79,25 +79,35 @@ de lá). O Sound Physics não tem arquivo Release para a 1.20.1.
 O `runClient` do dev carrega os módulos pelos source sets, não pelos jars: a prova do jar único é um servidor dedicado de
 **produção**, montado só com o que já está na máquina: o Fabric Loader 0.19.5 e as bibliotecas do perfil do app da CurseForge
 (o mesmo classpath que o jogador recebe), o Java 17 do app, o servidor 1.20.1 do cache do Loom e o Fabric API do cache do Gradle
-(o mesmo tamanho do 8784061). A rodada A leva só o pacote e para no aviso do EULA (nada se aceita); a B soma o jar do dev e roda os
-GameTests no modo de teste do Fabric (o mesmo do trem). Numa vaga leve; espera o build inteiro e a medida da máquina sozinha.
+(o mesmo tamanho do 8784061). A rodada A leva só o pacote e para no aviso do EULA (nada se aceita); a B soma o jar do dev e o
+módulo do GameTest do Fabric API (o jar publicado do Fabric API não o traz: o script o soma do cache do Gradle, só como o arnês do
+teste) e roda os GameTests no modo de teste do Fabric (o mesmo do trem). As mensagens que todo servidor novo dá na 1ª abertura (sem
+o `server.properties`, sem o `eula.txt`) não contam como erro.
 
-**O resultado (20/11/2026, 17:23, pela fila da máquina sozinha, com o `maquina_sozinha.sh`): PASSOU.** O jar provado é o de teste, que é o mesmo arquivo do de envio (o sha256 `b98fbe95…`).
+**O jar provado** (o conserto de 21/11/2026, da revisão independente: antes, o modo servidor reusava o `teste\` de uma montagem
+anterior, mesmo de outro commit, e imprimia as travas do commit novo junto do PASSOU): é SEMPRE o montado dos jars do commit que a
+trava acabou de validar, em `C:\Users\pedro\.devilsden-build\curseforge\servidor\`, com o commit no nome; tem de ser o mesmo
+arquivo do `envio\`, se ele existir (senão a fumaça recusa: monte o envio de novo); e a saída diz o commit, o sha256 e o MD5 dele
+junto do PASSOU. Os 3 testes de `lab/test_monta_modpack.py` falham no código de antes (o commit `bf209fae`) e passam no de agora.
+Pela fila, por dentro da trava: `bash <integrador>/maquina_sozinha.sh P0 python lab/monta_modpack.py servidor --gametest`; com os
+jars de um build guardado, `--build <pasta> --commit-do-build <commit>`.
 
-| rodada | o que leva | o resultado |
-|---|---|---|
-| A, só o pacote | o jar único e o Fabric API 0.92.12 | 25 s: o `devilsden 0.1.0+1.20.1` com os 7 módulos de servidor dentro, cada um disse "carregado" (a decoração com os 282 móveis registrados); nenhum erro de mixin nem exceção; parou no aviso do EULA (o `eula.txt` ficou com o false que o servidor cria). O gráficos, só do cliente, fica de fora, como deve |
-| B, o pacote e os GameTests | mais o jar do dev e o módulo do GameTest do Fabric API (o jar publicado do Fabric API não o traz: o script o soma do cache do Gradle, só como o arnês do teste) | 48 s: os 71 GameTests do dev, 0 falhas e 0 erros (o `junit.xml`), o mesmo número do trem |
+| quando | o jar provado | a rodada A (só o pacote) | a rodada B (o pacote e os GameTests) |
+|---|---|---|---|
+| 20/11/2026, 17:23 | o de envio de 20/11, MD5 `1325e741…` (o main `afc70385`, o build `5c5cb7b0`): as cópias que as duas rodadas usaram têm esse MD5 | PASSOU: 25 s; os 7 módulos de servidor disseram "carregado" (a decoração com os 282 móveis), nenhum erro de mixin nem exceção; parou no EULA, que ficou sem aceite; o gráficos, só do cliente, fica de fora, como deve | PASSOU: 48 s; os 71 GameTests do dev, 0 falhas e 0 erros |
+| 21/11/2026 | o de 21/11, MD5 `de7db999…` (o main `71ad5ffc`, o build `ffa13a91`): **intermediário** | não rodou: tirada da fila pelo integrador em 21/11/2026, porque o jar de 21/11/2026 do `71ad5ffc` (o MD5 `de7db999…`) é intermediário; o jar e a fumaça finais são da P1, depois da onda de consertos e da autoauditoria | não rodou (e o jar do dev do `ffa13a91` foi sobrescrito pelo trem seguinte, `bf90b42b`, que muda o dev) |
 
-Os logs: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log` e as pastas de cada rodada em `C:\Users\pedro\.devilsden-build\fumaca-servidor`. As mensagens que todo servidor novo dá na 1ª abertura (sem o `server.properties`, sem o `eula.txt`) não contam como erro. A 1ª tentativa (16:56) carregou igual, mas o critério de então contava essas mensagens como erro e a rodada B ainda não tinha o arnês do GameTest.
+O log da última fumaça: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`; as pastas de cada rodada em
+`C:\Users\pedro\.devilsden-build\fumaca-servidor\`.
 
 ## Versão nova
 
 1. O build inteiro pelo trem (o integrador). Para mudar a versão, o `mod_version` do `mods/gradle.properties` (a família build).
-2. `python lab/monta_modpack.py confere`, depois `teste` e `servidor --gametest`.
-3. Com o portão dos sons aberto, `envio`; o dono sobe o jar no projeto de mod com o changelog ([[04-lista-do-dono]]).
-4. Depois da aprovação do mod, o pack no app (o export) e o envio dele: duas filas por versão, o mod primeiro.
-5. Atualizar [[00-curseforge]] e o catálogo ([[../modpack/00-catalogo]]).
+2. `python lab/monta_modpack.py confere`, depois `teste` e, com o portão dos sons aberto, `envio`.
+3. A fumaça pela fila (`servidor --gametest`): ela prova o jar do commit validado e confere que é o mesmo arquivo do de envio.
+4. O dono sobe o jar no projeto de mod com o changelog ([[04-lista-do-dono]]).
+5. Depois da aprovação do mod, o pack no app (o export) e o envio dele: duas filas por versão, o mod primeiro.
+6. Atualizar [[00-curseforge]] e o catálogo ([[../modpack/00-catalogo]]).
 
 ## O que ficou para trás (30/10 a 05/11/2026)
 

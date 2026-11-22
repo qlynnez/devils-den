@@ -132,7 +132,11 @@ public final class LootDoVeiculo {
 			}
 		}
 
-		/** Esvazia (o Clearable do bloco: o /setblock e o /fill não derramam): os itens e a tabela. */
+		/**
+		 * Esvazia os itens e a tabela (o clearContent da ficha: o Clearable.tryClear do /setblock replace no bloco do meio). Nos outros
+		 * jeitos o comando derrama: o /setblock destroy quebra o bloco do meio, e o /fill sobre o veículo e o pedaço trocado derrubam o
+		 * veículo inteiro (a CarroBlockEntity).
+		 */
 		void limpar() {
 			this.tabela = null;
 			if (this.itens != null) {

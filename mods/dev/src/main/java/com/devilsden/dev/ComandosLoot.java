@@ -35,15 +35,11 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -53,15 +49,8 @@ import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.level.block.BarrelBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -81,8 +70,9 @@ import net.minecraft.world.phys.Vec3;
  *                                   o máximo de pilhas e o fogo nas espadas de ferro
  * /dd loot censo RAIO NOME          o censo do MUNDO (a L0): chunk a chunk, gerando o que faltar (até 40 ms por tique), os baús, os baús com
  *                                   armadilha e os barris do jogo (a meta é 0), os guardados por tipo (com tabela e sem), os veículos (com
- *                                   tabela e sem), os vasculháveis (a tag devilsden_ruinas:vasculhaveis) e os lugares já vasculhados; em
- *                                   saida/NOME/censo.csv (um chunk por linha), censo_baus.csv, censo.json e PRONTO
+ *                                   tabela e sem), os vasculháveis (os BLOCOS da tag devilsden_ruinas:vasculhaveis) e as POSIÇÕES já
+ *                                   vasculhadas (o anexo: um grupo das Ruínas marca todas as posições dele); em saida/NOME/censo.csv (um
+ *                                   chunk por linha), censo_baus.csv, censo.json e PRONTO
  * /dd loot vasculhar CHANCE TABELA  vasculha o bloco que o jogador olha (até 6 blocos), como o clique (CHANCE em %; TABELA: o papel, comida, ou
  *                                   o caminho, vasculhar/lixo): a prova do Vasculhar no jogo
  * /dd loot chunk 1 X                diz se o chunk do último vasculhar está carregado (a prova do sair e voltar)
@@ -476,27 +466,6 @@ final class ComandosLoot {
 		return 1;
 	}
 
-	/** A ficha guarda uma tabela de loot em qualquer profundidade (a etiqueta LootTable, como o jogo grava: o contrato com a L2)? */
-	static boolean temTabela(CompoundTag tag) {
-		if (tag.contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, Tag.TAG_STRING)) {
-			return true;
-		}
-		for (String chave : tag.getAllKeys()) {
-			Tag dentro = tag.get(chave);
-			if (dentro instanceof CompoundTag c && temTabela(c)) {
-				return true;
-			}
-			if (dentro instanceof ListTag lista && lista.getElementType() == Tag.TAG_COMPOUND) {
-				for (int i = 0; i < lista.size(); i++) {
-					if (temTabela(lista.getCompound(i))) {
-						return true;
-					}
-				}
-			}
-		}
-		return false;
-	}
-
 	/** O censo em andamento: chunk a chunk, até 40 ms por tique (como o /dd mapa). */
 	static final class Censo {
 		private static final long ORCAMENTO_NS = 40_000_000L;
@@ -512,7 +481,8 @@ final class ComandosLoot {
 		final int lado;
 		final long inicio = System.currentTimeMillis();
 		final StringBuilder csv = new StringBuilder(
-				"cx,cz,baus,baus_com_armadilha,barris,guardados_com_tabela,guardados_sem_tabela,veiculos,veiculos_com_tabela,vasculhaveis,vasculhados\n");
+				"cx,cz,baus,baus_com_armadilha,barris,guardados_com_tabela,guardados_sem_tabela,veiculos,veiculos_com_tabela,vasculhaveis,"
+						+ "posicoes_vasculhadas\n");
 		final StringBuilder baus = new StringBuilder("x,y,z,bloco,tabela\n");
 		/** Por tipo de ficha (os contêineres que não são do jogo): com tabela, sem tabela. */
 		final Map<String, int[]> guardados = new TreeMap<>();
@@ -560,44 +530,8 @@ final class ComandosLoot {
 
 		private void contar(int cx, int cz) {
 			LevelChunk chunk = this.level.getChunk(cx, cz);
-			// 0 baús, 1 com armadilha, 2 barris, 3 guardados com tabela, 4 sem, 5 veículos, 6 veículos com tabela, 7 vasculháveis, 8 vasculhados
-			long[] c = new long[9];
-			for (BlockEntity be : chunk.getBlockEntities().values()) {
-				BlockState estado = be.getBlockState();
-				ResourceLocation tipo = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
-				boolean comTabela = temTabela(be.saveWithoutMetadata());
-				if (estado.getBlock() instanceof ChestBlock || estado.getBlock() instanceof BarrelBlock) {
-					int qual = estado.getBlock() instanceof BarrelBlock ? 2 : estado.is(Blocks.TRAPPED_CHEST) ? 1 : 0;
-					c[qual]++;
-					BlockPos p = be.getBlockPos();
-					String tabela = be.saveWithoutMetadata().getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG);
-					this.baus.append(String.format(Locale.ROOT, "%d,%d,%d,%s,%s%n", p.getX(), p.getY(), p.getZ(),
-							BuiltInRegistries.BLOCK.getKey(estado.getBlock()), tabela));
-				} else if (tipo != null && tipo.getNamespace().equals("devilsden_carros") && tipo.getPath().equals("carro")) {
-					c[5]++;
-					c[6] += comTabela ? 1 : 0;
-				} else if (be instanceof RandomizableContainerBlockEntity || comTabela) {
-					int[] g = this.guardados.computeIfAbsent(String.valueOf(tipo), k -> new int[2]);
-					g[comTabela ? 0 : 1]++;
-					c[comTabela ? 3 : 4]++;
-				}
-			}
-			// os blocos que se vasculham (a decoração, o Carros e as Ruínas os põem na tag; a L1, a L2 e a L3): a tag do Vasculhar
-			TagKey<Block> vasculhaveis = Vasculhar.vasculhaveis();
-			LevelChunkSection[] secoes = chunk.getSections();
-			for (LevelChunkSection secao : secoes) {
-				if (secao.hasOnlyAir() || !secao.maybeHas(s -> s.is(vasculhaveis))) {
-					continue;
-				}
-				for (int y = 0; y < 16; y++) {
-					for (int z = 0; z < 16; z++) {
-						for (int x = 0; x < 16; x++) {
-							c[7] += secao.getBlockState(x, y, z).is(vasculhaveis) ? 1 : 0;
-						}
-					}
-				}
-			}
-			c[8] = Vasculhar.marcas(chunk).size();
+			// a varredura das seções (os baús, mesmo sem ficha) e as fichas pendentes promovidas (a revisão de 21/11/2026): a ContagemDoCenso
+			long[] c = ContagemDoCenso.contar(chunk, this.baus, this.guardados);
 			this.csv.append(cx).append(',').append(cz);
 			for (int i = 0; i < c.length; i++) {
 				this.csv.append(',').append(c[i]);
@@ -623,13 +557,14 @@ final class ComandosLoot {
 			json.put("veiculos", this.total[5]);
 			json.put("veiculos_com_tabela", this.total[6]);
 			json.put("vasculhaveis", this.total[7]);
-			json.put("vasculhados", this.total[8]);
+			// as POSIÇÕES vasculhadas (um grupo das Ruínas marca todas as dele: a banca 12, a caçamba 6, a porta 4, o guichê 2), não os lugares
+			json.put("posicoes_vasculhadas", this.total[8]);
 			json.put("segundos", (System.currentTimeMillis() - this.inicio) / 1000.0);
 			Files.writeString(this.pasta.resolve("censo.json"), new GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
 			Files.writeString(this.pasta.resolve("PRONTO"), "ok");
 			String texto = String.format(Locale.ROOT,
 					"[dd] censo '%s': %d chunks; baús do jogo %d, com armadilha %d, barris %d; guardados com tabela %d, sem %d; veículos %d (com tabela"
-							+ " %d); vasculháveis %d, vasculhados %d; %.0f s",
+							+ " %d); vasculháveis %d (blocos), posições vasculhadas %d (o grupo marca todas as posições dele); %.0f s",
 					this.nome, this.lado * this.lado, this.total[0], this.total[1], this.total[2], this.total[3], this.total[4], this.total[5],
 					this.total[6], this.total[7], this.total[8], (System.currentTimeMillis() - this.inicio) / 1000.0);
 			DevilsDenDev.LOGGER.info(texto);

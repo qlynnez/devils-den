@@ -73,6 +73,22 @@ public final class ParametrosDaNoite {
 	/** O sinal do mundo nasce a esta distância do jogador (a porta, o metal, os cacos, o móvel que cai). */
 	public static final int SINAL_PERTO = 16;
 	public static final int SINAL_LONGE = 40;
+	/**
+	 * O SUSSURRO dos sinais do mundo: o nível no ouvido do jogador (o ganho, 1 = o arquivo cheio) de cada toque, a qualquer distância, com e
+	 * sem o Sound Physics (o {@code VolumeDoDiretor.doSinal}; o integrador, 21/11/2026: antes os sinais além de ~16 a 28 blocos nem chegavam).
+	 * A calibração (21/11/2026, a medida do {@code lab/som_dos_materiais.py} da S0: o RMS da janela de 50 ms, a curva A): o pico de cada toque
+	 * no ouvido = o nível típico da cama do vento CALMO da S2 (a mediana das janelas de 50 ms dos 24 {@code cama_NN.ogg}, −28,6 dBA, no volume
+	 * 0,5 da cama ao rés do chão: −34,6 dBA). Baixo (nunca acima do vento calmo; no alto e na tempestade, a cama sobe até +6 dB e o cobre), mas
+	 * fora do que se perde nele (a relação 0 dB; dentro de casa, a gêmea do vento é ~6 dB mais baixa, e a queda do vento da caçada o abre mais
+	 * 6 a 12 dB). Os picos dos arquivos do jogo no volume 1 e no tom do meio do toque: a porta −23,2 dBA, a de ferro −19,9, os cacos −15,7, a
+	 * bigorna −7,3 e a madeira que quebra −33,7. A voz longe da V6 fica abaixo do vento (−43,2 dBFS a 30 blocos, medida com o vento calado) e
+	 * só aparece na queda dele; o sinal do mundo, que o pedido V5 (item 6) quer OUVIDO, fica no vento.
+	 */
+	public static final float SUSSURRO_PORTA = 0.268F;
+	public static final float SUSSURRO_PORTA_DE_FERRO = 0.185F;
+	public static final float SUSSURRO_CACOS = 0.114F;
+	public static final float SUSSURRO_METAL = 0.043F;
+	public static final float SUSSURRO_MOVEL = 0.897F;
 
 	// ---------------------------------------------------------------- os vultos
 	public static final int VULTO_PERTO = 24;
@@ -93,6 +109,21 @@ public final class ParametrosDaNoite {
 	public static final double SAIDA_VELOCIDADE = 0.6;
 	/** A busca do lugar da encenação: até tantos tiques. */
 	public static final int ENCENAR_BUSCA = 3 * SEGUNDO;
+	/**
+	 * O cone da TELA para tirar do mundo (o vulto que sai andando, o fim da saída, o encerrar) e para o nascer fora da vista da caçada: 80°
+	 * para cada lado do olhar (a revisão independente, 21/11/2026: o FOV do Minecraft é vertical; a borda da tela 16:9 fica a 60,6° no FOV
+	 * 90, a 68,6° no 110, e o canto, correndo no 110, a ~76°; o 21:9 no 110, a ~75°). O "viu" da memória da V2 segue com os 60° da
+	 * {@code Visao}.
+	 */
+	public static final double CONE_DA_TELA_GRAUS = 80.0;
+	public static final double COS_DO_CONE_DA_TELA = Math.cos(Math.toRadians(CONE_DA_TELA_GRAUS));
+	/**
+	 * A encenação NUNCA na luz nem no fogo (o padrão em vigor do plano 1.2, as Q12 e Q19, até o dono responder: "a luz de bloco ≥ 8 impede o
+	 * nascer ali"; a fogueira acesa afasta num raio de 4 a 6, o {@code CustosDoCaminho.RAIO_MAX}; o fogo do chão a ≤ 4): a revisão
+	 * independente, 21/11/2026. A "silhueta contra o fogo" só com o sim do dono.
+	 */
+	public static final int LUZ_QUE_IMPEDE_A_ENCENACAO = 8;
+	public static final int FOGO_DO_CHAO_PERTO = 4;
 
 	// ---------------------------------------------------------------- a caçada
 	/** O lugar de nascer: a 24 a 64 blocos, fora da vista; nunca a menos de 16 (a regra), e a ≥ 24 do ponto de nascer do mundo. */

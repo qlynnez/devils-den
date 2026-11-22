@@ -53,7 +53,10 @@ public final class MaquinaDaCriatura {
 		MUDOU,
 		/** o atordoado acumulado acabou e ela começou a levantar (a vida volta cheia; o evento do levantar; a volta mudada) */
 		LEVANTOU,
-		/** voltou a andar depois de um atordoado (o levantar ou o sair da terra da volta): começa a imunidade, retoma o alvo */
+		/**
+		 * voltou a andar depois de um atordoado ou de um enterrar (o levantar ou o sair da terra da volta): a imunidade, se ela foi atordoada,
+		 * e o alvo de volta, fora da graça ({@code Caca.aoVoltar})
+		 */
 		VOLTOU,
 		/** sair do mundo (o fim do enterrar sem volta) */
 		SUMIR,

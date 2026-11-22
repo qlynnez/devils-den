@@ -1,0 +1,4 @@
+# Os dados do shader (o ruído em .dat e as imagens) são binários: nenhuma troca de fim de linha.
+*.dat binary
+*.png binary
+*.mcmeta text

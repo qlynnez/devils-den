@@ -1,0 +1,28 @@
+# O conserto da revisão da Alpha para a V0 (21/11/2026): o raio natural não põe mob do jogo no mundo Devils Den (a armadilha do
+# cavalo-esqueleto do ServerLevel.tickChunk). Num mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003: no bioma com chuva
+# mais perto (a Floresta Morta ou o Leito Seco), a trovoada acelerada (o /dd criatura trovoada) e a contagem dos cavalos-esqueleto. Sem o
+# SemArmadilhaDoRaioMixin da Terra, aparecem; com ele, 0. A prova é a linha "[dd] criatura trovoada" do log.
+distancia 8
+mundo teste_alpha_aa_v0 20261003
+comando gamerule doDaylightCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando difficulty hard
+sincronizar 200
+# o bioma com chuva mais perto, no modo espectador (o cavalo-armadilha só vira esqueletos com jogador vivo a 10 blocos; o espectador não conta)
+comando gamemode spectator
+comando dd criatura chuva
+sincronizar 2000
+esperar 400
+# a chuva e a trovoada sobem aos poucos (o rainLevel e o thunderLevel)
+comando weather thunder 12000
+esperar 300
+comando dd criatura trovoada 100000
+sincronizar 6000
+esperar 40
+comando dd criatura contar 256
+comando dd criatura trovoada 100000
+sincronizar 6000
+esperar 40
+comando dd criatura contar 256
+sair

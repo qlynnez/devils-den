@@ -62,7 +62,7 @@ public final class AbrirVeiculo {
 		g.desembrulhar(level, ponto, jogador);
 		ficha.setChanged();
 		ContainerDoVeiculo c = new ContainerDoVeiculo(ficha, g, ponto);
-		OptionalInt aberta = jogador.openMenu(new SimpleMenuProvider((id, inventario, quem) -> menu(id, inventario, c), Component.literal(k.titulo())));
+		OptionalInt aberta = jogador.openMenu(new SimpleMenuProvider((id, inventario, quem) -> menu(id, inventario, c), Component.translatable(k.chave())));
 		if (aberta.isEmpty()) {
 			return null;
 		}

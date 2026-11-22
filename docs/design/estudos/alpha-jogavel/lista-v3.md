@@ -25,6 +25,21 @@ cobre: a 1ª tarefa da frente V3 (as ações da criatura da Alpha jogável): o r
 - **Só a criatura se mexe** (os props e os veículos seguem parados). **Nada com cara de padrão:** a velocidade de cada ação × 0,88 a 1,12
   pela semente, o espelho (esquerda ↔ direita) em ~1/2 das sementes nas ações tortas, a espera escolhida entre 2 a cada parada, o tremor
   com a amplitude pela semente; o andar pelo gene da V2 (a ordem dos apoios, o passo, o tempo no chão, a altura, a cadência, o manco).
+  ⚑ **21/11/2026** (o conserto da revisão independente): as ações presas à fase não espelhavam e o tremor não variava; agora o LADO é fixo
+  por criatura (`JeitoDasAcoes.canhota`, o sal `0xA1FA_0309L`), o mesmo no atordoado, no levantar, na base (o rastejar e as esperas, que
+  passaram a espelhar) e no debater; e a AMPLITUDE do tremor × 0,7 a 1,3 pela semente (o sal
+  `0xA1FA_030AL`) escala só o desvio em volta do fundo da parte do tremor (o `"tremor"` do JSON: o atordoado, o recuo, o levantar; o fundo
+  é a reta entre as pontas mais a média do resto). A prova: o `JeitoDasAcoesTest` (falhou antes, passa depois). ⚑ **21/11/2026** (o pedido
+  do integrador): a parte em laço do recuo e a do atordoado FECHAM nas pontas (o gerador tira a deriva dos alvos e prende as pontas como
+  quadros-chave); no recuo, as mãos e os pés andavam 6 px no laço e pulavam na volta e quando a marca acabava. A prova: o
+  `oLacoDoRecuoFechaNasPontas` (falhou antes, passa depois). ⚑ **21/11/2026** (a 2ª onda, o N12): o LADO vale para TODA ação espelhável (o
+  sair da terra, o enterrar e o de pé passaram a espelhar; as de evento deixaram o espelho por evento): toda ação sai da base e volta a ela
+  do mesmo lado, e nenhuma emenda abre o espelho (antes, a canhota abria 53,6° no fim do sair da terra e no começo do enterrar, e metade
+  dos eventos abria na entrada). A prova: o `asEmendasComABaseFicamDoMesmoLado` (falhou antes, passa depois). ⚑ **21/11/2026** (a 3ª e
+  a 4ª ondas): o roteiro `alpha-aa-v3` com o de pé entre duas bases (o passo 6) e o sair da terra gravado depois da troca seca da vitrine;
+  o JUnit vê só a rotação dos ossos, e o IK das cadeias nas emendas das canhotas se julga no olho, na rodada (o doc 21, 7.10). A rodada
+  de 21/11/2026 17:10: nas 7 emendas com a base, nenhuma troca de lado nem salto de um quadro nas canhotas (as pranchas
+  `v3-emendas-fase.jpg` e `v3-emendas-evento-de-pe.jpg`, nesta pasta).
 - **Os sais:** `0xA1FA_0300L` a `0xA1FA_033FL` (o `SaisTest`); toda semente em `long`.
 - **Nenhuma geração muda:** nenhuma digital.
 
