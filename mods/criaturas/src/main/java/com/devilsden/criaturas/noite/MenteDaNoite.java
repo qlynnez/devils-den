@@ -599,6 +599,10 @@ public final class MenteDaNoite {
 			case ATIVA -> {
 				if (this.papel[i] == Papel.CACADORA) {
 					this.pista(i, r, out);
+				} else if (this.papel[i] == Papel.ENSINO && !this.contato[i]) {
+					// a de ensino SABE onde ele está até o contato (o A-11d, 22/11/2026, junto da linha do chão do LugarDeNascer.doEnsino):
+					// a pista exata a cada segundo, como a revelação sabe onde ele olha; a perdida não fica só com a pista da hora da perda
+					out.add(new Pedido(Tipo.PISTA, Vaga.da(i), Papel.ENSINO, 0F, 0, 0.0, "o ensino sabe onde ele está, até o contato"));
 				}
 			}
 			case AUSENTE -> {

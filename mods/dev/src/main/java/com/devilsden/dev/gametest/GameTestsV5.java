@@ -1031,6 +1031,134 @@ public class GameTestsV5 implements FabricGameTest {
 		});
 	}
 
+	/**
+	 * A-11d (a AA-1b, 22/11/2026): a vala funda (8 blocos) entre o jogador parado e a metade do anel de 24 a 32 blocos, no escuro. O lugar
+	 * do ensino é o do diretor (a linha do chão): do outro lado da vala ou no fundo dela, nunca; do lado dele, sim. O controle no mesmo chão:
+	 * o sorteio de antes aceitava o outro lado, de onde a da AA-1b caiu na ravina e ficou no fundo. Depois ela nasce do lado dele, perdida
+	 * (na PROCURA, com a pista no lugar dela), e faz contato: a pista exata a cada segundo, até o contato. Os chunks do anel ficam forçados
+	 * (o diretor só lê em chunk que tica) e o chão posto sai no fim.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_vala", timeoutTicks = 700)
+	public void oEnsinoNasceDoLadoDeleDaValaEFazContato(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		// a noite (o relógio de antes volta no tirar)
+		GameTestsV4Abrigo.arena(a, 0, 0, 0, 0);
+		ServerLevel level = a.getLevel();
+		vala(a, true);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 0.5, VALA_CHAO + 1, 0.5);
+		// olhando para o leste: o oeste do anel, dos dois lados da vala, fica fora da tela dele
+		virar(j, -90.0F);
+		TesteDoDiretor.abrirNoite(level, j);
+		// tudo agendado aqui, antes do 1º tique (o 27º, 22/11/2026): o GameTestInfo roda os agendados por um iterador do mapa deles, e os ~700
+		// do onEachTick agendados DENTRO de um agendado refaziam a tabela no meio da volta; o agendado ficava e rodava de novo no tique
+		// seguinte: duas criaturas, a pista só para a 2ª (o contato em 7 s), e a 1ª, sem pista, parada a ~20 blocos
+		CriaturaDoVirus[] c = { null };
+		String[] contas = { "" };
+		double[] menor = { Double.MAX_VALUE };
+		boolean[] perdida = { false };
+		a.onEachTick(() -> {
+			TesteDoDiretor.tique(level);
+			if (perdida[0] && c[0] != null && !c[0].isRemoved()) {
+				menor[0] = Math.min(menor[0], c[0].distanceTo(j));
+			}
+		});
+		// 1 s para os chunks forçados ticarem; então os sorteios e o nascer
+		a.runAfterDelay(20, () -> {
+			BlockPos o = a.absolutePos(BlockPos.ZERO);
+			int[] antes = new int[3];
+			int[] agora = new int[3];
+			BlockPos lugar = null;
+			for (int i = 0; i < 400; i++) {
+				BlockPos sem = TesteDoDiretor.lugarDoEnsino(level, j, false);
+				if (sem != null) {
+					antes[ladoDaVala(sem, o)]++;
+				}
+				BlockPos com = TesteDoDiretor.lugarDoEnsino(level, j, true);
+				if (com != null) {
+					agora[ladoDaVala(com, o)]++;
+					lugar = lugar == null && ladoDaVala(com, o) == 0 ? com : lugar;
+				}
+			}
+			contas[0] = String.format(Locale.ROOT, "o sorteio de antes: %d do lado dele, %d do outro lado, %d no fundo; o do diretor: %d, %d, %d",
+					antes[0], antes[1], antes[2], agora[0], agora[1], agora[2]);
+			GameTestsV4Abrigo.medida("A-11d, a vala: " + contas[0]);
+			c[0] = antes[1] == 0 || agora[1] > 0 || agora[2] > 0 || lugar == null ? null : TesteDoDiretor.porEnsino(level, j, lugar);
+			if (c[0] == null) {
+				vala(a, false);
+				GameTestsV4Abrigo.tirar(a, j);
+				a.fail(antes[1] == 0 ? "o controle não pôs nenhum lugar do outro lado da vala: " + contas[0]
+						: lugar == null ? "nenhum lugar do lado dele: " + contas[0]
+						: agora[1] > 0 || agora[2] > 0 ? "o ensino nasceria do outro lado da vala ou no fundo dela: " + contas[0]
+						: "a de ensino não coube em " + lugar.toShortString());
+			}
+		});
+		a.runAfterDelay(20 + 60, () -> {
+			// saída da terra (49 tiques), perdida: na PROCURA, com a pista no lugar dela, longe dele e no escuro
+			c[0].ordenar(Ordem.PROCURAR);
+			c[0].darPista(c[0].blockPosition());
+			perdida[0] = true;
+		});
+		a.runAfterDelay(20 + 60 + 500, () -> {
+			double d = menor[0];
+			vala(a, false);
+			GameTestsV4Abrigo.tirar(a, c[0], j);
+			a.assertTrue(d < ParametrosDaNoite.CHEGOU, "a de ensino do lado dele não fez contato: no mínimo a " + d + " blocos; " + contas[0]);
+			a.succeed();
+		});
+		// o fim do tempo (o teste que falhou): o chão e os chunks aos 697, a criatura, o jogador e o relógio aos 698
+		a.runAfterDelay(697, () -> vala(a, false));
+		a.runAfterDelay(698, () -> GameTestsV4Abrigo.tirar(a, c[0], j));
+	}
+
+	/** O chão do A-11d (o topo em y 7, os pés em 8): de -33 a 33 em x e z, menos a vala de z 5 a 11 (até o chão do mundo, 8 abaixo). */
+	private static final int VALA_CHAO = 7;
+
+	/** Os chunks que a {@link #vala} forçou (só eles saem no fim: os que já estavam forçados ficam). */
+	private static final List<int[]> FORCADOS_PELA_VALA = new java.util.ArrayList<>();
+
+	/**
+	 * Põe (ou tira, com {@code por} falso) o chão em volta da vala, com a vala e o ar de cima limpos; e força os chunks do anel e da linha
+	 * (até 41 blocos do meio) que ainda não estavam forçados, ou os solta.
+	 */
+	private static void vala(GameTestHelper a, boolean por) {
+		ServerLevel level = a.getLevel();
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		if (por) {
+			for (int cx = o.getX() - 41 >> 4; cx <= o.getX() + 41 >> 4; cx++) {
+				for (int cz = o.getZ() - 41 >> 4; cz <= o.getZ() + 41 >> 4; cz++) {
+					if (!level.getForcedChunks().contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz))) {
+						level.setChunkForced(cx, cz, true);
+						FORCADOS_PELA_VALA.add(new int[] { cx, cz });
+					}
+				}
+			}
+		}
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int x = -33; x <= 33; x++) {
+			for (int z = -33; z <= 33; z++) {
+				boolean naVala = z >= 5 && z <= 11;
+				for (int y = naVala ? 0 : VALA_CHAO; y <= VALA_CHAO + 3; y++) {
+					BlockState s = por && y == VALA_CHAO && !naVala ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState();
+					p.set(o.getX() + x, o.getY() + y, o.getZ() + z);
+					if (!level.getBlockState(p).equals(s)) {
+						level.setBlock(p, s, 2);
+					}
+				}
+			}
+		}
+		if (!por) {
+			for (int[] k : FORCADOS_PELA_VALA) {
+				level.setChunkForced(k[0], k[1], false);
+			}
+			FORCADOS_PELA_VALA.clear();
+		}
+	}
+
+	/** 0: do lado dele (o chão de cima, z < 5); 1: do outro lado da vala (o chão de cima, z > 11); 2: embaixo (o fundo da vala). */
+	private static int ladoDaVala(BlockPos lugar, BlockPos o) {
+		return lugar.getY() - o.getY() < VALA_CHAO + 1 ? 2 : lugar.getZ() - o.getZ() > 11 ? 1 : 0;
+	}
+
 	/** Vira o jogador de teste (o corpo e a cabeça) para o rumo {@code yaw}, olhando reto. */
 	private static void virar(ServerPlayer j, float yaw) {
 		j.setYRot(yaw);

@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
  * O que o plano marca (as horas no relógio do dia):
  * <ul>
  * <li><b>a 1ª pista</b> ({@link #primeiraPista}): o 1º sinal, 30 a 90 s depois das 13.000 (N1 e N2: 60 a 150 s);</li>
- * <li><b>a revelação</b> da N1 ({@link #revelacao}): no crepúsculo, de 12.650 a 13.100;</li>
+ * <li><b>a revelação</b> da N1 ({@link #revelacao}): no crepúsculo, de 12.650 a 12.900 (pelo menos 15 s de busca antes das 13.200);</li>
  * <li><b>a caçada de ensino</b> da N1 ({@link #ensino}): nasce de 180 a 360 s depois das 13.000, dura 15 a 25 s, o golpe de 2 a 3;</li>
  * <li><b>as caçadas</b> ({@link #cacadas}): a hora do nascer de cada caçadora e o aviso antes (5 a 12 s; o Medo em ~80%);</li>
  * <li><b>a espreitadora</b> da N5 ({@link #espreita});</li>

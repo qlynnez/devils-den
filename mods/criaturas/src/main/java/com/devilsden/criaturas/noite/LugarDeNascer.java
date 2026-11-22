@@ -87,6 +87,61 @@ public final class LugarDeNascer {
 	}
 
 	/**
+	 * A tentativa do lugar do ensino: a da caçada, e o chão leva até ele ({@link #chaoAte}); sem {@code comAAltura} (a volta: depois da
+	 * metade da busca sem lugar), só a queda.
+	 */
+	@Nullable
+	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean comAAltura) {
+		Achado a = daCacada(level, jogador, r, perto, longe);
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		return a != null && chaoAte(a.pos(), jogador.position(), comAAltura, (x, y, z) -> !level.isPositionEntityTicking(p.set(x, y, z)) ? -1
+				: level.getBlockState(p).getCollisionShape(level, p).isEmpty() ? 0 : 1) ? a : null;
+	}
+
+	/** O que a linha do chão lê de um bloco: 1 com colisão, 0 sem, -1 fora de chunk que tica (a conta pura: o JUnit a alcança). */
+	@FunctionalInterface
+	public interface Chao {
+		int em(int x, int y, int z);
+	}
+
+	/**
+	 * O CHÃO LEVA ATÉ ELE (o A-11d, a AA-1b, 22/11/2026: o ensino nasceu do outro lado de uma ravina de ~38 blocos, caiu nela indo direto
+	 * para o jogador parado e ficou no fundo até o teto, sabendo onde ele estava). Na linha reta do lugar até os pés dele, coluna a coluna e
+	 * só em chunk que tica, o chão de cada coluna perto do da anterior (de {@link ParametrosDaNoite#ENSINO_DEGRAU_DA_LINHA} acima a
+	 * {@link ParametrosDaNoite#ENSINO_QUEDA_MAX} abaixo): o chão que cai mais que isso recusa; a parede não recusa (a linha segue na altura de
+	 * antes: ela escala ou contorna); e, com {@code comAAltura}, a linha tem de chegar à altura dele (o lugar no fundo de um buraco não serve;
+	 * sem ela, o ensino nasce na rua para quem está num telhado).
+	 */
+	public static boolean chaoAte(BlockPos lugar, Vec3 ele, boolean comAAltura, Chao mundo) {
+		double x0 = lugar.getX() + 0.5;
+		double z0 = lugar.getZ() + 0.5;
+		double dx = ele.x - x0;
+		double dz = ele.z - z0;
+		int passos = Mth.ceil(Math.sqrt(dx * dx + dz * dz));
+		int y = lugar.getY();
+		for (int s = 1; s <= passos; s++) {
+			int x = Mth.floor(x0 + dx * s / passos);
+			int z = Mth.floor(z0 + dz * s / passos);
+			if (mundo.em(x, y, z) < 0) {
+				return false;
+			}
+			int chao = Integer.MIN_VALUE;
+			for (int h = y + ENSINO_DEGRAU_DA_LINHA; h >= y - ENSINO_QUEDA_MAX && chao == Integer.MIN_VALUE; h--) {
+				if (mundo.em(x, h - 1, z) > 0 && mundo.em(x, h, z) == 0) {
+					chao = h;
+				}
+			}
+			if (chao != Integer.MIN_VALUE) {
+				y = chao;
+			} else if (mundo.em(x, y, z) == 0) {
+				// o ar de y até 6 abaixo: o chão caiu mais de 5 (a ravina, o buraco); senão, a parede, e a linha segue na altura de antes
+				return false;
+			}
+		}
+		return !comAAltura || Math.abs(y - Mth.floor(ele.y)) <= ENSINO_QUEDA_MAX;
+	}
+
+	/**
 	 * Uma tentativa do lugar da encenação (o vulto, a revelação): no cone do jogador (±45° do olhar), à vista dele, de {@code perto} a
 	 * {@code longe}; null se não serve.
 	 */
