@@ -1,0 +1,90 @@
+# A B2 dos ajustes da Alpha (22/11/2026): A RUÍNA PENDURADA NO MORRO. O print do dono (2-vila-na-montanha-17.31.36) mostra uma ruína
+# solta (a PlantaDaRuina) com duas casas no espigão perto de (-3043, 120, 906): a casa A (o lote x -3048..-3038, z 902..911, o piso 78,
+# o pedestal de 8 e o entalhe de 25) e a casa B (x -3036..-3029, z 889..895, o piso 119, o paredão de 14 e a fundação pendurada de 15).
+# Num mundo NOVO (o rodada_em.sh apaga o teste_* antes) com a semente do dono, as mesmas fotos de perto, do mesmo lugar, ANTES (o main)
+# e DEPOIS (o ramo ajuste-b2): a vista do print, a casa A, a casa B e o espigão visto de cima. Depois, o save se lê com os scripts do
+# escopo (a medida do corte e do aterro dos prédios de ruína da área gerada).
+# ⚑ A chamada: bash .../rodada_em.sh <worktree> <pasta de build> ajuste-b2-ruina; as fotos saem em <pasta de build>/run/screenshots
+# (copiar as de antes para outro lugar antes da rodada de depois: os nomes são os mesmos).
+limite 25
+distancia 12
+mundo teste_b2_ruina -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando gamemode spectator
+sincronizar 200
+# ---------------------------------------------------------------- a vista do print (de cima, do sul, olhando o espigão)
+comando tp @s -3040 150 948 facing -3037 98 898
+sincronizar 2000
+esperar 1500
+foto b2_vista
+# ---------------------------------------------------------------- a casa A (o pé do espigão, a face sul)
+comando tp @s -3043 92 930 facing -3043 80 906
+sincronizar 2000
+esperar 300
+foto b2_casa_a
+# ---------------------------------------------------------------- a casa B (perto do topo; de sudeste)
+comando tp @s -3012 132 912 facing -3032 120 892
+sincronizar 2000
+esperar 300
+foto b2_casa_b
+# ---------------------------------------------------------------- o espigão de oeste (o lado do entalhe de A e da fundação de B)
+comando tp @s -3080 128 900 facing -3038 100 898
+sincronizar 2000
+esperar 300
+foto b2_oeste
+# ---------------------------------------------------------------- de cima (os lotes da ruína inteira: o raio vai até 34; de 230 a névoa
+# e as nuvens lavam a foto, 22/11/2026)
+comando tp @s -3038 170 898 -180 90
+sincronizar 2000
+esperar 300
+foto b2_de_cima
+# ---------------------------------------------------------------- a vista do print outra vez, com os chunks de longe já gerados
+comando tp @s -3040 150 948 facing -3037 98 898
+sincronizar 2000
+esperar 300
+foto b2_vista_2
+# ---------------------------------------------------------------- o ombro a sudeste do topo (no ramo, o muro da ruína assentado ali: o lote
+# x -3024..-3017, z 907..913, o piso 103), de sudeste e de perto
+comando tp @s -3003 115 927 facing -3020 104 910
+sincronizar 2000
+esperar 300
+foto b2_ombro
+# ---------------------------------------------------------------- os prédios mais perto do espigão: o lote de cada um vai ao log ("[dd] CASA
+# 0 de N: lote (x0, z0) a (x1, z1)..."), e a posição da câmera (o piso + 1 + 8) pelo "data get"; a foto de cada um, de frente; o
+# ir_predio ordena pela distância a quem chama (a volta ao espigão antes de cada um)
+comando tp @s -3038 150 898 0 90
+sincronizar 400
+comando dd ir_predio casa 0 frente 16 8 20
+sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_casa0
+comando tp @s -3038 150 898 0 90
+sincronizar 400
+comando dd ir_predio casa 1 frente 16 8 20
+sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_casa1
+comando tp @s -3038 150 898 0 90
+sincronizar 400
+comando dd ir_predio esqueleto 0 frente 16 8 20
+sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_esqueleto0
+comando tp @s -3038 150 898 0 90
+sincronizar 400
+comando dd ir_predio muro 0 frente 16 8 20
+sincronizar 2000
+comando data get entity @s Pos
+esperar 300
+foto b2_predio_muro0
+esperar 100
+sair

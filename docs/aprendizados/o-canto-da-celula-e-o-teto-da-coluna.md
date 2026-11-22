@@ -1,6 +1,6 @@
 ---
 title: O chão cru do 1.20.1 vem em células de 4, e os cantos delas dão o teto de cada coluna; uma grade mais rala dá só um piso
-atualizado: 10/10/2026
+atualizado: 22/11/2026
 forca: FORTE
 tema: jogo
 responde: "o corte (o aterro) fica até N" · "vamos medir o chão a cada 8 (a cada 16)" · "o limite vale em toda coluna?" · "o maior medido foi X, então está garantido" · "quantas medidas do chão cru eu preciso?" · "fora do assento a obra segue o chão, não precisa de teto"
@@ -59,6 +59,19 @@ do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o al
   ficam guardados: o chão inteiro ~1.270 por queda (1 a cada ~19,3 colunas, ~2,5 s), o pior chunk 37 nas 409 quedas do relevo e 139
   no serrilhado, o chunk que monta o plano ~117 em média e até ~744 (~1,5 s). Com o teto 2, a célula só dispensa a
   coluna se os cantos variam até 4: o pior chunk ~140 (~190 no serrilhado) e a conferência 7% mais cara.
+
+22/11/2026 (a ruína solta, a B2 dos ajustes da Alpha, [[../arquitetura/08-cidades-e-estradas]], "As ruínas soltas" e "A ruína no
+morro"): o dono achou duas casas de uma ruína num espigão (o piso no chão cru do MEIO do lote, sem conta de declive: um pedestal de 8 e
+um entalhe de 25). A regra nova confere o piso nos cantos de toda célula de 4 que cobre o lote com 1 de folga (o `assento` da
+PlantaDaRuina, até 4):
+- no PlantaDaRuinaTest, nos três relevos nas células (o relevo, o serrilhado e o morro de dentes 42), o pior canto e a pior coluna
+  ficaram em **4** (com a regra de antes, a pior coluna era 9, 14 e 37, e o pior canto 16, 19 e 50: o canto passa da coluna porque a
+  folga de 1 bloco e a célula inteira entram);
+- o preço: ~35 a 46 medidas do chão cru por ruína no teste e ~51 no relevo do save do dono (eram ~3; ~0,1 s no jogo, uma vez por
+  ruína), com os cantos guardados num mapa da ruína (as 16 tentativas e os 3 prédios repetem cantos) e os 4 de fora medidos primeiro;
+- o limite da lição, medido: no heightmap do save do dono (o mundo, e não o chão cru), 9,3% dos prédios da regra nova ainda têm uma
+  coluna a mais de 4 do piso (1,4% a mais de 8; com a regra de antes, 30,7% e 13,7%). O que vem depois do chão cru (as crateras, as
+  ravinas, os arcos) não está nos cantos: o teto é do chão cru ([[a-conta-nao-e-o-mundo]]).
 
 ## Como usar
 - Toda regra "o chão cru fica a até N do alvo" (o terminal, o aeroporto, a pista de terra, a queda): dizer se o N vale por coluna (os
