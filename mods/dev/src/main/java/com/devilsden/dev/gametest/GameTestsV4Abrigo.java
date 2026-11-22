@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
@@ -464,6 +465,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
 			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
 			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
+			// o evento ROER (106) aos clientes, a cada estalo do roer (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.ROER) >= e.primeiraRachadura, "o roer não mandou o evento ROER (106) aos clientes: o "
+					+ "último saiu no tique " + c.emitidoEm(EventosDaCriatura.ROER) + ", a 1ª rachadura no " + e.primeiraRachadura);
 			tirar(a, c, j);
 		});
 	}
@@ -1440,6 +1444,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
 			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas + " (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
+			// o evento BATER (107) aos clientes, a cada batida (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a batida da N1 não mandou o evento BATER (107) aos clientes");
 			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
 			tirar(a, c, j);
 			a.succeed();
@@ -1477,6 +1483,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			long t = abriu[0] - primeira[0];
 			medida("a porta na N2: abriu " + t + " tiques depois da 1ª batida");
 			a.assertTrue(t >= 115 && t <= 205, "a porta abriu fora de 6 a 10 s: " + t + " tiques");
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a porta forçada na N2 não mandou o evento BATER (107) aos clientes");
 			tirar(a, c, j);
 		});
 	}
