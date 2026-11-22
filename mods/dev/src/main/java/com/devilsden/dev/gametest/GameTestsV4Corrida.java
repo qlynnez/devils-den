@@ -17,6 +17,7 @@ import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LugaresDeSair;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
@@ -267,11 +268,16 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		}
 	}
 
-	/** A 1ª semente de {@code base} em diante com a largura a ±0,012 da pedida, sem o gene de escalar (a porta, não a parede). */
+	/**
+	 * A 1ª semente de {@code base} em diante com a largura a ±0,012 da pedida, sem o gene de escalar (a porta, não a parede) e que não
+	 * ESPREITA (o {@code JeitoDaCaca.QUE_ESPREITA} ronda de longe e não vem até ele: a 4a5e, a 0,81 de antes, deu a volta pelo norte e saiu da
+	 * arena nas rodadas no cliente de 22/11/2026, 04:32 a 07:31, sem chegar à porta; a 8ª onda). As outras larguras ficam com a semente de
+	 * antes (a 0,63 corre, a 0,70 é paciente, a 0,89 é silenciosa); a 0,80 passa da 4a5e à 4a9a (corre, 0,79).
+	 */
 	static long sementeDeLargura(long base, double largura) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
-			if (Math.abs(g.largura() - largura) <= 0.012 && !g.escalador()) {
+			if (Math.abs(g.largura() - largura) <= 0.012 && !g.escalador() && JeitoDaCaca.de(g) != JeitoDaCaca.QUE_ESPREITA) {
 				return s;
 			}
 		}
