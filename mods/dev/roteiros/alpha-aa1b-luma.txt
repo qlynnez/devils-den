@@ -1,0 +1,53 @@
+# A AA-1b da Alpha jogável (22/11/2026): A LUMA DA NOITE NOS 5 DEGRAUS, no código final (a R1 mínima, o pedido do integrador, 05:03: o
+# FPS do jogador já saiu das noites com o Baixo e o custo do desenho, da R2; o FPS dos degraus nas 3 cenas é o da G3 e o dos perfis, o da
+# G1-p2). A rua da avenida da E1 à meia-noite, sem a tempestade, sem a visão noturna, no brilho 0,5 e no 1,0, em cada degrau pelo ddc
+# graficos degrau (sem reiniciar), na mesma tela: a luma de cada foto contra a do Mínimo (a G1.17, a G1.18 e a G3.22; a lição
+# a-noite-se-compara-no-mesmo-degrau). Só fotos: a fila do cliente.
+#   bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-luma
+limite 20
+mundo teste_aa1b_luma 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set midnight
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+brilho 0.5
+comando ddc graficos degrau ultra
+esperar 1200
+foto aa1b_rua05_ultra
+comando ddc graficos degrau alto
+esperar 400
+foto aa1b_rua05_alto
+comando ddc graficos degrau medio
+esperar 400
+foto aa1b_rua05_medio
+comando ddc graficos degrau baixo
+esperar 400
+foto aa1b_rua05_baixo
+comando ddc graficos degrau minimo
+esperar 400
+foto aa1b_rua05_minimo
+brilho 1.0
+comando ddc graficos degrau minimo
+esperar 400
+foto aa1b_rua10_minimo
+comando ddc graficos degrau baixo
+esperar 400
+foto aa1b_rua10_baixo
+comando ddc graficos degrau medio
+esperar 400
+foto aa1b_rua10_medio
+comando ddc graficos degrau alto
+esperar 400
+foto aa1b_rua10_alto
+comando ddc graficos degrau ultra
+esperar 600
+foto aa1b_rua10_ultra
+brilho 0.5
+comando ddc graficos
+sair
