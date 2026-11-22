@@ -481,9 +481,12 @@ public class GameTestsV4Corrida implements FabricGameTest {
 
 	/**
 	 * A PORTA GUARDADA PELO FOGO NÃO ARMA O CAVAR (a 7ª onda, o item 3b): o prédio de pedra GERADA (o vão de 9 × 9) com a porta de madeira
-	 * POSTA na parede sul, a única brecha; uma fogueira acesa 2 blocos fora da porta (o raio fecha a porta), a mais do raio + 2 dele (no fundo
-	 * do prédio) e dela (de lado, a ≤ 10 dele e no cubo de 12 dela). O plano sai nulo PELO CALOR (com o calor desligado, a porta é a brecha):
-	 * nenhuma cavada enquanto a fogueira queima (5 s).
+	 * POSTA na parede sul, a única brecha; uma fogueira acesa 4 blocos fora da porta (o raio 4 dela fecha a porta e o lugar de forçá-la), a
+	 * mais do raio + 2 dele (3 blocos para dentro da porta) e dela (de lado, a ≤ 10 dele e no cubo de 12 dela). O plano sai nulo PELO CALOR
+	 * (com as fogueiras apagadas, a porta é a brecha): nenhuma cavada enquanto a fogueira queima (5 s). Ele perto da porta: o caminho da
+	 * brecha que não chega serve pelo nó mais perto dele, e a porta posta não leva para dentro na busca (o jogo só aceita o vizinho da porta
+	 * que ela alcança em linha reta do lugar dela); com ele no fundo do prédio, a 2 da parede de trás, o nó mais perto era o de fora, atrás
+	 * da parede, e o plano não saía nem sem a fogueira (a rodada do f16388b0, 04:44: "sem as fogueiras também", 712 nós, o fim no norte).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_fogo", timeoutTicks = 200)
 	public void aPortaGuardadaPeloFogoNaoArmaOCavar(GameTestHelper a) {
@@ -492,9 +495,9 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		BlockState baixo = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
 		GameTestsV4Abrigo.por(a, 4, 0, 11, baixo, true);
 		GameTestsV4Abrigo.por(a, 4, 1, 11, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), true);
-		BlockPos f = fogueira(a, 4, 0, 13);
-		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 2.5);
-		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, 0x4A05L, 2);
+		BlockPos f = fogueira(a, 4, 0, 15);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 8.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
 		GameTestsV4Abrigo.aoFim(a, 200, c, j);
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
