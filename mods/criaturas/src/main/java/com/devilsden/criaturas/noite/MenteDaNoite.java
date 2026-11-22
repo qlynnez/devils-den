@@ -322,8 +322,9 @@ public final class MenteDaNoite {
 					this.pistaEm[i] = 0;
 					this.contida[i] = false;
 					if (this.papel[i] == Papel.ENSINO) {
-						int dura = this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2;
-						this.ensinoAte = r + MaquinaDaCriatura.TIQUES_EMERGINDO + dura;
+						// os 15 a 25 s contam do contato (a 7ª onda, o A-11: nascida a ~50 blocos e lenta, ela se enterrava antes de chegar);
+						// até lá, o teto de segurança
+						this.ensinoAte = r + MaquinaDaCriatura.TIQUES_EMERGINDO + ENSINO_TETO;
 						this.vistaQuebrada = 0;
 						this.ensinoViu = false;
 					}
@@ -350,6 +351,9 @@ public final class MenteDaNoite {
 				} else if (!this.contato[i] && vv.distancia() < CHEGOU) {
 					this.contato[i] = true;
 					this.contagem.contatos++;
+					if (this.papel[i] == Papel.ENSINO) {
+						this.ensinoAte = Math.min(this.ensinoAte, r + this.duraDoEnsino());
+					}
 					if (this.medoAvisoAte[i] != PlanoDaNoite.SEM) {
 						this.medoAvisoAte[i] = Math.min(this.medoAvisoAte[i], r);
 					}
@@ -709,6 +713,11 @@ public final class MenteDaNoite {
 		return out;
 	}
 
+	/** Os 15 a 25 s do ensino (os do plano; o ensino forçado fora da N1, a média). */
+	private int duraDoEnsino() {
+		return this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2;
+	}
+
 	/**
 	 * Adota a criatura viva de uma vaga (a mente refeita no meio da noite pelo {@code /dd criatura noite}): a vaga fica ATIVA com o papel
 	 * dela, e o caminho de sempre segue (a pista, a contida, o fim do ensino).
@@ -723,7 +732,7 @@ public final class MenteDaNoite {
 		this.silenciosa[i] = v.cacadora() && this.qualSilenciosa.test(v);
 		this.medoDaCacada[i] = this.medoDoPlano(i, p) && !this.silenciosa[i];
 		if (p == Papel.ENSINO) {
-			this.ensinoAte = r + (this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2);
+			this.ensinoAte = r + this.duraDoEnsino();
 			this.ensinoViu = true;
 		}
 	}

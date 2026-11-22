@@ -1501,6 +1501,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   passava); o filtro nunca afrouxa (no filtro do contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a
   noite). Quando o jogador a vê, a assinatura entra na memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da
   V2 rastejando (0,99 × 1,75), e a da própria criatura se confere de novo antes de pôr.
+- ⚑ **A encenação que não acha lugar alarga** (a 7ª onda, 22/11/2026, o A-11): sem lugar à vista na faixa até o `preferirAte` da busca,
+  o vulto busca de 16 a 88 blocos (antes, só de 24 a 64) e a revelação de 24 a 64 (antes, de 32 a 48); o vulto busca o dobro do tempo
+  (6 s). O à vista, o escuro e o céu atrás seguem valendo. Na AA-1b (o jogador parado no ponto de nascer), a revelação e os 2 vultos
+  saíram em "nenhum lugar serviu a tempo".
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
   escolhe a semente da vaga ali (o registro da noite, que o nascer reaproveita; o evento `escolha` no registro).
@@ -1550,9 +1554,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   golpes, pela semente da noite (o `PlanoDaNoite.ensinoGolpes`, numa sorte à parte; o ensino forçado fora da N1, 2), cada um com o
   teto de dano de sempre; no último ela se enterra (a ordem de sempre do fim do ensino, sem ficar perto dele sem bater), e o golpe a
   mais não sai. E a trava: o golpe do ensino nunca tira o último ponto de vida (a vida que vale do modo de medida, e o × 1,5 do Difícil
-  contado): quem chegou ferido não morre na 1ª noite. Tudo no `ContextoDaNoite.golpe`. Antes, o "2 a 3" era só o teto do dano: no
+  contado), e (a 7ª onda) o golpe do ensino não empurra: a trava tira o dano e o empurrão do golpe do ensino, na N1 (no Difícil a 1ª
+  noite é a N2, sem ensino). Tudo no `ContextoDaNoite.golpe`. Antes, o "2 a 3" era só o teto do dano: no
   DEPOIS da AA-1a, o jogador de teste parado levou 8 golpes de 3 em 9 s e morreu (no ANTES, 6 golpes de 2 em ~7 s, com a vida subindo
   entre eles, até o fim do tempo: o golpe da semente era 2, e ela levou 15 s para chegar, contra 9 s no DEPOIS).
+  ⚑ A 7ª onda (22/11/2026): o empurrão de 0,4 do jogo (o `LivingEntity.knockback` de todo dano com entidade) jogava da beira de
+  uma queda o jogador que a trava deixou com 1,0 de vida, e a queda o matava; agora o golpe do ensino sai sem o empurrão (a resistência
+  ao empurrão até o fim do tique, o `ContextoDaNoite.empurra`), e o da caçada comum empurra como no jogo. E o A-11 (a AA-1b): os 15
+  a 25 s contam do CONTATO (a < 16 blocos), não de sair da terra; até ele, o teto de segurança de 60 s depois de sair da terra (o
+  `ENSINO_TETO`). Na AA-1b ela nasceu a 52,9 blocos, chegou no máximo a 19,6 (~1,4 bloco/s) e se enterrou pelo tempo sem contato:
+  quem fica parado via o aviso e nada mais.
 - **A graça:** ELA o pegou (⚑ 21/11/2026: a morte pela criatura, ou com uma caçadora na CAÇA atrás dele a < 16 blocos, a queda na fuga, o
   empurrão dela; o plano, a tabela da 2.1, "ela pegou o jogador", e a Q11 no padrão): todas as dele se enterram, e também a que o pegou e
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem

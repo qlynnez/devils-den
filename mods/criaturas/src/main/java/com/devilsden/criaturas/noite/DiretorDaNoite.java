@@ -145,6 +145,7 @@ public final class DiretorDaNoite {
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
+		ServerTickEvents.END_SERVER_TICK.register(servidor -> ContextoDaNoite.devolverOEmpurrao());
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> saiu(handler.player));
 		ServerLivingEntityEvents.AFTER_DEATH.register(MorteNaNoite::depoisDaMorte);
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
@@ -557,7 +558,8 @@ public final class DiretorDaNoite {
 				long limite = agora + Math.max(SEGUNDO, JanelaDaNoite.REVELACAO_FIM - r);
 				trocarBusca(m, new Busca(u, TipoDeBusca.REVELACAO, Vaga.PRINCIPAL, Papel.REVELACAO, 0, limite, agora + 2 * SEGUNDO));
 			}
-			case VULTO -> trocarBusca(m, new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + ENCENAR_BUSCA,
+			// o dobro do tempo (a 7ª onda, o A-11): a 2ª metade na faixa larga
+			case VULTO -> trocarBusca(m, new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + 2 * ENCENAR_BUSCA,
 					agora + ENCENAR_BUSCA / 2));
 			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
 			case CONTATO -> RegistroDaNoite.evento(level, j, degrau, intensidade, "contato", p.raio(), String.format(Locale.ROOT,
@@ -715,11 +717,16 @@ public final class DiretorDaNoite {
 			}
 			int k = Math.min(orcamento, 3);
 			orcamento -= k;
+			// sem lugar à vista na faixa até o preferir, a encenação alarga a faixa em vez de desistir (a 7ª onda, o A-11: a 1ª noite sempre
+			// mostra); o à vista, o escuro e o céu atrás seguem valendo
+			boolean largo = b.melhor == null && agora >= b.preferirAte;
 			for (int i = 0; i < k; i++) {
 				LugarDeNascer.Achado a = switch (b.tipo) {
 					case CACADA -> LugarDeNascer.daCacada(level, j, level.random);
-					case VULTO -> LugarDeNascer.daEncenacao(level, j, level.random, VULTO_PERTO, VULTO_LONGE, crepusculo);
-					case REVELACAO -> LugarDeNascer.daEncenacao(level, j, level.random, REVELACAO_PERTO, REVELACAO_LONGE, true);
+					case VULTO -> LugarDeNascer.daEncenacao(level, j, level.random, largo ? VULTO_PERTO_LARGO : VULTO_PERTO,
+							largo ? VULTO_LONGE_LARGO : VULTO_LONGE, crepusculo);
+					case REVELACAO -> LugarDeNascer.daEncenacao(level, j, level.random, largo ? REVELACAO_PERTO_LARGO : REVELACAO_PERTO,
+							largo ? REVELACAO_LONGE_LARGO : REVELACAO_LONGE, true);
 				};
 				if (a != null && (b.melhor == null || a.nota() > b.melhor.nota())) {
 					b.melhor = a;

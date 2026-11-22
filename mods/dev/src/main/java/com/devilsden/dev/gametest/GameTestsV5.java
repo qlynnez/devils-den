@@ -882,4 +882,35 @@ public class GameTestsV5 implements FabricGameTest {
 			a.succeed();
 		});
 	}
+
+	/**
+	 * A 7ª onda (22/11/2026): o golpe do ensino não empurra. A trava deixa 1,0 de vida, e o empurrão de 0,4 do jogo (o knockback de todo dano
+	 * com entidade) jogava o jogador da beira de uma queda, e a queda o matava. O golpe da caçadora comum empurra como no jogo (o controle).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 120)
+	public void oGolpeDoEnsinoNaoEmpurra(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		ServerPlayer outro = GameTestsV4Abrigo.jogador(a, 10.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		CriaturaDoVirus comum = GameTestsV4Abrigo.criatura(a, 10, 0, 7, GameTestsV4.sementeQueAtaca(0x5A60L, 0, false), 3);
+		c.setNoAi(true);
+		comum.setNoAi(true);
+		TesteDoDiretor.comoEnsino(c, 3.0F, 3);
+		GameTestsV4Abrigo.aoFim(a, 120, c, comum, j, outro);
+		// o jogador recém-posto não se fere nos primeiros 60 tiques (o spawnInvulnerableTime)
+		a.runAfterDelay(70, () -> {
+			Vec3 antes = j.getDeltaMovement();
+			float vida = j.getHealth();
+			c.doHurtTarget(j);
+			a.assertTrue(j.getHealth() < vida, "o golpe do ensino não saiu: a vida " + j.getHealth());
+			a.assertTrue(j.getDeltaMovement().equals(antes), "o golpe do ensino empurrou: " + j.getDeltaMovement() + " (antes " + antes + ")");
+			Vec3 antesDoOutro = outro.getDeltaMovement();
+			comum.doHurtTarget(outro);
+			a.assertTrue(!outro.getDeltaMovement().equals(antesDoOutro), "o golpe da caçadora comum não empurrou (o controle)");
+			GameTestsV4Abrigo.tirar(a, c, comum, j, outro);
+			a.succeed();
+		});
+	}
 }
