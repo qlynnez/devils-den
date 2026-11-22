@@ -644,12 +644,15 @@ class MenteDaNoiteTest {
 	/**
 	 * O aviso forçado (o /dd criatura encenar caca) diz a hora de verdade do nascer: 5 s depois, nas caçadas; no crepúsculo, às 13.000 ou
 	 * depois do reaviso das 13.000 (o {@code nascerDoForcado}, que a mensagem usa, bate com a mente). Antes, a mensagem dizia "nasce em 5 s"
-	 * também no crepúsculo. E (a 4ª reverificação) no fim da noite: de 22.382 em diante, o fim do aviso pode cair depois das 22.500, quando
-	 * nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da mente).
+	 * também no crepúsculo. E (a 4ª e a 5ª reverificação) no fim da noite: de 22.372 em diante, o nascer pode não caber até as 22.500,
+	 * quando nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da
+	 * mente); o pedido de nascer depois das 22.490 conta como sem nascer: a busca só aceita o lugar bom nos 10 tiques do começo e sai às
+	 * 22.501 (o {@code daBusca}), então sem chão mole a criatura não vem.
 	 */
 	@Test
 	void oEncenarNoCrepusculoDizAHoraDoNascer() {
-		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_380, 22_390, 22_450, 23_100 }) {
+		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_371, 22_372, 22_380, 22_381, 22_390, 22_450,
+				23_100 }) {
 			int dito = MenteDaNoite.nascerDoForcado(r);
 			boolean algumaSemNascer = false;
 			for (int fase = 1; fase <= 20; fase++) {
@@ -663,6 +666,10 @@ class MenteDaNoiteTest {
 							nasceu = t;
 						}
 					}
+				}
+				if (nasceu + ParametrosDaNoite.NASCER_PREFERIR > JanelaDaNoite.CACADAS_FIM) {
+					// a busca deste pedido sai às 22.501 antes de aceitar um lugar qualquer: sem chão mole, nada nasce
+					nasceu = -1;
 				}
 				if (dito == PlanoDaNoite.SEM) {
 					algumaSemNascer |= nasceu < 0;

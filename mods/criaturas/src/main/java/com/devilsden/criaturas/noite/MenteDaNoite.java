@@ -377,11 +377,12 @@ public final class MenteDaNoite {
 	/**
 	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
 	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
-	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª reverificação): o passo é a cada segundo, então
-	 * de 22.382 em diante o fim do aviso pode cair depois das 22.500, quando nada nasce.
+	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª e a 5ª reverificação): o passo é a cada segundo,
+	 * e a busca do nascer só aceita o lugar bom nos {@link ParametrosDaNoite#NASCER_PREFERIR} tiques do começo e sai às 22.501 (o
+	 * {@link #daBusca}); então, de 22.372 em diante, o nascer pode não caber até as 22.500, quando nada mais nasce.
 	 */
 	public static int nascerDoForcado(int r) {
-		if (r + AVISO_MIN + SEGUNDO - 1 > JanelaDaNoite.CACADAS_FIM) {
+		if (r + AVISO_MIN + SEGUNDO - 1 + NASCER_PREFERIR > JanelaDaNoite.CACADAS_FIM) {
 			return PlanoDaNoite.SEM;
 		}
 		if (r + AVISO_MIN >= JanelaDaNoite.CACADAS_INICIO) {

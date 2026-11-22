@@ -1407,8 +1407,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   sai se a vaga virou ausente (nada põe a criatura numa vaga ausente). O `/dd criatura encenar caca` no crepúsculo diz a hora de
   verdade (às 13.000, ou o reaviso das 13.000 e o nascer às 13.100), pelo `MenteDaNoite.nascerDoForcado`. ⚑ A 4ª reverificação
   (21/11/2026): a busca também sai depois das 22.500 (na madrugada nada nasce; a vaga desiste no fim do prazo dela); na volta para
-  o crepúsculo, a busca do vulto que rodava sai (o vulto já passou e não se repete); e de 22.382 em diante, quando o fim do aviso pode
-  cair depois das 22.500 (o passo é a cada segundo), o encenar não começa o aviso e diz que é tarde.
+  o crepúsculo, a busca do vulto que rodava sai (o vulto já passou e não se repete); e de 22.372 em diante, quando o nascer pode não
+  caber até as 22.500 (o passo é a cada segundo, e a busca só aceita o lugar bom nos 10 tiques do começo, o `NASCER_PREFERIR`, e sai
+  às 22.501; a 5ª reverificação: antes, de 22.372 a 22.381, a mensagem prometia o nascer sem chão mole), o encenar não começa o
+  aviso e diz que é tarde.
 - **A noite do calendário** (21/11/2026) é outra conta: as noites ABERTAS do jogador (ele no mundo em algum segundo das 11.700 às 23.459),
   salvas no `EstadoDaNoite`. Hoje só o filtro da silenciosa a usa (a seção 6.4); o degrau segue no resto (a pergunta das noites reais ou do
   degrau, no guia da Q23, é do dono).

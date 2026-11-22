@@ -559,7 +559,7 @@ public final class DiretorDaNoite {
 			}
 			case VULTO -> trocarBusca(m, new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + ENCENAR_BUSCA,
 					agora + ENCENAR_BUSCA / 2));
-			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + 10));
+			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
 			case CONTATO -> RegistroDaNoite.evento(level, j, degrau, intensidade, "contato", p.raio(), String.format(Locale.ROOT,
 					"%s chegou a < 16, %.1f s depois de nascer", nome(p.vaga()), p.tiques() / (double) SEGUNDO));
 			case SUMIU -> RegistroDaNoite.evento(level, j, degrau, intensidade, "sumiu", -1.0, nome(p.vaga())
@@ -1262,8 +1262,9 @@ public final class DiretorDaNoite {
 			}
 			case "caca", "ensino" -> {
 				Papel p = tipo.equals("caca") ? Papel.CACADORA : Papel.ENSINO;
-				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000; e (a 4ª) de 22.382 em diante o fim do
-				// aviso pode cair depois das 22.500, quando nada nasce: o aviso nem começa, para a mensagem não prometer o que não vem
+				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000; e (a 4ª e a 5ª) de 22.372 em diante o
+				// nascer pode não caber até as 22.500 (o passo a cada segundo e os 10 tiques da busca que só aceita o lugar bom), quando nada
+				// nasce: o aviso nem começa, para a mensagem não prometer o que não vem
 				int r = JanelaDaNoite.relogio(dt);
 				int nasce = MenteDaNoite.nascerDoForcado(r);
 				if (nasce == PlanoDaNoite.SEM) {

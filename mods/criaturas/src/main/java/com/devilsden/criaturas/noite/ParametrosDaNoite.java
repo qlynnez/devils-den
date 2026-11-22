@@ -158,6 +158,11 @@ public final class ParametrosDaNoite {
 	public static final int REAVISO = 5 * SEGUNDO;
 	/** Sem lugar para nascer nisto, o diretor pede de novo. */
 	public static final int NASCER_ESPERA = 15 * SEGUNDO;
+	/**
+	 * Os tiques do começo da busca do nascer em que ela só aceita o lugar bom (o chão mole, a nota ≥ 2); depois, o melhor achado (o
+	 * {@code preferirAte} do diretor). O {@code MenteDaNoite.nascerDoForcado} os conta: a busca sai às 22.501 (a 5ª reverificação).
+	 */
+	public static final int NASCER_PREFERIR = 10;
 
 	// ---------------------------------------------------------------- a caçada de ensino (a N1)
 	/** Ela nasce de 180 a 360 s depois das 13.000; dura 15 a 25 s; o golpe de 2 a 3. */
