@@ -102,12 +102,12 @@ public final class MetasDoAbrigo {
 	 */
 	@Nullable
 	static String alcancaPorque(CriaturaDoVirus c, BlockPos lugar) {
-		boolean presa = presaNaParede(c);
-		if (!c.onGround() && !c.isInWaterOrBubble() && !presa) {
+		if (noAr(c)) {
 			// no ar (o pulo, a queda, o sair da terra, a subida livre) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por
 			// engano)
-			return c.onClimbable() ? "no ar, escalando (na dúvida, alcança)" : "no ar (na dúvida, alcança)";
+			return noArPorque(c);
 		}
+		boolean presa = presaNaParede(c);
 		Path atual = c.getNavigation().getPath();
 		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(lugar, 2.5)) {
 			return "o caminho de agora chega a ≤ 2,5 blocos (" + atual.getTarget().toShortString() + ")";
@@ -121,6 +121,20 @@ public final class MetasDoAbrigo {
 		// o createPath(BlockPos) e o createPath(Entity) do chão e da aranha buscam o mesmo bloco (GroundPathNavigation.java:74-77)
 		Path caminho = sondar(c.getNavigation(), lugar, 0);
 		return caminho != null && caminho.canReach() ? "o caminho chega (" + caminho.getNodeCount() + " nós)" : null;
+	}
+
+	/**
+	 * NO AR: fora do chão e da água, e não presa na parede ({@link #presaNaParede}): o pulo, a queda, o sair da terra, a subida livre da que
+	 * escala. O jogo não busca caminho daí (o {@code createPath} devolve null antes de buscar), e a caçada, na dúvida, alcança. A olhada do
+	 * {@code RoerOAbrigo.canUse} no ar não gasta a vaga dos 20 tiques (o integrador, 21/11/2026 22:2x): ela planeja no 1º momento em que pisa.
+	 */
+	static boolean noAr(CriaturaDoVirus c) {
+		return !c.onGround() && !c.isInWaterOrBubble() && !presaNaParede(c);
+	}
+
+	/** O porquê do "no ar" (o diagnóstico): escalando (a subida livre) ou não. */
+	static String noArPorque(CriaturaDoVirus c) {
+		return c.onClimbable() ? "no ar, escalando (na dúvida, alcança)" : "no ar (na dúvida, alcança)";
 	}
 
 	/**

@@ -1135,7 +1135,8 @@ nenhuma linha dela saiu no log: as saídas do `RoerOAbrigo.canUse` antes do plan
   chão em toda olhada: nenhum plano, nunca; só a saída de emergência a tirava de lá (e sem um lugar de sair, nem isso).
 
 O conserto (aprovado pelo integrador, 21/11/2026 ~19:4x: ela cerca e rompe o abrigo):
-- a olhada sem alvo ou sem ponto não gasta a vaga: a próxima vem no tique seguinte das metas (a conta é barata, sem busca);
+- a olhada sem alvo ou sem ponto não gasta a vaga: a próxima vem no tique seguinte das metas (a conta é barata, sem busca); desde
+  21/11/2026 22:2x, nem a olhada no ar (o parágrafo da olhada no ar, abaixo);
 - a escaladora PRESA na parede (o `MetasDoAbrigo.presaNaParede`: o gene, a marca ESCALANDO, fora do chão e a cabeça batendo em cima, o
   `verticalCollision` do último passo) não conta como no ar: o alcançar se julga pelo chão debaixo dela (o `MetasDoAbrigo.sondarDoChao`: a
   mesma busca do `createPath(lugar, 0)` da navegação dela, o alvo ajustado como o do chão, `GroundPathNavigation.java` l. 42-72, direto no
@@ -1149,13 +1150,22 @@ ESCALANDO, fora do chão E a cabeça batendo em cima (no beiral ou no teto). A l
 escala sobe"): no meio da subida do pilar, o chão debaixo dela não alcança o alvo lá em cima, e ela largaria a subida para ir roer a base. O
 caso que a regra deixa de fora, de propósito: a PAREDE SEM BEIRAL de um abrigo fechado (o telhado rente às paredes, o cômodo do
 `aEscaladoraNaParedeSemOPontoRoi`). Ali ela sobe livre ("no ar", na dúvida, alcança), chega ao telhado, e lá em cima, no chão, a olhada
-seguinte não acha caminho até ele e planeja a brecha do telhado.
+não acha caminho até ele e planeja a brecha do telhado.
+
+**A olhada no ar também não gasta a vaga** (aprovado pelo integrador, 21/11/2026 22:2x; o `RoerOAbrigo.canUse` com o
+`MetasDoAbrigo.noAr`): no ar (o pulo, a queda, o sair da terra, a subida livre), na dúvida, alcança, e a próxima olhada vem no tique
+seguinte das metas: ela planeja no 1º momento em que PISA, no telhado ou na base. O porquê, medido nas duas rodadas no cliente de
+21/11/2026 (22:08 e 22:13): na parede sem beiral ela sobe, chega ao alto, cai e sobe de novo, e com a olhada no ar gastando a vaga de 20
+tiques as olhadas a pegavam fora do chão a cada volta; o plano vinha por volta do tique 120 (6 s), e é o provável retrato da queda do
+`aBrechaNoComodoDePedregulho` no cliente (50 s sem plano). A olhada no ar não busca nada (a conta é barata), e a V4F-01 fica: na subida
+livre ela segue subindo, e lá em cima, no chão, a conta é a de sempre.
 
 A prova (a lição do pilar da V6: o teste que passa no código antigo não prova nada): a `GameTestsV4Corrida` (a família dev-gt-v4-abrigo
 estava com a AA-V6), cada teste num lote próprio, com a escaladora da queda do cliente (a `4a02`) encostada na face de fora da parede, no
 ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no chão, na parede ou no ar, o y):
-- `aEscaladoraNaParedeSemOPontoRoi` (o cômodo do teste da brecha, sem beiral): a 1ª rachadura em 15 s, e a 1ª olhada sem o ponto (o
-  cenário);
+- `aEscaladoraNaParedeSemOPontoRoi` (o cômodo do teste da brecha, sem beiral): o PLANO em até 3 s (desde 21/11/2026 22:2x: o 1º momento em
+  que ela pisa), a 1ª rachadura em 15 s, e a 1ª olhada sem o ponto (o cenário). O critério do limite: vermelho no código com a olhada no ar
+  gastando a vaga (o teste sozinho no `9e267055`, a rodada no cliente), verde com o conserto;
 - `aEscaladoraPresaSobOBeiralRoi` (o abrigo fechado com beiral, o vão de 5 × 5): a 1ª rachadura em 15 s, sem a saída de emergência antes. O
   critério: vermelho no código de antes (a rodada no cliente no `05196a90`, o roteiro `alpha-aa-v4p2e`, com as olhadas "no ar, escalando"),
   verde com o conserto (a rodada no cliente e o trem).

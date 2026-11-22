@@ -61,8 +61,9 @@ import net.minecraft.world.phys.Vec3;
  * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
  * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante). Ela OLHA (o {@link #canUse}) a cada
- * 20 tiques quando sabe do alvo e de um ponto; a olhada sem um deles não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe). A
- * escaladora presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
+ * 20 tiques quando sabe do alvo e de um ponto e pisa no chão (ou está presa na parede); a olhada sem um deles, ou no ar (o pulo, a queda, a
+ * subida livre), não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe; e ela planeja no 1º momento em que pisa). A escaladora
+ * presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
  */
 public class RoerOAbrigo extends Goal {
 	/** A distância máxima ao alvo para ela tentar a brecha (o alcance do abrigo). */
@@ -132,6 +133,15 @@ public class RoerOAbrigo extends Goal {
 			this.estado.motivo = alvo == null ? "sem alvo (o getTarget " + (this.c.getTarget() == null ? "nulo" : "fora: " + this.c.getTarget().getName().getString()) + ")"
 					: "sem ponto (a fase " + this.c.fase() + ", visto " + this.c.caca().alvoVisto() + ")";
 			this.diagnostico(agora, ponto != null ? ponto : this.c.position(), this.estado.motivo);
+			return false;
+		}
+		if (MetasDoAbrigo.noAr(this.c)) {
+			// no ar (o pulo, a queda, o sair da terra, a subida livre), a olhada também NÃO gasta a vaga (o integrador, 21/11/2026 22:2x): na
+			// dúvida, alcança, e a próxima vem no tique seguinte das metas; ela planeja no 1º momento em que pisa (o telhado, a base). Antes, na
+			// parede sem beiral, as olhadas a pegavam fora do chão a cada volta (sobe, chega ao alto, cai) e o plano vinha no tique ~120. Sem
+			// busca: a conta é barata. A subida livre segue subindo (V4F-01)
+			this.estado.motivo = "a caçada alcança: " + MetasDoAbrigo.noArPorque(this.c);
+			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
 		this.proximoPlano = agora + 20;
