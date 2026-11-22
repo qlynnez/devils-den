@@ -1,6 +1,6 @@
 ---
 title: CurseForge — a porta de entrada
-atualizado: 20/11/2026
+atualizado: 22/11/2026
 cobre: a publicação do Devils Den na CurseForge: o projeto de mod (o jar único com os nossos módulos) e o modpack; o pacote, o texto das páginas, o estado de cada envio, o que o dono clica e como lançar uma versão nova
 ---
 
@@ -19,18 +19,18 @@ que eu clico para enviar?" ou "como lanço a versão nova?".
 > CurseForge (a Q3), enviado com os módulos de hoje para a moderação correr junto. **O agente prepara; o dono envia quando der o
 > sim, na hora.** Nada se envia sem ele ([[pedido-alpha-jogavel]]).
 
-## O estado (20/11/2026)
+## O estado (22/11/2026)
 
 | item | estado |
 |---|---|
 | o projeto de mod "Devils Den Core" | **preparado, não enviado**: a página em inglês e português, o formulário campo a campo ([[03-o-projeto-de-mod]]) e os passos do dono ([[04-lista-do-dono]], parte 2). A Q15 respondida em 20/11/2026 ("ElevenLabs com crédito"). **O envio espera o jar final (a P1) e a resposta da Q46** (a licença dos sons do ElevenLabs); depois, o sim do dono, na hora |
-| o jar único `devilsden-0.1.0+1.20.1.jar` | **intermediário**: o jar de 21/11/2026 do `71ad5ffc` (o MD5 `de7db999…`) é intermediário; o jar e a fumaça finais são da P1, depois da onda de consertos e da autoauditoria (o `mods/` muda nos expressos 15 e 16). O de 21/11 tem 66.058.673 bytes e está em `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de 20/11/2026 (MD5 `1325e741…`, do main `afc70385`) também ficou velho. **Não enviar nenhum dos dois** ([[01-o-pacote]]) |
-| os zips de teste (a fumaça) | montados na mesma pasta: o completo (o Fabric API 8784061, o Sodium, o Iris, o Sound Physics, o YOSBR e o jar) e o mínimo. **A importação no app espera o dono** (a Q4: [[04-lista-do-dono]], parte 1) |
+| o jar único | **o final será o `devilsden-0.2.0+1.20.1.jar`** (o `mod_version=0.2.0`, aprovado em 22/11/2026; a P1 o monta e o prova). Os `devilsden-0.1.0+1.20.1.jar` são **intermediários**: o jar de 21/11/2026 do `71ad5ffc` (o MD5 `de7db999…`) é intermediário; o jar e a fumaça finais são da P1, depois da onda de consertos e da autoauditoria (o `mods/` muda nos expressos 15 e 16). O de 21/11 tem 66.058.673 bytes e está em `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de 20/11/2026 (MD5 `1325e741…`, do main `afc70385`) também ficou velho. **Não enviar nenhum dos dois** ([[01-o-pacote]]) |
+| os zips de teste (a fumaça) | montados na mesma pasta: o completo (o Fabric API 8784061, o Sodium, o Iris, o Sound Physics, o YOSBR e o jar) e o mínimo. **A importação no app nunca rodou** (22/11/2026: a pasta `Instances` só tem o outro pack); ela vira a instalação limpa da P1, com o `DevilsDen-teste-0.2.0.zip`, que leva o `config/yosbr` inteiro ([[04-lista-do-dono]], parte 1) |
 | o servidor de fumaça (o jar fora do dev) | o jar de 20/11 (MD5 `1325e741…`) **PASSOU** em 20/11/2026, 17:23: os 7 módulos de servidor carregaram sem erro (a rodada A) e os 71 GameTests do dev passaram com ele (a B). O modo servidor foi consertado em 21/11/2026 (a revisão independente: ele podia provar um jar de teste velho); a fumaça de 20/11 provou mesmo o jar de envio de então. Agora o jar de 21/11/2026 do `71ad5ffc` (o MD5 `de7db999…`) é intermediário; o jar e a fumaça finais são da P1, depois da onda de consertos e da autoauditoria, com o modo servidor novo ([[01-o-pacote]]) |
 | o projeto do modpack | **criado** em 30/10/2026: ID 1774805, `https://www.curseforge.com/minecraft/modpacks/devils-den` (a conta do dono é `tiny_pasteur2391444`, o nome padrão da CurseForge); a página dá 404 de fora (19/11/2026) |
 | o arquivo "Devils Den Alpha 1.0" | enviado em 30/10/2026 (Alpha, Fabric, 1.20.1, 35,6 MB); **o estado não foi confirmado** (a Q2 sem resposta em 20/11/2026: vale como não publicado). Levava o Fabric API errado e os mods em `overrides/mods`, que a moderação recusa. Se vier recusado, o caminho é o ticket, nunca apagar e reenviar |
 | os zips 1.0.1 e 1.0.2 (01 e 05/11/2026) | **não subir**: o mesmo Fabric API errado (o 9295874, da 26.3) e os mods em `overrides/mods` |
-| o pack da Alpha (1.1.0-alpha, Release) | a P1: depois da aprovação do mod, montado no app e exportado; o texto novo da página está pronto ([[02-pagina-e-texto]]) |
+| o pack da Alpha (1.1.0-alpha, Release) | a P1: depois da aprovação do mod, montado no app e exportado (o export se confere com `python lab/monta_modpack.py confere-export <zip>`); o texto novo da página está pronto ([[02-pagina-e-texto]]) |
 | a logo (800 x 800) e o avatar (400 x 400) | prontos, na pasta `curseforge` (`logo-devils-den-800.png` e `logo-400.png`) |
 
 ⚠ **Pegadinhas do formulário da CurseForge (aprendidas em 30/10/2026)**: o navegador do app não anexa arquivo, o dono escolhe no
