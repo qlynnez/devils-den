@@ -34,7 +34,7 @@ palavras do dono é PROPOSTA (os números, os textos).
 |---|---|---|---|
 | a entidade | `main/.../entidade/CriaturaDoVirus.java` | V-e | a V4, pacote 1 |
 | a fase, as ordens, a máquina de estados, os eventos, o "viu", o NBT | `entidade/Fase`, `Ordem`, `MaquinaDaCriatura`, `EventosDaCriatura`, `Visao`, `NbtDaCriatura` | V-e | a V4, pacote 1 |
-| o rastreio a 96 blocos com qualquer escala | `mixin/RastreioDaCriaturaMixin.java` (no `devilsden_criaturas.mixins.json`, o 1º mixin do mod) | V-e | a V4 (os mixins dela entram no mesmo JSON) |
+| o rastreio a 96 blocos com qualquer escala | `mixin/RastreioDaCriaturaMixin.java` (no `devilsden_criaturas.mixins.json`, o 1º mixin do mod) | V-e | a V4 (os mixins dela entram no mesmo JSON; em 22/11/2026 são 9: o rastreio, o `BlocoPostoMixin`, o `FogueiraMixin` e o `FogueiraDoBlocoMixin`, o `OuvidoDoMundoMixin`, o `QuebraCaladaMixin` da V6, os acessores `AlvoDaAranhaAcessor` e `EstadoDoCaminhoAcessor`, e o `PortaAbertaMixin`, a porta e o alçapão abertos sem colisão só para ela: a 4.5) |
 | as metas da caça | `goals/caca/MetasDaCaca.java` (o encaixe vazio) | V-e | a V4, pacote 1 |
 | as metas do abrigo | `goals/abrigo/MetasDoAbrigo.java` (o encaixe vazio) | V-f | a V4, pacote 2 |
 | a navegação | `navegacao/NavegacaoDaCriatura.java` (a do chão do jogo) | V-n | a V4, pacote 2 |
@@ -900,12 +900,13 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | as metas do abrigo e o estado | `goals/abrigo/MetasDoAbrigo`, `EstadoDoAbrigo`, `RoerOAbrigo`, `PlanoDaBrecha`, `TempoDeRoer`, `FugirDoCalor`, `SaidaDeEmergencia`, `TrapacasDoAbrigo`, `LugaresDeSair` | V-f |
 | a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
+| a porta e o alçapão abertos que não a seguram (desde 22/11/2026, a 7ª onda) | o mixin `mixin/PortaAbertaMixin` (no `DoorBlock` e no `TrapDoorBlock`: a colisão vazia da porta e do alçapão ABERTOS, só para a `CriaturaDoVirus`; a seção 4.5) | V-f |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
 | o som da silenciosa no abrigo (a V6, desde a 3ª onda da revisão) | `som/TocadorDoAbrigo`, `som/QuebraCalada`; o mixin `mixin/QuebraCaladaMixin` (o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent`: só desvia o 2001 dentro da zona da silenciosa; o doc 23, V6.1 e V6.4) | V-som |
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas: a escaladora presa na parede, a seção 4.14, e a fogueira que apaga sem armar o cavar, a 4.6: 3 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas e as portas, 23 testes desde 22/11/2026, cada um num lote próprio, `v4c_*`: a escaladora presa na parede e a presa que não fica pendurada pelo tampão, a seção 4.14; a fogueira e o cavar, a 4.6, e a fogueira além dele, a 4.2; a porta e o alçapão abertos, a 4.5, cada largura do corpo num teste; o ROER a cada estalo; o gancho do levantar) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt`; `alpha-aa-v4p2e.txt` (o `/test runall GameTestsV4Corrida` no cliente) | — |
 
@@ -925,7 +926,12 @@ uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, en
 - **as fontes** (`FontesDeCalor`): as entidades de bloco `CAMPFIRE` acesas dos chunks já carregados num cubo de ±12 em volta dela e do
   alvo, refeitas a cada 10 tiques (ler as entidades de bloco custa menos que o cubo de 13 do plano bloco a bloco), com UM centro do alvo
   em todas as chamadas: o jogador, quando ela tem alvo; o alvo do caminho, só sem ele (desde 21/11/2026, a seção 4.13); o destino de uma
-  busca longe dela e do alvo (a pista da PROCURA, o recuo) tem o cubo dele varrido na busca, sem mudar o centro nem o relógio (a 2ª onda);
+  busca longe dela e do alvo (a pista da PROCURA, o recuo) tem o cubo dele varrido na busca, sem mudar o centro nem o relógio (a 2ª onda).
+  O cubo do ALVO é varrido sempre que ele passa de 4 blocos dela (Chebyshev: `MEIO_LADO - RAIO_MAX - 2`, 12 − 6 − 2: as contas que leem
+  a lista olham até 8 blocos em volta dele, a fogueira que fecha o caminho perto dele e o lugar de sair do cavar); antes, só a ≥ 12, e com
+  ele a 9 dela a fogueira 4 além dele ficava fora das duas listas (a 7ª onda, 22/11/2026; o GameTest `aFogueiraAlemDoJogadorFicaNaLista`).
+  O destino só confia no cubo do alvo quando ele foi varrido, e o plano da brecha inclui o lugar dele (o `PlanoDaBrecha.planejar` chama o
+  `incluirDestino`);
 - **a medida** (`MedidaDasBuscas`): os nós visitados e o tempo de cada busca; o teto é o do jogo, o seguir × 16 = 768 (a busca para em
   767: conferir o teto não pode falhar). A meta de 500 nós (PROPOSTA) vale em campo aberto, onde pode falhar (o GameTest
   `oCaminhoLongeEnxergaAFogueiraDoDestino`); o corredor fechado tem ~44 lugares e não tem meta.
@@ -983,6 +989,28 @@ BATER (107): o contrato do `EventosDaCriatura`, que a V3 anima pelo último even
 jogo, que o nosso modelo não mostra (ele não lê o `attackTime`): a ação nunca aparecia. O evento não toca som (o `TocadorDaCriatura` não
 tem caso para o 106 e o 107): o som segue só pelo `SonsDoAbrigo`.
 
+**A porta aberta não a segura** (22/11/2026, a 7ª onda da revisão, o item 1: o conserto (a), aprovado pelo integrador): a folha da porta
+aberta (e a do alçapão aberto de pé, usado como porta) ocupa 3/16 do vão, e a navegação a leva pelo meio do bloco; a caixa dela batia na
+folha, e a casa com a porta aberta (a que ela forçou na N2, ou a que o jogador deixou) virava zona segura, contra a Q17 e a V4E-01
+(MEDIDO antes do conserto, na rodada no cliente do `a12e09d5`: a porta deixada aberta e o alçapão aberto a seguraram no vão, e a saída de
+emergência a levou). O `mixin/PortaAbertaMixin` acrescenta ao `DoorBlock` e ao `TrapDoorBlock` (que no 1.20.1 não têm `getCollisionShape`
+próprio) a colisão VAZIA da porta e do alçapão ABERTOS, de madeira ou de ferro, só para a `CriaturaDoVirus` (o contexto de colisão da
+entidade): ela passa pelo vão inteiro, e a folha desenhada atravessa o corpo dela (aceito pelo integrador). A forma do bloco, o desenho, o
+caminho (a porta aberta já era passagem, o `DOOR_OPEN`), o jogador e os outros bichos ficam como no jogo; a porta FECHADA segue fechada
+(ela não abre porta: só força a posta, da N2), a gerada das Ruínas não muda (aberta, ela só passa), e o portão da cerca aberto já não
+tinha colisão no jogo (`FenceGateBlock.java` l. 84-90). Os GameTests, na `GameTestsV4Corrida`: a porta forçada, a deixada aberta e o
+alçapão deixado aberto, cada largura do corpo num teste.
+
+**O limite: a porta posta LONGE dele não vira brecha** (achado pela V4-p2 na 7ª onda, 22/11/2026; um limite antigo, da busca do jogo): o
+caminho da brecha que não chega até ele acaba no nó alcançável mais perto dele (o `PathFinder` do jogo devolve o caminho até o melhor
+nó), e a porta posta FECHADA não leva para dentro na busca: o nó da porta tem o tipo `DOOR_WOOD_CLOSED` (a de ferro, `DOOR_IRON_CLOSED`),
+de colisão parcial, e dali o jogo só aceita o vizinho que ela alcança em linha reta do lugar dela sem bater em nada (`WalkNodeEvaluator.java`
+l. 120-133, 192-212 e 246-248: o tipo do nó de onde se sai, o `doesBlockHavePartialCollision` e o `canReachWithoutCollision`). Por isso o
+planejador só usa a porta quando ela é o ponto alcançável mais perto dele. Num prédio cuja única brecha é uma porta posta longe dele (as
+paredes geradas), ela não a força: sem plano, ela cava (da N2, a ≤ 10 blocos de onde ela acha que ele está: a 4.6), e o cavar cobre o
+caso. O `aPortaGuardadaPeloFogoNaoArmaOCavar` põe o jogador 3 blocos para dentro da porta por isso. Pelo mesmo código, o portão da cerca
+fechado, a cerca e o muro postos (o tipo `FENCE`) também não levam para dentro (não medido).
+
 **A luz na brecha** (reescrita em 21/11/2026) a faz largar em só três casos, como o pedido (V4:134, "a luz na mão ou o fogo NA BRECHA"): o
 fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão; a luz que APARECEU no cubo
 depois da 1ª rachadura (ou batida) daquele plano, a reação do jogador. A rachadura some e o lugar (2 blocos em volta) fica evitado 45 s.
@@ -1006,10 +1034,16 @@ eterna), e ela não apaga nada.
 - **O buraco e o túnel** (da N2): sem caminho, sem brecha e a ≤ 10 blocos de onde ela acha que ele está (4.5), ela cava e sai na célula
   livre mais perto dali (sem pegar o corpo dele), senão no chão mole a ≤ 2 blocos, senão na pedra a ≤ 2 blocos: de dentro da terra, imune a sufocar, sem mudar nada do mundo;
   nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair. O "sem brecha" é o plano da brecha que não saiu (o
-  `semPlanoEm` do `RoerOAbrigo`, nos últimos 40 tiques); o sem plano com uma fogueira acesa a ≤ o raio dela + 2 dela ou de onde ela acha que
-  ele está é PASSAGEIRO (o calor fecha a brecha só enquanto queima; a brecha posta segue lá) e não arma o cavar (o 22º expresso, 22/11/2026:
-  a fogueira apagava, o cavar, que olha a cada 10 tiques, vinha antes do plano seguinte do roer, a cada 20, e ela saía dentro do cômodo de
-  terra posta; o GameTest `aFogueiraQueApagaNaoArmaOCavar`, na `GameTestsV4Corrida`).
+  `semPlanoEm` do `RoerOAbrigo`, nos últimos 40 tiques); o sem plano PELO CALOR é PASSAGEIRO (o calor fecha a brecha só enquanto queima; a
+  brecha posta segue lá) e não arma o cavar (o 22º expresso, 22/11/2026: a fogueira apagava, o cavar, que olha a cada 10 tiques, vinha
+  antes do plano seguinte do roer, a cada 20, e ela saía dentro do cômodo de terra posta). Decidido pela CAUSA (a 7ª onda da revisão,
+  22/11/2026, o item 3): com o plano nulo e alguma fogueira acesa na lista, o `PlanoDaBrecha.motivoSemCalor` refaz a mesma busca com as
+  fogueiras apagadas (o `AvaliadorDaCriatura.definirSemCalor`: sem o raio delas e sem o custo da luz de perto delas, a soma dos eixos até
+  7); se o plano sai assim, o nulo é do calor e o cavar não arma; senão, arma, e o motivo dessa busca vai ao diagnóstico. No máximo uma
+  busca a mais a cada 20 tiques, e só com fogueira. Antes, pela distância (a fogueira a ≤ o raio dela + 2 dela ou de onde ela acha que ele
+  está): a que fecha a única porta longe dos dois armava o cavar com a brecha posta lá, e a perto que não fecha nada segurava o cavar sem
+  brecha nenhuma. Os GameTests, na `GameTestsV4Corrida`: `aFogueiraQueApagaNaoArmaOCavar`, `oBuracoComFogueiraForaDoPontoElaCava` e
+  `aPortaGuardadaPeloFogoNaoArmaOCavar`.
 - **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
 - **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
   fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (4.5), fora da
@@ -1155,7 +1189,10 @@ O conserto (aprovado pelo integrador, 21/11/2026 ~19:4x: ela cerca e rompe o abr
   `PathFinder`, com o avaliador e as fontes de calor dela; a busca começa no chão debaixo de quem está fora dele, `WalkNodeEvaluator.getStart`
   l. 66-78), e o plano da brecha sai dali (o `PlanoDaBrecha` já busca do chão debaixo dela);
 - o pulo, a queda e a subida LIVRE (o pilar, a parede sem beiral) seguem como antes: a que escala sobe (V4F-01), e lá em cima, no chão, a
-  conta é a de sempre.
+  conta é a de sempre;
+- a presa não planeja o TAMPÃO (a 7ª onda da revisão, 22/11/2026, o item 2): presa na parede, a altura dela não é o "acima dele", e o
+  `PlanoDaBrecha.planoDoTampao` dá nulo com o `MetasDoAbrigo.presaNaParede` (antes, o tampão a deixava pendurada a noite toda, sem cavar
+  nem sair); sem plano, o cavar arma (da N2) e a saída de emergência conta.
 
 **A regra estreita, e o porquê** (aprovada pelo integrador, 21/11/2026 20:1x): "presa" é só a que não sobe mais, o gene de escalar, a marca
 ESCALANDO, fora do chão E a cabeça batendo em cima (no beiral ou no teto). A larga (toda escaladora na parede) quebraria a V4F-01 ("a que
@@ -1180,7 +1217,9 @@ ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no 
   gastando a vaga (o teste sozinho no `9e267055`, a rodada no cliente), verde com o conserto;
 - `aEscaladoraPresaSobOBeiralRoi` (o abrigo fechado com beiral, o vão de 5 × 5): a 1ª rachadura em 15 s, sem a saída de emergência antes. O
   critério: vermelho no código de antes (a rodada no cliente no `05196a90`, o roteiro `alpha-aa-v4p2e`, com as olhadas "no ar, escalando"),
-  verde com o conserto (a rodada no cliente e o trem).
+  verde com o conserto (a rodada no cliente e o trem);
+- `aEscaladoraPresaNaoFicaPenduradaPeloTampao` (o mesmo abrigo com beiral, as paredes GERADAS e só o telhado posto, na N2): em 15 s ela
+  cava ou sai (a 7ª onda, 22/11/2026).
 
 ## 5. A caça (a V4, pacote 1)
 
