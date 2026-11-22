@@ -160,7 +160,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			List<CalcadaDosLotes> calcadas = CalcadaDosLotes.perto(rodovias, x0, z0);
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
-					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas, calcadas);
+					construir(level, rodovias, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas, calcadas);
 					fez = true;
 				}
 			}
@@ -248,7 +248,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	}
 
 	// ------------------------------------------------------------------------------ uma coluna
-	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas,
+	private static void construir(WorldGenLevel level, Rodovias rodovias, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas,
 			List<CalcadaDosLotes> calcadas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		double a = Math.abs(c.lado());
@@ -293,10 +293,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
 			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
-			// a defensa metálica da 3R (31/10/2026) no lugar da mureta, na coluna de fora da ponte da rodovia (Defensas; null na regra de antes)
-			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, true, d);
+			// a defensa metálica da 3R (31/10/2026) no lugar da mureta, na coluna de fora da ponte da rodovia (Defensas; null na regra de antes);
+			// desde a frente B3 dos ajustes (22/11/2026), só na coluna dona de um pedaço da linha, com a ficha da lâmina contínua
+			Defensas.Defensa defensa = Defensas.naColuna(rodovias, c, x, z, h);
 			if (defensa != null) {
-				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+				Defensas.por(level, pos.set(x, h + 1, z), defensa);
 				return;
 			}
 			// a mureta da ponte: um bloco de altura, com falhas
@@ -308,10 +309,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			calcada(level, pos, x, z, h, meioBloco, piso, d, c, calcadas);
 		} else {
 			colocar(level, pos.set(x, h, z), piso.acostamento);
-			// a defensa metálica da 3R (31/10/2026) em cima do acostamento do aterro alto e da curva fechada (Defensas; nenhum bloco da pista muda)
-			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, false, d);
+			// a defensa metálica da 3R (31/10/2026) em cima do acostamento do aterro alto e da curva fechada (Defensas; nenhum bloco da pista muda);
+			// desde a frente B3 dos ajustes (22/11/2026), só na coluna dona de um pedaço da linha, com a ficha da lâmina contínua
+			Defensas.Defensa defensa = Defensas.naColuna(rodovias, c, x, z, h);
 			if (defensa != null) {
-				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+				Defensas.por(level, pos.set(x, h + 1, z), defensa);
 			}
 		}
 	}
@@ -502,6 +504,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				}
 				PostesDeLuz.Poste p = ObrasDaQueda.poste(quedas, deAntes, Set.of());
 				if (p == null) {
+					continue;
+				}
+				// o poste no trecho com a defensa some, como antes (a frente B3 dos ajustes, 22/11/2026: a regra da conta; antes, a lâmina não era
+				// firme por cima e o poste não nascia; a lâmina contínua passa pela coluna vizinha do dono e o atravessaria)
+				if (Defensas.tiraOPoste(rodovias, t, p)) {
 					continue;
 				}
 				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista

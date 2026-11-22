@@ -805,7 +805,11 @@ def modelos_da_defensa():
                 modelo(nome, {"lamina": "r3_lamina_ferrugem" if ferrugem else "r3_lamina", "amassada": "r3_lamina_amassada", "poste": "r3_poste_c"},
                        els, "r3_lamina")
                 for f, y in FACINGS.items():
-                    variantes["angulo=%d,facing=%s,ferrugem=%s,forma=%d" % (j, f, str(ferrugem).lower(), forma)] = variante(nome, y)
+                    variantes["angulo=%d,continua=false,facing=%s,ferrugem=%s,forma=%d" % (j, f, str(ferrugem).lower(), forma)] = variante(nome, y)
+    # a defensa CONTINUA (a frente B3 dos ajustes da Alpha, 22/11/2026): a lamina e do block entity (o DefensaRenderer desenha a ficha);
+    # o modelo do estado e vazio (so a particula, a da quebra). Os de antes ficam para o estado de antes (os saves velhos, a vitrine, o item)
+    modelo("defensa_metalica_continua", {"lamina": "r3_lamina"}, [], "r3_lamina")
+    variantes["continua=true"] = variante("defensa_metalica_continua", 0)
     estados("defensa_metalica", variantes)
     item("defensa_metalica", "defensa_metalica_2_0_0")
 
@@ -922,7 +926,7 @@ def nomes_e_tags():
 def conferir():
     erros = []
     esperados = {"cartaz_colado": 4 * 18 * 6, "cartaz_no_poste": 4 * 12 * 2, "andaime_caido": 4 * 3 * 3,
-                 "cacamba_de_entulho": 4 * 6 * 5 * 5, "coluna_do_coreto": 4 * 3 * 3, "pneu_placa": 4 * 4, "defensa_metalica": 4 * 4 * 7 * 2,
+                 "cacamba_de_entulho": 4 * 6 * 5 * 5, "coluna_do_coreto": 4 * 3 * 3, "pneu_placa": 4 * 4, "defensa_metalica": 4 * 4 * 7 * 2 + 1,
                  "cruz_de_beira_de_estrada": 4 * 7, "guarita_de_taxi": 4 * 2 * 3, "vaga_pintada": 4 * 5 * 2 * 2}
     for nome in NOMES:
         bs = json.load(open(os.path.join(ASSETS, "blockstates", nome + ".json"), encoding="utf-8"))

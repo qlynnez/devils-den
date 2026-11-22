@@ -5,6 +5,8 @@ import java.util.List;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SomDoEstado;
 import com.devilsden.nucleo.som.SonsDosMateriais;
+import com.devilsden.ruinas.bloco.DefensaBlockEntity;
+import com.devilsden.ruinas.bloco.DefensaMetalica;
 import com.devilsden.ruinas.bloco.PecaDaRua3;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -50,7 +53,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * chão, 3 o poste deitado);</li>
  * <li>a DEFENSA METÁLICA (o guard-rail: a lâmina de duas ondas no poste; o ângulo fino da pista, de 22,5 em 22,5 graus, junto do FACING; a
  * forma 0 inteira, 1 amassada para fora, 2 a lâmina no chão com o poste de pé, 3 o poste torto, 4 só o poste, 5 a ponta enrolada para o
- * chão, 6 o pedaço pendurado na encosta; a ferrugem forte);</li>
+ * chão, 6 o pedaço pendurado na encosta; a ferrugem forte; desde a frente B3 dos ajustes, 22/11/2026, o CONTINUA: a lâmina desenhada
+ * pelo block entity, de junta a junta da linha, o modelo vazio; o estado de antes fica com o modelo de antes);</li>
  * <li>a CRUZ DE BEIRA DE ESTRADA (0 a de madeira branca, 1 a de cano branca, 2 a sem tinta, 3 duas cruzes, 4 caída com as flores
  * espalhadas, 5 a capelinha inteira com o nicho vazio, 6 a capelinha sem o vidro com a cera escorrida);</li>
  * <li>a GUARITA DO TÁXI (a caixinha de chapa de 1 × 1 por 2 de alto: o banco, a prateleira do telefone e a janela; 0 inteira, 1 sem a
@@ -81,6 +85,8 @@ public final class BlocosDaRua3R {
 	public static final BooleanProperty PRANCHA = BooleanProperty.create("prancha");
 	public static final BooleanProperty FERRUGEM_FORTE = BooleanProperty.create("ferrugem");
 	public static final BooleanProperty APAGADA = BooleanProperty.create("apagada");
+	/** A defensa contínua (a frente B3 dos ajustes da Alpha, 22/11/2026): a lâmina é do block entity (a ficha), o modelo do estado é vazio. */
+	public static final BooleanProperty CONTINUA = BooleanProperty.create("continua");
 
 	/** As formas e os estados que a conta usa (os nomes estão no javadoc da classe). */
 	public static final int CARTAZ_INTEIRO = 0, CARTAZ_GIRADO = 1, CARTAZ_RASGADO = 2, CARTAZ_CAMADAS = 3, CARTAZ_DESBOTADO = 4, CARTAZ_ENRUGADO = 5;
@@ -132,13 +138,17 @@ public final class BlocosDaRua3R {
 				case PNEU_NO_POSTE -> Shapes.or(Block.box(1, 1, 1, 15, 15, 5), Block.box(6, 0, 9, 10, 16, 13));
 				default -> Block.box(6, 0, 9, 10, 16, 13);
 			}), FORMA_4));
-	public static final Block DEFENSA_METALICA = registrar("defensa_metalica", PecaDaRua3.de(metal(MapColor.METAL).strength(3.0F, 6.0F),
-			memo(e -> switch (e.getValue(FORMA_7)) {
+	/**
+	 * A defensa: a forma do estado vale sem a ficha (a de antes); com ela, a corda (a DefensaMetalica lê o block entity: a forma dinâmica, a
+	 * frente B3 dos ajustes, 22/11/2026).
+	 */
+	public static final Block DEFENSA_METALICA = registrar("defensa_metalica", PecaDaRua3.de(DefensaMetalica::new,
+			metal(MapColor.METAL).strength(3.0F, 6.0F).dynamicShape(), memo(e -> switch (e.getValue(FORMA_7)) {
 				case LAMINA_NO_CHAO -> Shapes.or(Block.box(0, 0, 2, 16, 2, 8), Block.box(7, 0, 9, 9, 11, 11));
 				case SO_O_POSTE, POSTE_TORTO -> Block.box(7, 0, 8, 9, 11, 11);
 				case PENDURADA -> Block.box(0, 0, 4, 16, 8, 12);
 				default -> Block.box(0, 0, 5, 16, 12, 11);
-			}), ANGULO, FORMA_7, FERRUGEM_FORTE));
+			}), ANGULO, FORMA_7, FERRUGEM_FORTE, CONTINUA));
 	public static final Block CRUZ_DE_BEIRA_DE_ESTRADA = registrar("cruz_de_beira_de_estrada", PecaDaRua3.de(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.SNOW).strength(1.0F, 3.0F).sound(SoundType.WOOD).noOcclusion(), memo(e -> switch (e.getValue(FORMA_7)) {
 				case CRUZ_CAIDA -> Block.box(1, 0, 1, 15, 3, 15);
@@ -151,6 +161,10 @@ public final class BlocosDaRua3R {
 			ESTADO_3));
 	public static final Block VAGA_PINTADA = registrar("vaga_pintada", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
 			.strength(0.5F).noCollission().noOcclusion(), e -> CHAO_FINO, FORMA_5, BlocosDaRua2R.LAJE, APAGADA));
+
+	/** A ficha da defensa contínua (o block entity do bloco dono: a frente B3 dos ajustes da Alpha, 22/11/2026). */
+	public static final BlockEntityType<DefensaBlockEntity> TIPO_DEFENSA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			DevilsDenRuinas.id("defensa_metalica"), BlockEntityType.Builder.of(DefensaBlockEntity::new, DEFENSA_METALICA).build(null));
 
 	private BlocosDaRua3R() {
 	}
