@@ -73,8 +73,10 @@ DEPOIS no ramo; o lote e o piso pelo `/dd ir_predio` e a posição da câmera, o
 - DEPOIS, nenhuma casa no espigão (a casa mais perto a 400 blocos, o esqueleto a 586): a ruína guardou um MURO de reboco no ombro a
   sudeste do topo, o lote (-3024, 907) a (-3017, 913), o piso 103, o chão em volta de 99 a 107 (o corte e o aterro até 4); nos lotes das
   casas de antes, só o entulho das explosões (14 e 1 blocos); no quadrado de 90 × 90 do espigão, 138 blocos das Ruínas (eram 628);
-- a prancha: `b2-ruina-antes-depois.jpg`, nesta pasta (as fotos de 854 × 480, a janela padrão do cliente de teste). A foto de perto do
-  muro pelo `ir_predio` (a câmera a 16 blocos da fachada norte) caiu dentro do morro: a foto do ombro, de sudeste, entrou no roteiro.
+- a prancha: `b2-ruina-antes-depois.jpg`, nesta pasta (5 pares; as fotos de 854 × 480, a janela padrão do cliente de teste). A foto de
+  perto do muro pelo `ir_predio` (a câmera a 16 blocos da fachada norte) caiu dentro do morro; a foto do ombro, de sudeste (`b2_ombro`),
+  entrou no roteiro, mas a rodada dela não rodou: o cliente ficou com as medidas da B3 das ~20:02 às ~21:00, e a frente parou a fila
+  dela para não segurar o trem. Rodar de novo o roteiro (no ramo e no main) dá o 6º par.
 
 **A linha 3, proposta do agente:** as 8 tentativas a mais só para o prédio que o declive recusou custam 2 pontos da contagem (93,5%
 contra 95,5%) e compram as digitais: com as 16 para todos, o prédio que hoje esbarra 8 vezes no `livre` (perto de uma rodovia ou de
