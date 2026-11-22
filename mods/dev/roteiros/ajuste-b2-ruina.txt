@@ -49,6 +49,12 @@ comando tp @s -3040 150 948 facing -3037 98 898
 sincronizar 2000
 esperar 300
 foto b2_vista_2
+# ---------------------------------------------------------------- o ombro a sudeste do topo (no ramo, o muro da ruína assentado ali: o lote
+# x -3024..-3017, z 907..913, o piso 103), de sudeste e de perto
+comando tp @s -3003 115 927 facing -3020 104 910
+sincronizar 2000
+esperar 300
+foto b2_ombro
 # ---------------------------------------------------------------- os prédios mais perto do espigão: o lote de cada um vai ao log ("[dd] CASA
 # 0 de N: lote (x0, z0) a (x1, z1)..."), e a posição da câmera (o piso + 1 + 8) pelo "data get"; a foto de cada um, de frente; o
 # ir_predio ordena pela distância a quem chama (a volta ao espigão antes de cada um)
