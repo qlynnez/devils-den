@@ -1,0 +1,111 @@
+# A AA-1a da Alpha jogável (21/11/2026): MAIS DUAS NOITES MEDIDAS COM TUDO JUNTO, SEM SHADER (o main 71ad5ffc, o Sound Physics Remastered
+# pela chave -Pdevilsden.som), com o MODO DE MEDIDA (o golpe virtual, a graça) e o jogador de teste da E1:
+#   1. o ermo, o jogador BATE (a espada de ferro), a N3 forçada: o mesmo lugar da V5 (o alpha-v5-medida, antes da calibração da caça: ele a
+#      atordoou 1 vez e ela o matou 42 s depois de nascer); a arena do jogador sintético dá o LUTADOR em 77 a 81%;
+#   2. O ABRIGO POSTO, a N5 forçada: o cômodo de pedregulho em volta dele, todo com a marca do posto (o "dd criatura abrigo comodo 5" da V4:
+#      o vão de 3 x 3 x 3, e uma caçadora a 8 blocos que já sabe dele), o jogador de teste PARADO dentro, e o diretor ligado (a N5 dele
+#      também caça): a contraparte no mundo do ENCAIXOTADO da arena (a caixa rompida em >= 50% das N5; a V4-p1 mediu 92 de 104).
+# Depois, ao meio-dia: a marca do posto sai e volta com o chunk (a V4C-05): o "dd criatura abrigo postos" antes, o salto de 2.000 blocos
+# (a distância 2, a espera para o chunk descarregar), a volta e o postos de novo; o contar (0 vivas) e o save do sair (nada no disco).
+# (O censo dos lugares raros, que esteve aqui das 12:00 às 19:05 de 21/11/2026, foi para o alpha-aa-raros: a ordem do integrador, 19:03.)
+# ⚑ SÓ COM A MÁQUINA SOZINHA:
+#   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
+# ⚑ O ANTES E O DEPOIS (o integrador, 21/11/2026): a 1ª rodada, no main 71ad5ffc, é o ANTES da onda de consertos da revisão
+#   independente (a fogueira segura o aviso e o bote; o golpe não atravessa parede nem vidro; a tocha de parede deixa de ser zona
+#   segura eterna; o PROCURA não sabe onde o jogador está; a silenciosa só depois da 2ª noite de verdade). O DEPOIS é este MESMO
+#   roteiro sobre o main novo: o ramo alpha-aa com o main de então, e ANTES apagar <pasta de build>/run/saves/medida_alpha_aa_3 e medida_alpha_aa_4 (o
+#   rodada_em.sh só apaga os teste_*: sem apagar, o mundo velho reabre com o estado do diretor de antes) e mover o run/saida/aa_*
+#   do ANTES para uma pasta ao lado; a mesma chamada:
+#   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
+limite 35
+distancia 12
+mundo medida_alpha_aa_4 20261003
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida ligar
+comando ddc som registro liga
+sobrevivencia
+# ---------------------------------------------------------------- a noite 1: o ermo, bate (a espada de ferro)
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando item replace entity @s weapon.mainhand with minecraft:iron_sword
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 12400
+comando dd criatura noite 3
+comando dd criatura registrar aa_ermo_bate
+comando dd teste jogador bater 48 aa_ermo_bate
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando time set 30000
+esperar 100
+comando dd criatura contar 256
+# ---------------------------------------------------------------- a noite 2: o abrigo posto, a N5, parado dentro
+comando spreadplayers 1900 0 0 1 false @s
+sincronizar 600
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 36400
+comando dd criatura noite 5
+comando dd criatura registrar aa_abrigo_n5
+esperar 600
+comando dd criatura abrigo comodo 5
+esperar 20
+# o DEPOIS (o A-09 da AA-1a): a criatura do cômodo não é do diretor (no ANTES, o 71ad5ffc, ela não respeitava a graça: matou o jogador
+# de teste 64 vezes; desde o 66dda177 a sem dono que pega também se enterra, o doc 21, 6.5);
+# fica o cômodo posto, e a caçada da N5 é a do diretor
+comando kill @e[type=devilsden_criaturas:criatura]
+comando dd criatura abrigo postos
+comando dd teste jogador parado 48 aa_abrigo_n5
+esperar 1200
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+comando ddc som
+esperar 2400
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+esperar 3900
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando dd criatura registrar parar
+# ---------------------------------------------------------------- o meio-dia: a marca do posto sai e volta com o chunk
+comando time set 54000
+esperar 200
+comando dd criatura contar 256
+comando dd criatura abrigo postos
+comando gamemode creative
+distancia 2
+comando tp @s ~2000 ~150 ~
+esperar 900
+comando dd criatura abrigo postos
+comando tp @s ~-2000 ~-150 ~
+esperar 300
+comando dd criatura abrigo postos
+distancia 12
+comando dd criatura medida desligar
+sincronizar 600
+sair

@@ -1,24 +1,34 @@
 package com.devilsden.criaturas.goals.abrigo;
 
+import java.util.Set;
 import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.mixin.AlvoDaAranhaAcessor;
 import com.devilsden.criaturas.mixin.EstadoDoCaminhoAcessor;
+import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
+import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.PathNavigationRegion;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -78,20 +88,120 @@ public final class MetasDoAbrigo {
 	/**
 	 * A caçada tem caminho até o lugar? O caminho de agora serve se chega e termina a ≤ 2,5 blocos dele (nenhuma busca nova); senão, uma busca
 	 * (a do jogo, com o avaliador nosso) pela {@link #sondar}, que não deixa nada na navegação. O lugar é onde ela ACHA que ele está
-	 * ({@link #ondeEle}); nas flechas do alto, o do atirador (ferida, ela sente de onde veio).
+	 * ({@link #ondeEle}); nas flechas do alto, o do atirador (ferida, ela sente de onde veio). No ar (o pulo, a queda, o sair da terra, a subida
+	 * livre da que escala), na dúvida, alcança; a escaladora PRESA na parede ({@link #presaNaParede}) não conta como no ar: o alcançar se julga
+	 * pelo chão debaixo dela ({@link #sondarDoChao}; o integrador, 21/11/2026 ~19:4x).
 	 */
 	static boolean alcanca(CriaturaDoVirus c, BlockPos lugar) {
-		if (!c.onGround() && !c.isInWaterOrBubble()) {
-			// no ar (o pulo, a queda, o sair da terra) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por engano)
-			return true;
+		return alcancaPorque(c, lugar) != null;
+	}
+
+	/**
+	 * Por que a caçada alcança o lugar, ou null se não alcança (o mesmo do {@link #alcanca}, com o porquê: o diagnóstico do abrigo, as quedas
+	 * só no cliente de 21/11/2026, em que a criatura nunca chegou a planejar a brecha).
+	 */
+	@Nullable
+	static String alcancaPorque(CriaturaDoVirus c, BlockPos lugar) {
+		if (noAr(c)) {
+			// no ar (o pulo, a queda, o sair da terra, a subida livre) o jogo não busca caminho: na dúvida, alcança (nada de roer nem cavar por
+			// engano)
+			return noArPorque(c);
 		}
+		boolean presa = presaNaParede(c);
 		Path atual = c.getNavigation().getPath();
 		if (atual != null && !atual.isDone() && atual.canReach() && atual.getTarget().closerThan(lugar, 2.5)) {
-			return true;
+			return "o caminho de agora chega a ≤ 2,5 blocos (" + atual.getTarget().toShortString() + ")";
+		}
+		if (presa && !c.isInWaterOrBubble()) {
+			// presa na parede (o beiral, o teto): a mesma busca, do chão debaixo dela (no ar, a do jogo devolve null antes de buscar)
+			Path doChao = sondarDoChao(c, lugar);
+			return doChao != null && doChao.canReach() ? "presa na parede, o caminho do chão debaixo dela chega (" + doChao.getNodeCount() + " nós)"
+					: null;
 		}
 		// o createPath(BlockPos) e o createPath(Entity) do chão e da aranha buscam o mesmo bloco (GroundPathNavigation.java:74-77)
 		Path caminho = sondar(c.getNavigation(), lugar, 0);
-		return caminho != null && caminho.canReach();
+		return caminho != null && caminho.canReach() ? "o caminho chega (" + caminho.getNodeCount() + " nós)" : null;
+	}
+
+	/**
+	 * NO AR: fora do chão e da água, e não presa na parede ({@link #presaNaParede}): o pulo, a queda, o sair da terra, a subida livre da que
+	 * escala. O jogo não busca caminho daí (o {@code createPath} devolve null antes de buscar), e a caçada, na dúvida, alcança. A olhada do
+	 * {@code RoerOAbrigo.canUse} no ar não gasta a vaga dos 20 tiques (o integrador, 21/11/2026 22:2x): ela planeja no 1º momento em que pisa.
+	 */
+	static boolean noAr(CriaturaDoVirus c) {
+		return !c.onGround() && !c.isInWaterOrBubble() && !presaNaParede(c);
+	}
+
+	/** O porquê do "no ar" (o diagnóstico): escalando (a subida livre) ou não. */
+	static String noArPorque(CriaturaDoVirus c) {
+		return c.onClimbable() ? "no ar, escalando (na dúvida, alcança)" : "no ar (na dúvida, alcança)";
+	}
+
+	/**
+	 * A ESCALADORA PRESA NA PAREDE (o integrador, 21/11/2026 ~19:4x; as quedas só no cliente e o {@code GameTestsV4Corrida}): o gene de
+	 * escalar, a escalada de agora (a marca ESCALANDO: ela bate na parede, andando), fora do chão, e a cabeça batendo em cima (o
+	 * {@code verticalCollision} do último passo: o beiral, o teto; ela não sobe mais). Debaixo do beiral de um abrigo fechado ela fica assim para
+	 * sempre, e o "no ar: na dúvida, alcança" a deixava sem roer (os prédios do Devils Den têm beiral; ela cerca e rompe o abrigo). A subida
+	 * livre (o pilar, a parede sem beiral) segue no ar, como antes: a que escala sobe (V4F-01), e no alto, no chão, a conta é a de sempre.
+	 */
+	static boolean presaNaParede(CriaturaDoVirus c) {
+		return !c.onGround() && c.verticalCollision && c.genoma().escalador() && Marcas.tem(c.marcas(), Marcas.ESCALANDO);
+	}
+
+	/**
+	 * A SONDA DO CHÃO DEBAIXO DELA (a escaladora presa na parede): a mesma busca do {@code createPath(lugar, 0)} da navegação dela, feita direto
+	 * no {@code PathFinder}, porque fora do chão a do jogo devolve null antes de buscar (o {@code canUpdatePath}, {@code PathNavigation.java:140}).
+	 * O mesmo: o alvo ajustado como o do chão ({@link #comoNoChao}), a região do seguir + 8 em volta dela, o teto de nós do seguir × 16, o
+	 * avaliador dela com as fontes de calor em dia e o cubo do destino (o {@code NavegacaoDaCriatura.medir}), a busca medida. A busca começa no
+	 * chão debaixo de quem está fora dele ({@code WalkNodeEvaluator.getStart}, :66-78). Nenhum campo da navegação é tocado.
+	 */
+	@Nullable
+	static Path sondarDoChao(CriaturaDoVirus c, BlockPos lugar) {
+		AvaliadorDaCriatura avaliador = NavegacaoDaCriatura.avaliador(c);
+		if (!(c.level() instanceof ServerLevel level) || avaliador == null) {
+			return null;
+		}
+		BlockPos alvo = comoNoChao(level, lugar);
+		avaliador.fontes().atualizar(level, c.blockPosition(), NavegacaoDaCriatura.centroDoAlvo(c, alvo));
+		avaliador.fontes().incluirDestino(level, alvo);
+		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
+		int k = (int) (seguir + 8.0F);
+		BlockPos de = c.blockPosition();
+		PathNavigationRegion regiao = new PathNavigationRegion(level, de.offset(-k, -k, -k), de.offset(k, k, k));
+		long t0 = System.nanoTime();
+		Path caminho = new PathFinder(avaliador, Mth.floor(seguir * 16.0)).findPath(regiao, c, Set.of(alvo), seguir, 0, 1.0F);
+		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
+		return caminho;
+	}
+
+	/**
+	 * O alvo de uma busca no chão como o {@code GroundPathNavigation.createPath(BlockPos, int)} o ajusta (:42-72): o ar desce ao chão, o sólido
+	 * sobe ao 1º livre (o {@code isSolid()} deprecado é o mesmo que o jogo usa ali).
+	 */
+	@SuppressWarnings("deprecation")
+	static BlockPos comoNoChao(Level level, BlockPos pos) {
+		BlockPos p = pos;
+		if (level.getBlockState(p).isAir()) {
+			BlockPos b = p.below();
+			while (b.getY() > level.getMinBuildHeight() && level.getBlockState(b).isAir()) {
+				b = b.below();
+			}
+			if (b.getY() > level.getMinBuildHeight()) {
+				return b.above();
+			}
+			while (b.getY() < level.getMaxBuildHeight() && level.getBlockState(b).isAir()) {
+				b = b.above();
+			}
+			p = b;
+		}
+		if (!level.getBlockState(p).isSolid()) {
+			return p;
+		}
+		BlockPos b = p.above();
+		while (b.getY() < level.getMaxBuildHeight() && level.getBlockState(b).isSolid()) {
+			b = b.above();
+		}
+		return b;
 	}
 
 	/**

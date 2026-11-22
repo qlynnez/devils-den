@@ -21,7 +21,11 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Nas Criaturas: o bloco posto, a
   fogueira, o ouvido do mundo (o `ServerLevel.gameEvent`), a navegação da aranha, o rastreio da entidade e, desde 21/11/2026, o
   evento de nível do servidor (o `ServerLevel.levelEvent`: um `@Inject` cancelável na cabeça, a quebra calada da silenciosa, que só
-  desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual).
+  desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual); e, desde 22/11/2026, a colisão da porta e do alçapão abertos (o
+  `PortaAbertaMixin` acrescenta ao `DoorBlock` e ao `TrapDoorBlock`, que no 1.20.1 não têm `getCollisionShape` próprio, a colisão vazia
+  só para a criatura, com a porta ou o alçapão ABERTOS; a forma, o desenho, o caminho, o jogador e os outros bichos ficam como no jogo,
+  e a porta fechada segue fechada). A conferir com outro mod: um que também mexa na colisão dessas duas classes, e as portas de outros
+  mods com a colisão própria (essas ficam fora do conserto, e a folha aberta delas a segura).
 - **Conflitos conhecidos:** nenhum medido. A conferir na frente dos gráficos: o Sodium e o Iris contra a neblina e o céu da
   Atmosfera (o shader desenha a névoa e o céu do jeito dele).
 - **Por que está no pack:** é o pack ([[ambientacao-e-a-base]], [[pedido-alpha-jogavel]]).

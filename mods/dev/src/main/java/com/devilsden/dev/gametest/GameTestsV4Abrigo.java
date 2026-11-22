@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
@@ -67,6 +68,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.entity.decoration.PaintingVariants;
@@ -110,16 +112,17 @@ import net.minecraft.world.phys.Vec3;
  * leva a marca do posto (o mesmo que o jogador pôr: o caminho do item está no {@link #oAnexoGravaOPostoEApagaOQuebrado}). A noite N vai pela
  * ponte provisória ({@code PonteDaEntidade.definirNoite}; no merge com o pacote 1, o {@code setNoite} da entidade).
  * <p>
- * O TAMANHO (a ressalva do 6º expresso, 20/11/2026): o genoma da V2 sorteia a escala de 0,70 a 1,40 (a largura de 0,63 a 1,26, a altura de
- * 0,875 a 1,75). O teste cuja geometria tem uma premissa de tamanho (a porta, o buraco e o corredor de 1 bloco de largura; o túnel e o
- * alçapão de 1 bloco de altura; a medida rente à lava por coluna) escolhe a semente pelo corpo ({@link #sementeDeTamanho}); os outros
- * valem para qualquer corpo, e a criatura larga abre a brecha de 2 × 2. Cada criatura anota o tamanho no log ({@code [medida] a criatura}).
+ * O TAMANHO (a ressalva do 6º expresso, 20/11/2026): o genoma da V2 sorteia a escala de 0,70 a 1,40 (a largura de 0,63 a 0,89, no teto
+ * {@code Genoma.LARGURA_MAXIMA} desde 22/11/2026, antes 0,99; a altura rastejando de 0,875 a 1,75). O teste cuja geometria tem uma premissa
+ * de tamanho (a porta, o buraco e o corredor de 1 bloco de largura; o túnel e o alçapão de 1 bloco de altura; a medida rente à lava por
+ * coluna) escolhe a semente pelo corpo ({@link #sementeDeTamanho}); os outros valem para qualquer corpo. Cada criatura anota o tamanho no
+ * log ({@code [medida] a criatura}).
  * <p>
  * O SOL (a regra do integrador, 20/11/2026 ~03:35): com o pacote 1, ela se enterra fora da faixa da noite com o céu à vista; o mundo do
  * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
  * relógio de antes no fim.
  * <p>
- * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall gametestsv4abrigo}
+ * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall GameTestsV4Abrigo}
  * (o roteiro {@code alpha-v4p2}).
  */
 public class GameTestsV4Abrigo implements FabricGameTest {
@@ -251,15 +254,17 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	}
 
 	/**
-	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
-	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
-	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 1,26 e a altura de 0,875 a 1,75 (a criatura larga não passa na
-	 * porta de 1 bloco, e a baixa passa por baixo do alçapão).
+	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura SEM o teto ({@link #larguraSemTeto}) abaixo de
+	 * {@code larguraMax} (a porta e o corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça),
+	 * sem o gene de escalar. O genoma da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,89 (o teto
+	 * Genoma.LARGURA_MAXIMA desde 22/11/2026, antes 0,99: toda escala passa no vão de 1 bloco; na porta ABERTA também, porque a folha aberta
+	 * não a segura: o PortaAbertaMixin) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela
+	 * cabe no túnel de 1).
 	 */
 	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
-			if (g.largura() < larguraMax && g.altura(false) > alturaMin && !g.escalador()) {
+			if (larguraSemTeto(g) < larguraMax && g.altura(false) > alturaMin && !g.escalador()) {
 				return s;
 			}
 		}
@@ -303,8 +308,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	public void aNavegacaoEhANossa(GameTestHelper a) {
 		arena(a);
 		CriaturaDoVirus c = criatura(a, 2, 0, 2, 0x4A01L, 2);
-		ajudarNavegacao(a, c);
-		tirar(a, c);
+		try {
+			ajudarNavegacao(a, c);
+		} finally {
+			// a higiene dos GameTests (22/11/2026): se a conta da navegação falhar, a criatura não fica solta para caçar em outro lote
+			tirar(a, c);
+		}
 		a.succeed();
 	}
 
@@ -456,15 +465,45 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		aoFim(a, 1000, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] estalos = estalosDoRoer(a, c, e);
 		a.succeedWhen(() -> {
 			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (rachaduras: " + e.rachadasOnde.size() + ")");
 			int t = e.temposDeRoer.get(0);
 			BlockPos onde = e.roidosOnde.get(0);
-			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
+			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s; %d ROER no 1º bloco", t, t / 20.0,
+					onde.toShortString(), estalos[0]));
 			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
 			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
+			// o evento ROER (106) aos clientes A CADA ESTALO do roer (no 1º e a cada 20 tiques: o contrato do EventosDaCriatura; a V3 repete a ação a
+			// cada evento): contados os tiques de ROER enquanto o 1º bloco é roído (a 7ª onda, 22/11/2026; antes, "o último ≥ a 1ª rachadura + t -
+			// 20", que a célula seguinte, com o 1º estalo dela no mesmo tique, deixava passar com o ROER só no 1º estalo: a rodada do ANTES de 05:11)
+			a.assertTrue(estalos[0] >= estalosMinimos(t), "o roer não mandou o ROER (106) a cada estalo: " + estalos[0] + " no 1º bloco, em " + t
+					+ " tiques (no mínimo " + estalosMinimos(t) + ": 1 a cada 20)");
 			tirar(a, c, j);
 		});
+	}
+
+	/**
+	 * Os tiques em que o ROER (106) saiu enquanto o 1º bloco era roído ({@code estado.roidos} ainda 0), contados a cada tique do teste pelo
+	 * gancho {@code emitidoEm} (a 7ª onda, 22/11/2026, o item 6: o compasso do estalo, no 1º e a cada 20 tiques; com o ROER só no 1º estalo,
+	 * um por recomeço do bloco).
+	 */
+	static int[] estalosDoRoer(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
+		int[] estalos = {0};
+		long[] ultimo = {-1};
+		a.onEachTick(() -> {
+			long r = c.emitidoEm(EventosDaCriatura.ROER);
+			if (e.roidos == 0 && r >= 0 && r != ultimo[0]) {
+				ultimo[0] = r;
+				estalos[0]++;
+			}
+		});
+		return estalos;
+	}
+
+	/** O mínimo de ROER num bloco de {@code t} tiques: 1 a cada 20, com a folga de um (uma pausa no meio), e nunca menos de 3. */
+	static int estalosMinimos(int t) {
+		return Math.max(3, t / 20 - 1);
 	}
 
 	/** O mesmo cômodo GERADO (sem marca) e uma janela gerada: em 20 s, nada sai. */
@@ -565,14 +604,24 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		BlockPos o = a.absolutePos(BlockPos.ZERO);
 		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
 		j.setYHeadRot(0.0F);
-		return j;
+		// a rede da higiene (22/11/2026): o ouvinte sai do mundo quando o teste dele acaba, por qualquer caminho
+		return GameTestsV0.soDoTeste(a, j);
+	}
+
+	/**
+	 * A largura do corpo SEM o teto da caixa (0,9 × a escala): a conta das sementes dos testes. Com o teto 0,89 (22/11/2026) toda largura fica
+	 * abaixo dos 0,98 de antes, e a conta pela largura da caixa mudaria a semente de quatro testes (o da saída de emergência e três da
+	 * GameTestsV4); pela escala, cada teste segue com a criatura dele (só a caixa da grande fica mais estreita).
+	 */
+	static float larguraSemTeto(Genoma g) {
+		return Genoma.LARGURA * g.escala();
 	}
 
 	/** A 1ª semente de {@code base} em diante da SILENCIOSA (o jeito da caça), de 1 coluna e sem o gene de escalar. */
 	static long sementeSilenciosa(long base, double larguraMax) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
-			if (g.largura() < larguraMax && !g.escalador() && NumerosDaCaca.de(g).jeito() == JeitoDaCaca.SILENCIOSA) {
+			if (larguraSemTeto(g) < larguraMax && !g.escalador() && NumerosDaCaca.de(g).jeito() == JeitoDaCaca.SILENCIOSA) {
 				return s;
 			}
 		}
@@ -1028,10 +1077,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/**
 	 * OS PENDURADOS NA BASE DO PILAR FICAM, COM A SILENCIOSA (a 4ª onda da revisão independente, 21/11/2026, a regressão do pilar: a zona da
 	 * base tirada procurava os pendurados com a base ainda vazia, antes de a coluna descer): o pilar de terra posta (4 de altura) com o jogador
-	 * em cima, a silenciosa na N3; na base, uma moldura com um graveto (na face leste) e um quadro 1 × 1 (na face oeste); no topo, uma moldura
-	 * com uma pederneira (na face norte). Roída a base, a coluna afunda um bloco: a moldura e o quadro da base ficam, presos no bloco que
-	 * desceu, como com a comum e no jogo (o pendurado só confere o apoio no tique dele, e a base já está cheia); a do topo perde o apoio e cai
-	 * uma vez, com o item, e o som dela chega ao jogador do topo e não ao de longe.
+	 * em cima, a silenciosa na N3. A base que ela rói é a célula da coluna que o plano escolhe (na altura do corpo dela: a de baixo ou a 2ª;
+	 * na rodada de 21/11/2026 às 19:06, a 2ª), então há pendurado em todo bloco da coluna menos o topo: uma moldura com um graveto na face
+	 * leste dos 3 de baixo e um quadro 1 × 1 na face oeste dos 2 de baixo; no topo, uma moldura com uma pederneira na face norte. Roída a
+	 * base, a coluna afunda um bloco: todo pendurado de baixo fica, preso no bloco que está lá (o que desceu, na base), como com a comum e no
+	 * jogo (o pendurado só confere o apoio no tique dele, e a base já está cheia); a do topo perde o apoio e cai uma vez, com o item, e o som
+	 * dela chega ao jogador do topo e não ao de longe.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_pendurados", timeoutTicks = 600)
 	public void osPenduradosNaBaseDoPilarFicamComASilenciosa(GameTestHelper a) {
@@ -1041,13 +1092,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		}
 		caixa(a, 4, 18, 2, PEDRA, false);
 		ServerLevel level = a.getLevel();
-		BlockPos base = a.absolutePos(new BlockPos(4, 0, 4));
 		BlockPos topo = a.absolutePos(new BlockPos(4, 3, 4));
-		ItemFrame daBase = new ItemFrame(level, base.east(), Direction.EAST);
-		daBase.setItem(new ItemStack(Items.STICK));
-		level.addFreshEntity(daBase);
-		Painting quadro = new Painting(level, base.west(), Direction.WEST, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(PaintingVariants.KEBAB));
-		level.addFreshEntity(quadro);
+		// os pendurados de baixo: a moldura com o graveto na face leste dos blocos 0, 1 e 2; o quadro na face oeste dos blocos 0 e 1
+		List<HangingEntity> deBaixo = new ArrayList<>();
+		for (int y = 0; y <= 2; y++) {
+			BlockPos bloco = a.absolutePos(new BlockPos(4, y, 4));
+			ItemFrame moldura = new ItemFrame(level, bloco.east(), Direction.EAST);
+			moldura.setItem(new ItemStack(Items.STICK));
+			level.addFreshEntity(moldura);
+			deBaixo.add(moldura);
+			if (y <= 1) {
+				Painting quadro = new Painting(level, bloco.west(), Direction.WEST, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(
+						PaintingVariants.KEBAB));
+				level.addFreshEntity(quadro);
+				deBaixo.add(quadro);
+			}
+		}
 		ItemFrame doTopo = new ItemFrame(level, topo.north(), Direction.NORTH);
 		doTopo.setItem(new ItemStack(Items.FLINT));
 		level.addFreshEntity(doTopo);
@@ -1058,15 +1118,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeSilenciosa(0x4A1DL, 1.5), 3);
 		aoFim(a, 600, c, j, outro);
 		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
-		a.assertTrue(daBase.survives() && quadro.survives() && doTopo.survives(), "um pendurado não se segura no pilar");
+		for (HangingEntity h : deBaixo) {
+			a.assertTrue(h.isAlive() && h.survives(), "um pendurado não se segura no pilar: " + h.getPos().toShortString());
+		}
+		a.assertTrue(doTopo.isAlive() && doTopo.survives(), "a moldura do topo não se segura no pilar");
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		AABB chao = new AABB(a.absolutePos(new BlockPos(-2, -2, -2))).minmax(new AABB(a.absolutePos(new BlockPos(10, 8, 10))));
 		a.succeedWhen(() -> {
 			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(level.getBlockState(topo).isAir(), "o topo do pilar não desceu");
-			a.assertTrue(!daBase.isRemoved() && daBase.survives(), "a moldura da base caiu (com a comum e no jogo, ela fica presa no bloco que desceu)");
-			a.assertTrue(!quadro.isRemoved() && quadro.survives(), "o quadro da base caiu (com a comum e no jogo, ele fica preso no bloco que desceu)");
+			int roida = e.roidosOnde.get(0).getY() - a.absolutePos(BlockPos.ZERO).getY();
+			for (HangingEntity h : deBaixo) {
+				int altura = h.getPos().getY() - a.absolutePos(BlockPos.ZERO).getY();
+				a.assertTrue(!h.isRemoved() && h.survives(), String.format(Locale.ROOT, "%s na altura %d caiu (ela roeu a altura %d; com a comum e no jogo,"
+						+ " ele fica preso no bloco que está lá)", h instanceof Painting ? "o quadro" : "a moldura", altura, roida));
+			}
 			a.assertTrue(doTopo.isRemoved(), "a moldura do topo não caiu sem o apoio");
 			int molduras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.ITEM_FRAME)).size();
 			int pederneiras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.FLINT)).size();
@@ -1076,12 +1143,13 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 					+ pederneiras + " pederneira(s), " + gravetos + " graveto(s), " + quadros + " quadro(s) (só a moldura do topo e o item dela)");
 			a.assertTrue(ouviuOSom(perto, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador do topo não ouviu a moldura do topo cair");
 			a.assertFalse(ouviuOSom(longe, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador de longe ouviu a moldura do topo cair");
-			medida("os pendurados no pilar da silenciosa: os da base ficaram no bloco que desceu; a moldura do topo caiu, só de perto");
+			medida("os pendurados no pilar da silenciosa (ela roeu a altura " + roida + "): os de baixo ficaram; a moldura do topo caiu, só de perto");
 			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, chao)) {
 				item.discard();
 			}
-			daBase.discard();
-			quadro.discard();
+			for (HangingEntity h : deBaixo) {
+				h.discard();
+			}
 			tirar(a, c, j, outro);
 		});
 	}
@@ -1192,7 +1260,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				a.setBlock(new BlockPos(x, -1, z), Blocks.LAVA);
 			}
 		}
-		// a largura de 1 coluna: o corpo largo (2 × 2) passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
+		// a largura de 1 coluna (toda criatura, desde o teto da caixa; a semente segue a de antes, pelo larguraSemTeto): o corpo de 2 colunas
+		// passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
 		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A06L, 0.98, 0.0), 2);
 		aoFim(a, 60, c);
 		a.runAfterDelay(5, () -> {
@@ -1415,11 +1484,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] batidas = {0};
+		// o evento BATER (107) aos clientes EM CADA batida, no mesmo tique (o contrato do EventosDaCriatura; a 7ª onda, 22/11/2026: antes só se
+		// conferia que um tinha saído)
+		a.onEachTick(() -> {
+			if (e.batidas > batidas[0]) {
+				batidas[0] = e.batidas;
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) == a.getLevel().getGameTime(), "a batida " + e.batidas + " da N1 não mandou o BATER (107) no "
+						+ "tique dela: o último no " + c.emitidoEm(EventosDaCriatura.BATER) + ", agora " + a.getLevel().getGameTime());
+			}
+		});
 		a.runAfterDelay(300, () -> {
 			BlockState s = a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 6)));
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
 			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas + " (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
+			a.assertTrue(batidas[0] >= 4, "o onEachTick não viu as batidas: " + batidas[0]);
 			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
 			tirar(a, c, j);
 			a.succeed();
@@ -1440,9 +1520,16 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		BlockPos p = a.absolutePos(new BlockPos(4, 0, 6));
 		long[] primeira = {-1};
 		long[] abriu = {-1};
+		int[] batidas = {0};
 		a.onEachTick(() -> {
 			if (primeira[0] < 0 && e.batidas > 0) {
 				primeira[0] = a.getTick();
+			}
+			// o BATER (107) EM CADA batida, no mesmo tique (a 7ª onda, 22/11/2026)
+			if (e.batidas > batidas[0]) {
+				batidas[0] = e.batidas;
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) == a.getLevel().getGameTime(), "a batida " + e.batidas + " da porta na N2 não mandou o "
+						+ "BATER (107) no tique dela: o último no " + c.emitidoEm(EventosDaCriatura.BATER) + ", agora " + a.getLevel().getGameTime());
 			}
 			BlockState s = a.getLevel().getBlockState(p);
 			if (abriu[0] < 0 && s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN)) {
@@ -1457,6 +1544,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			long t = abriu[0] - primeira[0];
 			medida("a porta na N2: abriu " + t + " tiques depois da 1ª batida");
 			a.assertTrue(t >= 115 && t <= 205, "a porta abriu fora de 6 a 10 s: " + t + " tiques");
+			a.assertTrue(batidas[0] >= 2, "o onEachTick não viu as batidas da porta: " + batidas[0]);
 			tirar(a, c, j);
 		});
 	}
@@ -1749,7 +1837,10 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
-	/** O túnel de 1 de altura na pedra gerada (a caixa dela, 1,25, não cabe), N2: ela se enterra e sai ao lado do jogador. */
+	/**
+	 * O túnel de 1 de altura na pedra gerada, N2, com a semente cuja caixa rastejando passa de 1,05 (não cabe): ela se enterra e sai ao lado
+	 * do jogador. Abaixo da escala 0,8 a caixa fica abaixo de 1 bloco, e ela entra andando.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_tunel", timeoutTicks = 400)
 	public void oTunelDeUmDeAltura(GameTestHelper a) {
 		arena(a);

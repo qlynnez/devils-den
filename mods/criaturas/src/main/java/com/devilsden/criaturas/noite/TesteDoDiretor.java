@@ -129,6 +129,44 @@ public final class TesteDoDiretor {
 		return n;
 	}
 
+	/**
+	 * Para o GameTest do A-10 (a AA-1a): a criatura vira a da caçada de ensino, sem o diretor: o teto do dano e o de golpes (no último ela se
+	 * enterra). Devolve o contexto, para o teste ler os golpes dados.
+	 */
+	public static ContextoDaNoite.Contexto comoEnsino(CriaturaDoVirus c, float golpe, int golpes) {
+		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		x.golpeMaximo = golpe;
+		x.golpesMaximos = golpes;
+		ContextoDaNoite.por(c, x);
+		return x;
+	}
+
+	/** O lugar serve para GUARDAR (só a linha livre, fora do olhar: o A-11a)? O porquê, ou null. */
+	@Nullable
+	public static String lugarGuardado(ServerLevel level, ServerPlayer jogador, BlockPos pes) {
+		LugarDeNascer.Achado a = LugarDeNascer.avaliarEncenacao(level, jogador, pes, ParametrosDaNoite.VULTO_PERTO, false, false);
+		return a == null ? null : a.porque();
+	}
+
+	/** Para o GameTest do A-11a: a busca do vulto do plano, com o lugar {@code pes} já guardado (o sorteio em toda a volta o acharia). */
+	public static boolean vultoGuardado(ServerLevel level, ServerPlayer jogador, BlockPos pes) {
+		DiretorDaNoite.Busca b = DiretorDaNoite.buscaDoVulto(jogador.getUUID(), level.getGameTime());
+		b.guardado = LugarDeNascer.avaliarEncenacao(level, jogador, pes, ParametrosDaNoite.VULTO_PERTO, false, false);
+		DiretorDaNoite.trocarBusca(DiretorDaNoite.mundo(level), b);
+		return b.guardado != null;
+	}
+
+	/** O lugar guardado da busca do vulto do jogador agora (a 8ª onda: o GameTest o lê antes da virada), ou null. */
+	@Nullable
+	public static BlockPos guardadoDoVulto(ServerLevel level, UUID jogador) {
+		for (DiretorDaNoite.Busca b : DiretorDaNoite.mundo(level).buscas) {
+			if (b.jogador.equals(jogador) && b.tipo == DiretorDaNoite.TipoDeBusca.VULTO && b.guardado != null) {
+				return b.guardado.pos();
+			}
+		}
+		return null;
+	}
+
 	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
 	@Nullable
 	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {

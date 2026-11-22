@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.som.QuebraCalada;
 import com.devilsden.criaturas.som.SonsDaCriatura;
 
@@ -60,7 +61,14 @@ import net.minecraft.world.phys.Vec3;
  * antes, sem cair como item ({@link #afundarColuna}). A luz presa na BASE não impede o roer ({@link #doPilar}): ela fica no mesmo lugar,
  * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
- * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante).
+ * Cada batida (a porta, o arranhar e o bater da N1) manda o evento BATER (107) e cada estalo do roer o ROER (106), que a V3 anima (o
+ * contrato do {@code EventosDaCriatura}; 22/11/2026: antes só o {@code swing}, que o nosso modelo não mostra); o som segue pelo
+ * {@link SonsDoAbrigo}.
+ * <p>
+ * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante). Ela OLHA (o {@link #canUse}) a cada
+ * 20 tiques quando sabe do alvo e de um ponto e pisa no chão (ou está presa na parede); a olhada sem um deles, ou no ar (o pulo, a queda, a
+ * subida livre), não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe; e ela planeja no 1º momento em que pisa). A escaladora
+ * presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
  */
 public class RoerOAbrigo extends Goal {
 	/** A distância máxima ao alvo para ela tentar a brecha (o alcance do abrigo). */
@@ -106,30 +114,81 @@ public class RoerOAbrigo extends Goal {
 
 	@Override
 	public boolean canUse() {
-		if (!MetasDoAbrigo.cacando(this.c) || PonteDaEntidade.enterrando(this.c)) {
+		// O DIAGNÓSTICO (21/11/2026, as quedas só no cliente: a criatura nunca planejou a brecha, e nenhuma linha dela saiu no log): cada saída
+		// deixa o porquê no estado.motivo, que os GameTests mostram na falha; a do "no ar" e a de sem alvo ou sem ponto também vão ao log (a
+		// cada 10 s por criatura, no máximo). A da caçada que alcança fica só no motivo: é o jogo de sempre, e o log não se enche.
+		if (!MetasDoAbrigo.cacando(this.c)) {
+			this.estado.motivo = "não caça (a fase " + this.c.fase() + ", livre " + this.c.caca().livre() + ")";
+			return false;
+		}
+		if (PonteDaEntidade.enterrando(this.c)) {
+			this.estado.motivo = "se enterrando (a fase " + this.c.fase() + ")";
 			return false;
 		}
 		long agora = this.c.level().getGameTime();
 		if (agora < this.proximoPlano) {
 			return false;
 		}
-		this.proximoPlano = agora + 20;
 		LivingEntity alvo = MetasDoAbrigo.alvo(this.c);
 		Vec3 ponto = MetasDoAbrigo.ondeEle(this.c);
-		if (alvo == null || ponto == null || this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
+		if (alvo == null || ponto == null) {
+			// sem alvo ou sem ponto, a olhada NÃO gasta a vaga dos 20 tiques (o integrador, 21/11/2026 ~19:4x): no 1º tique dela a olhada vem
+			// dentro do super.tick() da entidade, antes do caca().tique() que percebe, e o ponto ainda não existe; a próxima é no tique seguinte
+			// das metas (a conta é barata: nenhuma busca)
+			this.estado.motivo = alvo == null ? "sem alvo (o getTarget " + (this.c.getTarget() == null ? "nulo" : "fora: " + this.c.getTarget().getName().getString()) + ")"
+					: "sem ponto (a fase " + this.c.fase() + ", visto " + this.c.caca().alvoVisto() + ")";
+			this.diagnostico(agora, ponto != null ? ponto : this.c.position(), this.estado.motivo);
+			return false;
+		}
+		if (MetasDoAbrigo.noAr(this.c)) {
+			// no ar (o pulo, a queda, o sair da terra, a subida livre), a olhada também NÃO gasta a vaga (o integrador, 21/11/2026 22:2x): na
+			// dúvida, alcança, e a próxima vem no tique seguinte das metas; ela planeja no 1º momento em que pisa (o telhado, a base). Antes, na
+			// parede sem beiral, as olhadas a pegavam fora do chão a cada volta (sobe, chega ao alto, cai) e o plano vinha no tique ~120. Sem
+			// busca: a conta é barata. A subida livre segue subindo (V4F-01)
+			this.estado.motivo = "a caçada alcança: " + MetasDoAbrigo.noArPorque(this.c);
+			this.diagnostico(agora, ponto, this.estado.motivo);
+			return false;
+		}
+		this.proximoPlano = agora + 20;
+		if (this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
+			this.estado.motivo = String.format(Locale.ROOT, "longe: %.1f blocos de onde acha que ele está", Math.sqrt(this.c.distanceToSqr(ponto)));
 			return false;
 		}
 		if (FugirDoCalor.calorAqui(this.c) != null) {
-			this.diagnostico(agora, ponto, "no raio de uma fogueira acesa");
+			this.estado.motivo = "no raio de uma fogueira acesa";
+			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
-		if (MetasDoAbrigo.alcanca(this.c, BlockPos.containing(ponto))) {
+		String alcanca = MetasDoAbrigo.alcancaPorque(this.c, BlockPos.containing(ponto));
+		if (alcanca != null) {
+			this.estado.motivo = "a caçada alcança: " + alcanca;
+			if (!this.c.onGround()) {
+				this.diagnostico(agora, ponto, this.estado.motivo);
+			}
 			return false;
 		}
 		this.plano = PlanoDaBrecha.planejar(this.c, ponto, this.estado);
 		this.pontoDoPlano = ponto;
 		if (this.plano == null) {
-			this.estado.semPlanoEm = agora;
+			// o "sem plano" PELO CALOR é PASSAGEIRO (o calor fecha o caminho da brecha só enquanto queima; a brecha posta segue lá) e não arma o
+			// cavar: a regra escrita do TrapacasDoAbrigo (o buraco e o túnel só sem caminho e SEM brecha posta para roer). O 22º expresso
+			// (22/11/2026): a fogueira apagava, o cavar olhava antes do plano seguinte, e ela saía dentro do cômodo de terra posta. Decidido pela
+			// CAUSA (a 7ª onda da revisão, o item 3): com alguma fogueira acesa na lista, a mesma busca com o calor desligado; se o plano sai, foi
+			// o calor. Antes, pela distância (a fogueira a ≤ o raio + 2 dela ou do ponto): a que fecha a única porta longe dos dois armava o
+			// cavar com a brecha posta lá, e a perto que não fecha nada segurava o cavar sem brecha nenhuma
+			String semCalor = this.estado.avaliadorDaBrecha().fontes().fogueiras().isEmpty() ? null
+					: PlanoDaBrecha.motivoSemCalor(this.c, ponto, this.estado);
+			if (semCalor != null && semCalor.isEmpty()) {
+				this.estado.motivo = this.estado.motivo + " (pelo calor: sem as fogueiras o plano sai; passageiro, o cavar não arma)";
+				// o veredito mais novo achou a brecha posta: desfaz o "sem brecha" de outra causa de antes, como o plano achado (a 8ª onda da
+				// revisão, 22/11/2026, o item 7: antes, o cavar armado nos 40 tiques anteriores ainda cavava para dentro com a brecha lá)
+				this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
+			} else {
+				if (semCalor != null) {
+					this.estado.motivo = this.estado.motivo + " (sem as fogueiras também: " + semCalor + ")";
+				}
+				this.estado.semPlanoEm = agora;
+			}
 			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
@@ -248,8 +307,9 @@ public class RoerOAbrigo extends Goal {
 	private void diagnostico(long agora, Vec3 ponto, String motivo) {
 		if (agora - this.estado.ultimoMotivoNoLog >= 200) {
 			this.estado.ultimoMotivoNoLog = agora;
-			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s, a %.1f blocos de onde acha que ele está, a noite %d",
-					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), Math.sqrt(this.c.distanceToSqr(ponto)), PonteDaEntidade.noite(this.c)));
+			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[abrigo] sem brecha: %s; a criatura %x em %s (no chão %b), a %.1f blocos de onde acha que ele está, a noite %d",
+					motivo, this.c.getSemente(), this.c.blockPosition().toShortString(), this.c.onGround(), Math.sqrt(this.c.distanceToSqr(ponto)),
+					PonteDaEntidade.noite(this.c)));
 		}
 	}
 
@@ -295,7 +355,9 @@ public class RoerOAbrigo extends Goal {
 		this.noLugar++;
 		if (--this.proximaBatida <= 0) {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
-			this.c.swing(InteractionHand.MAIN_HAND);
+			// o BATER (107) aos clientes: a V3 anima o bater e o arranhar (o contrato do EventosDaCriatura; o swing do jogo não aparece no
+			// nosso modelo, que não lê o attackTime)
+			this.c.emitir(EventosDaCriatura.BATER);
 			if (tipo == TempoDeRoer.Tipo.PORTA) {
 				SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			} else {
@@ -309,12 +371,15 @@ public class RoerOAbrigo extends Goal {
 		}
 	}
 
-	/** Da N2: a porta de madeira posta apanha e abre em 6 a 10 s, com o rangido; fica aberta. */
+	/**
+	 * Da N2: a porta de madeira posta apanha e cede em 6 a 10 s, com o rangido: a fechada abre e fica aberta; a de folha de través aberta (o
+	 * alçapão posto no chão do vão, a porta de lado) FECHA, e o vão fica livre (a 8ª onda da revisão, 22/11/2026, o item 2).
+	 */
 	private void forcarAPorta(ServerLevel level, BlockPos cel, BlockState s) {
 		this.progresso++;
 		if (--this.proximaBatida <= 0) {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
-			this.c.swing(InteractionHand.MAIN_HAND);
+			this.c.emitir(EventosDaCriatura.BATER);
 			SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			this.estado.batidas++;
 		}
@@ -322,10 +387,11 @@ public class RoerOAbrigo extends Goal {
 			return;
 		}
 		if (s.getBlock() instanceof DoorBlock porta) {
-			this.abrirAPorta(level, cel, s, porta);
+			this.abrirAPorta(level, cel, s, porta, !s.getValue(DoorBlock.OPEN));
 		} else if (s.hasProperty(BlockStateProperties.OPEN)) {
-			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+			boolean abrir = !s.getValue(BlockStateProperties.OPEN);
+			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
 		}
 		SonsDoAbrigo.tocador().rangido(level, cel, this.c);
 		this.estado.portas++;
@@ -335,22 +401,22 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Abre a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
+	 * Abre (ou fecha, a de folha de través aberta: a 8ª onda) a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
 	 * só a quem está a menos de 8 blocos; o pedido do integrador, 21/11/2026), a porta abre igual (o mesmo estado, a mesma outra metade e o
 	 * mesmo evento de jogo), e o som de abrir vai pelo pacote direto do {@code SonsDaCriatura.tocarNoMundo}, o caminho do
 	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos. O mesmo som, o mesmo tom (de 0,9 a 1,0) e a mesma categoria (os
 	 * BLOCOS, {@code DoorBlock.java:236}; a 3ª onda, o D14) do {@code setOpen}.
 	 */
-	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta) {
+	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta, boolean abrir) {
 		if (!this.c.silenciosa()) {
-			porta.setOpen(this.c, level, s, cel, true);
+			porta.setOpen(this.c, level, s, cel, abrir);
 			return;
 		}
-		if (!s.getValue(DoorBlock.OPEN)) {
-			level.setBlock(cel, s.setValue(DoorBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), porta.type().doorOpen(), SoundSource.BLOCKS, 1.0F,
-					level.getRandom().nextFloat() * 0.1F + 0.9F, true);
-			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+		if (s.getValue(DoorBlock.OPEN) != abrir) {
+			level.setBlock(cel, s.setValue(DoorBlock.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), abrir ? porta.type().doorOpen() : porta.type().doorClose(), SoundSource.BLOCKS,
+					1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F, true);
+			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
 		}
 	}
 
@@ -389,7 +455,8 @@ public class RoerOAbrigo extends Goal {
 		}
 		this.progresso++;
 		if (this.progresso == 1 || this.progresso % 20 == 0) {
-			this.c.swing(InteractionHand.MAIN_HAND);
+			// o ROER (106) aos clientes, no compasso do estalo: a V3 anima o roer, a V6 toca o som pelo SonsDoAbrigo (o evento não toca nada)
+			this.c.emitir(EventosDaCriatura.ROER);
 			if (tipo == TempoDeRoer.Tipo.VIDRO) {
 				SonsDoAbrigo.tocador().arranhar(level, cel, s, this.c);
 			} else {
@@ -641,7 +708,7 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Ela está ao lado da célula? Pela caixa do corpo (a largura do genoma vai de 0,63 a 1,26): a folga entre a caixa dela e a da célula até
+	 * Ela está ao lado da célula? Pela caixa do corpo (a largura vai de 0,63 a 0,89, o teto da caixa): a folga entre a caixa dela e a da célula até
 	 * 0,9 bloco em cada eixo da horizontal, e a célula da altura dos pés (ou logo embaixo deles) até um bloco acima da cabeça.
 	 */
 	boolean perto(BlockPos cel) {

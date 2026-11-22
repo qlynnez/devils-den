@@ -33,6 +33,8 @@ public final class FontesDeCalor {
 	private BlockPos centroDela;
 	@Nullable
 	private BlockPos centroDoAlvo;
+	/** O cubo do alvo foi varrido na última vez (a 7ª onda, 22/11/2026: antes, só com o alvo a ≥ 12 blocos dela, pela distância comum). */
+	private boolean cuboDoAlvo;
 	/** A medida (a revisão independente, 21/11/2026): quantas varreduras, e o tempo delas. */
 	private int varreduras;
 	private long nanosDeVarrer;
@@ -79,7 +81,11 @@ public final class FontesDeCalor {
 		this.fogueiras.clear();
 		this.destinosVarridos.clear();
 		varrer(level, dela, this.fogueiras);
-		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
+		// o cubo do alvo sempre que ele passa de MEIO_LADO - RAIO_MAX - 2 = 4 blocos dela (Chebyshev): as contas que leem a lista olham até 8
+		// blocos em volta de onde ele está (a fogueira que fecha o caminho perto dele, raio + 2; o lugar de sair do cavar, ±2 com o raio até
+		// 6). Antes, só a ≥ 12 (a distância comum): com ele a 9 dela, a fogueira 4 além dele ficava fora das duas listas (a 7ª onda, o item 4)
+		this.cuboDoAlvo = alvo != null && chebyshev(alvo, dela) > MEIO_LADO - CustosDoCaminho.RAIO_MAX - 2;
+		if (this.cuboDoAlvo) {
 			varrer(level, alvo, this.fogueiras);
 		}
 		this.varreduras++;
@@ -90,10 +96,10 @@ public final class FontesDeCalor {
 	 * O DESTINO de uma busca longe dela e do alvo (a pista da PROCURA, o recuo, o rondar; a 2ª onda da revisão independente, 21/11/2026, a
 	 * regressão do centro único): a lista ganha também as fogueiras acesas do cubo do destino, sem mudar o centro nem o relógio (a lista se
 	 * refaz pelo tempo, como antes, e os cubos dos destinos saem com ela; a busca seguinte os pede de novo). Nada a fazer se o cubo dela, o do
-	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio (a fogueira que fecha o caminho perto dele).
+	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio + 2 (o {@link #cobre}).
 	 */
 	public void incluirDestino(ServerLevel level, @Nullable BlockPos destino) {
-		if (destino == null || cobre(this.centroDela, destino) || cobre(this.centroDoAlvo, destino)) {
+		if (destino == null || cobre(this.centroDela, destino) || (this.cuboDoAlvo && cobre(this.centroDoAlvo, destino))) {
 			return;
 		}
 		for (BlockPos d : this.destinosVarridos) {
@@ -106,13 +112,23 @@ public final class FontesDeCalor {
 		this.varredurasDoDestino++;
 	}
 
-	/** O cubo de {@code centro} cobre as fogueiras que fecham o caminho perto de {@code p} (a ≤ o maior raio dele)? */
+	/** A distância de Chebyshev (o maior dos três eixos). */
+	static int chebyshev(BlockPos a, BlockPos b) {
+		return Math.max(Math.abs(a.getX() - b.getX()), Math.max(Math.abs(a.getY() - b.getY()), Math.abs(a.getZ() - b.getZ())));
+	}
+
+	/**
+	 * O cubo de {@code centro} cobre as fogueiras que contam perto de {@code p}: a folga do maior raio + 2, a mesma do {@link #refazer} (a
+	 * fogueira que fecha o caminho perto dele e o lugar de sair do cavar, a ±2 dele com o raio até 6). Antes, só a folga do maior raio (6):
+	 * o destino a 5 ou 6 do centro dela ficava sem o cubo próprio, e a fogueira a 7 ou 8 além dele, fora da lista (a 8ª onda da revisão,
+	 * 22/11/2026, o item 8).
+	 */
 	static boolean cobre(@Nullable BlockPos centro, BlockPos p) {
 		if (centro == null) {
 			return false;
 		}
 		int d = Math.max(Math.abs(p.getX() - centro.getX()), Math.max(Math.abs(p.getY() - centro.getY()), Math.abs(p.getZ() - centro.getZ())));
-		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX;
+		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX - 2;
 	}
 
 	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */

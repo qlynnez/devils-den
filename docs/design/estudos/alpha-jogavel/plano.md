@@ -354,7 +354,7 @@ Cada decisão traz a evidência e as alternativas descartadas. Tudo aqui é PROP
   Mínimo e a ~130 no Ultra (`Entity.java:1524-1532`; `LevelRenderer.java:961`), e o terror muda com o degrau.
 - A IA pelos `Goal`s, não pelo `Brain` do Warden [pesq-mob §3.2]. A caixa: 0,9 de largura por 1,25 rastejando e 2,2 de pé (`refreshDimensions`);
   o desenho passa da caixa (rastejando o corpo ocupa 1,97 × 2,55 m [lev-criatura §3.1]). No túnel de 1 de altura, ela se enterra e
-  reaparece (a caixa de 1,25 não cabe) [crit-tec B3, M4]. O degrau sem pulo de 1,0 (`setMaxUpStep`) para o entulho [crit-ter M8]; a
+  reaparece (a caixa de 1,25 não cabe) [crit-tec B3, M4] (⛑ 22/11/2026: com a escala da V2, de 0,70 a 1,40, a caixa rastejando vai de 0,875 a 1,75, e a de escala abaixo de 0,8 cabe e entra andando; o cavar fica para a que não cabe). O degrau sem pulo de 1,0 (`setMaxUpStep`) para o entulho [crit-ter M8]; a
   resistência ao recuo de 0,8 a 1,0 (o Warden tem 1,0) [crit-ter B1].
 - **Não some longe** (o `removeWhenFarAway` falso e a persistência; quem a recolhe é o diretor); **no Pacífico não some na hora**
   (`shouldDespawnInPeaceful` falso): se enterra com a animação, e o diretor para [crit-ter M2]. Não monta (o `canRide` falso,

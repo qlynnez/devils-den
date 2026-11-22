@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.Folhas;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
 
@@ -138,6 +139,20 @@ public final class TempoDeRoer {
 				|| estado.is(ConventionalBlockTags.GLASS_PANES);
 	}
 
+	/**
+	 * A porta de madeira posta que ela FORÇA (da N2; na N1, bate): a de folha de través ({@link Folhas#atravessada}: a porta comum fechada,
+	 * o alçapão posto no chão do vão e aberto, a porta de lado aberta), o alçapão fechado (o tampão) e o portão fechado. A folha encostada
+	 * (a porta aberta no batente, a porta de lado fechada contra a parede, o alçapão aberto contra a parede) é passagem, não porta a forçar:
+	 * forçar a de través é tirar a folha do vão (abrir a fechada, fechar a aberta), e a de lado, fechada, não vira porta de novo (a 8ª onda
+	 * da revisão, 22/11/2026, o item 2).
+	 */
+	static boolean aForcar(BlockGetter level, BlockPos pos, BlockState estado) {
+		if (Folhas.lado(estado) != null) {
+			return Folhas.atravessada(level, pos, estado);
+		}
+		return fechada(estado);
+	}
+
 	/** Fechada (a porta, o alçapão e o portão têm a propriedade OPEN). */
 	public static boolean fechada(BlockState estado) {
 		return !estado.hasProperty(BlockStateProperties.OPEN) || !estado.getValue(BlockStateProperties.OPEN);
@@ -163,7 +178,7 @@ public final class TempoDeRoer {
 			return null;
 		}
 		if (portaDeMadeira(estado)) {
-			return fechada(estado) && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? Tipo.PORTA : null;
+			return aForcar(level, pos, estado) && MarcaDoPosto.posto(level, pos, estado) && (doPilar || !seguraLuz(level, pos)) ? Tipo.PORTA : null;
 		}
 		if (estado.getCollisionShape(level, pos).isEmpty()) {
 			return null;

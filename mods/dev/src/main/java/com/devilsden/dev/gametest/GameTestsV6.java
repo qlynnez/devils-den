@@ -69,8 +69,8 @@ public class GameTestsV6 implements FabricGameTest {
 		List<CriaturaDoVirus> criaturas = new ArrayList<>();
 		try {
 			// os dois jogadores de teste: a 5 blocos da célula (menos de 8) e a 12 (de 8 a 16: o som do jogo chega, o da silenciosa não)
-			jogadores.add(ouvinte(level, ouvidoPerto, "ouve-perto", cel.offset(5, 0, 0)));
-			jogadores.add(ouvinte(level, ouvidoLonge, "ouve-longe", cel.offset(12, 0, 0)));
+			jogadores.add(GameTestsV0.soDoTeste(ajudante, ouvinte(level, ouvidoPerto, "ouve-perto", cel.offset(5, 0, 0))));
+			jogadores.add(GameTestsV0.soDoTeste(ajudante, ouvinte(level, ouvidoLonge, "ouve-longe", cel.offset(12, 0, 0))));
 			// a silenciosa a 1 bloco da célula (a mais perto), a comum a 2 blocos, do outro lado: a mesma porta
 			CriaturaDoVirus silenciosa = GameTestsV0.criatura(ajudante, new BlockPos(2, 1, 3), semente(ajudante, true, 0xA1FA_0601L));
 			criaturas.add(silenciosa);

@@ -322,8 +322,9 @@ public final class MenteDaNoite {
 					this.pistaEm[i] = 0;
 					this.contida[i] = false;
 					if (this.papel[i] == Papel.ENSINO) {
-						int dura = this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2;
-						this.ensinoAte = r + MaquinaDaCriatura.TIQUES_EMERGINDO + dura;
+						// os 15 a 25 s contam do contato (a 7ª onda, o A-11: nascida a ~50 blocos e lenta, ela se enterrava antes de chegar);
+						// até lá, o teto de segurança
+						this.ensinoAte = r + MaquinaDaCriatura.TIQUES_EMERGINDO + ENSINO_TETO;
 						this.vistaQuebrada = 0;
 						this.ensinoViu = false;
 					}
@@ -350,6 +351,9 @@ public final class MenteDaNoite {
 				} else if (!this.contato[i] && vv.distancia() < CHEGOU) {
 					this.contato[i] = true;
 					this.contagem.contatos++;
+					if (this.papel[i] == Papel.ENSINO) {
+						this.ensinoAte = Math.min(this.ensinoAte, r + this.duraDoEnsino());
+					}
 					if (this.medoAvisoAte[i] != PlanoDaNoite.SEM) {
 						this.medoAvisoAte[i] = Math.min(this.medoAvisoAte[i], r);
 					}
@@ -375,13 +379,23 @@ public final class MenteDaNoite {
 	}
 
 	/**
+	 * A busca de lugar do vulto (a 8ª onda): sai depois das 22.500 (de 22.501 a 22.999 nada nasce) e com a principal em uso (o aviso, o
+	 * nascer, a ativa: o vulto não sai no meio do aviso da caçada); senão, segue.
+	 */
+	public DaBusca daBuscaDoVulto(int r) {
+		Estado e = this.estado[Vaga.PRINCIPAL.ordinal()];
+		return r > JanelaDaNoite.CACADAS_FIM || e == Estado.AVISO || e == Estado.NASCENDO || e == Estado.ATIVA ? DaBusca.SAI : DaBusca.SEGUE;
+	}
+
+	/**
 	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
 	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
-	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª reverificação): o passo é a cada segundo, então
-	 * de 22.382 em diante o fim do aviso pode cair depois das 22.500, quando nada nasce.
+	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª e a 5ª reverificação): o passo é a cada segundo,
+	 * e a busca do nascer só aceita o lugar bom nos {@link ParametrosDaNoite#NASCER_PREFERIR} tiques do começo e sai às 22.501 (o
+	 * {@link #daBusca}); então, de 22.372 em diante, o nascer pode não caber até as 22.500, quando nada mais nasce.
 	 */
 	public static int nascerDoForcado(int r) {
-		if (r + AVISO_MIN + SEGUNDO - 1 > JanelaDaNoite.CACADAS_FIM) {
+		if (r + AVISO_MIN + SEGUNDO - 1 + NASCER_PREFERIR > JanelaDaNoite.CACADAS_FIM) {
 			return PlanoDaNoite.SEM;
 		}
 		if (r + AVISO_MIN >= JanelaDaNoite.CACADAS_INICIO) {
@@ -708,6 +722,11 @@ public final class MenteDaNoite {
 		return out;
 	}
 
+	/** Os 15 a 25 s do ensino (os do plano; o ensino forçado fora da N1, a média). */
+	private int duraDoEnsino() {
+		return this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2;
+	}
+
 	/**
 	 * Adota a criatura viva de uma vaga (a mente refeita no meio da noite pelo {@code /dd criatura noite}): a vaga fica ATIVA com o papel
 	 * dela, e o caminho de sempre segue (a pista, a contida, o fim do ensino).
@@ -717,12 +736,13 @@ public final class MenteDaNoite {
 		this.estado[i] = Estado.ATIVA;
 		this.papel[i] = p;
 		this.desde[i] = r;
-		this.contato[i] = true;
+		// a de ensino adotada também conta do contato (o teto até lá; a conferência da 7ª onda)
+		this.contato[i] = p != Papel.ENSINO;
 		this.pistaEm[i] = 0;
 		this.silenciosa[i] = v.cacadora() && this.qualSilenciosa.test(v);
 		this.medoDaCacada[i] = this.medoDoPlano(i, p) && !this.silenciosa[i];
 		if (p == Papel.ENSINO) {
-			this.ensinoAte = r + (this.plano.ensinoDura > 0 ? this.plano.ensinoDura : (ENSINO_DURA_MIN + ENSINO_DURA_MAX) / 2);
+			this.ensinoAte = r + ENSINO_TETO;
 			this.ensinoViu = true;
 		}
 	}

@@ -3,6 +3,7 @@ package com.devilsden.criaturas.noite;
 import static com.devilsden.criaturas.noite.ParametrosDaNoite.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -122,6 +123,9 @@ public final class DiretorDaNoite {
 		final long preferirAte;
 		@Nullable
 		LugarDeNascer.Achado melhor;
+		/** O lugar da encenação fora do olhar, só na linha livre: dispara quando ele vira para lá (a 7ª onda, o A-11a). */
+		@Nullable
+		LugarDeNascer.Achado guardado;
 
 		Busca(UUID jogador, TipoDeBusca tipo, Vaga vaga, Papel papel, int golpe, long limite, long preferirAte) {
 			this.jogador = jogador;
@@ -145,6 +149,7 @@ public final class DiretorDaNoite {
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
+		ServerTickEvents.END_SERVER_TICK.register(servidor -> ContextoDaNoite.devolverOEmpurrao());
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> saiu(handler.player));
 		ServerLivingEntityEvents.AFTER_DEATH.register(MorteNaNoite::depoisDaMorte);
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
@@ -557,9 +562,8 @@ public final class DiretorDaNoite {
 				long limite = agora + Math.max(SEGUNDO, JanelaDaNoite.REVELACAO_FIM - r);
 				trocarBusca(m, new Busca(u, TipoDeBusca.REVELACAO, Vaga.PRINCIPAL, Papel.REVELACAO, 0, limite, agora + 2 * SEGUNDO));
 			}
-			case VULTO -> trocarBusca(m, new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + ENCENAR_BUSCA,
-					agora + ENCENAR_BUSCA / 2));
-			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + 10));
+			case VULTO -> trocarBusca(m, buscaDoVulto(u, agora));
+			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
 			case CONTATO -> RegistroDaNoite.evento(level, j, degrau, intensidade, "contato", p.raio(), String.format(Locale.ROOT,
 					"%s chegou a < 16, %.1f s depois de nascer", nome(p.vaga()), p.tiques() / (double) SEGUNDO));
 			case SUMIU -> RegistroDaNoite.evento(level, j, degrau, intensidade, "sumiu", -1.0, nome(p.vaga())
@@ -664,6 +668,14 @@ public final class DiretorDaNoite {
 
 	// ---------------------------------------------------------------- as buscas e o nascer
 
+	/**
+	 * A busca do lugar do vulto do plano: a faixa de sempre até o preferir; depois a larga, o olhar inteiro e o lugar guardado fora do
+	 * olhar, até 30 s (a 7ª onda, o A-11a: quem olhava para perto não ganhava o vulto).
+	 */
+	static Busca buscaDoVulto(UUID u, long agora) {
+		return new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + VULTO_ESPERA, agora + ENCENAR_BUSCA / 2);
+	}
+
 	/** Põe a busca, trocando a que já havia para a mesma vaga do mesmo jogador (o pedido de novo). */
 	static void trocarBusca(DoMundo m, Busca nova) {
 		m.buscas.removeIf(b -> b.jogador.equals(nova.jogador) && b.tipo == nova.tipo && b.vaga == nova.vaga);
@@ -695,6 +707,14 @@ public final class DiretorDaNoite {
 				if (d == MenteDaNoite.DaBusca.ESPERA) {
 					continue;
 				}
+			} else if (b.tipo == TipoDeBusca.VULTO) {
+				// a 8ª onda: o vulto também sai depois das 22.500 (na madrugada nada nasce) e com a principal em uso (o aviso da caçada)
+				MenteDaNoite mv = m.mentes.get(b.jogador);
+				int rv = JanelaDaNoite.relogio(dt);
+				if ((mv == null ? rv > JanelaDaNoite.CACADAS_FIM : mv.daBuscaDoVulto(rv) == MenteDaNoite.DaBusca.SAI)) {
+					it.remove();
+					continue;
+				}
 			}
 			if (b.tipo == TipoDeBusca.CACADA && b.vaga == Vaga.PRINCIPAL && encerrarEncenacoes(level, m, b.jogador, "a caçada vai nascer")) {
 				// a criatura da noite ainda está no palco (o vulto): o nascer espera ela sair
@@ -715,13 +735,36 @@ public final class DiretorDaNoite {
 			}
 			int k = Math.min(orcamento, 3);
 			orcamento -= k;
+			// sem lugar à vista na faixa até o preferir, a encenação alarga a faixa em vez de desistir (a 7ª onda, o A-11: a 1ª noite sempre
+			// mostra); o à vista, o escuro e o céu atrás seguem valendo
+			boolean largo = b.melhor == null && agora >= b.preferirAte;
+			boolean encenacao = b.tipo != TipoDeBusca.CACADA;
+			boolean vulto = b.tipo == TipoDeBusca.VULTO;
+			int perto = vulto ? (largo ? VULTO_PERTO_LARGO : VULTO_PERTO) : largo ? REVELACAO_PERTO_LARGO : REVELACAO_PERTO;
+			int longe = vulto ? (largo ? VULTO_LONGE_LARGO : VULTO_LONGE) : largo ? REVELACAO_LONGE_LARGO : REVELACAO_LONGE;
+			boolean crep = !vulto || crepusculo;
+			// e (o A-11a) o cone do sorteio alarga ao olhar inteiro, e 1 em cada 3 sorteios (o 2º dos 3 de cada busca por tique)
+			// vai a toda a volta, para o lugar GUARDADO fora do
+			// olhar, que dispara quando ele vira para lá: sempre à vista; o ensino nasce de 24 a 32 até a metade da busca (o A-11b)
+			if (encenacao && b.melhor == null && b.guardado != null) {
+				// reconferido antes de disparar (a 8ª onda): o chão, a caixa e o chunk que tica; se mudou, esquece
+				BlockPos g = b.guardado.pos();
+				if (!level.isPositionEntityTicking(g) || !LugarDeNascer.serve(level, g, false)) {
+					b.guardado = null;
+				} else {
+					b.melhor = LugarDeNascer.avaliarEncenacao(level, j, g, perto, crep);
+				}
+			}
+			boolean ensinoPerto = b.papel == Papel.ENSINO && agora < b.limite - NASCER_ESPERA / 2;
 			for (int i = 0; i < k; i++) {
-				LugarDeNascer.Achado a = switch (b.tipo) {
-					case CACADA -> LugarDeNascer.daCacada(level, j, level.random);
-					case VULTO -> LugarDeNascer.daEncenacao(level, j, level.random, VULTO_PERTO, VULTO_LONGE, crepusculo);
-					case REVELACAO -> LugarDeNascer.daEncenacao(level, j, level.random, REVELACAO_PERTO, REVELACAO_LONGE, true);
-				};
-				if (a != null && (b.melhor == null || a.nota() > b.melhor.nota())) {
+				boolean fora = encenacao && largo && i % 2 == 1;
+				LugarDeNascer.Achado a = !encenacao ? LugarDeNascer.daCacada(level, j, level.random, ensinoPerto ? ENSINO_NASCE_PERTO : NASCER_PERTO,
+						ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE)
+						: LugarDeNascer.daEncenacao(level, j, level.random, perto, longe, crep, fora ? 180.0 : largo ? CONE_LARGO : CONE_DA_ENCENACAO,
+								!fora);
+				if (a != null && fora && (b.guardado == null || a.nota() > b.guardado.nota())) {
+					b.guardado = a;
+				} else if (a != null && !fora && (b.melhor == null || a.nota() > b.melhor.nota())) {
 					b.melhor = a;
 				}
 			}
@@ -731,8 +774,13 @@ public final class DiretorDaNoite {
 					it.remove();
 				} else {
 					b.melhor = null;
+					b.guardado = null;
 				}
 			}
+		}
+		// o orçamento girando (a 8ª onda): com 3 ou mais buscas, a que entrou por último também sorteia
+		if (m.buscas.size() > 2) {
+			Collections.rotate(m.buscas, -1);
 		}
 	}
 
@@ -774,6 +822,8 @@ public final class DiretorDaNoite {
 		if (papel == Papel.ENSINO && golpe > 0) {
 			// o golpe do ensino (2 a 3) no lugar do da semente (o modificador da V4 sobre a base 4): sem os modificadores, a base é o golpe
 			x.golpeMaximo = golpe;
+			// e os golpes: de 2 a 3 pela semente da noite (o ensino forçado fora da N1, o mínimo); no último ela se enterra (a AA-1a, o A-10)
+			x.golpesMaximos = mente != null && mente.plano.ensinoGolpes() > 0 ? mente.plano.ensinoGolpes() : ENSINO_GOLPES_MIN;
 			AttributeInstance dano = c.getAttribute(Attributes.ATTACK_DAMAGE);
 			if (dano != null) {
 				dano.removeModifiers();
@@ -1262,8 +1312,9 @@ public final class DiretorDaNoite {
 			}
 			case "caca", "ensino" -> {
 				Papel p = tipo.equals("caca") ? Papel.CACADORA : Papel.ENSINO;
-				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000; e (a 4ª) de 22.382 em diante o fim do
-				// aviso pode cair depois das 22.500, quando nada nasce: o aviso nem começa, para a mensagem não prometer o que não vem
+				// a hora de verdade (a 3ª reverificação): no crepúsculo, nada nasce antes das 13.000; e (a 4ª e a 5ª) de 22.372 em diante o
+				// nascer pode não caber até as 22.500 (o passo a cada segundo e os 10 tiques da busca que só aceita o lugar bom), quando nada
+				// nasce: o aviso nem começa, para a mensagem não prometer o que não vem
 				int r = JanelaDaNoite.relogio(dt);
 				int nasce = MenteDaNoite.nascerDoForcado(r);
 				if (nasce == PlanoDaNoite.SEM) {
