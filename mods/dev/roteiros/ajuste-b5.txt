@@ -2,7 +2,7 @@
 # pedidos/B5.md). A vitrine do pacote 1 do /dd loot veiculos (o hatch é o 1º, em x 0) e três fichas trocadas pelo /data merge: o 2º (o
 # sedã, x 8) vira o hatch SEM VIDRO, o 3º (a picape, x 16) o hatch do TETO CORTADO e o 4º (a van, x 24) o hatch com o vidro, que fica
 # FECHADO; todos no vermelho da garagem desabada (0x8C2A24), para a moldura aparecer no chão de pedra. O provar abre cada um por trás e
-# pela frente, como o clique (o sinal: a porta aberta 2). As fotos: a tampa aberta da altura do olho, de 3/4, de lado e de cima. O mesmo
+# pela frente, como o clique (o sinal: a porta aberta 2); o abrir, as fichas trocadas. As fotos: a tampa aberta da altura do olho, de 3/4, de lado e de cima. O mesmo
 # roteiro tira o ANTES (o main) e o DEPOIS (o ramo ajuste-b5). Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003.
 mundo teste_ajuste_b5 20261003
 comando gamerule doDaylightCycle false
@@ -26,10 +26,24 @@ esperar 20
 comando dd loot veiculos provar 0 200 0 b5_vitrine
 sincronizar 3000
 esperar 40
+# o 2º e o 3º (as fichas trocadas: o provar só acha a ficha do tipo da vitrine) abertos por trás pelo comando de abrir, o mesmo clique
+comando dd loot veiculos abrir 8 200 0 tras b5_abrir_sem_vidro
+sincronizar 200
+esperar 20
+comando dd loot veiculos fechar
+sincronizar 100
+comando dd loot veiculos abrir 16 200 0 tras b5_abrir_sem_teto
+sincronizar 200
+esperar 20
+comando dd loot veiculos fechar
+sincronizar 100
 # o 4º fica fechado (a moldura com a tampa no lugar)
 comando data merge block 24 200 0 {porta_aberta:-1b}
 sincronizar 200
 esperar 40
+# as fotos no modo espectador: o jogador não cai das vistas do alto
+comando gamemode spectator
+sincronizar 100
 # 1. o hatch com o vidro inteiro (x 0), a tampa aberta: da altura do olho, de 3/4, de lado e de cima
 comando dd loot veiculos ver 0 200 0 tras 4
 sincronizar 100
