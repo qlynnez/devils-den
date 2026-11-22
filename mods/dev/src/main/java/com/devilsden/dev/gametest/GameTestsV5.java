@@ -1124,14 +1124,7 @@ public class GameTestsV5 implements FabricGameTest {
 		ServerLevel level = a.getLevel();
 		BlockPos o = a.absolutePos(BlockPos.ZERO);
 		if (por) {
-			for (int cx = o.getX() - 41 >> 4; cx <= o.getX() + 41 >> 4; cx++) {
-				for (int cz = o.getZ() - 41 >> 4; cz <= o.getZ() + 41 >> 4; cz++) {
-					if (!level.getForcedChunks().contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz))) {
-						level.setChunkForced(cx, cz, true);
-						FORCADOS_PELA_VALA.add(new int[] { cx, cz });
-					}
-				}
-			}
+			forcarChunks(a, true, 41);
 		}
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		for (int x = -33; x <= 33; x++) {
@@ -1147,16 +1140,169 @@ public class GameTestsV5 implements FabricGameTest {
 			}
 		}
 		if (!por) {
-			for (int[] k : FORCADOS_PELA_VALA) {
-				level.setChunkForced(k[0], k[1], false);
-			}
-			FORCADOS_PELA_VALA.clear();
+			forcarChunks(a, false, 0);
 		}
 	}
+
+	/** Força os chunks até {@code raio} blocos do meio que ainda não estavam forçados ({@code por}) ou solta os que forçou. */
+	private static void forcarChunks(GameTestHelper a, boolean por, int raio) {
+		ServerLevel level = a.getLevel();
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		if (por) {
+			for (int cx = o.getX() - raio >> 4; cx <= o.getX() + raio >> 4; cx++) {
+				for (int cz = o.getZ() - raio >> 4; cz <= o.getZ() + raio >> 4; cz++) {
+					if (!level.getForcedChunks().contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz))) {
+						level.setChunkForced(cx, cz, true);
+						FORCADOS_PELA_VALA.add(new int[] { cx, cz });
+					}
+				}
+			}
+			return;
+		}
+		for (int[] k : FORCADOS_PELA_VALA) {
+			level.setChunkForced(k[0], k[1], false);
+		}
+		FORCADOS_PELA_VALA.clear();
+	}
+
+	/** O que vai em cada lugar relativo da {@link #montar}: a pedra ou o ar. */
+	private interface Montagem {
+		boolean pedra(int x, int y, int z);
+	}
+
+	/**
+	 * Põe (ou tira, com {@code por} falso: o ar) a pedra que {@code m} diz de -{@code raio} a {@code raio} em x e z e de 0 a 10 em y (o
+	 * resto, o ar), com os chunks forçados até o fim (8 blocos além).
+	 */
+	private static void montar(GameTestHelper a, boolean por, int raio, Montagem m) {
+		ServerLevel level = a.getLevel();
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		if (por) {
+			forcarChunks(a, true, raio + 8);
+		}
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int x = -raio; x <= raio; x++) {
+			for (int z = -raio; z <= raio; z++) {
+				for (int y = 0; y <= 10; y++) {
+					BlockState s = por && m.pedra(x, y, z) ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState();
+					p.set(o.getX() + x, o.getY() + y, o.getZ() + z);
+					if (!level.getBlockState(p).equals(s)) {
+						level.setBlock(p, s, 2);
+					}
+				}
+			}
+		}
+		if (!por) {
+			forcarChunks(a, false, 0);
+		}
+	}
+
+	/** O prédio de 2 andares do A-11d (a 10ª onda): 7 x 7, as paredes de y 0 a 7, a laje em y 3, o telhado em y 7, a porta a oeste. */
+	private static final Montagem PREDIO = (x, y, z) -> Math.abs(x) <= 3 && Math.abs(z) <= 3 && y <= 7 && (Math.abs(x) == 3 || Math.abs(z) == 3
+			? !(x == -3 && z == 0 && y <= 1) : y == 3 || y == 7);
+
+	/**
+	 * O poço do A-11d (a 10ª onda): o chão de cima em y 7 (os pés em 8) de -66 a 66 (toda a faixa da busca, até 64: o chão do mundo, 8
+	 * abaixo, fica só embaixo dele) e o poço de 1 x 1 até o chão do mundo, com as paredes de pedra em volta.
+	 */
+	private static final Montagem POCO = (x, y, z) -> !(x == 0 && z == 0) && (y == 7 || Math.abs(x) <= 1 && Math.abs(z) <= 1 && y < 7);
 
 	/** 0: do lado dele (o chão de cima, z < 5); 1: do outro lado da vala (o chão de cima, z > 11); 2: embaixo (o fundo da vala). */
 	private static int ladoDaVala(BlockPos lugar, BlockPos o) {
 		return lugar.getY() - o.getY() < VALA_CHAO + 1 ? 2 : lugar.getZ() - o.getZ() > 11 ? 1 : 0;
+	}
+
+	/**
+	 * A 10ª onda (22/11/2026, o achado 1 da revisão independente): o jogador PARADO no térreo de um prédio de 2 andares, no escuro. A pista
+	 * exata do ensino são os pés dele (antes, o chão de cima da coluna: o telhado, a 8 acima, e ela ia para lá); o ensino nasce na rua, de
+	 * 24 a 32 (a linha do chão atravessa o prédio pelo térreo), entra pela porta, faz contato e bate.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_predio", timeoutTicks = 900)
+	public void oEnsinoAchaOJogadorNoTerreoDoPredio(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		// a noite (o relógio de antes volta no tirar)
+		GameTestsV4Abrigo.arena(a, 0, 0, 0, 0);
+		ServerLevel level = a.getLevel();
+		montar(a, true, 33, PREDIO);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 0.5, 0, 0.5);
+		virar(j, -90.0F);
+		TesteDoDiretor.abrirNoite(level, j);
+		// tudo agendado antes do 1º tique (a lição do 27º)
+		CriaturaDoVirus[] c = { null };
+		BlockPos[] pista = { null };
+		int[] golpes = { 0 };
+		a.onEachTick(() -> {
+			TesteDoDiretor.tique(level);
+			ContextoDaNoite.Contexto x = c[0] == null ? null : ContextoDaNoite.de(c[0]);
+			if (x != null) {
+				pista[0] = pista[0] == null ? x.pista : pista[0];
+				golpes[0] = Math.max(golpes[0], x.golpesDados);
+			}
+		});
+		a.runAfterDelay(20, () -> {
+			BlockPos o = a.absolutePos(BlockPos.ZERO);
+			BlockPos lugar = null;
+			for (int i = 0; i < 400 && lugar == null; i++) {
+				lugar = TesteDoDiretor.lugarDoEnsino(level, j, true);
+			}
+			boolean naRua = lugar != null && lugar.getY() == o.getY() && (Math.abs(lugar.getX() - o.getX()) > 3 || Math.abs(lugar.getZ() - o.getZ()) > 3);
+			c[0] = naRua ? TesteDoDiretor.porEnsino(level, j, lugar) : null;
+			if (c[0] == null) {
+				montar(a, false, 33, PREDIO);
+				GameTestsV4Abrigo.tirar(a, j);
+				a.fail(lugar == null ? "nenhum lugar do ensino para o jogador no térreo do prédio" : "o ensino nasceria fora da rua: " + lugar.toShortString());
+			}
+		});
+		a.runAfterDelay(20 + 800, () -> {
+			float vida = j.getHealth();
+			BlockPos pes = j.blockPosition();
+			montar(a, false, 33, PREDIO);
+			GameTestsV4Abrigo.tirar(a, c[0], j);
+			a.assertTrue(pista[0] != null && pista[0].equals(pes), "a pista do ensino não são os pés dele (" + pes.toShortString() + "): " + pista[0]);
+			a.assertTrue(golpes[0] >= 1 && vida < 20.0F, "o ensino não bateu no jogador do térreo: " + golpes[0] + " golpes, a vida " + vida);
+			a.succeed();
+		});
+		// o fim do tempo (o teste que falhou): o prédio e os chunks aos 897, a criatura, o jogador e o relógio aos 898
+		a.runAfterDelay(897, () -> montar(a, false, 33, PREDIO));
+		a.runAfterDelay(898, () -> GameTestsV4Abrigo.tirar(a, c[0], j));
+	}
+
+	/**
+	 * A 10ª onda (22/11/2026, o achado 2): o jogador no fundo de um poço aberto de 8, no escuro. A linha do chão recusa todo lugar (a queda
+	 * para dentro do poço) e a 1ª busca do ensino vence sem lugar; a seguinte vai sem a linha (a volta: a linha é preferência, não
+	 * exigência), e o ensino nasce. Antes, toda busca vencia, o ensino nunca nascia e a principal ficava esperando o nascer.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_poco", timeoutTicks = 500)
+	public void oEnsinoNasceParaQuemEstaNoFundoDoPoco(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a, 0, 0, 0, 0);
+		ServerLevel level = a.getLevel();
+		montar(a, true, 66, POCO);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 0.5, 0, 0.5);
+		TesteDoDiretor.abrirNoite(level, j);
+		boolean[] antes = { false };
+		a.onEachTick(() -> TesteDoDiretor.tique(level));
+		// a 1ª busca (a da mente: o pedido de nascer); a 2ª no fim da 1ª (14,5 dos 15 s), com ela ainda de pé (o nascer de novo da mente)
+		a.runAfterDelay(20, () -> TesteDoDiretor.buscarEnsino(level, j));
+		a.runAfterDelay(20 + 290, () -> {
+			antes[0] = TesteDoDiretor.criaturasDe(level, j.getUUID()).isEmpty();
+			TesteDoDiretor.buscarEnsino(level, j);
+		});
+		a.runAfterDelay(20 + 290 + 100, () -> {
+			List<CriaturaDoVirus> l = TesteDoDiretor.criaturasDe(level, j.getUUID());
+			int n = l.size();
+			l.forEach(CriaturaDoVirus::discard);
+			montar(a, false, 66, POCO);
+			GameTestsV4Abrigo.tirar(a, j);
+			a.assertTrue(antes[0], "o ensino nasceu na 1ª busca, com a linha do chão, para quem está no fundo do poço");
+			a.assertTrue(n >= 1, "o ensino não nasceu na busca de depois da volta: " + n + " criaturas");
+			a.succeed();
+		});
+		a.runAfterDelay(497, () -> {
+			TesteDoDiretor.criaturasDe(level, j.getUUID()).forEach(CriaturaDoVirus::discard);
+			montar(a, false, 66, POCO);
+		});
+		a.runAfterDelay(498, () -> GameTestsV4Abrigo.tirar(a, j));
 	}
 
 	/** Vira o jogador de teste (o corpo e a cabeça) para o rumo {@code yaw}, olhando reto. */

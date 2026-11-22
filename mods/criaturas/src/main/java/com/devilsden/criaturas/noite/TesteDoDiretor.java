@@ -48,8 +48,9 @@ public final class TesteDoDiretor {
 	}
 
 	/**
-	 * Para o GameTest do A-11d: a criatura da caçada de ensino posta e adotada pela mente do jogador (ATIVA e sem contato: a pista exata
-	 * vai a ela a cada segundo, até o contato). Null se não coube.
+	 * Para o GameTest do A-11d: a criatura da caçada de ensino posta, com a mente do jogador esperando o nascer dela, como no nascer de
+	 * verdade (no passo seguinte, a vaga fica ATIVA, sem contato e sem a vista vista: a pista exata vai a ela a cada segundo, até o contato;
+	 * a 10ª onda: antes, adotada, ela já contava a vista quebrada e, atrás da parede de um prédio, se enterrava em 4 s). Null se não coube.
 	 */
 	@Nullable
 	public static CriaturaDoVirus porEnsino(ServerLevel level, ServerPlayer jogador, BlockPos lugar) {
@@ -57,12 +58,9 @@ public final class TesteDoDiretor {
 		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
 		long dt = level.getDayTime();
 		MenteDaNoite mente = DiretorDaNoite.mente(level, m, estado.jogador(jogador.getUUID()), jogador, JanelaDaNoite.noite(dt));
-		CriaturaDoVirus c = DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.ENSINO, ParametrosDaNoite.ENSINO_GOLPE_MAX,
+		mente.esperarONascer(Vaga.PRINCIPAL, Papel.ENSINO, JanelaDaNoite.relogio(dt));
+		return DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.ENSINO, ParametrosDaNoite.ENSINO_GOLPE_MAX,
 				new LugarDeNascer.Achado(lugar, 0, false, false, false, "o GameTest"));
-		if (c != null) {
-			mente.adotar(Vaga.PRINCIPAL, Papel.ENSINO, JanelaDaNoite.relogio(dt));
-		}
-		return c;
 	}
 
 	/**
@@ -73,9 +71,24 @@ public final class TesteDoDiretor {
 	public static BlockPos lugarDoEnsino(ServerLevel level, ServerPlayer jogador, boolean comOChao) {
 		LugarDeNascer.Achado a = comOChao
 				? LugarDeNascer.doEnsino(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE,
-						true)
+						true, false)
 				: LugarDeNascer.daCacada(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE);
 		return a == null ? null : a.pos();
+	}
+
+	/**
+	 * Para o GameTest do poço (a 10ª onda): o pedido de nascer do ensino, cumprido pelo diretor como o da mente (a busca do lugar), com a
+	 * principal esperando o nascer. A 2ª chamada com a busca de antes ainda de pé é o nascer de novo depois de uma busca sem lugar.
+	 */
+	public static void buscarEnsino(ServerLevel level, ServerPlayer jogador) {
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
+		EstadoDaNoite.Jogador ej = estado.jogador(jogador.getUUID());
+		long dt = level.getDayTime();
+		MenteDaNoite mente = DiretorDaNoite.mente(level, m, ej, jogador, JanelaDaNoite.noite(dt));
+		mente.esperarONascer(Vaga.PRINCIPAL, Papel.ENSINO, JanelaDaNoite.relogio(dt));
+		DiretorDaNoite.cumprir(level, estado, m, ej, mente, jogador, new MenteDaNoite.Pedido(MenteDaNoite.Tipo.NASCER, Vaga.PRINCIPAL,
+				Papel.ENSINO, 0F, ParametrosDaNoite.ENSINO_GOLPE_MAX, 0.0, "o GameTest"));
 	}
 
 	/** A presença cheia na noite aberta e sem o salto (a noite inteira jogada, sem esperar 9 minutos). */
