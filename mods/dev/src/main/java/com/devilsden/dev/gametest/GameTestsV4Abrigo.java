@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
@@ -254,8 +255,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/**
 	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
 	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
-	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 1,26 e a altura de 0,875 a 1,75 (a criatura larga não passa na
-	 * porta de 1 bloco, e a baixa passa por baixo do alçapão).
+	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,99 (o teto Genoma.LARGURA_MAXIMA: toda escala passa na porta
+	 * de 1 bloco) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela cabe no túnel de 1).
 	 */
 	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
 		for (long s = base; ; s++) {
@@ -464,6 +465,9 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
 			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
 			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
+			// o evento ROER (106) aos clientes, a cada estalo do roer (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.ROER) >= e.primeiraRachadura, "o roer não mandou o evento ROER (106) aos clientes: o "
+					+ "último saiu no tique " + c.emitidoEm(EventosDaCriatura.ROER) + ", a 1ª rachadura no " + e.primeiraRachadura);
 			tirar(a, c, j);
 		});
 	}
@@ -1440,6 +1444,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
 			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas + " (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
+			// o evento BATER (107) aos clientes, a cada batida (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a batida da N1 não mandou o evento BATER (107) aos clientes");
 			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
 			tirar(a, c, j);
 			a.succeed();
@@ -1477,6 +1483,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			long t = abriu[0] - primeira[0];
 			medida("a porta na N2: abriu " + t + " tiques depois da 1ª batida");
 			a.assertTrue(t >= 115 && t <= 205, "a porta abriu fora de 6 a 10 s: " + t + " tiques");
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a porta forçada na N2 não mandou o evento BATER (107) aos clientes");
 			tirar(a, c, j);
 		});
 	}
@@ -1769,7 +1776,10 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
-	/** O túnel de 1 de altura na pedra gerada (a caixa dela, 1,25, não cabe), N2: ela se enterra e sai ao lado do jogador. */
+	/**
+	 * O túnel de 1 de altura na pedra gerada, N2, com a semente cuja caixa rastejando passa de 1,05 (não cabe): ela se enterra e sai ao lado
+	 * do jogador. Abaixo da escala 0,8 a caixa fica abaixo de 1 bloco, e ela entra andando.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_tunel", timeoutTicks = 400)
 	public void oTunelDeUmDeAltura(GameTestHelper a) {
 		arena(a);

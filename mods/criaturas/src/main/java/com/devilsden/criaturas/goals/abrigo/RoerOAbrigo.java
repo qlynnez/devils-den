@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.som.QuebraCalada;
@@ -62,6 +63,10 @@ import net.minecraft.world.phys.Vec3;
  * antes, sem cair como item ({@link #afundarColuna}). A luz presa na BASE não impede o roer ({@link #doPilar}): ela fica no mesmo lugar,
  * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
+ * Cada batida (a porta, o arranhar e o bater da N1) manda o evento BATER (107) e cada estalo do roer o ROER (106), que a V3 anima (o
+ * contrato do {@code EventosDaCriatura}; 22/11/2026: antes só o {@code swing}, que o nosso modelo não mostra); o som segue pelo
+ * {@link SonsDoAbrigo}.
+ * <p>
  * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante). Ela OLHA (o {@link #canUse}) a cada
  * 20 tiques quando sabe do alvo e de um ponto e pisa no chão (ou está presa na parede); a olhada sem um deles, ou no ar (o pulo, a queda, a
  * subida livre), não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe; e ela planeja no 1º momento em que pisa). A escaladora
@@ -352,7 +357,9 @@ public class RoerOAbrigo extends Goal {
 		this.noLugar++;
 		if (--this.proximaBatida <= 0) {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
-			this.c.swing(InteractionHand.MAIN_HAND);
+			// o BATER (107) aos clientes: a V3 anima o bater e o arranhar (o contrato do EventosDaCriatura; o swing do jogo não aparece no
+			// nosso modelo, que não lê o attackTime)
+			this.c.emitir(EventosDaCriatura.BATER);
 			if (tipo == TempoDeRoer.Tipo.PORTA) {
 				SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			} else {
@@ -371,7 +378,7 @@ public class RoerOAbrigo extends Goal {
 		this.progresso++;
 		if (--this.proximaBatida <= 0) {
 			this.proximaBatida = 20 + this.c.getRandom().nextInt(11);
-			this.c.swing(InteractionHand.MAIN_HAND);
+			this.c.emitir(EventosDaCriatura.BATER);
 			SonsDoAbrigo.tocador().bater(level, cel, s, this.c);
 			this.estado.batidas++;
 		}
@@ -446,7 +453,8 @@ public class RoerOAbrigo extends Goal {
 		}
 		this.progresso++;
 		if (this.progresso == 1 || this.progresso % 20 == 0) {
-			this.c.swing(InteractionHand.MAIN_HAND);
+			// o ROER (106) aos clientes, no compasso do estalo: a V3 anima o roer, a V6 toca o som pelo SonsDoAbrigo (o evento não toca nada)
+			this.c.emitir(EventosDaCriatura.ROER);
 			if (tipo == TempoDeRoer.Tipo.VIDRO) {
 				SonsDoAbrigo.tocador().arranhar(level, cel, s, this.c);
 			} else {

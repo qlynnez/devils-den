@@ -631,8 +631,8 @@ public class CriaturaDoVirus extends Monster {
 	/** O golpe dela usa o tipo de dano nosso (a mensagem de morte própria); o resto é o do {@code Mob.doHurtTarget}. */
 	@Override
 	public boolean doHurtTarget(Entity alvo) {
-		// o teto do golpe da caçada de ensino da N1 (a V5: 2 a 3; sem teto fora dela)
-		float dano = ContextoDaNoite.golpe(this, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+		// o golpe da caçada de ensino da N1 (a V5: o dano de 2 a 3, de 2 a 3 golpes e a trava da vida, a AA-1a, o A-10; fora dela, o de sempre)
+		float dano = ContextoDaNoite.golpe(this, alvo, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
 		float recuo = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
 		DamageSource fonte = this.damageSources().source(DanoDaCriatura.CHAVE, this);
 		Player jogador = alvo instanceof Player p ? p : null;

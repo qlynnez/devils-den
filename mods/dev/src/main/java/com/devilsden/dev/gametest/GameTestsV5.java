@@ -10,6 +10,7 @@ import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
@@ -827,6 +828,45 @@ public class GameTestsV5 implements FabricGameTest {
 			sair(ajudante, j);
 			relogio(level, relogioAntes);
 			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A-10 (a AA-1a, 22/11/2026): a caçada de ensino com o jogador PARADO e ferido (5 de vida) bate de 2 a 3 vezes e vai embora: no último
+	 * golpe ela se enterra, o golpe a mais não sai, e nenhum golpe tira o último ponto de vida (a trava). Antes, o "2 a 3" era só o teto do
+	 * dano: no mundo, ela bateu 8 vezes em 9 s e o matou.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 300)
+	public void oEnsinoComOJogadorParadoBateDe2A3EVaiEmbora(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		j.setHealth(5.0F);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		ContextoDaNoite.Contexto x = TesteDoDiretor.comoEnsino(c, 3.0F, 3);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 300, c, j);
+		float[] vida = { j.getHealth() };
+		int[] feridas = { 0 };
+		boolean[] ligada = { false };
+		a.runAfterDelay(61, () -> {
+			c.setNoAi(false);
+			GameTestsV4Abrigo.cacar(c, j);
+			ligada[0] = true;
+		});
+		a.onEachTick(() -> {
+			if (ligada[0] && j.getHealth() < vida[0]) {
+				feridas[0]++;
+			}
+			vida[0] = j.getHealth();
+		});
+		a.runAfterDelay(61 + 220, () -> {
+			a.assertTrue(x.golpesDados >= 2, "ela não chegou a bater: " + x.golpesDados + " golpes (a fase " + c.fase() + ")");
+			a.assertTrue(x.golpesDados <= 3 && feridas[0] <= 3, "ela bateu demais: " + x.golpesDados + " golpes, " + feridas[0] + " feridas");
+			a.assertTrue(!j.isDeadOrDying() && j.getHealth() >= 1.0F, "o golpe do ensino tirou o último ponto: a vida " + j.getHealth());
+			a.assertTrue(c.isRemoved() || c.fase() == Fase.ENTERRANDO, "ela não foi embora depois do último golpe: a fase " + c.fase());
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
 		});
 	}
 }

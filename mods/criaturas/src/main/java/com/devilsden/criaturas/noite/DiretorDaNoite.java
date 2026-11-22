@@ -774,6 +774,8 @@ public final class DiretorDaNoite {
 		if (papel == Papel.ENSINO && golpe > 0) {
 			// o golpe do ensino (2 a 3) no lugar do da semente (o modificador da V4 sobre a base 4): sem os modificadores, a base é o golpe
 			x.golpeMaximo = golpe;
+			// e os golpes: de 2 a 3 pela semente da noite (o ensino forçado fora da N1, o mínimo); no último ela se enterra (a AA-1a, o A-10)
+			x.golpesMaximos = mente != null && mente.plano.ensinoGolpes() > 0 ? mente.plano.ensinoGolpes() : ENSINO_GOLPES_MIN;
 			AttributeInstance dano = c.getAttribute(Attributes.ATTACK_DAMAGE);
 			if (dano != null) {
 				dano.removeModifiers();
