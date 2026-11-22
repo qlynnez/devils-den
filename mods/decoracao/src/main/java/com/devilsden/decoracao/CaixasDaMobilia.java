@@ -46,15 +46,20 @@ public final class CaixasDaMobilia {
 	static final int DELA = 13;
 
 	/**
-	 * As FILEIRAS QUE EMENDAM (de propósito: a vizinha do mesmo móvel encosta e passa um pouco, a barra corre o bloco inteiro): o par do
-	 * mesmo móvel, lado a lado, fica fora da regra. O assento de embarque (0,2 px de cada lado), a longarina, o check-in, a porta-pallet
-	 * (o dominó das tombadas: "as tombadas se apertam 1,2 px"), a grade da cela e a porta dela, o organizador de fila (a fita até o
-	 * próximo), as esteiras, o corrimão, a faixa-guia, o trilho de ganchos e o pneu pintado do parquinho (a fileira meio enterrada).
+	 * As FILEIRAS QUE EMENDAM (de propósito: a vizinha do mesmo móvel encosta e passa um pouco, a barra ou o tampo correm o bloco inteiro): o
+	 * par do MESMO móvel fica fora da regra. Os emendados que o código declara: o assento de embarque (0,2 px de cada lado), a longarina, o
+	 * check-in e a esteira dele, o console de radar (o tampo), o balcão refrigerado (os módulos), o espelho falso e o quadro da investigação
+	 * (de 1 a 3), a esteira de roletes, a passarela rolante, a mesa do refeitório (as fileiras coladas), o organizador de fila (a fita até o
+	 * próximo), a grade da cela e a porta dela, o corrimão, a faixa-guia, o trilho de ganchos, o cordão das bandeirinhas e o pneu pintado do
+	 * parquinho (a fileira meio enterrada); os DOMINÓS (as tombadas apoiadas na seguinte): a porta-pallet da 3I ("as tombadas se apertam 1,2
+	 * px") e, proposta da B4, a gôndola do mercado saqueado (as três tombadas da 1D, 0,2 px); e, proposta da B4, as cédulas espalhadas (a
+	 * camada que continua na célula vizinha, 0,1 px: o banco).
 	 */
 	static final Set<Mobilia> EMENDAM = EnumSet.of(Mobilia.ASSENTO_DE_EMBARQUE, Mobilia.CADEIRA_EM_LONGARINA, Mobilia.BALCAO_DE_CHECK_IN,
-			Mobilia.PRATELEIRA_PORTA_PALLET, Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA, Mobilia.ORGANIZADOR_DE_FILA, Mobilia.ESTEIRA_DE_BAGAGEM,
-			Mobilia.ESTEIRA_DE_ROLETES, Mobilia.ESTEIRA_ROLANTE_PLANA, Mobilia.CORRIMAO_DE_PAREDE, Mobilia.FAIXA_GUIA_NO_PISO,
-			Mobilia.TRILHO_DE_GANCHOS, Mobilia.PNEU_PINTADO, Mobilia.MESA_DE_REFEITORIO, Mobilia.BANDEIRINHAS);
+			Mobilia.ESTEIRA_DE_BAGAGEM, Mobilia.CONSOLE_DE_RADAR, Mobilia.BALCAO_REFRIGERADO, Mobilia.ESPELHO_FALSO, Mobilia.QUADRO_DE_INVESTIGACAO,
+			Mobilia.ESTEIRA_DE_ROLETES, Mobilia.ESTEIRA_ROLANTE_PLANA, Mobilia.MESA_DE_REFEITORIO, Mobilia.ORGANIZADOR_DE_FILA, Mobilia.GRADE_DE_CELA,
+			Mobilia.PORTA_DE_CELA, Mobilia.CORRIMAO_DE_PAREDE, Mobilia.FAIXA_GUIA_NO_PISO, Mobilia.TRILHO_DE_GANCHOS, Mobilia.BANDEIRINHAS,
+			Mobilia.PNEU_PINTADO, Mobilia.PRATELEIRA_PORTA_PALLET, Mobilia.GONDOLA, Mobilia.CEDULAS_ESPALHADAS);
 	/** Os que ficam fora da regra inteira: a cortina de trilho de 3 blocos (o pano desce pela célula do chão, que fica livre de propósito). */
 	static final Set<Mobilia> FORA_DA_REGRA = EnumSet.of(Mobilia.CORTINA_DE_TRILHO);
 
@@ -87,17 +92,35 @@ public final class CaixasDaMobilia {
 		final Caixa[] caixas;
 		final int mascara;
 		final double volume;
+		/** A mais baixa e a mais alta das caixas (px, no bloco dele). */
+		final double base;
+		final double topo;
 
 		private Geometria(Caixa[] caixas) {
 			this.caixas = caixas;
 			int m = 0;
 			double vol = 0;
+			double b = Double.MAX_VALUE;
+			double t = -Double.MAX_VALUE;
 			for (Caixa c : caixas) {
 				m |= c.mascara;
 				vol += 8 * c.meias[0] * c.meias[1] * c.meias[2];
+				b = Math.min(b, c.min[1]);
+				t = Math.max(t, c.max[1]);
 			}
 			this.mascara = m;
 			this.volume = vol;
+			this.base = b;
+			this.topo = t;
+		}
+
+		/**
+		 * A CAMADA do chão (proposta da B4): o desenho inteiro rente ao piso, até 1 px de altura (a papelada, as folhas, as cédulas soltas, o
+		 * lixo espalhado, os cacos, o forro caído deitado). A camada que passa por baixo da beira de outro móvel é o papel debaixo dele, não um
+		 * objeto dentro do outro: fica fora da regra.
+		 */
+		public boolean camada() {
+			return this.base >= -TOLERANCIA && this.topo <= 1 + TOLERANCIA;
 		}
 
 		/** O modelo passa da célula dele (entra em alguma das 26 vizinhas mais que a tolerância)? */
@@ -413,6 +436,8 @@ public final class CaixasDaMobilia {
 		Mobilia.Estado estado;
 		/** Saiu na briga (o passe final). */
 		boolean fora;
+		/** É o móvel das receitas de sempre (o que define o cômodo: no empate de dois do chão, ele fica). */
+		boolean daReceita;
 
 		public Peca(Mobilia mobilia, Mobilia.Estado estado, int variante, boolean pes, int rumo, int x, int y, int z) {
 			this.mobilia = mobilia;
@@ -455,10 +480,29 @@ public final class CaixasDaMobilia {
 		return pes.x == cab.x + Comodos.DX[cab.rumo] && pes.z == cab.z + Comodos.DZ[cab.rumo];
 	}
 
-	/** O par é de PROPÓSITO (fora da regra): as metades do duplo, as fileiras que emendam do mesmo móvel, a cortina de trilho. */
+	/**
+	 * A peça vai NO ALTO, fora do chão da célula: o de parede (no bloco de cima do piso; o caído no chão pela variante, não), o pendurado no
+	 * teto (o tombado dele está no chão), o cordão das bandeirinhas no ar e o quadro (no bloco de cima).
+	 */
+	public static boolean noAlto(Peca p) {
+		Mobilia m = p.mobilia;
+		return m.naParede() && !m.noChaoNaVariante(p.variante) || m.noTeto() && p.estado != Mobilia.Estado.TOMBADO
+				|| m == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(p.variante) || m.noBlocoDeCima();
+	}
+
+	/** A peça é uma CAMADA do chão (Geometria.camada; o de parede, o pendurado e o do ar nunca)? */
+	static boolean camada(Peca p) {
+		Geometria g = p.geometria();
+		return g != null && !noAlto(p) && g.camada();
+	}
+
+	/**
+	 * O par é de PROPÓSITO (fora da regra): as metades do duplo, as fileiras que emendam do mesmo móvel, a cortina de trilho e, proposta da
+	 * B4, a camada do chão (o papel debaixo da beira do móvel).
+	 */
 	static boolean deProposito(Peca a, Peca b) {
 		return FORA_DA_REGRA.contains(a.mobilia) || FORA_DA_REGRA.contains(b.mobilia) || mesmoDuplo(a, b)
-				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia);
+				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia) || camada(a) || camada(b);
 	}
 
 	/** Quanto as duas peças entram uma na outra (px), já com as exceções (o de propósito: 0). */

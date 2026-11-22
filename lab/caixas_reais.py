@@ -241,7 +241,8 @@ def main():
     passam = sum(1 for g in t["geometrias"] if any(e[0] & ~(1 << 13) for e in g))
     if "--confere" in sys.argv:
         velho = open(SAIDA, encoding="utf-8").read() if os.path.exists(SAIDA) else ""
-        if velho != novo:
+        # o git do Windows devolve o arquivo com o CRLF: o fim de linha não conta
+        if velho.replace("\r\n", "\n") != novo:
             print("A TABELA ESTÁ VELHA: rode python lab/caixas_reais.py")
             sys.exit(1)
         print("a tabela está em dia")
