@@ -125,6 +125,18 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		long tPlano = -1;
 		/** O 1º tique dela no chão (-1: nenhum ainda). */
 		long tChao = -1;
+		/**
+		 * O estado dela no fim do tique ANTERIOR (no chão, na parede, presa, a altura): o que a olhada deste tique viu. O roer olha no passo da
+		 * IA, antes do movimento do tique (o {@code LivingEntity.aiStep}: o {@code serverAiStep} antes do {@code travel}), e a marca ESCALANDO
+		 * se põe depois dele (o {@code CriaturaDoVirus.tick}); o teste lê depois do tique inteiro. Antes, a olhada se classificava pelo estado
+		 * depois do movimento: a do t9 da rodada de 22/11/2026 07:05 planejou com ela presa (o jogo a viu presa: senão diria "a caçada
+		 * alcança"), e o teste a leu "no ar" (y 1,57), já solta pelo movimento do mesmo tique (a 8ª onda).
+		 */
+		private boolean antesNoChao;
+		private boolean antesNaParede;
+		private boolean antesPresa;
+		private double antesY;
+		private boolean temAntes;
 
 		Olhadas(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
 			this.a = a;
@@ -139,20 +151,34 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			return !this.c.onGround() && this.c.verticalCollision && this.c.genoma().escalador() && Marcas.tem(this.c.marcas(), Marcas.ESCALANDO);
 		}
 
-		/** Um tique do teste: o 1º chão, e a olhada nova, se houve (true: houve). */
+		/**
+		 * Um tique do teste (chamado em todo tique): o 1º chão, e a olhada nova, se houve (true: houve), com o estado que ela viu (o fim do
+		 * tique anterior; no 1º tique, o de agora).
+		 */
 		boolean ver() {
 			long t = this.a.getLevel().getGameTime() - this.t0;
-			if (this.tChao < 0 && this.c.onGround()) {
+			boolean chaoAgora = this.c.onGround();
+			if (this.tChao < 0 && chaoAgora) {
 				this.tChao = t;
 			}
+			boolean paredeAgora = !chaoAgora && this.c.onClimbable();
+			boolean presaAgora = this.presa();
+			double yAgora = this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY();
+			boolean noChao = this.temAntes ? this.antesNoChao : chaoAgora;
+			boolean parede = this.temAntes ? this.antesNaParede : paredeAgora;
+			boolean presa = this.temAntes ? this.antesPresa : presaAgora;
+			double y = this.temAntes ? this.antesY : yAgora;
+			this.antesNoChao = chaoAgora;
+			this.antesNaParede = paredeAgora;
+			this.antesPresa = presaAgora;
+			this.antesY = yAgora;
+			this.temAntes = true;
 			String m = this.e.motivo();
 			if (m == this.ultimo) {
 				return false;
 			}
 			this.ultimo = m;
 			this.quantas++;
-			boolean parede = !this.c.onGround() && this.c.onClimbable();
-			boolean presa = this.presa();
 			if (parede) {
 				this.naParede++;
 			}
@@ -174,8 +200,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			}
 			if (this.linhas.size() < 12 || primeiroPlano) {
 				this.linhas.add(String.format(Locale.ROOT, "t%d %s (%s, y %.2f)", t, m.isEmpty() ? "o PLANO" : m,
-						this.c.onGround() ? "no chão" : presa ? "presa" : parede ? "na parede" : "no ar",
-						this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY()));
+						noChao ? "no chão" : presa ? "presa" : parede ? "na parede" : "no ar", y));
 			}
 			return true;
 		}
@@ -267,6 +292,20 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		BlockPos f = a.absolutePos(new BlockPos(x, y, z));
 		Fogueiras.definirLenha(a.getLevel(), f, 5000);
 		return f;
+	}
+
+	/**
+	 * Ela DENTRO do cômodo de 3 × 3 do {@code GameTestsV4Abrigo.comodo(a, 4, 4, ...)} (as paredes em x e z 2 e 6): o meio dela no vão (x e z
+	 * entre 3 e 6, além da face de dentro da parede sul) e no chão dele. Antes, só o z além da face de dentro (6): a saída de emergência que a
+	 * levava para o norte do cômodo, por fora, contava como dentro (a cabine da rodada de 22/11/2026 07:06: "dentro no tique 158", a largura
+	 * 0,89 no vão de 0,625, antes do conserto; a 8ª onda).
+	 */
+	static boolean dentroDoComodo(GameTestHelper a, CriaturaDoVirus c) {
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		double x = c.getX() - o.getX();
+		double y = c.getY() - o.getY();
+		double z = c.getZ() - o.getZ();
+		return x > 3.0 && x < 6.0 && z > 3.0 && z < 6.0 && y > -0.5 && y < 1.5;
 	}
 
 	/** O lugar dela, relativo ao teste. */
@@ -663,7 +702,6 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.aoFim(a, tempo, c, j);
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
-		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
 		String qual = vaoSemPorta ? "o vão sem porta" : (alcapao ? "o alçapão" : "a porta") + (forcada ? " forçado(a)" : " deixado(a) aberto(a)");
 		long[] abriu = {forcada && !vaoSemPorta ? -1 : 0};
 		long[] dentro = {-1};
@@ -678,7 +716,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 				abriu[0] = t;
 			}
 			BlockPos r = onde(a, c);
-			if (dentro[0] < 0 && c.getZ() < faceDeDentro && r.getX() >= 3 && r.getX() <= 5) {
+			if (dentro[0] < 0 && dentroDoComodo(a, c)) {
 				dentro[0] = t;
 			}
 			if (abriu[0] >= 0 && dentro[0] < 0 && t - abriu[0] > DENTRO_EM) {
@@ -919,13 +957,12 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.aoFim(a, 280, c, j);
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
-		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
 		boolean[] acabou = new boolean[1];
 		a.onEachTick(() -> {
 			if (acabou[0]) {
 				return;
 			}
-			if (c.getZ() < faceDeDentro) {
+			if (dentroDoComodo(a, c)) {
 				acabou[0] = true;
 				String m = "na N1, ela ATRAVESSOU o alçapão de través aberto (a folha de pé no meio do vão): ela em " + onde(a, c).toShortString()
 						+ ", batidas " + e.batidas + "; " + e.motivo();
@@ -959,11 +996,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		BlockPos baixo = a.absolutePos(new BlockPos(4, 0, 6));
-		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
 		long[] dentro = {-1};
 		boolean[] acabou = new boolean[1];
 		a.onEachTick(() -> {
-			if (acabou[0] || dentro[0] >= 0 || c.getZ() >= faceDeDentro) {
+			if (acabou[0] || dentro[0] >= 0 || !dentroDoComodo(a, c)) {
 				return;
 			}
 			if (e.portas == 0) {
@@ -1037,10 +1073,9 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.aoFim(a, 300, c, j);
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
-		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
 		long[] dentro = {-1};
 		a.onEachTick(() -> {
-			if (dentro[0] < 0 && c.getZ() < faceDeDentro) {
+			if (dentro[0] < 0 && dentroDoComodo(a, c)) {
 				dentro[0] = a.getTick();
 			}
 		});
