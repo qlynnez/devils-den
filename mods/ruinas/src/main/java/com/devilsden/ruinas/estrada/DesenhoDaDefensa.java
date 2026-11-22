@@ -69,20 +69,32 @@ public final class DesenhoDaDefensa {
 		return new double[][] {{3 - fora, 5 - baixo}, {5 - fora, 5 - baixo}, {5 - fora, 10 - baixo}, {3 - fora, 10 - baixo}};
 	}
 
+	/** Os cantos (n, y) da lâmina enterrada da PONTA, y acima do pé do bloco (de −2 a 3 px). */
+	private static final double[][] NO_CHAO = {{3, -2}, {5, -2}, {5, 3}, {3, 3}};
+
 	/** A seção de uma ponta da lâmina de pé: a do fim (o nível, o amassado) ou a da PONTA (descida ao chão do bloco: de −2 a 3 px). */
 	private static Secao secaoDaPonta(double x, double nivel, double z, double nx, double nz, double fora, double baixo, int fim) {
 		if (fim == FichaDaDefensa.PONTA) {
-			return secao(x, 0, z, nx, nz, new double[][] {{3, -2}, {5, -2}, {5, 3}, {3, 3}});
+			return secao(x, 0, z, nx, nz, NO_CHAO);
 		}
 		return secao(x, nivel, z, nx, nz, dePe(fora, baixo));
+	}
+
+	/** O meio de duas seções (cada canto). */
+	private static Secao meio(Secao a, Secao b) {
+		return new Secao(lerp(a.ab(), b.ab(), 0.5), lerp(a.fb(), b.fb(), 0.5), lerp(a.ft(), b.ft(), 0.5), lerp(a.at(), b.at(), 0.5));
 	}
 
 	/** As 3 seções da lâmina (a entrada, o meio, a saída) da forma, ou null (o só o poste). */
 	public static Secao[] secoes(FichaDaDefensa f, int forma) {
 		double[] nm = normalDoMeio(f);
 		if (dePe(forma)) {
-			return new Secao[] {secaoDaPonta(f.ax(), f.ay(), f.az(), f.nax(), f.naz(), f.foraA(), f.baixoA(), f.fimA()),
-					secao(f.mx(), f.my(), f.mz(), nm[0], nm[1], dePe(f.foraM(), f.baixoM())),
+			Secao m = secao(f.mx(), f.my(), f.mz(), nm[0], nm[1], dePe(f.foraM(), f.baixoM()));
+			// a ponta de um lado só desce o pedaço inteiro: o meio a meia altura (a de dois lados, o pedaço sozinho, desce dos dois)
+			if (f.fimA() == FichaDaDefensa.PONTA ^ f.fimB() == FichaDaDefensa.PONTA) {
+				m = meio(m, secao(f.mx(), 0, f.mz(), nm[0], nm[1], NO_CHAO));
+			}
+			return new Secao[] {secaoDaPonta(f.ax(), f.ay(), f.az(), f.nax(), f.naz(), f.foraA(), f.baixoA(), f.fimA()), m,
 					secaoDaPonta(f.bx(), f.by(), f.bz(), f.nbx(), f.nbz(), f.foraB(), f.baixoB(), f.fimB())};
 		}
 		double[][] ny;
@@ -171,7 +183,8 @@ public final class DesenhoDaDefensa {
 		if (forma == BlocosDaRua3R.PENDURADA) {
 			topo = 4 * PX;
 		} else if (dePe(forma)) {
-			topo = f.my() + (11 - f.baixoM()) * PX;
+			// 1 px acima da lâmina no meio (na ponta, a lâmina já desce ali)
+			topo = Math.max(secoes(f, forma)[1].ft()[1], secoes(f, forma)[1].at()[1]) + PX;
 		} else {
 			topo = f.my() + 11 * PX;
 		}
