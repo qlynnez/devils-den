@@ -1,0 +1,118 @@
+# A frente B5 dos ajustes da Alpha (22/11/2026): o porta-malas que levita (o pedido em docs/design/estudos/alpha-jogavel/ajustes-22-11/
+# pedidos/B5.md). A vitrine do pacote 1 do /dd loot veiculos (o hatch é o 1º, em x 0) e três fichas trocadas pelo /data merge: o 2º (o
+# sedã, x 8) vira o hatch SEM VIDRO, o 3º (a picape, x 16) o hatch do TETO CORTADO e o 4º (a van, x 24) o hatch com o vidro, que fica
+# FECHADO; todos no vermelho da garagem desabada (0x8C2A24), para a moldura aparecer no chão de pedra. O provar abre cada um por trás e
+# pela frente, como o clique (o sinal: a porta aberta 2). As fotos: a tampa aberta da altura do olho, de 3/4, de lado e de cima. O mesmo
+# roteiro tira o ANTES (o main) e o DEPOIS (o ramo ajuste-b5). Um mundo novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003.
+mundo teste_ajuste_b5 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+distancia 8
+comando tp @s 12 206 -14 0 30
+sincronizar 2000
+esperar 100
+comando dd loot veiculos vitrine 0 200 0
+sincronizar 6000
+esperar 100
+comando data merge block 0 200 0 {cor:9185828}
+comando data merge block 8 200 0 {tipo:"hatch",vidro:2b,cor:9185828}
+comando data merge block 16 200 0 {tipo:"hatch_sem_teto",vidro:2b,cor:9185828}
+comando data merge block 24 200 0 {tipo:"hatch",vidro:0b,cor:9185828}
+sincronizar 200
+esperar 20
+# o provar: cada um por trás e pela frente, o mesmo caminho do clique (a tampa do hatch e a do sem teto passam à porta aberta 2)
+comando dd loot veiculos provar 0 200 0 b5_vitrine
+sincronizar 3000
+esperar 40
+# o 4º fica fechado (a moldura com a tampa no lugar)
+comando data merge block 24 200 0 {porta_aberta:-1b}
+sincronizar 200
+esperar 40
+# 1. o hatch com o vidro inteiro (x 0), a tampa aberta: da altura do olho, de 3/4, de lado e de cima
+comando dd loot veiculos ver 0 200 0 tras 4
+sincronizar 100
+esperar 60
+foto b5_vidro_olho
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^2.5 ^0.6 ^0.5
+comando tp @s ~ ~ ~ ~32 14
+sincronizar 100
+esperar 40
+foto b5_vidro_tres_quartos
+comando dd loot veiculos ver 0 200 0 tras 4
+sincronizar 100
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^4 ^ ^3.6
+comando tp @s ~ ~ ~ ~90 6
+sincronizar 100
+esperar 40
+foto b5_vidro_lado
+comando dd loot veiculos ver 0 200 0 tras 3
+sincronizar 100
+comando tp @s ~ ~2.6 ~ ~ 38
+sincronizar 100
+esperar 40
+foto b5_vidro_cima
+# 2. o hatch sem vidro (x 8), a cena do print do dono: os mesmos quatro
+comando dd loot veiculos ver 8 200 0 tras 4
+sincronizar 100
+esperar 60
+foto b5_sem_vidro_olho
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^2.5 ^0.6 ^0.5
+comando tp @s ~ ~ ~ ~32 14
+sincronizar 100
+esperar 40
+foto b5_sem_vidro_tres_quartos
+comando dd loot veiculos ver 8 200 0 tras 4
+sincronizar 100
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^4 ^ ^3.6
+comando tp @s ~ ~ ~ ~90 6
+sincronizar 100
+esperar 40
+foto b5_sem_vidro_lado
+comando dd loot veiculos ver 8 200 0 tras 3
+sincronizar 100
+comando tp @s ~ ~2.6 ~ ~ 38
+sincronizar 100
+esperar 40
+foto b5_sem_vidro_cima
+# 3. o hatch do teto cortado (x 16), aberto pelo provar: da altura do olho, de 3/4 e de lado
+comando dd loot veiculos ver 16 200 0 tras 4
+sincronizar 100
+esperar 60
+foto b5_sem_teto_olho
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^2.5 ^0.6 ^0.5
+comando tp @s ~ ~ ~ ~32 14
+sincronizar 100
+esperar 40
+foto b5_sem_teto_tres_quartos
+comando dd loot veiculos ver 16 200 0 tras 4
+sincronizar 100
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^4 ^ ^3.6
+comando tp @s ~ ~ ~ ~90 6
+sincronizar 100
+esperar 40
+foto b5_sem_teto_lado
+# 4. o hatch com o vidro, fechado (x 24): a moldura no lugar, de perto e de 3/4
+comando dd loot veiculos ver 24 200 0 tras 3
+sincronizar 100
+esperar 60
+foto b5_fechado_olho
+comando tp @s ~ ~ ~ ~ 0
+comando tp @s ^2.5 ^0.8 ^0.5
+comando tp @s ~ ~ ~ ~36 18
+sincronizar 100
+esperar 40
+foto b5_fechado_tres_quartos
+# 5. a fila inteira de cima, de longe (o contexto)
+comando tp @s 12 205 -9 0 40
+sincronizar 100
+esperar 60
+foto b5_fila
+sair
