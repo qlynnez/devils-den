@@ -272,9 +272,13 @@ public class GameTestsV4Corrida implements FabricGameTest {
 
 	/**
 	 * A 1ª semente de {@code base} em diante com a largura a ±0,012 da pedida, sem o gene de escalar (a porta, não a parede) e que não
-	 * ESPREITA (o {@code JeitoDaCaca.QUE_ESPREITA} ronda de longe e não vem até ele: a 4a5e, a 0,81 de antes, deu a volta pelo norte e saiu da
-	 * arena nas rodadas no cliente de 22/11/2026, 04:32 a 07:31, sem chegar à porta; a 8ª onda). As outras larguras ficam com a semente de
-	 * antes (a 0,63 corre, a 0,70 é paciente, a 0,89 é silenciosa); a 0,80 passa da 4a5e à 4a9a (corre, 0,79).
+	 * ESPREITA. O {@code JeitoDaCaca.QUE_ESPREITA}, no código, só age quando ela o percebe e é vista por ele a mais de 6 blocos, sem a
+	 * presença estourada: recua, flanqueia e volta pelas costas ({@code MetaDaInvestida}, o RECUAR e o FLANQUEAR). O filtro é escolha do
+	 * teste para a porta DEIXADA aberta e o vão, em que ele a vê pelo vão (olha para o sul, para a porta) e o recuo muda o tempo do teste. Não
+	 * explica a queda da porta FORÇADA de 0,80: com a porta fechada, ele não a vê e o ramo não roda; ela caiu também com a 4a9a, que corre
+	 * (22/11/2026, 08:34), e no commit só com os testes, sem causa achada (a 9ª onda: o teste sozinho no roteiro alpha-aa-v4p2i). As voltas
+	 * pelo norte de 04:32 e 05:35 vinham da geometria (o caminho por fora também chegava; o {@link #aPortaAbertaDeixaPassar}). Só a 0,80 mudou
+	 * de semente (a 4a5e, que espreita, passou à 4a9a, que corre, 0,79); a 0,63 (corre), a 0,70 (paciente) e a 0,89 (silenciosa) ficam.
 	 */
 	static long sementeDeLargura(long base, double largura) {
 		for (long s = base; ; s++) {

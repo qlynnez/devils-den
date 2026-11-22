@@ -30,8 +30,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * O OLHAR dela segue a forma do jogo ({@link #getVisualShape}: o do jogo chama o {@code getCollisionShape}, e a folha sumia também da
  * linha de visão; a 8ª onda, o item 3: a veneziana de alçapão no vidro não escondia o jogador). A forma do bloco, o desenho, o caminho, o
  * jogador e os outros bichos ficam como no jogo. A porta GERADA das Ruínas é AR (o {@code Arquiteto.porta}); a porta aberta e o vão GERADOS
- * da cabine da polícia (a {@code PAREDE_DA_CABINE}, o vão de 0,625) deixam passar pela {@code PassagemAberta} do núcleo, que a peça das
- * Ruínas leva (a 8ª onda, o item 4), fora deste mixin.
+ * da cabine da polícia (a {@code PAREDE_DA_CABINE}, o vão de 0,625) deixam passar a criatura fora deste mixin (a 8ª onda, o item 4): a
+ * {@code PecaDaRua3} das Ruínas leva os estados de passagem (o {@code comPassagem}: a CABINE_PORTA_ABERTA e a CABINE_VAO) e devolve a
+ * colisão vazia ao corpo que implementa o contrato {@link com.devilsden.nucleo.AtravessaPassagemAberta} do núcleo (a
+ * {@link CriaturaDoVirus}).
  */
 @Mixin({DoorBlock.class, TrapDoorBlock.class})
 public abstract class PortaAbertaMixin extends Block {

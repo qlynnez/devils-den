@@ -8,8 +8,12 @@
 # Sem o test clearall (a 8ª onda, 22/11/2026, o item 10): ele varre ±R em x e z numa altura só, a da superfície na coluna do jogador,
 # um getBlockState por coluna que carrega ou gera o chunk (o de 600 levou ~5.800 chunks e travou o servidor ~145 s na rodada do a12e09d5,
 # 03:54); aqui ele não acha bloco de estrutura nenhum (o chão da arena põe ar no (0, 0, 0) relativo, onde o bloco fica), e o único efeito
-# é parar o teste em curso sem os ouvintes (sem a rede da V0 e sem o aoFim: a criatura e o jogador de teste ficariam no mundo). Os testes
-# terminam sozinhos, com as esperas acima do tempo de cada um, e ficam a 400 blocos um do outro.
+# é parar o teste em curso sem os ouvintes (sem a rede da V0 e sem o aoFim: a criatura e o jogador de teste ficariam no mundo).
+# O arranjo do runall (a conferência da 8ª onda, o verificador): um lote por vez, e o canto anda 12 blocos em x por lote (a estrutura vazia
+# de 8 + 5); a fileira não vira: os 31 lotes vão de ~1000 a ~1360 (a última arena até ~1376), a ~40 blocos do teste de 1400. O que os
+# separa é o tempo: o runall acaba em no máximo ~8.630 tiques (431 s), porque 16 testes acabam antes do timeout (pelo runAfterDelay ou pelo
+# DENTRO_EM): ~18 s antes do fim do esperar 9000 e ~34 s antes do teste de 1400. Só os testes sozinhos ficam a 400 blocos um do outro, com
+# as esperas acima do tempo de cada um. (A 9ª onda roda o alpha-aa-v4p2i, com 34 lotes e o esperar 12000.)
 # Os testes sozinhos nos lugares da 6ª onda (1400, 1800, 2200, 2600, com o jogador do cliente levado para trás dela no roer e na N1), onde
 # passaram nas rodadas de 22/11 00:55 a 01:34; nos de 1800 a 3000 (a rodada do eab3c0db, 04:11) o fogo e a brecha caíram, a criatura longe.
 distancia 8
