@@ -887,7 +887,7 @@ public class GameTestsV5 implements FabricGameTest {
 	 * A 7ª onda (22/11/2026): o golpe do ensino não empurra. A trava deixa 1,0 de vida, e o empurrão de 0,4 do jogo (o knockback de todo dano
 	 * com entidade) jogava o jogador da beira de uma queda, e a queda o matava. O golpe da caçadora comum empurra como no jogo (o controle).
 	 */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 120)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_empurra", timeoutTicks = 120)
 	public void oGolpeDoEnsinoNaoEmpurra(GameTestHelper a) {
 		GameTestsV4.limpar(a);
 		GameTestsV4Abrigo.arena(a);
@@ -915,11 +915,12 @@ public class GameTestsV5 implements FabricGameTest {
 	}
 
 	/**
-	 * A-11a (a 7ª onda, 22/11/2026): quem olha para perto (uma parede a 2 blocos) não vê lugar nenhum da encenação; o lugar atrás dele, na
-	 * linha livre, fica GUARDADO, e a busca do vulto espera (até 30 s) e dispara quando ele vira para lá, sempre à vista. Antes, o vulto
-	 * desistia em 3 s ("nenhum lugar serviu a tempo") e quem olhava para a encosta não ganhava nenhum.
+	 * A-11a (a 7ª onda; refeito na 8ª, 22/11/2026): quem olha para perto (uma parede a 2 blocos) não vê lugar nenhum da encenação; o lugar
+	 * atrás dele, na linha livre, fica GUARDADO, a busca do vulto espera (até 30 s), e quando ele vira para o lugar guardado (lido ANTES da
+	 * virada) o vulto sai EXATAMENTE ali, conferido 3 tiques depois (ainda saindo da terra: não cai por tempo). Os chunks vão até 72 blocos
+	 * na direção dele, para o céu atrás do lugar ser lido (a nota 3, que nenhum outro lugar desta cena passa).
 	 */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_guardada", timeoutTicks = 400)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_guardada", timeoutTicks = 300)
 	public void oVultoGuardadoDisparaQuandoEleVira(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
 		long relogioAntes = level.getDayTime();
@@ -929,10 +930,11 @@ public class GameTestsV5 implements FabricGameTest {
 		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
 		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
 		BlockPos pes = BlockPos.containing(base.getX() + 0.5 + dir.x * 30.0, base.getY(), base.getZ() + 0.5 + dir.z * 30.0);
-		int cx0 = Math.min(base.getX(), pes.getX()) - 8 >> 4;
-		int cx1 = Math.max(base.getX(), pes.getX()) + 8 >> 4;
-		int cz0 = Math.min(base.getZ(), pes.getZ()) - 8 >> 4;
-		int cz1 = Math.max(base.getZ(), pes.getZ()) + 8 >> 4;
+		BlockPos alem = BlockPos.containing(base.getX() + 0.5 + dir.x * 72.0, base.getY(), base.getZ() + 0.5 + dir.z * 72.0);
+		int cx0 = Math.min(base.getX(), alem.getX()) - 8 >> 4;
+		int cx1 = Math.max(base.getX(), alem.getX()) + 8 >> 4;
+		int cz0 = Math.min(base.getZ(), alem.getZ()) - 8 >> 4;
+		int cz1 = Math.max(base.getZ(), alem.getZ()) + 8 >> 4;
 		for (int cx = cx0; cx <= cx1; cx++) {
 			for (int cz = cz0; cz <= cz1; cz++) {
 				level.setChunkForced(cx, cz, true);
@@ -967,15 +969,25 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(TesteDoDiretor.lugarGuardado(level, j, pes) != null, "o lugar atrás dele, na linha livre, não serve para guardar");
 			ajudante.assertTrue(TesteDoDiretor.vultoGuardado(level, j, pes), "o vulto não guardou o lugar");
 		});
-		// 10 s olhando a parede: nada sai (sempre à vista), e a busca segue (antes, ela desistia em 3 s)
+		// 10 s olhando a parede: nada sai (sempre à vista), e a busca segue; o lugar guardado é lido ANTES da virada, e ele vira para lá
+		BlockPos[] guardado = { null };
+		boolean[] antes = { false, false };
 		ajudante.runAfterDelay(210, () -> {
-			ajudante.assertTrue(TesteDoDiretor.criaturasDe(level, j.getUUID()).isEmpty(), "o vulto saiu sem estar à vista");
-			ajudante.assertTrue(TesteDoDiretor.buscas(level, j.getUUID(), "VULTO") == 1, "a busca do vulto desistiu antes de ele virar");
-			virar(j, paraOLugar);
+			antes[0] = TesteDoDiretor.criaturasDe(level, j.getUUID()).isEmpty();
+			antes[1] = TesteDoDiretor.buscas(level, j.getUUID(), "VULTO") == 1;
+			guardado[0] = TesteDoDiretor.guardadoDoVulto(level, j.getUUID());
+			if (guardado[0] != null) {
+				Vec3 d = Vec3.atBottomCenterOf(guardado[0]).subtract(j.position());
+				virar(j, (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F);
+			}
 		});
-		ajudante.runAfterDelay(350, () -> {
+		// 3 tiques depois da virada: o vulto ainda sai da terra (49 tiques), no lugar guardado
+		ajudante.runAfterDelay(213, () -> {
 			List<CriaturaDoVirus> l = TesteDoDiretor.criaturasDe(level, j.getUUID());
-			ajudante.assertTrue(!l.isEmpty(), "ele virou para o lugar guardado e o vulto não saiu");
+			boolean noGuardado = guardado[0] != null && l.size() == 1 && l.get(0).blockPosition().distManhattan(guardado[0]) <= 1;
+			String onde = l.isEmpty() ? "nenhum lugar" : l.get(0).blockPosition().toShortString();
+			String qual = guardado[0] == null ? "nenhum" : guardado[0].toShortString();
+			// a limpeza antes das conferências: a falha não deixa a noite nem os chunks forçados para os lotes seguintes
 			l.forEach(CriaturaDoVirus::discard);
 			for (int cx = cx0; cx <= cx1; cx++) {
 				for (int cz = cz0; cz <= cz1; cz++) {
@@ -984,7 +996,38 @@ public class GameTestsV5 implements FabricGameTest {
 			}
 			sair(ajudante, j);
 			relogio(level, relogioAntes);
+			ajudante.assertTrue(antes[0], "o vulto saiu sem estar à vista");
+			ajudante.assertTrue(antes[1], "a busca do vulto desistiu antes de ele virar");
+			ajudante.assertTrue(guardado[0] != null, "a busca do vulto não tinha lugar guardado na hora da virada");
+			ajudante.assertTrue(noGuardado, "o vulto não saiu no lugar guardado " + qual + ": " + l.size() + " criaturas, em " + onde);
 			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A 8ª onda (22/11/2026): o golpe do ensino na janela de invulnerabilidade aberta por OUTRA fonte (a queda, o fogo: aqui 1,0 de dano
+	 * comum) sai com 0: não fere e não conta. Antes, o jogo feria o que passava do dano da janela (3 - 1 = 2) e o golpe não contava.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_janela", timeoutTicks = 120)
+	public void oGolpeNaJanelaDeOutraFonteNaoFere(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		c.setNoAi(true);
+		ContextoDaNoite.Contexto x = TesteDoDiretor.comoEnsino(c, 3.0F, 2);
+		GameTestsV4Abrigo.aoFim(a, 120, c, j);
+		// o jogador recém-posto não se fere nos primeiros 60 tiques (o spawnInvulnerableTime)
+		a.runAfterDelay(70, () -> {
+			float vida = j.getHealth();
+			j.hurt(a.getLevel().damageSources().generic(), 1.0F);
+			c.doHurtTarget(j);
+			float depois = j.getHealth();
+			int golpes = x.golpesDados;
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.assertTrue(Math.abs(vida - 1.0F - depois) < 0.01F, "o golpe do ensino na janela de outra fonte feriu: " + vida + " -> " + depois);
+			a.assertTrue(golpes == 0, "o golpe do ensino na janela de outra fonte contou: " + golpes + " golpes");
+			a.succeed();
 		});
 	}
 

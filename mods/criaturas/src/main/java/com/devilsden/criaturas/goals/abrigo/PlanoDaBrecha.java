@@ -34,6 +34,22 @@ public final class PlanoDaBrecha {
 	public record Plano(BlockPos ondeFicar, List<BlockPos> celulas, boolean chega, BlockPos alvo) {
 	}
 
+	/**
+	 * A PROFUNDIDADE da busca da brecha: o dobro do teto de nós da navegação (o seguir × 16 × 2 = 1.536 nós; a 8ª onda da revisão, 22/11/2026,
+	 * o item 1). A caçada a leva para trás da parede mais perto dele, e dali o caminho até a porta posta dá a volta no prédio: a busca anda
+	 * por toda a elipse em volta dos dois (a soma das distâncias até o custo do desvio), ~1.000 nós no vão de 9 × 9 com a porta do outro lado.
+	 * Com o teto do jogo (768), ela acabava antes (a rodada no cliente de 22/11/2026 07:20: "767 visitados", o plano nulo também sem as
+	 * fogueiras), o sem plano armava o cavar, e ela cavava para dentro do prédio de porta posta. Só a busca da brecha (no máximo uma a cada
+	 * 20 tiques, mais a sem o calor); a navegação segue com o teto do jogo. Um prédio maior com a porta do outro lado ainda passa do teto
+	 * (o cavar cobre o caso). O mesmo dobro vale para o ANDADO: o {@code PathFinder} do jogo só põe na fila o nó com o caminho andado abaixo do
+	 * alcance da busca (o seguir, 48: {@code PathFinder.java:89-91}), e o andado de cada nó é o do ÚLTIMO pai que o olhou, não o do melhor (o
+	 * {@code walkedDistance} se reescreve antes do teste do custo): na busca que dá a volta no prédio, ele incha. Com ela atrás da parede do
+	 * fundo, a 3 dele, a porta (BREACH, aberta) nunca entrava na fila: o nó da frente dela saía da fila com o custo 24,4 e o andado inchado
+	 * acima de 47 (a sonda {@code aPortaPostaEAchadaDeCadaLado}, 22/11/2026 08:25: "(4, 0, 11) BREACH, fechado false, g 0.0"; dos outros 5
+	 * lados o plano saía). O alcance da busca da brecha é o seguir × a profundidade (96), e a região dela, esse alcance + 8.
+	 */
+	static final float PROFUNDIDADE = 2.0F;
+
 	private PlanoDaBrecha() {
 	}
 
@@ -53,13 +69,15 @@ public final class PlanoDaBrecha {
 		avaliador.definirAbertura((lv, pos, s) -> TempoDeRoer.segundosParaAbrir(lv, pos, s, RoerOAbrigo.doPilar(lv, pos, ponto)));
 		BlockPos onde = BlockPos.containing(ponto);
 		avaliador.fontes().atualizar(level, c.blockPosition(), onde);
+		// a fogueira perto de onde ele está, mesmo fora dos cubos (a 7ª onda, o item 4)
+		avaliador.fontes().incluirDestino(level, onde);
 		BlockPos alvoPos = chao(level, onde);
-		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
+		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE) * PROFUNDIDADE;
 		int k = (int) seguir + 8;
 		BlockPos de = c.blockPosition();
 		PathNavigationRegion regiao = new PathNavigationRegion(level, de.offset(-k, -k, -k), de.offset(k, k, k));
 		long t0 = System.nanoTime();
-		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
+		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, PROFUNDIDADE);
 		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
 		estado.motivo = caminho == null ? "o caminho da brecha nulo" : String.format(java.util.Locale.ROOT,
 				"o caminho da brecha sem passagem (%d nós, chega %b, o fim em %s, %d visitados)", caminho.getNodeCount(), caminho.canReach(),
@@ -89,6 +107,11 @@ public final class PlanoDaBrecha {
 	 */
 	@Nullable
 	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+		if (MetasDoAbrigo.presaNaParede(c)) {
+			// presa na parede (o beiral), a altura dela não é o "acima dele": o tampão a deixava pendurada a noite toda, sem cavar nem sair (a
+			// 7ª onda da revisão, 22/11/2026, o item 2); sem plano, o cavar arma
+			return null;
+		}
 		BlockPos t = BlockPos.containing(ponto);
 		double dx = c.getX() - ponto.x;
 		double dz = c.getZ() - ponto.z;
@@ -112,8 +135,10 @@ public final class PlanoDaBrecha {
 
 	/**
 	 * As células do corpo dela no nó que ela pode abrir, de baixo para cima: o corpo ocupa {@code largura} × {@code largura} colunas a partir do
-	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}); a criatura larga (o genoma da V2: a largura até 1,26) abre a
-	 * brecha de 2 de largura.
+	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}), com a {@code largura} contada pela caixa
+	 * ({@code Mth.floor(getBbWidth() + 1)}). A caixa fica sempre abaixo de 1 bloco (o teto {@code Genoma.LARGURA_MAXIMA}: 0,89 desde
+	 * 22/11/2026, 0,99 desde 20/11/2026), e TODA criatura abre a brecha de 1 coluna (a decisão do integrador, 22/11/2026 ~06:00: vale o código;
+	 * o "2 de largura da criatura larga" era texto de antes do teto, com a largura do genoma até 1,26).
 	 */
 	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura, Vec3 ponto) {
 		List<BlockPos> celulas = new ArrayList<>(largura * largura * altura);
@@ -128,6 +153,24 @@ public final class PlanoDaBrecha {
 			}
 		}
 		return celulas;
+	}
+
+	/**
+	 * O plano com as FOGUEIRAS APAGADAS (a 7ª onda da revisão, 22/11/2026, o item 3: o "sem plano" passageiro pela CAUSA, não pela distância
+	 * da fogueira): a mesma busca do {@link #planejar} com o calor desligado no avaliador da brecha (as fogueiras da busca vazias e a luz que
+	 * elas explicam, pela emissão de cada uma, sem custo: a 8ª onda, o item 6); o motivo de antes volta. Devolve "" se o plano sai assim (o
+	 * nulo de agora é das fogueiras acesas), ou o motivo dessa busca. Só o {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
+	 */
+	static String motivoSemCalor(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+		String motivo = estado.motivo;
+		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
+		avaliador.definirSemCalor(true);
+		try {
+			return planejar(c, ponto, estado) != null ? "" : estado.motivo;
+		} finally {
+			avaliador.definirSemCalor(false);
+			estado.motivo = motivo;
+		}
 	}
 
 	/** O lugar do alvo no chão (o molde do {@code GroundPathNavigation.createPath}: o alvo no ar desce até o chão, no máximo 8 blocos). */

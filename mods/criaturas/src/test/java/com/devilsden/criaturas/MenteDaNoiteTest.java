@@ -889,4 +889,35 @@ class MenteDaNoiteTest {
 		assertTrue(ContextoDaNoite.empurra(cacadora), "o golpe da caçadora comum deixou de empurrar");
 		assertTrue(ContextoDaNoite.empurra(null), "o golpe da criatura sem o diretor deixou de empurrar");
 	}
+
+	/**
+	 * O golpe na janela de invulnerabilidade dele não conta (a AA-1b, 22/11/2026): o bote logo depois do golpe caía nos 10 tiques de
+	 * invulnerabilidade do jogador, não feria e contava, e o ensino ia embora depois de 1 golpe de verdade.
+	 */
+	@Test
+	void oGolpeNaJanelaDeInvulnerabilidadeNaoConta() {
+		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		x.golpeMaximo = 3F;
+		x.golpesMaximos = 2;
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 20F, 1F, true) > 0F, "o 1º golpe não saiu");
+		// a 8ª onda: na janela (de qualquer fonte) o golpe sai com 0: o jogo não fere, e ele não conta
+		assertEquals(0F, ContextoDaNoite.golpe(x, 4F, 17F, 1F, false), "o golpe na janela de invulnerabilidade saiu com dano: o jogo fere o que passa do da janela");
+		assertEquals(1, x.golpesDados, "o bote na janela de invulnerabilidade (não fere) contou como golpe");
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 17F, 1F, true) > 0F, "o 2º golpe de verdade não saiu");
+		assertEquals(2, x.golpesDados, "os 2 golpes de verdade");
+	}
+
+	/**
+	 * A busca do vulto sai depois das 22.500 (de 22.501 a 22.999 nada nasce) e com a principal em uso (o aviso da caçada): a 8ª onda, como a
+	 * da caçada pelo {@code daBusca}. Antes, a espera de 30 s do vulto passava das duas bordas.
+	 */
+	@Test
+	void oVultoNaoSaiNaMadrugadaNemNoAvisoDaCacada() {
+		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8700L), 3, ParametrosDaNoite.NORMAL, false);
+		MenteDaNoite m = new MenteDaNoite(plano, false);
+		assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBuscaDoVulto(JanelaDaNoite.CACADAS_FIM), "o vulto não segue às 22.500, com a principal livre");
+		assertEquals(MenteDaNoite.DaBusca.SAI, m.daBuscaDoVulto(JanelaDaNoite.CACADAS_FIM + 1), "o vulto seguiria às 22.501, na madrugada");
+		assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, 15_000).isEmpty(), "o aviso forçado não veio");
+		assertEquals(MenteDaNoite.DaBusca.SAI, m.daBuscaDoVulto(15_010), "o vulto seguiria no meio do aviso da caçada");
+	}
 }

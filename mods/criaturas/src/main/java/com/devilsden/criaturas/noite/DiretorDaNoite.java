@@ -3,6 +3,7 @@ package com.devilsden.criaturas.noite;
 import static com.devilsden.criaturas.noite.ParametrosDaNoite.*;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -706,6 +707,14 @@ public final class DiretorDaNoite {
 				if (d == MenteDaNoite.DaBusca.ESPERA) {
 					continue;
 				}
+			} else if (b.tipo == TipoDeBusca.VULTO) {
+				// a 8ª onda: o vulto também sai depois das 22.500 (na madrugada nada nasce) e com a principal em uso (o aviso da caçada)
+				MenteDaNoite mv = m.mentes.get(b.jogador);
+				int rv = JanelaDaNoite.relogio(dt);
+				if ((mv == null ? rv > JanelaDaNoite.CACADAS_FIM : mv.daBuscaDoVulto(rv) == MenteDaNoite.DaBusca.SAI)) {
+					it.remove();
+					continue;
+				}
 			}
 			if (b.tipo == TipoDeBusca.CACADA && b.vaga == Vaga.PRINCIPAL && encerrarEncenacoes(level, m, b.jogador, "a caçada vai nascer")) {
 				// a criatura da noite ainda está no palco (o vulto): o nascer espera ela sair
@@ -734,10 +743,17 @@ public final class DiretorDaNoite {
 			int perto = vulto ? (largo ? VULTO_PERTO_LARGO : VULTO_PERTO) : largo ? REVELACAO_PERTO_LARGO : REVELACAO_PERTO;
 			int longe = vulto ? (largo ? VULTO_LONGE_LARGO : VULTO_LONGE) : largo ? REVELACAO_LONGE_LARGO : REVELACAO_LONGE;
 			boolean crep = !vulto || crepusculo;
-			// e (o A-11a) o cone do sorteio alarga ao olhar inteiro, e a metade dos sorteios vai a toda a volta, para o lugar GUARDADO fora do
+			// e (o A-11a) o cone do sorteio alarga ao olhar inteiro, e 1 em cada 3 sorteios (o 2º dos 3 de cada busca por tique)
+			// vai a toda a volta, para o lugar GUARDADO fora do
 			// olhar, que dispara quando ele vira para lá: sempre à vista; o ensino nasce de 24 a 32 até a metade da busca (o A-11b)
 			if (encenacao && b.melhor == null && b.guardado != null) {
-				b.melhor = LugarDeNascer.avaliarEncenacao(level, j, b.guardado.pos(), perto, crep);
+				// reconferido antes de disparar (a 8ª onda): o chão, a caixa e o chunk que tica; se mudou, esquece
+				BlockPos g = b.guardado.pos();
+				if (!level.isPositionEntityTicking(g) || !LugarDeNascer.serve(level, g, false)) {
+					b.guardado = null;
+				} else {
+					b.melhor = LugarDeNascer.avaliarEncenacao(level, j, g, perto, crep);
+				}
 			}
 			boolean ensinoPerto = b.papel == Papel.ENSINO && agora < b.limite - NASCER_ESPERA / 2;
 			for (int i = 0; i < k; i++) {
@@ -758,8 +774,13 @@ public final class DiretorDaNoite {
 					it.remove();
 				} else {
 					b.melhor = null;
+					b.guardado = null;
 				}
 			}
+		}
+		// o orçamento girando (a 8ª onda): com 3 ou mais buscas, a que entrou por último também sorteia
+		if (m.buscas.size() > 2) {
+			Collections.rotate(m.buscas, -1);
 		}
 	}
 

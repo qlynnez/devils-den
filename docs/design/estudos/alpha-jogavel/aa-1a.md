@@ -296,7 +296,7 @@ voltou e o matou (7 golpes, a morte virtual 42 s depois de nascer), como na V5 (
 blocos): **a brecha** em 15,6 s e 19,1 s (2 blocos roídos; a lista: o pedregulho em 15 a 30 s) ✓. Mas a criatura do cômodo **não é do
 diretor**: depois de entrar, ela bateu no jogador de teste parado 392 vezes e o "matou" **64 vezes** na mesma noite (uma morte virtual a cada
 ~7,5 s, das 13.922 às 23.406), sem a graça e sem se enterrar depois de pegar; e o diretor não pôs a caçadora nem a espreitadora da N5 (o
-plano não saiu). É o achado A-09: no jogo só o dev invoca a criatura sem dono, mas a N5 no mundo tem de ser refeita sem ela (o cômodo
+plano não saiu). É o achado A-09 (⚑ 22/11/2026, o integrador, pela conferência da 7ª onda: medido no ANTES `71ad5ffc`; no código de hoje a criatura sem dono que mata o jogador também se enterra e dá a graça, desde o `66dda177`, e o `/summon` também a cria: o doc 21 §6.5 e a V5-AA-24), mas a N5 no mundo tem de ser refeita sem ela (o cômodo
 posto, a criatura dele tirada, e a caçada do diretor). **A marca do posto sai e volta** (a V4C-05): 40 no chunk e 71 nos 9 (73 menos os 2
 roídos); a 2.000 blocos, 0; de volta, 40 e 71 ✓.
 

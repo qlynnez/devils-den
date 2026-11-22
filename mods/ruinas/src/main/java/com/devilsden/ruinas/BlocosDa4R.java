@@ -187,7 +187,7 @@ public final class BlocosDa4R {
 				case CABINE_TETO -> Block.box(0, 0, 0, 16, 4, 16);
 				case CABINE_PORTA_CAIDA -> Block.box(0, 0, 0, 16, 2, 16);
 				default -> Shapes.block();
-			}), FORMA_10, COR_4));
+			}), FORMA_10, COR_4).comPassagem(e -> e.getValue(FORMA_10) == CABINE_PORTA_ABERTA || e.getValue(FORMA_10) == CABINE_VAO));
 	public static final Block GIROFLEX = registrar("giroflex", PecaDaRua3.de(metal(MapColor.COLOR_RED).sound(SonsDosMateriais.tipo(Material.PLASTICO)).strength(1.0F, 3.0F),
 			e -> e.getValue(FORMA_4) == GIROFLEX_CAIDO ? Block.box(2, 0, 4, 14, 4, 12) : Block.box(2, 0, 4, 14, 6, 12), FORMA_4));
 	public static final Block RAMPA_DE_SKATE = registrar("rampa_de_skate", PecaDaRua3.de(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)

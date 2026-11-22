@@ -662,13 +662,14 @@ public class GameTestsV4 implements FabricGameTest {
 
 	/**
 	 * A 1ª semente de {@code base} em diante que dá o bote (nem a que espreita nem a paciente), com o corpo que passa na porta de 1 bloco (a
-	 * largura abaixo de 0,98), com ou sem o gene de escalar e, se {@code raio} > 0, com esse raio da fogueira.
+	 * largura abaixo de 0,98, sem o teto da caixa: a semente de cada teste a mesma de antes do teto 0,89 de 22/11/2026), com ou sem o gene de
+	 * escalar e, se {@code raio} > 0, com esse raio da fogueira.
 	 */
 	static long sementeQueAtaca(long base, int raio, boolean escala) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
 			JeitoDaCaca j = JeitoDaCaca.de(g);
-			if (j == JeitoDaCaca.QUE_ESPREITA || j == JeitoDaCaca.PACIENTE || g.escalador() != escala || g.largura() >= 0.98) {
+			if (j == JeitoDaCaca.QUE_ESPREITA || j == JeitoDaCaca.PACIENTE || g.escalador() != escala || GameTestsV4Abrigo.larguraSemTeto(g) >= 0.98) {
 				continue;
 			}
 			if (raio > 0 && CustosDoCaminho.raioDaFogueira(s) != raio) {

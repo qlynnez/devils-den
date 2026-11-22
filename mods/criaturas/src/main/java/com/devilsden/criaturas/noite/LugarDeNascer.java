@@ -6,6 +6,7 @@ import java.util.Locale;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Visao;
+import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.navegacao.FontesDeCalor;
@@ -46,10 +47,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class LugarDeNascer {
 	/**
-	 * A caixa maior: rastejando, a da V2 vai até 0,99 × 1,75 (o integrador, 20/11/2026 ~03:45; antes, 0,99 × 1,375). O lugar tem de caber nela;
-	 * depois de escolhida a semente, a caixa da própria criatura se confere de novo no {@code DiretorDaNoite.criar}.
+	 * A caixa maior: rastejando, a da V2 vai até 0,89 × 1,75, a largura máxima e a altura rastejando máxima do genoma (o integrador,
+	 * 20/11/2026 ~03:45; antes, 0,99 × 1,375; a largura 0,89 desde 22/11/2026, a do vão de 1 bloco). O lugar tem de caber nela; depois de
+	 * escolhida a semente, a caixa da própria criatura se confere de novo no {@code DiretorDaNoite.criar}.
 	 */
-	static final EntityDimensions CAIXA_MAIOR = EntityDimensions.scalable(0.99F, 1.75F);
+	static final EntityDimensions CAIXA_MAIOR = EntityDimensions.scalable(Genoma.LARGURA_MAXIMA, Genoma.ALTURA_MAXIMA_RASTEJANDO);
 	/** Perto da altura do jogador primeiro: de +8 a −8 (o metrô, o prédio, a caverna); depois o chão de cima. */
 	static final int FAIXA_DA_ALTURA = 8;
 

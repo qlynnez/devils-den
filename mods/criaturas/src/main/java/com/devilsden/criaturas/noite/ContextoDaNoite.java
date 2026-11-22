@@ -19,6 +19,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -157,7 +158,15 @@ public final class ContextoDaNoite {
 		Contexto x = de(c);
 		float vida = alvo instanceof ServerPlayer j ? ModoDeMedida.vida(j) : alvo instanceof LivingEntity v ? v.getHealth() : Float.MAX_VALUE;
 		int antes = x == null ? 0 : x.golpesDados;
-		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F);
+		// conta o golpe que FERE (a 8ª onda, a decisão do integrador): na janela de invulnerabilidade dele (os 10 tiques depois de outro
+		// dano, de qualquer fonte: o golpe dela, a queda, o fogo, a fome) o golpe do ensino sai com 0 (não fere e não conta); o que o
+		// escudo segura também não conta (o jogo o leva a 0). No modo de medida, o golpe virtual não abre a janela: cada um fere e conta
+		boolean naJanela = alvo instanceof LivingEntity v && v.invulnerableTime > 10;
+		boolean noEscudo = !naJanela && alvo instanceof Player p && p.isDamageSourceBlocked(c.damageSources().source(DanoDaCriatura.CHAVE, c));
+		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F, !naJanela);
+		if (noEscudo && x != null && x.golpesDados > antes) {
+			x.golpesDados--;
+		}
 		if (!empurra(x) && alvo instanceof LivingEntity v) {
 			// sem o empurrão de 0,4 do jogo (a 7ª onda: com a vida em 1,0 pela trava, ele o jogava da beira de uma queda, e a queda matava)
 			AttributeInstance r = v.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
@@ -179,6 +188,11 @@ public final class ContextoDaNoite {
 	 * {@code escala}: o que o jogo multiplica no golpe de quem não é jogador (1,5 no Difícil).
 	 */
 	public static float golpe(@Nullable Contexto x, float dano, float vidaDoAlvo, float escala) {
+		return golpe(x, dano, vidaDoAlvo, escala, true);
+	}
+
+	/** A conta pura; {@code conta} falso: o golpe que cai na janela de invulnerabilidade dele sai com 0 (não fere) e não conta. */
+	public static float golpe(@Nullable Contexto x, float dano, float vidaDoAlvo, float escala, boolean conta) {
 		if (x == null) {
 			return dano;
 		}
@@ -187,6 +201,9 @@ public final class ContextoDaNoite {
 			return d;
 		}
 		if (x.golpesDados >= x.golpesMaximos) {
+			return 0F;
+		}
+		if (!conta) {
 			return 0F;
 		}
 		x.golpesDados++;

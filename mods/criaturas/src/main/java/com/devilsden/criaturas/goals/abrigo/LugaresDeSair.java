@@ -21,10 +21,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * ONDE ELA SAI DA TERRA (a V4, pacote 2; as trapaças do plano da Alpha, 2.1 "A noite como jogo" 12, e a lista, F): o destino do enterrar.
@@ -48,8 +52,21 @@ public final class LugaresDeSair {
 			return false;
 		}
 		AABB caixa = c.getDimensions(c.getPose()).makeBoundingBox(Vec3.atBottomCenterOf(pos));
-		BlockState chao = level.getBlockState(pos.below());
-		return level.noCollision(c, caixa) && !chao.getCollisionShape(level, pos.below()).isEmpty();
+		return level.noCollision(c, caixa) && temChao(level, c, pos.below());
+	}
+
+	/**
+	 * Há chão para ela em {@code pos}? A colisão com ela no contexto (a folha encostada some para ela: o {@code PortaAbertaMixin}), e a porta e
+	 * o alçapão ABERTOS nunca são chão (a folha de pé não segura ninguém em cima; a 8ª onda da revisão, 22/11/2026, o item 5: o alçapão
+	 * aberto do piso contava como chão pela colisão sem o contexto, e ela saía em cima dele e caía pelo vão).
+	 */
+	static boolean temChao(ServerLevel level, CriaturaDoVirus c, BlockPos pos) {
+		BlockState chao = level.getBlockState(pos);
+		if (chao.hasProperty(BlockStateProperties.OPEN) && chao.getValue(BlockStateProperties.OPEN)
+				&& (chao.getBlock() instanceof DoorBlock || chao.getBlock() instanceof TrapDoorBlock)) {
+			return false;
+		}
+		return !chao.getCollisionShape(level, pos, CollisionContext.of(c)).isEmpty();
 	}
 
 	/** No raio de uma fogueira acesa? */
@@ -80,7 +97,7 @@ public final class LugaresDeSair {
 			}
 			BlockState aqui = level.getBlockState(p);
 			if (level.noCollision(c, caixa)) {
-				if (!level.getBlockState(p.below()).getCollisionShape(level, p.below()).isEmpty()) {
+				if (temChao(level, c, p.below())) {
 					livres.add(p.immutable());
 				}
 			} else if (p.getY() == centro.getY() && aqui.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
