@@ -905,7 +905,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (a escaladora presa na parede, a seção 4.14: 2 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas: a escaladora presa na parede, a seção 4.14, e a fogueira que apaga sem armar o cavar, a 4.6: 3 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt`; `alpha-aa-v4p2e.txt` (o `/test runall GameTestsV4Corrida` no cliente) | — |
 
@@ -1001,7 +1001,11 @@ eterna), e ela não apaga nada.
 
 - **O buraco e o túnel** (da N2): sem caminho, sem brecha e a ≤ 10 blocos de onde ela acha que ele está (4.5), ela cava e sai na célula
   livre mais perto dali (sem pegar o corpo dele), senão no chão mole a ≤ 2 blocos, senão na pedra a ≤ 2 blocos: de dentro da terra, imune a sufocar, sem mudar nada do mundo;
-  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair.
+  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair. O "sem brecha" é o plano da brecha que não saiu (o
+  `semPlanoEm` do `RoerOAbrigo`, nos últimos 40 tiques); o sem plano com uma fogueira acesa a ≤ o raio dela + 2 dela ou de onde ela acha que
+  ele está é PASSAGEIRO (o calor fecha a brecha só enquanto queima; a brecha posta segue lá) e não arma o cavar (o 22º expresso, 22/11/2026:
+  a fogueira apagava, o cavar, que olha a cada 10 tiques, vinha antes do plano seguinte do roer, a cada 20, e ela saía dentro do cômodo de
+  terra posta; o GameTest `aFogueiraQueApagaNaoArmaOCavar`, na `GameTestsV4Corrida`).
 - **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
 - **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
   fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (4.5), fora da

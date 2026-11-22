@@ -13,6 +13,8 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.som.QuebraCalada;
 import com.devilsden.criaturas.som.SonsDaCriatura;
 
@@ -165,7 +167,15 @@ public class RoerOAbrigo extends Goal {
 		this.plano = PlanoDaBrecha.planejar(this.c, ponto, this.estado);
 		this.pontoDoPlano = ponto;
 		if (this.plano == null) {
-			this.estado.semPlanoEm = agora;
+			// o "sem plano" com uma fogueira acesa perto dela ou de onde ela acha que ele está é PASSAGEIRO (o calor fecha o caminho da brecha só
+			// enquanto queima; a brecha posta segue lá) e não arma o cavar: a regra escrita do TrapacasDoAbrigo (o buraco e o túnel só sem caminho
+			// e SEM brecha posta para roer). O 22º expresso (22/11/2026): a fogueira apagava, o cavar olhava antes do plano seguinte, e ela saía
+			// dentro do cômodo de terra posta
+			if (this.calorPerto(ponto)) {
+				this.estado.motivo = this.estado.motivo + " (com fogueira acesa perto: passageiro, o cavar não arma)";
+			} else {
+				this.estado.semPlanoEm = agora;
+			}
 			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
@@ -278,6 +288,16 @@ public class RoerOAbrigo extends Goal {
 		} else {
 			this.roer(level, cel, s, tipo, ponto);
 		}
+	}
+
+	/**
+	 * Uma fogueira acesa a ≤ o raio dela + 2 dela ou de onde ela acha que ele está (as fontes da busca da brecha, em dia pelo planejar): o
+	 * calor que fecha o caminho da brecha enquanto queima (o avaliador fecha o raio; a lava e o fogo do chão não têm raio).
+	 */
+	private boolean calorPerto(Vec3 ponto) {
+		FontesDeCalor fontes = this.estado.avaliadorDaBrecha().fontes();
+		int raio = CustosDoCaminho.raioDaFogueira(this.c.getSemente()) + 2;
+		return fontes.dentro(BlockPos.containing(ponto), raio) != null || fontes.dentro(this.c.blockPosition(), raio) != null;
 	}
 
 	/** O diagnóstico de por que ela não rói (no log, a cada 10 s no máximo por criatura). */
