@@ -56,3 +56,16 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
 - Os bloqueios militares nas rodovias tortas (a concertina, as barreiras em chicana e os sacos, em 4 direções e em escada:
   `BloqueiosMilitares.java:381-433`): o mesmo defeito, item à parte (o pedido, §3.7).
 - A vitrine da 3R (o `mods/dev`) continua com as peças de antes (fora das famílias desta frente): a defensa contínua se vê no mundo.
+
+## 6. A situação (22/11/2026)
+- **Feito no ramo `ajuste-b3`:** B3-1 a B3-17 e B3-21. O código: `estrada/TracadoDaDefensa`, `estrada/FichaDaDefensa`,
+  `estrada/DesenhoDaDefensa`, `bloco/DefensaMetalica`, `bloco/DefensaBlockEntity`, `client/DefensaRenderer` (novos); `Defensas`, `Estrada`,
+  `BlocosDaRua3R`, `PecaDaRua3`, `DevilsDenRuinasClient`, `lab/gera_rua_3r.py` e os JSON gerados (o `defensa_metalica.json` com o
+  `continua`; o modelo vazio `defensa_metalica_continua.json`).
+- **Os testes na vaga leve** (as 19:58 e as 20:12): o `DefensaContinuaTest`, 5 de 5 (48.048 pedaços em 13 rodovias do hash, 12 da troca
+  de eixo, nenhum sem dono, repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos em janelas diferentes; 1.622 emendas
+  com o pior canto a 6e-8 bloco; a maior inclinação da lâmina num pedaço 0,334, a do greide; as formas: 1.241 inteiras, 196 amassadas,
+  110 no chão, 110 tortas, 20 só o poste, 253 pontas, 14 penduradas; os fins: 3.418 continuam, 317 pontas, 153 cortes; o poste de luz
+  some em 16 de 422); o `Frente3RTest`, 6 de 6 (as contas da 3R as de antes: 787 dos 1.182 pedaços de 64).
+- ⚠ A 1ª versão do teste conferia o desnível de um pedaço (< 0,6) e falhou com 0,72: era o pedaço da troca de eixo, de até 2,8 de
+  comprido. O critério certo é a inclinação (no máximo a do greide, 1 em 3).
