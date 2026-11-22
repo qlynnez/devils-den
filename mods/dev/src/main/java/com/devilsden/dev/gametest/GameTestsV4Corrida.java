@@ -8,15 +8,21 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
+import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -50,6 +56,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class GameTestsV4Corrida implements FabricGameTest {
 	private static final BlockState PEDREGULHO = Blocks.COBBLESTONE.defaultBlockState();
+	private static final BlockState TERRA = Blocks.DIRT.defaultBlockState();
 	/** A escaladora da queda do cliente (o {@code aBrechaNoComodoDePedregulho}, 21/11/2026 17:23): a largura 0,99, a altura 1,43. */
 	static final long ESCALADORA = 0x4A02L;
 	/** O tempo de cada teste (15 s): no trem, a escaladora do teste da brecha planeja em ~1 s. */
@@ -92,11 +99,11 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			this.ultimo = e.motivo();
 		}
 
-		/** Um tique do teste: a olhada nova, se houve. */
-		void ver() {
+		/** Um tique do teste: a olhada nova, se houve (true: houve). */
+		boolean ver() {
 			String m = this.e.motivo();
 			if (m == this.ultimo) {
-				return;
+				return false;
 			}
 			this.ultimo = m;
 			this.quantas++;
@@ -122,6 +129,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 				this.linhas.add(String.format(Locale.ROOT, "t%d %s (%s, y %.2f)", t, m.isEmpty() ? "o PLANO" : m,
 						this.c.onGround() ? "no chão" : parede ? "na parede" : "no ar", this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY()));
 			}
+			return true;
 		}
 
 		@Override
@@ -255,6 +263,69 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			BlockPos onde = e.rachadasOnde.get(0);
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a escaladora presa sob o beiral: a 1ª rachadura no tique %d, em %s, saídas %d; %s",
 					e.primeiraRachadura - o.t0, onde.toShortString(), e.saidas, o));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A FOGUEIRA QUE APAGA NÃO ARMA O CAVAR (o 22º expresso, 22/11/2026: o {@code aFogueiraApagaEElaChega} caiu; o pedido do integrador): o
+	 * cômodo de terra posta com a fogueira acesa no meio e o jogador ao lado dela, na N2, a criatura do teste que caiu ({@code 4a05}, não
+	 * escala). O plano da brecha não sai enquanto a fogueira queima (o calor fecha o caminho), e o {@code RoerOAbrigo} olha a cada 20 tiques.
+	 * NA HORA PIOR, logo depois da 2ª olhada sem plano com a fogueira acesa (ela já espera fora do raio), a fogueira apaga (o {@code LIT} falso
+	 * e a lenha a 0, como a pá do jogo) e a lista das fontes de calor da navegação dela se refaz na hora (a lista se refaz a cada 10 tiques: o
+	 * teste tira essa fase do acaso). A próxima olhada do roer vem 20 tiques depois, e a do {@code TrapacasDoAbrigo} em até 10, já sem o
+	 * calor. Com o "sem plano" pelo calor armando o cavar, ela cava SEMPRE para dentro do cômodo; com a regra escrita (o cavar só sem brecha
+	 * posta), nenhuma cavada, e ela rói a parede.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_fogueira", timeoutTicks = TEMPO)
+	public void aFogueiraQueApagaNaoArmaOCavar(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, TERRA, true);
+		a.setBlock(new BlockPos(4, 0, 4), Blocks.CAMPFIRE.defaultBlockState());
+		BlockPos f = a.absolutePos(new BlockPos(4, 0, 4));
+		Fogueiras.definirLenha(level, f, 5000);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 3.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 12, 0x4A05L, 2);
+		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		Olhadas o = new Olhadas(a, c, e);
+		long[] apagou = {-1};
+		int[] semPlano = {0};
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			boolean nova = o.ver();
+			BlockState s = level.getBlockState(f);
+			if (nova && apagou[0] < 0 && CampfireBlock.isLitCampfire(s) && e.motivo().startsWith("o caminho da brecha") && ++semPlano[0] >= 2) {
+				// a 2ª olhada do roer sem plano, com a fogueira acesa: ela apaga agora, e a lista das fontes de calor da navegação dela se refaz
+				// (o cavar olha antes do próximo plano, já sem o calor)
+				level.setBlock(f, s.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+				Fogueiras.definirLenha(level, f, 0);
+				AvaliadorDaCriatura av = NavegacaoDaCriatura.avaliador(c);
+				if (av != null) {
+					av.fontes().refazer(level, c.blockPosition(), NavegacaoDaCriatura.centroDoAlvo(c, null));
+				}
+				apagou[0] = level.getGameTime() - o.t0;
+			}
+			if (e.cavadas > 0) {
+				acabou[0] = true;
+				String m = String.format(Locale.ROOT, "a fogueira apagou no tique %d e ela CAVOU para dentro do cômodo de terra posta, no tique %d (a "
+						+ "brecha posta existia: o sem plano pelo calor armou o cavar); %s", apagou[0], level.getGameTime() - o.t0, o);
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(apagou[0] >= 0, "o cenário não aconteceu: nenhuma olhada sem plano com a fogueira acesa; " + o);
+			a.assertFalse(CampfireBlock.isLitCampfire(level.getBlockState(f)), "a fogueira ainda acesa");
+			a.assertTrue(!e.rachadasOnde.isEmpty(), "a fogueira apagou no tique " + apagou[0] + " e ela não chegou à parede; " + o);
+			a.assertTrue(e.cavadas == 0, "ela cavou " + e.cavadas + " vezes");
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a fogueira que apaga não arma o cavar: apagou no tique %d, a 1ª rachadura no "
+					+ "tique %d, em %s; nenhuma cavada; %s", apagou[0], e.primeiraRachadura - o.t0, e.rachadasOnde.get(0).toShortString(), o));
 			GameTestsV4Abrigo.tirar(a, c, j);
 		});
 	}
