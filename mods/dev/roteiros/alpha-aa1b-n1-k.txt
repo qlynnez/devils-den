@@ -1,7 +1,9 @@
 # A AA-1b da Alpha jogável (22/11/2026): A PROVA DO CONSERTO DO A-11 (o pedido do integrador, ~04:32): a 1ª noite natural com o BAIXO, no
 # MESMO ponto e olhar da N1 da R6 e do controle, (22,5; 70; 195,5), o yaw 0 e o pitch 0 (o A-11a: a revelação e os vultos sem lugar no
 # cone do olhar; o A-11b: o ensino que nasce longe e não chega), num mundo novo (o medida_alpha_aa_11), sobre a junção 24 com o commit da
-# V5-p1 (o alpha-aa-v5p1k). O que deve sair: a revelação, 1 a 3 vultos e o ensino com contato e sem morte. Com a máquina sozinha:
+# V5-p1 (o 9bc04e81, na junção 24 4dd026d8). O jogador vira UMA vez em cada janela (o pedido do integrador, 04:41): o yaw 180 por ~10 s
+# às ~12.900 (a revelação) e às ~18.000 (os vultos), e volta ao yaw 0: prova o cone de 60° e o lugar guardado. O que deve sair: a
+# revelação, 1 a 3 vultos e o ensino com contato e sem morte. Com a máquina sozinha:
 #   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-n1-k
 limite 25
 distancia 12
@@ -28,7 +30,15 @@ esperar 1600
 comando dd criatura diretor
 comando dd criatura contar 128
 comando ddc som
-esperar 2000
+# a janela da revelação: o jogador vira para trás (o yaw 180) às ~12.900 por ~10 s e volta (o cone de 60° e o lugar guardado)
+esperar 300
+olhar 1 180 0
+esperar 200
+olhar 1 0 0
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 1660
 comando dd criatura diretor
 comando dd criatura contar 128
 comando ddc som
@@ -36,11 +46,19 @@ esperar 2400
 comando dd criatura diretor
 comando dd criatura contar 128
 comando ddc som
-esperar 3600
+# a janela dos vultos: vira de novo às ~18.000 por ~10 s e volta
+esperar 680
+olhar 1 180 0
+esperar 200
+olhar 1 0 0
 comando dd criatura diretor
 comando dd criatura contar 128
 comando ddc som
-esperar 3500
+esperar 2640
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3400
 comando dd criatura diretor
 comando dd criatura contar 128
 comando ddc som
