@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 21/11/2026
+atualizado: 22/11/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), a frente 3R da decoração parte 3 (RegraDa3R, Obras3R, Borracharias, estrada/Rua3R, estrada/Defensas, BlocosDaRua3R, lab/gera_rua_3r.py), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev); a decoração parte 3 (a frente 1R, 18/10/2026): a rua da parte 3 (o hidrante e o orelhão na lista à parte da Sinalizacao, o hidrantesPerto, o BlocosDaRua e o bloco/PecaDaRua3, o lab/gera_rua.py, o HidrantesTest), a vocação da vila (PlantaDaVila, a RegraDaParte3 e o semParte3 do Rodovias, as provas no PlantaDaVilaTest) e o /dd cidade (IrNaCidade, o roteiro d3-cidade.txt); a frente 3D (05/11/2026): a varanda larga da casa (cidade/Varandas3D, o gancho no Arquiteto.projetar, o Varandas3DTest); a frente 4R (10/11/2026): cidade/RegraDa4R, cidade/Obras4R, cidade/PostosDeSaude, BlocosDa4R, estrada/Rua4R, estrada/Lixao4R, o enfeite da FichaDosFios, lab/gera_4r.py e os r4_*.py, o Frente4RTest e o /dd decoracao4r (IrNa4R, VitrineDa4R); desde 13/11/2026, o posto de saúde por dentro (o Saude4S da decoração, a frente 4S); desde 20/11/2026, os blocos que guardam (o pacote guardam: CandidatosDasRuinas e RuinasQueGuardam, a frente L3 da Alpha) e a CacheDeFormas do bloco (o cache das formas da PecaDaRua3, 21/11/2026)
 ---
 
@@ -269,6 +269,24 @@ Em cada ruína do mapa, de 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5):
 muro, de 7 a 12 blocos de lado, na altura do chão do seu centro, sem se encostar e longe das
 rodovias. Mais 1 ou 2 explosões que espalham entulho em volta: "pedaços destruídos que o jogador
 nem reconhece" (o dono).
+
+**O declive de cada prédio (a B2 dos ajustes da Alpha, 22/11/2026).** "Duas casas sozinhas geradas na beira de uma montanha" (o dono,
+o print `2-vila-na-montanha` em `docs/design/estudos/alpha-jogavel/ajustes-22-11/`): o prédio ia para o primeiro lugar livre do disco,
+com o piso no chão cru do meio do lote, e a Construcao assenta qualquer piso (a fundação à mostra, o morro tirado acima dele). No
+espigão do print, uma casa num pedestal de 8 com um entalhe de 25, e outra com um paredão de 14 e a fundação pendurada de 15. Agora:
+- depois do `livre` de cada tentativa, o `assento` mede o chão cru nos cantos das células de 4 do gerador
+  (`QuedasDoMundo.CELULA_DO_GERADOR`) que cobrem o lote com 1 bloco de folga, cada canto uma vez por ruína, os 4 de fora primeiro;
+- o lugar vale se nenhum canto fica a mais de `DECLIVE` (4, o do assento das quedas de avião) do piso: pela lição
+  [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], o corte e o aterro de CADA coluna do lote ficam até 4;
+- o piso é o de antes (o chão do meio do lote) quando cabe; senão, o meio entre o canto mais alto e o mais baixo; se os cantos variam
+  mais que 8, nenhum piso cabe e o prédio tenta outro lugar;
+- o prédio que o declive recusou ganha mais tentativas (`TENTATIVAS_NO_MORRO`, 16 em vez de 8; as 8 primeiras com os sorteios de
+  antes). ⚑ Proposta do agente: só ele; o que só esbarra no `livre` fica com as 8 de antes. Assim, onde o declive não recusa nada (o
+  chão plano, o chão de ondas dos mundos das digitais), a planta sai idêntica à de antes, bit a bit;
+- a ruína que fica sem prédio guarda só o entulho das explosões (elas não dependem dos prédios).
+
+Não mudaram: o `Povoado` da ruína (e os 8 leitores do `ruinaDaCelula`), o estabelecimento solto (os 4 cantos a até 5 do piso) e as
+vilas (o lote pega o piso da rua da frente). A regra de antes fica no `deAntes`, só para as provas do `PlantaDaRuinaTest`.
 
 ### O prédio desenhado inteiro (Arquiteto, Volume, Peca; M3c1)
 O pedido do dono (06/10/2026): prédios que pareçam completos, com escada interna, restos de vidro e de
@@ -1889,6 +1907,25 @@ As fotos estão em `docs/design/fotos/m3b/` (a prancha: `prancha-m3b.png`; a pla
 `planta-da-vila.png`). Na 1ª rodada, quase nenhum prédio tinha telhado; na 2ª, 12% sobram quase
 inteiros.
 
+### A ruína no morro (a B2 dos ajustes da Alpha, 22/11/2026)
+Na conta (o `PlantaDaRuinaTest`; as 1.593 ruínas de verdade do `Povoados.ruinaDaCelula` num quadrado de 38 × 38 km, cada relevo nas
+células do gerador; "acima de 4" é o pior corte ou aterro das colunas do lote; o estabelecimento solto fica fora da conta):
+
+| o relevo | a regra de antes: os prédios, acima de 4 / 8 / 15 | com a B2: os prédios (dos de antes), as ruínas sem prédio | o pior canto e a pior coluna | as medidas do chão cru por ruína |
+|---|---|---|---|---|
+| o chão plano (as 200 do teste de sempre) | 337 (1,7 por ruína; 34 soltos) | as mesmas 200 plantas, bit a bit | 0 | ~3 |
+| o relevo (RelevoDeMentira) | 2.443; 2,8% / 0,0% / 0 | 2.397 (98,1%); 18 (1,3%) | 4 e 4 (eram 16 e 9) | 35,4 (eram 3,2) |
+| o serrilhado | 2.530; 13,9% / 1,2% / 0 | 2.310 (91,3%); 64 (4,6%) | 4 e 4 (eram 19 e 14) | 41,7 |
+| o morro (o serrilhado de dentes 42) | 2.575; 26,8% / 19,1% / 8,0% | 1.927 (74,8%); 317 (22,6%) | 4 e 4 (eram 50 e 37) | 46,2 |
+
+No relevo do save do dono (o `simula_b2.py` da frente sobre o heightmap OCEAN_FLOOR de 37.212 chunks que o escopo leu, com o sorteio
+de 6.000 ruínas dele): a regra de antes, 1,86 prédios por ruína, 30,7% acima de 4, 13,7% acima de 8, 7,0% acima de 15 e 4,8% acima de
+20; com a B2, 93,5% dos prédios, 2,8% das ruínas sem prédio e ~51 cantos medidos por ruína (~0,1 s no jogo, uma vez por ruína). A
+variante do escopo (16 tentativas para todo prédio) guardava 95,5%. No heightmap do save, que é o mundo e não o chão cru, 9,3% dos
+prédios da B2 ainda têm uma coluna a mais de 4 do piso (1,4% a mais de 8, eram 13,7%): o que vem depois do chão cru (as crateras,
+as ravinas, os arcos e os pináculos) não está nos cantos. O morro do teste tem o mesmo tanto de prédios acima de 4 que o mundo do dono,
+mas na contagem é mais duro (a serra de dentes altos não tem chão plano no disco); a contagem calibrada é a do serrilhado.
+
 ### Os prédios completos (M3c1, 06/10/2026)
 | o quê | medida |
 |---|---|
@@ -2388,6 +2425,13 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Bloco voando num prédio:** o desabar do Arquiteto deixou passar algo. O ArquitetoTest confere 400
   prédios sorteados; se aparecer no jogo, foi peça posta depois dele (o entulho de fora fica só em
   chão firme).
+- **Casa da ruína solta pendurada no morro, com a fundação à mostra ou o morro cortado em paredão:** o `assento` da PlantaDaRuina
+  deixou de rodar, ou o `DECLIVE` subiu (a B2 dos ajustes da Alpha, 22/11/2026, ver "As ruínas soltas"). O PlantaDaRuinaTest confere,
+  no relevo, no serrilhado e no morro, cada canto das células e cada coluna do lote a até 4 do piso. Num mundo já gerado, a ruína de
+  antes fica (só o mundo novo prova). A conta mede o chão cru: a cratera, a ravina e o arco, que vêm depois, ainda podem deixar um corte
+  ou um aterro maior ([[../aprendizados/a-conta-nao-e-o-mundo]]). A casa da VILA no morro é outra coisa: o lote pega o piso da rua.
+- **Ruína sem prédio, só com o entulho:** o declive recusou os lugares do disco (no relevo do save do dono, 2,8% das ruínas, quase todas
+  no morro). É o padrão do pedido; o povoado continua no mapa.
 - **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).
 - **Prédio com o piso fora da rua:** o piso sai da altura da rua da frente; se mudar o greide das
   ruas, o piso muda junto.
