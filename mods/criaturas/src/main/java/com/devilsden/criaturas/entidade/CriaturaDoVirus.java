@@ -524,7 +524,8 @@ public class CriaturaDoVirus extends Monster {
 				this.setHealth(this.getMaxHealth());
 				// a volta mudada (a V0 contava as voltas; a V4 escreve a história, a V2 desenha)
 				this.caca().registrarVolta(this.maquina.degrau());
-				this.level().broadcastEntityEvent(this, EventosDaCriatura.LEVANTAR);
+				// pelo emitir, como os outros nossos: o tique guardado no servidor (o GameTest do gancho confere; a 7ª onda da revisão, o item 8)
+				this.emitir(EventosDaCriatura.LEVANTAR);
 				this.sincronizarFase();
 			}
 			case VOLTOU -> {

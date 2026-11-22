@@ -10,7 +10,8 @@
 		"OuvidoDoMundoMixin",
 		"QuebraCaladaMixin",
 		"AlvoDaAranhaAcessor",
-		"EstadoDoCaminhoAcessor"
+		"EstadoDoCaminhoAcessor",
+		"PortaAbertaMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

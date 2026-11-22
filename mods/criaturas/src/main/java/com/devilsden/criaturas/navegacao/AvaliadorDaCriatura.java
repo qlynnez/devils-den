@@ -59,6 +59,8 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	private ServerLevel servidor;
 	private int raio = CustosDoCaminho.RAIO_MIN;
 	private boolean brechaLigada;
+	/** O calor desligado nesta busca (a do "sem plano pela causa", a 7ª onda, 22/11/2026): as fogueiras da busca ficam vazias. */
+	private boolean semCalor;
 	private int visitados;
 	private int buscasFeitas;
 
@@ -93,6 +95,14 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		this.abertura = abertura;
 	}
 
+	/**
+	 * Desliga (ou religa) o calor nas buscas seguintes: as fogueiras da busca ficam vazias no {@link #prepare} (a lista das fontes não muda). O
+	 * {@code PlanoDaBrecha.saiSemCalor} pergunta assim se o plano nulo é do calor (a 7ª onda da revisão, 22/11/2026).
+	 */
+	public void definirSemCalor(boolean semCalor) {
+		this.semCalor = semCalor;
+	}
+
 	/** Os lugares evitados (o modo brecha): o nó a ≤ 2 blocos deles custa {@link CustosDoCaminho#CUSTO_DO_EVITADO}. */
 	public void definirEvitada(@Nullable Predicate<BlockPos> evitada) {
 		this.evitada = evitada;
@@ -110,7 +120,7 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		// as fogueiras desta busca: as da lista, menos aquela em cujo raio ela já está (senão ela não sairia do lugar)
 		this.fogueirasDaBusca.clear();
 		BlockPos dela = mob.blockPosition();
-		for (BlockPos f : this.fontes.fogueiras()) {
+		for (BlockPos f : this.semCalor ? List.<BlockPos>of() : this.fontes.fogueiras()) {
 			if (!CustosDoCaminho.dentroDoRaio(dela.getX(), dela.getY(), dela.getZ(), f.getX(), f.getY(), f.getZ(), this.raio)) {
 				this.fogueirasDaBusca.add(f);
 			}
