@@ -67,9 +67,12 @@ class NadaDentroDeNadaTest {
 
 	/**
 	 * Os que podem sumir da amostra com a regra (o único da amostra brigava de verdade, e o móvel x variante continua no mundo onde não
-	 * encosta no vizinho): o medidor de bagagem v5 (1 dos 6 medidores da amostra das frentes; o desenho passa 1,97 px de um lado).
+	 * encosta no vizinho): o medidor de bagagem no estado 2 (as variantes 2, 5, 8 e 11: o desenho passa 1,97 px de um lado; 1 dos 6 medidores
+	 * da amostra das frentes) e o armário aéreo despencado (a variante 5: pelo pedido B4 §3.7, ele não fica em cima do fogão nem da pia; na
+	 * amostra das frentes, ele fica nos outros lugares).
 	 */
-	static final java.util.Set<String> PODEM_SUMIR = java.util.Set.of("medidor_de_bagagem v5");
+	static final java.util.Set<String> PODEM_SUMIR = java.util.Set.of("medidor_de_bagagem v2", "medidor_de_bagagem v5", "medidor_de_bagagem v8",
+			"medidor_de_bagagem v11", "armario_aereo v5");
 
 	/**
 	 * A PROVA DO LIMITE num prédio: com a regra, nenhuma briga; o que mudou da regra de antes é só a peça que brigava (o estado voltado a

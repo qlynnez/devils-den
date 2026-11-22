@@ -17,7 +17,8 @@ responde: "o extintor dentro da cadeira" · "um móvel entrou no outro" · "a po
 - **22/11/2026, a frente B4 dos ajustes da Alpha:** o print do dono, o extintor da parede 1,0 px dentro do encosto da cadeira de pressão.
   O de parede da parte 2 conferia a célula vazia; a cadeira veio na parte 3 (a 4S), sem olhar o de cima. No save do dono, 20 pares em
   3.108 blocos da decoração, em 5 famílias (a porta aberta, o tombado, o de parede em cima do que passa do bloco, as cédulas, os de parede).
-  O passe final do `Interiores` (o `nadaDentroDeNada`, depois de todas as frentes) deixou zero nas amostras das frentes.
+  O passe final do `Interiores` (o `nadaDentroDeNada`, depois de todas as frentes) deixou zero nas amostras: 178 brigas nos 840 prédios
+  dos 20 tipos e 555 nos 2.440 das frentes, resolvidas voltando o estado (563) ou tirando a peça (131).
 - **A medida:** a porta da geladeira aberta atravessa o tampo de 1,5 px da mesa de jantar. A interseção nos eixos do mundo dava 1,5 px;
   empurrar a porta para fora do tampo pede 7,89 px (o escopo media assim). A caixa fina inteira dentro da outra só se vê pela distância de
   empurrar.

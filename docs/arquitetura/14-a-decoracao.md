@@ -1431,7 +1431,14 @@ ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do 
 - **A regra de antes** (`RegraDaSobreposicao`, o molde da `RegraDaAutoauditoria`): as provas das frentes de antes que afirmam as digitais e as
   frações rodam nela; a prova da B4 é o `NadaDentroDeNadaTest` (o par do print, 1,0 px nos 4 rumos; nas amostras, nenhuma briga com a
   regra e o limite: só muda a peça que brigava, o estado voltado ou fora; a regra do mundo inteira, o `InterioresTest.conferir`, que ganhou
-  a asserção "objeto dentro de objeto"). MEDIDA_DA_B4
+  a asserção "objeto dentro de objeto"). Medido em 22/11/2026: nos 20 tipos da amostra das digitais (840 prédios), 178 brigas na
+  regra de antes e 0 com a regra (133 estados voltados, 36 peças fora; a digital de 17 dos 20 tipos muda, o parque, a igreja e a feira não);
+  na amostra das frentes (2.440 prédios: a delegacia, o terminal, o presídio, a praça, o parque, o sobrado, a casa, o hospital, os postos, os
+  bombeiros, o esqueleto, o muro, a estação, a plataforma, o armazém), 555 e 0 (430 voltados, 95 fora). Nenhum móvel x variante some das
+  amostras, fora os declarados (o `PODEM_SUMIR`: o armário aéreo despencado, que não fica em cima do fogão nem da pia, e o medidor de bagagem
+  no estado 2, que passa 1,97 px de um lado). Com a regra ligada passam inteiros a autoauditoria (os mínimos e a complementaridade), o
+  aeroporto, o loot, os guardados, a 2S, o comércio e as prévias; as provas da 2A, 3D, 4A, 4S, 4D, das digitais da 2S e o InterioresTest
+  rodam na regra de antes (elas afirmam o mundo de antes).
 - **No mundo:** `python lab/caixas_reais.py --conta <pasta do mundo> [x0 z0 x1 z1]` reconta os pares num save (só lê; a mesma tabela e as
   mesmas exceções); o roteiro `ajuste-b4-sobreposicao` (a semente do dono: a farmácia do print e um caso de cada família).
 
