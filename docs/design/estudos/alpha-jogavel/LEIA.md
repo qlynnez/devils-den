@@ -1,24 +1,27 @@
 # A Alpha jogável: a porta da pasta (19/11/2026)
 
-atualizado: 19/11/2026
+atualizado: 22/11/2026
 cobre: a porta de `docs/design/estudos/alpha-jogavel/`: o pedido do dono de 19/11/2026 (as criaturas da noite, o loot sem baú, o som, os gráficos configuráveis), o estado, o plano executável com as 24 frentes, o pedido pronto de cada frente e os 18 relatórios da frota que o montou
 
 O pedido do dono está em [[../../03-alpha-jogavel]], inteiro e fiel. As palavras dele valem mais que qualquer resumo desta pasta.
 **Tudo nesta pasta é proposta do agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main em `8a60247b`, que
 envelhece).
 
-## O estado (21/11/2026, ~02:40)
+## O estado (22/11/2026, ~14:20): a Alpha pronta do lado do agente
 
-- **No main `71ad5ffc`** (o 13º expresso, verde: 1.510 casos, o GameTest 72/72, as 79 digitais iguais):
-  - o anel 1 inteiro: a criatura (V0 a V6) e o loot (L0 a L3);
-  - do anel 2: o som de cada material (S0), o eco (S1), o vento (S2) e o Sodium com o Iris no jogo de teste (G0);
-  - a publicação preparada (P0): o envio é só do dono.
-- **A noite de teste do dono (a Q23) está pronta** desde 01:44: a fumaça passou com o eco e o Sodium.
-- **Rodando:** o shader (G1), o menu (G3), as camadas dos veículos com o Iris (G0b) e a 1ª parte da autoauditoria, no mundo (AA-1a).
-- **A revisão independente** (o pacote 2 da AA, adiantado; o workflow `wf_26b31566-1ea`, 9 revisores só de leitura, e o `wf_3e7398bf-403`, um cético por pedaço) achou 48 defeitos. Tirados 2 repetidos, os 46 foram CONFIRMADOS.
-  - 41 viraram consertos nos mesmos agentes das frentes (17 pacotes, 21/11 ~02:30);
-  - 5 são perguntas ao dono (a Q46 a Q50 do [[perguntas-ao-dono]]).
-- O plano de 19/11, abaixo, segue valendo.
+- **No main `2287cc2b`** (o 29º expresso, verde: 1.647 casos, 184 GameTests, as 79 digitais iguais), tudo o que o jogador vai ter: a
+  criatura da noite, o loot nos móveis e nos veículos, o som (o eco, o vento que não se repete, o som de cada material) e os gráficos (o
+  Sodium, o Iris e o shader, com o menu "Qualidade gráfica").
+- **O jar provado:** o `devilsden-0.2.0+1.20.1.jar` (69.649.895 bytes, MD5 3cf0fdcbca968e8cd3f5e5769714f7ac) passou no servidor de fumaça
+  (184 GameTests, 0 falhas). Os zips de teste do pack estão prontos, fora do Git, na pasta curseforge/teste do build.
+- **A autoauditoria fechou:** a [[aa-1a]] e a [[aa-1b]], e 10 ondas de conserto pelas revisões independentes. A última revisão (22/11)
+  não achou nada alto nem médio. O que ficou, de gravidade baixa, está na [[lista-do-depois]].
+- **O que é do dono, nesta ordem:**
+  1. a 2ª noite (a seção 8 da [[aa-1b]]);
+  2. as respostas da Q46 à Q54 ([[perguntas-ao-dono]]), cada uma com o padrão;
+  3. a instalação limpa (a seção 1 da [[lista-p1]], ~1 h 20 min);
+  4. os envios à CurseForge, só com o sim dele.
+- O plano de 19/11, abaixo, fica como registro.
 
 ## O plano em 19/11/2026, ~23:20
 
@@ -86,3 +89,4 @@ Os outros nomes:
 | `levantamento-*.md` | os 6 levantamentos do código: a criatura, as entidades, o loot, o som, o cliente e o pacote, o processo |
 | `pesquisa-*.md` | as 6 pesquisas na web: o mob no Fabric, o terror, os shaders, o som, o loot, o pacote |
 | `lista-<id>.md` | a lista de cada frente, escrita por ela (a 1ª tarefa de cada uma) |
+| [[lista-do-depois]] | o que ficou conhecido, de gravidade baixa, depois do main final (22/11/2026) |
