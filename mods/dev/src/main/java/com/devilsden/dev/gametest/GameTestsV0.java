@@ -1,11 +1,14 @@
 package com.devilsden.dev.gametest;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
+import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.dev.DevilsDenDev;
 import com.devilsden.criaturas.entidade.Fase;
@@ -21,6 +24,7 @@ import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -29,6 +33,7 @@ import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -140,7 +145,7 @@ public class GameTestsV0 implements FabricGameTest {
 		}
 		for (Entity e : level.getAllEntities()) {
 			if (e instanceof CriaturaDoVirus c && !c.isRemoved() && !DE_TESTE.contains(c.getUUID()) && AVISADAS.add(c.getUUID())) {
-				DevilsDenDev.LOGGER.warn(String.format(java.util.Locale.ROOT,
+				DevilsDenDev.LOGGER.warn(String.format(Locale.ROOT,
 						"[aviso] uma criatura que não é de teste nenhum em andamento: a semente %d em (%.1f, %.1f, %.1f), a fase %s, o dono %s "
 								+ "(a do diretor de um teste da V5 também aparece aqui: ela não passa pela rede)", c.getSemente(), c.getX(), c.getY(),
 						c.getZ(), c.fase(), c.dono()));
@@ -463,5 +468,61 @@ public class GameTestsV0 implements FabricGameTest {
 			ajudante.assertTrue(c.isRemoved(), "ainda no mundo: " + c.fase());
 			servidor.setDifficulty(antes, true);
 		});
+	}
+
+	/**
+	 * O SUMMON PELO CONSOLE (22/11/2026, o pedido da P1: a 2.5 do plano, "o summon pelo console funciona"; o servidor dedicado de fumaça para
+	 * no EULA, e o GameTestServer não tem console): o {@code summon devilsden_criaturas:criatura x y z} pela fonte do CONSOLE do servidor (o
+	 * {@code createCommandSourceStack}, a permissão 4), com a saída calada, numa posição do teste. Confere o id do tipo no registro (o
+	 * {@code CriaturaDoVirus.registrar}: {@code DevilsDenCriaturas.id("criatura")}) e que nasceu ali UMA criatura do tipo certo, viva, no ponto
+	 * dado. As novas se contam pela diferença no mundo inteiro (as de antes do comando e as de depois; nada mais nasce durante o método
+	 * do teste), então uma que nascesse fora do ponto também conta e também sai: a rede ({@link #soDoTeste}) liga cada nova ao teste antes
+	 * das asserções, e o {@link #tirar} a tira no fim. Num lote só dele.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v0_summon")
+	public void oSummonPeloConsoleFunciona(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		MinecraftServer servidor = level.getServer();
+		// a fonte do console invoca no overworld (o createCommandSourceStack, MinecraftServer.java:1441): fora dele, a criatura nasceria longe
+		// do teste, e solta
+		ajudante.assertTrue(level == servidor.overworld(), "o teste não roda no overworld, onde o console invoca: " + level.dimension().location());
+		ResourceLocation id = DevilsDenCriaturas.id("criatura");
+		ajudante.assertTrue(id.equals(BuiltInRegistries.ENTITY_TYPE.getKey(CriaturaDoVirus.TIPO)),
+				"o id do tipo no registro: " + BuiltInRegistries.ENTITY_TYPE.getKey(CriaturaDoVirus.TIPO) + " (esperado " + id + ")");
+		BlockPos p = ajudante.absolutePos(new BlockPos(3, 1, 3));
+		double x = p.getX() + 0.5;
+		double y = p.getY();
+		double z = p.getZ() + 0.5;
+		// o sinal das soltas ANTES de pôr a nova, como no criatura(...) (só o log, nada falha)
+		infoDo(ajudante);
+		avisarAsSoltas(level);
+		Set<UUID> antes = new HashSet<>();
+		for (Entity e : level.getAllEntities()) {
+			if (e instanceof CriaturaDoVirus) {
+				antes.add(e.getUUID());
+			}
+		}
+		// as coordenadas com o ponto decimal: o summon não soma o 0,5 do centro (o centerCorrect só vale para o número inteiro)
+		String comando = String.format(Locale.ROOT, "summon %s %.1f %.1f %.1f", id, x, y, z);
+		int resultado = servidor.getCommands().performPrefixedCommand(servidor.createCommandSourceStack().withSuppressedOutput(), comando);
+		List<CriaturaDoVirus> nascidas = new ArrayList<>();
+		for (Entity e : level.getAllEntities()) {
+			if (e instanceof CriaturaDoVirus c && !antes.contains(c.getUUID())) {
+				// a rede liga cada nova ao teste ANTES das asserções: se uma falhar, nada fica solto
+				nascidas.add(soDoTeste(ajudante, c));
+			}
+		}
+		try {
+			ajudante.assertTrue(resultado == 1, "o summon pelo console devolveu " + resultado + " (\"" + comando + "\")");
+			ajudante.assertTrue(nascidas.size() == 1, "nasceram " + nascidas.size() + " criaturas com o summon (o esperado: uma só)");
+			CriaturaDoVirus c = nascidas.get(0);
+			ajudante.assertTrue(c.getType() == CriaturaDoVirus.TIPO, "o tipo: " + c.getType());
+			ajudante.assertTrue(c.isAlive() && !c.isRemoved(), "a criatura do summon não está viva");
+			ajudante.assertTrue(c.distanceToSqr(x, y, z) < 0.01, String.format(Locale.ROOT, "nasceu em (%.2f, %.2f, %.2f), não em (%.1f, %.1f, %.1f)",
+					c.getX(), c.getY(), c.getZ(), x, y, z));
+		} finally {
+			tirar(ajudante, nascidas.toArray(new Entity[0]));
+		}
+		ajudante.succeed();
 	}
 }
