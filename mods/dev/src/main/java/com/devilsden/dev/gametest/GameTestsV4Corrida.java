@@ -225,8 +225,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 
 	/**
 	 * A ESCALADORA PRESA SOB O BEIRAL: o abrigo fechado de pedregulho posto com beiral (o vão de 5 × 5 e 3 de altura), na N2, o jogador no
-	 * meio; ela encostada na parede sul, no ar, debaixo do beiral. Ela sobe e fica presa (o beiral a segura fora do chão). Ela tem de começar a
-	 * roer (a 1ª rachadura) nos 15 s, SEM a saída de emergência antes: presa na parede de um abrigo fechado, ela rói a parede.
+	 * meio; ela posta JÁ presa, encostada na parede sul com a cabeça a 0,01 bloco do beiral (o beiral a segura fora do chão; ela nunca pisa).
+	 * Ela tem de começar a roer (a 1ª rachadura) nos 15 s, SEM a saída de emergência antes: presa na parede de um abrigo fechado, ela rói a
+	 * parede. (Até 22/11/2026 ela era posta a 1 bloco do chão: com a olhada no ar sem gastar a vaga, o {@code 66c0b43f}, ela caía, pousava no
+	 * tique 7 e planejava do chão antes de subir, a rodada no cliente de 22/11/2026 00:55, e o teste não passava mais pela regra da presa.)
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_beiral", timeoutTicks = TEMPO)
 	public void aEscaladoraPresaSobOBeiralRoi(GameTestHelper a) {
@@ -234,6 +236,8 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		abrigoComBeiral(a, 5, 5, 3, PEDREGULHO, true);
 		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 5.5, 0, 5.5);
 		CriaturaDoVirus c = naParede(a, 5.5, 1.0, 9.0, ESCALADORA, 2);
+		// já presa: a cabeça a 0,01 bloco debaixo do beiral (o y 3), encostada na parede
+		c.moveTo(c.getX(), a.absolutePos(BlockPos.ZERO).getY() + 3.0 - c.getBbHeight() - 0.01, c.getZ(), 180.0F, 0.0F);
 		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
 		if (!c.genoma().escalador()) {
 			GameTestsV4Abrigo.tirar(a, c, j);
