@@ -236,8 +236,11 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		abrigoComBeiral(a, 5, 5, 3, PEDREGULHO, true);
 		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 5.5, 0, 5.5);
 		CriaturaDoVirus c = naParede(a, 5.5, 1.0, 9.0, ESCALADORA, 2);
-		// já presa: a cabeça a 0,01 bloco debaixo do beiral (o y 3), encostada na parede
+		// já presa: a cabeça a 0,01 bloco debaixo do beiral (o y 3), encostada na parede; e a navegação com a velocidade de quem já andou (a
+		// rodada no cliente de 22/11/2026 01:04: posta no ar, ela CAÍA, porque o speedModifier de uma navegação que nunca achou caminho é 0, e
+		// o empurrão da aranha, sem caminho no ar, não a movia até a parede)
 		c.moveTo(c.getX(), a.absolutePos(BlockPos.ZERO).getY() + 3.0 - c.getBbHeight() - 0.01, c.getZ(), 180.0F, 0.0F);
+		c.getNavigation().setSpeedModifier(1.0);
 		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
 		if (!c.genoma().escalador()) {
 			GameTestsV4Abrigo.tirar(a, c, j);
