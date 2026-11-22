@@ -738,6 +738,35 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		aPortaAbertaDeixaPassar(a, 0.90, false, false, true, 300);
 	}
 
+	// ---------------------------------------------------------------- o roer a cada estalo (a 7ª onda, o item 6)
+
+	/**
+	 * O ROER A CADA ESTALO NUM BLOCO MOLE (a 7ª onda, o item 6, a prova no lote da classe): o cômodo de terra POSTA, a N2, ela de fora e sem o
+	 * gene de escalar; o 1º bloco sai em 4 a 8 s, e o último ROER (106) dele sai num tique ≥ a 1ª rachadura + t - 20 (o estalo do progresso
+	 * 20 × piso(t / 20)). A mesma conta do {@code aBrechaNoComodoDePedregulho} (o pedregulho, 15 a 30 s), num bloco que cabe nos 15 s do
+	 * teste: o do pedregulho, sozinho no cliente, perdeu o ponto e foi embora antes E depois dos consertos (as rodadas de 22/11/2026 04:13 e
+	 * 04:39), e o vermelho da mutação do ROER só no 1º estalo não saía lá.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_roer_terra", timeoutTicks = TEMPO)
+	public void oRoerMandaOROERACadaEstalo(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, TERRA, true);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 9, sementeDeLargura(0x4A60L, 0.80), 2);
+		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		a.succeedWhen(() -> {
+			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (rachaduras: " + e.rachadasOnde.size() + "; " + e.motivo() + ")");
+			int t = e.temposDeRoer.get(0);
+			a.assertTrue(c.emitidoEm(EventosDaCriatura.ROER) >= e.primeiraRachadura + t - 20, "o roer não mandou o ROER (106) a cada estalo: o último "
+					+ "saiu no tique " + c.emitidoEm(EventosDaCriatura.ROER) + ", a 1ª rachadura no " + e.primeiraRachadura + ", o bloco em " + t + " tiques");
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o roer na terra: o 1º bloco em %d tiques, o último ROER no tique %d (a 1ª rachadura no %d)",
+					t, c.emitidoEm(EventosDaCriatura.ROER), e.primeiraRachadura));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
 	// ---------------------------------------------------------------- o gancho do levantar (a 7ª onda, o item 8)
 
 	/**
