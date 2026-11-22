@@ -305,8 +305,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	public void aNavegacaoEhANossa(GameTestHelper a) {
 		arena(a);
 		CriaturaDoVirus c = criatura(a, 2, 0, 2, 0x4A01L, 2);
-		ajudarNavegacao(a, c);
-		tirar(a, c);
+		try {
+			ajudarNavegacao(a, c);
+		} finally {
+			// a higiene dos GameTests (22/11/2026): se a conta da navegação falhar, a criatura não fica solta para caçar em outro lote
+			tirar(a, c);
+		}
 		a.succeed();
 	}
 

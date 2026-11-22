@@ -77,6 +77,28 @@ public class GameTestsV0 implements FabricGameTest {
 		ajudante.getLevel().getServer().getPlayerList().remove(jogador);
 	}
 
+	/**
+	 * Tira do mundo o que o teste pôs (22/11/2026, a higiene dos GameTests): a entidade sai (o {@code discard}), o jogador de teste sai da
+	 * lista (o {@link #remover}). A criatura de um teste NUNCA sobrevive ao teste dela: solta, ela caça o jogador em sobrevivência de outro
+	 * lote (o 23º expresso: a do {@code naoSomeLonge} pegou o jogador do {@code atordoaEVolta}).
+	 */
+	public static void tirar(GameTestHelper ajudante, Entity... quem) {
+		for (Entity e : quem) {
+			if (e instanceof ServerPlayer j) {
+				if (!j.isRemoved()) {
+					remover(ajudante, j);
+				}
+			} else if (e != null && !e.isRemoved()) {
+				e.discard();
+			}
+		}
+	}
+
+	/** A rede do tempo esgotado: 2 tiques antes do fim do tempo do teste (o que falhou por tempo), tira o que ele pôs. */
+	public static void aoFim(GameTestHelper ajudante, int timeout, Entity... quem) {
+		ajudante.runAfterDelay(timeout - 2, () -> tirar(ajudante, quem));
+	}
+
 	/** Uma criatura com a semente dada ANTES do addFreshEntity (como o diretor faz), no meio do bloco relativo. */
 	public static CriaturaDoVirus criatura(GameTestHelper ajudante, BlockPos relativo, long semente) {
 		ServerLevel level = ajudante.getLevel();
@@ -98,25 +120,30 @@ public class GameTestsV0 implements FabricGameTest {
 		BlockPos p = ajudante.absolutePos(new BlockPos(1, 1, 1));
 		jogador.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(1, 1, 4), 7L);
-		c.setTarget(jogador);
-		c.ordenar(Ordem.CACAR);
-		ajudante.assertTrue(c.fase() == Fase.CACA, "não está caçando: " + c.fase());
-		boolean feriu = c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 1000.0F);
-		ajudante.assertTrue(feriu, "a pancada não feriu");
-		ajudante.assertTrue(c.isAlive() && !c.isRemoved() && !c.isDeadOrDying(), "a pancada a matou");
-		ajudante.assertTrue(c.getHealth() >= CriaturaDoVirus.PISO_DA_VIDA, "a vida passou do piso: " + c.getHealth());
-		ajudante.assertTrue(c.fase() == Fase.ATORDOADA, "não ficou atordoada: " + c.fase());
-		// mais pancadas atordoada: não morre, não renova o tempo
-		c.invulnerableTime = 0;
-		c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 1000.0F);
-		ajudante.assertTrue(c.isAlive() && c.fase() == Fase.ATORDOADA, "a 2ª pancada mudou a fase: " + c.fase());
+		aoFim(ajudante, 800, c, jogador);
+		try {
+			c.setTarget(jogador);
+			c.ordenar(Ordem.CACAR);
+			ajudante.assertTrue(c.fase() == Fase.CACA, "não está caçando: " + c.fase());
+			boolean feriu = c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 1000.0F);
+			ajudante.assertTrue(feriu, "a pancada não feriu");
+			ajudante.assertTrue(c.isAlive() && !c.isRemoved() && !c.isDeadOrDying(), "a pancada a matou");
+			ajudante.assertTrue(c.getHealth() >= CriaturaDoVirus.PISO_DA_VIDA, "a vida passou do piso: " + c.getHealth());
+			ajudante.assertTrue(c.fase() == Fase.ATORDOADA, "não ficou atordoada: " + c.fase());
+			// mais pancadas atordoada: não morre, não renova o tempo
+			c.invulnerableTime = 0;
+			c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 1000.0F);
+			ajudante.assertTrue(c.isAlive() && c.fase() == Fase.ATORDOADA, "a 2ª pancada mudou a fase: " + c.fase());
+		} catch (RuntimeException e) {
+			tirar(ajudante, c, jogador);
+			throw e;
+		}
 		ajudante.succeedWhen(() -> {
 			ajudante.assertTrue(c.fase() == Fase.CACA, "ainda " + c.fase());
 			ajudante.assertTrue(c.getHealth() == c.getMaxHealth(), "a vida não voltou cheia: " + c.getHealth());
 			ajudante.assertTrue(c.isAlive() && !c.isRemoved(), "sumiu");
-			if (!jogador.isRemoved()) {
-				remover(ajudante, jogador);
-			}
+			// a criatura E o jogador saem: solta, ela caçaria o jogador de outro lote
+			tirar(ajudante, c, jogador);
 		});
 	}
 
@@ -125,12 +152,18 @@ public class GameTestsV0 implements FabricGameTest {
 	public void oKillRemove(GameTestHelper ajudante) {
 		MinecraftServer servidor = ajudante.getLevel().getServer();
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 11L);
-		servidor.getCommands().performPrefixedCommand(servidor.createCommandSourceStack().withSuppressedOutput(), "kill " + c.getStringUUID());
-		ajudante.assertTrue(c.isRemoved(), "o /kill não a removeu");
-		ajudante.assertTrue(c.getRemovalReason() == Entity.RemovalReason.KILLED, "removida por " + c.getRemovalReason());
-		CriaturaDoVirus v = criatura(ajudante, new BlockPos(5, 1, 5), 12L);
-		v.hurt(ajudante.getLevel().damageSources().fellOutOfWorld(), 4.0F);
-		ajudante.assertTrue(v.isRemoved(), "o vazio não a removeu");
+		CriaturaDoVirus v = null;
+		try {
+			servidor.getCommands().performPrefixedCommand(servidor.createCommandSourceStack().withSuppressedOutput(), "kill " + c.getStringUUID());
+			ajudante.assertTrue(c.isRemoved(), "o /kill não a removeu");
+			ajudante.assertTrue(c.getRemovalReason() == Entity.RemovalReason.KILLED, "removida por " + c.getRemovalReason());
+			v = criatura(ajudante, new BlockPos(5, 1, 5), 12L);
+			v.hurt(ajudante.getLevel().damageSources().fellOutOfWorld(), 4.0F);
+			ajudante.assertTrue(v.isRemoved(), "o vazio não a removeu");
+		} finally {
+			// se o /kill ou o vazio falharem, a criatura não fica solta
+			tirar(ajudante, c, v);
+		}
 		ajudante.succeed();
 	}
 
@@ -165,10 +198,19 @@ public class GameTestsV0 implements FabricGameTest {
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(3, 1, 3), 13L);
 		Boat barco = ajudante.spawn(EntityType.BOAT, new BlockPos(3, 1, 3));
 		Minecart carrinho = ajudante.spawn(EntityType.MINECART, new BlockPos(5, 1, 3));
-		ajudante.assertFalse(c.startRiding(barco), "subiu no barco");
-		ajudante.assertFalse(c.startRiding(carrinho), "subiu no carrinho");
+		try {
+			ajudante.assertFalse(c.startRiding(barco), "subiu no barco");
+			ajudante.assertFalse(c.startRiding(carrinho), "subiu no carrinho");
+		} catch (RuntimeException e) {
+			tirar(ajudante, c, barco, carrinho);
+			throw e;
+		}
 		ajudante.runAfterDelay(40, () -> {
-			ajudante.assertFalse(c.isPassenger(), "o barco a levou (o empurrão do barco)");
+			try {
+				ajudante.assertFalse(c.isPassenger(), "o barco a levou (o empurrão do barco)");
+			} finally {
+				tirar(ajudante, c, barco, carrinho);
+			}
 			ajudante.succeed();
 		});
 	}
@@ -183,25 +225,29 @@ public class GameTestsV0 implements FabricGameTest {
 		ajudante.assertTrue(tipo.clientTrackingRange() == CriaturaDoVirus.RASTREIO_CHUNKS, "o rastreio: " + tipo.clientTrackingRange());
 		ajudante.assertTrue(tipo.getCategory() == MobCategory.MONSTER, "a categoria: " + tipo.getCategory());
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 42L);
-		ajudante.assertTrue(c.getSemente() == 42L && c.genoma().semente() == 42L, "a semente dada antes do addFreshEntity não ficou");
-		// o caminho do disco: o chunk grava cada entidade pelo save(tag) (o EntityStorage), e a nossa responde "não"
-		ajudante.assertFalse(c.save(new CompoundTag()), "a criatura se gravaria com o chunk");
-		// a semente volta igual pelo NBT (o /summon com dados, o /data): um long, nunca um double
-		CompoundTag dados = c.saveWithoutId(new CompoundTag());
-		CriaturaDoVirus copia = CriaturaDoVirus.TIPO.create(ajudante.getLevel());
-		copia.load(dados);
-		ajudante.assertTrue(copia.getSemente() == 42L && copia.genoma().equals(c.genoma()), "a semente não voltou igual: " + copia.getSemente());
-		ajudante.assertTrue(c.getMaxHealth() == (float) CriaturaDoVirus.VIDA, "a vida: " + c.getMaxHealth());
-		ajudante.assertTrue(c.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) == CriaturaDoVirus.DANO, "o dano");
-		ajudante.assertTrue(c.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) == CriaturaDoVirus.VELOCIDADE, "a velocidade");
-		ajudante.assertTrue(c.getAttributeBaseValue(Attributes.FOLLOW_RANGE) == CriaturaDoVirus.SEGUIR, "o seguir");
-		double recuo = c.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-		ajudante.assertTrue(recuo >= 0.8 && recuo <= 1.0, "o recuo: " + recuo);
-		ajudante.assertTrue(c.maxUpStep() == CriaturaDoVirus.DEGRAU, "o degrau: " + c.maxUpStep());
-		ajudante.assertTrue(c.getBbWidth() < 1.0F, "a largura " + c.getBbWidth() + " não passa na porta");
-		ajudante.assertTrue(ajudante.getLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).containsKey(DanoDaCriatura.CHAVE),
-				"o tipo de dano devilsden_criaturas:criatura não carregou");
-		ajudante.assertTrue(ajudante.getLevel().getGameRules().getBoolean(DiretorDaNoite.REGRA), "a regra criaturasDaNoite começa desligada");
+		try {
+			ajudante.assertTrue(c.getSemente() == 42L && c.genoma().semente() == 42L, "a semente dada antes do addFreshEntity não ficou");
+			// o caminho do disco: o chunk grava cada entidade pelo save(tag) (o EntityStorage), e a nossa responde "não"
+			ajudante.assertFalse(c.save(new CompoundTag()), "a criatura se gravaria com o chunk");
+			// a semente volta igual pelo NBT (o /summon com dados, o /data): um long, nunca um double (a cópia nunca entra no mundo)
+			CompoundTag dados = c.saveWithoutId(new CompoundTag());
+			CriaturaDoVirus copia = CriaturaDoVirus.TIPO.create(ajudante.getLevel());
+			copia.load(dados);
+			ajudante.assertTrue(copia.getSemente() == 42L && copia.genoma().equals(c.genoma()), "a semente não voltou igual: " + copia.getSemente());
+			ajudante.assertTrue(c.getMaxHealth() == (float) CriaturaDoVirus.VIDA, "a vida: " + c.getMaxHealth());
+			ajudante.assertTrue(c.getAttributeBaseValue(Attributes.ATTACK_DAMAGE) == CriaturaDoVirus.DANO, "o dano");
+			ajudante.assertTrue(c.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) == CriaturaDoVirus.VELOCIDADE, "a velocidade");
+			ajudante.assertTrue(c.getAttributeBaseValue(Attributes.FOLLOW_RANGE) == CriaturaDoVirus.SEGUIR, "o seguir");
+			double recuo = c.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
+			ajudante.assertTrue(recuo >= 0.8 && recuo <= 1.0, "o recuo: " + recuo);
+			ajudante.assertTrue(c.maxUpStep() == CriaturaDoVirus.DEGRAU, "o degrau: " + c.maxUpStep());
+			ajudante.assertTrue(c.getBbWidth() < 1.0F, "a largura " + c.getBbWidth() + " não passa na porta");
+			ajudante.assertTrue(ajudante.getLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).containsKey(DanoDaCriatura.CHAVE),
+					"o tipo de dano devilsden_criaturas:criatura não carregou");
+			ajudante.assertTrue(ajudante.getLevel().getGameRules().getBoolean(DiretorDaNoite.REGRA), "a regra criaturasDaNoite começa desligada");
+		} finally {
+			tirar(ajudante, c);
+		}
 		ajudante.succeed();
 	}
 
@@ -209,13 +255,17 @@ public class GameTestsV0 implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void asImunidades(GameTestHelper ajudante) {
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 21L);
-		var danos = ajudante.getLevel().damageSources();
-		ajudante.assertFalse(c.hurt(danos.fall(), 30.0F), "a queda feriu");
-		ajudante.assertFalse(c.hurt(danos.inWall(), 30.0F), "a parede feriu");
-		ajudante.assertFalse(c.hurt(danos.cactus(), 30.0F), "o cacto feriu");
-		ajudante.assertFalse(c.hurt(danos.sweetBerryBush(), 30.0F), "o espinho feriu");
-		ajudante.assertTrue(c.getHealth() == c.getMaxHealth(), "a vida baixou: " + c.getHealth());
-		ajudante.assertTrue(c.hurt(danos.onFire(), 2.0F), "o fogo não feriu");
+		try {
+			var danos = ajudante.getLevel().damageSources();
+			ajudante.assertFalse(c.hurt(danos.fall(), 30.0F), "a queda feriu");
+			ajudante.assertFalse(c.hurt(danos.inWall(), 30.0F), "a parede feriu");
+			ajudante.assertFalse(c.hurt(danos.cactus(), 30.0F), "o cacto feriu");
+			ajudante.assertFalse(c.hurt(danos.sweetBerryBush(), 30.0F), "o espinho feriu");
+			ajudante.assertTrue(c.getHealth() == c.getMaxHealth(), "a vida baixou: " + c.getHealth());
+			ajudante.assertTrue(c.hurt(danos.onFire(), 2.0F), "o fogo não feriu");
+		} finally {
+			tirar(ajudante, c);
+		}
 		ajudante.succeed();
 	}
 
@@ -229,10 +279,15 @@ public class GameTestsV0 implements FabricGameTest {
 		BlockPos p = ajudante.absolutePos(new BlockPos(2, 1, 2));
 		jogador.moveTo(p.getX() + 200.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 31L);
-		ajudante.assertFalse(c.removeWhenFarAway(1.0E6), "o removeWhenFarAway");
-		c.checkDespawn();
-		ajudante.assertFalse(c.isRemoved(), "o checkDespawn a tirou");
-		remover(ajudante, jogador);
+		try {
+			ajudante.assertFalse(c.removeWhenFarAway(1.0E6), "o removeWhenFarAway");
+			c.checkDespawn();
+			ajudante.assertFalse(c.isRemoved(), "o checkDespawn a tirou");
+		} finally {
+			// a criatura (que NÃO some sozinha: é o que o teste prova) sai junto com o jogador; solta, ela pegou o jogador do atordoaEVolta
+			// no 23º expresso
+			tirar(ajudante, c, jogador);
+		}
 		ajudante.succeed();
 	}
 
@@ -245,19 +300,22 @@ public class GameTestsV0 implements FabricGameTest {
 		jogador.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
 		jogador.setYHeadRot(0.0F);
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(1, 1, 7), 41L);
-		ajudante.assertTrue(Visao.viu(jogador, c), "de frente e sem nada no meio, não viu");
-		jogador.setYRot(180.0F);
-		jogador.setYHeadRot(180.0F);
-		ajudante.assertFalse(Visao.viu(jogador, c), "de costas, viu");
-		jogador.setYRot(0.0F);
-		jogador.setYHeadRot(0.0F);
-		for (int x = 0; x <= 2; x++) {
-			for (int y = 0; y <= 4; y++) {
-				ajudante.setBlock(new BlockPos(x, y, 4), Blocks.STONE);
+		try {
+			ajudante.assertTrue(Visao.viu(jogador, c), "de frente e sem nada no meio, não viu");
+			jogador.setYRot(180.0F);
+			jogador.setYHeadRot(180.0F);
+			ajudante.assertFalse(Visao.viu(jogador, c), "de costas, viu");
+			jogador.setYRot(0.0F);
+			jogador.setYHeadRot(0.0F);
+			for (int x = 0; x <= 2; x++) {
+				for (int y = 0; y <= 4; y++) {
+					ajudante.setBlock(new BlockPos(x, y, 4), Blocks.STONE);
+				}
 			}
+			ajudante.assertFalse(Visao.viu(jogador, c), "viu através da pedra");
+		} finally {
+			tirar(ajudante, c, jogador);
 		}
-		ajudante.assertFalse(Visao.viu(jogador, c), "viu através da pedra");
-		remover(ajudante, jogador);
 		ajudante.succeed();
 	}
 
@@ -282,10 +340,25 @@ public class GameTestsV0 implements FabricGameTest {
 		MinecraftServer servidor = ajudante.getLevel().getServer();
 		Difficulty antes = ajudante.getLevel().getDifficulty();
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 51L);
+		// a rede do tempo esgotado: a criatura sai e a dificuldade VOLTA (sem isso, o teste que falha deixaria o servidor inteiro no Pacífico)
+		ajudante.runAfterDelay(198, () -> {
+			tirar(ajudante, c);
+			servidor.setDifficulty(antes, true);
+		});
 		servidor.setDifficulty(Difficulty.PEACEFUL, true);
 		c.checkDespawn();
-		ajudante.assertFalse(c.isRemoved(), "o Pacífico a tirou na hora");
-		ajudante.runAfterDelay(5, () -> ajudante.assertTrue(c.fase() == Fase.ENTERRANDO || c.isRemoved(), "no Pacífico não se enterrou: " + c.fase()));
+		if (c.isRemoved()) {
+			servidor.setDifficulty(antes, true);
+			ajudante.fail("o Pacífico a tirou na hora");
+			return;
+		}
+		ajudante.runAfterDelay(5, () -> {
+			if (c.fase() != Fase.ENTERRANDO && !c.isRemoved()) {
+				tirar(ajudante, c);
+				servidor.setDifficulty(antes, true);
+				ajudante.fail("no Pacífico não se enterrou: " + c.fase());
+			}
+		});
 		ajudante.succeedWhen(() -> {
 			ajudante.assertTrue(c.isRemoved(), "ainda no mundo: " + c.fase());
 			servidor.setDifficulty(antes, true);
