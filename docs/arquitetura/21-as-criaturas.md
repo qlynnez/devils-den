@@ -912,7 +912,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas e as portas, 31 testes desde a 8ª onda, 22/11/2026, cada um num lote próprio, `v4c_*`: a escaladora presa na parede e a presa que não fica pendurada pelo tampão, a seção 4.14; a fogueira e o cavar, a fogueira dentro perto dele, o passageiro que desarma o cavar, o alçapão aberto no piso e a luz da tocha perto da fogueira, a 4.6; a fogueira além dele e a além do destino, a 4.2; a porta e o alçapão abertos (cada largura do corpo num teste), o alçapão de través, a veneziana, a cabine da polícia e a porta posta longe dele e de cada lado, a 4.5; o ROER a cada estalo; o gancho do levantar) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas e as portas, 34 testes desde a 9ª onda, 22/11/2026, cada um num lote próprio, `v4c_*`: a escaladora presa na parede e a presa que não fica pendurada pelo tampão, a seção 4.14; a fogueira e o cavar, a fogueira dentro perto dele, o passageiro que desarma o cavar, o alçapão aberto no piso e a luz da tocha perto da fogueira, a 4.6; a fogueira além dele e a além do destino, a 4.2; a porta e o alçapão abertos (cada largura do corpo num teste), o alçapão de través, a veneziana, a cabine da polícia, a porta posta longe dele e de cada lado, e o laço (a porta entre cercas e entre grades, o alçapão com a barreira), a 4.5; o ROER a cada estalo; o gancho do levantar) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt`; `alpha-aa-v4p2e.txt` (o `/test runall GameTestsV4Corrida` no cliente) | — |
 
@@ -979,7 +979,7 @@ nem faro. As flechas do alto seguem sobre o atirador (ferida, ela sente de onde 
 | a noite | a porta de madeira posta | o vidro posto | o resto posto | o gerado |
 |---|---|---|---|---|
 | N1 | só apanha (uma batida a cada 1 a 1,5 s) | só arranha | só arranha | nunca |
-| N2 em diante | abre em 6 a 10 s, com o rangido, e fica aberta | quebra em 1 a 2 s | pela dureza: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10, nunca | nunca |
+| N2 em diante | a FECHADA abre em 6 a 10 s, com o rangido, e fica aberta; a folha que JÁ ESTÁ ABERTA e de través é ROMPIDA no mesmo tempo (o bloco sai, com o som de romper, as duas metades da porta juntas, e as marcas do posto apagadas) | quebra em 1 a 2 s | pela dureza: < 1, 4 a 8 s; 1 a 2,5, 15 a 30 s; 2,5 a 10, 45 a 90 s; ≥ 10, nunca | nunca |
 
 O vidro é o das tags da convenção, o do som de vidro do jogo (`SoundType.GLASS`) e o VIDRO da S0 (`SonsDosMateriais.tipo(Material.VIDRO)`,
 outro objeto: o balcão, o box e as garrafas da decoração; desde 21/11/2026). Na N1 ela troca de lugar a cada 15 a 30 s. A noite pesada:
@@ -1010,8 +1010,13 @@ seguraram no vão, e a saída de emergência a levou).
 - **A de través segue parede para ela** (a 8ª onda, o item 2: antes, toda folha aberta sumia, e ela atravessava o alçapão de través até
   na N1): a folha de pé no meio do vão, sem nada atrás (a porta comum fechada, o alçapão posto no chão do vão e aberto, a porta de lado
   aberta). Na busca comum, a aberta de través é `BLOCKED`, e a porta de lado fechada encostada é passagem (`DOOR_OPEN`). Da N2, o
-  `TempoDeRoer.aForcar` dá PORTA à folha de través posta (aberta ou fechada) e ao alçapão e ao portão fechados: forçar é tirar a folha do
-  vão (a fechada abre, a aberta de través FECHA), e a porta de lado fechada fica encostada e não vira porta de novo. Na N1 ela só bate.
+  `TempoDeRoer.aForcar` dá PORTA à folha de través posta (aberta ou fechada) e ao alçapão e ao portão fechados, e forçar é tirar a folha
+  do vão: a FECHADA abre e fica aberta; a que JÁ ESTÁ ABERTA de través (a porta de lado, o alçapão posto no chão do vão, a porta entre
+  cerca, grade, muro, escada ou folha de árvore, batentes sem face firme) é ROMPIDA (o `RoerOAbrigo.romperAFolha`: sai como o bloco
+  roído, com o som de romper, o 2001, a outra metade da porta junto, e as marcas do posto das duas metades apagadas; a 9ª onda,
+  22/11/2026, a decisão do integrador). Cada folha cede no máximo duas vezes (abrir, depois romper), e nenhuma porta posta fica zona
+  segura: na 8ª onda, forçar a aberta a FECHAVA, e a porta entre cercas abria pela metade de baixo, fechava pela de cima e o plano
+  seguinte a abria de novo, sem fim (o laço). A porta de lado fechada fica encostada e não vira porta de novo. Na N1 ela só bate.
 - **O olhar dela segue a forma do jogo** (a 8ª onda, o item 3): o `getVisualShape` do mixin devolve a colisão do jogo para todo mundo (o
   do jogo chamaria o `getCollisionShape` do mixin, e a folha sumia também da linha de visão dela: a 5.2). A forma do bloco, o desenho, o
   caminho, o jogador e os outros bichos ficam como no jogo; o portão da cerca aberto já não tinha colisão no jogo (`FenceGateBlock.java`
@@ -1022,8 +1027,11 @@ seguraram no vão, e a saída de emergência a levou).
   colisão vazia só para esse corpo, e o olhar pela forma do bloco. Sem mixin novo, e nada da geração mudou.
 - **Os GameTests**, na `GameTestsV4Corrida`: a porta forçada, a deixada aberta e o alçapão deixado aberto, cada largura do corpo num
   teste, passam se ela ENTRA no cômodo OU o acerta do vão (o que a regra pede: a casa com a porta aberta não é zona segura); o alçapão de
-  través na N1 (`oAlcapaoAtravessadoSeguraElaNaN1`) e na N2 (`oAlcapaoAtravessadoElaForcaNaN2`), a veneziana
-  (`aVenezianaEscondeOJogador`) e a cabine (`aCabineDaPoliciaDeixaPassarPelaPortaAberta` e `aCabineDaPoliciaDeixaPassarPeloVao`).
+  través na N1 (`oAlcapaoAtravessadoSeguraElaNaN1`) e na N2 (`oAlcapaoAtravessadoElaForcaNaN2`: ela entra depois de forçar, no máximo
+  uma forçada por folha), o laço (`aPortaEntreCercasNaoPrendeEla`, `aPortaEntreGradesNaoPrendeEla` e
+  `oAlcapaoAtravessadoComBarreiraSemLaco`: no máximo 2 forçadas, e ela chega à barreira de dentro), a veneziana
+  (`aVenezianaEscondeOJogador`) e a cabine (`aCabineDaPoliciaDeixaPassarPelaPortaAberta` e `aCabineDaPoliciaDeixaPassarPeloVao`). O
+  `aPortaForcadaDeixaPassarALargura080` não é obrigatório desde a 9ª onda (`required = false`): o limite conhecido, na V4E-01 da lista.
 
 **A porta posta longe dele também é brecha** (a 8ª onda da revisão, 22/11/2026, o item 1): o nó da porta, do portão ou da cerca postos
 FECHADOS vira passagem quando a busca o expande (o `getNeighbors` do `AvaliadorDaCriatura`, no modo brecha, troca o tipo da casa,
