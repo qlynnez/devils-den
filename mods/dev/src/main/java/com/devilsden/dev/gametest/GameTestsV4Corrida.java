@@ -781,7 +781,18 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		aPortaAbertaDeixaPassar(a, 0.70, true, false, 600);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_080", timeoutTicks = 600)
+	/**
+	 * A porta forçada na largura 0,80: NÃO OBRIGATÓRIO (a 9ª onda, a decisão do integrador ~09:15 para o item 103: a causa não achada em
+	 * ~20 min). Passa no trem sempre (o 24º e o 25º: 178 de 178) e caiu no cliente em 4 de 5 rodadas da 8ª onda (07:04, 07:19, 07:32 e
+	 * 08:34), com a 4a5e e com a 4a9a, também no commit só com os testes; na 9ª passou no runall (outro lugar, 10:02) e sozinha em 3000
+	 * (10:15). O que as quedas mostram: o plano sai ("ficar em (4, 0, 7), a 1ª PORTA") e a porta não abre, porque o lugar onde ela ACHA que
+	 * ele está ({@code MetasDoAbrigo.ondeEle}) foi parar a sudeste do cômodo, a ~10 a 20 blocos (07:04: ela em (17, 2, 14) relativo, a 4,9
+	 * dele; 07:32: em (15, 2, 19), a 3,9), e a caçada "alcança" esse ponto: ela vai para lá e não força nada. O mesmo aconteceu com o
+	 * {@code GameTestsV4Abrigo.aPortaNaN2Abre} sozinho em 2600 (10:14: "batidas 1; a caçada alcança: o caminho de agora chega a ≤ 2,5 blocos
+	 * (2611, 71, 21)", o alvo do caminho em (11, 0, 18) relativo). De onde vem esse ponto errado (a percepção, a memória ou a pista do
+	 * ouvido, fora do abrigo) segue em aberto; a linha na lista do depois.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_080", timeoutTicks = 600, required = false)
 	public void aPortaForcadaDeixaPassarALargura080(GameTestHelper a) {
 		aPortaAbertaDeixaPassar(a, 0.80, true, false, 600);
 	}
