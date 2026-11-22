@@ -254,8 +254,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/**
 	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
 	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
-	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 1,26 e a altura de 0,875 a 1,75 (a criatura larga não passa na
-	 * porta de 1 bloco, e a baixa passa por baixo do alçapão).
+	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,99 (o teto Genoma.LARGURA_MAXIMA: toda escala passa na porta
+	 * de 1 bloco) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela cabe no túnel de 1).
 	 */
 	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
 		for (long s = base; ; s++) {
@@ -1769,7 +1769,10 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		});
 	}
 
-	/** O túnel de 1 de altura na pedra gerada (a caixa dela, 1,25, não cabe), N2: ela se enterra e sai ao lado do jogador. */
+	/**
+	 * O túnel de 1 de altura na pedra gerada, N2, com a semente cuja caixa rastejando passa de 1,05 (não cabe): ela se enterra e sai ao lado
+	 * do jogador. Abaixo da escala 0,8 a caixa fica abaixo de 1 bloco, e ela entra andando.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_tunel", timeoutTicks = 400)
 	public void oTunelDeUmDeAltura(GameTestHelper a) {
 		arena(a);
