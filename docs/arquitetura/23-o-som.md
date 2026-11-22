@@ -777,11 +777,13 @@ distância não toca (o bote e o alarme só até 32; o passo, o golpe sem efeito
     do jogo (o quadro só soa com o `doEntityDrops` ligado; o pendurado que já era calado cai mudo). No pilar que afunda (a 4ª onda), a base
     tirada vai sem a procura dos pendurados: a coluna a enche de novo no mesmo tique, e o pendurado preso nela fica, no bloco que desceu, como
     no jogo; só cai o que continuou sem apoio (a moldura no lado do topo). Fica de fora o que quebra num tique depois, pelo tique agendado
-    (o `updateShape` agenda, e no tique vem o `destroyBlock`, ou, no bloco que cai, o `FallingBlockEntity.fall`: ele vira a entidade que cai,
-    e o som, quando há, é o do pouso; tudo fora da zona; a lista inteira da 1.20.1, a 5ª e a 6ª onda): a cana-de-açúcar, o cacto,
-    o bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a alga (e o talo de alga), a planta e a flor do coro, o
-    caule da plantaforma grande, o andaime, o espeleotema pontiagudo em pé e o bloco que cai. A muda de bambu e a trepadeira comum quebram na hora e já saem caladas. No
-    abrigo, raro.
+    (o `updateShape` agenda, e no tique vem o `destroyBlock`, ou, no bloco que cai, o `FallingBlockEntity.fall`: ele vira a entidade que
+    cai, e o som, quando há, é o do pouso; tudo fora da zona; a lista inteira da 1.20.1, a 5ª e a 6ª onda): a cana-de-açúcar, o cacto, o
+    bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a alga (e o talo de alga), a planta e a flor do coro, o
+    caule da plantaforma grande, o andaime, o espeleotema pontiagudo em pé e o bloco que cai; e o que se apoia neles quebra junto, no tique
+    deles, também fora da zona (por exemplo, a folha da plantaforma grande em cima do caule; a tocha, a placa, o botão, a alavanca ou a
+    escada presos no bloco que cai, que estouram com o som do jogo). A muda de bambu e a trepadeira comum quebram na hora e já saem caladas.
+    No abrigo, raro.
   O sinal do diretor que tocaria a voz dela é da V5 (o `algumaQueSoa` a pula). Os GameTests: a mesma porta (a comum e a silenciosa) na
   `GameTestsV6`; a porta que ela abre (separada do rangido pelo tom, o D13), o bloco roído, a borda da brecha de cima, a terra com a comum se
   enterrando, a porta de ferro, o que cai por tabela (com a papoula), o pendurado que soa como no jogo e os pendurados na base do pilar na
