@@ -39,16 +39,16 @@ arquivo à mão na pasta `mods`. Os nomes dos botões vêm em inglês, com o por
 
 | nº | o que o senhor faz | o que conferir | tempo |
 |---|---|---|---|
-| 6 | **Play** (e **Play** de novo no launcher, se ele abrir). | o jogo abre; a 1ª abertura demora mais (o jar tem 66 MB) | 2 a 4 min |
+| 6 | **Play** (e **Play** de novo no launcher, se ele abrir). | o jogo abre; a 1ª abertura demora mais (o jar tem ~70 MB: os 66 MB de 21/11 mais os ~3,5 MB do zip do shader; o M6 mede) | 2 a 4 min |
 | 7 | A 1ª tela é a de acessibilidade do próprio jogo: clique em **Continue** (Continuar). | logo depois, a nossa tela **Choose your graphics quality** (Escolha a qualidade gráfica), com os 5 degraus e um deles marcado como sugerido pela placa de vídeo | 1 min |
-| 8 | Escolha o degrau sugerido (na sua placa, o **Low**, o Baixo). | volta ao título, sem erro. **Se a tela do passo 7 não apareceu, diga "não apareceu"**: é o achado mais importante desta parte | 1 min |
-| 9 | **Options → Music & Sounds** (Opções → Música e sons). | **Directional Audio: ON** (o áudio direcional ligado sozinho) | 1 min |
+| 8 | **Antes de clicar em qualquer coisa**, olhe o botão **Directional Audio** (áudio direcional) desta tela e não mexa nele. Depois escolha o degrau sugerido (na sua placa, o **Low**, o Baixo). | diga se o botão já estava **ON** antes de qualquer clique (com a linha do log, é a prova de que o YOSBR copiou o nosso `options.txt`; a tela em si é da G3); depois, volta ao título, sem erro. **Se a tela do passo 7 não apareceu, diga "não apareceu"** | 1 min |
+| 9 | **Options → Music & Sounds** (Opções → Música e sons). | **Directional Audio: ON** (a mesma opção do passo 8, sem ninguém ter mexido nela) | 1 min |
 
 ### Parte C: o mundo novo (~5 min)
 
 | nº | o que o senhor faz | o que conferir | tempo |
 |---|---|---|---|
-| 10 | **Singleplayer → Create New World**. Na aba **Game**: o nome `P1 limpa`, **Survival**, **Normal**, **Allow Cheats: ON**. Na aba **World**: o tipo **Default** e a semente (**Seed**) `20261003`. **Create**. | o mundo nasce no ermo seco; no inventário, **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread"; nenhum mob do jogo | 3 min |
+| 10 | **Singleplayer → Create New World**. Na aba **Game**: o nome `P1 limpa`, **Survival**, **Normal**, **Allow Cheats: ON**. Na aba **World**: o tipo **Default** e a semente (**Seed**) `20261003`. **Create**. Assim que nascer, digite `/gamerule doDaylightCycle false` e `/time set noon`: o dia fica parado ao meio-dia até a Parte E (sem isso, a 1ª noite cairia ~10 min depois de nascer, no meio dos passos de dia). | o mundo nasce no ermo seco; o sol parado no alto; no inventário, **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread"; nenhum mob do jogo | 4 min |
 
 O agente lê o log sozinho enquanto o senhor joga (a lista dele está na seção 4, P1-9).
 
@@ -67,7 +67,7 @@ O agente lê o log sozinho enquanto o senhor joga (a lista dele está na seção
 
 | nº | o que o senhor faz | o que conferir | tempo |
 |---|---|---|---|
-| 17 | Fique na cidade e digite `/time set 11000` (para não esperar o dia inteiro). | ~1 min antes de escurecer, um som longe (o chamado: a hora de voltar) | 3 min |
+| 17 | Fique na cidade e digite `/gamerule doDaylightCycle true` e depois `/time set 11000`, para trazer o fim da tarde (o relógio só anda para a frente: do meio-dia às 11000). | ~1 min antes de escurecer, um som longe (o chamado: a hora de voltar) | 3 min |
 | 18 | Jogue a noite como jogador: esconda-se, corra, acenda tocha. Se achar uma cama, tente dormir. | o título **Night 1** (Noite 1); no crepúsculo, **ela sai do chão** longe, olha e vai embora; entre 3 e 6 min de noite, o som dela antes e **a caçada**; ela cai com a espada ou o fogo e **volta**; ela **nunca some na sua frente**; a cama diz "You can't sleep. The night has to pass."; o eco dos sons dela dentro dos prédios | ~12 min |
 | 19 | Espere o amanhecer. | **Night 1 survived** (Noite 1 sobrevivida), com o recorde 1 (se ela o matar, tudo bem: diga) | 2 min |
 
@@ -75,7 +75,7 @@ O agente lê o log sozinho enquanto o senhor joga (a lista dele está na seção
 
 | nº | o que o senhor faz | o que conferir | tempo |
 |---|---|---|---|
-| 20 | Feche o jogo. **Profile Options** do mesmo perfil: **4096 MB**. **Play**; abra o mundo `P1 limpa`; `/tp @s -2716 68 -4624`; ande 2 min pela avenida; `/time set 13000` e fique 2 min no escuro; **F3** (a linha **Mem**) e **F3 + L**. | o jogo abre e roda sem fechar; nenhuma travada longa (mais de 1 s); diga o maior número da **Mem** que viu | 8 min |
+| 20 | Feche o jogo. **Profile Options** do mesmo perfil: **4096 MB**. **Play**; abra o mundo `P1 limpa`; `/tp @s -2716 68 -4624`; ande 3 min pela avenida e entre em 2 prédios, **sem mexer no relógio** (um `/time set` para trás reabriria a noite que já passou); **F3** (a linha **Mem**) e **F3 + L**. | o jogo abre e roda sem fechar; nenhuma travada longa (mais de 1 s); diga o maior número da **Mem** que viu | 8 min |
 | 21 | Repita o passo 20 com **8192 MB**. | o mesmo | 8 min |
 | 22 | Deixe o perfil com a memória que pareceu boa (ou 6144 MB) e feche o jogo. | — | 1 min |
 
@@ -83,7 +83,7 @@ O agente lê o log sozinho enquanto o senhor joga (a lista dele está na seção
 
 | nº | o que o senhor faz | o que conferir | tempo |
 |---|---|---|---|
-| 23 | Responda por voz, em poucas linhas: abriu? a tela da qualidade gráfica apareceu? o Directional Audio estava ligado? achou loot? ouviu o eco? a noite: viu a criatura, ouviu, deu medo? algum travamento, erro ou fechamento? 4, 6 e 8 GB: qual ficou bom? os fps de cada degrau (o passo 14). | o agente lê sozinho o resto: o `latest.log`, as medidas do F3 + L e os relatórios de erro da instância | 2 min |
+| 23 | Responda por voz, em poucas linhas: abriu? a tela da qualidade gráfica apareceu? o botão do áudio direcional já estava ON na tela, antes de qualquer clique? achou loot? ouviu o eco? a noite: viu a criatura, ouviu, deu medo? algum travamento, erro ou fechamento? 4, 6 e 8 GB: qual ficou bom? os fps de cada degrau (o passo 14). | o agente lê sozinho o resto: o `latest.log`, as medidas do F3 + L e os relatórios de erro da instância | 2 min |
 
 Se o jogo **não abrir** na Parte B, repita a Parte A com o `DevilsDen-teste-0.2.0-minimo.zip` (só o Fabric API, o YOSBR e o nosso
 jar) e diga qual dos dois abriu. **A alternativa:** o agente faz a Parte A e a Parte F pelo controle do computador, com a sua
@@ -129,8 +129,8 @@ Depois de enviar: o número do projeto (Project ID) e o link ao agente; ele conf
 | P1-5 | **a ficha do YOSBR** (feita, `docs/modpack/yosbr.md`, e a linha no catálogo) | os campos do catálogo; o 374274 / 4581910 conferido na CurseForge em 22/11/2026 |
 | P1-6 | **o build do main final** (a máquina, depois do hash): o `mod_version=0.2.0` | o relatório do trem com o build e o GameTest verdes; as 79 digitais iguais à base |
 | P1-7 | **o jar exato** `devilsden-0.2.0+1.20.1.jar` (`confere` e `envio`) | as 4 travas; o portão dos sons aberto; o sha256 e o MD5 ditos; o `envio\` só com ele |
-| P1-8 | **o servidor de fumaça** (`servidor --gametest`, pela fila do cliente) | a rodada A: os 7 módulos de servidor dizem "carregado", nenhum erro, a parada no EULA sem aceite; a B: todos os GameTests do dev verdes com o jar provado; o jar provado é o mesmo arquivo do `envio\` |
-| P1-9 | **o log da instalação limpa** (lido pelo agente) | o "Loading N mods" com o `devilsden`, os 8 módulos, o Fabric API, o Sodium, o Iris, o Sound Physics e o YOSBR; nenhum erro de mixin; "142 modelos de carro lidos"; "a entrega do shader: COPIADO"; o `options.txt` e o `config/iris.properties` copiados pelo YOSBR; nenhum relatório de erro |
+| P1-8 | **o servidor de fumaça** (`servidor --gametest`, pela fila do cliente) | a rodada A: os 7 módulos de servidor dizem "carregado", nenhum erro, a parada no EULA sem aceite; a B: todos os GameTests do dev verdes com o jar provado; o jar provado é o mesmo arquivo do `envio\`; o `summon` pelo console **não** se prova (o corte, abaixo) |
+| P1-9 | **o log da instalação limpa** (lido pelo agente) | o "Loading N mods" com o `devilsden`, os 8 módulos, o Fabric API, o Sodium, o Iris, o Sound Physics e o YOSBR; nenhum erro de mixin; "142 modelos de carro lidos"; "a entrega do shader: COPIADO"; as linhas `Applying default options for <arquivo>` do YOSBR (o `options.txt`, o `config/iris.properties` e os 3 do Sound Physics); nenhum relatório de erro |
 | P1-10 | **a RAM recomendada com número** | a menor das 3 (4, 6, 8 GB) sem fechar, sem travada longa e com a **Mem** abaixo de ~85% no F3 + L; o número vai à página ([P1]) |
 | P1-11 | **o pack exportado e a 2ª importação** | o `confere-export` diz CONFERE; a 2ª importação abre, mostra a tela e cria o mundo |
 | P1-12 | **o texto ao integrador**: o `docs/curseforge/` (o estado, o jar, as fumaças, o changelog, os créditos, as marcas [G] [S] [P1]) e a memória `curseforge-modpack` | o integrador escreve; o `python lab/t_docs.py` passa |
@@ -155,7 +155,14 @@ Ordem curta: M4 a M8 logo depois do expresso final, antes de outro build (a trav
 
 **Os servidores, ditos como são:** a fumaça de servidor prova que o jar carrega fora do dev e que os GameTests passam no servidor; o
 diretor da criatura nasce por jogador e o loot abre com o clique, então a caçada e o loot com um jogador conectado só se provam se o
-dono entrar num servidor (fora desta frente).
+dono entrar num servidor (fora desta frente). **O `summon` pelo console também não se prova** (o corte, a revisão independente de
+22/11/2026): a rodada A para no aviso do EULA sem aceite; a B roda o GameTestServer do Fabric, que cancela o servidor dedicado (o
+`MainMixin`) e roda os testes sem console, num mundo plano. O console pede o servidor dedicado de pé com o EULA aceito, e só o dono
+aceita. As duas saídas, ao integrador: (a) um GameTest do dev (a família dev-gt, não a M) que roda `summon devilsden_criaturas:criatura`
+pela mesma fonte do console (`getCommands().performPrefixedCommand(createCommandSourceStack(), ...)`) e confere a entidade no nível,
+dentro da rodada B; (b) a pergunta ao dono: aceitar o EULA só na pasta descartável da fumaça, para uma rodada C (o servidor dedicado
+com o mundo do Devils Den, o `summon` pela entrada e o `stop`), que provaria também o servidor dedicado subir com um mundo, o que
+nenhuma rodada de hoje faz. Se o corte ficar, o plano muda na 2.5 e na 5.4 (o integrador).
 
 ## 5. A versão, o nome do jar e o changelog
 
@@ -240,7 +247,10 @@ dono entrar num servidor (fora desta frente).
 - **Não entra:** nenhum mod muda (o que a instalação achar volta à frente dona pelo integrador); nada se envia sem o sim; nenhum
   download fora do que o app do dono baixa na importação.
 - **A moderação:** duas filas, sem prazo; o pack só depois do mod.
-- **O YOSBR e o `options.txt` criado antes pelo app:** a prova é o passo 7 e o 9; se falhar, o caminho é o integrador.
+- **O YOSBR e o `options.txt` criado antes pelo app:** a prova são as linhas `Applying default options for <arquivo>` do YOSBR no
+  `latest.log` (o P1-9) e o botão do áudio direcional ON antes de qualquer clique (o passo 8). A tela do passo 7 prova a 1ª abertura
+  da G3 (ela nasce da falta do `config/devilsden/graficos.json`), não o YOSBR. Se falhar, o caminho é o integrador.
+- **O `summon` pelo console:** não se prova nesta frente (o corte e as duas saídas, na seção 4).
 - **O nome do arquivo do shader:** o pack leva o `iris.properties` com `DevilsDenShaders.zip`, e o jar entrega esse nome (a G3).
 - **O app oferece outro arquivo** no "Add More Content" (o Sound Physics 1.4.10 no lugar do 1.5.1): o `confere-export` recusa.
 - **O tempo do dono:** as 3 sessões curtas da seção 0, fora das medidas da máquina sozinha.

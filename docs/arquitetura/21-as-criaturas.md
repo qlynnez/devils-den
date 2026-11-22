@@ -1024,10 +1024,10 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 
 | com | o quê |
 |---|---|
-| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação do roer (104) e do bater (105) propostos (hoje o `swing`) |
+| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação ROER (106) e BATER (107) do `EventosDaCriatura` (reservados pelo integrador em 20/11/2026; o 104 e o 105 são o recuo do facho e o golpe sem efeito, da caça), que o `RoerOAbrigo` manda desde 22/11/2026 (a 4.5) |
 | a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
-| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha (hoje os sons do jogo) |
-| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 106 e 107, o `EventosDaCriatura.ROER` e o `BATER`, reservados e com a ação da V3, ainda sem quem os emita no abrigo: conferido em 22/11/2026) |
+| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha; desde 20/11/2026 o tocador é o `TocadorDoAbrigo` da V6 (posto pelo `SonsDaCriatura`): o roer e o arranhar são os dela (as tomadas gravadas), e o que é do mundo (a batida e o rangido da porta, a terra, o cavar, o apagar e a lenha da fogueira) segue o som do jogo (o `SonsDoAbrigo.PROVISORIO`) |
+| a V3 | o roer, o bater e o arranhar como animação: as ações `roer` (o evento 106, o `EventosDaCriatura.ROER`) e `bater` (o 107, o `BATER`) da V3, pelos eventos que o `RoerOAbrigo` manda desde 22/11/2026 (o ROER no 1º estalo e a cada 20 tiques do roer; o BATER a cada batida na porta e a cada batida ou arranhão da N1); antes, o `swing` do jogo, que o nosso modelo não mostra (a 4.5) |
 | a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
 
 ### 4.8 Como rodar
@@ -1035,7 +1035,7 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 - **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AbrigoTest` (as faixas do roer, os tiques e a noite pesada, os
   custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual) e `--tests
   com.devilsden.criaturas.LinguasDasCriaturasTest` (toda chave do código do mod no `en_us` e no `pt_br`).
-- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall gametestsv4abrigo` (o roteiro `alpha-v4p2`
+- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall GameTestsV4Abrigo` (o nome da classe como está: a 4.10; o roteiro `alpha-v4p2`
   faz isso no começo) e `/test runall GameTestsV4Corrida` (o roteiro `alpha-aa-v4p2e`; a classe entra no `fabric-gametest` pelo
   `--gametest GameTestsV4Corrida:GameTestsV4Abrigo` do expresso). Cada teste com criatura num lote próprio (`v4a_*`, `v4c_*`), e cada um
   põe o próprio chão (no cliente, a limpeza do jogo deixa ar embaixo da estrutura). A falha de um teste do roer mostra o `estado.motivo` (a
@@ -1132,8 +1132,12 @@ nenhuma linha dela saiu no log: as saídas do `RoerOAbrigo.canUse` antes do plan
 - **O diagnóstico:** cada saída deixa o porquê no `estado.motivo`, que os GameTests mostram na falha: não caça (a fase, o livre), se
   enterrando, sem alvo, sem ponto, longe, no raio de uma fogueira acesa, e a caçada alcança (o `MetasDoAbrigo.alcancaPorque`: no ar, no ar
   escalando, presa na parede, o caminho de agora, o caminho que chega, com os nós). As do "no ar", de sem alvo e de sem ponto também vão ao
-  log, no máximo uma a cada 10 s por criatura. Na falha, o motivo vazio quer dizer que o `canUse` nunca rodou (outra meta de prioridade 1 ou
-  2 com o movimento): toda olhada escreve um.
+  log, no máximo uma a cada 10 s por criatura. Na falha, o motivo vazio é o último plano que saiu OU o `canUse` que nunca rodou (outra
+  meta de prioridade 1 ou 2 com o movimento). O plano: o `PlanoDaBrecha.planejar` zera o motivo ao achar a brecha ou o tampão, e,
+  enquanto ela anda até a parede, bate e rói, nada o reescreve até o plano seguinte (o `motivo()` do `EstadoDoAbrigo`: "vazio se achou"; as olhadas
+  da `GameTestsV4Corrida` leem o vazio como o PLANO); a linha `[abrigo] plano:` do log e as contas da falha (as batidas, as rachaduras)
+  separam os dois casos. Toda olhada fora da vaga de 20 tiques (o `proximoPlano`) escreve o seu; a de dentro da vaga sai sem escrever,
+  e fica o motivo de antes.
 - **A 1ª olhada é sempre sem o ponto:** o `CriaturaDoVirus.tick()` roda o `super.tick()` (as metas) ANTES do `caca().tique()` (a percepção,
   a cada 4 tiques): no 1º tique dela o último ponto ainda não existe. Até aqui essa olhada gastava a vaga de 20 tiques (o `proximoPlano`), e a
   2ª vinha ~1 s depois, com a escaladora já podendo estar na parede.
@@ -1580,10 +1584,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça: a V4 o pula ao escolher alvo novo (o
   `Caca.acharQuemVe`, desde o `1a9999e3`) e na volta de um atordoado ou de um enterrar (o `aoVoltar` e o `alvoParaAVolta`, desde
   21/11/2026; a seção 5.2).
-  ⚑ O limite (a AA-1a, o A-09, 22/11/2026): a regra "ela se enterra depois de pegar" mora no diretor e só vale para as criaturas
-  DELE (as que o `DiretorDaNoite` pôs e registrou na vaga). A criatura sem dono, a do `dd criatura abrigo comodo` (só o mod dev a
-  invoca: o diretor põe todas as do jogo), não se enterra depois de pegar: na N5 do abrigo da AA-1a ela matou o jogador de teste 64
-  vezes na mesma noite. Não é defeito de quem joga; quem a usa num teste mede sem a graça (ou usa a caçada do diretor).
+  ⚑ A criatura sem dono (a do `dd criatura abrigo comodo` do mod dev, ou a do `/summon`: o `setDono` só o `DiretorDaNoite.criar` chama)
+  também se enterra quando O PEGA, desde o `66dda177` (21/11/2026): o golpe dela é a fonte da morte, o `MorteNaNoite.depois` lê a
+  criatura no `getEntity` (na morte de verdade e na virtual do modo de medida com a graça, o `comoNoJogo`), o `morteDeNoite` chama o
+  `pego` com ela, e o `pego` lhe manda o ENTERRAR (o ramo `quemPegou.dono() == null`, `DiretorDaNoite.java` l. 1126-1130 no `16f6616b`:
+  "a que nasceu sem o diretor (o /summon) também se enterra"); o jogador entra na graça como com as do diretor. O que fica de fora: a
+  morte sem o golpe dela (a queda na fuga, o empurrão) não dá a graça nem a enterra, porque o `cacandoPerto` só olha as do diretor (o
+  `estado.todasAsAtivas()`); e a sem dono que o caçava sem tê-lo pegado não recebe o ENTERRAR (só deixa de escolhê-lo como alvo novo:
+  o `emGraca` no `Caca.acharQuemVe`). As 64 mortes da N5 do abrigo da AA-1a (o A-09) são do ANTES, o main `71ad5ffc`, sem esse código;
+  o DEPOIS tirou a criatura do cômodo e não a mediu de novo (⚑ 22/11/2026, a AA-docs pela revisão independente: a 1ª versão deste ⚑
+  dizia o contrário, que ela não se enterra depois de pegar e que quem a usa num teste mede sem a graça).
 - **Quem sai do jogo de noite** (o `DISCONNECT`, 21/11/2026) leva as dele: se enterram (fora da janela, saem na hora), e as buscas e as
   encenações dele saem. A mente fica até a noite fechar: quem volta acha a vaga vazia, e a criatura volta pelo aviso de volta (a caçada
   não para). Antes, a caçadora seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo.
