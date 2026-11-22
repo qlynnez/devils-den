@@ -1,0 +1,77 @@
+# As corridas e as portas do abrigo (a V4-p2, a 9ª onda, 22/11/2026; o pedido do integrador ~09:15): os GameTests da GameTestsV4Corrida no
+# cliente (o /test runall GameTestsV4Corrida, o nome da classe como está; o resultado no log): a olhada, a presa no beiral e no tampão, a
+# fogueira e o cavar, a porta aberta em cada largura, a porta posta entre cercas e entre grades, os alçapões de través (o laço da 8ª onda)
+# e o gancho do levantar. Depois, sozinhos: os do abrigo que caíram antes (o aFogueiraApagaEElaChega, o aBrechaNoComodoDePedregulho, o
+# aPortaNaN1SoApanha e o aPortaNaN2Abre) e a porta forçada de 0,80 (a que caía só no cliente, sem causa achada: aqui, fora do runall).
+# Roda no commit só com os testes (vermelho) e no dos consertos (verde).
+# A classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
+# Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas dos testes).
+# Sem o test clearall (a 8ª onda, o item 10): ele varre ±R em x e z numa altura só, um getBlockState por coluna que carrega ou gera o chunk
+# (o de 600 travou o servidor ~145 s na rodada do a12e09d5), não acha bloco de estrutura nenhum aqui e só pararia o teste em curso sem os
+# ouvintes.
+# O arranjo do runall (a conferência da 8ª onda, o verificador): um lote por vez, cada lote com um teste, e o canto anda 12 blocos em x por
+# lote (o GameTestBatchRunner do 1.20.1: o tamanho da estrutura vazia, 8, + 5); a fileira não vira. Os 34 lotes vão de ~1000 a ~1400 (a
+# última arena até ~1412). O que separa o runall dos testes sozinhos é o TEMPO: no pior caso o runall acaba em ~11.150 tiques (os
+# timeouts + 2, menos os que acabam antes por construção: os do runAfterDelay e os da porta deixada aberta, no DENTRO_EM); o esperar 12000
+# deixa ~42 s de folga antes do teste de 1400, que fica ao lado da última arena. Só os testes sozinhos ficam a 400 blocos um do outro.
+# Os sozinhos do abrigo nos lugares da 6ª onda (1400, 1800, 2200, 2600, com o jogador do cliente levado para trás dela no roer e na N1); a
+# porta forçada de 0,80 em 3000.
+distancia 8
+mundo teste_alpha_aa_v4p2i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+# os 34 lotes da GameTestsV4Corrida
+comando test runall GameTestsV4Corrida
+esperar 12000
+sincronizar 200
+esperar 100
+# o aFogueiraApagaEElaChega (até 45 s)
+comando spreadplayers 1400 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.afogueiraapagaeelachega
+esperar 1100
+sincronizar 200
+esperar 100
+# o aBrechaNoComodoDePedregulho (até 50 s)
+comando spreadplayers 1800 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.abrechanocomododepedregulho
+comando tp @s ~4 ~2 ~14.5 180 20
+esperar 1100
+sincronizar 200
+esperar 100
+# o aPortaNaN1SoApanha (até 20 s)
+comando spreadplayers 2200 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.aportanan1soapanha
+comando tp @s ~4 ~2 ~14.5 180 20
+esperar 450
+sincronizar 200
+esperar 100
+# o aPortaNaN2Abre (até 30 s)
+comando spreadplayers 2600 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.aportanan2abre
+esperar 700
+sincronizar 200
+esperar 100
+# a porta forçada de 0,80 sozinha (até 30 s): se passar aqui e cair no runall, a causa é do lugar dela no runall
+comando spreadplayers 3000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4corrida.aportaforcadadeixapassaralargura080
+esperar 700
+sincronizar 200
+esperar 100
+sair

@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
@@ -372,8 +373,12 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Da N2: a porta de madeira posta apanha e cede em 6 a 10 s, com o rangido: a fechada abre e fica aberta; a de folha de través aberta (o
-	 * alçapão posto no chão do vão, a porta de lado) FECHA, e o vão fica livre (a 8ª onda da revisão, 22/11/2026, o item 2).
+	 * Da N2: a porta de madeira posta apanha e cede em 6 a 10 s. A FECHADA abre e fica aberta, com o rangido (a V4E-01). A folha que JÁ ESTÁ
+	 * ABERTA e de través (o alçapão posto no chão do vão, a porta de lado, a porta entre batentes sem face firme: a cerca, a grade, o muro, a
+	 * escada, a folha de árvore) é ROMPIDA: sai como o bloco roído, com o som de romper, e o vão fica livre (a 9ª onda, o laço; a decisão do
+	 * integrador, 22/11/2026 ~09:15; a Q17: ela rói o que o jogador pôs, da 2ª noite). Assim cada folha cede no máximo duas vezes (abrir,
+	 * romper) e nenhuma porta posta fica zona segura. Na 8ª onda, forçar a aberta a FECHAVA: a porta entre cercas abria pela metade de baixo,
+	 * fechava pela de cima, e o plano seguinte abria de novo, sem fim.
 	 */
 	private void forcarAPorta(ServerLevel level, BlockPos cel, BlockState s) {
 		this.progresso++;
@@ -386,14 +391,17 @@ public class RoerOAbrigo extends Goal {
 		if (this.progresso < this.total) {
 			return;
 		}
-		if (s.getBlock() instanceof DoorBlock porta) {
-			this.abrirAPorta(level, cel, s, porta, !s.getValue(DoorBlock.OPEN));
-		} else if (s.hasProperty(BlockStateProperties.OPEN)) {
-			boolean abrir = !s.getValue(BlockStateProperties.OPEN);
-			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
+		if (!TempoDeRoer.fechada(s)) {
+			this.romperAFolha(level, cel, s);
+		} else {
+			if (s.getBlock() instanceof DoorBlock porta) {
+				this.abrirAPorta(level, cel, s, porta);
+			} else if (s.hasProperty(BlockStateProperties.OPEN)) {
+				level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+				level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+			}
+			SonsDoAbrigo.tocador().rangido(level, cel, this.c);
 		}
-		SonsDoAbrigo.tocador().rangido(level, cel, this.c);
 		this.estado.portas++;
 		AvisosDoAbrigo.avisar(this.c, AvisosDoAbrigo.Tipo.PORTA, cel, this.progresso);
 		this.celula = null;
@@ -401,22 +409,35 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Abre (ou fecha, a de folha de través aberta: a 8ª onda) a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
+	 * A folha aberta de través ROMPIDA (a 9ª onda): sai como o bloco roído ({@link #quebrar}, o 2001; da silenciosa, calado a mais de 8 blocos),
+	 * avisando os vizinhos (a outra metade da porta sai por tabela, sem o item: o do jogo cai só da metade de baixo), e as marcas do posto saem.
+	 */
+	private void romperAFolha(ServerLevel level, BlockPos cel, BlockState s) {
+		this.quebrar(level, cel, s);
+		this.tirar(level, new AABB(cel).inflate(3.0), () -> level.removeBlock(cel, false));
+		MarcaDoPosto.desmarcar(level, cel);
+		if (s.getBlock() instanceof DoorBlock) {
+			MarcaDoPosto.desmarcar(level, s.getValue(DoorBlock.HALF) == DoubleBlockHalf.LOWER ? cel.above() : cel.below());
+		}
+	}
+
+	/**
+	 * Abre a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
 	 * só a quem está a menos de 8 blocos; o pedido do integrador, 21/11/2026), a porta abre igual (o mesmo estado, a mesma outra metade e o
 	 * mesmo evento de jogo), e o som de abrir vai pelo pacote direto do {@code SonsDaCriatura.tocarNoMundo}, o caminho do
 	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos. O mesmo som, o mesmo tom (de 0,9 a 1,0) e a mesma categoria (os
 	 * BLOCOS, {@code DoorBlock.java:236}; a 3ª onda, o D14) do {@code setOpen}.
 	 */
-	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta, boolean abrir) {
+	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta) {
 		if (!this.c.silenciosa()) {
-			porta.setOpen(this.c, level, s, cel, abrir);
+			porta.setOpen(this.c, level, s, cel, true);
 			return;
 		}
-		if (s.getValue(DoorBlock.OPEN) != abrir) {
-			level.setBlock(cel, s.setValue(DoorBlock.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), abrir ? porta.type().doorOpen() : porta.type().doorClose(), SoundSource.BLOCKS,
-					1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F, true);
-			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
+		if (!s.getValue(DoorBlock.OPEN)) {
+			level.setBlock(cel, s.setValue(DoorBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), porta.type().doorOpen(), SoundSource.BLOCKS, 1.0F,
+					level.getRandom().nextFloat() * 0.1F + 0.9F, true);
+			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
 		}
 	}
 

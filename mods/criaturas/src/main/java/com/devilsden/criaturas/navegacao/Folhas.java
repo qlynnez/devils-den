@@ -16,7 +16,9 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
  * no batente, o alçapão aberto contra a parede ou o vidro, a porta posta de lado fechada contra a parede do corredor): essa não segura a
  * criatura (o {@code PortaAbertaMixin}), e o caminho passa por ela. A folha de TRAVÉS, de pé no meio do vão sem nada atrás (a porta comum
  * fechada; o alçapão posto no chão do vão e aberto; a porta de lado aberta), é parede para todo mundo, e para ela também: o caminho a fecha,
- * e o {@code TempoDeRoer} dá PORTA à de madeira posta (ela a força da N2: forçar a de través aberta é fechá-la).
+ * e o {@code TempoDeRoer} dá PORTA à de madeira posta (ela a força da N2: a fechada abre; a de través que já está aberta é rompida, a 9ª
+ * onda, o laço). A folha aberta contra um vizinho sem face cheia (a cerca, a grade, o muro, a escada, a folha de árvore) conta como de
+ * través: a porta posta entre esses batentes é de través aberta e fechada, e ela a abre e depois a rompe.
  * <p>
  * O lado, pelo {@code getShape} do jogo 1.20.1 ({@code DoorBlock.java:72-82}, {@code TrapDoorBlock.java:64-74}): a porta fechada, o oposto
  * do FACING; a porta aberta, o FACING girado no sentido do relógio com a dobradiça RIGHT e no contrário com a LEFT; o alçapão aberto, o
