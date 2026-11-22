@@ -1,9 +1,13 @@
 package com.devilsden.dev.gametest;
 
+import java.lang.reflect.Field;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.dev.DevilsDenDev;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.entidade.Visao;
@@ -20,6 +24,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -41,6 +47,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 
+import org.jetbrains.annotations.Nullable;
+
 /**
  * Os GameTests da V0: o tronco da criatura (o não morre, o /kill, o sono, o barco; o tipo sem disco, os atributos, o "viu", o Pacífico, as
  * imunidades e o /dd criatura). A família dev-gt-v0: SÓ a V0 escreve aqui.
@@ -53,6 +61,93 @@ import net.minecraft.world.level.block.state.properties.BedPart;
  * alvo. A cópia daqui entra no mundo com o {@code isCreative()} falso e o modo de jogo sobrevivência. A V4 e a V5 o usam.
  */
 public class GameTestsV0 implements FabricGameTest {
+	// ---------------------------------------------------------------- a rede da higiene (22/11/2026, aprovada pelo integrador)
+
+	/** Os UUIDs das entidades de teste em andamento: o UUID entra no {@link #soDoTeste} e sai quando o teste dela acaba. */
+	private static final Set<UUID> DE_TESTE = new HashSet<>();
+	/** As criaturas soltas já avisadas no log (cada uma uma vez só). */
+	private static final Set<UUID> AVISADAS = new HashSet<>();
+	@Nullable
+	private static Field campoTestInfo;
+	private static boolean semRede;
+
+	/**
+	 * Liga a entidade ao teste dela: quando o teste ACABA, por qualquer caminho, ela sai do mundo (o {@link #tirar}). O aviso vem do
+	 * {@code GameTestListener} no {@code GameTestInfo} do teste ({@code GameTestInfo.addListener}, público, {@code GameTestInfo.java:201}): o
+	 * {@code tick} do teste chama o {@code testPassed} ou o {@code testFailed} no tique em que ele termina ({@code :56-67}), seja no sucesso, na
+	 * falha de uma asserção, no tempo esgotado ({@code :91-99}) ou no método do teste lançando ({@code startTest}, {@code :106-118}, que cai no
+	 * {@code fail}). O {@code GameTestInfo} só se alcança pelo campo privado {@code testInfo} do {@code GameTestHelper} (a reflexão, só no GameTest
+	 * do dev, nunca no pack); se o campo sumir, a rede desliga com uma linha no log, e fica o comportamento de antes (o {@link #tirar} de cada
+	 * teste). O {@link #criatura} e o {@link #jogadorEmSobrevivencia} já ligam; quem cria a própria entidade (o jogador do escudo da V4, o
+	 * ouvinte do abrigo, o da V6) chama este.
+	 */
+	public static <E extends Entity> E soDoTeste(GameTestHelper ajudante, E entidade) {
+		GameTestInfo info = infoDo(ajudante);
+		if (info != null) {
+			DE_TESTE.add(entidade.getUUID());
+			info.addListener(new GameTestListener() {
+				@Override
+				public void testStructureLoaded(GameTestInfo i) {
+				}
+
+				@Override
+				public void testPassed(GameTestInfo i) {
+					fimDoTeste(ajudante, entidade);
+				}
+
+				@Override
+				public void testFailed(GameTestInfo i) {
+					fimDoTeste(ajudante, entidade);
+				}
+			});
+		}
+		return entidade;
+	}
+
+	private static void fimDoTeste(GameTestHelper ajudante, Entity entidade) {
+		DE_TESTE.remove(entidade.getUUID());
+		tirar(ajudante, entidade);
+	}
+
+	/** O {@code GameTestInfo} do teste, pelo campo privado {@code testInfo} do {@code GameTestHelper}; null se a rede está desligada. */
+	@Nullable
+	static GameTestInfo infoDo(GameTestHelper ajudante) {
+		if (semRede) {
+			return null;
+		}
+		try {
+			if (campoTestInfo == null) {
+				Field f = GameTestHelper.class.getDeclaredField("testInfo");
+				f.setAccessible(true);
+				campoTestInfo = f;
+			}
+			return (GameTestInfo) campoTestInfo.get(ajudante);
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			semRede = true;
+			DevilsDenDev.LOGGER.warn("[aviso] a rede da higiene dos GameTests ficou desligada (o campo testInfo do GameTestHelper): {}", e.toString());
+			return null;
+		}
+	}
+
+	/**
+	 * O sinal sem derrubar nada: uma linha {@code [aviso]} para cada criatura no mundo que não é de teste nenhum em andamento (a que sobrou de
+	 * um teste que a pôs sem a rede), com a semente e a posição. Nunca falha o teste. Com a rede desligada, não avisa (toda criatura pareceria
+	 * solta).
+	 */
+	static void avisarAsSoltas(ServerLevel level) {
+		if (semRede) {
+			return;
+		}
+		for (Entity e : level.getAllEntities()) {
+			if (e instanceof CriaturaDoVirus c && !c.isRemoved() && !DE_TESTE.contains(c.getUUID()) && AVISADAS.add(c.getUUID())) {
+				DevilsDenDev.LOGGER.warn(String.format(java.util.Locale.ROOT,
+						"[aviso] uma criatura que não é de teste nenhum em andamento: a semente %d em (%.1f, %.1f, %.1f), a fase %s, o dono %s "
+								+ "(a do diretor de um teste da V5 também aparece aqui: ela não passa pela rede)", c.getSemente(), c.getX(), c.getY(),
+						c.getZ(), c.fase(), c.dono()));
+			}
+		}
+	}
+
 	/** O jogador de teste em sobrevivência, dentro do mundo (o {@code placeNewPlayer} com a conexão falsa). Tire com {@link #remover}. */
 	public static ServerPlayer jogadorEmSobrevivencia(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
@@ -69,7 +164,8 @@ public class GameTestsV0 implements FabricGameTest {
 		};
 		level.getServer().getPlayerList().placeNewPlayer(new Connection(PacketFlow.SERVERBOUND), jogador);
 		jogador.setGameMode(GameType.SURVIVAL);
-		return jogador;
+		// a rede: o jogador sai do mundo quando o teste dele acaba, por qualquer caminho
+		return soDoTeste(ajudante, jogador);
 	}
 
 	/** Tira o jogador de teste do mundo (ele não sai sozinho: a conexão é falsa). */
@@ -102,12 +198,16 @@ public class GameTestsV0 implements FabricGameTest {
 	/** Uma criatura com a semente dada ANTES do addFreshEntity (como o diretor faz), no meio do bloco relativo. */
 	public static CriaturaDoVirus criatura(GameTestHelper ajudante, BlockPos relativo, long semente) {
 		ServerLevel level = ajudante.getLevel();
+		// o sinal das soltas ANTES de pôr a nova (a rede liga a nova ao teste dela; só o log, nada falha)
+		infoDo(ajudante);
+		avisarAsSoltas(level);
 		CriaturaDoVirus c = CriaturaDoVirus.TIPO.create(level);
 		BlockPos p = ajudante.absolutePos(relativo);
 		c.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 0.0F, 0.0F);
 		c.setSemente(semente);
 		level.addFreshEntity(c);
-		return c;
+		// a rede: a criatura do teste nunca sobrevive ao teste dela
+		return soDoTeste(ajudante, c);
 	}
 
 	// ---------------------------------------------------------------- os 4 do pedido

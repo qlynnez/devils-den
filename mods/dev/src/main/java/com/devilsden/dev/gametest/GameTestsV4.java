@@ -197,7 +197,8 @@ public class GameTestsV4 implements FabricGameTest {
 		};
 		level.getServer().getPlayerList().placeNewPlayer(new Connection(PacketFlow.SERVERBOUND), jogador);
 		jogador.setGameMode(GameType.SURVIVAL);
-		return jogador;
+		// a rede da higiene (22/11/2026): o jogador sai do mundo quando o teste dele acaba, por qualquer caminho
+		return GameTestsV0.soDoTeste(ajudante, jogador);
 	}
 
 	// ---------------------------------------------------------------- o atordoado (A-G1 a A-G4)

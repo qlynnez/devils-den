@@ -574,7 +574,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		BlockPos o = a.absolutePos(BlockPos.ZERO);
 		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
 		j.setYHeadRot(0.0F);
-		return j;
+		// a rede da higiene (22/11/2026): o ouvinte sai do mundo quando o teste dele acaba, por qualquer caminho
+		return GameTestsV0.soDoTeste(a, j);
 	}
 
 	/** A 1ª semente de {@code base} em diante da SILENCIOSA (o jeito da caça), de 1 coluna e sem o gene de escalar. */
