@@ -176,6 +176,26 @@ class EscaladaEMemoriaTest {
 		}
 	}
 
+	/**
+	 * A criatura da noite do ensino (o A-11d, 22/11/2026: a N1, a revelação, os vultos e o ensino são a mesma) nunca é a que espreita nem a
+	 * paciente: com ele olhando, elas não batem. Nem no contexto apertado (o interior de 1 bloco e o buraco fechado), em que a V2 afrouxa o
+	 * contexto: o filtro do ensino nunca afrouxa. Sem o ensino, elas saem (o controle).
+	 */
+	@Test
+	void oEnsinoNuncaAQueEspreitaNemAPaciente() {
+		Contexto[] contextos = { Contexto.livre(1, 1), new Contexto(true, 1.0, false, true, 1, 1) };
+		for (Contexto ctx : contextos) {
+			int sem = 0;
+			for (int k = 0; k < 4000; k++) {
+				long base = Genomas.mistura(0xE5_0000L + k);
+				Genoma g = Genomas.sortear(SelecaoPeloContexto.escolher(base, ctx, new Assinaturas.Memoria(), true).semente());
+				assertTrue(SelecaoPeloContexto.bateVista(g), "o ensino com a " + g.temperamento() + " (a base " + k + ", " + ctx.descrever() + ")");
+				sem += SelecaoPeloContexto.bateVista(Genomas.sortear(SelecaoPeloContexto.escolher(base, ctx, new Assinaturas.Memoria()).semente())) ? 0 : 1;
+			}
+			assertTrue(sem > 0, "sem o ensino, nenhuma que espreita nem paciente: o controle não prova (" + ctx.descrever() + ")");
+		}
+	}
+
 	/** Quantas das {@code n} escolhas do diretor para a noite aberta do jogador saem silenciosas (a memória vazia a cada uma). */
 	static int contarSilenciosas(EstadoDaNoite.Jogador ej, int n, long sal) {
 		int silenciosas = 0;
