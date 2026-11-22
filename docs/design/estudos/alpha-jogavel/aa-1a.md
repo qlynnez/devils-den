@@ -298,6 +298,28 @@ plano não saiu). É o achado A-09: no jogo só o dev invoca a criatura sem dono
 posto, a criatura dele tirada, e a caçada do diretor). **A marca do posto sai e volta** (a V4C-05): 40 no chunk e 71 nos 9 (73 menos os 2
 roídos); a 2.000 blocos, 0; de volta, 40 e 71 ✓.
 
+### 5.3 O DEPOIS das 4 noites e do tique (o main `3e387735`; 21/11/2026, 22:18 a 23:05, a máquina sozinha; o preset do eco agora vem pelo build)
+
+O mesmo `alpha-aa-noites` e o mesmo `alpha-aa-tique`, os mundos refeitos do zero (os do ANTES em `run/saves-antes/`); nenhum ERRO.
+
+| a noite | o ANTES (o nascer; o contato; o desfecho) | **o DEPOIS** |
+|---|---|---|
+| o ermo, PARADO | 248 s, 43,7 blocos; 12 s; morreu 26 s depois de nascer | 181 s, 47,0 blocos; 8 s; **morreu** 26 s depois de nascer (9 golpes) |
+| o ermo, FOGE | 285 s, 33,6; 12 s; morreu 51 s depois | 214 s, 61,3; **130 s**; **morreu 4,4 min depois de nascer** (8 golpes; fugiu 4.128 tiques; a fome em 9) |
+| a avenida, FOGE | 292 s, 59,9; 160 s; sobreviveu, 0 golpes | 182 s, 55,7; 157 s; **sobreviveu**, 0 golpes |
+| DENTRO do mercado, PARADO | 228 s, 27,9; 8 s; morreu 18 s depois; **0 vultos** (2 `sem_lugar`) | 199 s, 44,4; 8 s; **morreu** 22 s depois; **2 vultos, a 41 a 52 blocos** |
+
+- O horário segue nas faixas (os sinais 4 a 8, os vultos 1 a 2 a 30 a 61 blocos, o nascer de 181 a 214 s a 44 a 61 blocos, na luz 0) ✓.
+- **O corredor no ermo dura mais** (o contato em 130 s, contra 12; a morte em 4,4 min, contra 51 s): o PROCURA que não sabe onde ele está.
+  Mas ainda morre, e nas arenas o corredor morre MAIS (62%: a 6.1). As duas medidas não se contradizem: a arena é um círculo de 40 blocos,
+  onde ela corta caminho; no ermo aberto ele vai longe e a fome cai a 9.
+- **Dentro do mercado, os vultos agora acham lugar** (2, contra 0): o A-05 parece resolvido pela onda (a V5-p1h, "o vulto na volta"); uma
+  noite é uma amostra só.
+- **O tempo presa:** 8 minutos de perseguição (o ermo e a avenida), o p95 3 s por minuto (igual ao ANTES; a meta, < 1 s) ✗.
+- **O custo do tique:** sem criatura 3,56 ms; 5 paradas 3,64 (+0,08); **5 e o jogador fugindo 4,80 (+1,24 ms; o p99 16,1, o pior 42,3)**,
+  contra +0,72 no ANTES: a perseguição custa mais com a onda, ainda 2,5% do tique; sem nenhuma de novo, 3,47.
+- **Nada no disco:** 0 entidades `devilsden_` em 16 arquivos `entities/*.mca` ✓; ao meio-dia, `vivas=0` ✓.
+
 ## 6. O jogador sintético (o ANTES da onda de consertos)
 
 ⚑ **O ANTES** (o integrador, 21/11/2026 ~02:45): a revisão independente confirmou 46 achados, e a onda de consertos (17 frentes) muda a
