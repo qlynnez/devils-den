@@ -180,6 +180,9 @@ public class RoerOAbrigo extends Goal {
 					: PlanoDaBrecha.motivoSemCalor(this.c, ponto, this.estado);
 			if (semCalor != null && semCalor.isEmpty()) {
 				this.estado.motivo = this.estado.motivo + " (pelo calor: sem as fogueiras o plano sai; passageiro, o cavar não arma)";
+				// o veredito mais novo achou a brecha posta: desfaz o "sem brecha" de outra causa de antes, como o plano achado (a 8ª onda da
+				// revisão, 22/11/2026, o item 7: antes, o cavar armado nos 40 tiques anteriores ainda cavava para dentro com a brecha lá)
+				this.estado.semPlanoEm = EstadoDoAbrigo.NUNCA;
 			} else {
 				if (semCalor != null) {
 					this.estado.motivo = this.estado.motivo + " (sem as fogueiras também: " + semCalor + ")";
@@ -368,7 +371,10 @@ public class RoerOAbrigo extends Goal {
 		}
 	}
 
-	/** Da N2: a porta de madeira posta apanha e abre em 6 a 10 s, com o rangido; fica aberta. */
+	/**
+	 * Da N2: a porta de madeira posta apanha e cede em 6 a 10 s, com o rangido: a fechada abre e fica aberta; a de folha de través aberta (o
+	 * alçapão posto no chão do vão, a porta de lado) FECHA, e o vão fica livre (a 8ª onda da revisão, 22/11/2026, o item 2).
+	 */
 	private void forcarAPorta(ServerLevel level, BlockPos cel, BlockState s) {
 		this.progresso++;
 		if (--this.proximaBatida <= 0) {
@@ -381,10 +387,11 @@ public class RoerOAbrigo extends Goal {
 			return;
 		}
 		if (s.getBlock() instanceof DoorBlock porta) {
-			this.abrirAPorta(level, cel, s, porta);
+			this.abrirAPorta(level, cel, s, porta, !s.getValue(DoorBlock.OPEN));
 		} else if (s.hasProperty(BlockStateProperties.OPEN)) {
-			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+			boolean abrir = !s.getValue(BlockStateProperties.OPEN);
+			level.setBlock(cel, s.setValue(BlockStateProperties.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
 		}
 		SonsDoAbrigo.tocador().rangido(level, cel, this.c);
 		this.estado.portas++;
@@ -394,22 +401,22 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Abre a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
+	 * Abre (ou fecha, a de folha de través aberta: a 8ª onda) a porta de madeira (o {@code DoorBlock.setOpen} do jogo, {@code DoorBlock.java:206-212}). Da SILENCIOSA (a regra da V6: o som dela
 	 * só a quem está a menos de 8 blocos; o pedido do integrador, 21/11/2026), a porta abre igual (o mesmo estado, a mesma outra metade e o
 	 * mesmo evento de jogo), e o som de abrir vai pelo pacote direto do {@code SonsDaCriatura.tocarNoMundo}, o caminho do
 	 * {@code TocadorDoAbrigo}; o {@code setOpen} do jogo o tocava a 16 blocos. O mesmo som, o mesmo tom (de 0,9 a 1,0) e a mesma categoria (os
 	 * BLOCOS, {@code DoorBlock.java:236}; a 3ª onda, o D14) do {@code setOpen}.
 	 */
-	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta) {
+	private void abrirAPorta(ServerLevel level, BlockPos cel, BlockState s, DoorBlock porta, boolean abrir) {
 		if (!this.c.silenciosa()) {
-			porta.setOpen(this.c, level, s, cel, true);
+			porta.setOpen(this.c, level, s, cel, abrir);
 			return;
 		}
-		if (!s.getValue(DoorBlock.OPEN)) {
-			level.setBlock(cel, s.setValue(DoorBlock.OPEN, true), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
-			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), porta.type().doorOpen(), SoundSource.BLOCKS, 1.0F,
-					level.getRandom().nextFloat() * 0.1F + 0.9F, true);
-			level.gameEvent(this.c, GameEvent.BLOCK_OPEN, cel);
+		if (s.getValue(DoorBlock.OPEN) != abrir) {
+			level.setBlock(cel, s.setValue(DoorBlock.OPEN, abrir), Block.UPDATE_CLIENTS | Block.UPDATE_IMMEDIATE);
+			SonsDaCriatura.tocarNoMundo(level, Vec3.atCenterOf(cel), abrir ? porta.type().doorOpen() : porta.type().doorClose(), SoundSource.BLOCKS,
+					1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F, true);
+			level.gameEvent(this.c, abrir ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, cel);
 		}
 	}
 

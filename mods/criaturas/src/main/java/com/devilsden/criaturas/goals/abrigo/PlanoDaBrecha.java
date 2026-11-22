@@ -141,9 +141,9 @@ public final class PlanoDaBrecha {
 
 	/**
 	 * O plano com as FOGUEIRAS APAGADAS (a 7ª onda da revisão, 22/11/2026, o item 3: o "sem plano" passageiro pela CAUSA, não pela distância
-	 * da fogueira): a mesma busca do {@link #planejar} com o calor desligado no avaliador da brecha (as fogueiras da busca vazias e a luz de
-	 * perto delas sem custo); o motivo de antes volta. Devolve "" se o plano sai assim (o nulo de agora é das fogueiras), ou o motivo dessa
-	 * busca. Só o {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
+	 * da fogueira): a mesma busca do {@link #planejar} com o calor desligado no avaliador da brecha (as fogueiras da busca vazias e a luz que
+	 * elas explicam, pela emissão de cada uma, sem custo: a 8ª onda, o item 6); o motivo de antes volta. Devolve "" se o plano sai assim (o
+	 * nulo de agora é das fogueiras acesas), ou o motivo dessa busca. Só o {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
 	 */
 	static String motivoSemCalor(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
 		String motivo = estado.motivo;

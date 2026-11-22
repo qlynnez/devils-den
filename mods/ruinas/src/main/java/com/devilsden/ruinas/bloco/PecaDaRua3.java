@@ -1,7 +1,9 @@
 package com.devilsden.ruinas.bloco;
 
 import java.util.List;
+import java.util.function.Predicate;
 
+import com.devilsden.nucleo.AtravessaPassagemAberta;
 import com.devilsden.nucleo.som.SomDoEstado;
 
 import net.minecraft.core.BlockPos;
@@ -40,6 +42,11 @@ public class PecaDaRua3 extends Letreiro {
 	private final CacheDeFormas<BlockState> formas;
 	/** O material pelo estado (a S0); null: o som do Properties. Posto uma vez, no registro, antes do mundo. */
 	private SomDoEstado som;
+	/**
+	 * Os estados que são PASSAGEM ABERTA gerada (a porta aberta e o vão da cabine da polícia: a 8ª onda da revisão da V4-p2, 22/11/2026, o
+	 * item 4); null: nenhum. Posto uma vez, no registro.
+	 */
+	private Predicate<BlockState> passagem;
 
 	protected PecaDaRua3(BlockBehaviour.Properties propriedades, Forma forma) {
 		super(propriedades);
@@ -76,6 +83,33 @@ public class PecaDaRua3 extends Letreiro {
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
 		return this.formas == null ? Shapes.block() : this.formas.forma(estado);
+	}
+
+	/**
+	 * A passagem aberta gerada deixa passar a criatura como a porta aberta posta (a regra do integrador, 22/11/2026 ~06:22): o corpo que
+	 * atravessa ({@link AtravessaPassagemAberta}, a criatura) não colide com a forma de passagem (os batentes de 3/16 da cabine deixam 0,625,
+	 * menos que a menor largura do genoma). O jogador e os outros bichos colidem como antes.
+	 */
+	@Override
+	@SuppressWarnings("deprecation")
+	public VoxelShape getCollisionShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
+		if (this.passagem != null && AtravessaPassagemAberta.noContexto(contexto) && this.passagem.test(estado)) {
+			return Shapes.empty();
+		}
+		return super.getCollisionShape(estado, mundo, pos, contexto);
+	}
+
+	/** O olhar segue a forma do bloco para todo mundo (o do jogo chamaria o {@link #getCollisionShape} acima, vazio para ela). */
+	@Override
+	@SuppressWarnings("deprecation")
+	public VoxelShape getVisualShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
+		return super.getCollisionShape(estado, mundo, pos, contexto);
+	}
+
+	/** Os estados que são passagem aberta gerada (chamado no registro, como o {@link #comSom}). */
+	public PecaDaRua3 comPassagem(Predicate<BlockState> passagem) {
+		this.passagem = passagem;
+		return this;
 	}
 
 	/** O som pelo material do estado (a S0): chamado no registro, logo depois do {@link #de}. */

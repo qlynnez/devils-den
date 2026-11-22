@@ -17,6 +17,7 @@ import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.percepcao.OuvidoDaCriatura;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
 import com.devilsden.criaturas.som.SonsDaCriatura;
+import com.devilsden.nucleo.AtravessaPassagemAberta;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
@@ -84,7 +85,7 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  * A entidade não depende do mundo Devils Den (o GameTest roda no mundo plano): quem depende é o diretor.
  */
-public class CriaturaDoVirus extends Monster {
+public class CriaturaDoVirus extends Monster implements AtravessaPassagemAberta {
 	/** A ficha do tipo (o {@code CriaturaDoVirusFichaTest} a confere sem o jogo; o GameTest confere o tipo de verdade). */
 	public static final boolean SALVA_NO_DISCO = false;
 	public static final int RASTREIO_CHUNKS = 6;

@@ -96,7 +96,7 @@ public final class FontesDeCalor {
 	 * O DESTINO de uma busca longe dela e do alvo (a pista da PROCURA, o recuo, o rondar; a 2ª onda da revisão independente, 21/11/2026, a
 	 * regressão do centro único): a lista ganha também as fogueiras acesas do cubo do destino, sem mudar o centro nem o relógio (a lista se
 	 * refaz pelo tempo, como antes, e os cubos dos destinos saem com ela; a busca seguinte os pede de novo). Nada a fazer se o cubo dela, o do
-	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio (a fogueira que fecha o caminho perto dele).
+	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio + 2 (o {@link #cobre}).
 	 */
 	public void incluirDestino(ServerLevel level, @Nullable BlockPos destino) {
 		if (destino == null || cobre(this.centroDela, destino) || (this.cuboDoAlvo && cobre(this.centroDoAlvo, destino))) {
@@ -117,13 +117,18 @@ public final class FontesDeCalor {
 		return Math.max(Math.abs(a.getX() - b.getX()), Math.max(Math.abs(a.getY() - b.getY()), Math.abs(a.getZ() - b.getZ())));
 	}
 
-	/** O cubo de {@code centro} cobre as fogueiras que fecham o caminho perto de {@code p} (a ≤ o maior raio dele)? */
+	/**
+	 * O cubo de {@code centro} cobre as fogueiras que contam perto de {@code p}: a folga do maior raio + 2, a mesma do {@link #refazer} (a
+	 * fogueira que fecha o caminho perto dele e o lugar de sair do cavar, a ±2 dele com o raio até 6). Antes, só a folga do maior raio (6):
+	 * o destino a 5 ou 6 do centro dela ficava sem o cubo próprio, e a fogueira a 7 ou 8 além dele, fora da lista (a 8ª onda da revisão,
+	 * 22/11/2026, o item 8).
+	 */
 	static boolean cobre(@Nullable BlockPos centro, BlockPos p) {
 		if (centro == null) {
 			return false;
 		}
 		int d = Math.max(Math.abs(p.getX() - centro.getX()), Math.max(Math.abs(p.getY() - centro.getY()), Math.abs(p.getZ() - centro.getZ())));
-		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX;
+		return d <= MEIO_LADO - CustosDoCaminho.RAIO_MAX - 2;
 	}
 
 	/** A fogueira acesa mais perto de {@code pos} a ≤ {@code raio} blocos (o meio das células), ou null. */
