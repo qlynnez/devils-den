@@ -52,10 +52,15 @@ class PortaDoConteinerTest {
 
 		/** Um contêiner de 6 de porta ao norte, de x0 a x0+1, de y0 a y0+1: a porta 'parte' em z = 1 e o corpo de z = 2 a z = 6. */
 		Mundo conteiner(int x0, int y0, String parte, String cor) {
+			return this.conteiner(x0, y0, parte, cor, 6);
+		}
+
+		/** O mesmo, de 'comprimento' (6 ou 12, como a geração): o corpo de z = 2 a z = comprimento. */
+		Mundo conteiner(int x0, int y0, String parte, String cor, int comprimento) {
 			for (int x = x0; x <= x0 + 1; x++) {
 				for (int y = y0; y <= y0 + 1; y++) {
 					this.pecas.put(new BlockPos(x, y, 1), new Peca(parte, NORTE, cor));
-					for (int z = 2; z <= 6; z++) {
+					for (int z = 2; z <= comprimento; z++) {
 						this.pecas.put(new BlockPos(x, y, z), new Peca("lado", NORTE, cor));
 					}
 				}
@@ -373,8 +378,10 @@ class PortaDoConteinerTest {
 	 * O LIMITE DE UM LADO SÓ, na pilha (a 4ª reverificação, 21/11/2026): não precisa da porta e alcança a pilha inteira da mesma cor. A pilha
 	 * de 3 azul, intacta, e o jogador tira só a camada de cima do CORPO do contêiner do topo (y = 6, x 1-2, z 2-6: 10 blocos). Em cada fatia
 	 * do corpo, a coluna vira um trecho de 5, ímpar, que não vota; sobra a fatia da porta, +2, abaixo da VANTAGEM: as 3 portas dão "já
-	 * revirado", também A e B, que nem encostam no estrago (sem marca e sem loot a mais). Com um bloco de volta, as 3 são achadas; com a camada
-	 * y = 5 também tirada (o trecho volta a ser par), A e B voltam, e C, sem corpo, fica sem sortear.
+	 * revirado", também A e B, que nem encostam no estrago (sem marca e sem loot a mais). Com um bloco de volta, as 3 são achadas: só no Mundo,
+	 * que não conhece a marca (no jogo o bloco posto nasce marcado e não vota; o que dá o mesmo é um bloco que ficou, 9 dos 10 tirados). Com a
+	 * camada y = 5 também tirada (o trecho volta a ser par), A e B voltam, e C, a da ponta, perde o sorteio de vez: sem a camada de fora, o
+	 * corpo dela nunca vota a favor, e sem corpo ela nem tem fatia.
 	 */
 	@Test
 	void oLimiteDeUmLadoSoACamadaDeCimaDoCorpoDoTopo() {
@@ -420,6 +427,39 @@ class PortaDoConteinerTest {
 		for (int x = 1; x <= 4; x++) {
 			for (int y = 1; y <= 2; y++) {
 				ja(m, x, y, "a coluna de fora do corpo de A tirada");
+			}
+		}
+	}
+
+	/**
+	 * O ALCANCE do limite de um lado só, de lado (a 5ª reverificação): só até o comprimento do contêiner da ponta. A de 6 (x 1-2) e B de 12
+	 * (x 3-4) lado a lado, da mesma cor, as portas no mesmo plano (a geração sorteia cada fileira do pátio por si). O jogador tira a coluna de
+	 * fora do corpo de A (x = 1, y 1-2, z 2-6: 10 blocos): A dá "já revirado", mas B é achado, porque as fatias de z = 7 a z = 12, além do corpo
+	 * de A, só têm o corpo dele, um trecho de 2, que vota. Cortada a coluna de fora do corpo de B (x = 4, z 2-12: 22 blocos), os dois ficam sem sorteio.
+	 */
+	@Test
+	void oLimiteDeUmLadoSoNaoAlcancaOVizinhoMaisComprido() {
+		Mundo cortadoA = new Mundo().conteiner(1, 1, "porta", "azul", 6).conteiner(3, 1, "porta", "azul", 12);
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 6; z++) {
+				cortadoA.tira(1, y, z);
+			}
+		}
+		for (int x = 1; x <= 2; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(cortadoA, x, y, "A, de 6, com a coluna de fora do corpo tirada");
+			}
+		}
+		todos(cortadoA, 3, 1, "B, de 12, ao lado de A cortada");
+		Mundo cortadoB = new Mundo().conteiner(1, 1, "porta", "azul", 6).conteiner(3, 1, "porta", "azul", 12);
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 12; z++) {
+				cortadoB.tira(4, y, z);
+			}
+		}
+		for (int x = 1; x <= 4; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(cortadoB, x, y, "B, de 12, com a coluna de fora do corpo tirada (22 blocos)");
 			}
 		}
 	}

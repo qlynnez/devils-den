@@ -43,11 +43,14 @@ import net.minecraft.core.Direction;
  * sobra é igual, bloco a bloco, a contêineres inteiros deslocados de 1, e a leitura segue o que vê (o PortaDoConteinerTest.oLimite prova que
  * os dois mundos dão a mesma resposta);</li>
  * <li>DE UM LADO SÓ, e sem precisar da porta (a 4ª reverificação, 21/11/2026): a camada de fora do CORPO do contêiner da ponta do trecho,
- * tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna de fora do último
- * da fileira), deixa ímpar o trecho de toda fatia do corpo, que não vota; sobra a fatia da porta, +2, abaixo da VANTAGEM, e TODA porta
- * intacta da mesma classe no trecho (a pilha inteira da mesma cor, ou a fileira da mesma cor, mesmo as que não encostam no estrago) dá "já
- * revirado" enquanto o estrago ficar; com um bloco de volta, ou com a camada seguinte também tirada, elas voltam (o
- * PortaDoConteinerTest.oLimiteDeUmLadoSo...).</li>
+ * tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna de fora do
+ * último da fileira), deixa ímpar o trecho das fatias do corpo dele, que não votam; sobra a fatia da porta, +2, abaixo da VANTAGEM, e dá
+ * "já revirado" toda porta intacta da mesma classe no trecho que não passa do comprimento do contêiner da ponta (a pilha inteira, que tem
+ * um comprimento só; de lado, o vizinho de comprimento igual ou menor), mesmo as que não encostam no estrago, enquanto o estrago ficar. O
+ * vizinho mais comprido segue sorteando: as fatias além do corpo do da ponta votam por ele (a 5ª reverificação: o de 12 ao lado do de 6
+ * cortado; cortado o de 12, 22 blocos, os dois param). Com a camada seguinte também tirada (o trecho volta a ser par), as outras voltam a
+ * sortear; a da ponta perde o sorteio de vez (sem a camada de fora, o corpo dela nunca vota a favor). No jogo não há bloco de volta: o
+ * posto nasce marcado e não vota; com 9 dos 10 blocos tirados, todas ainda sorteiam (o PortaDoConteinerTest.oLimiteDeUmLadoSo...).</li>
  * </ul>
  * Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas sem marca, e o revirar as marca e as abre.
  * <p>
@@ -105,8 +108,8 @@ public final class PortaDoConteiner {
 	 * simples; 4, 4 e 4 na de 2), e a única sem atravessado nenhum com 20%; com 15% em 2 fileiras ainda sai 1 quadrado (os 4 cliques) de duas
 	 * portas já quebradas, o caso do limite dos dois lados (acima). A escolha do integrador: na dúvida, "já revirado". O preço é a porta
 	 * intacta que não sorteia: os 4 blocos dela dão "já revirado" juntos (a votação é do quadrado), em 0,03% dos alvos com 15%, até 0,23% com
-	 * 20% e até 1,05% com 30%; sem marca, ela volta a sortear se o estrago em volta mudar. O limite de um lado só (acima) tem o mesmo preço,
-	 * sem acaso. Os atravessados que sobram com 15% (2 fileiras) e com 30% vêm do corpo dos vizinhos destruído no padrão do contêiner
+	 * 20% e até 1,05% com 30%; sem marca, ela volta a sortear se o estrago em volta mudar. O limite de um lado só (acima) tem esse preço,
+	 * sem acaso, para as portas do trecho que voltam com a camada seguinte tirada; a da ponta perde o sorteio de vez. Os atravessados que sobram com 15% (2 fileiras) e com 30% vêm do corpo dos vizinhos destruído no padrão do contêiner
 	 * deslocado, o caso do limite dos dois lados: juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também
 	 * quebrado; a porta do alvo, com o corpo inteiro, só achou outro quadrado com os blocos postos SEM a marca (2 cliques em 16.000; no
 	 * jogo o posto nasce marcado e nem entra).
