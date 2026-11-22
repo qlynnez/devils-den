@@ -37,6 +37,19 @@ NS = "devilsden_terra"
 CENTRO = -0.45
 ACHATAMENTO = 0.40      # 1.0 = relevo vanilla; 0.40 = sobra 40% do desnivel
 PICOS = 0.30            # forca da "jaggedness" (o que deixa os picos pontiagudos): 1.0 = vanilla
+# O PISO DO FACTOR. ⚑ 22/11/2026 (a frente B1 dos ajustes da Alpha; o dono: "mostra alguns blocos do solo flutuando e isso
+# precisa ser ajustado"; depois do escopo, "Pode alisar"). O "factor" do jogo diz quanto a densidade cai por bloco acima do
+# chao. Nas zonas "estilhacadas" (o windswept savanna do vanilla) ele vale 0.625: a densidade cai so' 0.0049 por bloco e o
+# ruido 3D (o base_3d_noise, ate' ~1) vence a mais de 100 blocos de altura. Saem ilhas de lama seca soltas no ceu (o print
+# do dono: 120 a 140 blocos acima do chao). O piso troca o factor por max(FATOR_MINIMO, factor do jogo) no sloped_cheese e
+# na superficie preliminar do roteador (ermo/factor.json).
+# MEDIDO, nao chutado (o sloped_cheese simulado em blocos, sem as cavernas: 2 sorteios de 240 areas de 160 x 160 da semente
+# do dono, pesadas pela fracao de cada faixa do factor no mapa; a tabela esta' em docs/arquitetura/06-o-chao-do-mundo.md):
+# - o factor do jogo da' ~45 pedacos soltos com vao >= 20 por 100 km2; todo piso de 2.67 a 3.95 zera isso;
+# - 3.5 fica entre os que deixam menos pedacos pequenos rente ao chao, e muda 8.0% do mapa (o que o dono aceitou);
+# - a curva NAO e' monotona: um piso mais alto corta o pescoco de um pinaculo e solta a cabeca. Confira medindo;
+# - acima de 3.95, o piso muda 47% do mapa (3.95 e' o factor de um terco dele).
+FATOR_MINIMO = 3.5
 
 # OS BIOMAS. ⚑ 03/10/2026 (pedido do dono) — leito seco 40%, deserto e ermo 40% juntos (20 + 20),
 # floresta morta 15%, terras vulcanicas 5% (o mais raro). O ALVO esta' la' embaixo.
@@ -107,11 +120,31 @@ def funcoes_de_densidade():
     depth = ler_vanilla("data/minecraft/worldgen/density_function/overworld/depth.json")
     depth["argument2"] = f"{NS}:ermo/offset"
     feitos.append(escrever(f"{df}/depth.json", depth))
+    # o factor com o piso (FATOR_MINIMO, la' em cima): o sloped_cheese e o roteador leem este, nunca o do jogo
+    feitos.append(escrever(f"{df}/factor.json", {
+        "type": "minecraft:max", "argument1": FATOR_MINIMO, "argument2": "minecraft:overworld/factor"}))
     queijo = json.dumps(ler_vanilla("data/minecraft/worldgen/density_function/overworld/sloped_cheese.json"))
     queijo = queijo.replace('"minecraft:overworld/depth"', f'"{NS}:ermo/depth"')
     queijo = queijo.replace('"minecraft:overworld/jaggedness"', f'"{NS}:ermo/jaggedness"')
+    queijo = queijo.replace('"minecraft:overworld/factor"', f'"{NS}:ermo/factor"')
     feitos.append(escrever(f"{df}/sloped_cheese.json", json.loads(queijo)))
     return feitos
+
+
+def conferir_factor():
+    """O factor do jogo so' pode aparecer dentro do ermo/factor.json: em qualquer outro JSON de mundo do mod, o piso nao vale
+    ali e o chao volta a soltar (a B1, 22/11/2026). Devolve a lista dos arquivos errados."""
+    raiz = os.path.join(SAIDA, "data", NS, "worldgen")
+    errados = []
+    for pasta, _, arquivos in os.walk(raiz):
+        for nome in arquivos:
+            caminho = os.path.join(pasta, nome)
+            relativo = os.path.relpath(caminho, raiz).replace(os.sep, "/")
+            if nome.endswith(".json") and relativo != "density_function/ermo/factor.json":
+                with io.open(caminho, encoding="utf-8") as f:
+                    if '"minecraft:overworld/factor"' in f.read():
+                        errados.append(relativo)
+    return errados
 
 
 # ---------------------------------------------------------------- regra de superficie
@@ -213,6 +246,8 @@ def configuracao_de_ruido():
     roteador = json.dumps(d["noise_router"])
     roteador = roteador.replace('"minecraft:overworld/depth"', f'"{NS}:ermo/depth"')
     roteador = roteador.replace('"minecraft:overworld/sloped_cheese"', f'"{NS}:ermo/sloped_cheese"')
+    # a superficie preliminar (o initial_density_without_jaggedness) com o mesmo factor do terreno (o piso, a B1)
+    roteador = roteador.replace('"minecraft:overworld/factor"', f'"{NS}:ermo/factor"')
     d["noise_router"] = json.loads(roteador)
     for clima in ("temperature", "vegetation"):
         d["noise_router"][clima]["xz_scale"] = d["noise_router"][clima]["xz_scale"] * FATOR_BIOMAS
@@ -432,5 +467,9 @@ if __name__ == "__main__":
     print(f"  {len(feitos)} arquivos gerados em mods/terra/src/main/resources/:")
     for f in feitos:
         print(f"     {f}")
-    print(f"  relevo: CENTRO={CENTRO} ACHATAMENTO={ACHATAMENTO} PICOS={PICOS}")
+    print(f"  relevo: CENTRO={CENTRO} ACHATAMENTO={ACHATAMENTO} PICOS={PICOS} FATOR_MINIMO={FATOR_MINIMO}")
+    errados = conferir_factor()
+    if errados:
+        print(f"  *** o factor do jogo (sem o piso) ainda aparece em: {', '.join(errados)}")
+        sys.exit(1)
     print(f"  biomas: LIMITE_LEITO={LIMITE_LEITO} QUENTE={QUENTE} UMIDO={UMIDO} VULCANICO={VULCANICO}")
