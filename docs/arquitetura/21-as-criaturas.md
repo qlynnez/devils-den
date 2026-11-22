@@ -1505,6 +1505,12 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   o vulto busca de 16 a 88 blocos (antes, só de 24 a 64) e a revelação de 24 a 64 (antes, de 32 a 48); o vulto busca o dobro do tempo
   (6 s). O à vista, o escuro e o céu atrás seguem valendo. Na AA-1b (o jogador parado no ponto de nascer), a revelação e os 2 vultos
   saíram em "nenhum lugar serviu a tempo".
+  ⚑ O controle da AA-1b (22/11/2026, sem o shader, o mesmo ponto e olhar) mostrou que é ONDE ELE OLHA: o lugar só se sorteia no cone
+  do olhar e tem de estar à vista, e quem olha para a encosta perto não ganha nenhum, com qualquer faixa. Agora (o A-11a), sem
+  lugar até o preferir, o sorteio vai ao olhar inteiro do "à vista" (60°, antes 45°), e a metade dos sorteios vai a toda a volta
+  atrás de um lugar só na linha livre, que fica GUARDADO e dispara quando ele vira para lá (conferido de novo, à vista: o à vista, o
+  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200. Quem não vira nunca para um lugar à
+  vista não ganha a encenação: o "à vista" é a regra.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
   escolhe a semente da vaga ali (o registro da noite, que o nascer reaproveita; o evento `escolha` no registro).
@@ -1564,6 +1570,8 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   a 25 s contam do CONTATO (a < 16 blocos), não de sair da terra; até ele, o teto de segurança de 60 s depois de sair da terra (o
   `ENSINO_TETO`). Na AA-1b ela nasceu a 52,9 blocos, chegou no máximo a 19,6 (~1,4 bloco/s) e se enterrou pelo tempo sem contato:
   quem fica parado via o aviso e nada mais.
+  E (o A-11b, o controle da AA-1b) o ensino NASCE de 24 a 32 blocos, fora da vista (a faixa de sempre só depois da metade da busca,
+  sem lugar ali): a 52,9 blocos ela empacou a ~20 dele; a 31,4, chegou em 6 s.
 - **A graça:** ELA o pegou (⚑ 21/11/2026: a morte pela criatura, ou com uma caçadora na CAÇA atrás dele a < 16 blocos, a queda na fuga, o
   empurrão dela; o plano, a tabela da 2.1, "ela pegou o jogador", e a Q11 no padrão): todas as dele se enterram, e também a que o pegou e
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem
