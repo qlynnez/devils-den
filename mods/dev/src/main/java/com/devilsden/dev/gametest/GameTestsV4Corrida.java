@@ -606,10 +606,12 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	/**
 	 * A PORTA ABERTA DEIXA ELA PASSAR (a 7ª onda da revisão, 22/11/2026, o item 1: a folha da porta aberta ocupa 3/16 do vão, e a navegação mira
 	 * o meio do bloco): o cômodo de pedra gerada (o vão de 3 × 3) com a porta de madeira POSTA na parede sul (ou, com {@code alcapao}, dois
-	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no fundo do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
+	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no MEIO do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
 	 * sul. A porta FORÇADA por ela (fechada: ela a abre de 6 a 10 s) ou DEIXADA aberta pelo jogador. Ela tem de estar DENTRO do cômodo (o meio
 	 * dela além da face de dentro da parede) em até {@link #DENTRO_EM} tiques depois de a porta abrir (a deixada: desde o começo). Com
-	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho).
+	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho). Ele no meio, a 3 do lado de fora de cada parede: com ele no
+	 * fundo, a 2 do lado de fora da parede de trás, o caminho por fora também "chegava", e a 0,81 deu a volta pelo norte em duas rodadas (22/11/2026
+	 * 04:32 e 05:35: "o caminho chega (14 nós)", ela em (8 ou 9, 0, 1)).
 	 */
 	static void aPortaAbertaDeixaPassar(GameTestHelper a, double largura, boolean forcada, boolean alcapao, int tempo) {
 		aPortaAbertaDeixaPassar(a, largura, forcada, alcapao, false, tempo);
@@ -633,7 +635,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			GameTestsV4Abrigo.por(a, 4, 1, 6, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), true);
 		}
 		BlockPos porta = a.absolutePos(new BlockPos(4, 0, 6));
-		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 3.5);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
 		long semente = sementeDeLargura(0x4A30L, largura);
 		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, semente, 2);
 		GameTestsV4Abrigo.aoFim(a, tempo, c, j);
