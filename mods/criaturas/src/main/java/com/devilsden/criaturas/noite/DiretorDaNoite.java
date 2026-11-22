@@ -104,6 +104,8 @@ public final class DiretorDaNoite {
 		final List<Encenacao> encenacoes = new ArrayList<>();
 		final Map<UUID, Float> vidaAntes = new HashMap<>();
 		final Map<UUID, String> ultimoTitulo = new HashMap<>();
+		/** A noite em que uma busca inteira do ensino do jogador não achou lugar: a seguinte vai sem a linha do chão (o poço, a 10ª onda). */
+		final Map<UUID, Long> ensinoSemLinha = new HashMap<>();
 		long dayTimeAntes = Long.MIN_VALUE;
 		long saltoNoDia = Long.MIN_VALUE;
 	}
@@ -563,7 +565,13 @@ public final class DiretorDaNoite {
 				trocarBusca(m, new Busca(u, TipoDeBusca.REVELACAO, Vaga.PRINCIPAL, Papel.REVELACAO, 0, limite, agora + 2 * SEGUNDO));
 			}
 			case VULTO -> trocarBusca(m, buscaDoVulto(u, agora));
-			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
+			case NASCER -> {
+				// o nascer de novo do ensino com a busca de antes ainda de pé: ela venceu sem lugar (a mente pede de novo nos mesmos 15 s)
+				if (p.papel() == Papel.ENSINO && m.buscas.stream().anyMatch(b -> b.jogador.equals(u) && b.papel == Papel.ENSINO)) {
+					m.ensinoSemLinha.put(u, JanelaDaNoite.noite(level.getDayTime()));
+				}
+				trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
+			}
 			case CONTATO -> RegistroDaNoite.evento(level, j, degrau, intensidade, "contato", p.raio(), String.format(Locale.ROOT,
 					"%s chegou a < 16, %.1f s depois de nascer", nome(p.vaga()), p.tiques() / (double) SEGUNDO));
 			case SUMIU -> RegistroDaNoite.evento(level, j, degrau, intensidade, "sumiu", -1.0, nome(p.vaga())
@@ -572,7 +580,8 @@ public final class DiretorDaNoite {
 				CriaturaDoVirus c = estado.ativa(level, u, p.vaga());
 				ContextoDaNoite.Contexto x = c == null ? null : ContextoDaNoite.de(c);
 				if (x != null) {
-					x.pista = pontoA(level, j, p.raio(), level.random);
+					// a pista exata (o raio 0, a do ensino) são os pés dele, não o chão de cima da coluna (a 10ª onda, o achado 1: o andar de cima)
+					x.pista = p.raio() <= 0.0 ? j.blockPosition() : pontoA(level, j, p.raio(), level.random);
 					x.raioDaPista = p.raio();
 					x.pistaNoTique = agora;
 					c.darPista(x.pista);
@@ -723,6 +732,9 @@ public final class DiretorDaNoite {
 			if (agora > b.limite) {
 				boolean nasceu = b.melhor != null && nascerOuEncenar(level, estado, m, j, b, b.melhor);
 				if (!nasceu) {
+					if (b.papel == Papel.ENSINO) {
+						m.ensinoSemLinha.put(b.jogador, JanelaDaNoite.noite(dt));
+					}
 					MenteDaNoite mente = m.mentes.get(b.jogador);
 					RegistroDaNoite.evento(level, j, mente == null ? 0 : mente.plano.degrau, mente == null ? 0F : mente.intensidade(), "sem_lugar", -1.0,
 							b.tipo.name().toLowerCase(Locale.ROOT) + " " + nome(b.vaga) + ": nenhum lugar serviu a tempo");
@@ -756,6 +768,7 @@ public final class DiretorDaNoite {
 				}
 			}
 			boolean ensinoPerto = b.papel == Papel.ENSINO && agora < b.limite - NASCER_ESPERA / 2;
+			boolean semLinha = Long.valueOf(JanelaDaNoite.noite(dt)).equals(m.ensinoSemLinha.get(b.jogador));
 			for (int i = 0; i < k; i++) {
 				boolean fora = encenacao && largo && i % 2 == 1;
 				// o ensino só nasce onde o chão leva até ele (o A-11d: a ravina da AA-1b); a altura dele só até a metade da busca (o telhado)
@@ -763,7 +776,7 @@ public final class DiretorDaNoite {
 						? LugarDeNascer.daEncenacao(level, j, level.random, perto, longe, crep, fora ? 180.0 : largo ? CONE_LARGO : CONE_DA_ENCENACAO,
 								!fora)
 						: b.papel == Papel.ENSINO ? LugarDeNascer.doEnsino(level, j, level.random, ensinoPerto ? ENSINO_NASCE_PERTO : NASCER_PERTO,
-								ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE, ensinoPerto)
+								ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE, ensinoPerto, semLinha)
 								: LugarDeNascer.daCacada(level, j, level.random, NASCER_PERTO, NASCER_LONGE);
 				if (a != null && fora && (b.guardado == null || a.nota() > b.guardado.nota())) {
 					b.guardado = a;

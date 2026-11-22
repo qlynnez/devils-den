@@ -88,14 +88,14 @@ public final class LugarDeNascer {
 
 	/**
 	 * A tentativa do lugar do ensino: a da caçada, e o chão leva até ele ({@link #chaoAte}); sem {@code comAAltura} (a volta: depois da
-	 * metade da busca sem lugar), só a queda.
+	 * metade da busca sem lugar), só a queda; com {@code semLinha} (depois de uma busca inteira sem lugar: o poço, a 10ª onda), sem a linha.
 	 */
 	@Nullable
-	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean comAAltura) {
+	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean comAAltura, boolean semLinha) {
 		Achado a = daCacada(level, jogador, r, perto, longe);
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-		return a != null && chaoAte(a.pos(), jogador.position(), comAAltura, (x, y, z) -> !level.isPositionEntityTicking(p.set(x, y, z)) ? -1
-				: level.getBlockState(p).getCollisionShape(level, p).isEmpty() ? 0 : 1) ? a : null;
+		return a != null && (semLinha || chaoAte(a.pos(), jogador.position(), comAAltura, (x, y, z) -> !level.isPositionEntityTicking(p.set(x, y, z)) ? -1
+				: level.getBlockState(p).getCollisionShape(level, p).isEmpty() ? 0 : 1)) ? a : null;
 	}
 
 	/** O que a linha do chão lê de um bloco: 1 com colisão, 0 sem, -1 fora de chunk que tica (a conta pura: o JUnit a alcança). */
@@ -107,10 +107,10 @@ public final class LugarDeNascer {
 	/**
 	 * O CHÃO LEVA ATÉ ELE (o A-11d, a AA-1b, 22/11/2026: o ensino nasceu do outro lado de uma ravina de ~38 blocos, caiu nela indo direto
 	 * para o jogador parado e ficou no fundo até o teto, sabendo onde ele estava). Na linha reta do lugar até os pés dele, coluna a coluna e
-	 * só em chunk que tica, o chão de cada coluna perto do da anterior (de {@link ParametrosDaNoite#ENSINO_DEGRAU_DA_LINHA} acima a
-	 * {@link ParametrosDaNoite#ENSINO_QUEDA_MAX} abaixo): o chão que cai mais que isso recusa; a parede não recusa (a linha segue na altura de
-	 * antes: ela escala ou contorna); e, com {@code comAAltura}, a linha tem de chegar à altura dele (o lugar no fundo de um buraco não serve;
-	 * sem ela, o ensino nasce na rua para quem está num telhado).
+	 * só em chunk que tica, o chão de cada coluna mais perto do da anterior (até {@link ParametrosDaNoite#ENSINO_QUEDA_MAX} abaixo e, sem chão
+	 * ali, até {@link ParametrosDaNoite#ENSINO_DEGRAU_DA_LINHA} acima; com 2 blocos livres): o chão que cai mais que isso recusa; a parede
+	 * não recusa (a linha segue na altura de antes: ela escala ou contorna); e, com {@code comAAltura}, a linha tem de chegar à altura dele
+	 * (o lugar no fundo de um buraco não serve; sem ela, o ensino nasce na rua para quem está num telhado).
 	 */
 	public static boolean chaoAte(BlockPos lugar, Vec3 ele, boolean comAAltura, Chao mundo) {
 		double x0 = lugar.getX() + 0.5;
@@ -125,9 +125,12 @@ public final class LugarDeNascer {
 			if (mundo.em(x, y, z) < 0) {
 				return false;
 			}
+			// o chão mais PERTO: de y descendo até y-5 e, só sem chão ali, de y+1 a y+4; com os 2 blocos livres da altura dela (o teto do
+			// cômodo não vira chão; a 10ª onda, o achado 3: antes, o mais alto, e a linha subia um andar por coluna nos prédios)
 			int chao = Integer.MIN_VALUE;
-			for (int h = y + ENSINO_DEGRAU_DA_LINHA; h >= y - ENSINO_QUEDA_MAX && chao == Integer.MIN_VALUE; h--) {
-				if (mundo.em(x, h - 1, z) > 0 && mundo.em(x, h, z) == 0) {
+			for (int d = 0; d <= ENSINO_QUEDA_MAX + ENSINO_DEGRAU_DA_LINHA && chao == Integer.MIN_VALUE; d++) {
+				int h = d <= ENSINO_QUEDA_MAX ? y - d : y + d - ENSINO_QUEDA_MAX;
+				if (mundo.em(x, h - 1, z) > 0 && mundo.em(x, h, z) == 0 && mundo.em(x, h + 1, z) == 0) {
 					chao = h;
 				}
 			}

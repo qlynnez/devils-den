@@ -1590,7 +1590,7 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 - **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da TELA de todos (o cone de 80°, a seção do vulto abaixo), a ≥ 24 de todo
   jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da
   terra) e o escuro coberto. O ensino, de 24 a 32, e só onde o chão leva até ele (a linha do chão, a 6.5; o A-11d; a altura dele só até
-  a metade da busca). As buscas são
+  a metade da busca; depois de uma busca inteira sem lugar, sem a linha: o poço). As buscas são
   espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
   escolha da V2 (`Assinaturas.escolher`, a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a
   memória do jogador e o filtro do lugar (a que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e
@@ -1614,7 +1614,8 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   vai a toda a volta
   atrás de um lugar só na linha livre, que fica GUARDADO e dispara quando ele vira para lá (conferido de novo, à vista: o à vista, o
   escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200 (⚑ e a hora dela sai de 12.650 a
-  12.900, pelo menos 15 s de busca antes das 13.200: na rodada do A-11d, 22/11/2026, a sorteada às 13.066 tinha 6,7 s e saiu em "nenhum
+  12.880, pelo menos 15 s de busca antes das 13.200 com o passo da mente na fase do jogador, até 19 tiques depois da hora (a 10ª onda,
+  22/11/2026: com 12.900, o mínimo era 14,05 s): na rodada do A-11d, 22/11/2026, a sorteada às 13.066 tinha 6,7 s e saiu em "nenhum
   lugar serviu a tempo"; antes, até as 13.100; o sorteio é o mesmo, e o resto do plano não muda). Quem não vira nunca para um lugar à
   vista não ganha a encenação: o "à vista" é a regra.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
@@ -1683,8 +1684,11 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   a queda longa, o `Mob.getMaxFallDistance` do jogo), perdeu-o a 31,5 blocos e ficou no fundo, 34 a 37 blocos abaixo dele, debaixo do
   beiral da parede, até o teto, sabendo onde ele estava (o facho da tocha não entrou: ela nunca chegou a menos de 18,5, e ele só virou para
   ela depois da perda). Agora a busca do lugar do ensino (o `LugarDeNascer.doEnsino`) anda a linha reta do lugar até os pés dele, coluna a
-  coluna e só em chunk que tica: o chão que cai mais de 5 blocos recusa o lugar (o `ENSINO_QUEDA_MAX`); a parede não (a linha segue na
-  altura de antes: ela escala ou contorna); e a linha tem de chegar à altura dele, ±5 (o lugar no fundo de um buraco não serve). No save
+  coluna e só em chunk que tica: o chão de cada coluna é o mais PERTO do da anterior (de y descendo até y-5; só sem chão ali, de y+1 a
+  y+4), com os 2 blocos livres da altura dela (⚑ a 10ª onda, 22/11/2026: antes, o mais alto, com 1 bloco livre, e nos prédios o piso de
+  cima a +4 virava o chão e a linha subia um andar por coluna); o chão que cai mais de 5 blocos recusa o lugar (o `ENSINO_QUEDA_MAX`); a
+  parede não (a linha segue na altura de antes: ela escala ou contorna); e a linha tem de chegar à altura dele, ±5 (o lugar no fundo de
+  um buraco não serve). No save
   da AA-1b, o lugar onde ela nasceu cai na borda da ravina, e o anel de 24 a 32 serve só do lado dele. ⚑ A volta da altura (o
   integrador, 22/11/2026): a exigência da altura vale até a metade da busca (os 24 a 32); sem lugar até ali, ela cai e fica só a da queda,
   e quem está num telhado a mais de 5 blocos da rua também ganha o ensino: ela nasce no chão perto do prédio e o procura. O LIMITE: depois
@@ -1697,8 +1701,18 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   folga do contexto, a escolha se refaz de outra base só com esse filtro (até 8 vezes), com a noite do calendário, como a silenciosa. O
   "nunca a mesma duas vezes" segue: na N1, o ensino sai dos 2 jeitos que sobram (a corredora e a barulhenta; a silenciosa nunca na N1).
   O limite: o ensino forçado (o `/dd criatura encenar ensino`) numa noite sem ensino no plano reusa a criatura da principal como estiver.
+  ⚑ O poço (a 10ª onda, 22/11/2026): com o jogador no fundo de um poço aberto de 6 ou mais, a queda recusava toda linha, o ensino nunca
+  nascia, e a principal presa no nascer pulava os vultos do resto da N1. Agora a linha é preferência, não exigência: depois de uma busca
+  inteira do ensino sem lugar (vencida, ou trocada pelo nascer de novo da mente nos mesmos 15 s), a seguinte, na mesma noite, vai sem a
+  linha (o `DoMundo.ensinoSemLinha`), e o ensino sempre nasce.
   E até o contato a mente dá a ela a
-  pista exata (o raio 0) a cada segundo, como a revelação sabe onde ele olha: a perdida não fica só com a pista da hora da perda. A
+  pista exata (o raio 0) a cada segundo, como a revelação sabe onde ele olha: a perdida não fica só com a pista da hora da perda. ⚑ A
+  pista exata são os PÉS dele (o `blockPosition`; a 10ª onda, 22/11/2026: antes, o `pontoA`, cujo `acharChao` varre de 8 acima para baixo
+  e devolve o chão mais alto da coluna: no térreo de um prédio de 2 andares ou mais, ou numa caverna com o chão a até 8 acima, a pista
+  caía no andar de cima ou no telhado, e ela ia para lá); a pista de raio maior (a da caçadora) segue como região. O contato segue a
+  distância de menos de 16 em 3D, mesmo através da laje: com a pista nos pés dele, a que ela guarda no contato é o lugar certo, e ela segue
+  para lá; exigir a linha livre mudaria o abrigo fechado da N1 (sem a linha, o ensino arranharia até o teto de 60 s em vez dos 15 a 25 s do
+  contato), e o mesmo andar pediria a altura no que o diretor diz à mente. A
   caçada comum fica como era.
   ⚑ A prova da AA-1b (22/11/2026): o ensino dava só 1 golpe e ia embora 7 a 9 s depois do contato (o "sumiu" do registro é o texto de
   sempre da saída do mundo; aqui era o enterrar do último golpe, 40 tiques depois dele). O golpe contava cada chamada, e o bote logo

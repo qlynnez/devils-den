@@ -50,10 +50,11 @@ public final class ParametrosDaNoite {
 	// ---------------------------------------------------------------- a revelação (a N1)
 	public static final int REVELACAO_DE = 12_650;
 	/**
-	 * A hora da revelação sai até as 12.900: pelo menos 15 s de busca antes das 13.200 (a rodada do A-11d, 22/11/2026: a sorteada às
-	 * 13.066 caiu em "nenhum lugar serviu a tempo"; antes, até as 13.100). O mesmo sorteio (um só): o resto do plano não anda.
+	 * A hora da revelação sai até as 12.880: pelo menos 15 s de busca antes das 13.200, com o passo da mente na fase do jogador (até 19
+	 * tiques depois da hora; a 10ª onda: com 12.900, o mínimo era 14,05 s) (a rodada do A-11d, 22/11/2026: a sorteada às 13.066 caiu em
+	 * "nenhum lugar serviu a tempo"; antes, até as 13.100). O mesmo sorteio (um só): o resto do plano não anda.
 	 */
-	public static final int REVELACAO_ATE = 12_900;
+	public static final int REVELACAO_ATE = 12_880;
 	public static final int REVELACAO_PERTO = 32;
 	public static final int REVELACAO_LONGE = 48;
 	/** Sem lugar à vista na faixa até o preferir da busca, ela alarga a faixa (a 7ª onda, o A-11: a 1ª noite sempre mostra). */
