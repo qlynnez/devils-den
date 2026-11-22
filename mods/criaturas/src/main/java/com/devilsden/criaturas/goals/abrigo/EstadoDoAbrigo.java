@@ -109,7 +109,10 @@ public final class EstadoDoAbrigo {
 		return this.avaliadorDaBrecha;
 	}
 
-	/** O planejador da brecha: o mesmo teto de nós da navegação (o seguir × 16). */
+	/**
+	 * O planejador da brecha: o teto de nós da navegação (o seguir × 16), que a busca da brecha dobra ({@code PlanoDaBrecha.PROFUNDIDADE}: a
+	 * 8ª onda da revisão, 22/11/2026, o item 1).
+	 */
 	public PathFinder planejador(Mob mob) {
 		if (this.planejador == null) {
 			int maxNos = (int) Math.floor(mob.getAttributeValue(Attributes.FOLLOW_RANGE) * 16.0);

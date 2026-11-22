@@ -34,6 +34,17 @@ public final class PlanoDaBrecha {
 	public record Plano(BlockPos ondeFicar, List<BlockPos> celulas, boolean chega, BlockPos alvo) {
 	}
 
+	/**
+	 * A PROFUNDIDADE da busca da brecha: o dobro do teto de nós da navegação (o seguir × 16 × 2 = 1.536 nós; a 8ª onda da revisão, 22/11/2026,
+	 * o item 1). A caçada a leva para trás da parede mais perto dele, e dali o caminho até a porta posta dá a volta no prédio: a busca anda
+	 * por toda a elipse em volta dos dois (a soma das distâncias até o custo do desvio), ~1.000 nós no vão de 9 × 9 com a porta do outro lado.
+	 * Com o teto do jogo (768), ela acabava antes (a rodada no cliente de 22/11/2026 07:20: "767 visitados", o plano nulo também sem as
+	 * fogueiras), o sem plano armava o cavar, e ela cavava para dentro do prédio de porta posta. Só a busca da brecha (no máximo uma a cada
+	 * 20 tiques, mais a sem o calor); a navegação segue com o teto do jogo. Um prédio maior com a porta do outro lado ainda passa do teto
+	 * (o cavar cobre o caso).
+	 */
+	static final float PROFUNDIDADE = 2.0F;
+
 	private PlanoDaBrecha() {
 	}
 
@@ -61,7 +72,7 @@ public final class PlanoDaBrecha {
 		BlockPos de = c.blockPosition();
 		PathNavigationRegion regiao = new PathNavigationRegion(level, de.offset(-k, -k, -k), de.offset(k, k, k));
 		long t0 = System.nanoTime();
-		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, 1.0F);
+		Path caminho = estado.planejador(c).findPath(regiao, c, Set.of(alvoPos), seguir, 1, PROFUNDIDADE);
 		avaliador.medida().anotar(avaliador.visitados(), System.nanoTime() - t0);
 		estado.motivo = caminho == null ? "o caminho da brecha nulo" : String.format(java.util.Locale.ROOT,
 				"o caminho da brecha sem passagem (%d nós, chega %b, o fim em %s, %d visitados)", caminho.getNodeCount(), caminho.canReach(),
