@@ -49,7 +49,11 @@ public final class ParametrosDaNoite {
 
 	// ---------------------------------------------------------------- a revelação (a N1)
 	public static final int REVELACAO_DE = 12_650;
-	public static final int REVELACAO_ATE = 13_100;
+	/**
+	 * A hora da revelação sai até as 12.900: pelo menos 15 s de busca antes das 13.200 (a rodada do A-11d, 22/11/2026: a sorteada às
+	 * 13.066 caiu em "nenhum lugar serviu a tempo"; antes, até as 13.100). O mesmo sorteio (um só): o resto do plano não anda.
+	 */
+	public static final int REVELACAO_ATE = 12_900;
 	public static final int REVELACAO_PERTO = 32;
 	public static final int REVELACAO_LONGE = 48;
 	/** Sem lugar à vista na faixa até o preferir da busca, ela alarga a faixa (a 7ª onda, o A-11: a 1ª noite sempre mostra). */
@@ -193,6 +197,13 @@ public final class ParametrosDaNoite {
 	/** O ensino nasce de 24 a 32 blocos, fora da vista (a 7ª onda, o A-11b: a 52,9 blocos ela empacou a ~20); depois da metade da busca, a faixa de sempre. */
 	public static final int ENSINO_NASCE_PERTO = 24;
 	public static final int ENSINO_NASCE_LONGE = 32;
+	/**
+	 * O ensino só nasce onde o chão leva até ele (o A-11d, a AA-1b, 22/11/2026): na linha reta até os pés dele, o chão que cai mais que
+	 * isto recusa o lugar, e o lugar com a linha a mais que isto da altura dele (o fundo de um buraco) até a metade da busca (depois, sem
+	 * lugar, só a queda: o telhado); a parede de mais de {@link #ENSINO_DEGRAU_DA_LINHA} não recusa (ela escala ou contorna).
+	 */
+	public static final int ENSINO_QUEDA_MAX = 5;
+	public static final int ENSINO_DEGRAU_DA_LINHA = 4;
 	public static final int ENSINO_GOLPE_MIN = 2;
 	public static final int ENSINO_GOLPE_MAX = 3;
 	/** "Ela vem, bate de 2 a 3 e vai embora" (o doc 21 8.9; a AA-1a, o A-10): os golpes da caçada de ensino, pela semente da noite. */

@@ -1589,10 +1589,14 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 
 - **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da TELA de todos (o cone de 80°, a seção do vulto abaixo), a ≥ 24 de todo
   jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da
-  terra) e o escuro coberto. As buscas são espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
+  terra) e o escuro coberto. O ensino, de 24 a 32, e só onde o chão leva até ele (a linha do chão, a 6.5; o A-11d; a altura dele só até
+  a metade da busca). As buscas são
+  espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
   escolha da V2 (`Assinaturas.escolher`, a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a
   memória do jogador e o filtro do lugar (a que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e
-  nenhuma gigante no interior); a V2 põe o resto (nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. ⚑ A silenciosa nunca
+  nenhuma gigante no interior); a V2 põe o resto (nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. ⚑ A criatura da
+  noite do ensino (a N1: a revelação, os vultos e o ensino são a mesma, a da principal) nunca é a que espreita nem a paciente (o A-11d,
+  22/11/2026: a 6.5), e isso nunca afrouxa; a caçadora posta na principal pelo GameTest fica como era. ⚑ A silenciosa nunca
   nas 2 primeiras noites DO CALENDÁRIO (21/11/2026): o filtro dela vai pela noite do calendário (a seção 6.3), não pelo degrau, que a
   atração por ficar e o Difícil adiantam (antes, quem passava a 1ª noite e ficava na base chegava ao degrau 3 na 2ª, e a silenciosa
   passava); o filtro nunca afrouxa (no filtro do contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a
@@ -1609,7 +1613,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   lugar até o preferir, o sorteio vai ao olhar inteiro do "à vista" (60°, antes 45°), e 1 em cada 3 sorteios (o 2º dos 3 de cada busca por tique)
   vai a toda a volta
   atrás de um lugar só na linha livre, que fica GUARDADO e dispara quando ele vira para lá (conferido de novo, à vista: o à vista, o
-  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200. Quem não vira nunca para um lugar à
+  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200 (⚑ e a hora dela sai de 12.650 a
+  12.900, pelo menos 15 s de busca antes das 13.200: na rodada do A-11d, 22/11/2026, a sorteada às 13.066 tinha 6,7 s e saiu em "nenhum
+  lugar serviu a tempo"; antes, até as 13.100; o sorteio é o mesmo, e o resto do plano não muda). Quem não vira nunca para um lugar à
   vista não ganha a encenação: o "à vista" é a regra.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
@@ -1672,6 +1678,28 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   quem fica parado via o aviso e nada mais.
   E (o A-11b, o controle da AA-1b) o ensino NASCE de 24 a 32 blocos, fora da vista (a faixa de sempre só depois da metade da busca,
   sem lugar ali): a 52,9 blocos ela empacou a ~20 dele; a 31,4, chegou em 6 s.
+  ⚑ O A-11d (a AA-1b, 22/11/2026): o ensino SÓ NASCE ONDE O CHÃO LEVA ATÉ ELE e SABE ONDE ELE ESTÁ até o contato. O ponto parado da
+  AA-1b fica na borda de uma ravina de ~38 blocos: ela nasceu do outro lado, caiu nela indo direto para ele (o caminho de quem caça aceita
+  a queda longa, o `Mob.getMaxFallDistance` do jogo), perdeu-o a 31,5 blocos e ficou no fundo, 34 a 37 blocos abaixo dele, debaixo do
+  beiral da parede, até o teto, sabendo onde ele estava (o facho da tocha não entrou: ela nunca chegou a menos de 18,5, e ele só virou para
+  ela depois da perda). Agora a busca do lugar do ensino (o `LugarDeNascer.doEnsino`) anda a linha reta do lugar até os pés dele, coluna a
+  coluna e só em chunk que tica: o chão que cai mais de 5 blocos recusa o lugar (o `ENSINO_QUEDA_MAX`); a parede não (a linha segue na
+  altura de antes: ela escala ou contorna); e a linha tem de chegar à altura dele, ±5 (o lugar no fundo de um buraco não serve). No save
+  da AA-1b, o lugar onde ela nasceu cai na borda da ravina, e o anel de 24 a 32 serve só do lado dele. ⚑ A volta da altura (o
+  integrador, 22/11/2026): a exigência da altura vale até a metade da busca (os 24 a 32); sem lugar até ali, ela cai e fica só a da queda,
+  e quem está num telhado a mais de 5 blocos da rua também ganha o ensino: ela nasce no chão perto do prédio e o procura. O LIMITE: depois
+  da metade, sem lugar na altura dele, o fundo de um buraco ou de uma ravina pode servir (a linha de lá só sobe, e a parede não recusa); o
+  outro lado da ravina segue recusado pela queda. Na rodada da AA-1b com o conserto (o `alpha-aa1b-n1-v`, 22/11/2026) ela nasceu do lado
+  dele, a 28,3 blocos, e fez contato em 5,0 s. ⚑ E o jeito (o integrador, 22/11/2026): a criatura do ensino nunca é a que espreita nem a
+  paciente. Com ele olhando para ela, a que espreita recua (vista a mais de 6 blocos, sai da vista e volta por outro lado; o bote só fora
+  da vista) e a paciente fica a 10 a 14 blocos: nenhuma das duas bate de 2 a 3. A escolha da V2 (o `SelecaoPeloContexto.escolher` com
+  o ensino) as tira das candidatas da criatura da noite do ensino (a N1: a mesma da revelação e dos vultos), e isso nunca afrouxa: na
+  folga do contexto, a escolha se refaz de outra base só com esse filtro (até 8 vezes), com a noite do calendário, como a silenciosa. O
+  "nunca a mesma duas vezes" segue: na N1, o ensino sai dos 2 jeitos que sobram (a corredora e a barulhenta; a silenciosa nunca na N1).
+  O limite: o ensino forçado (o `/dd criatura encenar ensino`) numa noite sem ensino no plano reusa a criatura da principal como estiver.
+  E até o contato a mente dá a ela a
+  pista exata (o raio 0) a cada segundo, como a revelação sabe onde ele olha: a perdida não fica só com a pista da hora da perda. A
+  caçada comum fica como era.
   ⚑ A prova da AA-1b (22/11/2026): o ensino dava só 1 golpe e ia embora 7 a 9 s depois do contato (o "sumiu" do registro é o texto de
   sempre da saída do mundo; aqui era o enterrar do último golpe, 40 tiques depois dele). O golpe contava cada chamada, e o bote logo
   depois do golpe caía nos 10 tiques de invulnerabilidade dele: não feria, mas contava. Agora (⚑ a 8ª onda) o golpe do ensino na janela de invulnerabilidade dele, aberta por QUALQUER fonte (o golpe dela, a queda,
