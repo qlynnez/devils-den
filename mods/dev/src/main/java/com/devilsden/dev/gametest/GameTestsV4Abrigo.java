@@ -255,8 +255,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/**
 	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
 	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
-	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,99 (o teto Genoma.LARGURA_MAXIMA: toda escala passa na porta
-	 * de 1 bloco) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela cabe no túnel de 1).
+	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,99 (o teto Genoma.LARGURA_MAXIMA: toda escala passa no vão
+	 * de 1 bloco; na porta ABERTA também, desde 22/11/2026, porque a folha aberta não a segura: o PortaAbertaMixin) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela cabe no túnel de 1).
 	 */
 	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
 		for (long s = base; ; s++) {
@@ -462,18 +462,45 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		aoFim(a, 1000, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] estalos = estalosDoRoer(a, c, e);
 		a.succeedWhen(() -> {
 			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (rachaduras: " + e.rachadasOnde.size() + ")");
 			int t = e.temposDeRoer.get(0);
 			BlockPos onde = e.roidosOnde.get(0);
-			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
+			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s; %d ROER no 1º bloco", t, t / 20.0,
+					onde.toShortString(), estalos[0]));
 			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
 			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
-			// o evento ROER (106) aos clientes, a cada estalo do roer (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
-			a.assertTrue(c.emitidoEm(EventosDaCriatura.ROER) >= e.primeiraRachadura, "o roer não mandou o evento ROER (106) aos clientes: o "
-					+ "último saiu no tique " + c.emitidoEm(EventosDaCriatura.ROER) + ", a 1ª rachadura no " + e.primeiraRachadura);
+			// o evento ROER (106) aos clientes A CADA ESTALO do roer (no 1º e a cada 20 tiques: o contrato do EventosDaCriatura; a V3 repete a ação a
+			// cada evento): contados os tiques de ROER enquanto o 1º bloco é roído (a 7ª onda, 22/11/2026; antes, "o último ≥ a 1ª rachadura + t -
+			// 20", que a célula seguinte, com o 1º estalo dela no mesmo tique, deixava passar com o ROER só no 1º estalo: a rodada do ANTES de 05:11)
+			a.assertTrue(estalos[0] >= estalosMinimos(t), "o roer não mandou o ROER (106) a cada estalo: " + estalos[0] + " no 1º bloco, em " + t
+					+ " tiques (no mínimo " + estalosMinimos(t) + ": 1 a cada 20)");
 			tirar(a, c, j);
 		});
+	}
+
+	/**
+	 * Os tiques em que o ROER (106) saiu enquanto o 1º bloco era roído ({@code estado.roidos} ainda 0), contados a cada tique do teste pelo
+	 * gancho {@code emitidoEm} (a 7ª onda, 22/11/2026, o item 6: o compasso do estalo, no 1º e a cada 20 tiques; com o ROER só no 1º estalo,
+	 * um por recomeço do bloco).
+	 */
+	static int[] estalosDoRoer(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
+		int[] estalos = {0};
+		long[] ultimo = {-1};
+		a.onEachTick(() -> {
+			long r = c.emitidoEm(EventosDaCriatura.ROER);
+			if (e.roidos == 0 && r >= 0 && r != ultimo[0]) {
+				ultimo[0] = r;
+				estalos[0]++;
+			}
+		});
+		return estalos;
+	}
+
+	/** O mínimo de ROER num bloco de {@code t} tiques: 1 a cada 20, com a folga de um (uma pausa no meio), e nunca menos de 3. */
+	static int estalosMinimos(int t) {
+		return Math.max(3, t / 20 - 1);
 	}
 
 	/** O mesmo cômodo GERADO (sem marca) e uma janela gerada: em 20 s, nada sai. */
@@ -1444,13 +1471,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		aoFim(a, 400, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] batidas = {0};
+		// o evento BATER (107) aos clientes EM CADA batida, no mesmo tique (o contrato do EventosDaCriatura; a 7ª onda, 22/11/2026: antes só se
+		// conferia que um tinha saído)
+		a.onEachTick(() -> {
+			if (e.batidas > batidas[0]) {
+				batidas[0] = e.batidas;
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) == a.getLevel().getGameTime(), "a batida " + e.batidas + " da N1 não mandou o BATER (107) no "
+						+ "tique dela: o último no " + c.emitidoEm(EventosDaCriatura.BATER) + ", agora " + a.getLevel().getGameTime());
+			}
+		});
 		a.runAfterDelay(300, () -> {
 			BlockState s = a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 6)));
 			a.assertTrue(s.is(Blocks.OAK_DOOR) && !s.getValue(DoorBlock.OPEN), "a porta abriu na N1");
 			a.assertTrue(e.batidas >= 4, "ela não bateu na porta: " + e.batidas + " (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(e.portas == 0 && e.roidos == 0, "na N1 algo abriu");
-			// o evento BATER (107) aos clientes, a cada batida (o contrato do EventosDaCriatura: o abrigo manda, a V3 anima)
-			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a batida da N1 não mandou o evento BATER (107) aos clientes");
+			a.assertTrue(batidas[0] >= 4, "o onEachTick não viu as batidas: " + batidas[0]);
 			medida("a porta na N1: " + e.batidas + " batidas em 15 s, fechada");
 			tirar(a, c, j);
 			a.succeed();
@@ -1471,9 +1507,16 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		BlockPos p = a.absolutePos(new BlockPos(4, 0, 6));
 		long[] primeira = {-1};
 		long[] abriu = {-1};
+		int[] batidas = {0};
 		a.onEachTick(() -> {
 			if (primeira[0] < 0 && e.batidas > 0) {
 				primeira[0] = a.getTick();
+			}
+			// o BATER (107) EM CADA batida, no mesmo tique (a 7ª onda, 22/11/2026)
+			if (e.batidas > batidas[0]) {
+				batidas[0] = e.batidas;
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) == a.getLevel().getGameTime(), "a batida " + e.batidas + " da porta na N2 não mandou o "
+						+ "BATER (107) no tique dela: o último no " + c.emitidoEm(EventosDaCriatura.BATER) + ", agora " + a.getLevel().getGameTime());
 			}
 			BlockState s = a.getLevel().getBlockState(p);
 			if (abriu[0] < 0 && s.is(Blocks.OAK_DOOR) && s.getValue(DoorBlock.OPEN)) {
@@ -1488,7 +1531,7 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 			long t = abriu[0] - primeira[0];
 			medida("a porta na N2: abriu " + t + " tiques depois da 1ª batida");
 			a.assertTrue(t >= 115 && t <= 205, "a porta abriu fora de 6 a 10 s: " + t + " tiques");
-			a.assertTrue(c.emitidoEm(EventosDaCriatura.BATER) >= 0, "a porta forçada na N2 não mandou o evento BATER (107) aos clientes");
+			a.assertTrue(batidas[0] >= 2, "o onEachTick não viu as batidas da porta: " + batidas[0]);
 			tirar(a, c, j);
 		});
 	}

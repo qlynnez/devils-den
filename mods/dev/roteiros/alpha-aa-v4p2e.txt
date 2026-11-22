@@ -1,9 +1,14 @@
-# As corridas do abrigo (a V4-p2, 21 e 22/11/2026; os pedidos do integrador): os GameTests da GameTestsV4Corrida no cliente (o /test runall
-# GameTestsV4Corrida, o nome da classe como está; o resultado no log): a escaladora presa debaixo do beiral, a escaladora na parede sem beiral
-# (o plano em até 3 s) e a fogueira que apaga sem armar o cavar. Cada um roda no commit só com o teste (vermelho) e no do conserto (verde).
-# Desde 22/11/2026, depois deles, o teste do abrigo que caiu no 22º expresso (o aFogueiraApagaEElaChega, sozinho, em outro lugar do mapa).
+# As corridas e as portas do abrigo (a V4-p2, 21 e 22/11/2026; os pedidos do integrador): os GameTests da GameTestsV4Corrida no cliente (o
+# /test runall GameTestsV4Corrida, o nome da classe como está; o resultado no log): a olhada, a presa no beiral e no tampão, a fogueira e o
+# cavar, a porta aberta em cada largura (a 7ª onda) e o gancho do levantar. Depois, sozinhos e longe um do outro, os do abrigo que a 7ª onda
+# reforçou ou que caíram antes: o aFogueiraApagaEElaChega, o aBrechaNoComodoDePedregulho (o ROER a cada estalo), o aPortaNaN1SoApanha e o
+# aPortaNaN2Abre (o BATER em cada batida). Roda no commit só com os testes (vermelho) e no dos consertos (verde).
 # A classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
 # Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas dos testes).
+# O clearall com o raio de 64 (a 7ª onda, 22/11/2026): o de 600 varre ±600 em volta (os 3 eixos, ~550 milhões de blocos) e travou o
+# servidor ~145 s na rodada do a12e09d5 (03:54), e os testes sozinhos rodaram fora de compasso; os testes ficam a poucos blocos do jogador.
+# Os testes sozinhos nos lugares da 6ª onda (1400, 1800, 2200, 2600, com o jogador do cliente levado para trás dela no roer e na N1), onde
+# passaram nas rodadas de 22/11 00:55 a 01:34; nos de 1800 a 3000 (a rodada do eab3c0db, 04:11) o fogo e a brecha caíram, a criatura longe.
 distancia 8
 mundo teste_alpha_aa_v4p2e 20261003
 comando gamerule doDaylightCycle false
@@ -15,53 +20,48 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# os lotes da GameTestsV4Corrida (cada um com 15 s no pior)
+# os 24 lotes da GameTestsV4Corrida (as portas forçadas com até 30 s cada, os outros com até 15 s)
 comando test runall GameTestsV4Corrida
-esperar 1600
-comando test clearall 400
+esperar 9000
+comando test clearall 64
 sincronizar 200
 esperar 100
-# o aFogueiraApagaEElaChega (até 45 s), longe dos de cima
+# o aFogueiraApagaEElaChega (até 45 s)
 comando spreadplayers 1400 0 0 1 false @s
 sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.afogueiraapagaeelachega
 esperar 1100
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
-# os eventos do abrigo (22/11/2026, o A-06 da AA-docs): o ROER (106) no roer e o BATER (107) na porta, que a V3 anima pelo último evento.
-# Os três testes do abrigo que conferem o evento no servidor (o roer, a porta na N1 e na N2), cada um longe dos outros, e a CAPTURA da ação
-# no cliente: o /test run põe o canto do teste 3 blocos ao sul do jogador; ela rói (ou bate) no z 7 do teste, e a câmera fica no z 12, no
-# meio dela (o x 4,5), 2 acima, olhando para o norte e para baixo
+# o aBrechaNoComodoDePedregulho (até 50 s)
 comando spreadplayers 1800 0 0 1 false @s
 sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.abrechanocomododepedregulho
 comando tp @s ~4 ~2 ~14.5 180 20
-esperar 80
-gravar 3 v4p2e_roer 10
-esperar 640
-comando test clearall 400
+esperar 1100
+comando test clearall 64
 sincronizar 200
 esperar 100
+# o aPortaNaN1SoApanha (até 20 s)
 comando spreadplayers 2200 0 0 1 false @s
 sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.aportanan1soapanha
 comando tp @s ~4 ~2 ~14.5 180 20
-esperar 80
-gravar 3 v4p2e_bater 10
-esperar 260
-comando test clearall 400
+esperar 450
+comando test clearall 64
 sincronizar 200
 esperar 100
+# o aPortaNaN2Abre (até 30 s)
 comando spreadplayers 2600 0 0 1 false @s
 sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.aportanan2abre
 esperar 700
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
 sair

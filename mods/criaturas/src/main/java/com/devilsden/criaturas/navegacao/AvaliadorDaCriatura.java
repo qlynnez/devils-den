@@ -59,6 +59,11 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 	private ServerLevel servidor;
 	private int raio = CustosDoCaminho.RAIO_MIN;
 	private boolean brechaLigada;
+	/**
+	 * O calor desligado nesta busca (a do "sem plano pela causa", a 7ª onda, 22/11/2026): as fogueiras da busca ficam vazias, e a luz de perto
+	 * das fogueiras acesas da lista não custa (a busca de quando elas apagarem).
+	 */
+	private boolean semCalor;
 	private int visitados;
 	private int buscasFeitas;
 
@@ -93,6 +98,15 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		this.abertura = abertura;
 	}
 
+	/**
+	 * Desliga (ou religa) o calor nas buscas seguintes: as fogueiras da busca ficam vazias no {@link #prepare}, e a luz de perto delas não
+	 * custa (a lista das fontes não muda). O {@code PlanoDaBrecha.motivoSemCalor} pergunta assim se o plano nulo é das fogueiras acesas (a 7ª
+	 * onda da revisão, 22/11/2026).
+	 */
+	public void definirSemCalor(boolean semCalor) {
+		this.semCalor = semCalor;
+	}
+
 	/** Os lugares evitados (o modo brecha): o nó a ≤ 2 blocos deles custa {@link CustosDoCaminho#CUSTO_DO_EVITADO}. */
 	public void definirEvitada(@Nullable Predicate<BlockPos> evitada) {
 		this.evitada = evitada;
@@ -110,7 +124,7 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		// as fogueiras desta busca: as da lista, menos aquela em cujo raio ela já está (senão ela não sairia do lugar)
 		this.fogueirasDaBusca.clear();
 		BlockPos dela = mob.blockPosition();
-		for (BlockPos f : this.fontes.fogueiras()) {
+		for (BlockPos f : this.semCalor ? List.<BlockPos>of() : this.fontes.fogueiras()) {
 			if (!CustosDoCaminho.dentroDoRaio(dela.getX(), dela.getY(), dela.getZ(), f.getX(), f.getY(), f.getZ(), this.raio)) {
 				this.fogueirasDaBusca.add(f);
 			}
@@ -164,6 +178,22 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		return node;
 	}
 
+	/**
+	 * O custo da luz de bloco do nó (ela prefere o escuro). Com o calor desligado, a luz de perto de uma fogueira acesa da lista (a soma dos
+	 * eixos até 7: a luz 15 dela chega a 8 ali) não custa: a busca é a de depois que ela apagar, e o caminho que paga a luz dela custava mais
+	 * que o teto de nós (a 7ª onda, 22/11/2026: a porta guardada pelo fogo).
+	 */
+	private float custoDaLuz(Node node) {
+		if (this.semCalor) {
+			for (BlockPos f : this.fontes.fogueiras()) {
+				if (Math.abs(node.x - f.getX()) + Math.abs(node.y - f.getY()) + Math.abs(node.z - f.getZ()) <= 15 - CustosDoCaminho.LUZ_QUE_CUSTA) {
+					return 0.0F;
+				}
+			}
+		}
+		return CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
+	}
+
 	/** O nó desta posição já existe e está fechado? */
 	private boolean fechado(int x, int y, int z) {
 		Node n = this.nodes.get(Node.createHash(x, y, z));
@@ -183,8 +213,7 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		}
 		float base = this.mob.getPathfindingMalus(node.type);
 		// a luz custa; a do lado da lava, do magma e do fogo do chão (o DANGER_FIRE do jogo, o raio 1), não: a lava não faz bolha (o pedido)
-		float extra = node.type == BlockPathTypes.DANGER_FIRE ? 0.0F
-				: CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
+		float extra = node.type == BlockPathTypes.DANGER_FIRE ? 0.0F : this.custoDaLuz(node);
 		if (node.type == BlockPathTypes.BREACH) {
 			extra += this.custoDaColuna(node);
 		}

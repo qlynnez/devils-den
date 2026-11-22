@@ -53,6 +53,8 @@ public final class PlanoDaBrecha {
 		avaliador.definirAbertura((lv, pos, s) -> TempoDeRoer.segundosParaAbrir(lv, pos, s, RoerOAbrigo.doPilar(lv, pos, ponto)));
 		BlockPos onde = BlockPos.containing(ponto);
 		avaliador.fontes().atualizar(level, c.blockPosition(), onde);
+		// a fogueira perto de onde ele está, mesmo fora dos cubos (a 7ª onda, o item 4)
+		avaliador.fontes().incluirDestino(level, onde);
 		BlockPos alvoPos = chao(level, onde);
 		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
 		int k = (int) seguir + 8;
@@ -89,6 +91,11 @@ public final class PlanoDaBrecha {
 	 */
 	@Nullable
 	static Plano planoDoTampao(ServerLevel level, CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+		if (MetasDoAbrigo.presaNaParede(c)) {
+			// presa na parede (o beiral), a altura dela não é o "acima dele": o tampão a deixava pendurada a noite toda, sem cavar nem sair (a
+			// 7ª onda da revisão, 22/11/2026, o item 2); sem plano, o cavar arma
+			return null;
+		}
 		BlockPos t = BlockPos.containing(ponto);
 		double dx = c.getX() - ponto.x;
 		double dz = c.getZ() - ponto.z;
@@ -128,6 +135,24 @@ public final class PlanoDaBrecha {
 			}
 		}
 		return celulas;
+	}
+
+	/**
+	 * O plano com as FOGUEIRAS APAGADAS (a 7ª onda da revisão, 22/11/2026, o item 3: o "sem plano" passageiro pela CAUSA, não pela distância
+	 * da fogueira): a mesma busca do {@link #planejar} com o calor desligado no avaliador da brecha (as fogueiras da busca vazias e a luz de
+	 * perto delas sem custo); o motivo de antes volta. Devolve "" se o plano sai assim (o nulo de agora é das fogueiras), ou o motivo dessa
+	 * busca. Só o {@code RoerOAbrigo} chama, com o plano nulo e alguma fogueira na lista: no máximo uma busca a mais a cada 20 tiques.
+	 */
+	static String motivoSemCalor(CriaturaDoVirus c, Vec3 ponto, EstadoDoAbrigo estado) {
+		String motivo = estado.motivo;
+		AvaliadorDaCriatura avaliador = estado.avaliadorDaBrecha();
+		avaliador.definirSemCalor(true);
+		try {
+			return planejar(c, ponto, estado) != null ? "" : estado.motivo;
+		} finally {
+			avaliador.definirSemCalor(false);
+			estado.motivo = motivo;
+		}
 	}
 
 	/** O lugar do alvo no chão (o molde do {@code GroundPathNavigation.createPath}: o alvo no ar desce até o chão, no máximo 8 blocos). */

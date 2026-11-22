@@ -33,6 +33,8 @@ public final class FontesDeCalor {
 	private BlockPos centroDela;
 	@Nullable
 	private BlockPos centroDoAlvo;
+	/** O cubo do alvo foi varrido na última vez (a 7ª onda, 22/11/2026: antes, só com o alvo a ≥ 12 blocos dela, pela distância comum). */
+	private boolean cuboDoAlvo;
 	/** A medida (a revisão independente, 21/11/2026): quantas varreduras, e o tempo delas. */
 	private int varreduras;
 	private long nanosDeVarrer;
@@ -79,7 +81,11 @@ public final class FontesDeCalor {
 		this.fogueiras.clear();
 		this.destinosVarridos.clear();
 		varrer(level, dela, this.fogueiras);
-		if (alvo != null && !alvo.closerThan(dela, MEIO_LADO)) {
+		// o cubo do alvo sempre que ele passa de MEIO_LADO - RAIO_MAX - 2 = 4 blocos dela (Chebyshev): as contas que leem a lista olham até 8
+		// blocos em volta de onde ele está (a fogueira que fecha o caminho perto dele, raio + 2; o lugar de sair do cavar, ±2 com o raio até
+		// 6). Antes, só a ≥ 12 (a distância comum): com ele a 9 dela, a fogueira 4 além dele ficava fora das duas listas (a 7ª onda, o item 4)
+		this.cuboDoAlvo = alvo != null && chebyshev(alvo, dela) > MEIO_LADO - CustosDoCaminho.RAIO_MAX - 2;
+		if (this.cuboDoAlvo) {
 			varrer(level, alvo, this.fogueiras);
 		}
 		this.varreduras++;
@@ -93,7 +99,7 @@ public final class FontesDeCalor {
 	 * alvo ou o de um destino já varrido cobre o destino com a folga do maior raio (a fogueira que fecha o caminho perto dele).
 	 */
 	public void incluirDestino(ServerLevel level, @Nullable BlockPos destino) {
-		if (destino == null || cobre(this.centroDela, destino) || cobre(this.centroDoAlvo, destino)) {
+		if (destino == null || cobre(this.centroDela, destino) || (this.cuboDoAlvo && cobre(this.centroDoAlvo, destino))) {
 			return;
 		}
 		for (BlockPos d : this.destinosVarridos) {
@@ -104,6 +110,11 @@ public final class FontesDeCalor {
 		varrer(level, destino, this.fogueiras);
 		this.destinosVarridos.add(destino.immutable());
 		this.varredurasDoDestino++;
+	}
+
+	/** A distância de Chebyshev (o maior dos três eixos). */
+	static int chebyshev(BlockPos a, BlockPos b) {
+		return Math.max(Math.abs(a.getX() - b.getX()), Math.max(Math.abs(a.getY() - b.getY()), Math.abs(a.getZ() - b.getZ())));
 	}
 
 	/** O cubo de {@code centro} cobre as fogueiras que fecham o caminho perto de {@code p} (a ≤ o maior raio dele)? */
