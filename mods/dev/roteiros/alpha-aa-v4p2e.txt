@@ -1,7 +1,8 @@
-# A corrida da escaladora na parede (a V4-p2, 21/11/2026; o pedido do integrador ~19:4x): os GameTests da GameTestsV4Corrida no cliente (o
-# /test runall GameTestsV4Corrida, o nome da classe como está; o resultado no log). Roda no 05196a90 (o diagnóstico e os testes, SEM o
-# conserto: o aEscaladoraPresaSobOBeiralRoi tem de falhar, com as olhadas "no ar, escalando") e no commit do conserto (os dois passam). A
-# classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
+# As corridas do abrigo (a V4-p2, 21 e 22/11/2026; os pedidos do integrador): os GameTests da GameTestsV4Corrida no cliente (o /test runall
+# GameTestsV4Corrida, o nome da classe como está; o resultado no log): a escaladora presa debaixo do beiral, a escaladora na parede sem beiral
+# (o plano em até 3 s) e a fogueira que apaga sem armar o cavar. Cada um roda no commit só com o teste (vermelho) e no do conserto (verde).
+# Desde 22/11/2026, depois deles, o teste do abrigo que caiu no 22º expresso (o aFogueiraApagaEElaChega, sozinho, em outro lugar do mapa).
+# A classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
 # Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas dos testes).
 distancia 8
 mundo teste_alpha_aa_v4p2e 20261003
@@ -14,9 +15,18 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# os 2 lotes (cada um com 15 s no pior)
+# os lotes da GameTestsV4Corrida (cada um com 15 s no pior)
 comando test runall GameTestsV4Corrida
 esperar 1600
+comando test clearall 400
+sincronizar 200
+esperar 100
+# o aFogueiraApagaEElaChega (até 45 s), longe dos de cima
+comando spreadplayers 1400 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv4abrigo.afogueiraapagaeelachega
+esperar 1100
 comando test clearall 400
 sincronizar 200
 esperar 100

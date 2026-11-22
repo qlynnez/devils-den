@@ -19,7 +19,8 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  * <li><b>o buraco e o túnel</b> (da N2): sem caminho até o alvo e sem brecha posta para roer (o tampão sem marca ou duro, o túnel de 1 de
  * altura onde a caixa dela não cabe), a ≤ 10 blocos dele: ela cava e sai na célula livre mais perto dele, ou no chão a ≤ 2 blocos dele,
- * com o som de terra antes ({@link LugaresDeSair#pertoDoAlvo});</li>
+ * com o som de terra antes ({@link LugaresDeSair#pertoDoAlvo}). O "sem brecha" é o {@code semPlanoEm} que o {@code RoerOAbrigo} arma, e o
+ * sem plano com uma fogueira acesa perto (passageiro: o calor fecha a brecha só enquanto queima) não o arma (22/11/2026);</li>
  * <li><b>as flechas do alto</b> (qualquer noite): ferida por um projétil do alvo que ela não alcança, ela se enterra e sai do outro lado
  * dele ({@link LugaresDeSair#doOutroLado}).</li>
  * </ul>

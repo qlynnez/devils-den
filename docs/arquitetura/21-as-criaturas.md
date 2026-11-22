@@ -905,7 +905,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | a ponte com a entidade (a noite N, a pesada e o enterrar do pacote 1) | `goals/abrigo/PonteDaEntidade` | V-f |
 | a sonda do caminho, sem efeito colateral (a seção 4.12) | `goals/abrigo/MetasDoAbrigo.sondar`; o mixin `mixin/EstadoDoCaminhoAcessor` (o estado do `PathNavigation`) e o getter do `mixin/AlvoDaAranhaAcessor` (o acessor é da V-e) | V-f |
 | o `/dd criatura abrigo` (só com o mod de teste) | `goals/abrigo/ComandosDoAbrigo` | V-f |
-| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (a escaladora presa na parede, a seção 4.14: 2 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
+| os GameTests | `mods/dev/.../gametest/GameTestsV4Abrigo.java` (38 testes desde 21/11/2026: 32 com criatura, cada um num lote próprio; 6 sem criatura: 4 num lote só deles, o `v4a_sem_criatura`, e 2 em lotes próprios, o `v4a_silenciosa_tabela` e o `v4a_silenciosa_pendurado_mudo`, que muda uma regra do jogo); `GameTestsV4Corrida.java` (as corridas: a escaladora presa na parede, a seção 4.14, e a fogueira que apaga sem armar o cavar, a 4.6: 3 testes, cada um num lote próprio, `v4c_*`) | dev-gt-v4-abrigo; a `GameTestsV4Corrida` à parte (a V4-p2) |
 | o JUnit | `mods/criaturas/src/test/.../AbrigoTest.java`; `LinguasDasCriaturasTest.java` (as chaves do módulo inteiro nas duas línguas, desde 21/11/2026) | V-f |
 | o roteiro | `mods/dev/roteiros/alpha-v4p2.txt`; `alpha-aa-v4p2e.txt` (o `/test runall GameTestsV4Corrida` no cliente) | — |
 
@@ -1001,7 +1001,11 @@ eterna), e ela não apaga nada.
 
 - **O buraco e o túnel** (da N2): sem caminho, sem brecha e a ≤ 10 blocos de onde ela acha que ele está (4.5), ela cava e sai na célula
   livre mais perto dali (sem pegar o corpo dele), senão no chão mole a ≤ 2 blocos, senão na pedra a ≤ 2 blocos: de dentro da terra, imune a sufocar, sem mudar nada do mundo;
-  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair.
+  nunca no raio de uma fogueira acesa. O som de terra no destino ANTES de ela sair. O "sem brecha" é o plano da brecha que não saiu (o
+  `semPlanoEm` do `RoerOAbrigo`, nos últimos 40 tiques); o sem plano com uma fogueira acesa a ≤ o raio dela + 2 dela ou de onde ela acha que
+  ele está é PASSAGEIRO (o calor fecha a brecha só enquanto queima; a brecha posta segue lá) e não arma o cavar (o 22º expresso, 22/11/2026:
+  a fogueira apagava, o cavar, que olha a cada 10 tiques, vinha antes do plano seguinte do roer, a cada 20, e ela saía dentro do cômodo de
+  terra posta; o GameTest `aFogueiraQueApagaNaoArmaOCavar`, na `GameTestsV4Corrida`).
 - **As flechas do alto** (qualquer noite): ferida por projétil do alvo que ela não alcança, sai do outro lado dele, a 4 a 8 blocos.
 - **A saída de emergência:** PRESA é o caminho andando (o fim a mais de 1,5 bloco) e, em 2 s, nem 0,5 bloco mais perto do alvo nem 1 bloco
   fora do lugar (fora da borda do raio de uma fogueira); ela se enterra e sai a 16 a 24 blocos de onde ela acha que ele está (4.5), fora da
@@ -1135,7 +1139,8 @@ nenhuma linha dela saiu no log: as saídas do `RoerOAbrigo.canUse` antes do plan
   chão em toda olhada: nenhum plano, nunca; só a saída de emergência a tirava de lá (e sem um lugar de sair, nem isso).
 
 O conserto (aprovado pelo integrador, 21/11/2026 ~19:4x: ela cerca e rompe o abrigo):
-- a olhada sem alvo ou sem ponto não gasta a vaga: a próxima vem no tique seguinte das metas (a conta é barata, sem busca);
+- a olhada sem alvo ou sem ponto não gasta a vaga: a próxima vem no tique seguinte das metas (a conta é barata, sem busca); desde
+  21/11/2026 22:2x, nem a olhada no ar (o parágrafo da olhada no ar, abaixo);
 - a escaladora PRESA na parede (o `MetasDoAbrigo.presaNaParede`: o gene, a marca ESCALANDO, fora do chão e a cabeça batendo em cima, o
   `verticalCollision` do último passo) não conta como no ar: o alcançar se julga pelo chão debaixo dela (o `MetasDoAbrigo.sondarDoChao`: a
   mesma busca do `createPath(lugar, 0)` da navegação dela, o alvo ajustado como o do chão, `GroundPathNavigation.java` l. 42-72, direto no
@@ -1149,13 +1154,22 @@ ESCALANDO, fora do chão E a cabeça batendo em cima (no beiral ou no teto). A l
 escala sobe"): no meio da subida do pilar, o chão debaixo dela não alcança o alvo lá em cima, e ela largaria a subida para ir roer a base. O
 caso que a regra deixa de fora, de propósito: a PAREDE SEM BEIRAL de um abrigo fechado (o telhado rente às paredes, o cômodo do
 `aEscaladoraNaParedeSemOPontoRoi`). Ali ela sobe livre ("no ar", na dúvida, alcança), chega ao telhado, e lá em cima, no chão, a olhada
-seguinte não acha caminho até ele e planeja a brecha do telhado.
+não acha caminho até ele e planeja a brecha do telhado.
+
+**A olhada no ar também não gasta a vaga** (aprovado pelo integrador, 21/11/2026 22:2x; o `RoerOAbrigo.canUse` com o
+`MetasDoAbrigo.noAr`): no ar (o pulo, a queda, o sair da terra, a subida livre), na dúvida, alcança, e a próxima olhada vem no tique
+seguinte das metas: ela planeja no 1º momento em que PISA, no telhado ou na base. O porquê, medido nas duas rodadas no cliente de
+21/11/2026 (22:08 e 22:13): na parede sem beiral ela sobe, chega ao alto, cai e sobe de novo, e com a olhada no ar gastando a vaga de 20
+tiques as olhadas a pegavam fora do chão a cada volta; o plano vinha por volta do tique 120 (6 s), e é o provável retrato da queda do
+`aBrechaNoComodoDePedregulho` no cliente (50 s sem plano). A olhada no ar não busca nada (a conta é barata), e a V4F-01 fica: na subida
+livre ela segue subindo, e lá em cima, no chão, a conta é a de sempre.
 
 A prova (a lição do pilar da V6: o teste que passa no código antigo não prova nada): a `GameTestsV4Corrida` (a família dev-gt-v4-abrigo
 estava com a AA-V6), cada teste num lote próprio, com a escaladora da queda do cliente (a `4a02`) encostada na face de fora da parede, no
 ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no chão, na parede ou no ar, o y):
-- `aEscaladoraNaParedeSemOPontoRoi` (o cômodo do teste da brecha, sem beiral): a 1ª rachadura em 15 s, e a 1ª olhada sem o ponto (o
-  cenário);
+- `aEscaladoraNaParedeSemOPontoRoi` (o cômodo do teste da brecha, sem beiral): o PLANO em até 3 s (desde 21/11/2026 22:2x: o 1º momento em
+  que ela pisa), a 1ª rachadura em 15 s, e a 1ª olhada sem o ponto (o cenário). O critério do limite: vermelho no código com a olhada no ar
+  gastando a vaga (o teste sozinho no `9e267055`, a rodada no cliente), verde com o conserto;
 - `aEscaladoraPresaSobOBeiralRoi` (o abrigo fechado com beiral, o vão de 5 × 5): a 1ª rachadura em 15 s, sem a saída de emergência antes. O
   critério: vermelho no código de antes (a rodada no cliente no `05196a90`, o roteiro `alpha-aa-v4p2e`, com as olhadas "no ar, escalando"),
   verde com o conserto (a rodada no cliente e o trem).

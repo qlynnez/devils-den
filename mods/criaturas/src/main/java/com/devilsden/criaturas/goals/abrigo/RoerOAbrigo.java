@@ -13,6 +13,8 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.som.QuebraCalada;
 import com.devilsden.criaturas.som.SonsDaCriatura;
 
@@ -61,8 +63,9 @@ import net.minecraft.world.phys.Vec3;
  * presa no bloco que desce para a altura da base (sem apoio ali, desce junto).</li>
  * </ul>
  * A prioridade 2 (a combinada): interrompe a caçada parada na parede (as metas da caça usam 3 em diante). Ela OLHA (o {@link #canUse}) a cada
- * 20 tiques quando sabe do alvo e de um ponto; a olhada sem um deles não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe). A
- * escaladora presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
+ * 20 tiques quando sabe do alvo e de um ponto e pisa no chão (ou está presa na parede); a olhada sem um deles, ou no ar (o pulo, a queda, a
+ * subida livre), não gasta a vaga (21/11/2026: no 1º tique o ponto ainda não existe; e ela planeja no 1º momento em que pisa). A escaladora
+ * presa na parede (o beiral) julga o alcançar pelo chão debaixo dela ({@code MetasDoAbrigo.presaNaParede}).
  */
 public class RoerOAbrigo extends Goal {
 	/** A distância máxima ao alvo para ela tentar a brecha (o alcance do abrigo). */
@@ -134,6 +137,15 @@ public class RoerOAbrigo extends Goal {
 			this.diagnostico(agora, ponto != null ? ponto : this.c.position(), this.estado.motivo);
 			return false;
 		}
+		if (MetasDoAbrigo.noAr(this.c)) {
+			// no ar (o pulo, a queda, o sair da terra, a subida livre), a olhada também NÃO gasta a vaga (o integrador, 21/11/2026 22:2x): na
+			// dúvida, alcança, e a próxima vem no tique seguinte das metas; ela planeja no 1º momento em que pisa (o telhado, a base). Antes, na
+			// parede sem beiral, as olhadas a pegavam fora do chão a cada volta (sobe, chega ao alto, cai) e o plano vinha no tique ~120. Sem
+			// busca: a conta é barata. A subida livre segue subindo (V4F-01)
+			this.estado.motivo = "a caçada alcança: " + MetasDoAbrigo.noArPorque(this.c);
+			this.diagnostico(agora, ponto, this.estado.motivo);
+			return false;
+		}
 		this.proximoPlano = agora + 20;
 		if (this.c.distanceToSqr(ponto) > ALCANCE * ALCANCE) {
 			this.estado.motivo = String.format(Locale.ROOT, "longe: %.1f blocos de onde acha que ele está", Math.sqrt(this.c.distanceToSqr(ponto)));
@@ -155,7 +167,15 @@ public class RoerOAbrigo extends Goal {
 		this.plano = PlanoDaBrecha.planejar(this.c, ponto, this.estado);
 		this.pontoDoPlano = ponto;
 		if (this.plano == null) {
-			this.estado.semPlanoEm = agora;
+			// o "sem plano" com uma fogueira acesa perto dela ou de onde ela acha que ele está é PASSAGEIRO (o calor fecha o caminho da brecha só
+			// enquanto queima; a brecha posta segue lá) e não arma o cavar: a regra escrita do TrapacasDoAbrigo (o buraco e o túnel só sem caminho
+			// e SEM brecha posta para roer). O 22º expresso (22/11/2026): a fogueira apagava, o cavar olhava antes do plano seguinte, e ela saía
+			// dentro do cômodo de terra posta
+			if (this.calorPerto(ponto)) {
+				this.estado.motivo = this.estado.motivo + " (com fogueira acesa perto: passageiro, o cavar não arma)";
+			} else {
+				this.estado.semPlanoEm = agora;
+			}
 			this.diagnostico(agora, ponto, this.estado.motivo);
 			return false;
 		}
@@ -268,6 +288,16 @@ public class RoerOAbrigo extends Goal {
 		} else {
 			this.roer(level, cel, s, tipo, ponto);
 		}
+	}
+
+	/**
+	 * Uma fogueira acesa a ≤ o raio dela + 2 dela ou de onde ela acha que ele está (as fontes da busca da brecha, em dia pelo planejar): o
+	 * calor que fecha o caminho da brecha enquanto queima (o avaliador fecha o raio; a lava e o fogo do chão não têm raio).
+	 */
+	private boolean calorPerto(Vec3 ponto) {
+		FontesDeCalor fontes = this.estado.avaliadorDaBrecha().fontes();
+		int raio = CustosDoCaminho.raioDaFogueira(this.c.getSemente()) + 2;
+		return fontes.dentro(BlockPos.containing(ponto), raio) != null || fontes.dentro(this.c.blockPosition(), raio) != null;
 	}
 
 	/** O diagnóstico de por que ela não rói (no log, a cada 10 s no máximo por criatura). */
