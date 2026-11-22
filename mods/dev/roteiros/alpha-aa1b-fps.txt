@@ -1,15 +1,18 @@
-# A AA-1b da Alpha jogável (22/11/2026): O FPS DOS 5 DEGRAUS COM TUDO JUNTO, no código final. As 3 cenas da E1 (as mesmas do
-# alpha-g3-degraus, os mesmos lugares e os mesmos 60 s, livre e como o jogador), agora com o Devils Den Shaders da G1-p2 (o Baixo pelo
-# mínimo do Photon a 8 chunks) e o Sound Physics com o preset do pack; a noite (a luma da rua à meia-noite, no brilho 0,5 e no 1,0) em
-# cada degrau; e a cena NOVA (d): a avenida à meia-noite com 5 criaturas caçando o jogador parado (o modo imortal: a perseguição que não
-# acaba, o golpe virtual), o FPS livre e o do jogador e o custo do tique do servidor (o dd criatura tique) em cada degrau: o pior caso
-# de quem joga. Cada degrau pelo ddc graficos degrau, SEM reiniciar, do Ultra ao Mínimo (o Ultra gera os 16 chunks primeiro).
-# A tela: a janela do tamanho da tela (o overrideWidth 1920 e o overrideHeight 1200 no options.txt da base da E1): a tela cheia cai
-# com a sessão bloqueada (a lição a-tela-cheia-cai-com-a-sessao-bloqueada); o resumo.csv de cada medida diz a tela.
+# A AA-1b da Alpha jogável (22/11/2026): O FPS DOS 5 DEGRAUS COM TUDO JUNTO, no código final, só o que é NOVO (o pedido do integrador,
+# 22/11 ~01:25: a G1-p2 já mediu os 4 perfis na avenida com o mesmo shader final e a mesma janela; a G3, os degraus nas 3 cenas):
+#   (b) UMA cena de regressão: a avenida da metrópole com veículos, ao meio-dia (a da E1, da G3 e da G1), os 5 degraus pelo ddc graficos
+#       degrau, SEM reiniciar, do Ultra ao Mínimo, 30 s livre e 30 s como o jogador, contra os números da G1-p2 e da G3;
+#   a noite: a luma da rua à meia-noite, sem a tempestade, sem a visão noturna, no brilho 0,5 e no 1,0, em cada degrau (a mesma tela);
+#   (d) a cena NOVA: a mesma avenida à meia-noite com 5 criaturas caçando o jogador parado (o modo imortal: a perseguição que não acaba,
+#       o golpe virtual), o tique sem criatura antes, e em cada degrau o FPS livre e o do jogador (30 s cada) e o custo do tique do
+#       servidor (o dd criatura tique 60): o pior caso de quem joga.
+# O Sound Physics com o preset do pack ligado em tudo. A tela: a janela do tamanho da tela (o overrideWidth 1920 e o overrideHeight 1200
+# no options.txt da base da E1): a tela cheia cai com a sessão bloqueada (a lição a-tela-cheia-cai-com-a-sessao-bloqueada); o resumo.csv
+# de cada medida diz a tela.
 # ⚑ SÓ COM A MÁQUINA SOZINHA (e sem o som_wav.sh: o FPS se mede no dispositivo de verdade, a S1.8):
 #   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-fps
 # A rodada só vale com "Using shaderpack: DevilsDenShaders.zip" no latest.log e sem "Failed to create shader rendering pipeline".
-limite 80
+limite 40
 mundo teste_aa1b_fps 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -18,34 +21,6 @@ comando time set noon
 comando clima parar tempestade_de_areia
 comando clima parar tempestade_de_poeira
 comando ddc graficos
-# (a) o ermo ao meio-dia
-comando dd ir 289 338 2 0 0
-sincronizar 4000
-comando ddc graficos degrau ultra
-esperar 2400
-foto aa1b_ermo_ultra
-medir_fps 60 aa1b_ermo_ultra
-medir_fps 60 aa1b_ermo_ultra_jogador jogador
-comando ddc graficos degrau alto
-esperar 600
-foto aa1b_ermo_alto
-medir_fps 60 aa1b_ermo_alto
-medir_fps 60 aa1b_ermo_alto_jogador jogador
-comando ddc graficos degrau medio
-esperar 600
-foto aa1b_ermo_medio
-medir_fps 60 aa1b_ermo_medio
-medir_fps 60 aa1b_ermo_medio_jogador jogador
-comando ddc graficos degrau baixo
-esperar 600
-foto aa1b_ermo_baixo
-medir_fps 60 aa1b_ermo_baixo
-medir_fps 60 aa1b_ermo_baixo_jogador jogador
-comando ddc graficos degrau minimo
-esperar 600
-foto aa1b_ermo_minimo
-medir_fps 60 aa1b_ermo_minimo
-medir_fps 60 aa1b_ermo_minimo_jogador jogador
 # (b) a avenida da metrópole com veículos, ao meio-dia
 comando dd ir -2716 -4624 4 135 14
 sincronizar 6000
@@ -54,98 +29,68 @@ sincronizar 200
 comando ddc graficos degrau ultra
 esperar 2400
 foto aa1b_avenida_ultra
-medir_fps 60 aa1b_avenida_ultra
-medir_fps 60 aa1b_avenida_ultra_jogador jogador
+medir_fps 30 aa1b_avenida_ultra
+medir_fps 30 aa1b_avenida_ultra_jogador jogador
 comando ddc graficos degrau alto
 esperar 600
 foto aa1b_avenida_alto
-medir_fps 60 aa1b_avenida_alto
-medir_fps 60 aa1b_avenida_alto_jogador jogador
+medir_fps 30 aa1b_avenida_alto
+medir_fps 30 aa1b_avenida_alto_jogador jogador
 comando ddc graficos degrau medio
 esperar 600
 foto aa1b_avenida_medio
-medir_fps 60 aa1b_avenida_medio
-medir_fps 60 aa1b_avenida_medio_jogador jogador
+medir_fps 30 aa1b_avenida_medio
+medir_fps 30 aa1b_avenida_medio_jogador jogador
 comando ddc graficos degrau baixo
 esperar 600
 foto aa1b_avenida_baixo
-medir_fps 60 aa1b_avenida_baixo
-medir_fps 60 aa1b_avenida_baixo_jogador jogador
+medir_fps 30 aa1b_avenida_baixo
+medir_fps 30 aa1b_avenida_baixo_jogador jogador
 comando ddc graficos degrau minimo
 esperar 600
 foto aa1b_avenida_minimo
-medir_fps 60 aa1b_avenida_minimo
-medir_fps 60 aa1b_avenida_minimo_jogador jogador
-# (c) a mesma avenida à meia-noite com a tempestade (30 min de tempestade: cobre os 5 degraus)
+medir_fps 30 aa1b_avenida_minimo
+medir_fps 30 aa1b_avenida_minimo_jogador jogador
+# a noite: a mesma vista à meia-noite, sem a tempestade, sem a visão noturna, no brilho 0,5 e no 1,0, em cada degrau (a luma de cada foto)
 comando time set midnight
-comando clima evento tempestade_de_poeira 1800
-comando clima evento tempestade_de_areia 1800
-comando ddc graficos degrau ultra
-esperar 900
-foto aa1b_noite_ultra
-medir_fps 60 aa1b_noite_ultra
-medir_fps 60 aa1b_noite_ultra_jogador jogador
-comando ddc graficos degrau alto
-esperar 600
-foto aa1b_noite_alto
-medir_fps 60 aa1b_noite_alto
-medir_fps 60 aa1b_noite_alto_jogador jogador
-comando ddc graficos degrau medio
-esperar 600
-foto aa1b_noite_medio
-medir_fps 60 aa1b_noite_medio
-medir_fps 60 aa1b_noite_medio_jogador jogador
-comando ddc graficos degrau baixo
-esperar 600
-foto aa1b_noite_baixo
-medir_fps 60 aa1b_noite_baixo
-medir_fps 60 aa1b_noite_baixo_jogador jogador
-comando ddc graficos degrau minimo
-esperar 600
-foto aa1b_noite_minimo
-medir_fps 60 aa1b_noite_minimo
-medir_fps 60 aa1b_noite_minimo_jogador jogador
-comando clima parar tempestade_de_poeira
-comando clima parar tempestade_de_areia
-# a noite: a mesma vista, sem a tempestade, sem a visão noturna, no brilho 0,5 e no 1,0, em cada degrau (a luma de cada foto)
 brilho 0.5
-comando ddc graficos degrau ultra
-esperar 500
-foto aa1b_rua05_ultra
-comando ddc graficos degrau alto
-esperar 500
-foto aa1b_rua05_alto
-comando ddc graficos degrau medio
-esperar 500
-foto aa1b_rua05_medio
-comando ddc graficos degrau baixo
-esperar 500
-foto aa1b_rua05_baixo
 comando ddc graficos degrau minimo
 esperar 500
 foto aa1b_rua05_minimo
-brilho 1.0
-comando ddc graficos degrau minimo
-esperar 500
-foto aa1b_rua10_minimo
 comando ddc graficos degrau baixo
 esperar 500
-foto aa1b_rua10_baixo
+foto aa1b_rua05_baixo
 comando ddc graficos degrau medio
 esperar 500
-foto aa1b_rua10_medio
+foto aa1b_rua05_medio
 comando ddc graficos degrau alto
 esperar 500
-foto aa1b_rua10_alto
+foto aa1b_rua05_alto
+comando ddc graficos degrau ultra
+esperar 500
+foto aa1b_rua05_ultra
+brilho 1.0
 comando ddc graficos degrau ultra
 esperar 500
 foto aa1b_rua10_ultra
+comando ddc graficos degrau alto
+esperar 500
+foto aa1b_rua10_alto
+comando ddc graficos degrau medio
+esperar 500
+foto aa1b_rua10_medio
+comando ddc graficos degrau baixo
+esperar 500
+foto aa1b_rua10_baixo
+comando ddc graficos degrau minimo
+esperar 500
+foto aa1b_rua10_minimo
 brilho 0.5
-# (d) a caçada na avenida à meia-noite: 5 criaturas (5 direções, a 16 blocos) caçando o jogador parado, o modo imortal
+# (d) a caçada na avenida à meia-noite: o tique sem criatura (a referência da mesma rodada, no Baixo), e 5 criaturas (5 direções, a 16
+# blocos) caçando o jogador parado, o modo imortal
 comando gamemode creative
 sobrevivencia
 comando clear @s
-# o tique sem criatura, a referência da mesma rodada (no Baixo; o tique é do servidor, o degrau só pesa pela máquina dividida)
 comando ddc graficos degrau baixo
 esperar 600
 comando dd criatura tique 60 aa1b_tique_sem_baixo
@@ -167,36 +112,36 @@ comando ddc graficos degrau ultra
 esperar 1200
 foto aa1b_caca_ultra
 comando dd criatura tique 60 aa1b_tique_ultra
-medir_fps 60 aa1b_caca_ultra
-medir_fps 60 aa1b_caca_ultra_jogador jogador
+medir_fps 30 aa1b_caca_ultra
+medir_fps 30 aa1b_caca_ultra_jogador jogador
 comando dd criatura contar 64
 comando ddc graficos degrau alto
 esperar 600
 foto aa1b_caca_alto
 comando dd criatura tique 60 aa1b_tique_alto
-medir_fps 60 aa1b_caca_alto
-medir_fps 60 aa1b_caca_alto_jogador jogador
+medir_fps 30 aa1b_caca_alto
+medir_fps 30 aa1b_caca_alto_jogador jogador
 comando dd criatura contar 64
 comando ddc graficos degrau medio
 esperar 600
 foto aa1b_caca_medio
 comando dd criatura tique 60 aa1b_tique_medio
-medir_fps 60 aa1b_caca_medio
-medir_fps 60 aa1b_caca_medio_jogador jogador
+medir_fps 30 aa1b_caca_medio
+medir_fps 30 aa1b_caca_medio_jogador jogador
 comando dd criatura contar 64
 comando ddc graficos degrau baixo
 esperar 600
 foto aa1b_caca_baixo
 comando dd criatura tique 60 aa1b_tique_baixo
-medir_fps 60 aa1b_caca_baixo
-medir_fps 60 aa1b_caca_baixo_jogador jogador
+medir_fps 30 aa1b_caca_baixo
+medir_fps 30 aa1b_caca_baixo_jogador jogador
 comando dd criatura contar 64
 comando ddc graficos degrau minimo
 esperar 600
 foto aa1b_caca_minimo
 comando dd criatura tique 60 aa1b_tique_minimo
-medir_fps 60 aa1b_caca_minimo
-medir_fps 60 aa1b_caca_minimo_jogador jogador
+medir_fps 30 aa1b_caca_minimo
+medir_fps 30 aa1b_caca_minimo_jogador jogador
 comando dd criatura contar 64
 comando dd criatura medida estado
 comando kill @e[type=devilsden_criaturas:criatura]
