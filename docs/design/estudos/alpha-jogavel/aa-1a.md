@@ -325,6 +325,26 @@ sintetico <pasta de build>/run-gametest/saida/sintetico/cacadas.csv`.
   meta de 10 a 25%**. O achado A-01 (a seção 8).
 - **As silenciosas** saíram em 38 das 520 caçadas (7,3%; a faixa da V2, 5 a 10%), todas na N3 e na N5.
 
+### 6.1 O DEPOIS da onda (o main `3e387735`, o 21º expresso; 21/11/2026, 21:20 a 22:01)
+
+A mesma chamada (`DEVILSDEN_CALIBRACAO=1`, 520 caçadas), sobre o ramo `alpha-aa` com o merge do main (`a79bcd86`); **o GameTest do trem
+inteiro verde, 142 casos e 0 falhas** no mesmo `junit.xml`.
+
+| a política | o ANTES (`71ad5ffc`) | **o DEPOIS (`3e387735`)** | a meta (PROPOSTA) |
+|---|---|---|---|
+| PARADO | 100% (96 a 100) | **100%** (96 a 100), a mediana 18 s | 40 a 70% ✗ |
+| CORREDOR | 46% (37 a 56) | **62% (52 a 70)**: 12% até 60 s, 21% até 120 s, 54% até 180 s; a mediana 161 s | 10 a 25% ✗ |
+| TOCHA | 0% | **0%** (0 a 4) | < 5% ✓ |
+| LUTADOR | 77% | **77%** (68 a 84) | — |
+| ENCAIXOTADO (N5) | a caixa rompida 104 de 104 (32 s) | **104 de 104** (a mediana 32 s), 38% de mortes | rompida ≥ 50% ✓ |
+
+- **O corredor PIOROU com a onda: de 46% para 62%** (z ≈ 2,3: não é o acaso de 104 caçadas). A meta de 10 a 25% ficou mais longe. Por
+  temperamento: a corredora 18 de 22 (82%), a barulhenta 17 de 23 (74%), a que espreita 19 de 32 (59%), a paciente 10 de 27 (37%). Os
+  mortos acabam com a comida cheia (a mediana 20; os vivos, 14). O achado A-01 sobe.
+- **A silenciosa sumiu das arenas** (0 de 520; no ANTES, 38): é a onda ("só depois da 2ª noite de verdade"), e a arena não tem noite de
+  verdade. Explica pouco do corredor: no ANTES ela matava 2 de 11 corredores, e as ~8 caçadas dela por linha, trocadas por temperamentos
+  que matam ~60%, dariam ~3 pontos, não 16.
+
 ## 7. O custo do tique e nada no disco (o ANTES)
 
 **O custo do tique** (`alpha-aa-tique`, 21/11/2026, 05:23 a 05:31, a máquina sozinha, o Sound Physics ligado; a avenida em (-2715,5;
@@ -353,7 +373,7 @@ mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
 
 | # | a frente dona | o achado | a prova | o conserto sugerido |
 |---|---|---|---|---|
-| A-01 | a V4 (a caça, V-e) e o integrador (a decisão) | **O corredor morre em 46% (37 a 56) no main**, não nos 37% da base da decisão (o `59cadc33`): o main ganhou as sondas sem efeito colateral (`57408c25`, `eb122115`) e o bote parado a cada tique (`9567d1a3`). A meta PROPOSTA é 10 a 25%. No mundo, o jogador de teste que fugia no ermo, que na V5 sobrevivia, agora morre (51 s depois de ela nascer). As mortes vêm das corredoras (18 de 29, 62%) | `run-gametest/saida/sintetico/cacadas.csv` (520 caçadas); `run/saida/aa_ermo_foge/noite.csv` | medir o DEPOIS (o PROCURA que não sabe onde ele está deve baixar o corredor); se seguir acima, as alavancas da 5.10 do doc 21 (a velocidade da corredora no máximo a corrida dele, 5,6; a caçada curta contra quem corre perto); ou a meta muda com o dono (a Q23) |
+| A-01 | a V4 (a caça, V-e) e o integrador (a decisão) | **O corredor morre em 46% (37 a 56) no ANTES e em 62% (52 a 70) no DEPOIS da onda (o `3e387735`): a onda o PIOROU** (a 6.1), não nos 37% da base da decisão (o `59cadc33`): o main ganhou as sondas sem efeito colateral (`57408c25`, `eb122115`) e o bote parado a cada tique (`9567d1a3`). A meta PROPOSTA é 10 a 25%. No mundo, o jogador de teste que fugia no ermo, que na V5 sobrevivia, agora morre (51 s depois de ela nascer). As mortes vêm das corredoras (18 de 29, 62%) | `run-gametest/saida/sintetico/cacadas.csv` (520 caçadas); `run/saida/aa_ermo_foge/noite.csv` | a onda não baixou: achar qual conserto da 4ª e da 5ª onda subiu o corredor (a arena com `linhas=CORREDOR`, um conserto por vez); depois, as alavancas da 5.10 do doc 21 (a velocidade da corredora no máximo a corrida dele, 5,6; a caçada curta contra quem corre perto); ou a meta muda com o dono (a Q23) |
 | A-02 | a V5 (o diretor: o `saber`) e o dono | **O parado morre sempre, também DENTRO e coberto:** 100% na arena (a céu aberto); no mundo, no ermo (26 s depois de ela nascer) e dentro do mercado mobiliado, no escuro coberto (18 s; a V5, no depósito, 39 s). A meta de 40 a 70% "vale para o parado no escuro e coberto" (a 8.8 do doc 21): o coberto também não a cumpre | `run/saida/aa_mercado_parado/noite.csv`; a seção 6 | a pergunta de desenho do `saber` (o dono, a Q51 nova do integrador); o DEPOIS da onda (o PROCURA) medido no mesmo mercado |
 | A-03 | a S1 (o eco) e a B0 (a fábrica) | **O jogo de teste com `-Pdevilsden.som` não leva o preset do pack:** o `run/config/sound_physics_remastered/` fica com o padrão do mod, sem as 15 tags `#devilsden_nucleo:som/*` (30 linhas a menos na oclusão e na refletividade). Toda medida "com tudo junto" que não copia à mão (o doc 23, a linha 917, manda copiar) ouve o eco sem os materiais; as 4 noites e o tique desta auditoria rodaram assim (o horário, a caça e o tique não dependem disso), o resto com o preset copiado | o `diff` do `pack/config/yosbr/config/sound_physics_remastered/` contra o `run/config/` (a cópia de antes em `run/config/sound_physics_remastered-antes-do-preset/`) | o bloco `-Pdevilsden.som` do `mods/dev/build.gradle` copiar os 3 arquivos do preset para o `run/config/` antes do `runClient` (ou o `rodada_em.sh` com a chave) |
 | A-04 | a V5 e a V4 (aberto, já anotado) | O tempo presa nos lugares densos: o p95 3 s por minuto na avenida (a meta, < 1 s), igual à V5 | `run/saida/aa_rua_foge/noite.csv` (as linhas `presa`) | a navegação entre os móveis (a proposta da V5 à V4) |
