@@ -598,12 +598,20 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	 * o meio do bloco): o cômodo de pedra gerada (o vão de 3 × 3) com a porta de madeira POSTA na parede sul (ou, com {@code alcapao}, dois
 	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no fundo do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
 	 * sul. A porta FORÇADA por ela (fechada: ela a abre de 6 a 10 s) ou DEIXADA aberta pelo jogador. Ela tem de estar DENTRO do cômodo (o meio
-	 * dela além da face de dentro da parede) em até {@link #DENTRO_EM} tiques depois de a porta abrir (a deixada: desde o começo).
+	 * dela além da face de dentro da parede) em até {@link #DENTRO_EM} tiques depois de a porta abrir (a deixada: desde o começo). Com
+	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho).
 	 */
 	static void aPortaAbertaDeixaPassar(GameTestHelper a, double largura, boolean forcada, boolean alcapao, int tempo) {
+		aPortaAbertaDeixaPassar(a, largura, forcada, alcapao, false, tempo);
+	}
+
+	static void aPortaAbertaDeixaPassar(GameTestHelper a, double largura, boolean forcada, boolean alcapao, boolean vaoSemPorta, int tempo) {
 		GameTestsV4Abrigo.arena(a);
 		GameTestsV4Abrigo.comodo(a, 4, 4, PEDRA, false);
-		if (alcapao) {
+		if (vaoSemPorta) {
+			GameTestsV4Abrigo.por(a, 4, 0, 6, Blocks.AIR.defaultBlockState(), false);
+			GameTestsV4Abrigo.por(a, 4, 1, 6, Blocks.AIR.defaultBlockState(), false);
+		} else if (alcapao) {
 			BlockState al = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.FACING, Direction.EAST).setValue(TrapDoorBlock.HALF, Half.BOTTOM)
 					.setValue(TrapDoorBlock.OPEN, !forcada);
 			GameTestsV4Abrigo.por(a, 4, 0, 6, al, true);
@@ -622,8 +630,8 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
-		String qual = (alcapao ? "o alçapão" : "a porta") + (forcada ? " forçado(a)" : " deixado(a) aberto(a)");
-		long[] abriu = {forcada ? -1 : 0};
+		String qual = vaoSemPorta ? "o vão sem porta" : (alcapao ? "o alçapão" : "a porta") + (forcada ? " forçado(a)" : " deixado(a) aberto(a)");
+		long[] abriu = {forcada && !vaoSemPorta ? -1 : 0};
 		long[] dentro = {-1};
 		boolean[] acabou = new boolean[1];
 		a.onEachTick(() -> {
@@ -709,6 +717,22 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_aberto_099", timeoutTicks = 300)
 	public void oAlcapaoDeixadoAbertoDeixaPassarALargura099(GameTestHelper a) {
 		aPortaAbertaDeixaPassar(a, 0.99, false, true, 300);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_aberto_090", timeoutTicks = 300)
+	public void oAlcapaoDeixadoAbertoDeixaPassarALargura090(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, 0.90, false, true, 300);
+	}
+
+	/** O vão de 1 × 2 sem porta (a medida do vão sozinho, a 7ª onda): a 0,99 cabe com 0,005 de cada lado. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_vao_099", timeoutTicks = 300)
+	public void oVaoSemPortaDeixaPassarALargura099(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, 0.99, false, false, true, 300);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_vao_090", timeoutTicks = 300)
+	public void oVaoSemPortaDeixaPassarALargura090(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, 0.90, false, false, true, 300);
 	}
 
 	// ---------------------------------------------------------------- o gancho do levantar (a 7ª onda, o item 8)
