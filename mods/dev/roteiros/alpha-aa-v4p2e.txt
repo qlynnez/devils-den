@@ -23,7 +23,7 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# os 30 lotes da GameTestsV4Corrida (as portas forçadas e o alçapão da N2 com até 30 a 35 s, os outros com até 15 a 25 s)
+# os 31 lotes da GameTestsV4Corrida (as portas forçadas e o alçapão da N2 com até 30 a 35 s, os outros com até 15 a 25 s)
 comando test runall GameTestsV4Corrida
 esperar 9000
 sincronizar 200
