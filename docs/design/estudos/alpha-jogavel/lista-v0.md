@@ -21,7 +21,7 @@ cobre: a 1ª tarefa da frente V0 (o tronco da criatura da Alpha jogável): cada 
 | id | a peça | onde | o número de partida | o que o teste confere (o mínimo e o teto) |
 |---|---|---|---|---|
 | V0-01 | o tipo `devilsden_criaturas:criatura`, `MONSTER`, sem disco | `entidade/CriaturaDoVirus` | `disableSaving()`; o rastreio 6 chunks | GameTest: `canSerialize()` falso; o rastreio = 6 (6 a 6). JUnit: a ficha (`SALVA_NO_DISCO` falso, `RASTREIO_CHUNKS` = 6) |
-| V0-02 | a caixa | `CriaturaDoVirus.getDimensions` | rastejando 0,9 × 1,25; de pé 0,9 × 2,2; × a escala do genoma | JUnit: a largura de 0,81 a 0,99 (passa na porta de 1); a altura rastejando de 1,125 a 1,375 |
+| V0-02 | a caixa | `CriaturaDoVirus.getDimensions` | rastejando 0,9 × 1,25; de pé 0,9 × 2,2; × a escala do genoma | JUnit (o `GenomasTest`, nos 10.000): a largura de 0,63 a 0,89 (0,9 × a escala da V2, de 0,70 a 1,40, com o teto `Genoma.LARGURA_MAXIMA`, 0,89 desde 22/11/2026: ela passa no vão de 1 bloco em qualquer escala, e pela porta e pelo alçapão abertos, o `PortaAbertaMixin`; a 0,99 de antes não passava nem no vão sem porta, a medida da V4-p2); a altura rastejando de 0,875 a 1,75. Os números da V0, antes da escala da V2: a largura de 0,81 a 0,99 e a altura rastejando de 1,125 a 1,375 |
 | V0-03 | os atributos | `CriaturaDoVirus.criarAtributos` | vida 40 (a barra do atordoamento), dano 4, velocidade 0,34, seguir 48, recuo 0,9 | GameTest: cada um igual ao de partida; o recuo de 0,8 a 1,0 |
 | V0-04 | o degrau | `setMaxUpStep` | 1,0 | GameTest: 1,0 |
 | V0-05 | o desenho a distância fixa | `shouldRenderAtSqrDistance` | 96 blocos, sem o `viewScale` | JUnit: desenha a 95,9 e não a 96,1, com qualquer `viewScale` (0,5 a 2,5). No jogo: a vitrine vista a 40, 64 e 96 |

@@ -62,10 +62,14 @@ herdou: o corpo no §2, a variedade no §3, o abrigo no §4, a caça no §5.
   chunk que descarrega não a grava. O rastreio de **6 chunks** (96 blocos). O `SpawnPlacements` não entra (nem o `/summon` nem o ovo o
   consultam); os biomas seguem vazios, e o `SemMobsComunsMixin` fica.
 - **A caixa:** 0,9 × 1,25 rastejando (o padrão) e 0,9 × 2,2 de pé (a marca `DE_PE`), × a escala do genoma (de 0,70 a 1,40, a da V2: o
-  §3.2), com a LARGURA no teto de 0,99 (`Genoma.LARGURA_MAXIMA`, o `largura()` = mín(0,9 × a escala, 0,99)): é o teto, não a escala, que a
-  deixa abaixo de 1 bloco, e ela passa na porta em qualquer escala (sem o teto, a gigante teria 0,9 × 1,4 = 1,26). A altura rastejando vai
-  de 0,875 a 1,75 (`Genoma.ALTURA_MAXIMA_RASTEJANDO`); o lugar de nascer confere a maior caixa, 0,99 × 1,75 (o `LugarDeNascer.CAIXA_MAIOR`,
-  da V5). Trocar a postura ou a semente chama o `refreshDimensions`.
+  §3.2), com a LARGURA no teto de 0,89 (`Genoma.LARGURA_MAXIMA`, o `largura()` = mín(0,9 × a escala, 0,89)): de 0,63 a 0,89. É o teto,
+  não a escala, que a deixa abaixo de 1 bloco (sem o teto, a gigante teria 0,9 × 1,4 = 1,26), e ela passa no vão de 1 bloco em qualquer
+  escala, e pela porta e pelo alçapão abertos (o `PortaAbertaMixin`: a 4.5). O teto é 0,89 desde 22/11/2026 (a decisão do integrador, a
+  7ª onda): a 0,99 de antes não passava nem no vão sem porta (a medida da V4-p2, 22/11/2026: com 0,005 de folga de cada lado, ela ficava
+  presa na boca do vão até a saída de emergência a levar; a 0,89 passou em 49 tiques). O desenho e a escala seguem como antes: só a caixa
+  da grande estreitou (até ~10%). A altura rastejando vai de 0,875 a 1,75 (`Genoma.ALTURA_MAXIMA_RASTEJANDO`); o lugar de nascer confere a
+  maior caixa, 0,89 × 1,75 (o `LugarDeNascer.CAIXA_MAIOR`, da V5, pelas constantes do genoma). Trocar a postura ou a semente chama o
+  `refreshDimensions`.
 - **Os atributos de partida:** a vida 40 (a barra do atordoamento), o dano 4, a velocidade 0,34 (× o modificador do genoma), o seguir 48, a
   resistência ao recuo 0,9 (a faixa do plano: 0,8 a 1,0); o degrau sem pulo de 1,0.
 - **O desenho a 96 blocos fixos**, em duas metades: (1) no cliente, o `shouldRenderAtSqrDistance` responde só pela distância (< 96 blocos),
@@ -570,7 +574,9 @@ na lista):
   que cava** (40%);
 - **o vestígio do hospedeiro** (a bota, o capacete, a alça de mochila; preto; 4% ao todo: Q31).
 
-**A caixa não segue o desenho:** a largura é 0,9 × a escala com o teto 0,99 (passa na porta de 1 bloco em qualquer escala); a altura
+**A caixa não segue o desenho:** a largura é 0,9 × a escala com o teto 0,89, de 0,63 a 0,89 (desde 22/11/2026; antes 0,99, que não
+passava nem no vão sem porta: a 1.2): ela passa no vão de 1 bloco em qualquer escala, e pela porta e pelo alçapão abertos (o
+`PortaAbertaMixin`); o desenho e a escala de 0,70 a 1,40 seguem como antes. A altura
 rastejando vai de 0,875 a 1,75 (`Genoma.ALTURA_MAXIMA_RASTEJANDO`). **A pegada** (`Genoma.pegada()`, a largura do corpo rastejando em
 blocos) e **o alcance** do desenho (`Genoma.alcance()`) são estimativas da conta; o pacote 2 as mede no desenho.
 
@@ -655,7 +661,7 @@ a direita).
 | a V1 (o modelo) | a forma e a escala, como antes | `letraDaForma()`, `escala()` (de 0,70 a 1,40 agora) |
 | a V3 (as ações) | os apoios e o ritmo; o giro e a quebra | `Genoma.passo()` (a ordem dos apoios: as pernas primeiro e depois os braços de apoio, na ordem dos encaixes; o `manco`), `Fenotipo.Braco.apoio()`; o giro da cabeça e a quebra do tronco são do genoma: as poses da V3 não trazem o giro fixo do trailer (100, 125, 150, 160) nem a quebra (o `tronco_b` 38, 28, 24), ou o descontam |
 | a V4 (a caça e o abrigo) | as marcas da volta; os temperamentos; o "escala" | `Marcas.aoAtordoar(volta, genoma, Marcas.Causa)` no pedir do atordoado (o ACUMULADO, o GRANDE, o FOGO, o SOL); `Marcas.aoLevantar(volta, genoma)` no LEVANTOU, no lugar do `maisUmaVolta`; `genoma().temperamento()`; `escalador()`, `cavadora()`; `Genomas.Q26_TEMPERAMENTOS` |
-| a V5 (o diretor) | a escolha da semente com a memória, a noite e o contexto | `Assinaturas.escolher(base, noite, memoria, contexto)` ANTES do `addFreshEntity`; `memoria.viu(assinatura)` quando o jogador a vê; `Memoria.paraLongs()`/`deLongs()` no `EstadoDaNoite`; os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES`, `pegadaAte(x)`; ⚑ a caixa maior passa a 0,99 × 1,75 rastejando (o `CAIXA_MAIOR` do diretor era 0,99 × 1,375): o lugar de nascer se confere pela caixa do genoma escolhido (`largura()`, `altura(false)`) |
+| a V5 (o diretor) | a escolha da semente com a memória, a noite e o contexto | `Assinaturas.escolher(base, noite, memoria, contexto)` ANTES do `addFreshEntity`; `memoria.viu(assinatura)` quando o jogador a vê; `Memoria.paraLongs()`/`deLongs()` no `EstadoDaNoite`; os filtros `ESCALA`, `CAVA`, `SEM_GIGANTES`, `pegadaAte(x)`; ⚑ a caixa maior passa a 0,99 × 1,75 rastejando (o `CAIXA_MAIOR` do diretor era 0,99 × 1,375; desde 22/11/2026, 0,89 × 1,75, pelas constantes do genoma: a 1.2): o lugar de nascer se confere pela caixa do genoma escolhido (`largura()`, `altura(false)`) |
 | a V6 (o som) | a voz | `genoma().voz()`: a `faixa` (os estalos, a respiração, o gemido, a áspera), o `tom` (0,75 a 1,25), o `ritmo`, o `passo` (molhado, seco, estalado), o `timbreDaFamilia` (70%) e o `alarme` (0 a 15, o só dela); a silenciosa é o `temperamento` |
 | o `/dd criatura` (a V0, o dev) | a assinatura em palavras | `Assinaturas.texto(assinatura)` |
 
@@ -1103,8 +1109,11 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
 - **a porta fechada:** o jogo marca o nó da porta, do portão e da cerca fechados como "fechado" no A* (`WalkNodeEvaluator.java` l. 316-321), e
   a passagem da brecha usava o mesmo nó: a porta nunca entrava no plano (na N1, nenhuma batida; na N2, ela cavava). Agora a marca do jogo
   feita na mesma chamada sai quando a célula vira passagem;
-- **o corpo da V2:** a escala vai de 0,70 a 1,40 (a largura de 0,63 a 1,26): a brecha e o "ao lado" passaram a valer para o corpo todo (a
-  criatura larga abre 2 × 2), e os testes de geometria de 1 bloco escolhem a semente pelo tamanho (`sementeDeTamanho`);
+- **o corpo da V2:** a escala vai de 0,70 a 1,40 (a largura do corpo de 0,63 a 1,26; a da CAIXA tem o teto, 0,99 e desde 22/11/2026 0,89:
+  a 1.2): a brecha e o "ao lado" passaram a valer para o corpo todo, e os testes de geometria de 1 bloco escolhem a semente pelo tamanho
+  (`sementeDeTamanho`; pela largura sem o teto desde 22/11/2026). ⚑ A "criatura larga abre 2 × 2" desta linha não acontece com o teto:
+  o `PlanoDaBrecha` conta as colunas pela caixa (`Mth.floor(c.getBbWidth() + 1.0F)`, o molde do jogo), e com a caixa abaixo de 1 toda
+  criatura abre 1 de largura (a AA-docs, 22/11/2026; a javadoc do `PlanoDaBrecha.celulas` ainda diz 2);
 - **a lava:** a luz dela fazia a bolha (a luz de 12 a 13 nas 2 primeiras voltas); o vizinho do fogo (`DANGER_FIRE`) não paga a luz;
 - **a saída de emergência:** o bote da caça anda sem caminho, e a conta zerava; agora conta o tempo em que ela QUER andar (o caminho ou o
   passo do corpo) sem sair do lugar, e a pausa do aviso não zera;
@@ -1543,7 +1552,8 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   atração por ficar e o Difícil adiantam (antes, quem passava a 1ª noite e ficava na base chegava ao degrau 3 na 2ª, e a silenciosa
   passava); o filtro nunca afrouxa (no filtro do contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a
   noite). Quando o jogador a vê, a assinatura entra na memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da
-  V2 rastejando (0,99 × 1,75), e a da própria criatura se confere de novo antes de pôr.
+  V2 rastejando (0,89 × 1,75 desde 22/11/2026, pelas constantes do genoma; antes, 0,99 × 1,75), e a da própria criatura se confere de
+  novo antes de pôr.
 - ⚑ **A encenação que não acha lugar alarga** (a 7ª onda, 22/11/2026, o A-11): sem lugar à vista na faixa até o `preferirAte` da busca,
   o vulto busca de 16 a 88 blocos (antes, só de 24 a 64) e a revelação de 24 a 64 (antes, de 32 a 48); o vulto busca até 30 s, com o
   lugar guardado (abaixo). O à vista, o escuro e o céu atrás seguem valendo. ⚑ Vale em TODA noite, não só na N1 (a conferência da
