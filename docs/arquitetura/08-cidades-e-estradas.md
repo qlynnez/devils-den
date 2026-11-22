@@ -1927,6 +1927,16 @@ prédios da B2 ainda têm uma coluna a mais de 4 do piso (1,4% a mais de 8, eram
 as ravinas, os arcos e os pináculos) não está nos cantos. O morro do teste tem o mesmo tanto de prédios acima de 4 que o mundo do dono,
 mas na contagem é mais duro (a serra de dentes altos não tem chão plano no disco); a contagem calibrada é a do serrilhado.
 
+No jogo (o roteiro `ajuste-b2-ruina`, num mundo NOVO com a semente do dono, -977011983113982915, 22/11/2026; o lote e o piso pelo
+`/dd ir_predio`, o chão em volta lido do save, no anel de 1 bloco fora do lote):
+- **com o main** (9307c7ee), o espigão do print: a casa de reboco no lote (-3048, 902) a (-3038, 910), o piso 78, o chão em volta de 70
+  a 103 (o entalhe de 25 e o pedestal de 8); a de tijolo no lote (-3038, 889) a (-3029, 895), o piso 118, o chão de 94 a 133 (o paredão
+  de 15 e a fundação pendurada de 24);
+- **com a B2**, nenhuma casa no espigão (a mais perto ficou a 400 blocos): a ruína guardou um muro de reboco no ombro a sudeste do topo,
+  o lote (-3024, 907) a (-3017, 913), o piso 103, o chão em volta de 99 a 107 (o corte e o aterro até 4), e o entulho das explosões; no
+  quadrado de 90 × 90 em volta do espigão, 138 blocos das Ruínas (eram 628);
+- a prancha: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b2-ruina-antes-depois.jpg`.
+
 ### Os prédios completos (M3c1, 06/10/2026)
 | o quê | medida |
 |---|---|

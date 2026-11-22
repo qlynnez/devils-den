@@ -35,4 +35,49 @@ estabelecimento solto (`PlantaDaRuina.java:120-144`, os 4 cantos a até 5).
 - `docs/arquitetura/08-cidades-e-estradas.md`: "As ruínas soltas" (a regra), "Medido" (a linha das ruínas) e "Onde quebra" (a ruína
   pendurada no morro);
 - `docs/aprendizados/o-canto-da-celula-e-o-teto-da-coluna.md`: o "O que foi medido" (a ruína: a regra nos cantos e o que a calibração
-  mediu).
+  mediu);
+- a lição nova `docs/aprendizados/a-regra-de-lugar-compensa-so-quem-ela-recusa.md` (a linha 3 da tabela de cima, que responde a classe
+  "a regra nova tira prédios: vamos subir as tentativas" e "o declive nas vilas"), com as duas linhas do índice (84 lições).
+
+## 4. O que saiu (22/11/2026)
+
+**O teste** (a vaga leve, `:ruinas:test --tests PlantaDaRuinaTest`): 5 de 5 verdes. As digitais de antes foram tiradas rodando o
+mesmo teste no código do main (o `deAntes` trocado pelo `de` de antes): o chão plano `0xEA04F341643E0DACL`, o relevo
+`0xD2E69A8152F916D8L`, o serrilhado `0x202C6189A2B9EA5FL` e o morro `0xA76CF5E68301BE58L`; com a B2, o chão plano igual e o `deAntes`
+igual ao main nos três relevos.
+
+| o relevo (nas células) | antes: prédios, acima de 4 / 8 / 15 | com a B2 (dos de antes), as ruínas sem prédio | o pior canto e a pior coluna | medidas por ruína |
+|---|---|---|---|---|
+| o relevo | 2.443; 2,8% / 0,0% / 0 | 2.397 (98,1%); 18 (1,3%) | 4 e 4 (eram 16 e 9) | 35,4 (eram 3,2) |
+| o serrilhado | 2.530; 13,9% / 1,2% / 0 | 2.310 (91,3%); 64 (4,6%) | 4 e 4 (eram 19 e 14) | 41,7 |
+| o morro (dentes 42) | 2.575; 26,8% / 19,1% / 8,0% | 1.927 (74,8%); 317 (22,6%) | 4 e 4 (eram 50 e 37) | 46,2 |
+
+**A calibração** ([[o-chao-de-mentira-se-calibra-pelo-jogo]] no acervo das lições): o relevo de sempre é suave para esta regra (2,8%
+acima de 4, contra 30,7% no save do dono). Uma grade de 9 serrilhados (o limiar 0,3 / 0 / −0,4 × os dentes 14 / 28 / 42) achou o
+**morro** (o limiar 0,3 e os dentes 42): 26,8% / 19,1% / 8,0% / 3,1% acima de 4 / 8 / 15 / 20, a ordem do save (30,7 / 13,7 / 7,0 / 4,8).
+Na contagem, porém, o morro é mais duro que o mundo do dono (a serra de dentes altos não tem chão plano no disco): a contagem calibrada
+é a do serrilhado (91,3%, contra 93,5% no save). O teste cobra: o serrilhado acima de 4 em ≥ 10% e a contagem ≥ 90%; o morro acima de
+4 em ≥ 20%, acima de 15 em ≥ 4% e a contagem ≥ 70% (registrado como prova de esforço).
+
+**No relevo do save do dono** (o `simula_b2.py` da frente, no scratchpad da sessão, sobre o `relevo.pkl` do escopo; o mesmo sorteio de
+6.000 ruínas): a regra de antes, 1,86 prédios por ruína, 30,7% / 13,7% / 7,0% / 4,8% acima de 4 / 8 / 15 / 20; **a B2, 93,5% dos
+prédios, 2,8% das ruínas sem prédio, ~51 cantos por ruína**; a variante do escopo (16 tentativas para todos), 95,5% e 2,8%. No heightmap
+(o mundo, e não o chão cru), 9,3% dos prédios da B2 ainda têm uma coluna a mais de 4 do piso, 1,4% a mais de 8 (eram 13,7%).
+
+**No jogo** (o roteiro `ajuste-b2-ruina`, num mundo novo com a semente do dono; ANTES no worktree do main `wt-ajuste-b2-antes`,
+DEPOIS no ramo; o lote e o piso pelo `/dd ir_predio` e a posição da câmera, o chão em volta lido do save pelo `mede_ruina.py` e o
+`conta_ruina.py` da frente, sobre o leitor de chunks do escopo):
+- ANTES, as mesmas casas do print e as medidas do escopo: a de reboco no lote (-3048, 902) a (-3038, 910), o piso 78, o chão em volta
+  de 70 a 103 (o entalhe de 25, o pedestal de 8); a de tijolo no lote (-3038, 889) a (-3029, 895), o piso 118, de 94 a 133 (o paredão de
+  15, a fundação pendurada de 24);
+- DEPOIS, nenhuma casa no espigão (a casa mais perto a 400 blocos, o esqueleto a 586): a ruína guardou um MURO de reboco no ombro a
+  sudeste do topo, o lote (-3024, 907) a (-3017, 913), o piso 103, o chão em volta de 99 a 107 (o corte e o aterro até 4); nos lotes das
+  casas de antes, só o entulho das explosões (14 e 1 blocos); no quadrado de 90 × 90 do espigão, 138 blocos das Ruínas (eram 628);
+- a prancha: `b2-ruina-antes-depois.jpg`, nesta pasta (as fotos de 854 × 480, a janela padrão do cliente de teste). A foto de perto do
+  muro pelo `ir_predio` (a câmera a 16 blocos da fachada norte) caiu dentro do morro: a foto do ombro, de sudeste, entrou no roteiro.
+
+**A linha 3, proposta do agente:** as 8 tentativas a mais só para o prédio que o declive recusou custam 2 pontos da contagem (93,5%
+contra 95,5%) e compram as digitais: com as 16 para todos, o prédio que hoje esbarra 8 vezes no `livre` (perto de uma rodovia ou de
+outro prédio) ganharia um lugar novo mesmo no chão plano, e as plantas dos mundos das digitais mudariam (o chão de ondas do Carros e da
+decoração varia até ~2 num lote: ali o declive não recusa nada). Se o dono preferir os 95,5%, é trocar a linha das tentativas e tirar as
+digitais novas no trem.
