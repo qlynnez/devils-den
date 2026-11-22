@@ -1,0 +1,26 @@
+# A 2ª NOITE DO DONO (a Q23 da Alpha jogável, preparada pela AA-1b, 22/11/2026): o senhor joga um mundo NOVO do zero por 3 noites, ~1 h,
+# com 3 notas por noite (o medo, o tédio e a frustração, de 1 a 5) e o que fez, por voz. A lista do que olhar está no relatório da AA-1b
+# (docs/design/estudos/alpha-jogavel/aa-1b.md, a seção da 2ª noite) e no doc 21, a seção 8.9.
+# Tudo junto, como o jogador vai ter: a criatura, o loot nos móveis e nos veículos, o som (o Sound Physics com o preset do pack) e o
+# shader (o Sodium, o Iris e o Devils Den Shaders); a pasta de jogo NOVA com os padrões do pack (o YOSBR copiado à mão: o options.txt e o
+# iris.properties), sem o graficos.json: a tela "Escolha a qualidade gráfica" abre antes de entregar o jogo (a placa e a sugestão; o
+# Esc não a fecha, a escolha é um clique). O roteiro cria o mundo, põe o brilho padrão (o terror se julga SEM a visão noturna), liga o
+# registro do diretor (o CSV saida/dono_noite2/noite.csv, para comparar o que a noite fez com o que o senhor sentiu) e o do vento, e
+# ENTREGA o jogo: o teclado e o mouse voltam ao dono, de dia, no ponto de nascer, em sobrevivência, no Normal. O jogo de verdade: o modo
+# de medida DESLIGADO (a criatura fere e mata), nenhum comando de tempo (a noite conta), o kit da 1ª noite (4 tochas e 2 pães).
+# A semente 20261122: nenhuma noite do senhor a usou (a 1ª foi a 20261121). O caminho até o entregar foi provado pela AA-1b no roteiro
+# alpha-aa1b-dono2-prova (o mesmo, no mundo teste_aa1b_dono2), na mesma pasta de jogo.
+# Como rodar (a pasta de jogo do dono, C:\Users\pedro\.devilsden-build\wt-alpha-dono2-build, preparada pela AA-1b):
+#   bash /c/Users/pedro/.devilsden-build/integrador/maquina_sozinha.sh DONO2 bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh \
+#     <worktree> /c/Users/pedro/.devilsden-build/wt-alpha-dono2-build -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-dono2
+# O mundo tem nome SEM teste_ (o rodada_em.sh não o apaga): o dono pode voltar a ele. Depois das 3 noites: python lab/calibra_noite.py
+# noites <pasta de jogo>/run/saida (o CSV do senhor ao lado das notas).
+mundo dono_alpha_2 20261122
+brilho 0.5
+comando gamerule doWeatherCycle true
+comando dd criatura medida desligar
+comando dd criatura registrar dono_noite2
+comando ddc som registro liga
+sobrevivencia
+comando ddc graficos primeira
+entregar

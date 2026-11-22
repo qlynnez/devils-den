@@ -1,0 +1,24 @@
+# A PROVA DO CAMINHO da 2ª noite do dono (a AA-1b, 22/11/2026): o roteiro alpha-aa1b-dono2 passo a passo, no mundo teste_aa1b_dono2 (a mesma
+# semente 20261122; o rodada_em.sh o apaga antes), na MESMA pasta de jogo do dono (a nova, com os padrões do pack e sem o graficos.json),
+# com 2 fotos a mais: a vista do ponto de nascer, de dia (onde o senhor começa), e a tela da 1ª abertura dentro do mundo. O jogo fica
+# aberto depois do entregar (é o que ele faz); a AA-1b confere no log o "entregar" e a entrada do dono (o KeyboardInput) e FECHA o jogo de
+# fora (o java desta pasta), sem escolher degrau nenhum: a pasta segue sem o graficos.json para o dono.
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> /c/Users/pedro/.devilsden-build/wt-alpha-dono2-build \
+#     -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-dono2-prova
+limite 15
+mundo teste_aa1b_dono2 20261122
+brilho 0.5
+comando gamerule doWeatherCycle true
+comando dd criatura medida desligar
+comando dd criatura registrar aa1b_dono2_prova
+comando ddc som registro liga
+sobrevivencia
+esperar 100
+foto aa1b_dono2_nascer
+comando ddc graficos
+comando data get entity @s Inventory
+comando difficulty
+comando ddc graficos primeira
+esperar 60
+foto aa1b_dono2_primeira
+entregar

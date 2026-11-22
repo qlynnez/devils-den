@@ -1,0 +1,27 @@
+# A AA-1b da Alpha jogável (a 2ª metade do pacote 1 da autoauditoria, 22/11/2026): O AQUECIMENTO. A 1ª rodada da pasta de build nova
+# (o build de todos os mods sai aqui, fora da medida da máquina sozinha) e a prova de que TUDO JUNTO abre: o Sodium e o Iris (a chave
+# -Pdevilsden.render=iris), o Sound Physics com o preset do pack (a chave -Pdevilsden.som; o A-03 consertado pelo build) e o Devils Den
+# Shaders entregue no preLaunch (a G3). As provas no log: "a entrega do shader: COPIADO" (a pasta nova), "Using shaderpack:
+# DevilsDenShaders.zip" depois do degrau Baixo, nenhuma "Failed to create shader rendering pipeline", a linha "[som] o Sound Physics
+# Remastered no jogo: ... 15 tags" e a vigia da G0 ("abriu com a propriedade").
+# Como rodar (a fila do cliente; NÃO é medida):
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-aquece
+limite 15
+mundo teste_aa1b_aquece 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+sincronizar 600
+esperar 200
+comando ddc graficos
+comando ddc graficos degrau baixo
+esperar 400
+comando ddc graficos
+foto aa1b_aquece_baixo
+comando ddc graficos degrau minimo
+esperar 200
+foto aa1b_aquece_minimo
+comando ddc graficos
+comando ddc som
+sair
