@@ -977,7 +977,11 @@ evento do bloco que quebra (o 2001: as partículas e o som juntos) vão pelo pac
 de 8 a 64 blocos vê as partículas do bloco, sem o som; a porta abre e o bloco quebra igual. Desde a 3ª onda da revisão (21/11/2026, com
 a V6), também o que quebra por tabela com o bloco dela (a outra metade da porta de ferro, a escada, a placa, o botão e a alavanca presos;
 a moldura, o quadro e o nó da guia, que caem na hora): a `som/QuebraCalada` (o doc 23, V6.4). Os sons dela pelo tocador (o roer, o
-arranhar, a batida, o rangido, a terra) decidem por QUEM os faz: o contrato `SonsDoAbrigo` passa a criatura.
+arranhar, a batida, o rangido, a terra) decidem por QUEM os faz: o contrato `SonsDoAbrigo` passa a criatura. A ANIMAÇÃO (desde 22/11/2026,
+o A-06 da AA-docs): cada estalo do roer manda o evento ROER (106) aos clientes, e cada batida (a porta, e o arranhar e o bater da N1), o
+BATER (107): o contrato do `EventosDaCriatura`, que a V3 anima pelo último evento (as ações `roer` e `bater`). Antes saía só o `swing` do
+jogo, que o nosso modelo não mostra (ele não lê o `attackTime`): a ação nunca aparecia. O evento não toca som (o `TocadorDaCriatura` não
+tem caso para o 106 e o 107): o som segue só pelo `SonsDoAbrigo`.
 
 **A luz na brecha** (reescrita em 21/11/2026) a faz largar em só três casos, como o pedido (V4:134, "a luz na mão ou o fogo NA BRECHA"): o
 fogo ou a fogueira acesa no cubo 3 × 3 × 3 em volta da célula; o alvo a ≤ 3 blocos dela com luz ≥ 8 na mão; a luz que APARECEU no cubo
