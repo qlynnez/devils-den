@@ -1049,7 +1049,20 @@ public class GameTestsV5 implements FabricGameTest {
 		// olhando para o leste: o oeste do anel, dos dois lados da vala, fica fora da tela dele
 		virar(j, -90.0F);
 		TesteDoDiretor.abrirNoite(level, j);
-		// 1 s para os chunks forçados ticarem; então os sorteios
+		// tudo agendado aqui, antes do 1º tique (o 27º, 22/11/2026): o GameTestInfo roda os agendados por um iterador do mapa deles, e os ~700
+		// do onEachTick agendados DENTRO de um agendado refaziam a tabela no meio da volta; o agendado ficava e rodava de novo no tique
+		// seguinte: duas criaturas, a pista só para a 2ª (o contato em 7 s), e a 1ª, sem pista, parada a ~20 blocos
+		CriaturaDoVirus[] c = { null };
+		String[] contas = { "" };
+		double[] menor = { Double.MAX_VALUE };
+		boolean[] perdida = { false };
+		a.onEachTick(() -> {
+			TesteDoDiretor.tique(level);
+			if (perdida[0] && c[0] != null && !c[0].isRemoved()) {
+				menor[0] = Math.min(menor[0], c[0].distanceTo(j));
+			}
+		});
+		// 1 s para os chunks forçados ticarem; então os sorteios e o nascer
 		a.runAfterDelay(20, () -> {
 			BlockPos o = a.absolutePos(BlockPos.ZERO);
 			int[] antes = new int[3];
@@ -1066,44 +1079,35 @@ public class GameTestsV5 implements FabricGameTest {
 					lugar = lugar == null && ladoDaVala(com, o) == 0 ? com : lugar;
 				}
 			}
-			String contas = String.format(Locale.ROOT, "o sorteio de antes: %d do lado dele, %d do outro lado, %d no fundo; o do diretor: %d, %d, %d",
+			contas[0] = String.format(Locale.ROOT, "o sorteio de antes: %d do lado dele, %d do outro lado, %d no fundo; o do diretor: %d, %d, %d",
 					antes[0], antes[1], antes[2], agora[0], agora[1], agora[2]);
-			GameTestsV4Abrigo.medida("A-11d, a vala: " + contas);
-			CriaturaDoVirus c = antes[1] == 0 || agora[1] > 0 || agora[2] > 0 || lugar == null ? null : TesteDoDiretor.porEnsino(level, j, lugar);
-			if (c == null) {
+			GameTestsV4Abrigo.medida("A-11d, a vala: " + contas[0]);
+			c[0] = antes[1] == 0 || agora[1] > 0 || agora[2] > 0 || lugar == null ? null : TesteDoDiretor.porEnsino(level, j, lugar);
+			if (c[0] == null) {
 				vala(a, false);
 				GameTestsV4Abrigo.tirar(a, j);
-				a.fail(antes[1] == 0 ? "o controle não pôs nenhum lugar do outro lado da vala: " + contas
-						: lugar == null ? "nenhum lugar do lado dele: " + contas
-						: agora[1] > 0 || agora[2] > 0 ? "o ensino nasceria do outro lado da vala ou no fundo dela: " + contas
+				a.fail(antes[1] == 0 ? "o controle não pôs nenhum lugar do outro lado da vala: " + contas[0]
+						: lugar == null ? "nenhum lugar do lado dele: " + contas[0]
+						: agora[1] > 0 || agora[2] > 0 ? "o ensino nasceria do outro lado da vala ou no fundo dela: " + contas[0]
 						: "a de ensino não coube em " + lugar.toShortString());
-				return;
 			}
-			// o fim do tempo (o teste que falhou): o chão e os chunks aos 697, a criatura, o jogador e o relógio aos 698
-			a.runAfterDelay(677, () -> vala(a, false));
-			GameTestsV4Abrigo.aoFim(a, 680, c, j);
-			double[] menor = { Double.MAX_VALUE };
-			boolean[] perdida = { false };
-			a.onEachTick(() -> {
-				TesteDoDiretor.tique(level);
-				if (perdida[0] && !c.isRemoved()) {
-					menor[0] = Math.min(menor[0], c.distanceTo(j));
-				}
-			});
-			a.runAfterDelay(60, () -> {
-				// saída da terra (49 tiques), perdida: na PROCURA, com a pista no lugar dela, longe dele e no escuro
-				c.ordenar(Ordem.PROCURAR);
-				c.darPista(c.blockPosition());
-				perdida[0] = true;
-			});
-			a.runAfterDelay(60 + 500, () -> {
-				double d = menor[0];
-				vala(a, false);
-				GameTestsV4Abrigo.tirar(a, c, j);
-				a.assertTrue(d < ParametrosDaNoite.CHEGOU, "a de ensino do lado dele não fez contato: no mínimo a " + d + " blocos; " + contas);
-				a.succeed();
-			});
 		});
+		a.runAfterDelay(20 + 60, () -> {
+			// saída da terra (49 tiques), perdida: na PROCURA, com a pista no lugar dela, longe dele e no escuro
+			c[0].ordenar(Ordem.PROCURAR);
+			c[0].darPista(c[0].blockPosition());
+			perdida[0] = true;
+		});
+		a.runAfterDelay(20 + 60 + 500, () -> {
+			double d = menor[0];
+			vala(a, false);
+			GameTestsV4Abrigo.tirar(a, c[0], j);
+			a.assertTrue(d < ParametrosDaNoite.CHEGOU, "a de ensino do lado dele não fez contato: no mínimo a " + d + " blocos; " + contas[0]);
+			a.succeed();
+		});
+		// o fim do tempo (o teste que falhou): o chão e os chunks aos 697, a criatura, o jogador e o relógio aos 698
+		a.runAfterDelay(697, () -> vala(a, false));
+		a.runAfterDelay(698, () -> GameTestsV4Abrigo.tirar(a, c[0], j));
 	}
 
 	/** O chão do A-11d (o topo em y 7, os pés em 8): de -33 a 33 em x e z, menos a vala de z 5 a 11 (até o chão do mundo, 8 abaixo). */
