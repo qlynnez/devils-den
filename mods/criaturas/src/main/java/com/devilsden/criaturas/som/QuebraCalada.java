@@ -44,10 +44,11 @@ import net.minecraft.world.phys.Vec3;
  * só o que continuou sem apoio (a moldura no lado do topo).
  * <p>
  * Só no fio do servidor (a zona é dele). Fica de fora o que quebra num tique depois, pelo tique agendado: a cana-de-açúcar, o cacto, o
- * bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a planta e a flor do coro, o caule da plantaforma grande, o
- * andaime, o espeleotema pontiagudo em pé e o bloco que cai (a 5ª onda da revisão, 21/11/2026: o {@code updateShape} deles agenda o tique,
- * e o {@code destroyBlock} vem no tique, já fora da zona). A muda de bambu e a trepadeira comum quebram na hora e já saem caladas. No
- * abrigo, raro.
+ * bambu já crescido, as trepadeiras-choronas, as retorcidas e as das cavernas, a alga (e o talo de alga), a planta e a flor do coro, o
+ * caule da plantaforma grande, o andaime, o espeleotema pontiagudo em pé e o bloco que cai (a 5ª e a 6ª onda da revisão, 21/11/2026: o
+ * {@code updateShape} deles agenda o tique, e no tique vem o {@code destroyBlock}; no bloco que cai, o {@code FallingBlockEntity.fall}: ele
+ * vira a entidade que cai, e o som, quando há, é o do pouso; tudo já fora da zona). A muda de bambu e a trepadeira comum quebram na hora e
+ * já saem caladas. No abrigo, raro.
  */
 public final class QuebraCalada {
 	/** Até onde o jogo manda o evento do bloco que quebra ({@code ServerLevel.levelEvent}: 64 blocos). */

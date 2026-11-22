@@ -67,6 +67,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.decoration.Painting;
 import net.minecraft.world.entity.decoration.PaintingVariants;
@@ -1028,10 +1029,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	/**
 	 * OS PENDURADOS NA BASE DO PILAR FICAM, COM A SILENCIOSA (a 4ª onda da revisão independente, 21/11/2026, a regressão do pilar: a zona da
 	 * base tirada procurava os pendurados com a base ainda vazia, antes de a coluna descer): o pilar de terra posta (4 de altura) com o jogador
-	 * em cima, a silenciosa na N3; na base, uma moldura com um graveto (na face leste) e um quadro 1 × 1 (na face oeste); no topo, uma moldura
-	 * com uma pederneira (na face norte). Roída a base, a coluna afunda um bloco: a moldura e o quadro da base ficam, presos no bloco que
-	 * desceu, como com a comum e no jogo (o pendurado só confere o apoio no tique dele, e a base já está cheia); a do topo perde o apoio e cai
-	 * uma vez, com o item, e o som dela chega ao jogador do topo e não ao de longe.
+	 * em cima, a silenciosa na N3. A base que ela rói é a célula da coluna que o plano escolhe (na altura do corpo dela: a de baixo ou a 2ª;
+	 * na rodada de 21/11/2026 às 19:06, a 2ª), então há pendurado em todo bloco da coluna menos o topo: uma moldura com um graveto na face
+	 * leste dos 3 de baixo e um quadro 1 × 1 na face oeste dos 2 de baixo; no topo, uma moldura com uma pederneira na face norte. Roída a
+	 * base, a coluna afunda um bloco: todo pendurado de baixo fica, preso no bloco que está lá (o que desceu, na base), como com a comum e no
+	 * jogo (o pendurado só confere o apoio no tique dele, e a base já está cheia); a do topo perde o apoio e cai uma vez, com o item, e o som
+	 * dela chega ao jogador do topo e não ao de longe.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4a_pilar_pendurados", timeoutTicks = 600)
 	public void osPenduradosNaBaseDoPilarFicamComASilenciosa(GameTestHelper a) {
@@ -1041,13 +1044,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		}
 		caixa(a, 4, 18, 2, PEDRA, false);
 		ServerLevel level = a.getLevel();
-		BlockPos base = a.absolutePos(new BlockPos(4, 0, 4));
 		BlockPos topo = a.absolutePos(new BlockPos(4, 3, 4));
-		ItemFrame daBase = new ItemFrame(level, base.east(), Direction.EAST);
-		daBase.setItem(new ItemStack(Items.STICK));
-		level.addFreshEntity(daBase);
-		Painting quadro = new Painting(level, base.west(), Direction.WEST, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(PaintingVariants.KEBAB));
-		level.addFreshEntity(quadro);
+		// os pendurados de baixo: a moldura com o graveto na face leste dos blocos 0, 1 e 2; o quadro na face oeste dos blocos 0 e 1
+		List<HangingEntity> deBaixo = new ArrayList<>();
+		for (int y = 0; y <= 2; y++) {
+			BlockPos bloco = a.absolutePos(new BlockPos(4, y, 4));
+			ItemFrame moldura = new ItemFrame(level, bloco.east(), Direction.EAST);
+			moldura.setItem(new ItemStack(Items.STICK));
+			level.addFreshEntity(moldura);
+			deBaixo.add(moldura);
+			if (y <= 1) {
+				Painting quadro = new Painting(level, bloco.west(), Direction.WEST, BuiltInRegistries.PAINTING_VARIANT.getHolderOrThrow(
+						PaintingVariants.KEBAB));
+				level.addFreshEntity(quadro);
+				deBaixo.add(quadro);
+			}
+		}
 		ItemFrame doTopo = new ItemFrame(level, topo.north(), Direction.NORTH);
 		doTopo.setItem(new ItemStack(Items.FLINT));
 		level.addFreshEntity(doTopo);
@@ -1058,15 +1070,22 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		CriaturaDoVirus c = criatura(a, 4, 0, 9, sementeSilenciosa(0x4A1DL, 1.5), 3);
 		aoFim(a, 600, c, j, outro);
 		a.assertTrue(c.silenciosa(), "a criatura do teste não é a silenciosa");
-		a.assertTrue(daBase.survives() && quadro.survives() && doTopo.survives(), "um pendurado não se segura no pilar");
+		for (HangingEntity h : deBaixo) {
+			a.assertTrue(h.isAlive() && h.survives(), "um pendurado não se segura no pilar: " + h.getPos().toShortString());
+		}
+		a.assertTrue(doTopo.isAlive() && doTopo.survives(), "a moldura do topo não se segura no pilar");
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		AABB chao = new AABB(a.absolutePos(new BlockPos(-2, -2, -2))).minmax(new AABB(a.absolutePos(new BlockPos(10, 8, 10))));
 		a.succeedWhen(() -> {
 			a.assertTrue(e.roidos >= 1, "a base ainda não foi roída (a fase " + c.fase() + "; " + e.motivo() + ")");
 			a.assertTrue(level.getBlockState(topo).isAir(), "o topo do pilar não desceu");
-			a.assertTrue(!daBase.isRemoved() && daBase.survives(), "a moldura da base caiu (com a comum e no jogo, ela fica presa no bloco que desceu)");
-			a.assertTrue(!quadro.isRemoved() && quadro.survives(), "o quadro da base caiu (com a comum e no jogo, ele fica preso no bloco que desceu)");
+			int roida = e.roidosOnde.get(0).getY() - a.absolutePos(BlockPos.ZERO).getY();
+			for (HangingEntity h : deBaixo) {
+				int altura = h.getPos().getY() - a.absolutePos(BlockPos.ZERO).getY();
+				a.assertTrue(!h.isRemoved() && h.survives(), String.format(Locale.ROOT, "%s na altura %d caiu (ela roeu a altura %d; com a comum e no jogo,"
+						+ " ele fica preso no bloco que está lá)", h instanceof Painting ? "o quadro" : "a moldura", altura, roida));
+			}
 			a.assertTrue(doTopo.isRemoved(), "a moldura do topo não caiu sem o apoio");
 			int molduras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.ITEM_FRAME)).size();
 			int pederneiras = level.getEntitiesOfClass(ItemEntity.class, chao, i -> i.getItem().is(Items.FLINT)).size();
@@ -1076,12 +1095,13 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 					+ pederneiras + " pederneira(s), " + gravetos + " graveto(s), " + quadros + " quadro(s) (só a moldura do topo e o item dela)");
 			a.assertTrue(ouviuOSom(perto, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador do topo não ouviu a moldura do topo cair");
 			a.assertFalse(ouviuOSom(longe, SoundEvents.ITEM_FRAME_BREAK, topo.north()), "o jogador de longe ouviu a moldura do topo cair");
-			medida("os pendurados no pilar da silenciosa: os da base ficaram no bloco que desceu; a moldura do topo caiu, só de perto");
+			medida("os pendurados no pilar da silenciosa (ela roeu a altura " + roida + "): os de baixo ficaram; a moldura do topo caiu, só de perto");
 			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, chao)) {
 				item.discard();
 			}
-			daBase.discard();
-			quadro.discard();
+			for (HangingEntity h : deBaixo) {
+				h.discard();
+			}
 			tirar(a, c, j, outro);
 		});
 	}
