@@ -75,6 +75,19 @@ do terror."
 jogando aqui e percebi que, se você só colocar uma tocha, a criatura só foge, então não é tão interessante)." Junto, a Q50 (b): a cena no
 fogo volta.
 
+## As decisões de 22/11/2026, ~19:05 (depois do escopo)
+
+O escopo de cada item (o workflow `wf_a7047263-b7c`, só leitura) está em `estudos/alpha-jogavel/ajustes-22-11/escopo.md`. Numa pergunta,
+o dono decidiu:
+
+- **"Só os 5 defeitos primeiro":** as frentes B1 a B5 começam agora (os pedidos em `estudos/alpha-jogavel/ajustes-22-11/pedidos/`). O
+  nascer pela dificuldade, os assentamentos, o susto e as tochas vêm depois.
+- **Os 30% na ÁREA** (o raio cresce ~14%).
+- **O susto que mata vale desde a 1ª noite.**
+- **"Pode alisar":** o conserto dos flutuantes alisa também os pináculos e os arcos de ~8% do mapa.
+
+As outras escolhas menores seguem o padrão proposto no escopo, até o dono mudar.
+
 ## O som: aprovado
 
 "Falando da questão sonora, cara, está 10/10, nota máxima de verdade. A engenharia de som está muito bem feita, adiciona muito pro elemento
