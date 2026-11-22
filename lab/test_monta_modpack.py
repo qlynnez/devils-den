@@ -149,9 +149,9 @@ def test_o_zip_de_teste_leva_o_config_yosbr_inteiro_do_commit(commit, tmp_path):
     assert b"\r\n" not in b"".join(dentro.values())
 
 
-def export_falso(tmp_path, mexe=None, mais=()):
+def export_falso(tmp_path, mexe=None, mais=(), yosbr=None):
     """Um zip como o do Export do app: o manifest com os 5 de fora e o nosso projeto de mod (um ID de mentira), e o config/yosbr do
-    commit nos overrides. `mexe` muda o manifest; `mais` acrescenta (nome, bytes)."""
+    commit nos overrides. `mexe` muda o manifest; `mais` acrescenta (nome, bytes); `yosbr` muda o dicionário do config/yosbr."""
     manifest = {"minecraft": {"version": "1.20.1", "modLoaders": [{"id": "fabric-0.19.5", "primary": True}]},
                 "manifestType": "minecraftModpack", "manifestVersion": 1, "name": "Devils Den", "version": mm.PACK_VERSAO,
                 "author": "o dono", "overrides": "overrides",
@@ -164,7 +164,10 @@ def export_falso(tmp_path, mexe=None, mais=()):
     with zipfile.ZipFile(destino, "w") as z:
         z.writestr("manifest.json", json.dumps(manifest))
         z.writestr("modlist.html", "<ul></ul>")
-        for nome, dados in mm.padroes_do_yosbr():
+        padroes = dict(mm.padroes_do_yosbr())
+        if yosbr:
+            yosbr(padroes)
+        for nome, dados in sorted(padroes.items()):
             z.writestr(f"overrides/config/yosbr/{nome}", dados)
         for nome, dados in mais:
             z.writestr(nome, dados)
@@ -191,3 +194,65 @@ def test_o_export_com_desvio_e_recusado(tmp_path):
             mm.confere_export(caso, projeto_do_mod=999999)
     with pytest.raises(mm.Recusa):
         mm.confere_export(export_falso(tmp_path / "e"), projeto_do_mod=111111)
+
+
+# --- a 7ª onda (a revisão independente, 22/11/2026): a trava 4, o zip gerado na trava 2 e o config/yosbr no confere-export ------------
+
+def test_a_trava_4_recusa_o_som_sem_a_linha_de_credito(tmp_path):
+    def jar(nome, arquivos):
+        p = tmp_path / nome
+        with zipfile.ZipFile(p, "w") as z:
+            for n, d in arquivos.items():
+                z.writestr(n, d)
+        return p
+    pasta = "assets/devilsden_criaturas/sounds/"
+    graficos = jar("graficos.jar", {"fabric.mod.json": "{}"})
+    certo = jar("certo.jar", {pasta + "criatura/a01.ogg": b"ogg",
+                              pasta + "creditos.txt": "# o cabeçalho\ncriatura/a01.ogg | crédito: elevenlabs.io\n"})
+    assert "cobre os 1 .ogg (1 do ElevenLabs" in mm.confere_creditos({"criaturas": certo, "graficos": graficos})[0]
+    sem_linha = jar("sem-linha.jar", {pasta + "criatura/a01.ogg": b"ogg", pasta + "criatura/b01.ogg": b"ogg",
+                                      pasta + "creditos.txt": "criatura/a01.ogg | crédito: elevenlabs.io\n"})
+    with pytest.raises(mm.Recusa):
+        mm.confere_creditos({"criaturas": sem_linha, "graficos": graficos})
+
+
+def jar_do_graficos_do_commit(pasta, com_o_zip=True):
+    """O jar do gráficos como o build o monta, só do commit: os recursos (o ${version} expandido), um .class vazio por .java e, se
+    pedido, o zip do shader do commit onde o build o põe."""
+    pasta.mkdir(parents=True, exist_ok=True)
+    versao = mm.mod_version()
+    p = pasta / f"devilsden-graficos-{versao}.jar"
+    with zipfile.ZipFile(p, "w") as z:
+        for raiz in ("mods/graficos/src/main/resources", "mods/graficos/src/client/resources"):
+            for rel in mm.arquivos_do_commit(raiz):
+                dados = (mm.RAIZ / rel).read_bytes()
+                if rel.endswith("fabric.mod.json"):
+                    dados = dados.replace(b"${version}", versao.encode("utf-8"))
+                z.writestr(rel[len(raiz) + 1:], dados)
+        for raiz in ("mods/graficos/src/main/java", "mods/graficos/src/client/java"):
+            for rel in mm.arquivos_do_commit(raiz):
+                if rel.endswith(".java"):
+                    z.writestr(rel[len(raiz) + 1:-len(".java")] + ".class", b"")
+        if com_o_zip:
+            z.writestr("devilsden_graficos/DevilsDenShaders.zip", zip_do_shader_do_commit()[0])
+    return p, versao
+
+
+def test_a_trava_2_aceita_o_graficos_com_o_zip_gerado_e_recusa_sem_ele(tmp_path):
+    jar, versao = jar_do_graficos_do_commit(tmp_path / "com")
+    assert mm.confere_jar("graficos", jar, versao) == []
+    jar, versao = jar_do_graficos_do_commit(tmp_path / "sem", com_o_zip=False)
+    assert mm.confere_jar("graficos", jar, versao) == [
+        "falta no jar: devilsden_graficos/DevilsDenShaders.zip (o build o gera de pack/shaderpacks/DevilsDenShaders)"]
+
+
+def test_o_export_com_o_config_yosbr_mudado_ou_faltando_e_recusado(tmp_path):
+    def options_a_mais(d):
+        d["options.txt"] = d["options.txt"] + b"fov:1.0\n"
+
+    def sem_o_sound_physics(d):
+        del d["config/sound_physics_remastered/soundphysics.properties"]
+
+    for i, mexe in enumerate((options_a_mais, sem_o_sound_physics)):
+        with pytest.raises(mm.Recusa):
+            mm.confere_export(export_falso(tmp_path / str(i), yosbr=mexe), projeto_do_mod=999999)

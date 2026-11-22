@@ -27,7 +27,10 @@ cobre: a ficha do YOSBR ("Your Options Shall Be Respected") no pack da Alpha: o 
   teste e confere o zip exportado do app contra ela (o modo `confere-export`).
 - **Conflitos conhecidos:** nenhum com os outros mods do pack. ⚠ **O risco (a P1, sem medida ainda):** se o app da CurseForge criar o
   `options.txt` da instância antes da 1ª abertura, o YOSBR não copia o nosso (ele só copia o que falta). A prova é a instalação limpa
-  da P1: o áudio direcional ligado e a tela "Escolha a qualidade gráfica" na 1ª abertura. No jogo de teste do dev ele não entra (a
+  da P1: as linhas `Applying default options for <arquivo>` do YOSBR no `latest.log` (ele escreve uma por arquivo copiado; e
+  `Failed to apply default options.` se falhar) e o botão do áudio direcional já ON na tela da 1ª abertura, antes de qualquer
+  clique. A tela "Escolha a qualidade gráfica" em si prova a 1ª abertura da G3 (ela nasce da falta do
+  `config/devilsden/graficos.json`), não o YOSBR. No jogo de teste do dev ele não entra (a
   cópia se fez à mão, como ele faz).
 - **Por que está no pack:** os padrões da Alpha jogável (o pedido do dono de 19/11/2026, [[pedido-alpha-jogavel]]) chegam ao jogador
   na 1ª abertura sem apagar as escolhas dele nas versões seguintes.
