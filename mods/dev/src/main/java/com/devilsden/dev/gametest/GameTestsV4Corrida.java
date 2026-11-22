@@ -1,0 +1,229 @@
+package com.devilsden.dev.gametest;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
+
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * A CORRIDA DA ESCALADORA NA PAREDE (o pedido do integrador, 21/11/2026 ~19:2x; a V4, pacote 2, o abrigo). As quedas só no cliente (o
+ * {@code aBrechaNoComodoDePedregulho} e o {@code oBlocoQueASilenciosaRoiSoSeOuveDePerto}): a criatura nunca chegou a planejar a brecha. A
+ * suspeita, reproduzida aqui DE PROPÓSITO no mundo plano do trem, antes de qualquer conserto:
+ * <ul>
+ * <li>o {@code RoerOAbrigo.canUse} olha pela 1ª vez no 1º tique dela, DENTRO do {@code super.tick()} da entidade, antes do
+ * {@code caca().tique()} que percebe: o ponto (o último conhecido) ainda não existe, e a olhada gasta a vaga de 20 tiques (o
+ * {@code proximoPlano}) sem planejar;</li>
+ * <li>nas olhadas seguintes, a escaladora está na parede (fora do chão), e o {@code MetasDoAbrigo.alcanca} diz "no ar: na dúvida, alcança":
+ * nenhum plano enquanto ela estiver lá.</li>
+ * </ul>
+ * Os dois testes põem a escaladora da queda do cliente (a semente {@code 4a02}: a largura 0,99, a altura 1,43, escala) encostada na parede
+ * de fora, no ar, a 1 bloco do chão, quando a caçada começa: a 1ª olhada é sem o ponto e com ela na parede. O {@link #aEscaladoraNaParedeSemOPontoRoi}
+ * é o cômodo do teste da brecha (a parede de 4 de altura, sem beiral: ela pode passar por cima e planejar no telhado). O
+ * {@link #aEscaladoraPresaSobOBeiralRoi} é o abrigo fechado com BEIRAL (o telhado 1 bloco além das paredes, como em muita casa de jogador): ela
+ * sobe e fica presa debaixo dele, fora do chão em toda olhada. Os dois exigem que ela comece a roer (a 1ª rachadura); o do beiral, também
+ * sem a saída de emergência antes (presa na parede de um abrigo fechado, ela tem de roer a parede, não sumir e voltar). A falha mostra cada
+ * olhada do {@code canUse} (o {@code estado.motivo} do diagnóstico, com onde ela estava).
+ * <p>
+ * O CONSERTO (aprovado pelo integrador, 21/11/2026 ~19:4x; o mesmo ramo, depois do {@code 05196a90}, com estes testes sem mudança): a
+ * escaladora presa na parede (batendo em cima: o {@code MetasDoAbrigo.presaNaParede}) não conta como no ar, e o alcançar se julga pelo chão
+ * debaixo dela; a olhada sem alvo ou sem ponto não gasta a vaga dos 20 tiques; o pulo, a queda e a subida livre seguem como antes. A prova nas
+ * duas pontas: a rodada no cliente no {@code 05196a90} (o do beiral vermelho, as olhadas "no ar, escalando") e a do conserto (os dois verdes).
+ * <p>
+ * A classe nova (e não a {@code GameTestsV4Abrigo}) porque a família dev-gt-v4-abrigo está com a AA-V6; os ajudantes são os de lá (o mesmo
+ * pacote). Cada teste no seu lote (a regra do integrador: a criatura caça qualquer jogador perto dela). Roda no trem, depois do build, com a
+ * linha {@code --gametest GameTestsV4Corrida:GameTestsV4Abrigo} do expresso; no cliente de teste, pelo {@code /test runall gametestsv4corrida}.
+ */
+public class GameTestsV4Corrida implements FabricGameTest {
+	private static final BlockState PEDREGULHO = Blocks.COBBLESTONE.defaultBlockState();
+	/** A escaladora da queda do cliente (o {@code aBrechaNoComodoDePedregulho}, 21/11/2026 17:23): a largura 0,99, a altura 1,43. */
+	static final long ESCALADORA = 0x4A02L;
+	/** O tempo de cada teste (15 s): no trem, a escaladora do teste da brecha planeja em ~1 s. */
+	static final int TEMPO = 300;
+
+	/**
+	 * As OLHADAS do {@code RoerOAbrigo.canUse}: cada {@code estado.motivo} novo (o objeto, não o texto: cada saída escreve um) é uma olhada;
+	 * o motivo vazio é o plano. Guarda a 1ª e as 12 primeiras, com o tique e onde ela estava (no chão, na parede, no ar).
+	 */
+	static final class Olhadas {
+		private final GameTestHelper a;
+		private final CriaturaDoVirus c;
+		private final EstadoDoAbrigo e;
+		final long t0;
+		private final List<String> linhas = new ArrayList<>();
+		private String ultimo;
+		int quantas;
+		/** As olhadas com ela na parede (fora do chão, escalando). */
+		int naParede;
+		/** As olhadas na parede que saíram pelo "no ar" (a caçada alcança, na dúvida). */
+		int noArNaParede;
+		@Nullable
+		String primeira;
+		boolean planejou;
+
+		Olhadas(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
+			this.a = a;
+			this.c = c;
+			this.e = e;
+			this.t0 = a.getLevel().getGameTime();
+			this.ultimo = e.motivo();
+		}
+
+		/** Um tique do teste: a olhada nova, se houve. */
+		void ver() {
+			String m = this.e.motivo();
+			if (m == this.ultimo) {
+				return;
+			}
+			this.ultimo = m;
+			this.quantas++;
+			boolean parede = !this.c.onGround() && this.c.onClimbable();
+			if (parede) {
+				this.naParede++;
+			}
+			if (m.isEmpty()) {
+				this.planejou = true;
+			} else if (parede && m.contains("no ar")) {
+				this.noArNaParede++;
+			}
+			if (this.primeira == null) {
+				this.primeira = m;
+			}
+			if (this.linhas.size() < 12) {
+				this.linhas.add(String.format(Locale.ROOT, "t%d %s (%s, y %.2f)", this.a.getLevel().getGameTime() - this.t0,
+						m.isEmpty() ? "o PLANO" : m, this.c.onGround() ? "no chão" : parede ? "na parede" : "no ar",
+						this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY()));
+			}
+		}
+
+		@Override
+		public String toString() {
+			return String.format(Locale.ROOT, "%d olhadas (%d na parede, %d delas pelo \"no ar\"): %s%s", this.quantas, this.naParede,
+					this.noArNaParede, String.join("; ", this.linhas), this.quantas > this.linhas.size() ? "; ..." : "");
+		}
+	}
+
+	/**
+	 * A escaladora encostada na face de fora da parede (a face em {@code zFace}, ela ao sul dela, olhando para o norte), no ar a {@code y}
+	 * do chão, na noite N. O corpo fica a 0,02 bloco da face: no 1º passo da caçada ela bate na parede e sobe.
+	 */
+	static CriaturaDoVirus naParede(GameTestHelper a, double x, double y, double zFace, long semente, int noite) {
+		CriaturaDoVirus c = GameTestsV0.criatura(a, new BlockPos((int) Math.floor(x), 0, (int) Math.floor(zFace) + 1), semente);
+		BlockPos o = a.absolutePos(BlockPos.ZERO);
+		c.moveTo(o.getX() + x, o.getY() + y, o.getZ() + zFace + c.getBbWidth() / 2.0 + 0.02, 180.0F, 0.0F);
+		c.setYHeadRot(180.0F);
+		PonteDaEntidade.definirNoite(c, noite);
+		GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a criatura %x: a largura %.2f, a altura %.2f, escala %b (na parede)", semente,
+				c.getBbWidth(), c.getBbHeight(), c.genoma().escalador()));
+		return c;
+	}
+
+	/**
+	 * O abrigo fechado com BEIRAL em volta de (cx, 0, cz): o vão de (2 × meio - 1)² e 3 de altura, as paredes a {@code meio} do meio, e o
+	 * telhado (o y 3) 1 bloco além delas em volta toda.
+	 */
+	static void abrigoComBeiral(GameTestHelper a, int cx, int cz, int meio, BlockState parede, boolean posto) {
+		for (int dx = -meio - 1; dx <= meio + 1; dx++) {
+			for (int dz = -meio - 1; dz <= meio + 1; dz++) {
+				GameTestsV4Abrigo.por(a, cx + dx, 3, cz + dz, parede, posto);
+				boolean dentro = Math.abs(dx) <= meio && Math.abs(dz) <= meio;
+				boolean borda = Math.abs(dx) == meio || Math.abs(dz) == meio;
+				for (int dy = 0; dy <= 2; dy++) {
+					if (dentro && borda) {
+						GameTestsV4Abrigo.por(a, cx + dx, dy, cz + dz, parede, posto);
+					} else {
+						a.setBlock(new BlockPos(cx + dx, dy, cz + dz), Blocks.AIR);
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * A ESCALADORA NA PAREDE, SEM O PONTO, NO CÔMODO DO TESTE DA BRECHA: o cômodo de pedregulho posto (o mesmo do
+	 * {@code aBrechaNoComodoDePedregulho}), na N2, o jogador no meio; ela encostada na parede sul, no ar. A 1ª olhada do {@code canUse} é sem o
+	 * ponto e com ela na parede; ela tem de começar a roer (a 1ª rachadura, onde for: a parede ou o telhado) nos 15 s.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_parede", timeoutTicks = TEMPO)
+	public void aEscaladoraNaParedeSemOPontoRoi(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, PEDREGULHO, true);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = naParede(a, 4.5, 1.0, 7.0, ESCALADORA, 2);
+		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
+		if (!c.genoma().escalador()) {
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.fail(String.format(Locale.ROOT, "a semente %x não escala mais (o genoma mudou): escolha outra escaladora", ESCALADORA));
+		}
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		Olhadas o = new Olhadas(a, c, e);
+		a.onEachTick(o::ver);
+		a.succeedWhen(() -> {
+			a.assertTrue(!e.rachadasOnde.isEmpty(), "a escaladora na parede não começou a roer (nenhuma rachadura); " + o);
+			a.assertTrue(o.primeira != null && o.primeira.startsWith("sem ponto"),
+					"o cenário não aconteceu: a 1ª olhada não foi sem o ponto (" + o.primeira + "); " + o);
+			BlockPos onde = e.rachadasOnde.get(0);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a escaladora na parede, sem o ponto, no cômodo: a 1ª rachadura no tique %d, em %s; %s",
+					e.primeiraRachadura - o.t0, onde.toShortString(), o));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A ESCALADORA PRESA SOB O BEIRAL: o abrigo fechado de pedregulho posto com beiral (o vão de 5 × 5 e 3 de altura), na N2, o jogador no
+	 * meio; ela encostada na parede sul, no ar, debaixo do beiral. Ela sobe e fica presa (o beiral a segura fora do chão). Ela tem de começar a
+	 * roer (a 1ª rachadura) nos 15 s, SEM a saída de emergência antes: presa na parede de um abrigo fechado, ela rói a parede.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_beiral", timeoutTicks = TEMPO)
+	public void aEscaladoraPresaSobOBeiralRoi(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		abrigoComBeiral(a, 5, 5, 3, PEDREGULHO, true);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 5.5, 0, 5.5);
+		CriaturaDoVirus c = naParede(a, 5.5, 1.0, 9.0, ESCALADORA, 2);
+		GameTestsV4Abrigo.aoFim(a, TEMPO, c, j);
+		if (!c.genoma().escalador()) {
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.fail(String.format(Locale.ROOT, "a semente %x não escala mais (o genoma mudou): escolha outra escaladora", ESCALADORA));
+		}
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		Olhadas o = new Olhadas(a, c, e);
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			o.ver();
+			if (e.saidas > 0 && e.rachadasOnde.isEmpty()) {
+				// presa na parede, ela sumiu pela saída de emergência sem roer: falha já, com o que ela viu (e tira o que o teste pôs)
+				acabou[0] = true;
+				String m = String.format(Locale.ROOT, "presa na parede debaixo do beiral, ela não roeu: a saída de emergência a tirou de lá no tique %d; %s",
+						a.getLevel().getGameTime() - o.t0, o);
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(!e.rachadasOnde.isEmpty(), "presa na parede debaixo do beiral, ela não começou a roer (nenhuma rachadura); " + o);
+			a.assertTrue(o.naParede >= 1, "o cenário não aconteceu: nenhuma olhada com ela presa na parede; " + o);
+			BlockPos onde = e.rachadasOnde.get(0);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a escaladora presa sob o beiral: a 1ª rachadura no tique %d, em %s, saídas %d; %s",
+					e.primeiraRachadura - o.t0, onde.toShortString(), e.saidas, o));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+}
