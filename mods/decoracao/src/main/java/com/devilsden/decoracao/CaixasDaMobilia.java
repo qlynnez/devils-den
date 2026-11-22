@@ -60,6 +60,15 @@ public final class CaixasDaMobilia {
 			Mobilia.ESTEIRA_DE_ROLETES, Mobilia.ESTEIRA_ROLANTE_PLANA, Mobilia.MESA_DE_REFEITORIO, Mobilia.ORGANIZADOR_DE_FILA, Mobilia.GRADE_DE_CELA,
 			Mobilia.PORTA_DE_CELA, Mobilia.CORRIMAO_DE_PAREDE, Mobilia.FAIXA_GUIA_NO_PISO, Mobilia.TRILHO_DE_GANCHOS, Mobilia.BANDEIRINHAS,
 			Mobilia.PNEU_PINTADO, Mobilia.PRATELEIRA_PORTA_PALLET, Mobilia.GONDOLA, Mobilia.CEDULAS_ESPALHADAS);
+	/**
+	 * Os COMPOSTOS (proposta da B4): o par de dois móveis diferentes que o código põe um colado no outro de propósito, como uma peça só: a
+	 * grade da cela e a porta dela ("a porta aberta no meio" da grade, a 3ª leva: 0,77 px) e o pórtico detector ao lado do túnel do raio-x
+	 * ("o vão no sentido da esteira", a 2A: a esteira passa 0,4 px para a célula do pórtico; 1,77 px na variante 2). Pela regra pura, a porta
+	 * sairia da cela e o pórtico de 46% das revistas. E a coifa caída ao lado do fogão industrial (a 4D: o Comercio4D a põe sempre "ao lado"
+	 * dele, e o desenho dela passa 0,38 px de cada lado): pela regra pura, nenhuma coifa caída ficaria no jogo.
+	 */
+	static final Set<Set<Mobilia>> COMPOSTOS = Set.of(EnumSet.of(Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA),
+			EnumSet.of(Mobilia.ESTEIRA_DE_RAIO_X, Mobilia.PORTICO_DETECTOR), EnumSet.of(Mobilia.COIFA, Mobilia.FOGAO_INDUSTRIAL));
 	/** Os que ficam fora da regra inteira: a cortina de trilho de 3 blocos (o pano desce pela célula do chão, que fica livre de propósito). */
 	static final Set<Mobilia> FORA_DA_REGRA = EnumSet.of(Mobilia.CORTINA_DE_TRILHO);
 
@@ -296,7 +305,9 @@ public final class CaixasDaMobilia {
 		double[] d = {dx, dy, dz};
 		double menor = Double.MAX_VALUE;
 		for (int k = 0; k < 3; k++) {
-			menor = Math.min(menor, Math.min(a.max[k], b.max[k] + d[k]) - Math.max(a.min[k], b.min[k] + d[k]));
+			// a distância de empurrar para fora nos eixos do mundo (a mesma conta do eixo separador: a porta que atravessa o tampo fino entra
+			// a distância de tirá-la dele, não a espessura do tampo)
+			menor = Math.min(menor, Math.min(a.max[k] - (b.min[k] + d[k]), b.max[k] + d[k] - a.min[k]));
 		}
 		if (menor <= TOLERANCIA || a.alinhada && b.alinhada) {
 			return menor;
@@ -502,7 +513,8 @@ public final class CaixasDaMobilia {
 	 */
 	static boolean deProposito(Peca a, Peca b) {
 		return FORA_DA_REGRA.contains(a.mobilia) || FORA_DA_REGRA.contains(b.mobilia) || mesmoDuplo(a, b)
-				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia) || camada(a) || camada(b);
+				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia) || a.mobilia != b.mobilia && COMPOSTOS.contains(EnumSet.of(a.mobilia, b.mobilia))
+				|| camada(a) || camada(b);
 	}
 
 	/** Quanto as duas peças entram uma na outra (px), já com as exceções (o de propósito: 0). */

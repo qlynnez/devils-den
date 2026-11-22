@@ -60,7 +60,16 @@ class NadaDentroDeNadaTest {
 		final Map<String, Integer> fora = new TreeMap<>();
 		final Map<String, Integer> pecasAntes = new TreeMap<>();
 		final List<String> erros = new ArrayList<>();
+		/** O móvel e a variante de cada peça, na regra de antes e com a regra (um zero na medida é defeito). */
+		final java.util.Set<String> combosAntes = new java.util.TreeSet<>();
+		final java.util.Set<String> combosAgora = new java.util.TreeSet<>();
 	}
+
+	/**
+	 * Os que podem sumir da amostra com a regra (o único da amostra brigava de verdade, e o móvel x variante continua no mundo onde não
+	 * encosta no vizinho): o medidor de bagagem v5 (1 dos 6 medidores da amostra das frentes; o desenho passa 1,97 px de um lado).
+	 */
+	static final java.util.Set<String> PODEM_SUMIR = java.util.Set.of("medidor_de_bagagem v5");
 
 	/**
 	 * A PROVA DO LIMITE num prédio: com a regra, nenhuma briga; o que mudou da regra de antes é só a peça que brigava (o estado voltado a
@@ -74,6 +83,10 @@ class NadaDentroDeNadaTest {
 		for (Interiores.Movel m : antes.moveis()) {
 			pa.add(CaixasDaMobilia.Peca.de(m));
 			r.pecasAntes.merge(m.mobilia().id(), 1, Integer::sum);
+			r.combosAntes.add(m.mobilia().id() + " v" + m.variante());
+		}
+		for (Interiores.Movel m : agora.moveis()) {
+			r.combosAgora.add(m.mobilia().id() + " v" + m.variante());
 		}
 		java.util.Set<String> brigavam = new java.util.HashSet<>();
 		for (CaixasDaMobilia.Briga b : CaixasDaMobilia.brigas(pa)) {
@@ -83,6 +96,11 @@ class NadaDentroDeNadaTest {
 		}
 		List<CaixasDaMobilia.Briga> depois = CaixasDaMobilia.brigasDosMoveis(agora.moveis());
 		r.brigasDepois += depois.size();
+		// a regra do mundo inteira (o InterioresTest.conferir, com a asserção da B4: nada dentro de nada) no prédio com a regra; os tipos de
+		// fora da 4D (a plataforma a céu aberto, o esqueleto, o muro) têm a conferência deles no Frente4DTest
+		if (!java.util.Arrays.asList(Frente4DTest.OUTROS).contains(p.tipo()) || p.tipo() == Predio.Tipo.TERMINAL || p.tipo() == Predio.Tipo.PRESIDIO) {
+			InterioresTest.conferir(p, v, agora.moveis(), new java.util.HashMap<>());
+		}
 		for (CaixasDaMobilia.Briga b : depois) {
 			r.erros.add("briga com a regra em " + p.tipo() + ": " + agora.moveis().get(b.a()) + " x " + agora.moveis().get(b.b()) + " " + b.px() + " px");
 		}
@@ -139,6 +157,13 @@ class NadaDentroDeNadaTest {
 		Map<String, String> fracao = new TreeMap<>();
 		r.fora.forEach((m, n) -> fracao.put(m, n + "/" + r.pecasAntes.get(m)));
 		System.out.println("[NadaDentroDeNadaTest]   " + onde + ", saíram de quantos: " + fracao);
+		java.util.Set<String> zeros = new java.util.TreeSet<>(r.combosAntes);
+		zeros.removeAll(r.combosAgora);
+		System.out.println("[medida] NadaDentroDeNadaTest: " + onde + ", os móveis x variante que sumiram da amostra: " + zeros);
+		zeros.removeAll(PODEM_SUMIR);
+		if (!zeros.isEmpty()) {
+			r.erros.add("um zero na medida com a regra: " + zeros);
+		}
 		r.erros.stream().limit(30).forEach(e -> System.out.println("[NadaDentroDeNadaTest]   ERRO " + e));
 	}
 
@@ -198,7 +223,7 @@ class NadaDentroDeNadaTest {
 		assertTrue(r.brigasAntes > 0 && dasDigitais.isEmpty(), "a amostra sem nenhuma briga na regra de antes: a prova não prova nada");
 	}
 
-	/** A medida das brigas da amostra das digitais (os 20 tipos), na regra de antes: o censo por par de móveis. */
+	/** A medida das brigas da amostra das frentes, na regra de antes: o censo por par de móveis (os que mais saem). */
 	@Test
 	void oCensoNaRegraDeAntes() {
 		Map<String, int[]> censo = new TreeMap<>();
@@ -206,21 +231,28 @@ class NadaDentroDeNadaTest {
 		int predios = 0;
 		int pecas = 0;
 		int brigas = 0;
-		for (List<Predio> t : DigitaisDa2STest.amostra().values()) {
-			for (Predio p : t) {
+		java.util.Set<String> olhar = java.util.Set.of("portico_detector", "porta_de_cela", "quadro_de_investigacao", "relogio_de_parede", "extintor",
+				"armario_aereo", "abrigo_de_mangueira", "bandejas_da_revista", "esteira_de_raio_x");
+		List<Predio> l = new ArrayList<>(AutoauditoriaDecoracaoTest.amostra());
+		for (Predio p : l) {
+			{
 				Volume v = Arquiteto.projetar(p, List.of());
 				List<Interiores.Movel> moveis = RegraDaSobreposicao.naRegraDeAntes(() -> Interiores.mobiliado(p, v).moveis());
-				List<CaixasDaMobilia.Peca> l = new ArrayList<>();
+				List<CaixasDaMobilia.Peca> pl = new ArrayList<>();
 				for (Interiores.Movel m : moveis) {
-					l.add(CaixasDaMobilia.Peca.de(m));
+					pl.add(CaixasDaMobilia.Peca.de(m));
 				}
 				predios++;
-				pecas += l.size();
-				for (CaixasDaMobilia.Briga b : CaixasDaMobilia.brigas(l)) {
+				pecas += pl.size();
+				for (CaixasDaMobilia.Briga b : CaixasDaMobilia.brigas(pl)) {
 					brigas++;
-					CaixasDaMobilia.Peca a = l.get(b.a());
-					CaixasDaMobilia.Peca c = l.get(b.b());
-					String k = a.mobilia.id() + "[" + a.estado() + "] x " + c.mobilia.id() + "[" + c.estado() + "] (" + (c.x - a.x) + "," + (c.y - a.y) + ","
+					CaixasDaMobilia.Peca a = pl.get(b.a());
+					CaixasDaMobilia.Peca c = pl.get(b.b());
+					if (!olhar.contains(a.mobilia.id()) && !olhar.contains(c.mobilia.id())) {
+						continue;
+					}
+					String k = a.mobilia.id() + " v" + a.variante + " r" + a.rumo + " x " + c.mobilia.id() + " v" + c.variante + " r" + c.rumo + " | "
+							+ a.mobilia.id() + "[" + a.estado() + "] x " + c.mobilia.id() + "[" + c.estado() + "] (" + (c.x - a.x) + "," + (c.y - a.y) + ","
 							+ (c.z - a.z) + ") " + p.tipo();
 					censo.computeIfAbsent(k, q -> new int[1])[0]++;
 					maior.merge(k, b.px(), Math::max);

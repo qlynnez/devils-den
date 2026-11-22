@@ -49,6 +49,20 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  */
 class Frente4ATest {
 	/**
+	 * A regra de antes da B4 dos ajustes da Alpha (22/11/2026: o passe final, nada dentro de nada): as provas desta classe afirmam o mundo de
+	 * antes dela (as digitais, os limites, os mínimos); a prova da B4 é o NadaDentroDeNadaTest.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * As provas desta classe rodam na regra de antes da autoauditoria final da decoração parte 3 (13/11/2026: os tetos do hospital, do
 	 * interrogatório, da sala de curativo, do coreto e da área de serviço e a cadeira do chefe; a prova dela é o AutoauditoriaDecoracaoTest).
 	 */

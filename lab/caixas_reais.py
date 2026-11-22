@@ -20,8 +20,13 @@ reprova a tabela velha (o modelo novo sem rodar este script).
 
     python lab/caixas_reais.py              escreve a tabela
     python lab/caixas_reais.py --confere    só confere a tabela de hoje (sai com 1 se ela está velha)
+    python lab/caixas_reais.py --conta <pasta do mundo> [x0 z0 x1 z1]
+                                            a RECONTAGEM num save (só lê): os pares de blocos da decoração em que um entra no outro mais
+                                            de 0,05 px, com as exceções do CaixasDaMobilia (as metades do duplo, as fileiras que emendam, a
+                                            cortina de trilho, a camada do chão); a prova da B4 no mundo novo (deve dar 0)
 """
 import json
+import struct
 import math
 import os
 import sys
@@ -108,7 +113,8 @@ def entra(cx, celula):
     lo = [celula[k] * 16 for k in range(3)]
     hi = [celula[k] * 16 + 16 for k in range(3)]
     if cx[0] == "a":
-        return min(min(cx[2][k], hi[k]) - max(cx[1][k], lo[k]) for k in range(3)) > TOLERANCIA
+        # a distância de empurrar para fora (a do eixo separador): a caixa fina inteira dentro da célula entra nela
+        return min(min(cx[2][k] - lo[k], hi[k] - cx[1][k]) for k in range(3)) > TOLERANCIA
     _, c, eixos, meias = cx
     cc = [(lo[k] + hi[k]) / 2 for k in range(3)]
     cm = [8.0, 8.0, 8.0]
@@ -233,7 +239,250 @@ def texto(t):
     return "".join(partes)
 
 
+# ================================================================================================ a recontagem num save (só lê)
+
+# a mesma lista do CaixasDaMobilia.EMENDAM e do FORA_DA_REGRA (o par do MESMO móvel que emenda; a cortina de trilho fora da regra)
+EMENDAM = {"assento_de_embarque", "cadeira_em_longarina", "balcao_de_check_in", "esteira_de_bagagem", "console_de_radar", "balcao_refrigerado",
+           "espelho_falso", "quadro_de_investigacao", "esteira_de_roletes", "esteira_rolante_plana", "mesa_de_refeitorio", "organizador_de_fila",
+           "grade_de_cela", "porta_de_cela", "corrimao_de_parede", "faixa_guia_no_piso", "trilho_de_ganchos", "bandeirinhas", "pneu_pintado",
+           "prateleira_porta_pallet", "gondola", "cedulas_espalhadas"}
+FORA_DA_REGRA = {"cortina_de_trilho"}
+# os COMPOSTOS do CaixasDaMobilia (o par de dois móveis diferentes posto colado de propósito: a grade e a porta da cela; o pórtico ao lado do túnel)
+COMPOSTOS = [{"grade_de_cela", "porta_de_cela"}, {"esteira_de_raio_x", "portico_detector"}, {"coifa", "fogao_industrial"}]
+RUMO = {"north": 0, "east": 1, "south": 2, "west": 3}
+DX = [0, 1, 0, -1]
+DZ = [-1, 0, 1, 0]
+
+
+def _nbt(buf, i, t):
+    """Um valor NBT (o do lab/conta_loot_moveis.py, com o vetor de longs: os blocos de cada seção)."""
+    if t in (1, 2, 3, 4, 5, 6):
+        f = {1: ">b", 2: ">h", 3: ">i", 4: ">q", 5: ">f", 6: ">d"}[t]
+        return struct.unpack_from(f, buf, i)[0], i + struct.calcsize(f)
+    if t == 7:
+        n = struct.unpack_from(">i", buf, i)[0]
+        return None, i + 4 + n
+    if t == 8:
+        n = struct.unpack_from(">H", buf, i)[0]
+        return buf[i + 2:i + 2 + n].decode("utf-8", "replace"), i + 2 + n
+    if t == 9:
+        tt = buf[i]
+        n = struct.unpack_from(">i", buf, i + 1)[0]
+        i += 5
+        lista = []
+        for _ in range(n):
+            v, i = _nbt(buf, i, tt)
+            lista.append(v)
+        return lista, i
+    if t == 10:
+        d = {}
+        while True:
+            tt = buf[i]
+            i += 1
+            if tt == 0:
+                return d, i
+            n = struct.unpack_from(">H", buf, i)[0]
+            nome = buf[i + 2:i + 2 + n].decode("utf-8", "replace")
+            i += 2 + n
+            d[nome], i = _nbt(buf, i, tt)
+    if t == 11:
+        n = struct.unpack_from(">i", buf, i)[0]
+        return None, i + 4 + 4 * n
+    if t == 12:
+        n = struct.unpack_from(">i", buf, i)[0]
+        return list(struct.unpack_from(">%dq" % n, buf, i + 4)), i + 4 + 8 * n
+    raise ValueError("tipo NBT desconhecido: %d" % t)
+
+
+def _blocos_do_save(pasta, caixa):
+    """Os blocos da decoração do save: {(x, y, z): (o id, as propriedades)}."""
+    import zlib
+    achados = {}
+    region = os.path.join(pasta, "region")
+    for nome in sorted(os.listdir(region)):
+        if not nome.endswith(".mca"):
+            continue
+        dados = open(os.path.join(region, nome), "rb").read()
+        if len(dados) < 8192 or b"devilsden_decoracao" not in dados[8192:] and False:
+            continue
+        for k in range(1024):
+            off = struct.unpack_from(">I", dados, 4 * k)[0]
+            if off >> 8 == 0:
+                continue
+            p = (off >> 8) * 4096
+            n = struct.unpack_from(">I", dados, p)[0]
+            if dados[p + 4] != 2:
+                continue
+            bruto = zlib.decompress(dados[p + 5:p + 4 + n])
+            if b"devilsden_decoracao" not in bruto:
+                continue
+            raiz, _ = _nbt(bruto, 3 + struct.unpack_from(">H", bruto, 1)[0], 10)
+            cx, cz = raiz.get("xPos"), raiz.get("zPos")
+            if caixa and (cx * 16 + 15 < caixa[0] or cx * 16 > caixa[2] or cz * 16 + 15 < caixa[1] or cz * 16 > caixa[3]):
+                continue
+            for s in raiz.get("sections") or []:
+                bs = s.get("block_states")
+                if not bs:
+                    continue
+                pal = bs.get("palette") or []
+                ids = [q for q, e in enumerate(pal) if e.get("Name", "").startswith("devilsden_decoracao:")]
+                if not ids:
+                    continue
+                data = bs.get("data")
+                bits = max(4, (len(pal) - 1).bit_length())
+                por = 64 // bits
+                for idx in range(4096):
+                    if data:
+                        v = (data[idx // por] & 0xFFFFFFFFFFFFFFFF) >> (bits * (idx % por)) & ((1 << bits) - 1)
+                    else:
+                        v = 0
+                    if v not in ids:
+                        continue
+                    e = pal[v]
+                    x = cx * 16 + (idx & 15)
+                    z = cz * 16 + ((idx >> 4) & 15)
+                    y = s["Y"] * 16 + (idx >> 8)
+                    if caixa and not (caixa[0] <= x <= caixa[2] and caixa[1] <= z <= caixa[3]):
+                        continue
+                    achados[(x, y, z)] = (e["Name"].split(":")[1], dict(e.get("Properties") or {}))
+    return achados
+
+
+def _caixas_viradas(t, bloco, props):
+    """As caixas do bloco (a tabela) viradas pela facing, em px do bloco: [(a máscara, min, max, o centro, os eixos, as meias)]."""
+    dele = t["blocos"].get(bloco)
+    if dele is None:
+        return None
+    ch = "%s/%s/%s" % (props.get("estado", "inteiro"), props.get("variante", "0"), props.get("parte", "-"))
+    g = dele.get(ch)
+    if g is None:
+        return None
+    rumo = RUMO.get(props.get("facing", "north"), 0)
+    out = []
+    for e in t["geometrias"][g]:
+        m = e[0]
+        for _ in range(rumo):
+            n = 0
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        if m & (1 << ((dy + 1) * 9 + (dz + 1) * 3 + (dx + 1))):
+                            n |= 1 << ((dy + 1) * 9 + (dx + 1) * 3 + (-dz + 1))
+            m = n
+        if len(e) == 7:
+            a, b = list(e[1:4]), list(e[4:7])
+            for _ in range(rumo):
+                a = [16 - a[2], a[1], a[0]]
+                b = [16 - b[2], b[1], b[0]]
+            mn = [min(a[k], b[k]) for k in range(3)]
+            mx = [max(a[k], b[k]) for k in range(3)]
+            out.append((m, mn, mx, [(mn[k] + mx[k]) / 2 for k in range(3)], [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                        [(mx[k] - mn[k]) / 2 for k in range(3)], True))
+        else:
+            c = list(e[1:4])
+            eixos = [list(e[4:7]), list(e[7:10]), list(e[10:13])]
+            meias = list(e[13:16])
+            for _ in range(rumo):
+                c = [16 - c[2], c[1], c[0]]
+                eixos = [[-u[2], u[1], u[0]] for u in eixos]
+            rr = [sum(meias[i] * abs(eixos[i][k]) for i in range(3)) for k in range(3)]
+            out.append((m, [c[k] - rr[k] for k in range(3)], [c[k] + rr[k] for k in range(3)], c, eixos, meias, False))
+    return out
+
+
+def _penetra(a, b, d):
+    """A penetração (px) da caixa a na b deslocada de d (o eixo separador, como o CaixasDaMobilia.penetracao)."""
+    menor = min(min(a[2][k] - (b[1][k] + d[k]), b[2][k] + d[k] - a[1][k]) for k in range(3))
+    if menor <= TOLERANCIA or a[6] and b[6]:
+        return menor
+    cb = [b[3][k] + d[k] for k in range(3)]
+    eixos = list(a[4]) + list(b[4])
+    for u in a[4]:
+        for v in b[4]:
+            w = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+            n = math.sqrt(sum(q * q for q in w))
+            if n > 1e-9:
+                eixos.append([q / n for q in w])
+    for n in eixos:
+        pa = sum(a[3][k] * n[k] for k in range(3))
+        pb = sum(cb[k] * n[k] for k in range(3))
+        ra = sum(a[5][i] * abs(sum(a[4][i][k] * n[k] for k in range(3))) for i in range(3))
+        rb = sum(b[5][i] * abs(sum(b[4][i][k] * n[k] for k in range(3))) for i in range(3))
+        menor = min(menor, pa + ra - (pb - rb), pb + rb - (pa - ra))
+        if menor <= TOLERANCIA:
+            return menor
+    return menor
+
+
+def _camada(cxs):
+    return min(c[1][1] for c in cxs) >= -TOLERANCIA and max(c[2][1] for c in cxs) <= 1 + TOLERANCIA
+
+
+def _de_proposito(pa, a, pb, b):
+    (ba, qa, ca), (bb, qb, cb) = a, b
+    if ba in FORA_DA_REGRA or bb in FORA_DA_REGRA or ba == bb and ba in EMENDAM:
+        return True
+    if ba != bb and {ba, bb} in COMPOSTOS:
+        return True
+    if ba == bb and "parte" in qa and qa.get("parte") != qb.get("parte") and qa.get("facing") == qb.get("facing") and pa[1] == pb[1]:
+        cab, pes = (pa, pb) if qa["parte"] == "cabeceira" else (pb, pa)
+        r = RUMO[qa["facing"]]
+        if pes[0] == cab[0] + DX[r] and pes[2] == cab[2] + DZ[r]:
+            return True
+    # a camada do chão (a geometria rente ao piso, até 1 px): o papel debaixo da beira do móvel
+    return _camada(ca) or _camada(cb)
+
+
+def conta(pasta, caixa=None):
+    t = json.loads(open(SAIDA, encoding="utf-8").read())
+    blocos = _blocos_do_save(pasta, caixa)
+    pecas = {}
+    for pos, (b, props) in blocos.items():
+        cx = _caixas_viradas(t, b, props)
+        if cx:
+            pecas[pos] = (b, props, cx)
+    por_celula = {}
+    for pos, (b, props, cx) in pecas.items():
+        m = 0
+        for c in cx:
+            m |= c[0]
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if m & (1 << ((dy + 1) * 9 + (dz + 1) * 3 + (dx + 1))):
+                        por_celula.setdefault((pos[0] + dx, pos[1] + dy, pos[2] + dz), []).append(pos)
+    pares = {}
+    for cel, aqui in por_celula.items():
+        for s in range(len(aqui)):
+            for u in range(s + 1, len(aqui)):
+                pa, pb = sorted((aqui[s], aqui[u]))
+                if (pa, pb) in pares:
+                    continue
+                a, b = pecas[pa], pecas[pb]
+                if _de_proposito(pa, a, pb, b):
+                    pares[(pa, pb)] = 0
+                    continue
+                d = [16 * (pb[k] - pa[k]) for k in range(3)]
+                maior = 0
+                for ca in a[2]:
+                    for cb in b[2]:
+                        maior = max(maior, _penetra(ca, cb, d))
+                pares[(pa, pb)] = maior
+    brigas = sorted(((p, v) for p, v in pares.items() if v > TOLERANCIA), key=lambda q: -q[1])
+    print("a recontagem em %s%s: %d blocos da decoração, %d com a caixa da tabela, %d pares objeto dentro de objeto"
+          % (pasta, " na caixa %s" % (caixa,) if caixa else "", len(blocos), len(pecas), len(brigas)))
+    for (pa, pb), v in brigas:
+        a, b = pecas[pa], pecas[pb]
+        print("  %.2f px  %s %s %s  x  %s %s %s" % (v, a[0], json.dumps(a[1], sort_keys=True), list(pa), b[0], json.dumps(b[1], sort_keys=True), list(pb)))
+    return len(brigas)
+
+
 def main():
+    if "--conta" in sys.argv:
+        k = sys.argv.index("--conta")
+        caixa = [int(v) for v in sys.argv[k + 2:k + 6]] if len(sys.argv) >= k + 6 else None
+        conta(sys.argv[k + 1], caixa)
+        return
     t = tabela()
     novo = texto(t)
     n_caixas = sum(len(g) for g in t["geometrias"])

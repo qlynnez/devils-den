@@ -140,6 +140,9 @@ class BlocosDaDecoracaoTest {
 	@Test
 	void oQuePassaDoBlocoEstaNaLista() throws IOException {
 		java.util.Set<Mobilia> doPasseFinal = java.util.Set.of(Mobilia.CARRINHO_DE_COMPRAS);
+		// os de parede que descem para o bloco do piso pelo giro (o teste de antes não via): o quadro da investigação torto (as variantes 3 e
+		// 5, até 5,1 px) e o espelho falso caído (a 12, 3,5 px); o passe final da B4 tira o de parede que entra no móvel de baixo
+		java.util.Set<Mobilia> descemPeloGiro = java.util.Set.of(Mobilia.QUADRO_DE_INVESTIGACAO, Mobilia.ESPELHO_FALSO);
 		Map<String, Map<String, List<double[]>>> tabela = tabelaDosJson();
 		int vistoODoCarrinho = 0;
 		for (Mobilia m : Mobilia.values()) {
@@ -147,7 +150,8 @@ class BlocosDaDecoracaoTest {
 			double base = 99;
 			for (List<double[]> geo : tabela.get(m.id()).values()) {
 				for (double[] c : geo) {
-					double[] mm = minMax(c);
+					// a caixa sem a máscara (o último número)
+					double[] mm = minMax(java.util.Arrays.copyOf(c, c.length - 1));
 					topo = Math.max(topo, mm[4]);
 					base = Math.min(base, mm[1]);
 				}
@@ -160,7 +164,8 @@ class BlocosDaDecoracaoTest {
 				}
 			}
 			if (m.naParede()) {
-				assertTrue(base >= -0.05 && topo <= 16.05, m + ": o de parede sai do bloco dele (" + base + " a " + topo + ")");
+				assertTrue((base >= -0.05 || descemPeloGiro.contains(m) && base >= -5.2) && topo <= 16.05, m + ": o de parede sai do bloco dele (" + base + " a "
+						+ topo + ")");
 			}
 		}
 		assertTrue(vistoODoCarrinho == 1, "a conta com o giro não viu o carrinho de compras v5 (2,45 px acima)");
@@ -276,7 +281,7 @@ class BlocosDaDecoracaoTest {
 		double[] mm = minMax(c);
 		double menor = Double.MAX_VALUE;
 		for (int k = 0; k < 3; k++) {
-			menor = Math.min(menor, Math.min(mm[k + 3], hi[k]) - Math.max(mm[k], lo[k]));
+			menor = Math.min(menor, Math.min(mm[k + 3] - lo[k], hi[k] - mm[k]));
 		}
 		if (c.length == 6 || menor <= TOL) {
 			return menor > TOL;
