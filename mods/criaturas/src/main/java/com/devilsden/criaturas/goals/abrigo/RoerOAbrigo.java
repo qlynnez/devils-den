@@ -701,7 +701,7 @@ public class RoerOAbrigo extends Goal {
 	}
 
 	/**
-	 * Ela está ao lado da célula? Pela caixa do corpo (a largura do genoma vai de 0,63 a 1,26): a folga entre a caixa dela e a da célula até
+	 * Ela está ao lado da célula? Pela caixa do corpo (a largura vai de 0,63 a 0,89, o teto da caixa): a folga entre a caixa dela e a da célula até
 	 * 0,9 bloco em cada eixo da horizontal, e a célula da altura dos pés (ou logo embaixo deles) até um bloco acima da cabeça.
 	 */
 	boolean perto(BlockPos cel) {

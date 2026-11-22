@@ -119,8 +119,10 @@ public final class PlanoDaBrecha {
 
 	/**
 	 * As células do corpo dela no nó que ela pode abrir, de baixo para cima: o corpo ocupa {@code largura} × {@code largura} colunas a partir do
-	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}); a criatura larga (o genoma da V2: a largura até 1,26) abre a
-	 * brecha de 2 de largura.
+	 * nó, para +x e +z (o molde do {@code WalkNodeEvaluator.getBlockPathTypes}), com a {@code largura} contada pela caixa
+	 * ({@code Mth.floor(getBbWidth() + 1)}). A caixa fica sempre abaixo de 1 bloco (o teto {@code Genoma.LARGURA_MAXIMA}: 0,89 desde
+	 * 22/11/2026, 0,99 desde 20/11/2026), e TODA criatura abre a brecha de 1 coluna (a decisão do integrador, 22/11/2026 ~06:00: vale o código;
+	 * o "2 de largura da criatura larga" era texto de antes do teto, com a largura do genoma até 1,26).
 	 */
 	static List<BlockPos> celulas(ServerLevel level, Node n, int largura, int altura, Vec3 ponto) {
 		List<BlockPos> celulas = new ArrayList<>(largura * largura * altura);

@@ -1260,7 +1260,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				a.setBlock(new BlockPos(x, -1, z), Blocks.LAVA);
 			}
 		}
-		// a largura de 1 coluna: o corpo largo (2 × 2) passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
+		// a largura de 1 coluna (toda criatura, desde o teto da caixa; a semente segue a de antes, pelo larguraSemTeto): o corpo de 2 colunas
+		// passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
 		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A06L, 0.98, 0.0), 2);
 		aoFim(a, 60, c);
 		a.runAfterDelay(5, () -> {
