@@ -11,7 +11,8 @@ cobre: a 2ª metade do pacote 1 da autoauditoria da Alpha jogável (o corte do i
 
 - **O ramo:** `alpha-aa1b` (o worktree `C:\Users\pedro\.devilsden-build\wt-alpha-aa1b`, sem fotos e sem vídeo pelo sparse checkout), a partir
   da junção 23 (`e3860069`). Os merges, na ordem: o `27dd8db5` (a junção 23 com a V4-p2f e a V5-p1j, o conserto do A-10; o código final da
-  noite, 01:54) e o `4dd026d8` (a junção 24 com o conserto do A-11 da V5-p1, o `9bc04e81`; 04:42). Só arquivos novos: os roteiros
+  noite, 01:54) o `4dd026d8` (a junção 24 com o conserto do A-11 da V5-p1, o `9bc04e81`; 04:42) e o `5b3a84fb` (**o main final**, o 25º expresso todo
+  verde, com a 8ª onda da V4-p2 e da V5-p1; 10:05). O 26º que vem só leva o laço da porta da V4-p2, e não toca a encenação nem o ensino. Só arquivos novos: os roteiros
   `alpha-aa1b-*`, este relatório e as pranchas `aa-1b-*.jpg`.
 - **As pastas fora do Git:** a de medida, `C:\Users\pedro\.devilsden-build\wt-alpha-aa1b-build` (o lote `aa1b_lote*.sh`, as filas
   `aa1b_vez*.sh` e `aa1b_cadeia*.sh`, as contas `aa1b_analise.py`, as saídas em `resultados\<tipo>\`); a de jogo do dono,
@@ -37,7 +38,7 @@ cobre: a 2ª metade do pacote 1 da autoauditoria da Alpha jogável (o corte do i
 | o controle do A-11 (a N1 sem shader, a distância 12, no mesmo ponto e olhar) | `alpha-aa1b-n1-sem` | `medida_alpha_aa_10` (20261003) | a máquina sozinha | 04:14 a 04:29 |
 | a prova do conserto do A-11 (a N1 com o Baixo, o jogador virando uma vez em cada janela) | `alpha-aa1b-n1-k` | `medida_alpha_aa_11` (20261003) | a máquina sozinha | 04:55 a 05:09 |
 | R7, a prova do caminho da 2ª noite do dono (até o `entregar`) | `alpha-aa1b-dono2-prova` | `teste_aa1b_dono2` (20261122), a pasta do dono | a fila | 05:14 a 05:19 |
-| a prova dos vultos do A-11 (o jogador virando 10 s a cada ~37 s), no main final | `alpha-aa1b-n1-v` | `medida_alpha_aa_12` (20261003) | a máquina sozinha | (a medir) |
+| a prova dos vultos do A-11 (o jogador virando 10 s a cada ~37 s), no main final (`5b3a84fb`) | `alpha-aa1b-n1-v` | `medida_alpha_aa_12` (20261003) | a máquina sozinha | 10:35 a 10:48 |
 | R4, as pranchas (as 16 ações, de perto, as condições reais, a caça no escuro, o loot), o Baixo | `alpha-aa1b-pranchas` | `teste_aa1b_pranchas` (20261003) | a fila | 07:38 a 07:47 |
 | R3, o kit de escuta (o vento, o eco, a voz, os 5 materiais novos), com o WAV do jogo | `alpha-aa1b-kit` | `teste_aa1b_kit` (20261003) | a máquina sozinha + o `som_wav.sh` | 08:00 a 08:23 |
 | a luma da rua à meia-noite nos 5 degraus (o brilho 0,5 e o 1,0) | `alpha-aa1b-luma` | `teste_aa1b_luma` (20261003) | a fila | 08:25 a 08:32 |
@@ -169,9 +170,16 @@ mundo novo `medida_alpha_aa_11`, o Baixo, o mesmo ponto; o jogador virou para o 
 | o ensino | nasceu a 52,9 blocos; no máximo a 19,6; sem contato | 31,4 blocos; o contato em 6 s; 1 golpe (a vida 16,3) | **25,6 blocos; o contato em 4 s, a 12,2; até 0,75 bloco; 1 golpe (a vida 17)**; saiu pela saída de emergência 7 s depois do contato |
 | a noite | sobrevivida | sobrevivida | **sobrevivida** |
 
-### 4.3 A prova dos vultos (no main final)
+### 4.3 A prova dos vultos no main final (o `5b3a84fb`; a mesma N1 com o Baixo, o jogador virando 10 s a cada ~37 s)
 
-(a medir: o `alpha-aa1b-n1-v`, o jogador virando 10 s a cada ~37 s: toda janela de vulto de 30 s pega uma virada)
+- **A revelação ✓:** às 13.028, a 27,5 blocos, "à vista, contra o céu do crepúsculo, no chão mole; olha 2,5 s"; saiu andando para o escuro.
+- **O vulto ✓:** o plano tinha 1 (às 20.734); ele saiu às 21.183, 22 s depois, numa virada (o lugar guardado), a 27,5 blocos, "à vista,
+  contra o céu, no chão mole; olha 3,2 s", e se enterrou no chão mole à vista (5,7 s: o que a lista aceita). As 3 rodadas de antes, com o
+  olhar fixo, tinham dado 0.
+- **O ensino ✗ (o achado A-11d):** nasceu a 30,1 blocos (24 a 32 ✓) e chegou a 19,0 blocos em 6 s; 10 s depois de nascer, "[caca] perdeu
+  Player902 a 31,5 blocos: procura"; rondou a ~35 blocos até o teto de 60 s e se enterrou ("o fim do ensino: o tempo"): **sem contato, sem
+  golpe** (a vida mínima 20, a menor distância 18,5). Na prova das 04:55 (o `9bc04e81`) ela tinha feito contato em 4 s.
+- "Noite 1 sobrevivida — recorde: 1", 0 mortes ✓.
 
 ### 4.4 O ermo batendo, o abrigo na N5, o FPS das noites e nada no disco
 
@@ -294,6 +302,7 @@ KeyboardInput do jogo)". O lote fechou de fora só o java daquela pasta, sem esc
 |---|---|---|---|---|
 | A-11a | a V5-p1 (o diretor: a N1 encenada) — **consertado no `9bc04e81`** (a revelação provada; os vultos, a 4.3) | **A revelação e os vultos dependiam de onde o jogador olha:** o lugar era sorteado só no cone de ±45° do olhar e tinha de estar à vista; o jogador parado no ponto de nascer da semente 20261003, olhando a encosta ao sul, não teve revelação nem vulto, com e sem o shader | `resultados\noites2\aa1b_n123\noite.csv`, `resultados\n1-sem\aa1b_n123_sem\noite.csv` ("nenhum lugar serviu a tempo") | o sorteio nos 60° do "à vista", metade em toda a volta e o melhor lugar guardado até o jogador virar (feito); um GameTest com o jogador olhando uma parede (o `oVultoGuardadoDisparaQuandoEleVira`, da V5-p1) |
 | A-11b | a V5-p1 — **consertado no `9bc04e81`** | **O ensino que nasce longe não chega:** nascida a 52,9 blocos com 19 s de ensino, ela chegou a 19,6 blocos e se enterrou pelo tempo, sem contato | `resultados\noites2\aa1b_n1_parado\jogador_resumo.txt` (o `distancia_min` 19,56) | o ensino nasce a 24 a 32 blocos e o tempo conta do contato, o teto de 60 s (feito; provado: 25,6 blocos, o contato em 4 s) |
+| A-11d | a V5-p1 (o ensino encenado) e a V4 (a caça) — **no main final** | **O ensino perde o jogador parado e não chega:** no `5b3a84fb`, ela nasceu a 30,1 blocos, chegou a 19,0, "perdeu" o jogador a 31,5 blocos e caiu no PROCURA (no escuro ela só vê a 8 blocos e não ouve quem está parado); rondou a ~35 blocos até o teto de 60 s. Sem contato, sem golpe: o jogador novo que para na 1ª noite não ganha a caçada de ensino | `resultados\n1-v\aa1b_n123_v\noite.csv`, `aa1b_n1_v_parado\jogador.csv`, `saida_alpha-aa1b-n1-v.log` (o "[caca] perdeu") | o ensino sabe onde o jogador está até o contato (o saber da encenação), com o tempo contado do contato; um GameTest com o jogador parado no escuro a 30 blocos |
 | A-11c | a V5-p1 (observação, a julgar) | **O ensino dá 1 golpe, não 2 a 3:** com o jogador parado que não olha para ela, a vista se quebra cedo, e ela sai pela saída de emergência 7 a 9 s depois do contato (no controle e na prova) | o `sumiu` às 19.331 em `resultados\n1-k\aa1b_n123_k\noite.csv` | se o ensino deve dar sempre 2 a 3 golpes, a vista quebrada conta só depois do 2º golpe (a V5-p1 olha o caminho que encerrou o ensino) |
 | A-01, A-02, A-04 | a V4, a V5 e o dono (abertos desde a AA-1a) | o corredor do ermo e o parado ainda morrem; o tempo presa, o p95 2 s por minuto | a seção 4.1 | os da AA-1a (a Q51 e a decisão do integrador) |
 | O-1 | a G2 (o `entity.properties` da criatura, no anel 3) e a G1; o dono decide | **Com o shader, a pele da criatura fica mais escura que no Mínimo sob a mesma luz de bloco 15:** de perto (3 blocos), os pixels escuros dela com a luma mediana 18,4 no Mínimo, 12,1 no Baixo e 14,7 no Ultra (o chão aceso em volta, 106, 92 e 96): ~24% menos contraste contra o chão no Baixo, e o detalhe da pele (o que separa uma criatura da outra) quase some. A noite da cena é igual (a G1); a criatura, não. Pode ser bom para o terror, ou um degrau que esconde a variedade | `resultados\perto\aa1b_perto_minimo.png` e `_baixo.png` (o mesmo enquadramento) | a G2 mapear a criatura no `entity.properties` (o material e a emissão) e medir de novo de perto; ou o dono aceitar (a pergunta) |
@@ -310,4 +319,8 @@ KeyboardInput do jogo)". O lote fechou de fora só o java daquela pasta, sem esc
 
 ## 11. O custo
 
-(a medir: pela transcrição no fim)
+A transcrição desta AA-1b (o `custo_da_frente.py`, 22/11/2026 10:49): **~33,3 M eq** (310 chamadas; o cache novo 14,0 M, o lido 140,6 M,
+a saída 0,34 M), com o fecho do relatório ~34 M eq (o alvo 30, o teto 45; ~6,7 pontos da semanal). Nenhum subagente. ⚠ O que pesou foi
+a ESPERA: a noite teve 3 builds (o 23º, o 24º e o 25º) e as rodadas da V4-p2 e da V5-p1 na frente; com a espera acima dos 5 min do cache, cada
+volta da notificação regravou o contexto inteiro (~42% do custo é o cache novo). As esperas foram pelo shell (as filas `aa1b_vez*.sh` e as
+cadeias `aa1b_cadeia*.sh`) e pelas notificações, não por chamadas de consulta.
