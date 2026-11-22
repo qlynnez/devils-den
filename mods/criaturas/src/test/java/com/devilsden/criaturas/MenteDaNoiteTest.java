@@ -889,4 +889,20 @@ class MenteDaNoiteTest {
 		assertTrue(ContextoDaNoite.empurra(cacadora), "o golpe da caçadora comum deixou de empurrar");
 		assertTrue(ContextoDaNoite.empurra(null), "o golpe da criatura sem o diretor deixou de empurrar");
 	}
+
+	/**
+	 * O golpe na janela de invulnerabilidade dele não conta (a AA-1b, 22/11/2026): o bote logo depois do golpe caía nos 10 tiques de
+	 * invulnerabilidade do jogador, não feria e contava, e o ensino ia embora depois de 1 golpe de verdade.
+	 */
+	@Test
+	void oGolpeNaJanelaDeInvulnerabilidadeNaoConta() {
+		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		x.golpeMaximo = 3F;
+		x.golpesMaximos = 2;
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 20F, 1F, true) > 0F, "o 1º golpe não saiu");
+		ContextoDaNoite.golpe(x, 4F, 17F, 1F, false);
+		assertEquals(1, x.golpesDados, "o bote na janela de invulnerabilidade (não fere) contou como golpe");
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 17F, 1F, true) > 0F, "o 2º golpe de verdade não saiu");
+		assertEquals(2, x.golpesDados, "os 2 golpes de verdade");
+	}
 }

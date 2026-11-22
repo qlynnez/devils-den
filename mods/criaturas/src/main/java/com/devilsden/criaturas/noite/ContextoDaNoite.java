@@ -157,7 +157,10 @@ public final class ContextoDaNoite {
 		Contexto x = de(c);
 		float vida = alvo instanceof ServerPlayer j ? ModoDeMedida.vida(j) : alvo instanceof LivingEntity v ? v.getHealth() : Float.MAX_VALUE;
 		int antes = x == null ? 0 : x.golpesDados;
-		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F);
+		// o golpe na janela de invulnerabilidade dele (os 10 tiques depois do outro: o bote logo depois do golpe) não fere, e não conta (a
+		// AA-1b, 22/11/2026: contava, e o ensino ia embora depois de 1 golpe de verdade)
+		boolean conta = !(alvo instanceof LivingEntity v && v.invulnerableTime > 10);
+		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F, conta);
 		if (!empurra(x) && alvo instanceof LivingEntity v) {
 			// sem o empurrão de 0,4 do jogo (a 7ª onda: com a vida em 1,0 pela trava, ele o jogava da beira de uma queda, e a queda matava)
 			AttributeInstance r = v.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
@@ -179,6 +182,11 @@ public final class ContextoDaNoite {
 	 * {@code escala}: o que o jogo multiplica no golpe de quem não é jogador (1,5 no Difícil).
 	 */
 	public static float golpe(@Nullable Contexto x, float dano, float vidaDoAlvo, float escala) {
+		return golpe(x, dano, vidaDoAlvo, escala, true);
+	}
+
+	/** A conta pura; {@code conta} falso: o golpe que cai na janela de invulnerabilidade dele não fere e não conta. */
+	public static float golpe(@Nullable Contexto x, float dano, float vidaDoAlvo, float escala, boolean conta) {
 		if (x == null) {
 			return dano;
 		}
@@ -189,7 +197,7 @@ public final class ContextoDaNoite {
 		if (x.golpesDados >= x.golpesMaximos) {
 			return 0F;
 		}
-		x.golpesDados++;
+		x.golpesDados += conta ? 1 : 0;
 		return Math.min(d, Math.max(0F, (vidaDoAlvo - 1F) / escala));
 	}
 
