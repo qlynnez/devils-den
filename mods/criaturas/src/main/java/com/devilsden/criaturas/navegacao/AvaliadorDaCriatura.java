@@ -233,6 +233,12 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		}
 	}
 
+	/** O nó desta posição na última busca, para o GameTest (o tipo, o custo, fechado, o g), ou "nenhum": a sonda da 8ª onda. */
+	public String noNoTeste(int x, int y, int z) {
+		Node n = this.nodes.get(Node.createHash(x, y, z));
+		return n == null ? "nenhum" : String.format(java.util.Locale.ROOT, "%s, custo %.1f, fechado %b, g %.1f, andado %.1f, na fila %b", n.type, n.costMalus, n.closed, n.g, n.walkedDistance, n.inOpenSet());
+	}
+
 	/** O nó desta posição já existe e está fechado? */
 	private boolean fechado(int x, int y, int z) {
 		Node n = this.nodes.get(Node.createHash(x, y, z));

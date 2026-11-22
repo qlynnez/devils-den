@@ -16,6 +16,7 @@ import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LugaresDeSair;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
+import com.devilsden.criaturas.goals.abrigo.PlanoDaBrecha;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
 import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
@@ -315,15 +316,16 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	}
 
 	/**
-	 * Ela PEGOU o jogador de teste DO VÃO: o golpe que o pega (o {@code MetaDaInvestida.ALCANCE_DO_GOLPE}, 2,2 de centro a centro, com a linha
-	 * do golpe livre) com o meio dela já além da face de fora da parede (z < 7: no bloco da porta, do alçapão ou do vão). É o que a regra pede
-	 * (a Q17 e a V4E-01: a casa com a porta aberta não é zona segura; ela chega a ele): com ele no meio do cômodo, a 1,8 da soleira, ela o pega
-	 * da soleira e não precisa entrar (o 24º trem, 22/11/2026 07:16: "ela em 4, 0, 6 (z 6.33)", e o jogador pego logo depois de ela nascer; no
-	 * cliente, 05:41, ela entrou antes de pegá-lo). Com a folha a segurá-la (o defeito da 7ª onda), a caixa de 0,89 não entrava no bloco da
-	 * porta (a folha encostada deixa 0,8125): o meio dela ficava em z ≥ 7,445, a 2,9 dele, fora do golpe.
+	 * Ela ALCANÇOU o jogador de teste DO VÃO: o golpe dela o acertou (o {@code getLastHurtByMob}: os golpes atordoam, e o pego pode não vir em
+	 * 10 s) ou o pegou, com o alcance do golpe (o {@code MetaDaInvestida.ALCANCE_DO_GOLPE}, 2,2 de centro a centro, a linha do golpe livre) e o
+	 * meio dela já além da face de fora da parede (z < 7: no bloco da porta, do alçapão ou do vão). É o que a regra pede (a Q17 e a V4E-01: a
+	 * casa com a porta aberta não é zona segura; ela chega a ele): com ele no meio do cômodo, a 1,8 da soleira, ela o golpeia da soleira e não
+	 * precisa entrar (o 24º trem, 22/11/2026 07:16: "ela em 4, 0, 6 (z 6.33)", e o jogador pego; no cliente, 07:50: "z 6.37", 200 tiques na
+	 * soleira sem o pegar; às 05:41, ela entrou antes de golpeá-lo). Com a folha a segurá-la (o defeito da 7ª onda), a caixa de 0,89 não entrava
+	 * no bloco da porta (a folha encostada deixa 0,8125): o meio dela ficava em z ≥ 7,445, a 2,9 dele, fora do golpe.
 	 */
-	static boolean pegouDoVao(GameTestHelper a, CriaturaDoVirus c, ServerPlayer j) {
-		return j.isDeadOrDying() && j.getLastHurtByMob() == c && c.getZ() - a.absolutePos(BlockPos.ZERO).getZ() < 7.0;
+	static boolean alcancouDoVao(GameTestHelper a, CriaturaDoVirus c, ServerPlayer j) {
+		return (j.isDeadOrDying() || j.getLastHurtByMob() == c) && c.getZ() - a.absolutePos(BlockPos.ZERO).getZ() < 7.0;
 	}
 
 	/** O lugar dela, relativo ao teste. */
@@ -688,7 +690,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	 * o meio do bloco): o cômodo de pedra gerada (o vão de 3 × 3) com a porta de madeira POSTA na parede sul (ou, com {@code alcapao}, dois
 	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no MEIO do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
 	 * sul. A porta FORÇADA por ela (fechada: ela a abre de 6 a 10 s) ou DEIXADA aberta pelo jogador. Ela tem de estar DENTRO do cômodo (o meio
-	 * dela no vão de 3 × 3, o {@link #dentroDoComodo}) ou tê-lo PEGADO do vão ({@link #pegouDoVao}) em até {@link #DENTRO_EM} tiques
+	 * dela no vão de 3 × 3, o {@link #dentroDoComodo}) ou tê-lo PEGADO do vão ({@link #alcancouDoVao}) em até {@link #DENTRO_EM} tiques
 	 * depois de a porta abrir (a deixada: desde o começo). Com
 	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho). Ele no meio, a 3 do lado de fora de cada parede: com ele no
 	 * fundo, a 2 do lado de fora da parede de trás, o caminho por fora também "chegava", e a 0,81 deu a volta pelo norte em duas rodadas (22/11/2026
@@ -737,21 +739,23 @@ public class GameTestsV4Corrida implements FabricGameTest {
 				abriu[0] = t;
 			}
 			BlockPos r = onde(a, c);
-			if (dentro[0] < 0 && (dentroDoComodo(a, c) || pegouDoVao(a, c, j))) {
+			if (dentro[0] < 0 && (dentroDoComodo(a, c) || alcancouDoVao(a, c, j))) {
 				dentro[0] = t;
-				como[0] = dentroDoComodo(a, c) ? "dentro" : String.format(Locale.ROOT, "o pegou do vão (z %.2f)", c.getZ() - a.absolutePos(BlockPos.ZERO).getZ());
+				como[0] = dentroDoComodo(a, c) ? "dentro" : String.format(Locale.ROOT, "o alcançou do vão (z %.2f, ele com a vida %.1f%s)",
+						c.getZ() - a.absolutePos(BlockPos.ZERO).getZ(), j.getHealth(), j.isDeadOrDying() ? ", pego" : "");
 			}
 			if (abriu[0] >= 0 && dentro[0] < 0 && t - abriu[0] > DENTRO_EM) {
 				acabou[0] = true;
-				String m = String.format(Locale.ROOT, "%s, a largura %.2f (a semente %x): aberta há %d tiques e ela NÃO entrou nem o pegou; ela em %s (z %.2f, a face "
-						+ "de dentro em 6), a fase %s, saídas %d; %s", qual, c.getBbWidth(), semente, t - abriu[0], r.toShortString(),
-						c.getZ() - a.absolutePos(BlockPos.ZERO).getZ(), c.fase(), e.saidas, e.motivo());
+				String m = String.format(Locale.ROOT, "%s, a largura %.2f (a semente %x): aberta há %d tiques e ela NÃO entrou nem o alcançou; ela em %s (x %.3f, "
+						+ "z %.2f, a face de dentro em 6), a fase %s, saídas %d; ele com a vida %.1f, o último golpe de %s; %s", qual, c.getBbWidth(), semente,
+						t - abriu[0], r.toShortString(), c.getX() - a.absolutePos(BlockPos.ZERO).getX(), c.getZ() - a.absolutePos(BlockPos.ZERO).getZ(),
+						c.fase(), e.saidas, j.getHealth(), j.getLastHurtByMob() == null ? "ninguém" : j.getLastHurtByMob() == c ? "ela" : "outro", e.motivo());
 				GameTestsV4Abrigo.tirar(a, c, j);
 				a.fail(m);
 			}
 		});
 		a.succeedWhen(() -> {
-			a.assertTrue(dentro[0] >= 0, qual + " ainda não deixou ela entrar nem pegá-lo (aberta no tique " + abriu[0] + ")");
+			a.assertTrue(dentro[0] >= 0, qual + " ainda não deixou ela entrar nem alcançá-lo (aberta no tique " + abriu[0] + ")");
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a porta aberta: %s, a largura %.2f: %s %d tiques depois de abrir", qual, c.getBbWidth(),
 					como[0], dentro[0] - abriu[0]));
 			GameTestsV4Abrigo.tirar(a, c, j);
@@ -886,6 +890,51 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	}
 
 	/**
+	 * A PORTA POSTA É ACHADA DE CADA LADO DO PRÉDIO (a 8ª onda, o item 1): o prédio do item 3b sem fogueira, ele no fundo, N2; ela parada (sem
+	 * a IA) em cada lado de fora: diante da porta, no meio de cada lado, atrás dele e no canto de trás. De cada lugar, o plano da brecha
+	 * ({@code PlanoDaBrecha.planejar}, a busca de verdade) sai pela porta. A rodada de 22/11/2026 07:51: com ela atrás da parede do fundo, as
+	 * buscas acabavam sem passar pela porta (740 a 768 visitados, abaixo do teto), e ela cavava.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_de_cada_lado", timeoutTicks = 60)
+	public void aPortaPostaEAchadaDeCadaLado(GameTestHelper a) {
+		predioComAPortaPosta(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 2.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 60, c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[][] lugares = {{4, 14}, {11, 7}, {-3, 7}, {4, -1}, {11, -1}, {-3, -1}};
+		a.runAfterDelay(2, () -> {
+			BlockPos o = a.absolutePos(BlockPos.ZERO);
+			List<String> falhas = new ArrayList<>();
+			List<String> todos = new ArrayList<>();
+			for (int[] l : lugares) {
+				c.moveTo(o.getX() + l[0] + 0.5, o.getY(), o.getZ() + l[1] + 0.5, 0.0F, 0.0F);
+				PlanoDaBrecha.Plano plano = PlanoDaBrecha.planejar(c, j.position(), e);
+				String linha = String.format(Locale.ROOT, "(%d, %d): %s", l[0], l[1], plano == null ? "SEM PLANO, " + e.motivo()
+						: "o plano em " + plano.celulas().get(0).subtract(o).toShortString() + " (chega " + plano.chega() + ")");
+				if (plano == null) {
+					// a sonda: os nós da porta e de perto dela na busca que não saiu
+					int[][] nos = {{4, 0, 12}, {4, 0, 11}, {4, 1, 11}, {4, 0, 10}, {3, 0, 12}, {5, 0, 12}};
+					StringBuilder sb = new StringBuilder(" [os nós:");
+					for (int[] n : nos) {
+						sb.append(String.format(Locale.ROOT, " (%d, %d, %d) %s;", n[0], n[1], n[2],
+								e.avaliadorDaBrecha().noNoTeste(o.getX() + n[0], o.getY() + n[1], o.getZ() + n[2])));
+					}
+					linha += sb.append("]");
+					falhas.add(linha);
+				}
+				todos.add(linha);
+			}
+			String busca = e.avaliadorDaBrecha().medida().toString();
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.assertTrue(falhas.isEmpty(), "a porta posta não saiu no plano de " + falhas.size() + " lugares: " + String.join("; ", falhas) + "; a busca: " + busca);
+			GameTestsV4Abrigo.medida("a porta posta de cada lado: " + String.join("; ", todos) + "; a busca da brecha: " + busca);
+			a.succeed();
+		});
+	}
+
+	/**
 	 * A FOGUEIRA DENTRO, PERTO DELE, NÃO ARMA O CAVAR (a 8ª onda, o item 1): o prédio do item 3b, ele no fundo, a fogueira acesa dentro a
 	 * 3,5 dele (o raio 4 dela corta o vão de lado a lado), N2, ela de fora a mais do raio + 2. Com o calor, o caminho não chega a ele; com as
 	 * fogueiras apagadas, entra pela porta e chega: o sem plano é passageiro, e nenhuma cavada enquanto a fogueira queima (5 s). Antes, a
@@ -984,10 +1033,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			if (acabou[0]) {
 				return;
 			}
-			if (dentroDoComodo(a, c) || j.isDeadOrDying()) {
+			if (dentroDoComodo(a, c) || j.isDeadOrDying() || j.getLastHurtByMob() == c) {
 				acabou[0] = true;
-				String m = "na N1, ela ATRAVESSOU o alçapão de través aberto (a folha de pé no meio do vão) ou o pegou por ele (pego "
-						+ j.isDeadOrDying() + "): ela em " + onde(a, c).toShortString()
+				String m = "na N1, ela ATRAVESSOU o alçapão de través aberto (a folha de pé no meio do vão) ou o alcançou por ele (golpeado "
+						+ (j.getLastHurtByMob() == c) + ", pego " + j.isDeadOrDying() + "): ela em " + onde(a, c).toShortString()
 						+ ", batidas " + e.batidas + "; " + e.motivo();
 				GameTestsV4Abrigo.tirar(a, c, j);
 				a.fail(m);
@@ -1022,12 +1071,12 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		long[] dentro = {-1};
 		boolean[] acabou = new boolean[1];
 		a.onEachTick(() -> {
-			if (acabou[0] || dentro[0] >= 0 || !dentroDoComodo(a, c) && !pegouDoVao(a, c, j)) {
+			if (acabou[0] || dentro[0] >= 0 || !dentroDoComodo(a, c) && !alcancouDoVao(a, c, j)) {
 				return;
 			}
 			if (e.portas == 0) {
 				acabou[0] = true;
-				String m = "na N2, ela entrou (ou o pegou do vão) SEM forçar o alçapão de través: ela em " + onde(a, c).toShortString() + ", batidas "
+				String m = "na N2, ela entrou (ou o alcançou do vão) SEM forçar o alçapão de través: ela em " + onde(a, c).toShortString() + ", batidas "
 						+ e.batidas + "; "
 						+ e.motivo();
 				GameTestsV4Abrigo.tirar(a, c, j);
@@ -1037,7 +1086,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			dentro[0] = a.getTick();
 		});
 		a.succeedWhen(() -> {
-			a.assertTrue(dentro[0] >= 0, "ela ainda não entrou nem o pegou do vão (portas " + e.portas + ", batidas " + e.batidas + "); " + e.motivo());
+			a.assertTrue(dentro[0] >= 0, "ela ainda não entrou nem o alcançou do vão (portas " + e.portas + ", batidas " + e.batidas + "); " + e.motivo());
 			BlockState s = a.getLevel().getBlockState(baixo);
 			a.assertTrue(s.is(Blocks.OAK_TRAPDOOR) && !s.getValue(TrapDoorBlock.OPEN), "o alçapão de baixo não ficou fechado: " + s);
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o alçapão de través na N2: %d forçados, %d batidas, dentro no tique %d", e.portas,
@@ -1099,15 +1148,15 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		long[] dentro = {-1};
 		a.onEachTick(() -> {
-			if (dentro[0] < 0 && (dentroDoComodo(a, c) || pegouDoVao(a, c, j))) {
+			if (dentro[0] < 0 && (dentroDoComodo(a, c) || alcancouDoVao(a, c, j))) {
 				dentro[0] = a.getTick();
 			}
 		});
 		a.succeedWhen(() -> {
-			a.assertTrue(dentro[0] >= 0, String.format(Locale.ROOT, "%s (gerada, o vão de 0,625) não deixou ela entrar nem pegá-lo: a largura %.2f, ela em %s, a fase "
+			a.assertTrue(dentro[0] >= 0, String.format(Locale.ROOT, "%s (gerada, o vão de 0,625) não deixou ela entrar nem alcançá-lo: a largura %.2f, ela em %s, a fase "
 					+ "%s, saídas %d; %s", qual, c.getBbWidth(), onde(a, c).toShortString(), c.fase(), e.saidas, e.motivo()));
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "%s: a largura %.2f, %s no tique %d", qual, c.getBbWidth(),
-					dentroDoComodo(a, c) ? "dentro" : "o pegou do vão", dentro[0]));
+					dentroDoComodo(a, c) ? "dentro" : "o alcançou do vão", dentro[0]));
 			GameTestsV4Abrigo.tirar(a, c, j);
 		});
 	}
