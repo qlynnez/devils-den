@@ -1542,6 +1542,13 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   esconderijo).
 - **A caçada de ensino** da N1: nasce de 180 a 360 s depois das 13.000, o golpe com o teto de 2 a 3, e acaba (ela se enterra) quando o
   jogador quebra a vista (≥ 4 s sem a linha livre, a ≥ 12 blocos) ou pelo tempo (15 a 25 s depois de sair da terra).
+  ⚑ A AA-1a (22/11/2026, o A-10): "ela vem, bate de 2 a 3 e vai embora" (a 8.9) vale para os GOLPES, não só para o dano: de 2 a 3
+  golpes, pela semente da noite (o `PlanoDaNoite.ensinoGolpes`, numa sorte à parte; o ensino forçado fora da N1, 2), cada um com o
+  teto de dano de sempre; no último ela se enterra (a ordem de sempre do fim do ensino, sem ficar perto dele sem bater), e o golpe a
+  mais não sai. E a trava: o golpe do ensino nunca tira o último ponto de vida (a vida que vale do modo de medida, e o × 1,5 do Difícil
+  contado): quem chegou ferido não morre na 1ª noite. Tudo no `ContextoDaNoite.golpe`. Antes, o "2 a 3" era só o teto do dano: no
+  DEPOIS da AA-1a, o jogador de teste parado levou 8 golpes de 3 em 9 s e morreu (no ANTES, 6 golpes de 2 em ~7 s, com a vida subindo
+  entre eles, até o fim do tempo: o golpe da semente era 2, e ela levou 15 s para chegar, contra 9 s no DEPOIS).
 - **A graça:** ELA o pegou (⚑ 21/11/2026: a morte pela criatura, ou com uma caçadora na CAÇA atrás dele a < 16 blocos, a queda na fuga, o
   empurrão dela; o plano, a tabela da 2.1, "ela pegou o jogador", e a Q11 no padrão): todas as dele se enterram, e também a que o pegou e
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem
@@ -1550,6 +1557,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça: a V4 o pula ao escolher alvo novo (o
   `Caca.acharQuemVe`, desde o `1a9999e3`) e na volta de um atordoado ou de um enterrar (o `aoVoltar` e o `alvoParaAVolta`, desde
   21/11/2026; a seção 5.2).
+  ⚑ O limite (a AA-1a, o A-09, 22/11/2026): a regra "ela se enterra depois de pegar" mora no diretor e só vale para as criaturas
+  DELE (as que o `DiretorDaNoite` pôs e registrou na vaga). A criatura sem dono, a do `dd criatura abrigo comodo` (só o mod dev a
+  invoca: o diretor põe todas as do jogo), não se enterra depois de pegar: na N5 do abrigo da AA-1a ela matou o jogador de teste 64
+  vezes na mesma noite. Não é defeito de quem joga; quem a usa num teste mede sem a graça (ou usa a caçada do diretor).
 - **Quem sai do jogo de noite** (o `DISCONNECT`, 21/11/2026) leva as dele: se enterram (fora da janela, saem na hora), e as buscas e as
   encenações dele saem. A mente fica até a noite fechar: quem volta acha a vaga vazia, e a criatura volta pelo aviso de volta (a caçada
   não para). Antes, a caçadora seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo.

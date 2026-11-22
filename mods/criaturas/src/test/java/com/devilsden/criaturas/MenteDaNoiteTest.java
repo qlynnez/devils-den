@@ -12,6 +12,7 @@ import java.util.Locale;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.LugarDeNascer;
 import com.devilsden.criaturas.noite.MenteDaNoite;
@@ -767,6 +768,59 @@ class MenteDaNoiteTest {
 				assertTrue(ensinos == esperados && reavisos == 0, String.format(Locale.ROOT,
 						"%s: depois da volta, %d nasceres de ensino (esperado %d) e %d reavisos na principal; %s", caso, ensinos, esperados, reavisos,
 						plano.resumo()));
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- a AA-1a, o A-10 (22/11/2026)
+
+	/**
+	 * A caçada de ensino bate de 2 a 3 vezes e vai embora (o doc 21 8.9: "ela vem, bate de 2 a 3 e vai embora"; a AA-1a, o A-10): o plano dá
+	 * de 2 a 3 golpes pela semente da noite, o golpe a mais não sai, e nenhum golpe tira o último ponto de vida (a trava), nem no Difícil.
+	 * Antes, o "2 a 3" era só o teto do dano: o jogador parado levou 8 golpes em 9 s e morreu.
+	 */
+	@Test
+	void oEnsinoBateDe2A3EVaiEmbora() {
+		int dois = 0;
+		int tres = 0;
+		for (int k = 0; k < 40; k++) {
+			long semente = Genomas.mistura(8500L + k);
+			PlanoDaNoite plano = PlanoDaNoite.gerar(semente, 1, ParametrosDaNoite.NORMAL, false);
+			int golpes = plano.ensinoGolpes();
+			assertTrue(golpes >= ParametrosDaNoite.ENSINO_GOLPES_MIN && golpes <= ParametrosDaNoite.ENSINO_GOLPES_MAX, "os golpes do ensino: " + golpes);
+			assertEquals(golpes, PlanoDaNoite.gerar(semente, 1, ParametrosDaNoite.NORMAL, false).ensinoGolpes(), "a mesma semente, os mesmos golpes");
+			dois += golpes == 2 ? 1 : 0;
+			tres += golpes == 3 ? 1 : 0;
+			ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+			x.golpeMaximo = plano.ensinoGolpe;
+			x.golpesMaximos = golpes;
+			// o jogador parado e inteiro: ela tenta bater até o fim dos 15 a 25 s (~1 golpe a cada 1,3 s)
+			float vida = 20F;
+			int feridas = 0;
+			for (int i = 0; i < 12; i++) {
+				float d = ContextoDaNoite.golpe(x, 4F, vida, 1F);
+				assertTrue(d <= plano.ensinoGolpe, "o golpe passou do teto do dano: " + d);
+				if (d > 0F) {
+					feridas++;
+					vida -= d;
+				}
+			}
+			assertEquals(golpes, feridas, String.format(Locale.ROOT, "o ensino bateu %d vezes (o plano: %d golpes); %s", feridas, golpes,
+					plano.resumo()));
+		}
+		assertTrue(dois > 0 && tres > 0, "a semente sorteia 2 e 3: " + dois + " e " + tres);
+		// a trava: o jogador que chegou ferido não morre, nem no Difícil (o jogo multiplica o golpe por 1,5)
+		for (float escala : new float[] { 1F, 1.5F }) {
+			for (float inicio : new float[] { 1F, 2.5F, 5F, 7F }) {
+				ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+				x.golpeMaximo = 3F;
+				x.golpesMaximos = 3;
+				float vida = inicio;
+				for (int i = 0; i < 6; i++) {
+					vida -= ContextoDaNoite.golpe(x, 4F, vida, escala) * escala;
+				}
+				assertTrue(vida >= 1F - 1e-4F, String.format(Locale.ROOT, "o ensino tirou o último ponto: de %.1f a %.2f (× %.1f)", inicio, vida,
+						escala));
 			}
 		}
 	}

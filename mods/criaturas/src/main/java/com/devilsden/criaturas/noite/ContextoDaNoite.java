@@ -5,10 +5,15 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
 import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
  * reengajar até o diretor soltar;</li>
  * <li>{@link #encenada(CriaturaDoVirus)}: o vulto e a revelação, que o diretor move sozinho: as metas da V4 não a movem (o {@code canUse}
  * falso);</li>
- * <li>{@link #golpe(CriaturaDoVirus, float)}: o teto do golpe da caçada de ensino (2 a 3);</li>
+ * <li>{@link #golpe(CriaturaDoVirus, Entity, float)}: o golpe da caçada de ensino (o teto do dano, o de golpes e a trava da vida);</li>
  * <li>{@link #atordoado(CriaturaDoVirus)}: × 1,3 no tempo do atordoado no Fácil.</li>
  * </ul>
  * Mora na memória (a criatura nunca vai para o disco): o diretor tira quando ela sai do mundo, e tudo zera quando o servidor para.
@@ -58,6 +63,9 @@ public final class ContextoDaNoite {
 		public boolean contida;
 		/** O teto do golpe (0: sem teto). */
 		public float golpeMaximo;
+		/** Os golpes da caçada de ensino (0: sem teto) e os que ela já deu: no último ela se enterra (a AA-1a, o A-10). */
+		public int golpesMaximos;
+		public int golpesDados;
 
 		public Contexto(@Nullable UUID dono, @Nullable Vaga vaga, Papel papel, int noite, boolean pesada, int dificuldade) {
 			this.dono = dono;
@@ -132,10 +140,40 @@ public final class ContextoDaNoite {
 		return x == null ? null : x.papel;
 	}
 
-	/** O golpe com o teto do ensino (a caçada de ensino da N1: 2 a 3). */
-	public static float golpe(CriaturaDoVirus c, float dano) {
+	/**
+	 * O golpe da caçada de ensino da N1 ("ela vem, bate de 2 a 3 e vai embora": o doc 21 8.9; a AA-1a, o A-10, 22/11/2026): o teto do dano (2
+	 * a 3), o teto de golpes (2 a 3, pela semente da noite: no último ela se enterra, e o golpe a mais não sai) e a trava da vida (o golpe
+	 * nunca tira o último ponto, nem com a vida que vale do modo de medida, nem com o × 1,5 do Difícil). Fora do ensino, o dano de sempre.
+	 */
+	public static float golpe(CriaturaDoVirus c, Entity alvo, float dano) {
 		Contexto x = de(c);
-		return x != null && x.golpeMaximo > 0F ? Math.min(dano, x.golpeMaximo) : dano;
+		float vida = alvo instanceof ServerPlayer j ? ModoDeMedida.vida(j) : alvo instanceof LivingEntity v ? v.getHealth() : Float.MAX_VALUE;
+		int antes = x == null ? 0 : x.golpesDados;
+		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F);
+		if (x != null && x.golpesMaximos > 0 && antes < x.golpesMaximos && x.golpesDados >= x.golpesMaximos) {
+			// o último golpe: ela se enterra (a ordem de sempre do fim do ensino), sem ficar perto dele sem bater
+			c.ordenar(Ordem.ENTERRAR);
+		}
+		return d;
+	}
+
+	/**
+	 * A conta pura do golpe ({@link #golpe(CriaturaDoVirus, Entity, float)}): o dano que sai, com os tetos do ensino; conta o golpe dado.
+	 * {@code escala}: o que o jogo multiplica no golpe de quem não é jogador (1,5 no Difícil).
+	 */
+	public static float golpe(@Nullable Contexto x, float dano, float vidaDoAlvo, float escala) {
+		if (x == null) {
+			return dano;
+		}
+		float d = x.golpeMaximo > 0F ? Math.min(dano, x.golpeMaximo) : dano;
+		if (x.golpesMaximos <= 0) {
+			return d;
+		}
+		if (x.golpesDados >= x.golpesMaximos) {
+			return 0F;
+		}
+		x.golpesDados++;
+		return Math.min(d, Math.max(0F, (vidaDoAlvo - 1F) / escala));
 	}
 
 	/** Para os GameTests da V4: a criatura sem diretor ganha a noite N (a tabela das portas e do roer). */

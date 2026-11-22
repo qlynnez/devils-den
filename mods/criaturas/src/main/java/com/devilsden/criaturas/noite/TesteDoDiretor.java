@@ -129,6 +129,18 @@ public final class TesteDoDiretor {
 		return n;
 	}
 
+	/**
+	 * Para o GameTest do A-10 (a AA-1a): a criatura vira a da caçada de ensino, sem o diretor: o teto do dano e o de golpes (no último ela se
+	 * enterra). Devolve o contexto, para o teste ler os golpes dados.
+	 */
+	public static ContextoDaNoite.Contexto comoEnsino(CriaturaDoVirus c, float golpe, int golpes) {
+		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		x.golpeMaximo = golpe;
+		x.golpesMaximos = golpes;
+		ContextoDaNoite.por(c, x);
+		return x;
+	}
+
 	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
 	@Nullable
 	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {
