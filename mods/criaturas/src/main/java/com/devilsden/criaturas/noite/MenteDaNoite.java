@@ -751,6 +751,17 @@ public final class MenteDaNoite {
 		}
 	}
 
+	/**
+	 * Para o GameTest do poço (a 10ª onda): a vaga espera o nascer com o papel dado, como depois do pedido de nascer, com o prazo de 2 buscas
+	 * (o GameTest tem o doMobSpawning desligado: a mente não pede o nascer, e o GameTest pede as buscas).
+	 */
+	public void esperarONascer(Vaga v, Papel p, int r) {
+		int i = v.ordinal();
+		this.estado[i] = Estado.NASCENDO;
+		this.papel[i] = p;
+		this.ate[i] = r + 2 * NASCER_ESPERA;
+	}
+
 	/** O sorteio do plano para o Medo da vaga (o do aviso, ~80%). */
 	private boolean medoDoPlano(int i, Papel p) {
 		if (p == Papel.ENSINO) {

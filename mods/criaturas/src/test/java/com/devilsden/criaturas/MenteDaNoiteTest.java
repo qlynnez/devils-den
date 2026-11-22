@@ -963,15 +963,20 @@ class MenteDaNoiteTest {
 	}
 
 	/**
-	 * A revelação sai até as 12.900 (a rodada do A-11d, 22/11/2026: a sorteada às 13.066 tinha 6,7 s de busca e saiu em "nenhum lugar
-	 * serviu a tempo"): pelo menos 15 s (300 tiques) de busca antes das 13.200, em 2.000 planos da N1.
+	 * A revelação sai com pelo menos 15 s (300 tiques) de busca antes das 13.200, em 2.000 planos da N1 e nas 20 fases do passo do jogador
+	 * (o pedido sai no 1º passo com o relógio na hora dela ou depois: até 19 tiques; a 10ª onda: com a hora até as 12.900, o mínimo era
+	 * 14,05 s). A rodada do A-11d (22/11/2026): a sorteada às 13.066 tinha 6,7 s e saiu em "nenhum lugar serviu a tempo".
 	 */
 	@Test
 	void aRevelacaoSaiComPeloMenos15sDeBusca() {
 		for (int k = 0; k < 2000; k++) {
 			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(9100L + k), 1, ParametrosDaNoite.NORMAL, false);
-			assertTrue(plano.revelacao >= 12_650 && JanelaDaNoite.REVELACAO_FIM - plano.revelacao >= 300,
-					"a revelação às " + plano.revelacao + ", com " + (JanelaDaNoite.REVELACAO_FIM - plano.revelacao) + " tiques de busca; " + plano.resumo());
+			for (int fase = 0; fase < 20; fase++) {
+				int r = plano.revelacao + Math.floorMod(fase - plano.revelacao, 20);
+				assertTrue(plano.revelacao >= 12_650 && JanelaDaNoite.REVELACAO_FIM - r >= 300,
+						"a revelação às " + plano.revelacao + " sai às " + r + " (a fase " + fase + "), com " + (JanelaDaNoite.REVELACAO_FIM - r)
+								+ " tiques de busca; " + plano.resumo());
+			}
 		}
 	}
 }
