@@ -5,6 +5,8 @@ import java.util.function.Predicate;
 
 import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genoma;
+import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -83,8 +85,20 @@ public final class SelecaoPeloContexto {
 	 * calendário, ao filtro da silenciosa, que nunca afrouxa (a classe, "As duas noites").
 	 */
 	public static Escolha escolher(long base, Contexto ctx, Assinaturas.Memoria memoria) {
+		return escolher(base, ctx, memoria, false);
+	}
+
+	/**
+	 * A escolha; com {@code ensino} (a criatura da noite do ensino, o A-11d, 22/11/2026), nunca a que espreita nem a paciente: com ele
+	 * olhando para ela, a que espreita recua e a paciente fica a 10 a 14 blocos, e o ensino não bate (o doc 21 8.9: "ela vem, bate de 2 a
+	 * 3"). Isso nunca afrouxa: a folga do contexto se refaz de outra base, só com esse filtro e a noite do calendário (como a silenciosa).
+	 */
+	public static Escolha escolher(long base, Contexto ctx, Assinaturas.Memoria memoria, boolean ensino) {
 		int noite = Math.max(1, ctx.noite());
 		Predicate<Genoma> doLugar = filtro(ctx);
+		if (ensino) {
+			doLugar = doLugar == null ? SelecaoPeloContexto::bateVista : doLugar.and(SelecaoPeloContexto::bateVista);
+		}
 		Predicate<Genoma> daNoite = g -> Assinaturas.permitidaNaNoite(g, noite);
 		try {
 			Assinaturas.Escolha e = Assinaturas.escolher(base, Math.max(1, ctx.degrau()), memoria, doLugar == null ? daNoite : daNoite.and(doLugar));
@@ -94,6 +108,11 @@ public final class SelecaoPeloContexto {
 				e = Assinaturas.escolher(base, noite, memoria, doLugar);
 				refeita = "; refeita pela noite do calendário (a silenciosa)";
 			}
+			for (int i = 1; ensino && !bateVista(e.genoma()) && i <= 8; i++) {
+				// só pela folga do contexto (o lugar já afrouxou): de outra base, só com o jeito que bate, e a noite do calendário (a silenciosa)
+				e = Assinaturas.escolher(Genomas.mistura(base + i), noite, memoria, SelecaoPeloContexto::bateVista);
+				refeita = "; refeita para o ensino (nem a que espreita nem a paciente)";
+			}
 			return new Escolha(e.semente(), e.assinatura(), String.format(Locale.ROOT, "a escolha da V2 em %d candidatas, a folga %s%s; %s",
 					e.tentativas(), e.folga().name().toLowerCase(Locale.ROOT), refeita, ctx.descrever()));
 		} catch (IllegalStateException semNenhuma) {
@@ -101,5 +120,11 @@ public final class SelecaoPeloContexto {
 			return new Escolha(base, Assinaturas.de(com.devilsden.criaturas.genoma.Genomas.sortear(base)), "nenhuma candidata nova: a base; "
 					+ ctx.descrever());
 		}
+	}
+
+	/** A que bate com ele olhando: nem a que espreita nem a paciente (o jeito da V4 pelo gene da V2). */
+	public static boolean bateVista(Genoma g) {
+		JeitoDaCaca j = JeitoDaCaca.de(g);
+		return j != JeitoDaCaca.QUE_ESPREITA && j != JeitoDaCaca.PACIENTE;
 	}
 }

@@ -139,7 +139,7 @@ public final class TesteDoDiretor {
 	 */
 	public static String escolha(ServerLevel level, ServerPlayer jogador, Vaga vaga) {
 		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogador(jogador.getUUID());
-		return DiretorDaNoite.escolher(level, ej, jogador, vaga, JanelaDaNoite.noite(level.getDayTime())).porque();
+		return DiretorDaNoite.escolher(level, ej, jogador, vaga, JanelaDaNoite.noite(level.getDayTime()), false).porque();
 	}
 
 	/** O estado da vaga na mente do jogador ("LIVRE", "AVISO", "NASCENDO", "ATIVA"...), ou null sem a mente. */

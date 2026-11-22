@@ -810,7 +810,7 @@ public final class DiretorDaNoite {
 		MenteDaNoite mente = m.mentes.get(u);
 		String[] porque = { "a mesma criatura da noite" };
 		EstadoDaNoite.Registro reg = estado.registroDaVaga(u, vaga, dia, () -> {
-			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, vaga, dia);
+			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, vaga, dia, papel == Papel.CACADORA);
 			porque[0] = e.porque();
 			return e.semente();
 		});
@@ -856,7 +856,7 @@ public final class DiretorDaNoite {
 		MenteDaNoite mente = m.mentes.get(u);
 		String[] porque = { "a mesma criatura da noite" };
 		EstadoDaNoite.Registro reg = estado.registroDaVaga(u, Vaga.PRINCIPAL, dia, () -> {
-			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, Vaga.PRINCIPAL, dia);
+			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, Vaga.PRINCIPAL, dia, false);
 			porque[0] = e.porque();
 			return e.semente();
 		});
@@ -918,10 +918,15 @@ public final class DiretorDaNoite {
 	 * A semente escolhida pela V2 (a memória do jogador e o contexto do lugar), a partir da semente da noite e da vaga. O degrau da noite vai
 	 * ao peso do crescer; a noite do calendário (as noites abertas), ao filtro da silenciosa (a revisão independente, 21/11/2026).
 	 */
-	static SelecaoPeloContexto.Escolha escolher(ServerLevel level, EstadoDaNoite.Jogador ej, ServerPlayer j, Vaga vaga, long dia) {
+	static SelecaoPeloContexto.Escolha escolher(ServerLevel level, EstadoDaNoite.Jogador ej, ServerPlayer j, Vaga vaga, long dia,
+			boolean cacadora) {
 		long base = sementeNova(level, j.getUUID(), dia) ^ Genomas.mistura(SAL_VAGA + vaga.ordinal());
 		SelecaoPeloContexto.Contexto ctx = LugarDeNascer.contexto(level, j, ej.degrauDaNoite, ej.noiteDoCalendario());
-		return SelecaoPeloContexto.escolher(base, ctx, ej.memoria);
+		// a criatura da noite com o ensino (a N1: a revelação, os vultos e o ensino são a mesma, a da principal): nunca a que espreita nem a
+		// paciente (o A-11d); a caçadora posta na principal (o GameTest) fica como era
+		MenteDaNoite mente = mundo(level).mentes.get(j.getUUID());
+		boolean ensino = vaga == Vaga.PRINCIPAL && !cacadora && mente != null && mente.plano.ensino != null;
+		return SelecaoPeloContexto.escolher(base, ctx, ej.memoria, ensino);
 	}
 
 	/**
@@ -939,7 +944,7 @@ public final class DiretorDaNoite {
 		boolean[] nova = { false };
 		String[] porque = { "" };
 		EstadoDaNoite.Registro reg = estado.registroDaVaga(u, vaga, dia, () -> {
-			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, vaga, dia);
+			SelecaoPeloContexto.Escolha e = escolher(level, ej, j, vaga, dia, false);
 			nova[0] = true;
 			porque[0] = e.porque();
 			return e.semente();
