@@ -1,6 +1,7 @@
 package com.devilsden.dev.gametest;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -81,10 +82,10 @@ public class GameTestsV0 implements FabricGameTest {
 	 * {@code GameTestListener} no {@code GameTestInfo} do teste ({@code GameTestInfo.addListener}, público, {@code GameTestInfo.java:201}): o
 	 * {@code tick} do teste chama o {@code testPassed} ou o {@code testFailed} no tique em que ele termina ({@code :56-67}), seja no sucesso, na
 	 * falha de uma asserção, no tempo esgotado ({@code :91-99}) ou no método do teste lançando ({@code startTest}, {@code :106-118}, que cai no
-	 * {@code fail}). O {@code GameTestInfo} só se alcança pelo campo privado {@code testInfo} do {@code GameTestHelper} (a reflexão, só no GameTest
-	 * do dev, nunca no pack); se o campo sumir, a rede desliga com uma linha no log, e fica o comportamento de antes (o {@link #tirar} de cada
-	 * teste). O {@link #criatura} e o {@link #jogadorEmSobrevivencia} já ligam; quem cria a própria entidade (o jogador do escudo da V4, o
-	 * ouvinte do abrigo, o da V6) chama este.
+	 * {@code fail}). O {@code GameTestInfo} só se alcança pelo campo privado do {@code GameTestHelper} (a reflexão, só no GameTest do dev, nunca
+	 * no pack), achado pelo TIPO, o único campo {@code GameTestInfo} dele (o {@link #infoDo}); se não houver um só, a rede desliga com uma linha
+	 * no log, e fica o comportamento de antes (o {@link #tirar} de cada teste). O {@link #criatura} e o {@link #jogadorEmSobrevivencia} já
+	 * ligam; quem cria a própria entidade (o jogador do escudo da V4, o ouvinte do abrigo, o da V6) chama este.
 	 */
 	public static <E extends Entity> E soDoTeste(GameTestHelper ajudante, E entidade) {
 		GameTestInfo info = infoDo(ajudante);
@@ -114,7 +115,12 @@ public class GameTestsV0 implements FabricGameTest {
 		tirar(ajudante, entidade);
 	}
 
-	/** O {@code GameTestInfo} do teste, pelo campo privado {@code testInfo} do {@code GameTestHelper}; null se a rede está desligada. */
+	/**
+	 * O {@code GameTestInfo} do teste, pelo campo privado do {@code GameTestHelper} achado pelo TIPO (22/11/2026, a conferência da 7ª onda): o
+	 * nome {@code testInfo} só existe em Mojmap, no dev; no jar de produção (em intermediary: o servidor de fumaça da P1, a rodada B do M8) o
+	 * nome é outro, e a busca pelo nome deixava a rede SEMPRE desligada. O tipo vale nos dois: o único campo de instância {@code GameTestInfo}
+	 * do {@code GameTestHelper}. Nenhum ou mais de um: a rede desliga com o aviso, como antes. Null se a rede está desligada.
+	 */
 	@Nullable
 	static GameTestInfo infoDo(GameTestHelper ajudante) {
 		if (semRede) {
@@ -122,14 +128,24 @@ public class GameTestsV0 implements FabricGameTest {
 		}
 		try {
 			if (campoTestInfo == null) {
-				Field f = GameTestHelper.class.getDeclaredField("testInfo");
-				f.setAccessible(true);
-				campoTestInfo = f;
+				Field achado = null;
+				int quantos = 0;
+				for (Field f : GameTestHelper.class.getDeclaredFields()) {
+					if (f.getType() == GameTestInfo.class && !Modifier.isStatic(f.getModifiers())) {
+						achado = f;
+						quantos++;
+					}
+				}
+				if (quantos != 1) {
+					throw new NoSuchFieldException(quantos + " campos GameTestInfo no GameTestHelper (o esperado: um só)");
+				}
+				achado.setAccessible(true);
+				campoTestInfo = achado;
 			}
 			return (GameTestInfo) campoTestInfo.get(ajudante);
 		} catch (ReflectiveOperationException | RuntimeException e) {
 			semRede = true;
-			DevilsDenDev.LOGGER.warn("[aviso] a rede da higiene dos GameTests ficou desligada (o campo testInfo do GameTestHelper): {}", e.toString());
+			DevilsDenDev.LOGGER.warn("[aviso] a rede da higiene dos GameTests ficou desligada (o campo GameTestInfo do GameTestHelper): {}", e.toString());
 			return null;
 		}
 	}
@@ -445,10 +461,19 @@ public class GameTestsV0 implements FabricGameTest {
 		MinecraftServer servidor = ajudante.getLevel().getServer();
 		Difficulty antes = ajudante.getLevel().getDifficulty();
 		CriaturaDoVirus c = criatura(ajudante, new BlockPos(2, 1, 2), 51L);
-		// a rede do tempo esgotado: a criatura sai e a dificuldade VOLTA (sem isso, o teste que falha deixaria o servidor inteiro no Pacífico)
+		// a rede do tempo esgotado (aos 198 tiques): no mesmo tique, o GameTestInfo.tickInternal roda o runAtTickTime ANTES da sequência do
+		// succeedWhen; por isso a rede guarda primeiro se ela saiu do mundo sozinha, depois a tira e devolve a dificuldade (sem isso, o teste
+		// que falha deixaria o servidor inteiro no Pacífico) e, se ela não tinha saído, falha. Sem o "saiu", o tirar da rede fazia o
+		// c.isRemoved() do succeedWhen passar no mesmo tique, e a criatura que nunca sai do mundo dava verde aos 198 (a conferência da 7ª
+		// onda, 22/11/2026)
 		ajudante.runAfterDelay(198, () -> {
+			boolean saiu = c.isRemoved();
+			Fase fase = c.fase();
 			tirar(ajudante, c);
 			servidor.setDifficulty(antes, true);
+			if (!saiu) {
+				ajudante.fail("no Pacífico ela não saiu do mundo em 198 tiques: " + fase);
+			}
 		});
 		servidor.setDifficulty(Difficulty.PEACEFUL, true);
 		c.checkDespawn();
