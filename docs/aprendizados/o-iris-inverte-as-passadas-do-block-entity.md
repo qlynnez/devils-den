@@ -55,5 +55,5 @@ ferrugem. Os números e as fotos de antes e depois: [[../arquitetura/09-os-carro
 [[../arquitetura/09-os-carros]] ("O desenho") ·
 `mods/carros/src/main/java/com/devilsden/carros/OrdemDasPassadas.java` ·
 `mods/carros/src/test/java/com/devilsden/carros/OrdemDasPassadasTest.java` ·
-[[../arquitetura/24-os-graficos]] (a G0.16) ·
+[[../arquitetura/24-os-graficos]] (a G0.16) · a ficha [[../modpack/iris]] ·
 [[duas-faces-no-mesmo-plano-piscam]]
