@@ -194,6 +194,23 @@ public class AvaliadorDaCriatura extends WalkNodeEvaluator {
 		return CustosDoCaminho.custoDaLuz(this.servidor.getBrightness(LightLayer.BLOCK, new BlockPos(node.x, node.y, node.z)));
 	}
 
+	/**
+	 * O custo da luz do lugar como a busca o vê, com ou sem o calor (o gancho dos GameTests; a 8ª onda da revisão, 22/11/2026, o item 6). A
+	 * lista das fontes é a deste avaliador (o teste a refaz pelo {@link #fontes()}).
+	 */
+	public float custoDaLuzNoTeste(ServerLevel level, BlockPos pos, boolean semCalor) {
+		ServerLevel antes = this.servidor;
+		boolean semAntes = this.semCalor;
+		this.servidor = level;
+		this.semCalor = semCalor;
+		try {
+			return this.custoDaLuz(new Node(pos.getX(), pos.getY(), pos.getZ()));
+		} finally {
+			this.servidor = antes;
+			this.semCalor = semAntes;
+		}
+	}
+
 	/** O nó desta posição já existe e está fechado? */
 	private boolean fechado(int x, int y, int z) {
 		Node n = this.nodes.get(Node.createHash(x, y, z));

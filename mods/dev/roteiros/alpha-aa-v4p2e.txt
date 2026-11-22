@@ -5,8 +5,11 @@
 # aPortaNaN2Abre (o BATER em cada batida). Roda no commit só com os testes (vermelho) e no dos consertos (verde).
 # A classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
 # Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas dos testes).
-# O clearall com o raio de 64 (a 7ª onda, 22/11/2026): o de 600 varre ±600 em volta (os 3 eixos, ~550 milhões de blocos) e travou o
-# servidor ~145 s na rodada do a12e09d5 (03:54), e os testes sozinhos rodaram fora de compasso; os testes ficam a poucos blocos do jogador.
+# Sem o test clearall (a 8ª onda, 22/11/2026, o item 10): ele varre ±R em x e z numa altura só, a da superfície na coluna do jogador,
+# um getBlockState por coluna que carrega ou gera o chunk (o de 600 levou ~5.800 chunks e travou o servidor ~145 s na rodada do a12e09d5,
+# 03:54); aqui ele não acha bloco de estrutura nenhum (o chão da arena põe ar no (0, 0, 0) relativo, onde o bloco fica), e o único efeito
+# é parar o teste em curso sem os ouvintes (sem a rede da V0 e sem o aoFim: a criatura e o jogador de teste ficariam no mundo). Os testes
+# terminam sozinhos, com as esperas acima do tempo de cada um, e ficam a 400 blocos um do outro.
 # Os testes sozinhos nos lugares da 6ª onda (1400, 1800, 2200, 2600, com o jogador do cliente levado para trás dela no roer e na N1), onde
 # passaram nas rodadas de 22/11 00:55 a 01:34; nos de 1800 a 3000 (a rodada do eab3c0db, 04:11) o fogo e a brecha caíram, a criatura longe.
 distancia 8
@@ -20,10 +23,9 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# os 19 lotes da GameTestsV4Corrida (as portas forçadas com até 30 s cada, os outros com até 15 s)
+# os 30 lotes da GameTestsV4Corrida (as portas forçadas e o alçapão da N2 com até 30 a 35 s, os outros com até 15 a 25 s)
 comando test runall GameTestsV4Corrida
 esperar 9000
-comando test clearall 64
 sincronizar 200
 esperar 100
 # o aFogueiraApagaEElaChega (até 45 s)
@@ -32,7 +34,6 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.afogueiraapagaeelachega
 esperar 1100
-comando test clearall 64
 sincronizar 200
 esperar 100
 # o aBrechaNoComodoDePedregulho (até 50 s)
@@ -42,7 +43,6 @@ esperar 200
 comando test run gametestsv4abrigo.abrechanocomododepedregulho
 comando tp @s ~4 ~2 ~14.5 180 20
 esperar 1100
-comando test clearall 64
 sincronizar 200
 esperar 100
 # o aPortaNaN1SoApanha (até 20 s)
@@ -52,7 +52,6 @@ esperar 200
 comando test run gametestsv4abrigo.aportanan1soapanha
 comando tp @s ~4 ~2 ~14.5 180 20
 esperar 450
-comando test clearall 64
 sincronizar 200
 esperar 100
 # o aPortaNaN2Abre (até 30 s)
@@ -61,7 +60,6 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.aportanan2abre
 esperar 700
-comando test clearall 64
 sincronizar 200
 esperar 100
 sair

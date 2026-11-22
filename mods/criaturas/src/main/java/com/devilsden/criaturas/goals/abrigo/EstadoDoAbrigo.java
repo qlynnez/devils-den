@@ -69,6 +69,14 @@ public final class EstadoDoAbrigo {
 	/** As células em que ela começou a rachar, na ordem. */
 	public final List<BlockPos> rachadasOnde = new ArrayList<>();
 
+	/**
+	 * O gancho dos GameTests (a 8ª onda da revisão, 22/11/2026, o item 7): o "sem brecha" de outra causa num tique dado, como se uma olhada
+	 * sem plano o tivesse posto, para conferir que a olhada seguinte pelo calor o desfaz. Só os testes chamam.
+	 */
+	public void armarCavarNoTeste(long tique) {
+		this.semPlanoEm = tique;
+	}
+
 	/** Por que o último plano não achou brecha (o diagnóstico; vazio se achou). */
 	public String motivo() {
 		return this.motivo;

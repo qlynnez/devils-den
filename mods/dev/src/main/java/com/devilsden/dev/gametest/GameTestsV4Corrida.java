@@ -14,11 +14,15 @@ import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.goals.abrigo.EstadoDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
+import com.devilsden.criaturas.goals.abrigo.LugaresDeSair;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.PonteDaEntidade;
 import com.devilsden.criaturas.navegacao.AvaliadorDaCriatura;
 import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.navegacao.FontesDeCalor;
 import com.devilsden.criaturas.navegacao.NavegacaoDaCriatura;
+import com.devilsden.criaturas.percepcao.Percepcao;
+import com.devilsden.ruinas.BlocosDa4R;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
@@ -27,14 +31,17 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * AS CORRIDAS E AS PORTAS DO ABRIGO (a V4, pacote 2; os pedidos do integrador de 21 e 22/11/2026). Cada teste num lote próprio (a criatura
@@ -484,24 +491,34 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	}
 
 	/**
-	 * A PORTA GUARDADA PELO FOGO NÃO ARMA O CAVAR (a 7ª onda, o item 3b): o prédio de pedra GERADA (o vão de 9 × 9) com a porta de madeira
-	 * POSTA na parede sul, a única brecha; uma fogueira acesa 4 blocos fora da porta (o raio 4 dela fecha a porta e o lugar de forçá-la), a
-	 * mais do raio + 2 dele (3 blocos para dentro da porta) e dela (de lado, a ≤ 10 dele e no cubo de 12 dela). O plano sai nulo PELO CALOR
-	 * (com as fogueiras apagadas, a porta é a brecha): nenhuma cavada enquanto a fogueira queima (5 s). Ele perto da porta: o caminho da
-	 * brecha que não chega serve pelo nó mais perto dele, e a porta posta não leva para dentro na busca (o jogo só aceita o vizinho da porta
-	 * que ela alcança em linha reta do lugar dela); com ele no fundo do prédio, a 2 da parede de trás, o nó mais perto era o de fora, atrás
-	 * da parede, e o plano não saía nem sem a fogueira (a rodada do f16388b0, 04:44: "sem as fogueiras também", 712 nós, o fim no norte).
+	 * A PORTA GUARDADA PELO FOGO NÃO ARMA O CAVAR (a 7ª onda, o item 3b; a 8ª, o item 1): o prédio de pedra GERADA (o vão de 9 × 9) com a
+	 * porta de madeira POSTA na parede sul, a única brecha ({@link #predioComAPortaPosta}); uma fogueira acesa 4 blocos fora da porta (o raio 4
+	 * dela fecha a porta e o lugar de forçá-la), a mais do raio + 2 dele e dela (de lado, a ≤ 10 dele e no cubo de 12 dela). Ele no FUNDO do
+	 * prédio, a 2 da parede de trás (o abrigo mais comum: ele longe da porta). O plano sai nulo PELO CALOR (com as fogueiras apagadas, o
+	 * caminho entra pela porta e chega a ele): nenhuma cavada enquanto a fogueira queima (5 s). Até a 8ª onda, a porta posta era BECO na busca
+	 * (o nó dela expandido com o tipo DOOR_WOOD_CLOSED do jogo, de colisão parcial: a varredura da caixa dela, do lugar dela, batia na folha),
+	 * e com ele longe da porta o plano não saía nem sem a fogueira (a rodada do f16388b0, 04:44: "sem as fogueiras também", 712 nós).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_fogo", timeoutTicks = 200)
 	public void aPortaGuardadaPeloFogoNaoArmaOCavar(GameTestHelper a) {
+		predioComAPortaPosta(a);
+		BlockPos f = fogueira(a, 4, 0, 15);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 2.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+		semCavarEnquantoQueima(a, c, j, f, "a porta guardada pelo fogo, ele no fundo");
+	}
+
+	/** O prédio de pedra GERADA do item 3b (o vão de 9 × 9, 2 de altura) com a porta de madeira POSTA na parede sul, a única brecha. */
+	static void predioComAPortaPosta(GameTestHelper a) {
 		GameTestsV4Abrigo.arena(a);
 		GameTestsV4Abrigo.caixa(a, 4, 6, 5, PEDRA, false);
 		BlockState baixo = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
 		GameTestsV4Abrigo.por(a, 4, 0, 11, baixo, true);
 		GameTestsV4Abrigo.por(a, 4, 1, 11, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), true);
-		BlockPos f = fogueira(a, 4, 0, 15);
-		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 8.5);
-		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+	}
+
+	/** A N2 com a fogueira {@code f} acesa: em 5 s, nenhuma cavada e ao menos uma olhada sem plano (o cenário), com a fogueira ainda acesa. */
+	static void semCavarEnquantoQueima(GameTestHelper a, CriaturaDoVirus c, ServerPlayer j, BlockPos f, String nome) {
 		GameTestsV4Abrigo.aoFim(a, 200, c, j);
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
@@ -517,8 +534,8 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			}
 			if (e.cavadas > 0) {
 				acabou[0] = true;
-				String m = String.format(Locale.ROOT, "a porta posta, a única brecha, estava só fechada pelo calor, e ela CAVOU para dentro do prédio no "
-						+ "tique %d (o sem plano pelo calor armou o cavar); %s", a.getLevel().getGameTime() - o.t0, o);
+				String m = String.format(Locale.ROOT, "%s: a porta posta, a única brecha, estava só fechada pelo calor, e ela CAVOU para dentro do "
+						+ "prédio no tique %d (o sem plano pelo calor armou o cavar); %s", nome, a.getLevel().getGameTime() - o.t0, o);
 				GameTestsV4Abrigo.tirar(a, c, j);
 				a.fail(m);
 			}
@@ -530,7 +547,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			acabou[0] = true;
 			a.assertTrue(CampfireBlock.isLitCampfire(a.getLevel().getBlockState(f)), "a fogueira apagou");
 			a.assertTrue(semPlano[0] >= 1, "o cenário não aconteceu: nenhuma olhada sem plano; " + o);
-			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a porta guardada pelo fogo: em 5 s, %d olhadas sem plano e nenhuma cavada; %s", semPlano[0], o));
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "%s: em 5 s, %d olhadas sem plano e nenhuma cavada; %s", nome, semPlano[0], o));
 			GameTestsV4Abrigo.tirar(a, c, j);
 			a.succeed();
 		});
@@ -572,12 +589,14 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		Olhadas o = new Olhadas(a, c, e);
 		boolean[] acabou = new boolean[1];
+		boolean[] conferiu = new boolean[1];
 		a.onEachTick(() -> {
 			if (acabou[0]) {
 				return;
 			}
 			o.ver();
 			if (e.cavadas > 0 && !PonteDaEntidade.enterrando(c) && c.fase() != Fase.EMERGINDO) {
+				conferiu[0] = true;
 				BlockPos p = c.blockPosition();
 				if (CustosDoCaminho.dentroDoRaio(p.getX(), p.getY(), p.getZ(), f.getX(), f.getY(), f.getZ(), 6)) {
 					acabou[0] = true;
@@ -594,6 +613,9 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			acabou[0] = true;
 			a.assertTrue(CampfireBlock.isLitCampfire(a.getLevel().getBlockState(f)), "a fogueira apagou");
 			a.assertTrue(o.quantas >= 2, "o cenário não aconteceu: menos de 2 olhadas do roer; " + o);
+			// a guarda do cenário (a 8ª onda, o item 9): sem a cavada, o teste não exercitava a regra (a saída nunca no raio)
+			a.assertTrue(e.cavadas >= 1, "o cenário não aconteceu: ela não cavou (cavadas 0, saídas " + e.saidas + "); " + o);
+			a.assertTrue(conferiu[0], "o cenário não aconteceu: ela cavou e não saiu da terra até o tique 240; " + o);
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a fogueira além do jogador (o raio 6): cavadas %d, ela em %s, nunca no raio; %s", e.cavadas,
 					onde(a, c).toShortString(), o));
 			GameTestsV4Abrigo.tirar(a, c, j);
@@ -761,6 +783,367 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o roer na terra: o 1º bloco em %d tiques, %d ROER nele (a 1ª rachadura no %d)", t,
 					estalos[0], e.primeiraRachadura));
 			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	// ---------------------------------------------------------------- a 8ª onda da revisão (22/11/2026)
+
+	/**
+	 * A PORTA POSTA LONGE DELE DÁ O PLANO (a 8ª onda, o item 1, a alta): o prédio do item 3b sem fogueira, ele no fundo (a 2 da parede de
+	 * trás, a 8,5 da porta), N2. O caminho da brecha entra pela porta (o nó dela não é beco: os vizinhos de dentro contam) e chega a ele: ela
+	 * força a porta (6 a 10 s), e nenhuma cavada. Antes, a porta era beco (o tipo DOOR_WOOD_CLOSED do nó, de colisão parcial: a varredura da
+	 * caixa dela, do lugar dela, batia na folha), o plano saía nulo, e ela cavava para dentro do prédio, ao lado dele.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_longe", timeoutTicks = 500)
+	public void aPortaPostaLongeDeleDaOPlano(GameTestHelper a) {
+		predioComAPortaPosta(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 2.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+		GameTestsV4Abrigo.aoFim(a, 500, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		Olhadas o = new Olhadas(a, c, e);
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			o.ver();
+			if (e.cavadas > 0) {
+				acabou[0] = true;
+				String m = String.format(Locale.ROOT, "a porta posta, longe dele, era a brecha, e ela CAVOU para dentro do prédio no tique %d; %s",
+						a.getLevel().getGameTime() - o.t0, o);
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(e.portas >= 1, "a porta ainda não abriu (portas " + e.portas + ", batidas " + e.batidas + ", cavadas " + e.cavadas + "); " + o);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a porta posta longe dele: aberta no tique %d, nenhuma cavada; %s",
+					a.getLevel().getGameTime() - o.t0, o));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A FOGUEIRA DENTRO, PERTO DELE, NÃO ARMA O CAVAR (a 8ª onda, o item 1): o prédio do item 3b, ele no fundo, a fogueira acesa dentro a
+	 * 3,5 dele (o raio 4 dela corta o vão de lado a lado), N2, ela de fora a mais do raio + 2. Com o calor, o caminho não chega a ele; com as
+	 * fogueiras apagadas, entra pela porta e chega: o sem plano é passageiro, e nenhuma cavada enquanto a fogueira queima (5 s). Antes, a
+	 * porta era beco também sem o calor, o cavar armava, e ela saía dentro do prédio, ao lado dele (a regra da distância, de antes da 7ª
+	 * onda, segurava esse cavar: a fogueira a até o raio + 2 dele).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_fogo_dentro", timeoutTicks = 200)
+	public void aFogueiraDentroPertoDeleNaoArmaOCavar(GameTestHelper a) {
+		predioComAPortaPosta(a);
+		BlockPos f = fogueira(a, 4, 0, 6);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 2.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+		semCavarEnquantoQueima(a, c, j, f, "a fogueira dentro, a 3,5 dele");
+	}
+
+	/**
+	 * O PASSAGEIRO DESARMA O CAVAR ARMADO ANTES (a 8ª onda, o item 7): o prédio da porta guardada pelo fogo com ele perto da porta (o desenho da
+	 * 7ª onda, em que a busca sem o calor já saía pela porta). Um "sem brecha" de outra causa posto 1 tique antes de uma olhada pelo calor (o
+	 * gancho {@code armarCavarNoTeste}, no tique entre duas olhadas das metas) não pode cavar: a olhada pelo calor achou a brecha posta e o
+	 * desfaz, como o plano achado. Antes, o "pelo calor" só mudava o motivo, e o cavar armado antes cavava para dentro do prédio.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_pelo_calor_desarma", timeoutTicks = 280)
+	public void oPassageiroDesarmaOCavarArmadoAntes(GameTestHelper a) {
+		predioComAPortaPosta(a);
+		fogueira(a, 4, 0, 15);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 8.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 11, 0, 7, sementeDeRaio(0x4A05L, 4), 2);
+		GameTestsV4Abrigo.aoFim(a, 280, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		Olhadas o = new Olhadas(a, c, e);
+		long[] pelaCalor = {-1};
+		long[] armado = {-1};
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			long agora = a.getLevel().getGameTime();
+			if (o.ver() && armado[0] < 0 && e.motivo().contains("pelo calor") && c.distanceTo(j) <= 9.0) {
+				pelaCalor[0] = agora;
+			}
+			if (armado[0] < 0 && pelaCalor[0] >= 0 && agora == pelaCalor[0] + 19) {
+				e.armarCavarNoTeste(agora);
+				armado[0] = agora;
+			}
+			if (e.cavadas > 0) {
+				acabou[0] = true;
+				String m = (armado[0] < 0 ? "ela cavou antes de o teste armar o cavar (o cenário errado)"
+						: "o cavar armado no tique " + (armado[0] - o.t0) + " sobreviveu à olhada pelo calor seguinte e cavou no tique " + (agora - o.t0))
+						+ "; " + o;
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
+		a.runAfterDelay(260, () -> {
+			if (acabou[0]) {
+				return;
+			}
+			acabou[0] = true;
+			a.assertTrue(armado[0] >= 0 && a.getLevel().getGameTime() - armado[0] >= 45, "o cenário não aconteceu: nenhuma olhada pelo calor "
+					+ "com ela a ≤ 9 dele a tempo (armado no tique " + (armado[0] < 0 ? -1 : armado[0] - o.t0) + "); " + o);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o passageiro desarma: armado no tique %d, nenhuma cavada; %s", armado[0] - o.t0, o));
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * Os dois alçapões de madeira POSTOS de través no vão de 1 × 2 do cômodo de 3 × 3, abertos (postos no chão do vão olhando através dele: o
+	 * FACING ao longo da passagem, a folha de pé no meio do vão, sem nada atrás dela).
+	 */
+	static void alcapoesAtravessados(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, PEDRA, false);
+		BlockState al = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.FACING, Direction.SOUTH).setValue(TrapDoorBlock.OPEN, true);
+		GameTestsV4Abrigo.por(a, 4, 0, 6, al.setValue(TrapDoorBlock.HALF, Half.BOTTOM), true);
+		GameTestsV4Abrigo.por(a, 4, 1, 6, al.setValue(TrapDoorBlock.HALF, Half.TOP), true);
+	}
+
+	/**
+	 * O ALÇAPÃO DE TRAVÉS SEGURA ELA NA N1 (a 8ª onda, o item 2): os alçapões abertos de pé no meio do vão ({@link #alcapoesAtravessados})
+	 * são parede para o jogador e para todo bicho, e para ela também: só a folha ENCOSTADA num vizinho de face cheia deixa de segurá-la. Na
+	 * N1 ela só bate (as batidas) e fica de fora. Antes, o mixin da porta aberta apagava toda folha aberta, e ela atravessava sem bater.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_travessa_n1", timeoutTicks = 280)
+	public void oAlcapaoAtravessadoSeguraElaNaN1(GameTestHelper a) {
+		alcapoesAtravessados(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, sementeDeLargura(0x4A30L, 0.80), 1);
+		GameTestsV4Abrigo.aoFim(a, 280, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			if (c.getZ() < faceDeDentro) {
+				acabou[0] = true;
+				String m = "na N1, ela ATRAVESSOU o alçapão de través aberto (a folha de pé no meio do vão): ela em " + onde(a, c).toShortString()
+						+ ", batidas " + e.batidas + "; " + e.motivo();
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
+		a.runAfterDelay(260, () -> {
+			if (acabou[0]) {
+				return;
+			}
+			acabou[0] = true;
+			a.assertTrue(e.batidas >= 1, "o cenário não aconteceu: ela não bateu no alçapão de través (batidas 0); " + e.motivo());
+			GameTestsV4Abrigo.medida("o alçapão de través na N1: " + e.batidas + " batidas, ela de fora");
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * O ALÇAPÃO DE TRAVÉS ELA FORÇA NA N2 (a 8ª onda, o item 2): o mesmo vão; da N2, o TempoDeRoer dá PORTA à folha de través posta, ela a
+	 * força (6 a 10 s cada, com as batidas): forçar a folha de través é FECHÁ-LA (o alçapão fechado é chão e teto, o vão fica livre). Ela
+	 * entra depois de forçar. Antes, ela entrava sem forçar nada.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_travessa_n2", timeoutTicks = 700)
+	public void oAlcapaoAtravessadoElaForcaNaN2(GameTestHelper a) {
+		alcapoesAtravessados(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, sementeDeLargura(0x4A30L, 0.80), 2);
+		GameTestsV4Abrigo.aoFim(a, 700, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		BlockPos baixo = a.absolutePos(new BlockPos(4, 0, 6));
+		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
+		long[] dentro = {-1};
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0] || dentro[0] >= 0 || c.getZ() >= faceDeDentro) {
+				return;
+			}
+			if (e.portas == 0) {
+				acabou[0] = true;
+				String m = "na N2, ela entrou SEM forçar o alçapão de través: ela em " + onde(a, c).toShortString() + ", batidas " + e.batidas + "; "
+						+ e.motivo();
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+				return;
+			}
+			dentro[0] = a.getTick();
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(dentro[0] >= 0, "ela ainda não entrou (portas " + e.portas + ", batidas " + e.batidas + "); " + e.motivo());
+			BlockState s = a.getLevel().getBlockState(baixo);
+			a.assertTrue(s.is(Blocks.OAK_TRAPDOOR) && !s.getValue(TrapDoorBlock.OPEN), "o alçapão de baixo não ficou fechado: " + s);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o alçapão de través na N2: %d forçados, %d batidas, dentro no tique %d", e.portas,
+					e.batidas, dentro[0]));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A VENEZIANA ESCONDE O JOGADOR (a 8ª onda, o item 3): a janela de vidro (1 × 2) na parede sul do cômodo de pedra gerada, com os alçapões
+	 * de madeira abertos na face de dentro, rentes ao vidro (postos clicando o vidro por dentro: a folha de pé contra ele). A linha do olhar
+	 * dela (a forma VISUAL, com ela no contexto), de fora até ele, para na folha, como a de todo mundo; sem os alçapões, passa pelo vidro.
+	 * Antes, o mixin da porta aberta apagava a folha também para o olhar dela (o getVisualShape do jogo chama o getCollisionShape).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_veneziana", timeoutTicks = 60)
+	public void aVenezianaEscondeOJogador(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, PEDRA, false);
+		GameTestsV4Abrigo.por(a, 4, 0, 6, Blocks.GLASS.defaultBlockState(), false);
+		GameTestsV4Abrigo.por(a, 4, 1, 6, Blocks.GLASS.defaultBlockState(), false);
+		BlockState folha = Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.FACING, Direction.NORTH).setValue(TrapDoorBlock.OPEN, true);
+		GameTestsV4Abrigo.por(a, 4, 0, 5, folha.setValue(TrapDoorBlock.HALF, Half.BOTTOM), true);
+		GameTestsV4Abrigo.por(a, 4, 1, 5, folha.setValue(TrapDoorBlock.HALF, Half.TOP), true);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 12, sementeDeLargura(0x4A30L, 0.80), 2);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 60, c);
+		Vec3 de = Vec3.atLowerCornerOf(a.absolutePos(new BlockPos(4, 0, 12))).add(0.5, 1.2, 0.5);
+		Vec3 ate = Vec3.atLowerCornerOf(a.absolutePos(new BlockPos(4, 0, 4))).add(0.5, 1.5, 0.5);
+		a.runAfterDelay(2, () -> {
+			boolean comVeneziana = Percepcao.linhaLivre(c, de, ate);
+			a.setBlock(new BlockPos(4, 0, 5), Blocks.AIR);
+			a.setBlock(new BlockPos(4, 1, 5), Blocks.AIR);
+			boolean semVeneziana = Percepcao.linhaLivre(c, de, ate);
+			GameTestsV4Abrigo.tirar(a, c);
+			a.assertFalse(comVeneziana, "o olhar dela atravessou a veneziana de alçapão aberto, rente ao vidro");
+			a.assertTrue(semVeneziana, "a montagem: sem a veneziana, o vidro não deixou o olhar passar");
+			GameTestsV4Abrigo.medida("a veneziana esconde: com ela, o olhar para na folha; sem ela, passa pelo vidro");
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A CABINE DA POLÍCIA DEIXA ELA PASSAR (a 8ª onda, o item 4): a parede da cabine das Ruínas (GERADA, a {@code PAREDE_DA_CABINE}) no vão de
+	 * 1 × 2, na forma da porta aberta ou na do vão: os dois batentes de 3/16 deixam 10/16 = 0,625, menos que a menor largura do genoma (0,63).
+	 * A passagem aberta gerada deixa passar a criatura como a porta aberta (a regra do integrador, 22/11/2026 ~06:22). Na largura máxima,
+	 * ela entra no cômodo em até 15 s. Antes, ficava presa na boca, e a saída de emergência a levava.
+	 */
+	static void aPassagemGeradaDeixaPassar(GameTestHelper a, int forma, String qual) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, PEDRA, false);
+		BlockState cabine = BlocosDa4R.PAREDE_DA_CABINE.defaultBlockState().setValue(BlocosDa4R.FORMA_10, forma);
+		GameTestsV4Abrigo.por(a, 4, 0, 6, cabine, false);
+		GameTestsV4Abrigo.por(a, 4, 1, 6, cabine, false);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		long semente = sementeDeLargura(0x4A30L, Genoma.LARGURA_MAXIMA);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, semente, 2);
+		GameTestsV4Abrigo.aoFim(a, 300, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		double faceDeDentro = a.absolutePos(BlockPos.ZERO).getZ() + 6.0;
+		long[] dentro = {-1};
+		a.onEachTick(() -> {
+			if (dentro[0] < 0 && c.getZ() < faceDeDentro) {
+				dentro[0] = a.getTick();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(dentro[0] >= 0, String.format(Locale.ROOT, "%s (gerada, o vão de 0,625) não deixou ela entrar: a largura %.2f, ela em %s, a fase "
+					+ "%s, saídas %d; %s", qual, c.getBbWidth(), onde(a, c).toShortString(), c.fase(), e.saidas, e.motivo()));
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "%s: a largura %.2f, dentro no tique %d", qual, c.getBbWidth(), dentro[0]));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_cabine_porta", timeoutTicks = 300)
+	public void aCabineDaPoliciaDeixaPassarPelaPortaAberta(GameTestHelper a) {
+		aPassagemGeradaDeixaPassar(a, BlocosDa4R.CABINE_PORTA_ABERTA, "a porta aberta da cabine da polícia");
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_cabine_vao", timeoutTicks = 300)
+	public void aCabineDaPoliciaDeixaPassarPeloVao(GameTestHelper a) {
+		aPassagemGeradaDeixaPassar(a, BlocosDa4R.CABINE_VAO, "o vão da cabine da polícia");
+	}
+
+	/**
+	 * O ALÇAPÃO ABERTO NO PISO NÃO É CHÃO PARA A SAÍDA (a 8ª onda, o item 5): ele num bolso de pedra gerada (fechado a leste, a oeste e ao
+	 * sul), e a célula ao norte dele em cima de um alçapão de madeira aberto no piso, sobre o vão. O lugar de sair do cavar (o
+	 * {@code LugaresDeSair.pertoDoAlvo}) nunca é a célula em cima do alçapão aberto: ela sairia ali e cairia pelo vão. Antes, o chão se
+	 * conferia pela colisão sem o contexto dela, e a folha de pé do alçapão aberto contava como chão.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_no_piso", timeoutTicks = 40)
+	public void oAlcapaoAbertoNoPisoNaoEhChao(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		for (int y = 0; y <= 1; y++) {
+			GameTestsV4Abrigo.por(a, 3, y, 4, PEDRA, false);
+			GameTestsV4Abrigo.por(a, 5, y, 4, PEDRA, false);
+			GameTestsV4Abrigo.por(a, 4, y, 5, PEDRA, false);
+		}
+		a.setBlock(new BlockPos(4, -2, 3), Blocks.AIR);
+		GameTestsV4Abrigo.por(a, 4, -1, 3, Blocks.OAK_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.FACING, Direction.NORTH)
+				.setValue(TrapDoorBlock.OPEN, true), true);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, -6, 0, -6, sementeDeLargura(0x4A30L, 0.80), 2);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 40, c, j);
+		a.runAfterDelay(2, () -> {
+			BlockPos lugar = LugaresDeSair.pertoDoAlvo(a.getLevel(), c, j.position(), j, true);
+			BlockPos rel = lugar == null ? null : lugar.subtract(a.absolutePos(BlockPos.ZERO));
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.assertFalse(new BlockPos(4, 0, 3).equals(rel), "o lugar de sair do cavar é a célula em cima do alçapão aberto no piso (4, 0, 3): ela "
+					+ "cairia pelo vão");
+			GameTestsV4Abrigo.medida("o alçapão aberto no piso não é chão: o lugar de sair " + (rel == null ? "nenhum" : rel.toShortString()));
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A LUZ DA TOCHA PERTO DA FOGUEIRA CUSTA NA BUSCA SEM O CALOR (a 8ª onda, o item 6): a busca "de quando as fogueiras apagarem" só não paga
+	 * a luz que a própria fogueira explica (a emissão dela menos a distância). Uma tocha de parede ilumina o lugar (13) a 5 da fogueira acesa
+	 * (que daria só 10 ali): ele paga a luz da tocha. O controle: o lugar a 2 da fogueira, que só ela ilumina (13), sai de graça. Antes, todo
+	 * lugar a até 7 de uma fogueira da lista saía de graça, a luz de qualquer fonte.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_luz_da_tocha", timeoutTicks = 60)
+	public void aLuzDaTochaPertoDaFogueiraCustaSemOCalor(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.por(a, 2, 0, 2, PEDRA, false);
+		a.setBlock(new BlockPos(3, 0, 2), Blocks.WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING, Direction.EAST));
+		fogueira(a, 4, 0, 7);
+		AvaliadorDaCriatura av = new AvaliadorDaCriatura(true);
+		a.runAfterDelay(10, () -> {
+			ServerLevel level = a.getLevel();
+			av.fontes().refazer(level, a.absolutePos(new BlockPos(4, 0, 4)), null);
+			BlockPos daTocha = a.absolutePos(new BlockPos(4, 0, 2));
+			BlockPos daFogueira = a.absolutePos(new BlockPos(4, 0, 9));
+			int luzT = level.getBrightness(LightLayer.BLOCK, daTocha);
+			int luzF = level.getBrightness(LightLayer.BLOCK, daFogueira);
+			a.assertTrue(luzT >= 12 && luzF >= 12 && av.fontes().fogueiras().size() == 1, "a montagem: a luz " + luzT + " e " + luzF + ", "
+					+ av.fontes().fogueiras().size() + " fogueiras na lista");
+			float cT = av.custoDaLuzNoTeste(level, daTocha, true);
+			float cF = av.custoDaLuzNoTeste(level, daFogueira, true);
+			a.assertTrue(cT > 0.0F, "sem o calor, a luz da TOCHA (" + luzT + ", a 5 da fogueira) saiu de graça");
+			a.assertTrue(cF == 0.0F, "sem o calor, a luz da própria fogueira (" + luzF + ", a 2 dela) custou " + cF);
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a luz sem o calor: a da tocha (%d) custa %.1f, a da fogueira (%d) %.1f", luzT, cT, luzF,
+					cF));
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A LISTA VÊ A FOGUEIRA ALÉM DO DESTINO A 6 DELA (a 8ª onda, o item 8): ela em (0, 0, 0), o destino (o ponto, a pista) em (6, 0, 0), o
+	 * jogador longe (a 40), a fogueira acesa em (13, 0, 0), fora do cubo dela e do dele. O incluirDestino varre o cubo do destino (a folga do
+	 * cobre é a do refazer, o maior raio + 2), e a fogueira, a 7 do destino, entra na lista. Antes, o cobre (a folga do maior raio só) dava o
+	 * destino a 6 dela por coberto, e a saída do cavar perto do ponto podia cair no raio dela.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_lista_destino", timeoutTicks = 40)
+	public void aListaVeAFogueiraAlemDoDestino(GameTestHelper a) {
+		GameTestsV4Abrigo.arena(a);
+		BlockPos f = fogueira(a, 13, 0, 0);
+		a.runAfterDelay(2, () -> {
+			FontesDeCalor fontes = new FontesDeCalor();
+			fontes.refazer(a.getLevel(), a.absolutePos(BlockPos.ZERO), a.absolutePos(new BlockPos(40, 0, 0)));
+			a.assertFalse(fontes.fogueiras().contains(f), "a montagem: a fogueira já no cubo dela ou dele");
+			fontes.incluirDestino(a.getLevel(), a.absolutePos(new BlockPos(6, 0, 0)));
+			a.assertTrue(fontes.fogueiras().contains(f), "a fogueira a 7 além do destino (a 6 dela, Chebyshev) ficou fora da lista");
+			GameTestsV4Abrigo.medida("a lista vê a fogueira além do destino a 6 dela: " + fontes.fogueiras().size() + " na lista");
+			a.succeed();
 		});
 	}
 
