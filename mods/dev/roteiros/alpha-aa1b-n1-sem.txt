@@ -1,0 +1,54 @@
+# A AA-1b da Alpha jogável (22/11/2026): O CONTROLE DA 1ª NOITE NATURAL, SEM SHADER (a distância 12, sem o Sodium e o Iris: o jeito da
+# AA-1a), no mesmo código final (27dd8db5) e na mesma semente, num mundo novo (o medida_alpha_aa_10): o alpha-aa1b-n1 (com o Baixo) deu a
+# revelação e os 2 vultos sem lugar e a caçada de ensino sem chegar (a 19,6 blocos no mais perto); o controle separa o degrau do código e
+# do lugar de nascer: o jogador posto no MESMO ponto e olhar da N1 com o Baixo, (22,5; 70; 195,5), o yaw 0 (o ângulo do ponto de
+# nascer do mundo; o lugar da revelação e dos vultos é procurado no cone de ±45° do olhar). Rodar com a máquina sozinha e SÓ a chave do som:
+#   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa1b-n1-sem
+limite 25
+distancia 12
+mundo medida_alpha_aa_10 20261003
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida desligar
+comando ddc som registro liga
+sobrevivencia
+esperar 100
+comando tp @s 22.5 70.0 195.5 0 0
+sincronizar 100
+comando data get entity @s Inventory
+comando data get entity @s SelectedItem
+comando dd criatura registrar aa1b_n123_sem
+comando time set 11000
+comando dd teste jogador parado 48 aa1b_n1_sem_parado
+medir_fps 700 aa1b_n1_sem_parado_fps jogador fundo
+comando ddc som
+esperar 1600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2400
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3500
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+comando dd teste jogador desligar
+comando data get entity @s Inventory
+comando time set 30000
+esperar 100
+comando dd criatura contar 256
+comando ddc som
+comando dd criatura registrar parar
+sincronizar 600
+sair
