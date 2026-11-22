@@ -55,8 +55,12 @@ public record Genoma(long semente, int forma, float escala, float velocidade, fl
 	public static final float LARGURA = 0.9F;
 	public static final float ALTURA_RASTEJANDO = 1.25F;
 	public static final float ALTURA_DE_PE = 2.2F;
-	/** O teto da largura da caixa: ela passa na porta de 1 bloco em qualquer escala (a caixa não segue o desenho). */
-	public static final float LARGURA_MAXIMA = 0.99F;
+	/**
+	 * O teto da largura da caixa: ela passa no vão de 1 bloco (e na porta aberta) em qualquer escala; a caixa não segue o desenho. 0,89 desde
+	 * 22/11/2026 (a decisão do integrador, a 7ª onda da revisão): a maior largura MEDIDA passando no vão de 1 × 2 sem porta, em 49 tiques; a
+	 * 0,99 de antes cabia com 0,005 de cada lado e ficava presa na boca do vão até a saída de emergência a levar.
+	 */
+	public static final float LARGURA_MAXIMA = 0.89F;
 	/** A escala: de 0,70 a 1,40 (o pedido da V2, 4.1); a gigante a partir de 1,25. */
 	public static final float ESCALA_MIN = 0.70F;
 	public static final float ESCALA_MAX = 1.40F;
@@ -269,7 +273,7 @@ public record Genoma(long semente, int forma, float escala, float velocidade, fl
 
 	// ---------------------------------------------------------------- a caixa e o desenho (o contrato da V0)
 
-	/** A largura da caixa (rastejando e de pé): 0,9 × a escala, com o teto {@link #LARGURA_MAXIMA} (passa na porta). */
+	/** A largura da caixa (rastejando e de pé): 0,9 × a escala, com o teto {@link #LARGURA_MAXIMA} (passa no vão de 1 bloco). */
 	public float largura() {
 		return Math.min(LARGURA * this.escala, LARGURA_MAXIMA);
 	}

@@ -20,7 +20,7 @@ sincronizar 200
 comando spreadplayers 1000 0 0 1 false @s
 sincronizar 600
 esperar 200
-# os 24 lotes da GameTestsV4Corrida (as portas forçadas com até 30 s cada, os outros com até 15 s)
+# os 19 lotes da GameTestsV4Corrida (as portas forçadas com até 30 s cada, os outros com até 15 s)
 comando test runall GameTestsV4Corrida
 esperar 9000
 comando test clearall 64
