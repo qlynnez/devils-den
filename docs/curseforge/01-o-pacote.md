@@ -1,7 +1,7 @@
 ---
 title: O pacote — o jar único do projeto de mod, os zips de teste e as travas
-atualizado: 20/11/2026
-cobre: o script lab/monta_modpack.py (os modos teste, envio, confere e servidor), de onde vêm os jars (o build verde do trem), a trava do commit, o jar único (jar-in-jar), os zips de teste com o manifest e os IDs da CurseForge conferidos, o portão dos sons, o servidor de fumaça de produção e como lançar uma versão nova
+atualizado: 22/11/2026
+cobre: o script lab/monta_modpack.py (os modos teste, envio, confere, servidor e confere-export), de onde vêm os jars (o build verde do trem), a trava do commit, o jar único (jar-in-jar), os zips de teste com o manifest e os IDs da CurseForge conferidos, o portão dos sons, o servidor de fumaça de produção e como lançar uma versão nova
 ---
 
 # O pacote
@@ -20,6 +20,7 @@ publicação toda está em [[00-curseforge]].
 | envio | as travas e o jar que vai à CurseForge; só com o portão dos sons aberto | `envio\devilsden-<versão>+1.20.1.jar` |
 | confere | só as travas | a cópia dos jars do build em `jars-<commit>\` |
 | servidor | a prova fora do dev (abaixo); com `--gametest`, também os GameTests | `C:\Users\pedro\.devilsden-build\fumaca-servidor\` |
+| confere-export | o zip que o app exportou (Share Profile, Export) contra a 2.5 do plano, sem build nem trava: o 1.20.1 e o Loader 0.19.5, os 5 de fora nos arquivos certos e só o nosso projeto a mais, nenhum jar, os overrides só com o `config/yosbr` igual ao do commit, a RAM recomendada | só a conferência na tela (CONFERE ou RECUSADO) |
 
 A montagem é reprodutível: as datas de dentro do jar e do zip são as do commit, e o mesmo commit dá o mesmo hash (medido em
 20/11/2026: duas montagens, o mesmo sha256).
@@ -33,11 +34,16 @@ A montagem é reprodutível: as datas de dentro do jar e do zip são as do commi
    `fabric.mod.json` com LF); cada `.java` com o `.class`; nenhum `.class` de topo sem o `.java`; nenhum recurso fora do commit;
    nenhum jar mudado depois do relatório. Não monta durante o build inteiro (a vaga1). **Provado nos dois sentidos em 20/11/2026:**
    os 8 jars do trem `5c5cb7b0` passam contra o main `afc70385`; o jar da decoração de 06/11 é recusado (1.877 diferenças), e o
-   commit velho `f756d439` também.
+   commit velho `f756d439` também. **O zip do shader (a P1, 22/11/2026):** o único recurso que o build gera,
+   `devilsden_graficos/DevilsDenShaders.zip`, se confere arquivo a arquivo contra o `pack/shaderpacks/DevilsDenShaders/` do commit, e
+   o `pack/` entra na trava junto do `mods/`; antes, a trava recusava o jar do gráficos desde a G3 (medido no jar do trem de
+   21/11/2026 19:16: 1 problema antes, 0 depois).
 3. **O portão dos sons** (a Q15, o contrato com a V6): o modo envio roda `python lab/sons_da_criatura.py --portao` e para se ele
    estiver fechado. Fechado até ~15:30 de 20/11/2026 (159 sons do ElevenLabs sem o sim do dono); **aberto** desde a resposta da
    Q15 ("ElevenLabs com crédito"): o jar de envio saiu ([[03-o-projeto-de-mod]]). Com sons do ElevenLabs dentro, a descrição
    do jar ganha o crédito "elevenlabs.io".
+4. **Os créditos dentro do jar** (a P1, 22/11/2026): o `LICENSE` MIT do Photon (sixthsurge) e o `CREDITOS.txt` no zip do shader;
+   o `creditos.txt` das criaturas com uma linha por `.ogg` (159 em 22/11/2026, todos do ElevenLabs).
 
 ### O jar único (o arquivo do projeto de mod)
 
@@ -58,8 +64,10 @@ reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft
 
 O manifest com os mods da CurseForge pelo projectID e o fileID (nada deles é redistribuído) e o jar único em `overrides/mods`. A
 CurseForge **recusa** o pack publicado com mod de fora dela em `overrides/mods`: o zip que sobe sai do export do app, depois da
-aprovação do mod (a P1). O completo leva os 5 abaixo; o mínimo, só o Fabric API e o YOSBR. Os dois levam o
-`config/yosbr/options.txt` (a versão de dados 3465 da 1.20.1 e o áudio direcional ligado: o YOSBR o copia só na 1ª abertura).
+aprovação do mod (a P1). O completo leva os 5 abaixo; o mínimo, só o Fabric API e o YOSBR. Os dois levam a pasta
+`pack/config/yosbr/` do commit inteira em `overrides/config/yosbr/` (desde a P1, 22/11/2026; antes, só um `options.txt` de 2 linhas):
+o `options.txt` da G3 (a versão de dados 3465 da 1.20.1, o degrau Baixo e o áudio direcional ligado), o `config/iris.properties` (o
+nosso shader desligado até a escolha) e o preset do Sound Physics da S1; o YOSBR copia cada um só se falta ([[../modpack/yosbr]]).
 O que o dono clica: [[04-lista-do-dono]].
 
 | mod | projeto | arquivo | o nome do arquivo | tipo | bytes |
@@ -70,7 +78,7 @@ O que o dono clica: [[04-lista-do-dono]].
 | Sound Physics Remastered | 535489 | 7032237 | sound-physics-remastered-fabric-1.20.1-1.5.1.jar | Alpha | 205.569 |
 | YOSBR | 374274 | 4581910 | yosbr-0.1.2.jar | Release | 17.373 |
 
-Conferidos em 20/11/2026 na própria CurseForge (a API pública do site: `www.curseforge.com/api/v1/mods/<projeto>/files/<arquivo>`);
+Conferidos em 20/11 e de novo em 22/11/2026 (a P1) na própria CurseForge (a API pública do site: `www.curseforge.com/api/v1/mods/<projeto>/files/<arquivo>`);
 os tamanhos batem com os jars baixados com o sim do dono para `C:\Users\pedro\.devilsden-build\cache-mods\` (o `manifesto.json`
 de lá). O Sound Physics não tem arquivo Release para a 1.20.1.
 
@@ -106,7 +114,8 @@ O log da última fumaça: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-ser
 2. `python lab/monta_modpack.py confere`, depois `teste` e, com o portão dos sons aberto, `envio`.
 3. A fumaça pela fila (`servidor --gametest`): ela prova o jar do commit validado e confere que é o mesmo arquivo do de envio.
 4. O dono sobe o jar no projeto de mod com o changelog ([[04-lista-do-dono]]).
-5. Depois da aprovação do mod, o pack no app (o export) e o envio dele: duas filas por versão, o mod primeiro.
+5. Depois da aprovação do mod, o pack no app (o export) e o envio dele: duas filas por versão, o mod primeiro. O zip exportado se
+   confere com `python lab/monta_modpack.py confere-export <zip> --projeto-do-mod <ID>`.
 6. Atualizar [[00-curseforge]] e o catálogo ([[../modpack/00-catalogo]]).
 
 ## O que ficou para trás (30/10 a 05/11/2026)
