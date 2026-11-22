@@ -36,8 +36,8 @@ responde: "tem chão (lama, pedra, areia) flutuando no céu" · "vamos mexer no 
 - Toda mudança no relevo (o CENTRO, o ACHATAMENTO, os PICOS, o piso, uma função de densidade nova): um mundo NOVO com a semente do dono e
   `python lab/varre_flutuantes.py <save> --caixa ... --zero` (os pedaços ALTOS de terreno). O roteiro `ajuste-b1-flutuantes` gera a área
   do print e fotografa os mesmos lugares.
-- Para escolher um número do relevo sem o jogo: o ruído do 1.20.1 refeito em Python (o escopo da B1) e o terreno em blocos nas células
-  4 × 8 × 4, com mais de um sorteio.
+- Para escolher um número do relevo sem o jogo: o ruído do 1.20.1 refeito em Python e o terreno em blocos nas células 4 × 8 × 4, com
+  mais de um sorteio (os scripts da B1 em `C:\Users\pedro\.devilsden-build\arquivo-alpha\b1-medida-do-piso\`, com o LEIA.txt).
 
 ## Os limites
 - **O piso alisa.** Os pináculos, os arcos e os beirais das zonas de factor baixo viram morros (o dono aceitou: "Pode alisar").

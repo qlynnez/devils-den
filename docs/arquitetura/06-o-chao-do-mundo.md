@@ -76,7 +76,8 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
     fica igual (o factor no platô passa de 5 no vulcão do M1h e de 6 no mais perto da área da B1, em (−1885, 2391)); ~10% da encosta,
     onde o factor é < 3,5, fica mais lisa.
   - **A medida que escolheu o 3,5.** O `sloped_cheese` do mod simulado em blocos (as células 4 × 8 × 4, sem as cavernas e sem o
-    vulcão), com o ruído do 1.20.1 refeito em Python (o escopo da B1). Foram 2 sorteios de 240 áreas de 160 × 160 da semente do
+    vulcão), com o ruído do 1.20.1 refeito em Python (o escopo da B1; os scripts e os resultados guardados em
+    `C:\Users\pedro\.devilsden-build\arquivo-alpha\b1-medida-do-piso\`). Foram 2 sorteios de 240 áreas de 160 × 160 da semente do
     dono, por faixa do factor, pesadas pela fração de cada faixa no mapa. Contam os pedaços sem ligação com o chão pelas 6 faces, por
     100 km², nas faixas onde o piso age (o factor < 3,95):
 
