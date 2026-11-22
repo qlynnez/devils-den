@@ -84,9 +84,10 @@ ROUPA.
   dos vizinhos da mesma cor destruídas no comprimento inteiro, a porta inclusive, deixam o que sobra igual a contêineres inteiros deslocados
   de 1, e os deslocados sorteiam. De um lado só, e sem precisar da porta (a 4ª reverificação): a camada de fora do CORPO do contêiner da
   ponta do trecho, tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna
-  de fora do último da fileira), cala as fatias do corpo dele, e dá "já revirado" toda porta intacta da mesma classe nesse trecho que não
-  passa do comprimento do contêiner da ponta (a pilha inteira da mesma cor, que tem um comprimento só; de lado, o vizinho de comprimento
-  igual ou menor), mesmo as que nem encostam no estrago, enquanto o estrago ficar. O vizinho mais comprido segue sorteando: as fatias além
+  de fora do último da fileira), cala as fatias do corpo dele, e dá "já revirado" toda porta intacta da mesma classe nesse trecho cujo corpo
+  fica TODO ao lado do corpo do da ponta (a pilha inteira da mesma cor; de lado, o vizinho com a porta no mesmo plano e o comprimento igual
+  ou menor, ou com a porta dentro do corpo do da ponta), mesmo as que nem encostam no estrago, enquanto o estrago ficar. O alcance é pelas
+  fatias: o vizinho cujo corpo passa do corpo do da ponta (a porta noutro plano, ou o mais comprido) segue sorteando, porque as fatias fora
   do corpo do da ponta votam por ele (cortado o de 12, os dois param). Com a camada seguinte também tirada, as outras voltam a sortear; a da
   ponta perde o sorteio de vez. No jogo não há bloco de volta: o posto nasce marcado e não vota (com 9 dos 10 blocos tirados, todas ainda
   sorteiam). É com essa ressalva que vale a garantia "com o corpo do vizinho quebrado". O mesmo preço aparece no pátio muito destruído (com
@@ -109,7 +110,7 @@ ROUPA.
   reverificação (o corpo de fora do vizinho quebrado, o túnel, os blocos postos encostados e os que nem votam, os corpos de fora na mesma
   altura, o chão cavado, o corpo de baixo trocado por terra) e o pátio inteiro da mesma cor, 4 sorteios, um por porta.
 - `PortaDoConteinerTest` e `VarreduraDaPortaTest` (as Ruínas, sem o jogo): a escolha da porta pela votação, os mesmos cenários e as duas
-  formas do limite e o alcance do de um lado só (25 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a
+  formas do limite e o alcance do de um lado só (26 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a
   tabela no doc 22).
 - A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar numa base, a lixeira cheia numa calçada, a banca da
   feira e a porta de um contêiner do pátio (a foto antes e depois, de perto, a 3 blocos); o contêiner sobrevive ao chunk descarregar e

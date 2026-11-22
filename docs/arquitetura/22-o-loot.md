@@ -336,10 +336,13 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   deslocados sorteiam. DE UM LADO SÓ, e sem precisar da porta (a 4ª reverificação, 21/11/2026): basta tirar a camada de fora do CORPO do
   contêiner da ponta do trecho, no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do corpo do contêiner
   do topo da pilha, ou a coluna de fora do corpo do último da fileira). Em cada fatia do corpo do contêiner da ponta o trecho fica ímpar e
-  não vota, sobra a fatia da porta, +2, abaixo da VANTAGEM, e dá "já revirado" toda porta intacta da mesma classe nesse trecho que não passa
-  do comprimento do contêiner da ponta, mesmo as que nem encostam no estrago: a pilha inteira da mesma cor (a pilha tem um comprimento só)
-  e, de lado, o vizinho de comprimento igual ou menor. O vizinho mais comprido segue sorteando, porque as fatias além do corpo do da ponta
-  votam por ele (a 5ª reverificação: o de 12 ao lado do de 6 cortado; cortado o de 12, 22 blocos, os dois ficam sem sorteio). Sem marca e
+  não vota, sobra a fatia da porta, +2, abaixo da VANTAGEM, e dá "já revirado" toda porta intacta da mesma classe nesse trecho cujo corpo
+  fica TODO ao lado do corpo do da ponta, mesmo as que nem encostam no estrago: a pilha inteira da mesma cor (os níveis têm o mesmo
+  comprimento e a porta no mesmo plano) e, de lado, o vizinho com a porta no mesmo plano e o comprimento igual ou menor, ou com a porta
+  dentro do corpo do da ponta (o de 6 ao lado do de 12 cortado). O alcance é pelas fatias, não pelo comprimento: o vizinho cujo corpo passa
+  do corpo do da ponta (a porta noutro plano, ou o mais comprido) segue sorteando, porque as fatias fora do corpo do da ponta votam por ele,
+  e a geração começa cada fileira por si, com as portas dos dois lados muitas vezes em planos diferentes (a 5ª reverificação e a
+  conferência da 6ª onda; cortado o de 12 ao lado do de 6, 22 blocos, os dois ficam sem sorteio). Sem marca e
   sem loot a mais, enquanto o estrago ficar: com a camada seguinte também tirada (o trecho volta a ser par), as outras voltam a sortear, e
   a da ponta perde o sorteio de vez (sem a camada de fora, o corpo dela nunca vota a favor). No jogo não há "bloco de volta": o bloco
   posto pelo jogador nasce marcado e não vota (só o `Mundo` do teste, que não conhece a marca, ou um `/setblock` o devolvem); com 9 dos 10
@@ -377,7 +380,7 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   `osDoisPostosNasPontasNuncaAtravessam`); o chão cavado debaixo do corpo não muda nada (`oChaoCavadoDebaixoDoCorpoNaoMudaNada`), nem o corpo
   de baixo trocado por terra (`aPilhaComOCorpoDeBaixoTrocadoPorTerraNuncaAtravessa`); e o pátio inteiro da mesma cor, as 2 fileiras
   encostadas em pilhas de 2, nada quebrado, sorteia 4 vezes, uma por porta (`oPatioInteiroDaMesmaCorSorteiaUmaVezCadaPorta`, o pedido do
-  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (25 casos: os mesmos cenários, o bloco posto sem a marca, a
+  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (26 casos: os mesmos cenários, o bloco posto sem a marca, a
   pilha de 3 com os vizinhos cortados, as duas formas do limite e o alcance do de um lado só), e o `VarreduraDaPortaTest` mede a regra (abaixo).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
@@ -398,7 +401,7 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
 - O `CandidatosDasRuinasTest` (as Ruínas, sem o jogo): os 23, cada um com a decisão e a razão; cada forma com a tabela que existe e a chance
   entre 0 e 1; as propriedades e os valores de verdade (o blockstate de cada bloco); a tag é a lista dos que guardam; a lista-l3.md bate com a
   classe.
-- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 25 casos (o D16, o D24, a atravessada, os
+- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 26 casos (o D16, o D24, a atravessada, os
   cenários de borda da 3ª reverificação, as duas formas do limite e o alcance do de um lado só). O `VarreduraDaPortaTest`: a medida da
   regra, as asserções até 20% de estrago no build e a varredura grande atrás da chave (o "O que foi medido", abaixo).
 - O `GameTestsL3` (no trem): os 23 no registro, os 13 no índice do clique; a caixa militar solta uma vez e abre; as gavetas marcam no anexo
