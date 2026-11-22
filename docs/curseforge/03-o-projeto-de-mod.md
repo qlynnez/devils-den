@@ -1,6 +1,6 @@
 ---
 title: O projeto de mod "Devils Den Core" — o arquivo, a página e o formulário
-atualizado: 20/11/2026
+atualizado: 22/11/2026
 cobre: o projeto de mod da CurseForge que leva os nossos 8 módulos num jar só (a Q3 do dono): o arquivo, o nome, o resumo, a descrição em inglês e em português, a licença, as categorias, a dependência, o changelog e cada campo do formulário, pronto para o dono copiar; a Q15 respondida (os sons do ElevenLabs com o crédito) e as recompensas desligadas
 ---
 
@@ -34,7 +34,7 @@ respondeu a Q15 em 20/11/2026, ~15:30: **"ElevenLabs com crédito"**. Desde ent�
 | o arquivo | **o jar final da P1** (depois da onda de consertos e da autoauditoria), na pasta `C:\Users\pedro\.devilsden-build\curseforge\envio\`; o de 21/11/2026 (do main `71ad5ffc`, 66.058.673 bytes) é intermediário e não se envia |
 | as digitais | as do jar final (a P1 diz; a CurseForge mostra o MD5 na página do arquivo: conferir depois do envio); as do intermediário de 21/11: sha256 `9dc037a4…`, MD5 `de7db999…` |
 | o que tem dentro | os 8 módulos em jar-in-jar (núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos); o dev nunca |
-| a versão | a do `mod_version` do build mais "+1.20.1": a do jar final da P1 (o plano: 0.2.0) |
+| a versão | **0.2.0+1.20.1**: o `mod_version=0.2.0` (aprovado pelo integrador em 22/11/2026); o jar final é o `devilsden-0.2.0+1.20.1.jar` |
 | a prova | a trava do commit (cada jar é do main) e o servidor de fumaça de produção ([[01-o-pacote]]) |
 
 ## Os campos do formulário
@@ -58,7 +58,7 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 | campo | o valor |
 |---|---|
 | o arquivo | o jar final da P1, na pasta `C:\Users\pedro\.devilsden-build\curseforge\envio\` |
-| Display Name | Devils Den Core <a versão do jar final> (Alpha) |
+| Display Name | Devils Den Core 0.2.0+1.20.1 (Alpha) |
 | Release Type | **Release** (PROPOSTA, o padrão do plano: só o Release aparece no app para todos, e o dono precisa achar o mod no app para montar o pack; a outra escolha é Beta) |
 | Supported Version | 1.20.1; Fabric; Client e Server; Java 17 (marcar **depois** de escolher o arquivo: a página se redesenha) |
 | Related Projects | Fabric API, como **Required Dependency** (o app baixa sozinho) |
@@ -136,20 +136,30 @@ classe, a categoria principal, até 4 categorias a mais e a logo; depois a aba d
 
 ## Changelog (copiar daqui)
 
-> First file: the Devils Den modules of the Alpha (terrain, weather, ruins, vehicles, the furniture with the loot inside and the
-> night creatures; the graphics module is still a placeholder). Requires Fabric API. Start a new world. Creature sounds made
-> with ElevenLabs (elevenlabs.io).
+> **Devils Den Core 0.2.0 — the Alpha 1.1.** The content of the Devils Den modpack in one jar: the wasteland, the ruined cities, the
+> vehicles and the furniture, and now the playable Alpha: the night creatures (born from a virus, never the same twice; knock one
+> down and it gets back up; fire, heat and sunlight are their weakness), no sleeping, the night counter, loot inside furniture and
+> vehicles instead of chests (food, swords, armor and shields), the sound of each material and the wind, and the Graphics Quality
+> menu with 5 presets (Devils Den Shaders, based on Photon by sixthsurge, MIT; it needs Iris). Requires Fabric API. Start a new world.
+> Creature sounds made with ElevenLabs (elevenlabs.io).
 >
-> Primeiro arquivo: os módulos do Devils Den da Alpha (o terreno, o clima, as ruínas, os veículos, os móveis com o loot dentro e as
-> criaturas da noite; o módulo dos gráficos ainda é só a casca). Pede o Fabric API. Comece um mundo novo. Os sons da
+> **Devils Den Core 0.2.0 — a Alpha 1.1.** O conteúdo do modpack Devils Den num jar só: o ermo, as cidades em ruína, os veículos e
+> os móveis, e agora a Alpha jogável: as criaturas da noite (nascidas de um vírus, nunca a mesma duas vezes; derrube uma e ela se
+> levanta; a fraqueza é o fogo, o calor e a luz do sol), sem dormir, a contagem das noites, o loot dentro dos móveis e dos veículos no
+> lugar dos baús (comida, espadas, armaduras e escudos), o som de cada material e o vento, e o menu Qualidade gráfica com 5 degraus
+> (o Devils Den Shaders, baseado no Photon, de sixthsurge, MIT; pede o Iris). Pede o Fabric API. Comece um mundo novo. Os sons da
 > criatura foram feitos com o ElevenLabs (elevenlabs.io).
+
+O changelog de 22/11/2026 (a P1) substitui o de 20/11, que dizia "o módulo dos gráficos ainda é só a casca": falso desde a G1 e a G3.
+⚑ A frase do ElevenLabs depende da Q46: fica com a resposta (a), sai ou muda com a (b), a (c) ou a (d).
 
 ## O que cada frase da descrição tem por trás (a conferência de 20/11/2026)
 
 Nenhuma frase promete o que o main `afc70385` não tem (conferido de novo no `71ad5ffc` em 21/11/2026, de onde sai o jar): a criatura, o "sem dormir", a contagem das noites e as conquistas
 (`mods/criaturas/src/main/resources/assets/devilsden_criaturas/lang/en_us.json`); o loot nos móveis e nos veículos e o fim dos baús
 (as frentes L0 a L3, os GameTests verdes do trem de 20/11); o clima (o `fabric.mod.json` da Atmosfera); nenhum mob do jogo e nada de
-Nether (os mixins da Terra); o som de cada material e o vento (as frentes S0 e S2, no main). O eco, o Sodium, o Iris e os shaders
-**não** são deste mod: ficam na página do pack ([[02-pagina-e-texto]]).
+Nether (os mixins da Terra); o som de cada material e o vento (as frentes S0 e S2, no main). O eco, o Sodium e o Iris
+**não** são deste mod: ficam na página do pack ([[02-pagina-e-texto]]). O shader (o Devils Den Shaders, o fork do Photon) e o menu
+Qualidade gráfica são do módulo dos gráficos, dentro deste jar (a G1 e a G3), e pedem o Iris: o changelog de 22/11/2026 os diz.
 
 Vizinhos: [[00-curseforge]] · [[01-o-pacote]] · [[02-pagina-e-texto]] · [[04-lista-do-dono]]   Origem: [[curseforge-modpack]]

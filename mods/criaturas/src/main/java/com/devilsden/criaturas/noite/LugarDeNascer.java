@@ -63,8 +63,14 @@ public final class LugarDeNascer {
 	/** Uma tentativa do lugar da caçada (e da espreitadora); null se a coluna não serve. */
 	@Nullable
 	static Achado daCacada(ServerLevel level, ServerPlayer jogador, RandomSource r) {
+		return daCacada(level, jogador, r, NASCER_PERTO, NASCER_LONGE);
+	}
+
+	/** A tentativa da caçada na faixa de {@code perto} a {@code longe} (o ensino, de 24 a 32: a 7ª onda, o A-11b). */
+	@Nullable
+	static Achado daCacada(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe) {
 		double angulo = r.nextDouble() * Math.PI * 2.0;
-		double d = NASCER_PERTO + r.nextDouble() * (NASCER_LONGE - NASCER_PERTO);
+		double d = perto + r.nextDouble() * (longe - perto);
 		int x = Mth.floor(jogador.getX() + Math.cos(angulo) * d);
 		int z = Mth.floor(jogador.getZ() + Math.sin(angulo) * d);
 		BlockPos p = acharChao(level, x, Mth.floor(jogador.getY()), z, true);
@@ -84,7 +90,17 @@ public final class LugarDeNascer {
 	 */
 	@Nullable
 	static Achado daEncenacao(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean crepusculo) {
-		float yaw = jogador.getYHeadRot() + (float) ((r.nextDouble() - 0.5) * 90.0);
+		return daEncenacao(level, jogador, r, perto, longe, crepusculo, CONE_DA_ENCENACAO, true);
+	}
+
+	/**
+	 * A tentativa com o meio cone do sorteio {@code graus} em volta do olhar (180: em toda a volta) e, com {@code noOlhar} falso, só a
+	 * linha livre (o lugar GUARDADO fora do olhar, que dispara quando ele vira para lá: a 7ª onda, o A-11a).
+	 */
+	@Nullable
+	static Achado daEncenacao(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe, boolean crepusculo,
+			double graus, boolean noOlhar) {
+		float yaw = jogador.getYHeadRot() + (float) ((r.nextDouble() - 0.5) * 2.0 * graus);
 		double d = perto + r.nextDouble() * (longe - perto);
 		int x = Mth.floor(jogador.getX() - Mth.sin(yaw * Mth.DEG_TO_RAD) * d);
 		int z = Mth.floor(jogador.getZ() + Mth.cos(yaw * Mth.DEG_TO_RAD) * d);
@@ -92,7 +108,7 @@ public final class LugarDeNascer {
 		if (p == null) {
 			return null;
 		}
-		return avaliarEncenacao(level, jogador, p, perto, crepusculo);
+		return avaliarEncenacao(level, jogador, p, perto, crepusculo, noOlhar);
 	}
 
 	/**
@@ -101,9 +117,18 @@ public final class LugarDeNascer {
 	 */
 	@Nullable
 	static Achado avaliarEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos p, int perto, boolean crepusculo) {
+		return avaliarEncenacao(level, jogador, p, perto, crepusculo, true);
+	}
+
+	/** A conferência com o "à vista" (no olhar e na linha livre) ou, com {@code noOlhar} falso, só com a linha livre (o lugar guardado). */
+	@Nullable
+	static Achado avaliarEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos p, int perto, boolean crepusculo, boolean noOlhar) {
 		Vec3 pes = Vec3.atBottomCenterOf(p);
 		Vec3 cabeca = pes.add(0.0, 1.0, 0.0);
-		if (!Visao.viu(jogador, cabeca) || level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
+		Vec3 olho = jogador.getEyePosition();
+		boolean ve = noOlhar ? Visao.viu(jogador, cabeca) : olho.distanceToSqr(cabeca) <= Visao.DISTANCIA_QUADRADA && level.clip(
+				new ClipContext(olho, cabeca, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, jogador)).getType() == HitResult.Type.MISS;
+		if (!ve || level.getSharedSpawnPos().closerToCenterThan(pes, LONGE_DO_PONTO_DE_NASCER)) {
 			return null;
 		}
 		double min = (double) perto * perto;

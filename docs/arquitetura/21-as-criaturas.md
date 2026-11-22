@@ -1024,10 +1024,10 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 
 | com | o quê |
 |---|---|
-| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação do roer (104) e do bater (105) propostos (hoje o `swing`) |
+| o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação ROER (106) e BATER (107) do `EventosDaCriatura` (reservados pelo integrador em 20/11/2026; o 104 e o 105 são o recuo do facho e o golpe sem efeito, da caça), que o `RoerOAbrigo` manda desde 22/11/2026 (a 4.5) |
 | a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
-| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha (hoje os sons do jogo) |
-| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 106 e 107, o `EventosDaCriatura.ROER` e o `BATER`, reservados e com a ação da V3, ainda sem quem os emita no abrigo: conferido em 22/11/2026) |
+| a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha; desde 20/11/2026 o tocador é o `TocadorDoAbrigo` da V6 (posto pelo `SonsDaCriatura`): o roer e o arranhar são os dela (as tomadas gravadas), e o que é do mundo (a batida e o rangido da porta, a terra, o cavar, o apagar e a lenha da fogueira) segue o som do jogo (o `SonsDoAbrigo.PROVISORIO`) |
+| a V3 | o roer, o bater e o arranhar como animação: as ações `roer` (o evento 106, o `EventosDaCriatura.ROER`) e `bater` (o 107, o `BATER`) da V3, pelos eventos que o `RoerOAbrigo` manda desde 22/11/2026 (o ROER no 1º estalo e a cada 20 tiques do roer; o BATER a cada batida na porta e a cada batida ou arranhão da N1); antes, o `swing` do jogo, que o nosso modelo não mostra (a 4.5) |
 | a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
 
 ### 4.8 Como rodar
@@ -1035,7 +1035,7 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 - **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AbrigoTest` (as faixas do roer, os tiques e a noite pesada, os
   custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual) e `--tests
   com.devilsden.criaturas.LinguasDasCriaturasTest` (toda chave do código do mod no `en_us` e no `pt_br`).
-- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall gametestsv4abrigo` (o roteiro `alpha-v4p2`
+- **O GameTest:** `gradlew.bat :dev:runGametest` (o trem); no cliente de teste, `/test runall GameTestsV4Abrigo` (o nome da classe como está: a 4.10; o roteiro `alpha-v4p2`
   faz isso no começo) e `/test runall GameTestsV4Corrida` (o roteiro `alpha-aa-v4p2e`; a classe entra no `fabric-gametest` pelo
   `--gametest GameTestsV4Corrida:GameTestsV4Abrigo` do expresso). Cada teste com criatura num lote próprio (`v4a_*`, `v4c_*`), e cada um
   põe o próprio chão (no cliente, a limpeza do jogo deixa ar embaixo da estrutura). A falha de um teste do roer mostra o `estado.motivo` (a
@@ -1132,8 +1132,12 @@ nenhuma linha dela saiu no log: as saídas do `RoerOAbrigo.canUse` antes do plan
 - **O diagnóstico:** cada saída deixa o porquê no `estado.motivo`, que os GameTests mostram na falha: não caça (a fase, o livre), se
   enterrando, sem alvo, sem ponto, longe, no raio de uma fogueira acesa, e a caçada alcança (o `MetasDoAbrigo.alcancaPorque`: no ar, no ar
   escalando, presa na parede, o caminho de agora, o caminho que chega, com os nós). As do "no ar", de sem alvo e de sem ponto também vão ao
-  log, no máximo uma a cada 10 s por criatura. Na falha, o motivo vazio quer dizer que o `canUse` nunca rodou (outra meta de prioridade 1 ou
-  2 com o movimento): toda olhada escreve um.
+  log, no máximo uma a cada 10 s por criatura. Na falha, o motivo vazio é o último plano que saiu OU o `canUse` que nunca rodou (outra
+  meta de prioridade 1 ou 2 com o movimento). O plano: o `PlanoDaBrecha.planejar` zera o motivo ao achar a brecha ou o tampão, e,
+  enquanto ela anda até a parede, bate e rói, nada o reescreve até o plano seguinte (o `motivo()` do `EstadoDoAbrigo`: "vazio se achou"; as olhadas
+  da `GameTestsV4Corrida` leem o vazio como o PLANO); a linha `[abrigo] plano:` do log e as contas da falha (as batidas, as rachaduras)
+  separam os dois casos. Toda olhada fora da vaga de 20 tiques (o `proximoPlano`) escreve o seu; a de dentro da vaga sai sem escrever,
+  e fica o motivo de antes.
 - **A 1ª olhada é sempre sem o ponto:** o `CriaturaDoVirus.tick()` roda o `super.tick()` (as metas) ANTES do `caca().tique()` (a percepção,
   a cada 4 tiques): no 1º tique dela o último ponto ainda não existe. Até aqui essa olhada gastava a vaga de 20 tiques (o `proximoPlano`), e a
   2ª vinha ~1 s depois, com a escaladora já podendo estar na parede.
@@ -1501,6 +1505,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   passava); o filtro nunca afrouxa (no filtro do contexto e, se a V2 ainda a devolver pela folga do contexto, a escolha se refaz com a
   noite). Quando o jogador a vê, a assinatura entra na memória dele (`Memoria.viu`), salva no `EstadoDaNoite`. A caixa do lugar é a maior da
   V2 rastejando (0,99 × 1,75), e a da própria criatura se confere de novo antes de pôr.
+- ⚑ **A encenação que não acha lugar alarga** (a 7ª onda, 22/11/2026, o A-11): sem lugar à vista na faixa até o `preferirAte` da busca,
+  o vulto busca de 16 a 88 blocos (antes, só de 24 a 64) e a revelação de 24 a 64 (antes, de 32 a 48); o vulto busca o dobro do tempo
+  (6 s). O à vista, o escuro e o céu atrás seguem valendo. Na AA-1b (o jogador parado no ponto de nascer), a revelação e os 2 vultos
+  saíram em "nenhum lugar serviu a tempo".
+  ⚑ O controle da AA-1b (22/11/2026, sem o shader, o mesmo ponto e olhar) mostrou que é ONDE ELE OLHA: o lugar só se sorteia no cone
+  do olhar e tem de estar à vista, e quem olha para a encosta perto não ganha nenhum, com qualquer faixa. Agora (o A-11a), sem
+  lugar até o preferir, o sorteio vai ao olhar inteiro do "à vista" (60°, antes 45°), e a metade dos sorteios vai a toda a volta
+  atrás de um lugar só na linha livre, que fica GUARDADO e dispara quando ele vira para lá (conferido de novo, à vista: o à vista, o
+  escuro e a luz seguem); o vulto espera até 30 s (o `VULTO_ESPERA`), a revelação até as 13.200. Quem não vira nunca para um lugar à
+  vista não ganha a encenação: o "à vista" é a regra.
 - **O aviso:** de 5 a 12 s antes de ela nascer, o som longe (a V6) e, em ~80% das caçadas, o Medo de 0,85 (o vento cai, a S2). ⚑ A
   silenciosa vem sem o Medo do aviso (21/11/2026): ao pedir o aviso, a mente pergunta ao diretor se a vaga terá a silenciosa, e o diretor
   escolhe a semente da vaga ali (o registro da noite, que o nascer reaproveita; o evento `escolha` no registro).
@@ -1550,9 +1564,18 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   golpes, pela semente da noite (o `PlanoDaNoite.ensinoGolpes`, numa sorte à parte; o ensino forçado fora da N1, 2), cada um com o
   teto de dano de sempre; no último ela se enterra (a ordem de sempre do fim do ensino, sem ficar perto dele sem bater), e o golpe a
   mais não sai. E a trava: o golpe do ensino nunca tira o último ponto de vida (a vida que vale do modo de medida, e o × 1,5 do Difícil
-  contado): quem chegou ferido não morre na 1ª noite. Tudo no `ContextoDaNoite.golpe`. Antes, o "2 a 3" era só o teto do dano: no
+  contado), e (a 7ª onda) o golpe do ensino não empurra: a trava tira o dano e o empurrão do golpe do ensino, na N1 (no Difícil a 1ª
+  noite é a N2, sem ensino). Tudo no `ContextoDaNoite.golpe`. Antes, o "2 a 3" era só o teto do dano: no
   DEPOIS da AA-1a, o jogador de teste parado levou 8 golpes de 3 em 9 s e morreu (no ANTES, 6 golpes de 2 em ~7 s, com a vida subindo
   entre eles, até o fim do tempo: o golpe da semente era 2, e ela levou 15 s para chegar, contra 9 s no DEPOIS).
+  ⚑ A 7ª onda (22/11/2026): o empurrão de 0,4 do jogo (o `LivingEntity.knockback` de todo dano com entidade) jogava da beira de
+  uma queda o jogador que a trava deixou com 1,0 de vida, e a queda o matava; agora o golpe do ensino sai sem o empurrão (a resistência
+  ao empurrão até o fim do tique, o `ContextoDaNoite.empurra`), e o da caçada comum empurra como no jogo. E o A-11 (a AA-1b): os 15
+  a 25 s contam do CONTATO (a < 16 blocos), não de sair da terra; até ele, o teto de segurança de 60 s depois de sair da terra (o
+  `ENSINO_TETO`). Na AA-1b ela nasceu a 52,9 blocos, chegou no máximo a 19,6 (~1,4 bloco/s) e se enterrou pelo tempo sem contato:
+  quem fica parado via o aviso e nada mais.
+  E (o A-11b, o controle da AA-1b) o ensino NASCE de 24 a 32 blocos, fora da vista (a faixa de sempre só depois da metade da busca,
+  sem lugar ali): a 52,9 blocos ela empacou a ~20 dele; a 31,4, chegou em 6 s.
 - **A graça:** ELA o pegou (⚑ 21/11/2026: a morte pela criatura, ou com uma caçadora na CAÇA atrás dele a < 16 blocos, a queda na fuga, o
   empurrão dela; o plano, a tabela da 2.1, "ela pegou o jogador", e a Q11 no padrão): todas as dele se enterram, e também a que o pegou e
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem
@@ -1561,10 +1584,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   alargado a regra). O `DiretorDaNoite.emGraca(level, uuid)` diz quem está na graça: a V4 o pula ao escolher alvo novo (o
   `Caca.acharQuemVe`, desde o `1a9999e3`) e na volta de um atordoado ou de um enterrar (o `aoVoltar` e o `alvoParaAVolta`, desde
   21/11/2026; a seção 5.2).
-  ⚑ O limite (a AA-1a, o A-09, 22/11/2026): a regra "ela se enterra depois de pegar" mora no diretor e só vale para as criaturas
-  DELE (as que o `DiretorDaNoite` pôs e registrou na vaga). A criatura sem dono, a do `dd criatura abrigo comodo` (só o mod dev a
-  invoca: o diretor põe todas as do jogo), não se enterra depois de pegar: na N5 do abrigo da AA-1a ela matou o jogador de teste 64
-  vezes na mesma noite. Não é defeito de quem joga; quem a usa num teste mede sem a graça (ou usa a caçada do diretor).
+  ⚑ A criatura sem dono (a do `dd criatura abrigo comodo` do mod dev, ou a do `/summon`: o `setDono` só o `DiretorDaNoite.criar` chama)
+  também se enterra quando O PEGA, desde o `66dda177` (21/11/2026): o golpe dela é a fonte da morte, o `MorteNaNoite.depois` lê a
+  criatura no `getEntity` (na morte de verdade e na virtual do modo de medida com a graça, o `comoNoJogo`), o `morteDeNoite` chama o
+  `pego` com ela, e o `pego` lhe manda o ENTERRAR (o ramo `quemPegou.dono() == null`, `DiretorDaNoite.java` l. 1126-1130 no `16f6616b`:
+  "a que nasceu sem o diretor (o /summon) também se enterra"); o jogador entra na graça como com as do diretor. O que fica de fora: a
+  morte sem o golpe dela (a queda na fuga, o empurrão) não dá a graça nem a enterra, porque o `cacandoPerto` só olha as do diretor (o
+  `estado.todasAsAtivas()`); e a sem dono que o caçava sem tê-lo pegado não recebe o ENTERRAR (só deixa de escolhê-lo como alvo novo:
+  o `emGraca` no `Caca.acharQuemVe`). As 64 mortes da N5 do abrigo da AA-1a (o A-09) são do ANTES, o main `71ad5ffc`, sem esse código;
+  o DEPOIS tirou a criatura do cômodo e não a mediu de novo (⚑ 22/11/2026, a AA-docs pela revisão independente: a 1ª versão deste ⚑
+  dizia o contrário, que ela não se enterra depois de pegar e que quem a usa num teste mede sem a graça).
 - **Quem sai do jogo de noite** (o `DISCONNECT`, 21/11/2026) leva as dele: se enterram (fora da janela, saem na hora), e as buscas e as
   encenações dele saem. A mente fica até a noite fechar: quem volta acha a vaga vazia, e a criatura volta pelo aviso de volta (a caçada
   não para). Antes, a caçadora seguia no mundo sem a mente e caçava outro jogador, fora do teto do grupo.

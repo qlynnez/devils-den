@@ -122,6 +122,9 @@ public final class DiretorDaNoite {
 		final long preferirAte;
 		@Nullable
 		LugarDeNascer.Achado melhor;
+		/** O lugar da encenação fora do olhar, só na linha livre: dispara quando ele vira para lá (a 7ª onda, o A-11a). */
+		@Nullable
+		LugarDeNascer.Achado guardado;
 
 		Busca(UUID jogador, TipoDeBusca tipo, Vaga vaga, Papel papel, int golpe, long limite, long preferirAte) {
 			this.jogador = jogador;
@@ -145,6 +148,7 @@ public final class DiretorDaNoite {
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
+		ServerTickEvents.END_SERVER_TICK.register(servidor -> ContextoDaNoite.devolverOEmpurrao());
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> saiu(handler.player));
 		ServerLivingEntityEvents.AFTER_DEATH.register(MorteNaNoite::depoisDaMorte);
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
@@ -557,8 +561,7 @@ public final class DiretorDaNoite {
 				long limite = agora + Math.max(SEGUNDO, JanelaDaNoite.REVELACAO_FIM - r);
 				trocarBusca(m, new Busca(u, TipoDeBusca.REVELACAO, Vaga.PRINCIPAL, Papel.REVELACAO, 0, limite, agora + 2 * SEGUNDO));
 			}
-			case VULTO -> trocarBusca(m, new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + ENCENAR_BUSCA,
-					agora + ENCENAR_BUSCA / 2));
+			case VULTO -> trocarBusca(m, buscaDoVulto(u, agora));
 			case NASCER -> trocarBusca(m, new Busca(u, TipoDeBusca.CACADA, p.vaga(), p.papel(), p.tiques(), agora + NASCER_ESPERA, agora + NASCER_PREFERIR));
 			case CONTATO -> RegistroDaNoite.evento(level, j, degrau, intensidade, "contato", p.raio(), String.format(Locale.ROOT,
 					"%s chegou a < 16, %.1f s depois de nascer", nome(p.vaga()), p.tiques() / (double) SEGUNDO));
@@ -664,6 +667,14 @@ public final class DiretorDaNoite {
 
 	// ---------------------------------------------------------------- as buscas e o nascer
 
+	/**
+	 * A busca do lugar do vulto do plano: a faixa de sempre até o preferir; depois a larga, o olhar inteiro e o lugar guardado fora do
+	 * olhar, até 30 s (a 7ª onda, o A-11a: quem olhava para perto não ganhava o vulto).
+	 */
+	static Busca buscaDoVulto(UUID u, long agora) {
+		return new Busca(u, TipoDeBusca.VULTO, Vaga.PRINCIPAL, Papel.VULTO, 0, agora + VULTO_ESPERA, agora + ENCENAR_BUSCA / 2);
+	}
+
 	/** Põe a busca, trocando a que já havia para a mesma vaga do mesmo jogador (o pedido de novo). */
 	static void trocarBusca(DoMundo m, Busca nova) {
 		m.buscas.removeIf(b -> b.jogador.equals(nova.jogador) && b.tipo == nova.tipo && b.vaga == nova.vaga);
@@ -715,13 +726,29 @@ public final class DiretorDaNoite {
 			}
 			int k = Math.min(orcamento, 3);
 			orcamento -= k;
+			// sem lugar à vista na faixa até o preferir, a encenação alarga a faixa em vez de desistir (a 7ª onda, o A-11: a 1ª noite sempre
+			// mostra); o à vista, o escuro e o céu atrás seguem valendo
+			boolean largo = b.melhor == null && agora >= b.preferirAte;
+			boolean encenacao = b.tipo != TipoDeBusca.CACADA;
+			boolean vulto = b.tipo == TipoDeBusca.VULTO;
+			int perto = vulto ? (largo ? VULTO_PERTO_LARGO : VULTO_PERTO) : largo ? REVELACAO_PERTO_LARGO : REVELACAO_PERTO;
+			int longe = vulto ? (largo ? VULTO_LONGE_LARGO : VULTO_LONGE) : largo ? REVELACAO_LONGE_LARGO : REVELACAO_LONGE;
+			boolean crep = !vulto || crepusculo;
+			// e (o A-11a) o cone do sorteio alarga ao olhar inteiro, e a metade dos sorteios vai a toda a volta, para o lugar GUARDADO fora do
+			// olhar, que dispara quando ele vira para lá: sempre à vista; o ensino nasce de 24 a 32 até a metade da busca (o A-11b)
+			if (encenacao && b.melhor == null && b.guardado != null) {
+				b.melhor = LugarDeNascer.avaliarEncenacao(level, j, b.guardado.pos(), perto, crep);
+			}
+			boolean ensinoPerto = b.papel == Papel.ENSINO && agora < b.limite - NASCER_ESPERA / 2;
 			for (int i = 0; i < k; i++) {
-				LugarDeNascer.Achado a = switch (b.tipo) {
-					case CACADA -> LugarDeNascer.daCacada(level, j, level.random);
-					case VULTO -> LugarDeNascer.daEncenacao(level, j, level.random, VULTO_PERTO, VULTO_LONGE, crepusculo);
-					case REVELACAO -> LugarDeNascer.daEncenacao(level, j, level.random, REVELACAO_PERTO, REVELACAO_LONGE, true);
-				};
-				if (a != null && (b.melhor == null || a.nota() > b.melhor.nota())) {
+				boolean fora = encenacao && largo && i % 2 == 1;
+				LugarDeNascer.Achado a = !encenacao ? LugarDeNascer.daCacada(level, j, level.random, ensinoPerto ? ENSINO_NASCE_PERTO : NASCER_PERTO,
+						ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE)
+						: LugarDeNascer.daEncenacao(level, j, level.random, perto, longe, crep, fora ? 180.0 : largo ? CONE_LARGO : CONE_DA_ENCENACAO,
+								!fora);
+				if (a != null && fora && (b.guardado == null || a.nota() > b.guardado.nota())) {
+					b.guardado = a;
+				} else if (a != null && !fora && (b.melhor == null || a.nota() > b.melhor.nota())) {
 					b.melhor = a;
 				}
 			}

@@ -197,7 +197,8 @@ public class GameTestsV4 implements FabricGameTest {
 		};
 		level.getServer().getPlayerList().placeNewPlayer(new Connection(PacketFlow.SERVERBOUND), jogador);
 		jogador.setGameMode(GameType.SURVIVAL);
-		return jogador;
+		// a rede da higiene (22/11/2026): o jogador sai do mundo quando o teste dele acaba, por qualquer caminho
+		return GameTestsV0.soDoTeste(ajudante, jogador);
 	}
 
 	// ---------------------------------------------------------------- o atordoado (A-G1 a A-G4)
@@ -210,6 +211,8 @@ public class GameTestsV4 implements FabricGameTest {
 		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4101L, jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 400, c, jogador);
 		limpar(ajudante, c);
 		c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 39.0F);
 		ajudante.assertTrue(c.fase() == Fase.ATORDOADA, "39 de uma vez não atordoou: " + c.fase());
@@ -235,6 +238,8 @@ public class GameTestsV4 implements FabricGameTest {
 		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4102L, jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 600, c, jogador);
 		limpar(ajudante, c);
 		c.hurt(ajudante.getLevel().damageSources().playerAttack(jogador), 60.0F);
 		ajudante.assertTrue(c.fase() == Fase.ATORDOADA && c.degrau() == MaquinaDaCriatura.Degrau.GRANDE, "o grande: " + c.fase() + " " + c.degrau());
@@ -277,6 +282,8 @@ public class GameTestsV4 implements FabricGameTest {
 		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4103L, jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 1200, c, jogador);
 		limpar(ajudante, c);
 		var danos = ajudante.getLevel().damageSources();
 		int[] sumidas = new int[2];
@@ -327,6 +334,8 @@ public class GameTestsV4 implements FabricGameTest {
 		chao(ajudante, -2, -2, 4, 9);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 6), 4104L, jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 300, c, jogador);
 		limpar(ajudante, c);
 		var danos = ajudante.getLevel().damageSources();
 		c.hurt(danos.playerAttack(jogador), 39.0F);
@@ -361,6 +370,8 @@ public class GameTestsV4 implements FabricGameTest {
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(4, 1, 4), 0.0F);
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH));
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(4, 1, 9), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA), jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 320, c, jogador);
 		limpar(ajudante, c);
 		ajudante.assertTrue(Percepcao.temLuzNaMao(jogador), "a tocha na mão não conta como luz");
 		AtomicBoolean recuou = new AtomicBoolean();
@@ -400,6 +411,8 @@ public class GameTestsV4 implements FabricGameTest {
 		jogador.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
 		jogador.startUsingItem(InteractionHand.MAIN_HAND);
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(2, 1, 8), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA));
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 500, c, jogador);
 		limpar(ajudante, c);
 		// parada até o jogador sair da invulnerabilidade do nascer (60 tiques): antes, o golpe nem chega ao escudo
 		c.setNoAi(true);
@@ -468,6 +481,8 @@ public class GameTestsV4 implements FabricGameTest {
 		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 1), 0.0F);
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 3), 4105L);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 200, c, jogador);
 		limpar(ajudante, c);
 		c.setNoAi(true);
 		float golpe = (float) c.getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -510,6 +525,8 @@ public class GameTestsV4 implements FabricGameTest {
 		noite(ajudante);
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(1, 1, 44), 180.0F);
 		CriaturaDoVirus c = cacando(ajudante, new BlockPos(1, 1, 1), sementeDoJeito(JeitoDaCaca.BARULHENTA, JeitoDaCaca.SILENCIOSA), jogador);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 200, c, jogador);
 		limpar(ajudante, c);
 		for (int z = -1; z <= 46; z++) {
 			for (int x = -1; x <= 3; x++) {
@@ -554,6 +571,8 @@ public class GameTestsV4 implements FabricGameTest {
 		// escurecer: o motor de luz leva alguns tiques para tirar a luz do céu da sala recém-fechada, e nesses tiques ele estava na penumbra
 		// da meia-noite (a luz 4: agachado, 12 blocos), e ela o achava a 10 (o 3º expresso, 20/11/2026)
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(2, 1, 12), 4106L);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 200, c, jogador);
 		limpar(ajudante, c);
 		c.setNoAi(true);
 		c.setYRot(0.0F);
@@ -605,6 +624,8 @@ public class GameTestsV4 implements FabricGameTest {
 		ServerPlayer jogador = jogadorEm(ajudante, new BlockPos(20, 1, 90), 0.0F);
 		CriaturaDoVirus metal = GameTestsV0.criatura(ajudante, new BlockPos(0, 1, 0), 4107L);
 		CriaturaDoVirus madeira = GameTestsV0.criatura(ajudante, new BlockPos(40, 1, 0), 4108L);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, nada fica solto
+		GameTestsV0.aoFim(ajudante, 100, metal, madeira, jogador);
 		limpar(ajudante, metal, madeira);
 		for (CriaturaDoVirus c : new CriaturaDoVirus[] {metal, madeira}) {
 			c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);

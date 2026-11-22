@@ -101,10 +101,10 @@ pela `PonteDaEntidade`, que toca o som de terra no destino na hora do pedido.
 
 | com | o quê |
 |---|---|
-| o pacote 1 (V-e) | `noite()`, `pesada()` (a V5 escreve; o abrigo só lê); `enterrarEVoltar(int, @Nullable BlockPos)`; o `onClimbable` e o ESCALANDO; o `setCanFloat(true)` religado na `NavegacaoDaCriatura.criar`; as prioridades (o abrigo 1 e 2, o boiar 3, a caça 4); os eventos 106 (o roer) e 107 (o bater), reservados pelo integrador em 20/11/2026 (`EventosDaCriatura.ROER` e `BATER`; o 104 e o 105 são o recuo do facho e o golpe sem efeito, da caça); o abrigo ainda não os emite (hoje o `swing`; conferido em 22/11/2026) |
+| o pacote 1 (V-e) | `noite()`, `pesada()` (a V5 escreve; o abrigo só lê); `enterrarEVoltar(int, @Nullable BlockPos)`; o `onClimbable` e o ESCALANDO; o `setCanFloat(true)` religado na `NavegacaoDaCriatura.criar`; as prioridades (o abrigo 1 e 2, o boiar 3, a caça 4); os eventos 106 (o roer) e 107 (o bater), reservados pelo integrador em 20/11/2026 (`EventosDaCriatura.ROER` e `BATER`; o 104 e o 105 são o recuo do facho e o golpe sem efeito, da caça); o `RoerOAbrigo` os manda desde 22/11/2026 (o ROER no 1º estalo e a cada 20 tiques do roer, o BATER a cada batida e arranhão; o `swing` saiu: a V4D-07) |
 | a V5 | a noite N e a pesada na entidade; os avisos do abrigo (`AvisosDoAbrigo`: a brecha aberta em X s, a porta aberta, a troca de parede, a saída de emergência, o cavar) para o registro; o tempo presa (`EstadoDoAbrigo.tiquesPresa`) |
-| a V6 | os ganchos do som (`SonsDoAbrigo`: o roer, o arranhar, o bater, o rangido, a terra, o apagar da fogueira), hoje com os sons do jogo provisórios |
-| a V3 | o roer, o bater e o arranhar como animação: as ações dos eventos 106 (`roer`) e 107 (`bater`) já existem na V3; falta o abrigo emiti-los (hoje o `swing`) |
+| a V6 | os ganchos do som (`SonsDoAbrigo`: o roer, o arranhar, o bater, o rangido, a terra, o apagar da fogueira); desde 20/11/2026 o `TocadorDoAbrigo` da V6: o roer e o arranhar são os dela, e a batida e o rangido da porta, a terra, o cavar e a fogueira seguem o som do jogo (o `PROVISORIO`) |
+| a V3 | o roer, o bater e o arranhar como animação: as ações dos eventos 106 (`roer`) e 107 (`bater`) já existem na V3, e o abrigo os emite desde 22/11/2026 (a V4D-07) |
 | a L0 | a lenha da fogueira (a tora, a tábua e o carvão) e a espada de fogo |
 
 ## H. A nota ao dono: a madeira morta nas construções

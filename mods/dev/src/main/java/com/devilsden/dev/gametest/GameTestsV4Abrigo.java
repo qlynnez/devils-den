@@ -121,7 +121,7 @@ import net.minecraft.world.phys.Vec3;
  * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
  * relógio de antes no fim.
  * <p>
- * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall gametestsv4abrigo}
+ * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall GameTestsV4Abrigo}
  * (o roteiro {@code alpha-v4p2}).
  */
 public class GameTestsV4Abrigo implements FabricGameTest {
@@ -305,8 +305,12 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	public void aNavegacaoEhANossa(GameTestHelper a) {
 		arena(a);
 		CriaturaDoVirus c = criatura(a, 2, 0, 2, 0x4A01L, 2);
-		ajudarNavegacao(a, c);
-		tirar(a, c);
+		try {
+			ajudarNavegacao(a, c);
+		} finally {
+			// a higiene dos GameTests (22/11/2026): se a conta da navegação falhar, a criatura não fica solta para caçar em outro lote
+			tirar(a, c);
+		}
 		a.succeed();
 	}
 
@@ -570,7 +574,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		BlockPos o = a.absolutePos(BlockPos.ZERO);
 		j.moveTo(o.getX() + x, o.getY() + y, o.getZ() + z, 0.0F, 0.0F);
 		j.setYHeadRot(0.0F);
-		return j;
+		// a rede da higiene (22/11/2026): o ouvinte sai do mundo quando o teste dele acaba, por qualquer caminho
+		return GameTestsV0.soDoTeste(a, j);
 	}
 
 	/** A 1ª semente de {@code base} em diante da SILENCIOSA (o jeito da caça), de 1 coluna e sem o gene de escalar. */
