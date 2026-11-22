@@ -1023,7 +1023,7 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 | o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação do roer (104) e do bater (105) propostos (hoje o `swing`) |
 | a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
 | a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha (hoje os sons do jogo) |
-| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 104 e 105 a pedir ao V-e) |
+| a V3 | o roer, o bater e o arranhar como animação (o `swing` hoje; os eventos 106 e 107, o `EventosDaCriatura.ROER` e o `BATER`, reservados e com a ação da V3, ainda sem quem os emita no abrigo: conferido em 22/11/2026) |
 | a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
 
 ### 4.8 Como rodar
