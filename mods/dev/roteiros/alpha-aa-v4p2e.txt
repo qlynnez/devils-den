@@ -5,6 +5,8 @@
 # aPortaNaN2Abre (o BATER em cada batida). Roda no commit só com os testes (vermelho) e no dos consertos (verde).
 # A classe entra no fabric-gametest do dev só na cópia de trabalho da rodada (a linha é do integrador: o --gametest do expresso).
 # Um mundo novo (o rodada_em.sh apaga o teste_* antes), a semente 20261003, o diretor desligado (só as criaturas dos testes).
+# O clearall com o raio de 64 (a 7ª onda, 22/11/2026): o de 600 varre ±600 em volta (os 3 eixos, ~550 milhões de blocos) e travou o
+# servidor ~145 s na rodada do a12e09d5 (03:54), e os testes sozinhos rodaram fora de compasso; os testes ficam a poucos blocos do jogador.
 distancia 8
 mundo teste_alpha_aa_v4p2e 20261003
 comando gamerule doDaylightCycle false
@@ -19,7 +21,7 @@ esperar 200
 # os 20 lotes da GameTestsV4Corrida (as portas forçadas com até 30 s cada, os outros com até 15 s)
 comando test runall GameTestsV4Corrida
 esperar 9000
-comando test clearall 600
+comando test clearall 64
 sincronizar 200
 esperar 100
 # o aFogueiraApagaEElaChega (até 45 s)
@@ -28,7 +30,7 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.afogueiraapagaeelachega
 esperar 1100
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
 # o aBrechaNoComodoDePedregulho (até 50 s)
@@ -37,7 +39,7 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.abrechanocomododepedregulho
 esperar 1100
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
 # o aPortaNaN1SoApanha (até 20 s)
@@ -46,7 +48,7 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.aportanan1soapanha
 esperar 450
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
 # o aPortaNaN2Abre (até 30 s)
@@ -55,7 +57,7 @@ sincronizar 600
 esperar 200
 comando test run gametestsv4abrigo.aportanan2abre
 esperar 700
-comando test clearall 400
+comando test clearall 64
 sincronizar 200
 esperar 100
 sair
