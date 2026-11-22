@@ -1,0 +1,67 @@
+# A AA-1a da Alpha jogável (21/11/2026): A 1ª NOITE DE UM MUNDO NOVO (a 2ª e a 3ª saíram em 21/11/2026 para caber o censo dos lugares raros e
+# encurtar a fila; a caçada da N3 forçada está no alpha-aa-noites; o DEPOIS pode pôr as 3 de volta), como o jogador as vê, com tudo junto e sem shader (o main
+# 71ad5ffc, o Sound Physics Remastered pela chave -Pdevilsden.som). Nada forçado: o diretor escolhe a N1 (a encenada: o kit, o chamado, o
+# título, a revelação, os vultos, os sinais, a caçada de ensino), a N2 e a N3 sozinho; o MODO DE MEDIDA DESLIGADO (o golpe dela fere e mata
+# de verdade: a mensagem de morte, a graça, o que cai dura até o dia, a noite seguinte um degrau abaixo), como na noite do dono (o
+# alpha-v5-dono). O jogador de teste da E1: PARADO (o que não sabe o que fazer), sempre no ponto de nascer
+# do mundo, com o que o kit pôs na mão. O registro do diretor (saida/aa_n123/noite.csv); o "dd criatura diretor", o
+# "dd criatura contar" e o "ddc som" ao longo de cada noite; o inventário (o kit) antes da 1ª e depois de cada noite; ao meio-dia, o
+# contar (0 vivas) e, no fim, o save do sair (nada no disco).
+# A conta: python lab/calibra_noite.py noites <pasta de build>/run/saida (e a lista da 8.9 do doc 21: o que deve acontecer em cada noite).
+# ⚑ SÓ COM A MÁQUINA SOZINHA:
+#   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
+# ⚑ O ANTES E O DEPOIS (o integrador, 21/11/2026): a 1ª rodada, no main 71ad5ffc, é o ANTES da onda de consertos da revisão
+#   independente (a fogueira segura o aviso e o bote; o golpe não atravessa parede nem vidro; a tocha de parede deixa de ser zona
+#   segura eterna; o PROCURA não sabe onde o jogador está; a silenciosa só depois da 2ª noite de verdade). O DEPOIS é este MESMO
+#   roteiro sobre o main novo: o ramo alpha-aa com o main de então, e ANTES apagar <pasta de build>/run/saves/medida_alpha_aa_3 e medida_alpha_aa_4 (o
+#   rodada_em.sh só apaga os teste_*: sem apagar, o mundo velho reabre com o estado do diretor de antes) e mover o run/saida/aa_*
+#   do ANTES para uma pasta ao lado; a mesma chamada:
+#   bash .../maquina_sozinha.sh AA-1a bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-noite1 alpha-aa-noites-b
+limite 25
+distancia 12
+mundo medida_alpha_aa_3 20261003
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida desligar
+comando ddc som registro liga
+sobrevivencia
+esperar 100
+comando data get entity @s Inventory
+comando data get entity @s SelectedItem
+comando dd criatura registrar aa_n123
+# ---------------------------------------------------------------- a 1ª noite (N1), parado
+comando time set 11000
+comando dd teste jogador parado 48 aa_n1_parado
+comando ddc som
+esperar 1600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2400
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3500
+comando dd criatura diretor
+comando dd teste jogador desligar
+comando data get entity @s Inventory
+comando time set 30000
+esperar 100
+comando dd criatura contar 256
+comando ddc som
+comando dd criatura registrar parar
+# ---------------------------------------------------------------- o meio-dia: nada vivo, nada no disco
+comando time set 30000
+esperar 200
+comando dd criatura contar 256
+sincronizar 600
+sair
