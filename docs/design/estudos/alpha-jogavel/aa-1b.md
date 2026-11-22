@@ -38,9 +38,10 @@ cobre: a 2ª metade do pacote 1 da autoauditoria da Alpha jogável (o corte do i
 | a prova do conserto do A-11 (a N1 com o Baixo, o jogador virando uma vez em cada janela) | `alpha-aa1b-n1-k` | `medida_alpha_aa_11` (20261003) | a máquina sozinha | 04:55 a 05:09 |
 | R7, a prova do caminho da 2ª noite do dono (até o `entregar`) | `alpha-aa1b-dono2-prova` | `teste_aa1b_dono2` (20261122), a pasta do dono | a fila | 05:14 a 05:19 |
 | a prova dos vultos do A-11 (o jogador virando 10 s a cada ~37 s), no main final | `alpha-aa1b-n1-v` | `medida_alpha_aa_12` (20261003) | a máquina sozinha | (a medir) |
-| R4, as pranchas (as 16 ações, de perto, as condições reais, a caça no escuro, o loot), o Baixo | `alpha-aa1b-pranchas` | `teste_aa1b_pranchas` (20261003) | a fila | (a medir) |
-| R3, o kit de escuta (o vento, o eco, a voz, os 5 materiais novos), com o WAV do jogo | `alpha-aa1b-kit` | `teste_aa1b_kit` (20261003) | a máquina sozinha + o `som_wav.sh` | (a medir) |
-| a luma da rua à meia-noite nos 5 degraus (o brilho 0,5 e o 1,0) | `alpha-aa1b-luma` | `teste_aa1b_luma` (20261003) | a fila | (a medir) |
+| R4, as pranchas (as 16 ações, de perto, as condições reais, a caça no escuro, o loot), o Baixo | `alpha-aa1b-pranchas` | `teste_aa1b_pranchas` (20261003) | a fila | 07:38 a 07:47 |
+| R3, o kit de escuta (o vento, o eco, a voz, os 5 materiais novos), com o WAV do jogo | `alpha-aa1b-kit` | `teste_aa1b_kit` (20261003) | a máquina sozinha + o `som_wav.sh` | 08:00 a 08:23 |
+| a luma da rua à meia-noite nos 5 degraus (o brilho 0,5 e o 1,0) | `alpha-aa1b-luma` | `teste_aa1b_luma` (20261003) | a fila | 08:25 a 08:32 |
+| de perto refeito (na R4, a vitrine de 1 não caiu na frente da câmera; aqui o `summon` a 3 blocos) | `alpha-aa1b-perto` | `teste_aa1b_perto` (20261003) | a fila | (a medir) |
 
 Sem o jogo, depois: `lab/calibra_noite.py noites|presa`, `lab/entidades_no_save.py`, `lab/captura.py`, `lab/analisa_som.py tudo|kit` e o
 `aa1b_analise.py` da pasta de medida (o FPS de fundo das noites, o custo alinhado às janelas do `MedidorDoDesenho`, a luma, as pranchas).
@@ -61,7 +62,7 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 | G0.3b nenhuma janela modal | ✓ (a vigia: "abriu com a propriedade" em toda rodada com o render; e matou, às 04:01, o controle que abriu sem o Sodium: o lote da AA-1b, consertado) | os `vigia.log` |
 | G0.4 a G0.7 o FPS de base, do Sodium, do Iris e do Photon cru | ✓ coberto (a G0, 20/11, a tela cheia e a máquina sozinha; a base não muda com a junção) | o doc 24 §3 |
 | G0.8 a G0.15, G0.17 as regressões | ✓ coberto (a G0 sem shader; a Atmosfera debaixo do shader final, a G1-p2: `g1-atmosfera-ultra.jpg`) | o doc 24 §4 e §7.6 |
-| G0.16 os veículos com o Iris (a G0b) | (a medir: os veículos da vitrine do loot no Baixo, a R4) | — |
+| G0.16 os veículos com o Iris (a G0b) | ✓ hoje (o ônibus, o hatch, a ambulância e o baú da vitrine da L2 no Baixo: inteiros, a ferrugem e os vidros, nada do avesso) | `aa-1b-loot.jpg` |
 | G0.18 a criatura com o Sodium e o Iris | ✓ hoje (as 20 criaturas inteiras no Mínimo, no Baixo e no Ultra; a sombra delas no Ultra) | as fotos `aa1b_custo_*_20_*` |
 | G0.19 o log | ✓ hoje (0 "Failed to load model" e 0 "Invalid rotation" em todas as rodadas; o único ERROR, o 401 do dev) | os logs |
 | G1.1 a cópia do Photon | ✓ hoje (o sha512 do `photon-b7a37418.zip` igual ao do manifesto; o `LICENSE` MIT) | lido |
@@ -73,7 +74,7 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 | G1.10 os 4 perfis abrem | ✓ hoje ("Using shaderpack: DevilsDenShaders.zip" em toda rodada com o shader; 0 "Failed to create shader rendering pipeline") | os logs |
 | G1.11 a G1.14 a Atmosfera debaixo do shader | ✓ coberto (a G1-p2, o mesmo shader) | `g1-atmosfera-parcial.jpg`, `g1-atmosfera-ultra.jpg` |
 | G1.15 o diff só no shader | ✓ (histórico: o ramo da G1) | — |
-| G1.16 a G1.18 a noite pelo alvo | ✓ a G1-p2 (±3%); hoje, a luma nos 5 degraus: (a medir) | — |
+| G1.16 a G1.18 a noite pelo alvo | ✓ hoje: a rua à meia-noite na mesma tela e na mesma rodada, contra o Mínimo (20,84 no 0,5; 29,76 no 1,0): a imagem de +1,1% a +3,9% no 0,5 e de +3,5% a +5,4% no 1,0; a rua de -0,3% a -3,1% (o critério ±8%); nenhuma rua abaixo de -8% | `aa-1b-degraus.jpg`; `resultados\luma\` |
 | G1.19 o FPS de cada perfil, G1.20 as fotos, G1.21 o doc | ✓ a G1-p2 | o doc 24 §7 |
 | G3.1 a G3.3 o botão, a tela, o "Personalizado" | ✓ a G3 (21/11) | `g3-telas.jpg` |
 | G3.4 a escolha guardada | ✓ hoje ("o degrau guardado: baixo (22/11/2026 03:33)" na abertura seguinte) | `saida_alpha-aa1b-n1-k.log` |
@@ -84,7 +85,7 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 | G3.18, G3.19 os padrões do YOSBR | ✓ hoje pela leitura (`version:3465`, as opções do Baixo, `directionalAudio:true`, nenhum brilho; o `iris.properties` com o nosso desligado) | lido |
 | G3.20 a JUnit | ✓ o trem | — |
 | G3.21 o FPS dos degraus | ✓ com ressalva, a G3 (a janela de 1.920 × 1.175); não refeito (o corte do integrador). A tela cheia pegou em toda medida desta noite: a G3.21 em tela cheia pede só o lote da G3 (42 min) com a máquina livre | o doc 24 §8.7 |
-| G3.22 a luma da noite em cada degrau | (a medir) | — |
+| G3.22 a luma da noite em cada degrau | ✓ hoje: o Baixo +3,9%, o Médio +1,9%, o Alto +2,0%, o Ultra +1,1% (o 0,5): **o Médio, o Alto e o Ultra, que clareavam a noite de 7,5% a 12% na G3 (o shader do WIP), agora ficam a +2%** (o shader da G1-p2) | `aa-1b-degraus.jpg` |
 | G3.23, G3.24 a pasta nova e a troca | ✓ a G3; a pasta nova de novo hoje (a R0 e a R7) | — |
 | G3.25 o log | ✓ hoje (nenhum ERROR do `devilsden_graficos`, nenhuma exceção do Sodium ou do Iris) | os logs |
 
@@ -94,25 +95,34 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 |---|---|---|
 | V1.29 o custo do desenho com a máquina sozinha (nunca tinha rodado) | ✓ (a seção 5) | `resultados\custo\` |
 | V2.66 o FPS da vitrine de 48 | ✓ a V2 (20/11, a máquina sozinha); hoje, as 20 nos 3 degraus (a seção 5) | — |
-| V1.24 a 2ª passada a 3 blocos, V1.27 a sombra | (a medir: a R4, de perto no Baixo, no Ultra e no Mínimo); a sombra no Ultra já se vê nas fotos do custo (o perfil liga a sombra das entidades: cada criatura se desenha 2 vezes) | — |
-| V2.65 a prancha das condições reais | (a medir: a R4) | — |
-| V3 P-05 e A-01 a A-16 as 16 ações; R-08 a R-10 | (a medir: a R4) | — |
-| V3 P-06 o bote com o aviso, de noite | (a medir: a R4, a caça no escuro) | — |
-| E1-1 o `medir_fps`, E1-6 o `andar` e o `olhar` | ✓ hoje (30 medidas; o `olhar` nas viradas da prova do A-11; o `andar` no kit) | os `roteiro.log` |
+| V1.24 a 2ª passada a 3 blocos | (a medir: o de perto refeito) | — |
+| V1.27 a escala e a sombra | ✓ hoje: a sombra embaixo de cada uma no Ultra (o perfil desenha a sombra das entidades); no Mínimo e no Baixo, as sombras das entidades desligadas pelo degrau, sem sombra | `aa-1b-criaturas-reais.jpg` (a 1ª linha) |
+| V2.65 a prancha das condições reais | ✓ hoje, no Baixo e no Mínimo: pela lua, com a tocha no chão, queimando e com a tocha na mão. ⚠ As distâncias saíram ~11 e ~27 blocos, não 8 e 24 (a vitrine de 3 caiu 3 blocos mais longe, do lugar do jogador), e a tocha no chão, a ~7 blocos delas. Pela lua, só o contorno; queimando, lê-se o fogo; a tocha na mão só ilumina com o shader (a Q44) | `aa-1b-criaturas-reais.jpg` |
+| V3 P-05 e A-01 a A-16 as 16 ações no jogo | ✓ hoje: as 18 capturas (as 16 ações, o rastejar em 2 velocidades e o bote canhoto) sem quadro perdido, no Baixo; as poses se leem (o sair da terra pela metade, o enterrar quase todo, o atordoado caído, o de pé erguido, o roer e o bater com a pose da V4-p2f) | `aa-1b-criaturas-acoes.jpg`; as folhas e os vídeos em `resultados\pranchas\aa1b_v3_*\` |
+| V3 P-06 o bote com o aviso, de noite | ✓ a captura (14 s; o bote a 1,3 bloco 14 s depois de invocada); **no escuro, no Baixo e no brilho 0,5, ela quase não se vê até chegar** (a folha: um vulto escuro); o aviso se ouve (o kit), não se lê na imagem | `resultados\pranchas\aa1b_caca_no_escuro\` (a folha e o vídeo) |
+| V3 R-08 o braço solto, R-09 a mistura (nenhum salto ao parar e ao andar) | — o julgamento do movimento é do olho, nos vídeos (`video.mp4` de cada captura); a AA-1b viu um quadro de cada | — |
+| V3 R-10 a escalada | — nenhuma semente que escala nas capturas | — |
+| E1-1 o `medir_fps`, E1-6 o `andar` e o `olhar` | ✓ hoje (31 medidas; o `olhar` nas viradas da prova do A-11; o `andar` no kit) | os `roteiro.log` |
 | E1-2 o FPS de base | ✓ a E1 (20/11); não refeito: a referência de hoje é o Mínimo de cada medida | — |
-| E1-13, E1-14, E1-17, E1-19, E1-21 o WAV, o `gravar_som`, o `volume`, o `analisa_som.py`, o kit | (a medir: a R3) | — |
-| E1-15, E1-18 o `gravar` e o `captura.py` | (a medir: a R4) | — |
+| E1-13, E1-14, E1-17 o WAV do jogo, o `gravar_som`, o `volume` | ✓ hoje (o "Wave File Writer" no log; 34 trechos com os segundos pedidos; o vento e o clima calados no eco) | `resultados\kit\` |
+| E1-15, E1-18 o `gravar` e o `captura.py` | ✓ hoje (19 capturas, 0 quadros perdidos; as folhas e os vídeos) | `resultados\pranchas\` |
+| E1-19 o `analisa_som.py`, E1-21 o kit | ✓ hoje (o `tudo` em 33 trechos; o trecho de 600 s não coube na memória do `tudo` e do espectrograma, e o `vento` dele rodou à parte; o kit de 30 sons) | `C:\Users\pedro\.devilsden-build\kit-escuta\AA-1b\` |
 | E1-16 o peso da captura | ✓ a E1 (20/11); não refeito (nenhuma medida de FPS durante uma gravação) | — |
-| E1-20 a estação em lote | — não usada: as pranchas e o kit saíram do lote da AA-1b e do `analisa_som.py kit`, numa rodada por tipo | — |
-| S0 os 5 materiais novos "a ouvir" | (a medir: a R3; o ouvido é do dono) | — |
+| E1-20 a estação em lote | — não usada: as pranchas e o kit saíram do lote da AA-1b e do `analisa_som.py kit`, uma rodada por tipo | — |
+| S0 os 5 materiais novos "a ouvir" | ✓ gravados (os passos e o quebrar de cada um; os centroides se separam: o vidro ~6,1 kHz, o plástico ~3 a 5 kHz, o saco ~3 kHz, o papel ~1,4 a 1,6 kHz, a borracha ~0,7 a 1,3 kHz); o ouvido é do dono (o kit, de 21 a 30) | o kit |
 | S1.4, S1.4b o FPS com o mod | ✓ a S1 (no dispositivo de verdade, a perda de -1,7% a +1,3%); hoje o SPR ligado em toda medida | o doc 23 S1.8 |
-| S1.5a, S1.5b o RT60 dentro e fora | (a medir: a R3) | — |
+| S1.5a o RT60 dentro e fora | ✓ hoje, **igual à S1 no preset padrão**: o ar livre 0,03 / 0,08 s (o EDT / o T20); o quarto 1,01 / 2,83; a igreja 0,07 / 0,21; o mercado 0,42 / 2,92; o metrô 1,16 / 3,00; o galpão 0,78 / 3,52 | `resultados\kit\analise.csv` |
+| S1.5b os passos e a criatura dentro e fora | ✓ hoje (os passos dentro viram um evento só, com a cauda; a voz a 5 blocos no metrô, o T20 2,0 s) | idem |
 | S1.6 o kit dos 3 presets | ✓ a S1 (`kit-escuta\S1\`); a escolha entre o sutil, o padrão e o catedral é do dono | o doc 23 S1.7 |
-| S2.19 a gravação de 10 min do vento | (a medir: a R3) | — |
+| S2.19 a gravação de 10 min do vento | ✓ hoje: 600 s ao ar livre no leito seco, a autocorrelação do envelope sem pico de repetição (a descorrelação em 1,7 s; o maior pico depois de 2 s, 0,30 em 2,0 s, é o fim dela) | `resultados\kit\aa1b_vento_dia\vento.png` |
 
 ### 3.3 O medidor em números
 
-(a medir: a contagem final depois da R4, da R3 e da luma)
+| o grupo | as linhas | ✓ hoje | ✓ coberto pela medida da frente (citada) | ✗ | — (o porquê na linha) |
+|---|---|---|---|---|---|
+| os gráficos (a G0, a G1, a G3; a G0b é a G0.16) | 66 | 32 | 33 | 1 (a G1.6: o Baixo abaixo dos 60 na cidade, a Q53) | 0 |
+| as que a AA-1a deixou (V1, V2, V3, E1, S0, S1, S2) | 45 | 25 | 9 | 0 | 11 (a V1.24 a medir; o movimento da V3, R-08 e R-09, ao olho do dono; a R-10 sem semente que escala; a E1-20 não usada) |
+| **o total** | **111** | **57** | **42** | **1** | **11** (nenhum cortado calado) |
 
 ## 4. As noites com tudo junto
 
@@ -197,13 +207,30 @@ do nosso desenhista, que com o shader corre em paralelo à placa: o custo de ver
   chão (as fotos `aa1b_custo_ultra_20_*`); no Mínimo, no Baixo e no Médio, não. É o "pede placa forte", não um defeito.
 - Os vértices batem com a V1 (20 → 88.440 na V1, 93.920 aqui com 11 no nível 0 e 9 no nível 1). A V1.29 rodou enfim com a máquina sozinha.
 
-## 6. As pranchas do dono
+## 6. As pranchas do dono (pequenas, jpg, em `docs/design/estudos/alpha-jogavel/`)
 
-(a medir: a R4 e a luma)
+| a prancha | o que mostra | o que a AA-1b viu |
+|---|---|---|
+| `aa-1b-criaturas-acoes.jpg` | as 16 ações da criatura no jogo (18 capturas: o rastejar em 2 velocidades e o bote canhoto), no Baixo, 3 sementes; um quadro a 45% de cada captura, recortado e clareado 1,6× | as poses se leem; as 3 criaturas têm contornos diferentes; a pele é escura (o desenho do dono), quase sem detalhe à meia-noite mesmo no chão aceso |
+| `aa-1b-criaturas-reais.jpg` | de perto nos 3 degraus, as 20 com e sem a sombra, as condições reais (a lua, a tocha no chão, o fogo, a tocha na mão) no Baixo e no Mínimo, e a caça no escuro | no escuro e pela lua, só o contorno (o terror); queimando, o fogo se lê de longe; a tocha na mão só ilumina com o shader; **de perto: a refazer** (a vitrine de 1 não caiu na frente da câmera) |
+| `aa-1b-loot.jpg` | os 6 móveis que guardam mais perto do centro da metrópole, de fora e abertos (a tela do jogo com os itens), e 2 veículos abertos com o sinal da tampa | **1 dos 6 móveis tinha itens** (o armário de cozinha: maçãs e carne); a geladeira, o gaveteiro, o guarda-roupa, o criado-mudo e a estante abriram vazios (a conta da L1: ~29% dos guardados da metrópole têm a tabela); o ônibus deu 1 maçã e o baú, os pães (a vitrine cheia da L2). Só itens da Alpha. Um defeito do roteiro: a foto "de fora" do criado-mudo pegou a tela anterior ainda aberta |
+| `aa-1b-degraus.jpg` | a rua da avenida à meia-noite nos 5 degraus, no brilho 0,5 e no 1,0 | a noite igual em todos (a seção 3.1, a G3.22) |
 
-## 7. O kit de escuta final
+Pela [[aa-1a]]: `aa-1a-vitrine.jpg` e `aa-1a-sintetico.jpg`; pela G1 e pela G3: `g1-noite-5-degraus.jpg`, `g1-atmosfera-ultra.jpg`,
+`g1-sombra-dos-veiculos.jpg`, `g3-degraus.jpg` e `g3-telas.jpg` (o dia nos 5 degraus, com o shader do WIP).
 
-(a medir: a R3)
+## 7. O kit de escuta final (`C:\Users\pedro\.devilsden-build\kit-escuta\AA-1b\`, fora do Git: 30 sons, 106 MB)
+
+O `analisa_som.py kit`, na convenção da S1 e da V6: os WAV e os espectrogramas numerados e o `OUVIR.txt` (o que ouvir em cada um e as
+medidas). O preset do eco é o padrão do pack; o vento e o clima calados no eco e na voz (o volume 0 PARA o laço do vento: ele foi gravado
+antes). Para ouvir de fone:
+
+| os números | o que | as medidas |
+|---|---|---|
+| 01 a 03 | **o vento**: de dia (o 1º minuto; os 600 s inteiros ficam em `resultados\kit\aa1b_vento_dia\`), à meia-noite e dentro de uma caixa de pedra | o mesmo nível de dia e de noite (-26,8 e -26,5 dBFS), o tom da noite ~17% mais baixo; dentro, 10 dB abaixo e abafado (o centroide ~470 Hz); os 10 min sem repetição |
+| 04 a 12 | **o eco**: o ar livre (a referência), o quarto, a igreja, o mercado, o metrô e o galpão, os estalos e os passos | o EDT de 0,03 s (fora) a 1,16 s (o metrô); o T20 de 0,08 a 3,5 s (a S1.5a) |
+| 13 a 20 | **a voz**: a 5, 15, 30 e 60 blocos ao ar livre, a 5 no metrô, a silenciosa a 12 (nada) e a 5, e os eventos (o aviso, o bote) | -30, -38, -44 e -51 dBFS pela distância, a camada de longe mais escura (846 Hz contra ~1.290); no metrô, a cauda de 2,0 s |
+| 21 a 30 | **os 5 materiais novos da S0**: o vidro, o plástico, o papel, a borracha e o saco, os passos e o quebrar | os centroides separados (a S0 "a ouvir") |
 
 ## 8. A 2ª noite do dono (a Q23), pronta para ele
 
