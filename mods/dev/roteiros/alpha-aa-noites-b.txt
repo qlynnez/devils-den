@@ -68,6 +68,9 @@ comando dd criatura registrar aa_abrigo_n5
 esperar 600
 comando dd criatura abrigo comodo 5
 esperar 20
+# o DEPOIS (o A-09 da AA-1a): a criatura do cômodo não é do diretor e não respeita a graça (no ANTES matou o jogador de teste 64 vezes);
+# fica o cômodo posto, e a caçada da N5 é a do diretor
+comando kill @e[type=devilsden_criaturas:criatura]
 comando dd criatura abrigo postos
 comando dd teste jogador parado 48 aa_abrigo_n5
 esperar 1200
