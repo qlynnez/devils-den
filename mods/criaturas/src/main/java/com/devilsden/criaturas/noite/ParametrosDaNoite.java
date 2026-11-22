@@ -172,6 +172,9 @@ public final class ParametrosDaNoite {
 	public static final int ENSINO_DURA_MAX = 25 * SEGUNDO;
 	public static final int ENSINO_GOLPE_MIN = 2;
 	public static final int ENSINO_GOLPE_MAX = 3;
+	/** "Ela vem, bate de 2 a 3 e vai embora" (o doc 21 8.9; a AA-1a, o A-10): os golpes da caçada de ensino, pela semente da noite. */
+	public static final int ENSINO_GOLPES_MIN = 2;
+	public static final int ENSINO_GOLPES_MAX = 3;
 	/** Acaba quando o jogador quebra a vista: ≥ 4 s sem a linha livre, a ≥ 12 blocos. */
 	public static final int ENSINO_VISTA_QUEBRADA = 4 * SEGUNDO;
 	public static final double ENSINO_LONGE = 12.0;
