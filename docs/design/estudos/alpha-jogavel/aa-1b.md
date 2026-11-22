@@ -41,7 +41,7 @@ cobre: a 2ª metade do pacote 1 da autoauditoria da Alpha jogável (o corte do i
 | R4, as pranchas (as 16 ações, de perto, as condições reais, a caça no escuro, o loot), o Baixo | `alpha-aa1b-pranchas` | `teste_aa1b_pranchas` (20261003) | a fila | 07:38 a 07:47 |
 | R3, o kit de escuta (o vento, o eco, a voz, os 5 materiais novos), com o WAV do jogo | `alpha-aa1b-kit` | `teste_aa1b_kit` (20261003) | a máquina sozinha + o `som_wav.sh` | 08:00 a 08:23 |
 | a luma da rua à meia-noite nos 5 degraus (o brilho 0,5 e o 1,0) | `alpha-aa1b-luma` | `teste_aa1b_luma` (20261003) | a fila | 08:25 a 08:32 |
-| de perto refeito (na R4, a vitrine de 1 não caiu na frente da câmera; aqui o `summon` a 3 blocos) | `alpha-aa1b-perto` | `teste_aa1b_perto` (20261003) | a fila | (a medir) |
+| de perto refeito (na R4, a vitrine de 1 não caiu na frente da câmera; aqui o `summon` a 3 blocos) | `alpha-aa1b-perto` | `teste_aa1b_perto` (20261003) | a fila | 08:3x a 08:48 |
 
 Sem o jogo, depois: `lab/calibra_noite.py noites|presa`, `lab/entidades_no_save.py`, `lab/captura.py`, `lab/analisa_som.py tudo|kit` e o
 `aa1b_analise.py` da pasta de medida (o FPS de fundo das noites, o custo alinhado às janelas do `MedidorDoDesenho`, a luma, as pranchas).
@@ -95,7 +95,7 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 |---|---|---|
 | V1.29 o custo do desenho com a máquina sozinha (nunca tinha rodado) | ✓ (a seção 5) | `resultados\custo\` |
 | V2.66 o FPS da vitrine de 48 | ✓ a V2 (20/11, a máquina sozinha); hoje, as 20 nos 3 degraus (a seção 5) | — |
-| V1.24 a 2ª passada a 3 blocos | (a medir: o de perto refeito) | — |
+| V1.24 a 2ª passada a 3 blocos | — a foto de perto (3 blocos, o chão aceso, 2 sementes, 3 degraus) não distingue a 2ª passada (a úmida) em nenhum degrau; o código a prova (a V1). O que a foto mostra: a observação O-1 da seção 9 | `resultados\perto\` |
 | V1.27 a escala e a sombra | ✓ hoje: a sombra embaixo de cada uma no Ultra (o perfil desenha a sombra das entidades); no Mínimo e no Baixo, as sombras das entidades desligadas pelo degrau, sem sombra | `aa-1b-criaturas-reais.jpg` (a 1ª linha) |
 | V2.65 a prancha das condições reais | ✓ hoje, no Baixo e no Mínimo: pela lua, com a tocha no chão, queimando e com a tocha na mão. ⚠ As distâncias saíram ~11 e ~27 blocos, não 8 e 24 (a vitrine de 3 caiu 3 blocos mais longe, do lugar do jogador), e a tocha no chão, a ~7 blocos delas. Pela lua, só o contorno; queimando, lê-se o fogo; a tocha na mão só ilumina com o shader (a Q44) | `aa-1b-criaturas-reais.jpg` |
 | V3 P-05 e A-01 a A-16 as 16 ações no jogo | ✓ hoje: as 18 capturas (as 16 ações, o rastejar em 2 velocidades e o bote canhoto) sem quadro perdido, no Baixo; as poses se leem (o sair da terra pela metade, o enterrar quase todo, o atordoado caído, o de pé erguido, o roer e o bater com a pose da V4-p2f) | `aa-1b-criaturas-acoes.jpg`; as folhas e os vídeos em `resultados\pranchas\aa1b_v3_*\` |
@@ -121,7 +121,7 @@ O ✓ e o ✗ são do medido hoje, ou da medida da frente que a cobre, citada; o
 | o grupo | as linhas | ✓ hoje | ✓ coberto pela medida da frente (citada) | ✗ | — (o porquê na linha) |
 |---|---|---|---|---|---|
 | os gráficos (a G0, a G1, a G3; a G0b é a G0.16) | 66 | 32 | 33 | 1 (a G1.6: o Baixo abaixo dos 60 na cidade, a Q53) | 0 |
-| as que a AA-1a deixou (V1, V2, V3, E1, S0, S1, S2) | 45 | 25 | 9 | 0 | 11 (a V1.24 a medir; o movimento da V3, R-08 e R-09, ao olho do dono; a R-10 sem semente que escala; a E1-20 não usada) |
+| as que a AA-1a deixou (V1, V2, V3, E1, S0, S1, S2) | 45 | 25 | 9 | 0 | 11 (a V1.24 não se lê na foto; o movimento da V3, R-08 e R-09, ao olho do dono; a R-10 sem semente que escala; a E1-20 não usada) |
 | **o total** | **111** | **57** | **42** | **1** | **11** (nenhum cortado calado) |
 
 ## 4. As noites com tudo junto
@@ -212,7 +212,7 @@ do nosso desenhista, que com o shader corre em paralelo à placa: o custo de ver
 | a prancha | o que mostra | o que a AA-1b viu |
 |---|---|---|
 | `aa-1b-criaturas-acoes.jpg` | as 16 ações da criatura no jogo (18 capturas: o rastejar em 2 velocidades e o bote canhoto), no Baixo, 3 sementes; um quadro a 45% de cada captura, recortado e clareado 1,6× | as poses se leem; as 3 criaturas têm contornos diferentes; a pele é escura (o desenho do dono), quase sem detalhe à meia-noite mesmo no chão aceso |
-| `aa-1b-criaturas-reais.jpg` | de perto nos 3 degraus, as 20 com e sem a sombra, as condições reais (a lua, a tocha no chão, o fogo, a tocha na mão) no Baixo e no Mínimo, e a caça no escuro | no escuro e pela lua, só o contorno (o terror); queimando, o fogo se lê de longe; a tocha na mão só ilumina com o shader; **de perto: a refazer** (a vitrine de 1 não caiu na frente da câmera) |
+| `aa-1b-criaturas-reais.jpg` | de perto nos 3 degraus, as 20 com e sem a sombra, as condições reais (a lua, a tocha no chão, o fogo, a tocha na mão) no Baixo e no Mínimo, e a caça no escuro | de perto (refeito pelo `summon`, 2 sementes): o contorno e o volume se leem, as 2 sementes bem diferentes; **com o shader, a pele fica mais escura que no Mínimo sob a mesma luz** (a O-1); no escuro e pela lua, só o contorno (o terror); queimando, o fogo se lê de longe; a tocha na mão só ilumina com o shader; na caça no escuro, ela é um vulto até o bote |
 | `aa-1b-loot.jpg` | os 6 móveis que guardam mais perto do centro da metrópole, de fora e abertos (a tela do jogo com os itens), e 2 veículos abertos com o sinal da tampa | **1 dos 6 móveis tinha itens** (o armário de cozinha: maçãs e carne); a geladeira, o gaveteiro, o guarda-roupa, o criado-mudo e a estante abriram vazios (a conta da L1: ~29% dos guardados da metrópole têm a tabela); o ônibus deu 1 maçã e o baú, os pães (a vitrine cheia da L2). Só itens da Alpha. Um defeito do roteiro: a foto "de fora" do criado-mudo pegou a tela anterior ainda aberta |
 | `aa-1b-degraus.jpg` | a rua da avenida à meia-noite nos 5 degraus, no brilho 0,5 e no 1,0 | a noite igual em todos (a seção 3.1, a G3.22) |
 
@@ -296,6 +296,7 @@ KeyboardInput do jogo)". O lote fechou de fora só o java daquela pasta, sem esc
 | A-11b | a V5-p1 — **consertado no `9bc04e81`** | **O ensino que nasce longe não chega:** nascida a 52,9 blocos com 19 s de ensino, ela chegou a 19,6 blocos e se enterrou pelo tempo, sem contato | `resultados\noites2\aa1b_n1_parado\jogador_resumo.txt` (o `distancia_min` 19,56) | o ensino nasce a 24 a 32 blocos e o tempo conta do contato, o teto de 60 s (feito; provado: 25,6 blocos, o contato em 4 s) |
 | A-11c | a V5-p1 (observação, a julgar) | **O ensino dá 1 golpe, não 2 a 3:** com o jogador parado que não olha para ela, a vista se quebra cedo, e ela sai pela saída de emergência 7 a 9 s depois do contato (no controle e na prova) | o `sumiu` às 19.331 em `resultados\n1-k\aa1b_n123_k\noite.csv` | se o ensino deve dar sempre 2 a 3 golpes, a vista quebrada conta só depois do 2º golpe (a V5-p1 olha o caminho que encerrou o ensino) |
 | A-01, A-02, A-04 | a V4, a V5 e o dono (abertos desde a AA-1a) | o corredor do ermo e o parado ainda morrem; o tempo presa, o p95 2 s por minuto | a seção 4.1 | os da AA-1a (a Q51 e a decisão do integrador) |
+| O-1 | a G2 (o `entity.properties` da criatura, no anel 3) e a G1; o dono decide | **Com o shader, a pele da criatura fica mais escura que no Mínimo sob a mesma luz de bloco 15:** de perto (3 blocos), os pixels escuros dela com a luma mediana 18,4 no Mínimo, 12,1 no Baixo e 14,7 no Ultra (o chão aceso em volta, 106, 92 e 96): ~24% menos contraste contra o chão no Baixo, e o detalhe da pele (o que separa uma criatura da outra) quase some. A noite da cena é igual (a G1); a criatura, não. Pode ser bom para o terror, ou um degrau que esconde a variedade | `resultados\perto\aa1b_perto_minimo.png` e `_baixo.png` (o mesmo enquadramento) | a G2 mapear a criatura no `entity.properties` (o material e a emissão) e medir de novo de perto; ou o dono aceitar (a pergunta) |
 | — | a G1 e o dono (a Q53) | o Baixo na cidade, de noite, com a caçada: 45 FPS de média e o 1% a 15 (a tela cheia) | `resultados\noites1\aa1b_rua_foge_fps\resumo.csv` | a resposta da Q53 (o MakeUp no Baixo, o Baixo sem shader, ou fica) |
 
 ## 10. O que não foi feito (com o porquê)
