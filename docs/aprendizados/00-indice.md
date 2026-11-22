@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **83 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **84 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -66,6 +66,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-decalque-no-ar]] | o decalque (plano em parte transparente: os furos, a fuligem, o rasgo) só vale colado a 0,3–0,7 px de uma chapa que aparece sempre junto; na peça que pode faltar, ele vai com a peça; o furo de bala é marca opaca | FORTE | jogo |
 | [[o-pendurado-preso-de-verdade]] | o pendurado só existe preso de verdade: o apoio firme (o teto acima, a parede atrás) e o modelo encostado nele por peças de 1 px ou mais, sem ar (o fio de 0,3 px some de longe) | FORTE | jogo |
 | [[o-giro-do-modelo-so-tem-cinco-angulos]] | o giro do elemento no modelo de bloco só vale em 0, ±22,5 e ±45 graus; com outro, o jogo recusa o modelo inteiro e a variante vira o cubo roxo (nenhum teste da conta vê) | FORTE | jogo |
+| [[a-linha-em-qualquer-angulo-tem-dono-por-faixa]] | o que segue a estrada em qualquer ângulo (a defensa, a mureta, a barreira) não emenda com a peça presa ao meio do bloco: a linha, as juntas onde ela corta cada x (ou z) inteiro, um dono por faixa e a altura contínua; o desenho é do block entity ou do modelo em código | FORTE | jogo |
 | [[o-tombado-gira-na-beira-do-lado-da-queda]] | o móvel inclinado gira sobre a beira de baixo do lado para onde cai, e o que se apoia no vizinho escorrega o pé (a altura × sen do ângulo); com a origem do outro lado, a quina afunda e o topo atravessa | FORTE | jogo |
 | [[o-nada-do-volume-tambem-e-ar]] | no Volume do prédio há dois vazios, o AR e o NADA: a busca da célula vazia aceita os dois; a do chão firme pede a peça sólida | ÚTIL | jogo |
 | [[a-neblina-do-blender-vai-numa-caixa]] | no Blender 5.2 a neblina posta no "mundo" é infinita e engole o céu e o sol (render preto): ela vai numa caixa de volume do tamanho da cena | FORTE | video |
@@ -160,6 +161,7 @@ render e a pós).
 | "a traseira ficou invisível" / "vejo através do carro" / "os furos estão boiando" / "vou pôr o furo na porta" | [[o-decalque-no-ar]] |
 | "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" | [[o-pendurado-preso-de-verdade]] |
 | "o bloco virou um cubo roxo e preto" / "a variante sumiu no jogo" / "Invalid rotation found" / "posso girar 12 graus?" | [[o-giro-do-modelo-so-tem-cinco-angulos]] |
+| "a defensa não se conecta na diagonal" / "na estrada torta saiu a escada" / "vou girar a peça de 22,5 em 22,5 para seguir a rodovia" / "nas subidas sobra o degrau" | [[a-linha-em-qualquer-angulo-tem-dono-por-faixa]] |
 | "a quina afundou no chão" / "o tombado atravessa o vizinho" / "o colchão em pé entra na parede" / "como desenhar o dominó?" | [[o-tombado-gira-na-beira-do-lado-da-queda]] |
 | "o parque não tem nenhum" / "a árvore nunca recebe" / "a busca das células vazias acha pouco" | [[o-nada-do-volume-tambem-e-ar]] |
 | "o render saiu preto" / "vamos pôr neblina (poeira) na cena do vídeo" / "o céu sumiu no Blender" | [[a-neblina-do-blender-vai-numa-caixa]] |

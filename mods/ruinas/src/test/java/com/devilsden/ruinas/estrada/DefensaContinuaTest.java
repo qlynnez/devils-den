@@ -191,7 +191,8 @@ class DefensaContinuaTest {
 						conta.merge("forma " + c.forma(), 1, Integer::sum);
 						conta.merge("fim " + f.fimA(), 1, Integer::sum);
 						conta.merge("fim " + f.fimB(), 1, Integer::sum);
-						piorSubida = Math.max(piorSubida, Math.abs(f.by() - f.ay()));
+						// a inclinação da lâmina no pedaço (o da troca de eixo chega a 2,8 de comprido): a do greide, no máximo 1 em 3
+						piorSubida = Math.max(piorSubida, Math.abs(f.by() - f.ay()) / Math.max(0.5, Math.hypot(f.bx() - f.ax(), f.bz() - f.az())));
 						for (double[] k : DesenhoDaDefensa.caixas(f, c.forma())) {
 							assertTrue(k[0] >= -0.99 && k[3] <= 1.99 && k[2] >= -0.99 && k[5] <= 1.99 && k[1] >= 0 && k[4] <= 1.99, "a caixa fora do alcance");
 						}
@@ -230,10 +231,11 @@ class DefensaContinuaTest {
 				}
 			}
 		}
-		System.out.printf("[B3] a lâmina: %s; o pior canto de emenda %.2e bloco; a maior subida num pedaço %.3f%n", conta, piorCanto, piorSubida);
+		System.out.printf("[B3] a lâmina: %s; o pior canto de emenda %.2e bloco; a maior inclinação num pedaço %.3f%n", conta, piorCanto, piorSubida);
 		assertTrue(conta.getOrDefault("emendas", 0) > 200, "poucas emendas");
 		assertTrue(piorCanto < 1e-4, "o canto da emenda abre: " + piorCanto);
-		assertTrue(piorSubida < 0.6, "um degrau dentro de um pedaço: " + piorSubida);
+		// a linha do lado de dentro da curva é mais curta que o eixo (a 4 dele): a folga de 10%
+		assertTrue(piorSubida <= Greide.INCLINACAO_MAXIMA * 1.1, "a lâmina mais inclinada que o greide: " + piorSubida);
 		assertTrue(conta.getOrDefault("forma " + BlocosDaRua3R.PONTA, 0) > 0, "nenhuma ponta");
 		assertTrue(conta.getOrDefault("fim " + FichaDaDefensa.PONTA, 0) > 0, "nenhum fim em ponta");
 		assertTrue(conta.getOrDefault("fim " + FichaDaDefensa.CORTE, 0) > 0, "nenhum corte");
