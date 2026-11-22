@@ -1,7 +1,9 @@
 package com.devilsden.criaturas.noite;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
@@ -14,6 +16,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -78,6 +83,9 @@ public final class ContextoDaNoite {
 	}
 
 	private static final Map<UUID, Contexto> POR_CRIATURA = new HashMap<>();
+	/** O golpe do ensino não empurra (a 7ª onda): a resistência ao empurrão, só até o fim do tique em que ele saiu. */
+	private static final UUID SEM_EMPURRAO = UUID.fromString("5e3b0c1a-a10e-4d7e-9a5f-0e5e1a5e0a10");
+	private static final Set<LivingEntity> SEM_EMPURRAO_AGORA = new HashSet<>();
 
 	private ContextoDaNoite() {
 	}
@@ -150,6 +158,15 @@ public final class ContextoDaNoite {
 		float vida = alvo instanceof ServerPlayer j ? ModoDeMedida.vida(j) : alvo instanceof LivingEntity v ? v.getHealth() : Float.MAX_VALUE;
 		int antes = x == null ? 0 : x.golpesDados;
 		float d = golpe(x, dano, vida, c.level().getDifficulty() == Difficulty.HARD ? 1.5F : 1F);
+		if (!empurra(x) && alvo instanceof LivingEntity v) {
+			// sem o empurrão de 0,4 do jogo (a 7ª onda: com a vida em 1,0 pela trava, ele o jogava da beira de uma queda, e a queda matava)
+			AttributeInstance r = v.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+			if (r != null && r.getModifier(SEM_EMPURRAO) == null) {
+				r.addTransientModifier(new AttributeModifier(SEM_EMPURRAO, "o golpe do ensino não empurra", 1.0,
+						AttributeModifier.Operation.ADDITION));
+				SEM_EMPURRAO_AGORA.add(v);
+			}
+		}
 		if (x != null && x.golpesMaximos > 0 && antes < x.golpesMaximos && x.golpesDados >= x.golpesMaximos) {
 			// o último golpe: ela se enterra (a ordem de sempre do fim do ensino), sem ficar perto dele sem bater
 			c.ordenar(Ordem.ENTERRAR);
@@ -176,6 +193,22 @@ public final class ContextoDaNoite {
 		return Math.min(d, Math.max(0F, (vidaDoAlvo - 1F) / escala));
 	}
 
+	/** O golpe dela empurra? O do ensino não (a 7ª onda; a regra "deu medo sem matar?" do doc 21 8.9); os outros, como no jogo. */
+	public static boolean empurra(@Nullable Contexto x) {
+		return x == null || x.golpesMaximos <= 0;
+	}
+
+	/** No fim de cada tique do servidor: o empurrão volta a quem o golpe do ensino o tirou. */
+	public static void devolverOEmpurrao() {
+		for (LivingEntity v : SEM_EMPURRAO_AGORA) {
+			AttributeInstance r = v.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+			if (r != null) {
+				r.removeModifier(SEM_EMPURRAO);
+			}
+		}
+		SEM_EMPURRAO_AGORA.clear();
+	}
+
 	/** Para os GameTests da V4: a criatura sem diretor ganha a noite N (a tabela das portas e do roer). */
 	public static void definirNoite(CriaturaDoVirus c, int noite, boolean pesada) {
 		Contexto x = de(c);
@@ -199,6 +232,7 @@ public final class ContextoDaNoite {
 
 	static void limpar() {
 		POR_CRIATURA.clear();
+		SEM_EMPURRAO_AGORA.clear();
 	}
 
 	/** Quantos contextos vivos (o {@code /dd criatura diretor}). */
