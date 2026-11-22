@@ -47,6 +47,36 @@ public final class TesteDoDiretor {
 				JanelaDaNoite.noite(level.getDayTime()));
 	}
 
+	/**
+	 * Para o GameTest do A-11d: a criatura da caçada de ensino posta e adotada pela mente do jogador (ATIVA e sem contato: a pista exata
+	 * vai a ela a cada segundo, até o contato). Null se não coube.
+	 */
+	@Nullable
+	public static CriaturaDoVirus porEnsino(ServerLevel level, ServerPlayer jogador, BlockPos lugar) {
+		EstadoDaNoite estado = EstadoDaNoite.de(level);
+		DiretorDaNoite.DoMundo m = DiretorDaNoite.mundo(level);
+		long dt = level.getDayTime();
+		MenteDaNoite mente = DiretorDaNoite.mente(level, m, estado.jogador(jogador.getUUID()), jogador, JanelaDaNoite.noite(dt));
+		CriaturaDoVirus c = DiretorDaNoite.nascerA(level, estado, m, jogador, Vaga.PRINCIPAL, Papel.ENSINO, ParametrosDaNoite.ENSINO_GOLPE_MAX,
+				new LugarDeNascer.Achado(lugar, 0, false, false, false, "o GameTest"));
+		if (c != null) {
+			mente.adotar(Vaga.PRINCIPAL, Papel.ENSINO, JanelaDaNoite.relogio(dt));
+		}
+		return c;
+	}
+
+	/**
+	 * Para o GameTest do A-11d: um sorteio do lugar do ensino na faixa de 24 a 32, o do diretor (com a linha do chão) ou, com {@code comOChao}
+	 * falso, o de antes (só o da caçada). Null se o sorteio não serviu.
+	 */
+	@Nullable
+	public static BlockPos lugarDoEnsino(ServerLevel level, ServerPlayer jogador, boolean comOChao) {
+		LugarDeNascer.Achado a = comOChao
+				? LugarDeNascer.doEnsino(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE)
+				: LugarDeNascer.daCacada(level, jogador, level.random, ParametrosDaNoite.ENSINO_NASCE_PERTO, ParametrosDaNoite.ENSINO_NASCE_LONGE);
+		return a == null ? null : a.pos();
+	}
+
 	/** A presença cheia na noite aberta e sem o salto (a noite inteira jogada, sem esperar 9 minutos). */
 	public static void presencaCheia(ServerLevel level, UUID jogador) {
 		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogador(jogador);

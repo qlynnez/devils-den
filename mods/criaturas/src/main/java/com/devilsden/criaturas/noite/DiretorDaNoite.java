@@ -758,10 +758,13 @@ public final class DiretorDaNoite {
 			boolean ensinoPerto = b.papel == Papel.ENSINO && agora < b.limite - NASCER_ESPERA / 2;
 			for (int i = 0; i < k; i++) {
 				boolean fora = encenacao && largo && i % 2 == 1;
-				LugarDeNascer.Achado a = !encenacao ? LugarDeNascer.daCacada(level, j, level.random, ensinoPerto ? ENSINO_NASCE_PERTO : NASCER_PERTO,
-						ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE)
-						: LugarDeNascer.daEncenacao(level, j, level.random, perto, longe, crep, fora ? 180.0 : largo ? CONE_LARGO : CONE_DA_ENCENACAO,
-								!fora);
+				// o ensino só nasce onde o chão leva até ele (o A-11d: a ravina da AA-1b)
+				LugarDeNascer.Achado a = encenacao
+						? LugarDeNascer.daEncenacao(level, j, level.random, perto, longe, crep, fora ? 180.0 : largo ? CONE_LARGO : CONE_DA_ENCENACAO,
+								!fora)
+						: b.papel == Papel.ENSINO ? LugarDeNascer.doEnsino(level, j, level.random, ensinoPerto ? ENSINO_NASCE_PERTO : NASCER_PERTO,
+								ensinoPerto ? ENSINO_NASCE_LONGE : NASCER_LONGE)
+								: LugarDeNascer.daCacada(level, j, level.random, NASCER_PERTO, NASCER_LONGE);
 				if (a != null && fora && (b.guardado == null || a.nota() > b.guardado.nota())) {
 					b.guardado = a;
 				} else if (a != null && !fora && (b.melhor == null || a.nota() > b.melhor.nota())) {

@@ -920,4 +920,45 @@ class MenteDaNoiteTest {
 		assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, 15_000).isEmpty(), "o aviso forçado não veio");
 		assertEquals(MenteDaNoite.DaBusca.SAI, m.daBuscaDoVulto(15_010), "o vulto seguiria no meio do aviso da caçada");
 	}
+
+	/**
+	 * A de ensino sabe onde ele está até o contato (a AA-1b, o A-11d, 22/11/2026): sem contato, a mente dá a ela a pista exata (o raio 0) a
+	 * cada segundo, como a revelação sabe onde ele olha; depois do contato, nada. Antes, a perdida só tinha a pista da hora da perda.
+	 */
+	@Test
+	void oEnsinoSabeOndeEleEstaAteOContato() {
+		for (int k = 0; k < 10; k++) {
+			PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8800L + k), 1, ParametrosDaNoite.NORMAL, false);
+			MenteDaNoite m = new MenteDaNoite(plano, false);
+			VagaVista[] v = nenhuma();
+			boolean nasceu = false;
+			int longe = 0;
+			int pistas = 0;
+			int depois = 0;
+			int contato = -1;
+			for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && (contato < 0 || longe < 16); r += 20) {
+				if (nasceu) {
+					// ela o perdeu (a PROCURA, a 30 blocos) por 10 s, e depois chega a 10
+					longe++;
+					v[0] = longe <= 10 ? new VagaVista(true, Fase.PROCURA, 30.0, false, false, false) : new VagaVista(true, Fase.CACA, 10.0, false, true, false);
+				}
+				for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+					if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO && !nasceu) {
+						nasceu = true;
+						v[0] = new VagaVista(true, Fase.PROCURA, 30.0, false, false, false);
+					}
+					contato = p.tipo() == Tipo.CONTATO && p.vaga() == Vaga.PRINCIPAL && contato < 0 ? r : contato;
+					if (p.tipo() == Tipo.PISTA && p.vaga() == Vaga.PRINCIPAL && p.papel() == Papel.ENSINO) {
+						assertEquals(0.0, p.raio(), "a pista do ensino não é a exata");
+						pistas += contato < 0 ? 1 : 0;
+						depois += contato < 0 ? 0 : 1;
+					}
+				}
+			}
+			assertTrue(nasceu, "o ensino não nasceu: " + plano.resumo());
+			assertTrue(pistas >= 10, "a de ensino perdida não recebeu a pista exata a cada segundo: " + pistas + " pistas; " + plano.resumo());
+			assertTrue(contato > 0, "sem contato: " + plano.resumo());
+			assertEquals(0, depois, "a pista do ensino seguiu depois do contato; " + plano.resumo());
+		}
+	}
 }

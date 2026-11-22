@@ -86,6 +86,54 @@ public final class LugarDeNascer {
 				Vec3.atBottomCenterOf(p))), mole ? ", o chão mole" : "", coberto ? ", o escuro coberto" : ""));
 	}
 
+	/** A tentativa do lugar do ensino: a da caçada, e o chão leva até ele ({@link #chaoAteEle}). */
+	@Nullable
+	static Achado doEnsino(ServerLevel level, ServerPlayer jogador, RandomSource r, int perto, int longe) {
+		Achado a = daCacada(level, jogador, r, perto, longe);
+		return a != null && chaoAteEle(level, a.pos(), jogador) ? a : null;
+	}
+
+	/**
+	 * O CHÃO LEVA ATÉ ELE (o A-11d, a AA-1b, 22/11/2026: o ensino nasceu do outro lado de uma ravina de ~38 blocos, caiu nela indo direto
+	 * para o jogador parado e ficou no fundo até o teto, sabendo onde ele estava). Na linha reta do lugar até os pés dele, coluna a coluna e
+	 * só em chunk que tica, o chão de cada coluna perto do da anterior (de {@link ParametrosDaNoite#ENSINO_DEGRAU_DA_LINHA} acima a
+	 * {@link ParametrosDaNoite#ENSINO_QUEDA_MAX} abaixo): o chão que cai mais que isso recusa; a parede não recusa (a linha segue na altura de
+	 * antes: ela escala ou contorna); e a linha tem de chegar à altura dele (o lugar no fundo de um buraco não serve).
+	 */
+	static boolean chaoAteEle(ServerLevel level, BlockPos lugar, ServerPlayer jogador) {
+		double x0 = lugar.getX() + 0.5;
+		double z0 = lugar.getZ() + 0.5;
+		double dx = jogador.getX() - x0;
+		double dz = jogador.getZ() - z0;
+		int passos = Mth.ceil(Math.sqrt(dx * dx + dz * dz));
+		int y = lugar.getY();
+		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		for (int s = 1; s <= passos; s++) {
+			int x = Mth.floor(x0 + dx * s / passos);
+			int z = Mth.floor(z0 + dz * s / passos);
+			if (!level.isPositionEntityTicking(p.set(x, y, z))) {
+				return false;
+			}
+			int chao = Integer.MIN_VALUE;
+			for (int h = y + ENSINO_DEGRAU_DA_LINHA; h >= y - ENSINO_QUEDA_MAX && chao == Integer.MIN_VALUE; h--) {
+				if (solido(level, p.set(x, h - 1, z)) && !solido(level, p.set(x, h, z))) {
+					chao = h;
+				}
+			}
+			if (chao != Integer.MIN_VALUE) {
+				y = chao;
+			} else if (!solido(level, p.set(x, y, z))) {
+				// o ar de y até 6 abaixo: o chão caiu mais de 5 (a ravina, o buraco); senão, a parede, e a linha segue na altura de antes
+				return false;
+			}
+		}
+		return Math.abs(y - Mth.floor(jogador.getY())) <= ENSINO_QUEDA_MAX;
+	}
+
+	private static boolean solido(ServerLevel level, BlockPos p) {
+		return !level.getBlockState(p).getCollisionShape(level, p).isEmpty();
+	}
+
 	/**
 	 * Uma tentativa do lugar da encenação (o vulto, a revelação): no cone do jogador (±45° do olhar), à vista dele, de {@code perto} a
 	 * {@code longe}; null se não serve.

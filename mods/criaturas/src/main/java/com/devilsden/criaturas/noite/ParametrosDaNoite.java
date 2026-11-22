@@ -193,6 +193,13 @@ public final class ParametrosDaNoite {
 	/** O ensino nasce de 24 a 32 blocos, fora da vista (a 7ª onda, o A-11b: a 52,9 blocos ela empacou a ~20); depois da metade da busca, a faixa de sempre. */
 	public static final int ENSINO_NASCE_PERTO = 24;
 	public static final int ENSINO_NASCE_LONGE = 32;
+	/**
+	 * O ensino só nasce onde o chão leva até ele (o A-11d, a AA-1b, 22/11/2026): na linha reta até os pés dele, o chão que cai mais que
+	 * isto recusa o lugar, e o lugar com a linha a mais que isto da altura dele (o fundo de um buraco); a parede de mais de
+	 * {@link #ENSINO_DEGRAU_DA_LINHA} não recusa (ela escala ou contorna).
+	 */
+	public static final int ENSINO_QUEDA_MAX = 5;
+	public static final int ENSINO_DEGRAU_DA_LINHA = 4;
 	public static final int ENSINO_GOLPE_MIN = 2;
 	public static final int ENSINO_GOLPE_MAX = 3;
 	/** "Ela vem, bate de 2 a 3 e vai embora" (o doc 21 8.9; a AA-1a, o A-10): os golpes da caçada de ensino, pela semente da noite. */

@@ -1581,7 +1581,8 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
 
 - **A caçada nasce** (o `LugarDeNascer`) a 24 a 64 blocos, fora da TELA de todos (o cone de 80°, a seção do vulto abaixo), a ≥ 24 de todo
   jogador e do ponto de nascer do mundo, na luz de bloco 0, só em chunk que tica; a nota prefere o chão mole (o que a pá cava: ela sai da
-  terra) e o escuro coberto. As buscas são espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
+  terra) e o escuro coberto. O ensino, de 24 a 32, e só onde o chão leva até ele (a linha do chão, a 6.5; o A-11d). As buscas são
+  espalhadas: até 6 lugares por tique, somadas todas. A semente sai ANTES do `addFreshEntity`, pela
   escolha da V2 (`Assinaturas.escolher`, a seção 3): o diretor dá a semente da noite e da vaga, o degrau da noite (o peso do crescer), a
   memória do jogador e o filtro do lugar (a que escala contra o jogador no alto, a que cava no buraco fechado, a pegada ≤ 1,5 × o corredor e
   nenhuma gigante no interior); a V2 põe o resto (nunca uma assinatura já vista, o crescer pelas noites) e diz a folga. ⚑ A silenciosa nunca
@@ -1664,6 +1665,16 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   quem fica parado via o aviso e nada mais.
   E (o A-11b, o controle da AA-1b) o ensino NASCE de 24 a 32 blocos, fora da vista (a faixa de sempre só depois da metade da busca,
   sem lugar ali): a 52,9 blocos ela empacou a ~20 dele; a 31,4, chegou em 6 s.
+  ⚑ O A-11d (a AA-1b, 22/11/2026): o ensino SÓ NASCE ONDE O CHÃO LEVA ATÉ ELE e SABE ONDE ELE ESTÁ até o contato. O ponto parado da
+  AA-1b fica na borda de uma ravina de ~38 blocos: ela nasceu do outro lado, caiu nela indo direto para ele (o caminho de quem caça aceita
+  a queda longa, o `Mob.getMaxFallDistance` do jogo), perdeu-o a 31,5 blocos e ficou no fundo, 34 a 37 blocos abaixo dele, debaixo do
+  beiral da parede, até o teto, sabendo onde ele estava (o facho da tocha não entrou: ela nunca chegou a menos de 18,5, e ele só virou para
+  ela depois da perda). Agora a busca do lugar do ensino (o `LugarDeNascer.doEnsino`) anda a linha reta do lugar até os pés dele, coluna a
+  coluna e só em chunk que tica: o chão que cai mais de 5 blocos recusa o lugar (o `ENSINO_QUEDA_MAX`); a parede não (a linha segue na
+  altura de antes: ela escala ou contorna); e a linha tem de chegar à altura dele, ±5 (o lugar no fundo de um buraco não serve). No save
+  da AA-1b, o lugar onde ela nasceu cai na borda da ravina, e o anel de 24 a 32 serve só do lado dele. E até o contato a mente dá a ela a
+  pista exata (o raio 0) a cada segundo, como a revelação sabe onde ele olha: a perdida não fica só com a pista da hora da perda. A
+  caçada comum fica como era.
   ⚑ A prova da AA-1b (22/11/2026): o ensino dava só 1 golpe e ia embora 7 a 9 s depois do contato (o "sumiu" do registro é o texto de
   sempre da saída do mundo; aqui era o enterrar do último golpe, 40 tiques depois dele). O golpe contava cada chamada, e o bote logo
   depois do golpe caía nos 10 tiques de invulnerabilidade dele: não feria, mas contava. Agora (⚑ a 8ª onda) o golpe do ensino na janela de invulnerabilidade dele, aberta por QUALQUER fonte (o golpe dela, a queda,
