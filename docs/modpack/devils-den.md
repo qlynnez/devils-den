@@ -21,11 +21,16 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Nas Criaturas: o bloco posto, a
   fogueira, o ouvido do mundo (o `ServerLevel.gameEvent`), a navegação da aranha, o rastreio da entidade e, desde 21/11/2026, o
   evento de nível do servidor (o `ServerLevel.levelEvent`: um `@Inject` cancelável na cabeça, a quebra calada da silenciosa, que só
-  desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual); e, desde 22/11/2026, a colisão da porta e do alçapão abertos (o
-  `PortaAbertaMixin` acrescenta ao `DoorBlock` e ao `TrapDoorBlock`, que no 1.20.1 não têm `getCollisionShape` próprio, a colisão vazia
-  só para a criatura, com a porta ou o alçapão ABERTOS; a forma, o desenho, o caminho, o jogador e os outros bichos ficam como no jogo,
-  e a porta fechada segue fechada). A conferir com outro mod: um que também mexa na colisão dessas duas classes, e as portas de outros
-  mods com a colisão própria (essas ficam fora do conserto, e a folha aberta delas a segura).
+  desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual); e, desde 22/11/2026, a colisão e o olhar da porta e do alçapão (o
+  `PortaAbertaMixin` acrescenta ao `DoorBlock` e ao `TrapDoorBlock`, que no 1.20.1 não têm nenhum dos dois métodos próprios, o
+  `getCollisionShape`, vazio só para a criatura e só na folha ENCOSTADA num vizinho de face cheia, a porta aberta no batente, o alçapão
+  aberto contra a parede e a porta de lado fechada contra a parede do corredor, e o `getVisualShape`, que devolve a forma do jogo para
+  todo mundo; a folha de través, a forma, o desenho, o caminho, o jogador e os outros bichos ficam como no jogo). A conferir com outro
+  mod: um que também mexa na colisão ou no olhar dessas duas classes, e as portas de outros mods com a colisão própria (essas ficam fora
+  do conserto, e a folha delas a segura). No núcleo, desde 22/11/2026, a interface `AtravessaPassagemAberta` (a marca do corpo que
+  atravessa a passagem aberta gerada; a criatura a leva); nas Ruínas, a `PecaDaRua3` com o `getCollisionShape` (vazio só para esse
+  corpo, na porta aberta e no vão da cabine da polícia, a `PAREDE_DA_CABINE`) e o `getVisualShape` (a forma do bloco para todo mundo):
+  blocos nossos, sem mixin, e nada da geração mudou.
 - **Conflitos conhecidos:** nenhum medido. A conferir na frente dos gráficos: o Sodium e o Iris contra a neblina e o céu da
   Atmosfera (o shader desenha a névoa e o céu do jeito dele).
 - **Por que está no pack:** é o pack ([[ambientacao-e-a-base]], [[pedido-alpha-jogavel]]).
