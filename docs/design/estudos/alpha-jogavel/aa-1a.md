@@ -26,10 +26,11 @@ cobre: a 1ª parte da autoauditoria da Alpha jogável (o pacote 1 da AA, cortado
 | o jogador sintético (as 5 políticas, 104 caçadas cada) | `DEVILSDEN_CALIBRACAO=1`, o `:dev:runGametest` pela `vaga_de_build.sh` (os 72 GameTests do trem juntos) | o mundo plano do GameTest | a vaga1 |
 | 4 noites medidas (o ermo parado, o ermo foge, a avenida foge, o mercado parado), a N3 forçada, o modo de medida | `alpha-aa-noites` | `medida_alpha_aa_2` (20261003) | a máquina sozinha |
 | o custo do tique (0, 5 caçando o parado, 5 e ele fugindo, 0 de novo) | `alpha-aa-tique` | `medida_alpha_aa_2` | a máquina sozinha |
-| a 1ª noite de um mundo novo, nada forçado, o golpe de verdade (**não abriu: o A-08**) | `alpha-aa-noite1` | `medida_alpha_aa_3` (20261003) | a máquina sozinha |
-| o ermo bate (a espada) e o abrigo posto na N5; a marca do posto que sai e volta com o chunk; o censo dos lugares raros (**não abriu: o A-08**) | `alpha-aa-noites-b` | `medida_alpha_aa_4` (20261003) | a máquina sozinha |
+| a 1ª noite de um mundo novo, nada forçado, o golpe de verdade (depois do A-08, 20:42) | `alpha-aa-noite1` | `medida_alpha_aa_3` (20261003) | a máquina sozinha |
+| o ermo bate (a espada) e o abrigo posto na N5; a marca do posto que sai e volta com o chunk (depois do A-08, 20:55) | `alpha-aa-noites-b` | `medida_alpha_aa_4` (20261003) | a máquina sozinha |
 | o censo (6 lugares), o vasculhar, a cama, as Ruínas, as vitrines dos veículos, a criatura de dia e de noite | `alpha-aa-dia` | `medida_alpha_aa_1` (20261003) | a fila do cliente |
-| o censo numa semente que nenhuma frente usou e os lugares raros (**não abriu: o A-08**) | `alpha-aa-censo2` | `medida_alpha_aa_5` (20261122) | a fila do cliente |
+| o censo numa semente que nenhuma frente usou e os lugares raros (depois do A-08, 20:28) | `alpha-aa-censo2` | `medida_alpha_aa_5` (20261122) | a fila do cliente |
+| os lugares raros e os pátios na semente das frentes (depois do A-08, 20:35) | `alpha-aa-raros` | `medida_alpha_aa_6` (20261003) | a fila do cliente |
 
 Sem o jogo, depois: `lab/calibra_noite.py` (as noites, o sintético, o tique, o tempo presa), `lab/conta_loot_moveis.py` e
 `lab/entidades_no_save.py` (o save), e dois leitores só desta auditoria, fora do Git (o resumo do log e o leitor das estruturas, dos
@@ -74,12 +75,12 @@ GameTest 72/72, e o GameTest de novo nesta auditoria, 72 de 72, a seção 6). A 
 | V3 P-07 os erros | nenhum "Invalid rotation", "Failed to load model", NaN nem exceção nossa | ✓ (0 nas rodadas da AA-1a) | os logs |
 | V3 P-05, P-06, R-08 a R-10, A-01 a A-16 (21 linhas) | a captura de cada ação | — (a captura das ações, ação por ação, não se refez: as pranchas do dono, a AA-1b; o log mostra as 16 carregadas e nenhum erro) | — |
 | V4A-06 o custo de cada busca | o `[medida]` no log | — (o `MedidaDasBuscas` só escreve no GameTest: 0 linhas no mundo) | — |
-| V4C-05 a marca do posto sai e volta | o salto de 2.000 blocos | — (a rodada não abriu: o achado A-08) | — |
-| V4p1 M-04 a espreita | vê alguém a ≤ 6 blocos → caça | ✓ nas arenas (o único "achou" da ESPREITA, a 5,0 blocos); a N5 no mundo não rodou (A-08) | o `sintetico.log` |
+| V4C-05 a marca do posto sai e volta | o salto de 2.000 blocos | ✓ (o cômodo de 73 blocos postos; 2 roídos na brecha: 40 no chunk e 71 nos 9; a 2.000 blocos, 0; de volta, 40 e 71) | o `alpha-aa-noites-b` (20:55 a 21:16) |
+| V4p1 M-04 a espreita | vê alguém a ≤ 6 blocos → caça | ✓ nas arenas (o único "achou" da ESPREITA, a 5,0 blocos); — no mundo (na N5 do abrigo o diretor não pôs caçadora nem espreitadora: a criatura do cômodo matou o jogador de teste 64 vezes, o A-09) | o `sintetico.log` |
 | V4p1 M-08 a presença | o aviso e o bote depois de 20 a 40 s à vista | — (nenhuma linha do log a mostra) | — |
 | V5-05 os sinais | 4 a 8 por noite | ✓ 4 a 6 | a 5.1 |
 | V5-06 os vultos | 1 a 3, a 24 a 64 | ✓ fora (1 a 2, a 24,9 a 60,1); dentro 0 (aberto, a 8.11 do doc 21) | a 5.1 |
-| V5-07 a revelação da N1 | 100% das N1, de 12.650 a 13.100, a 32 a 48 blocos | — (a N1 de um mundo novo não rodou: A-08; o kit, "4 tochas e 2 pães, a 1ª vez no mundo", saiu nos 2 mundos que abriram) | os logs |
+| V5-07 a revelação da N1 | 100% das N1, de 12.650 a 13.100, a 32 a 48 blocos | ✓ (às 12.839, a 35,4 blocos, "à vista, contra o céu do crepúsculo; olha 2,3 s", e anda para o escuro; o kit, o chamado às 11.819, o título, a caçada de ensino com 2 golpes e a volta ao dia: a 5.2) | o `alpha-aa-noite1` |
 | V5-13 o lugar de nascer | 24 a 64; luz 0; fora do cone | ✓ | a 5.1 |
 | V5-30 o registro | as colunas do CSV | ✓ (os 4 `noite.csv` e o das arenas) | `run/saida/aa_*` |
 | V5-32 nada no disco | 0 criaturas gravadas | ✓ (0 no mundo das noites, 0 no do GameTest) | a seção 7 |
@@ -100,7 +101,7 @@ GameTest 72/72, e o GameTest de novo nesta auditoria, 72 de 72, a seção 6). A 
 | E1-5 o `limite` | ✓ "limite do roteiro: 70 min" (e 20 no tique) |
 | E1-7 o `olhar` | ✓ (as 5 direções do invocar no tique) |
 | E1-9, E1-11, E1-12 o jogador de teste (fugir, parado, desligar) | ✓ (os `jogador.csv`: o `fugindo` e o `parado` por tique; o resumo no desligar) |
-| E1-10 o `bater` | — (o ermo batendo não rodou: A-08) |
+| E1-10 o `bater` | ✓ (o ermo batendo: indo, carregando e batendo; a atordoou 1 vez) |
 | E1-1, E1-2, E1-6 o `medir_fps`, o FPS de base, o `andar` e o `correr` | — (não usados aqui: o FPS é da AA-1b) |
 | E1-13 a E1-21 o WAV, o `gravar_som`, o `gravar`, o peso da captura, o `volume`, o `captura.py`, o `analisa_som.py`, a estação, o kit | — (o som gravado e as capturas são o kit e as pranchas da AA-1b) |
 
@@ -125,23 +126,23 @@ GameTest 72/72, e o GameTest de novo nesta auditoria, 72 de 72, a seção 6). A 
 
 | as linhas | o que o mundo prova | hoje |
 |---|---|---|
-| L1-p1, os 19 guardados com a tabela do papel e do nível | o censo e o leitor do save | ✓ **15 de 19** na metrópole, com a tabela (a geladeira 113 de 650, o gaveteiro 138 de 169, o arquivo de aço 195 de 1.317, o guarda-roupa 36 de 193...; a geladeira de vacinas 0 de 1, a bancada 0 de 4 e o cofre arrombado 0 de 11 são o acaso da amostra pequena); — os 4 que não nascem na metrópole (o armário de bombeiro, o baú de pé de cama, o guarda-volumes, o tambor): o censo dos lugares raros não rodou (A-08) |
-| L1-p2, os 23 guardados, os 75 vasculháveis e as 7 camas | existem no mundo, com o jeito certo; o vasculhar a 25% × o "há algo"; a cama marca o renascer | ✓ **77 de 105** (18 guardados, 52 vasculháveis, as 7 camas, no contar da metrópole; o mesmo número da L1-p2); ✓ o vasculhar em 9 tipos (a 4.3); ✓ a cama; — os 28 dos lugares raros e do aeroporto (A-08) |
-| L2, os 23 tipos do pacote 1, as 34 linhas do pacote 2 e os 12 miúdos | os cliques na vitrine; a chance no mundo | ✓ **69 de 69** (as vitrines: 47 de 54 e 98 de 128, iguais às da L2; os miúdos, 113 de 480; a metrópole e o aeroporto dentro da conta) |
-| L3, os 13 candidatos que guardam | o contar e o revirar | ✓ **8 de 13** (a caixa militar, as gavetas do cofre, o porta-objetos, 2 das 3 lixeiras, as duas caçambas e a banca da feira, no contar e no revirar); — o contêiner (nenhum pátio a 6.000 blocos de onde o roteiro estava), o equipamento de soldado, a 3ª lixeira, a banca de jornal e o guichê (não nascem no centro da metrópole; os lugares raros, A-08) |
+| L1-p1, os 19 guardados com a tabela do papel e do nível | o censo e o leitor do save | ✓ **18 de 19**, com a tabela (na metrópole: a geladeira 113 de 650, o gaveteiro 138 de 169, o arquivo de aço 195 de 1.317...; nos lugares raros: o armário de bombeiro 7 de 10, o baú de pé de cama 3 de 13, o tambor 3 de 9); — o guarda-volumes do terminal (o aeroporto não teve o contar) |
+| L1-p2, os 23 guardados, os 75 vasculháveis e as 7 camas | existem no mundo, com o jeito certo; o vasculhar a 25% × o "há algo"; a cama marca o renascer | ✓ **90 de 105** (21 guardados, 62 vasculháveis e as 7 camas, nos contar da metrópole, da 2ª metrópole, do quartel, da delegacia, do presídio e da base aérea); ✓ o vasculhar em 9 tipos (a 4.3); ✓ a cama; — o guarda-volumes, o armário de provas e 13 vasculháveis do aeroporto e do hospital (sem o contar lá) |
+| L2, os 23 tipos do pacote 1, as 34 linhas do pacote 2 e os 12 miúdos | os cliques na vitrine; a chance no mundo | ✓ **69 de 69** (as vitrines: 47 de 54 e 98 de 128, iguais às da L2; os miúdos, 113 de 480; a metrópole e o aeroporto dentro da conta; o pátio da ferrovia com o trem, 43 veículos) |
+| L3, os 13 candidatos que guardam | o contar e o revirar | ✓ **9 de 13** (a caixa militar, o contêiner do terminal, as gavetas do cofre, o porta-objetos, 2 das 3 lixeiras, as duas caçambas e a banca da feira); — o equipamento de soldado, a 3ª lixeira, a banca de jornal e o guichê (não nasceram onde o roteiro contou) |
 
 ### 3.5 O medidor em números
 
 | o grupo | as linhas M | ✓ hoje | ✗ hoje | — (não refeito: o porquê na linha) |
 |---|---|---|---|---|
-| as criaturas (V0 a V6) | 58 | 19 | 2 (a V5-P2-02: o parado e o corredor; a V5-P2-04: o tempo presa) | 37 (26 da AA-1b: as 21 ações da V3, as fotos de perto, as pranchas e o FPS; 3 do lab; 6 sem prova no log ou superadas; 2 que o `alpha-aa-noites-b` e o `alpha-aa-noite1` trariam, A-08) |
-| a estação (E1) | 20 | 7 | 0 | 13 (12 do FPS, do WAV, da captura e do kit, ou não usados aqui; o `bater`, A-08) |
+| as criaturas (V0 a V6) | 58 | 21 | 2 (a V5-P2-02: o parado e o corredor; a V5-P2-04: o tempo presa) | 35 (26 da AA-1b: as 21 ações da V3, as fotos de perto, as pranchas e o FPS; 3 do lab; 6 sem prova no log ou superadas) |
+| a estação (E1) | 20 | 8 | 0 | 12 (o FPS, o WAV, a captura e o kit, ou não usados aqui) |
 | o som (S0 a S2) | 20 | 8 | 0 (o S1.3a passa com o preset copiado; o A-03 é o processo) | 12 (o ouvido do dono, o FPS e o kit: a AA-1b) |
-| o loot (L1-p1 a L3) | 206 | 169 | 0 | 37 (os lugares raros e o aeroporto: A-08; o pátio de contêineres) |
-| **o total** | **304** | **203** | **2 linhas (3 metas)** | **99** |
+| o loot (L1-p1 a L3) | 206 | 186 | 0 | 20 (os tipos que não nasceram nas amostras: o guarda-volumes, o armário de provas, 13 vasculháveis do aeroporto e do hospital, 4 das Ruínas) |
+| **o total** | **304** | **223** | **2 linhas (3 metas)** | **79** |
 
-Dos 99 "—", **~49 são da AA-1b** (as pranchas, o FPS, o WAV, o kit), 3 são do lab (não do mundo), ~8 não têm prova no log ou foram
-superadas, e **39 esperam o censo dos lugares raros e as noites do `alpha-aa-noite1` e do `alpha-aa-noites-b`** (as rodadas que não abriram: o A-08); nenhum foi cortado calado.
+Dos 79 "—", **~49 são da AA-1b** (as pranchas, o FPS, o WAV, o kit), 3 são do lab (não do mundo), ~8 não têm prova no log ou foram
+superadas, e 19 são tipos que não nasceram onde o censo contou (o contar no aeroporto e no hospital os acharia); nenhum foi cortado calado.
 
 ## 4. O censo
 
@@ -158,7 +159,10 @@ do paiol e do escritório):
 | a base (o posto da metrópole) | 160 (400) | **0, 0, 0** | 10 / 35 | 12 (5) | 19 | 10 de 45 |
 | a indústria | 160 (400) | **0, 0, 0** | 23 / 78 | 29 (7) | 602 | 23 de 107 |
 | o aeroporto (3232, -20560) | 160 (400) | **0, 0, 0** | 5 / 0 | 215 (65) | 421 | — |
-| o pátio da ferrovia | — | — | — | — | — | "só há 0 lugares (trem) da ferrovia a até 6.000 blocos" (a L2 achou o mesmo): o censo repetiu o aeroporto e não conta |
+| o pátio da ferrovia (-3054, -8150), a partir do centro da metrópole (o mundo dos lugares raros) | 96 (144) | **0, 0, 0** | 15 / 1 | 43 (8) | 832 | do aeroporto (o mundo de dia): "só há 0 lugares (trem) a até 6.000 blocos", como na L2 |
+| os contêineres do terminal do mesmo pátio | 64 (64) | **0, 0, 0** | 1 / 0 | 11 (2) | 315 | — |
+| a metrópole da 2ª semente (20261122) | 256 (1.024) | **0, 0, 0** | 807 / 1.940 | 297 (90) | 11.896 | — |
+| os lugares raros das duas sementes (os quartéis, as farmácias, as delegacias, os presídios, as bases com refeitório: 20 censos de 36 a 576 chunks) | 48 a 192 | **0, 0, 0 em todos** | de 4 a 36 com a tabela por lugar | — | — | — |
 
 **O save inteiro, sem o jogo** (`lab/conta_loot_moveis.py` e o leitor desta auditoria, 8.754 chunks): **0 baús, 0 baús com armadilha, 0
 barris, e nenhum outro contêiner do jogo** (o funil, o ejetor, o liberador, a fornalha, o defumador, o alto-forno, o suporte de poções, o
@@ -171,35 +175,42 @@ chunk: a mediana 0, o p99 13, o máximo 29, nenhum acima de 128.
   mesmos; os 2.368 sem a tabela (2.400 antes) e os 11.151 vasculháveis (10.834) mudaram com a L1-p2 e a L3 (a tag dos vasculháveis ganhou
   os blocos das Ruínas: as gavetas do cofre, as caçambas, as lixeiras), e os veículos ganharam a tabela (a L2).
 
-### 4.2 O papel × nível no mundo (a meta do integrador: cada um dos 25 pelo menos uma vez)
+### 4.2 O papel × nível no mundo (a meta do integrador: cada um dos 25 pelo menos uma vez) — **os 25 e o cofre aparecem**
 
-(o mundo de dia, a semente 20261003, 8.754 chunks: **17 dos 25, e o cofre fechado 0**; a rodada B da L1-p1, 8.249 chunks, achou 19 e o
-cofre: os meus 17 estão dentro dos 19 dela, e **os mesmos 6 faltam nas duas**)
+Três mundos (o leitor do save, `lab/conta_loot_moveis.py`): o de dia (`medida_alpha_aa_1`, 20261003, 8.754 chunks: a metrópole, a vila, a
+base, a indústria e o aeroporto), o dos lugares raros na mesma semente (`medida_alpha_aa_6`, 7.365 chunks: o pátio da ferrovia, 2 quartéis,
+2 farmácias, 2 delegacias, 2 presídios, 2 bases aéreas com refeitório) e o da 2ª semente (`medida_alpha_aa_5`, 20261122, 6.462 chunks: a
+metrópole, 2 quartéis, 2 farmácias, 1 delegacia, 2 presídios, 1 batalhão e 1 base aérea com refeitório), depois do conserto do cache (o A-08),
+21/11/2026 20:28 a 20:42. **0 baús, 0 baús com armadilha, 0 barris e 0 contêineres do jogo nos três** (e 0 estruturas do jogo).
 
 | o papel | T0 | T1 | T2 | T3 | T4 |
 |---|---|---|---|---|---|
-| COMIDA | 299 | 82 | **0** | **0** | **0** |
-| GERAL | 462 | 297 | 1 | 5 | **0** |
-| ROUPA | 145 | 92 | **0** | 3 | 7 |
-| REMÉDIO | 56 | 5 | 30 | **0** | 1 |
-| ARMA | 12 | 9 | **0** | 2 | **0** |
-| o cofre fechado | **0** (a L1-p1-B: achou) | | | | |
+| COMIDA | 299 + 78 + 182 | 82 + 49 + 76 | 0 + **2** + 0 | 0 + **2** + **1** | 0 + **2** + 0 |
+| GERAL | 462 + 115 + 278 | 297 + 80 + 195 | 1 + 2 + 2 | 5 + 14 + 7 | 0 + **15** + **10** |
+| ROUPA | 145 + 83 + 145 | 92 + 41 + 72 | 0 + 7 + 7 | 3 + 6 + 5 | 7 + 10 + 8 |
+| REMÉDIO | 56 + 18 + 42 | 5 + 7 + 7 | 30 + 28 + 35 | 0 + **1** + 0 | 1 + 2 + 2 |
+| ARMA | 12 + 10 + 21 | 9 + 2 + 12 | 0 + **1** + **1** | 2 + 5 + 5 | 0 + 2 + 1 |
+| o cofre fechado | 0 + 0 + **2** | | | | |
 
-- **Nunca vistos no mundo** (nem aqui, nem na L1-p1-B): o `comida_t2`, o `comida_t3`, o `comida_t4`, o `arma_t2`, o `geral_t4` e o
-  `remedio_t3` (o `roupa_t2` e o `arma_t4`, que faltam aqui, a L1-p1-B achou; o `arma_t4` no paiol). São os da cozinha do
-  quartel e da delegacia, do refeitório do presídio e da base, e o armário de bombeiro (a ARMA no T2 só vem pelo "achado de outro papel").
-- **O censo MAIOR pedido pelo integrador** (os quartéis, as farmácias, as delegacias, os presídios, as bases com refeitório e a base aérea,
-  pelas buscas do `/dd`, nas duas sementes: o `alpha-aa-censo2` e o fim do `alpha-aa-noites-b`) **não rodou**: as 3 tentativas (11:57,
-  12:01 e 17:09) caíram no build (o A-08). Os roteiros estão prontos; o veredito dos 6 que faltam espera a rodada.
+(cada célula: o mundo de dia + os lugares raros da 20261003 + a 20261122; em negrito, os 6 que nunca tinham aparecido e o cofre)
+
+- **Os 6 que faltavam existem no mundo:** o `comida_t2` (2, o quartel ou a farmácia da 20261003), o `comida_t3` (2 + 1: a delegacia e o
+  presídio), o `comida_t4` (2, o refeitório da base aérea), o `arma_t2` (1 + 1: o armário de bombeiro do quartel, o "achado de outro
+  papel"), o `geral_t4` (15 + 10, as bases) e o `remedio_t3` (1, a delegacia ou o presídio). **São raros, não quebrados:** de 1 a 15 por
+  lugar raro, nenhum fora dos quartéis, das delegacias, dos presídios e das bases. O cofre fechado: 2 na 2ª semente (a L1-p1-B também o
+  achou). Nenhum achado: a resposta à pergunta do integrador é "existem".
 
 ### 4.3 Os vasculháveis (a decoração, o Carros e as Ruínas)
 
-- **A decoração** (o `dd loot moveis contar 192` no centro da metrópole, 729 chunks): **18 dos 23 guardados, 52 dos 75 vasculháveis e as 7
+- **A decoração** (o `dd loot moveis contar 192` no centro da metrópole, 729 chunks; e o mesmo na metrópole da 2ª semente, num quartel, numa
+  delegacia, num presídio e numa base aérea: **21 dos 23 guardados, 62 dos 75 vasculháveis e as 7 camas** no todo; faltam o guarda-volumes
+  do terminal e o armário de provas, e 13 vasculháveis do aeroporto e do hospital). Na metrópole sozinha: **18 dos 23 guardados, 52 dos 75 vasculháveis e as 7
   camas**: 3.195 guardados (746 com a tabela, 1.197 vazios pelo desenho), 8.551 vasculháveis (799 vazios pelo desenho), 636 camas; "só nas
   formas vazias" o carro de limpeza, o forno de padaria, a lavadora industrial e o cofre arrombado (amostras de 1 a 11); as fichas por
   chunk, a mediana 3, o p99 25, o máximo 29 ✓. É o mesmo número da L1-p2 (3.194, 8.551 e 636): a geração é a mesma. Faltam na metrópole os
   guardados do quartel, da delegacia, do terminal e da indústria (o armário de bombeiro, o de provas, o baú de pé de cama, o guarda-volumes,
-  o tambor) e 23 vasculháveis do aeroporto, do hospital e do presídio (o contar dos lugares raros não rodou: o A-08, a 4.2).
+  o tambor), achados depois no quartel (o armário de bombeiro, 7 de 10 com a tabela), na base aérea (o baú de pé de cama, 3 de 13; o tambor) e
+  na 2ª metrópole (o tambor, 3 de 9 com a tabela no todo).
 - **O vasculhar no mundo** (40 lugares de cada, o clique do jogador; a conta: 25% × o "há algo" da tabela, de ~6% no lixo a ~24% na comida):
 
   | o móvel (o papel) | revirados | com algo | os itens |
@@ -226,8 +237,7 @@ cofre: os meus 17 estão dentro dos 19 dela, e **os mesmos 6 faltam nas duas**)
   entrega 1; o carro-forte 0, raro) e a carga em 2.
 - **As Ruínas** (o `dd loot ruinas contar 160` na metrópole: 31 lugares que guardam; o revirar a 100%): a caixa militar do paiol, **ACHOU 1
   peitoral de malha** e virou a forma 1 (o 2º revirar não acha lugar que guarda) ✓; a lixeira suspensa (cheia), **ACHOU 2 carnes podres** ✓;
-  a banca da feira (seca), **ACHOU 1 pão e 1 mel** ✓; o contêiner, não refeito ("só há 0 lugares (conteineres) a até 6.000 blocos" de onde o
-  roteiro estava, perto do aeroporto).
+  a banca da feira (seca), **ACHOU 1 pão e 1 mel** ✓; o contêiner do terminal do pátio (a partir do centro da metrópole), **ACHOU 23 pães** (a carga) ✓; do aeroporto, "só há 0 lugares (conteineres) a até 6.000 blocos".
 
 ## 5. As noites medidas (o ANTES da onda de consertos)
 
@@ -264,6 +274,29 @@ O mundo `medida_alpha_aa_2` (a semente 20261003, "criando o mundo: 1", nenhum ER
   PROPOSTA, < 1 s ✗): igual ao da V5 nos lugares densos (o p95 3 s). Nas outras 3 noites a perseguição acabou antes de fechar um minuto.
 - **Um aviso no log:** "Can't keep up! ... 6214ms or 124 ticks behind" às 05:05:00, no salto à avenida (o `dd ir` gera a cidade): é a
   geração, não a criatura.
+
+### 5.2 A 1ª noite de um mundo novo, o ermo batendo e o abrigo na N5 (o ANTES; 21/11/2026, 20:42 a 21:16, depois do A-08)
+
+**A 1ª noite natural** (`alpha-aa-noite1`, o mundo novo `medida_alpha_aa_3`, nada forçado, o golpe de verdade, o jogador de teste PARADO no
+ponto de nascer; `calibra_noite.py noites` sobre o `aa_n123`): o kit ("4 tochas e 2 pães, a 1ª vez no mundo") ✓; **o chamado** às 11.819
+("o som longe, no pôr do sol") ✓; **a revelação** às 12.839 (a faixa 12.650 a 13.100), a 35,4 blocos (32 a 48), "à vista, contra o céu do
+crepúsculo; olha 2,3 s", e anda para o escuro ✓ (uma 2ª linha do mesmo vulto, aos 10 s, "não saiu da vista a tempo: se enterra": o
+enterrar no chão mole, que a lista aceita); o título "Noite 1" ✓; 7 sinais (3 falsos, 1 aviso) ✓; 2 vultos a 35,4 a 51,3 blocos ✓; **a
+caçada de ensino**: o aviso (o som longe e o Medo 0,85 por 21,7 s, "o vento cai"), ela nasce 232 s depois das 13.000 (3 a 6 min) a 48,7
+blocos (é a mesma criatura da revelação), chega a < 16 em 15 s, **bate 2 vezes** (a vida do jogador de teste de 20 a 11,3), e some 25 s
+depois (a lista: 15 a 25 s) ✓; ao amanhecer, "Noite 1 sobrevivida — recorde: 1" ✓ e o degrau 1 → 2. Sem erro no log.
+
+**O ermo batendo** (N3, `alpha-aa-noites-b`, a espada de ferro): o jogador de teste vai até ela, carrega e bate; **a atordoou 1 vez**, ela
+voltou e o matou (7 golpes, a morte virtual 42 s depois de nascer), como na V5 (atordoou 1 e morreu 42 s depois) e como o LUTADOR das arenas
+(77%) ✓.
+
+**O abrigo posto na N5** (o `dd criatura abrigo comodo 5`: o cômodo de 73 blocos de pedregulho com a marca do posto, e uma caçadora a 8
+blocos): **a brecha** em 15,6 s e 19,1 s (2 blocos roídos; a lista: o pedregulho em 15 a 30 s) ✓. Mas a criatura do cômodo **não é do
+diretor**: depois de entrar, ela bateu no jogador de teste parado 392 vezes e o "matou" **64 vezes** na mesma noite (uma morte virtual a cada
+~7,5 s, das 13.922 às 23.406), sem a graça e sem se enterrar depois de pegar; e o diretor não pôs a caçadora nem a espreitadora da N5 (o
+plano não saiu). É o achado A-09: no jogo só o dev invoca a criatura sem dono, mas a N5 no mundo tem de ser refeita sem ela (o cômodo
+posto, a criatura dele tirada, e a caçada do diretor). **A marca do posto sai e volta** (a V4C-05): 40 no chunk e 71 nos 9 (73 menos os 2
+roídos); a 2.000 blocos, 0; de volta, 40 e 71 ✓.
 
 ## 6. O jogador sintético (o ANTES da onda de consertos)
 
@@ -327,21 +360,17 @@ mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
 | A-05 | a V5 (aberto, já anotado) | Dentro de um prédio, 0 vultos (2 `sem_lugar`), como na V5 | `run/saida/aa_mercado_parado/noite.csv` | o vulto ouvido e não visto (a 8.11 do doc 21), depois da noite do dono |
 | A-06 | a V4 (a lista do abrigo) | A seção G da `lista-v4-abrigo.md` propõe os eventos 104 (roer) e 105 (bater); o código tem `ROER = 106` e `BATER = 107` (104 e 105 são o recuo e o sem efeito, como a V3 e a V6 usam) | `EventosDaCriatura.java:21-27` | a linha da lista |
 | A-07 | a V4 e a V2 (as listas) | A V4F-03 diz "a caixa dela (1,25) não cabe" no túnel de 1 bloco; com a escala da V2 (0,70 a 1,40) a caixa rastejando vai de 0,875 a 1,75: abaixo da escala 0,8 ela cabe e entra andando | `Genoma.java:56-62` e `:278-279` | a linha da lista; um GameTest com uma semente pequena, se o túnel precisar valer para todas |
-| A-08 | o integrador (o ambiente) — **BLOQUEIO** | **O build `--offline` não configura mais o meu worktree desde as 11:57, nem com a pasta de build nova:** o Loom refaz as mappings em camadas (`LayeredMappingsFactory` → `IntermediaryMappingLayer` → `IntermediaryMappingsProvider.provide`, o `--stacktrace` às 17:15) e pede o `net.fabricmc:intermediary:1.20.1:v2`, que **saiu do cache do Gradle** (a pasta `~/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/` não existe; a limpeza automática do Gradle, o `gc.properties` de 21/11 00:36, tira o que ficou 30 dias sem uso, e o jar é de 03/10). 5 rodadas e 2 testes na vaga leve caíram em 14 a 76 s ("Could not download intermediary-1.20.1-v2.jar ... No cached version available for offline mode"). O trem e a G1 ainda constroem (o cache de configuração deles); **qualquer worktree que reconfigure cai no mesmo muro**. Parei de tentar às 17:15 (cada tentativa reescreve os jars do Minecraft no cache do Loom; o `layered` ficou inteiro, 975.481 bytes) | `saida_alpha-aa-censo2-falhou-1157.log`, `saida_alpha-aa-censo2.log`, `saida_alpha-aa-noite1.log`, `saida_alpha-aa-noites-b.log` (a pasta de build) e `wt-alpha-aa-build2/teste-loom-2.log` (o stacktrace) | o jar de volta ao cache por um build com a rede (o integrador: eu não baixo nada), por exemplo `gradlew.bat :decoracao:compileJava --refresh-dependencies` sem o `--offline`; e a limpeza automática do cache desligada (no Gradle de hoje, um init script em `~/.gradle/init.d/`), para não perder os outros jars de 03/10 |
+| A-08 | o integrador (o ambiente) — **BLOQUEIO, consertado às 19:03** (o integrador baixou o jar com a rede; as rodadas abriram de novo às 20:28) | **O build `--offline` não configura mais o meu worktree desde as 11:57, nem com a pasta de build nova:** o Loom refaz as mappings em camadas (`LayeredMappingsFactory` → `IntermediaryMappingLayer` → `IntermediaryMappingsProvider.provide`, o `--stacktrace` às 17:15) e pede o `net.fabricmc:intermediary:1.20.1:v2`, que **saiu do cache do Gradle** (a pasta `~/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/` não existe; a limpeza automática do Gradle, o `gc.properties` de 21/11 00:36, tira o que ficou 30 dias sem uso, e o jar é de 03/10). 5 rodadas e 2 testes na vaga leve caíram em 14 a 76 s ("Could not download intermediary-1.20.1-v2.jar ... No cached version available for offline mode"). O trem e a G1 ainda constroem (o cache de configuração deles); **qualquer worktree que reconfigure cai no mesmo muro**. Parei de tentar às 17:15 (cada tentativa reescreve os jars do Minecraft no cache do Loom; o `layered` ficou inteiro, 975.481 bytes) | `saida_alpha-aa-censo2-falhou-1157.log`, `saida_alpha-aa-censo2.log`, `saida_alpha-aa-noite1.log`, `saida_alpha-aa-noites-b.log` (a pasta de build) e `wt-alpha-aa-build2/teste-loom-2.log` (o stacktrace) | o jar de volta ao cache por um build com a rede (o integrador: eu não baixo nada), por exemplo `gradlew.bat :decoracao:compileJava --refresh-dependencies` sem o `--offline`; e a limpeza automática do cache desligada (no Gradle de hoje, um init script em `~/.gradle/init.d/`), para não perder os outros jars de 03/10 |
+| A-09 | a V5 (o diretor) e a V4 (a caça) | **A criatura sem dono não respeita a graça:** a do `dd criatura abrigo comodo` (o dev), depois de romper o cômodo na N5, matou o jogador de teste parado 64 vezes na mesma noite (uma a cada ~7,5 s), sem se enterrar depois de pegar; e o diretor não pôs a caçada da N5. No jogo só o dev invoca a criatura sem dono (o diretor põe todas), então não é defeito de quem joga; mas a regra "se enterra depois de pegar" mora no diretor, não na criatura | `run/saida/aa_abrigo_n5/noite.csv` (64 `morte_virtual`, 392 `golpe_virtual`) | a criatura que pega e não é do diretor também se enterra (ou o diretor a adota, como o `porCacadora` das arenas); o roteiro do abrigo tira a criatura do cômodo e deixa a caçada do diretor (o DEPOIS) |
 
 
 ## 9. O que não foi feito, e o DEPOIS
 
 **Não feito (com o porquê e o dono):**
-- **O censo dos lugares raros** (os 6 papel × nível que nunca apareceram: o `comida_t2`, o `comida_t3`, o `comida_t4`, o `arma_t2`, o `geral_t4` e
-  o `remedio_t3`) e o censo na semente 20261122: os roteiros prontos (`alpha-aa-censo2` e o fim do `alpha-aa-noites-b`), as rodadas não abriram
-  (o A-08). Dono: o integrador (o cache), depois esta AA-1a de novo.
-- **A 1ª noite de um mundo novo** (a revelação da N1, o chamado, o título, a caçada de ensino: a V5-07), **o ermo batendo** (a E1-10, o
-  LUTADOR no mundo), **o abrigo posto na N5** (a caixa rompida no mundo, a espreitadora, a M-04) e **a marca do posto que sai e volta**
-  (a V4C-05): o `alpha-aa-noite1` e o `alpha-aa-noites-b`, prontos; não abriram (o A-08). A 2ª e a 3ª noite naturais saíram do roteiro às
-  15:20 para encurtar a fila (a caçada da N3 está no `alpha-aa-noites`); o DEPOIS pode pô-las de volta.
-- **O pátio da ferrovia e o de contêineres:** "só há 0 lugares a até 6.000 blocos" do aeroporto (o mesmo da L2): o censo e o revirar do
-  contêiner ficam para um roteiro que parta de perto de um pátio.
+- **A N5 do abrigo com a caçada do diretor** (a espreitadora no mundo, a M-04): o abrigo rodou com a criatura do cômodo, que não é do
+  diretor (o A-09); o DEPOIS refaz com a criatura do cômodo tirada.
+- **O contar dos móveis no aeroporto e no hospital** (o guarda-volumes, o armário de provas e 13 vasculháveis) e 4 das Ruínas (o equipamento
+  de soldado, a 3ª lixeira, a banca de jornal, o guichê): não nasceram onde o censo contou.
 - **Da AA-1b** (fora deste corte): as 21 ações da V3 em captura, as fotos de perto da V1, as pranchas da V2, o FPS (a V1, a V2, a S1, a E1),
   o WAV e o kit de escuta (a S0, a S1, a S2, a E1).
 
