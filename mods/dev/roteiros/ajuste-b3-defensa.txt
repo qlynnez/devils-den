@@ -1,0 +1,96 @@
+# A FRENTE B3 dos ajustes da Alpha (22/11/2026): os guard rails (a defensa metálica) que se emendam. O mundo NOVO da semente do dono
+# (-977011983113982915), ao meio-dia, no espectador; as 4 fileiras do save dele (o escopo, a seção B3): a reta (x -4822 a -4821, z 424 a
+# 439, y 63), a curva torta do print (x -5041 a -5022, z 793 a 798, y 59 e 60), a subida com o degrau a cada 3 (x -5530 a -5508, z 883 a
+# 886, y 66 a 59) e a ponte com a defensa dos dois lados (x -6307 a -6284, z 973 a 985, y 68 e 69), cada uma de perto e de longe; a
+# amassada pela busca da 3R (a conta pura: o mesmo lugar antes e depois). O FPS na ponte, no Baixo e no Ultra (o Ultra com a foto).
+# O ANTES roda no main (um worktree à parte); o DEPOIS, no ramo ajuste-b3. ⚑ SÓ COM A MÁQUINA SOZINHA (o FPS) e com o Iris:
+#   bash .../maquina_sozinha.sh B3 bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris ajuste-b3-defensa
+limite 40
+mundo teste_b3_defensa -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando gamemode spectator
+distancia 12
+# ------------------------------------------------------------------------------------------ 1. a reta (o acostamento a oeste da pista)
+comando dd ir -4818 425 3 14 5
+sincronizar 6000
+esperar 400
+comando tp @s -4818.5 63.0 419.5 14 5.5
+sincronizar 200
+esperar 60
+foto b3_reta_perto
+comando tp @s -4812.5 69.0 431.5 90 38
+sincronizar 200
+esperar 60
+foto b3_reta_longe
+# ------------------------------------------------------------------------------------------ 2. a curva torta do print (a pista ao norte)
+comando dd ir -5044 795 3 -86 5
+sincronizar 6000
+esperar 400
+comando tp @s -5045.5 60.0 794.5 -86.2 4.6
+sincronizar 200
+esperar 60
+foto b3_curva_perto
+comando tp @s -5031.5 72.0 787.5 0 59.5
+sincronizar 200
+esperar 60
+foto b3_curva_longe
+# ------------------------------------------------------------------------------------------ 3. a subida (de x -5508, y 59, a x -5530, y 66)
+comando dd ir -5505 882 3 77 0
+sincronizar 6000
+esperar 400
+comando tp @s -5504.5 59.5 881.5 77 -1.6
+sincronizar 200
+esperar 60
+foto b3_subida_perto
+comando tp @s -5519.5 66.0 897.5 180 23
+sincronizar 200
+esperar 60
+foto b3_subida_longe
+# ------------------------------------------------------------------------------------------ 4. a ponte (a defensa dos dois lados)
+comando dd ir -6305 981 3 -103 8
+sincronizar 6000
+esperar 400
+comando tp @s -6305.5 69.0 981.0 -103.1 7.8
+sincronizar 200
+esperar 60
+foto b3_ponte_perto
+comando tp @s -6293.5 73.0 996.5 173.3 19.6
+sincronizar 200
+esperar 60
+foto b3_ponte_longe
+# ------------------------------------------------------------------------------------------ 5. a amassada (a busca pura da 3R, a origem fixa na ponte)
+comando dd rua3r origem -6295 980
+comando dd rua3r ir defensa_amassada 0 lado 4 2
+sincronizar 12000
+esperar 400
+foto b3_amassada_perto
+# ------------------------------------------------------------------------------------------ 6. o FPS na ponte, no Baixo e no Ultra
+comando dd ir -6305 981 3 -103 8
+sincronizar 6000
+esperar 200
+comando tp @s -6305.5 70.0 981.0 -103.1 5
+comando ddc graficos degrau baixo
+sincronizar 200
+esperar 600
+foto b3_ponte_fps_baixo
+medir_fps 20 b3_fps_ponte_baixo
+comando ddc graficos degrau ultra
+sincronizar 200
+esperar 800
+foto b3_ponte_fps_ultra
+medir_fps 20 b3_fps_ponte_ultra
+comando tp @s -6305.5 69.0 981.0 -103.1 7.8
+sincronizar 200
+esperar 100
+foto b3_ponte_perto_ultra
+comando ddc graficos degrau baixo
+sincronizar 200
+esperar 100
+sair
