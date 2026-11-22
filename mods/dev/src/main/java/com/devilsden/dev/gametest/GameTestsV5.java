@@ -178,8 +178,21 @@ public class GameTestsV5 implements FabricGameTest {
 		// com a caça da V4, ela persegue e bate: a Resistência V mantém o jogador do teste vivo
 		j.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2_000, 4, false, false));
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 6), 0xA1FA_0510L);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, o jogador e a criatura saem e o relógio
+		// volta; solta, a criatura caçaria o jogador de teste de outro lote
+		ajudante.runAfterDelay(398, () -> {
+			sair(ajudante, j);
+			c.discard();
+			relogio(level, relogioAntes);
+		});
 		Advancement conquista = level.getServer().getAdvancements().getAdvancement(DevilsDenCriaturas.id("noite/ela_voltou"));
-		ajudante.assertTrue(conquista != null, "a conquista noite/ela_voltou não carregou");
+		if (conquista == null) {
+			sair(ajudante, j);
+			c.discard();
+			relogio(level, relogioAntes);
+			ajudante.fail("a conquista noite/ela_voltou não carregou");
+			return;
+		}
 		ajudante.runAfterDelay(25, () -> {
 			// a barra inteira menos meio ponto: o atordoado ACUMULADO da V4 (4 a 8 s caída e o levantar); o de ≥ 40 seria o grande (15 a 30 s fora)
 			c.hurt(level.damageSources().playerAttack(j), (float) CriaturaDoVirus.VIDA - 0.5F);
