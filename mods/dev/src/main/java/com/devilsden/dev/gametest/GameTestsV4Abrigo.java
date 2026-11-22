@@ -462,20 +462,45 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		aoFim(a, 1000, c, j);
 		cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		int[] estalos = estalosDoRoer(a, c, e);
 		a.succeedWhen(() -> {
 			a.assertTrue(e.roidos >= 1, "nenhum bloco roído ainda (rachaduras: " + e.rachadasOnde.size() + ")");
 			int t = e.temposDeRoer.get(0);
 			BlockPos onde = e.roidosOnde.get(0);
-			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s", t, t / 20.0, onde.toShortString()));
+			medida(String.format(Locale.ROOT, "a brecha no pedregulho: o 1º bloco em %d tiques (%.1f s), em %s; %d ROER no 1º bloco", t, t / 20.0,
+					onde.toShortString(), estalos[0]));
 			a.assertTrue(t >= 300 && t <= 600, "o pedregulho saiu fora de 15 a 30 s: " + t + " tiques");
 			a.assertTrue(a.getLevel().getBlockState(onde).isAir(), "o lugar roído não ficou vazio");
 			// o evento ROER (106) aos clientes A CADA ESTALO do roer (no 1º e a cada 20 tiques: o contrato do EventosDaCriatura; a V3 repete a ação a
-			// cada evento): o último do bloco roído sai no progresso 20 × piso(t / 20), num tique ≥ a 1ª rachadura + t - 20 (a 7ª onda, 22/11/2026:
-			// antes só se conferia que um tinha saído)
-			a.assertTrue(c.emitidoEm(EventosDaCriatura.ROER) >= e.primeiraRachadura + t - 20, "o roer não mandou o ROER (106) a cada estalo: o último "
-					+ "saiu no tique " + c.emitidoEm(EventosDaCriatura.ROER) + ", a 1ª rachadura no " + e.primeiraRachadura + ", o bloco em " + t + " tiques");
+			// cada evento): contados os tiques de ROER enquanto o 1º bloco é roído (a 7ª onda, 22/11/2026; antes, "o último ≥ a 1ª rachadura + t -
+			// 20", que a célula seguinte, com o 1º estalo dela no mesmo tique, deixava passar com o ROER só no 1º estalo: a rodada do ANTES de 05:11)
+			a.assertTrue(estalos[0] >= estalosMinimos(t), "o roer não mandou o ROER (106) a cada estalo: " + estalos[0] + " no 1º bloco, em " + t
+					+ " tiques (no mínimo " + estalosMinimos(t) + ": 1 a cada 20)");
 			tirar(a, c, j);
 		});
+	}
+
+	/**
+	 * Os tiques em que o ROER (106) saiu enquanto o 1º bloco era roído ({@code estado.roidos} ainda 0), contados a cada tique do teste pelo
+	 * gancho {@code emitidoEm} (a 7ª onda, 22/11/2026, o item 6: o compasso do estalo, no 1º e a cada 20 tiques; com o ROER só no 1º estalo,
+	 * um por recomeço do bloco).
+	 */
+	static int[] estalosDoRoer(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
+		int[] estalos = {0};
+		long[] ultimo = {-1};
+		a.onEachTick(() -> {
+			long r = c.emitidoEm(EventosDaCriatura.ROER);
+			if (e.roidos == 0 && r >= 0 && r != ultimo[0]) {
+				ultimo[0] = r;
+				estalos[0]++;
+			}
+		});
+		return estalos;
+	}
+
+	/** O mínimo de ROER num bloco de {@code t} tiques: 1 a cada 20, com a folga de um (uma pausa no meio), e nunca menos de 3. */
+	static int estalosMinimos(int t) {
+		return Math.max(3, t / 20 - 1);
 	}
 
 	/** O mesmo cômodo GERADO (sem marca) e uma janela gerada: em 20 s, nada sai. */
