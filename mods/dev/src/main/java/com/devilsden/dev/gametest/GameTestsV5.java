@@ -887,7 +887,7 @@ public class GameTestsV5 implements FabricGameTest {
 	 * A 7ª onda (22/11/2026): o golpe do ensino não empurra. A trava deixa 1,0 de vida, e o empurrão de 0,4 do jogo (o knockback de todo dano
 	 * com entidade) jogava o jogador da beira de uma queda, e a queda o matava. O golpe da caçadora comum empurra como no jogo (o controle).
 	 */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 120)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_empurra", timeoutTicks = 120)
 	public void oGolpeDoEnsinoNaoEmpurra(GameTestHelper a) {
 		GameTestsV4.limpar(a);
 		GameTestsV4Abrigo.arena(a);
@@ -992,7 +992,7 @@ public class GameTestsV5 implements FabricGameTest {
 	 * A AA-1b (22/11/2026): o golpe do ensino que cai na janela de invulnerabilidade dele (o bote logo depois do golpe) não fere e não conta;
 	 * antes contava, e o ensino ia embora depois de 1 golpe de verdade. Dois golpes no mesmo tique: 1 conta, a vida cai 1 vez.
 	 */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 120)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_bote", timeoutTicks = 120)
 	public void oBoteNaJanelaNaoContaComoGolpe(GameTestHelper a) {
 		GameTestsV4.limpar(a);
 		GameTestsV4Abrigo.arena(a);

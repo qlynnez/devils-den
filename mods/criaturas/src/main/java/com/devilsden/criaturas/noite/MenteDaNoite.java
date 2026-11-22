@@ -727,12 +727,13 @@ public final class MenteDaNoite {
 		this.estado[i] = Estado.ATIVA;
 		this.papel[i] = p;
 		this.desde[i] = r;
-		this.contato[i] = true;
+		// a de ensino adotada também conta do contato (o teto até lá; a conferência da 7ª onda)
+		this.contato[i] = p != Papel.ENSINO;
 		this.pistaEm[i] = 0;
 		this.silenciosa[i] = v.cacadora() && this.qualSilenciosa.test(v);
 		this.medoDaCacada[i] = this.medoDoPlano(i, p) && !this.silenciosa[i];
 		if (p == Papel.ENSINO) {
-			this.ensinoAte = r + this.duraDoEnsino();
+			this.ensinoAte = r + ENSINO_TETO;
 			this.ensinoViu = true;
 		}
 	}
