@@ -1111,9 +1111,11 @@ e a lava). As causas achadas, e o conserto (os commits `23777696`, `b5023902`, `
   feita na mesma chamada sai quando a célula vira passagem;
 - **o corpo da V2:** a escala vai de 0,70 a 1,40 (a largura do corpo de 0,63 a 1,26; a da CAIXA tem o teto, 0,99 e desde 22/11/2026 0,89:
   a 1.2): a brecha e o "ao lado" passaram a valer para o corpo todo, e os testes de geometria de 1 bloco escolhem a semente pelo tamanho
-  (`sementeDeTamanho`; pela largura sem o teto desde 22/11/2026). ⚑ A "criatura larga abre 2 × 2" desta linha não acontece com o teto:
-  o `PlanoDaBrecha` conta as colunas pela caixa (`Mth.floor(c.getBbWidth() + 1.0F)`, o molde do jogo), e com a caixa abaixo de 1 toda
-  criatura abre 1 de largura (a AA-docs, 22/11/2026; a javadoc do `PlanoDaBrecha.celulas` ainda diz 2);
+  (`sementeDeTamanho`; pela largura sem o teto desde 22/11/2026). A brecha tem 1 coluna de largura para toda criatura: o `PlanoDaBrecha`
+  conta as colunas pela caixa, no molde da busca do jogo (`Mth.floor(c.getBbWidth() + 1.0F)`, a mesma conta com que o caminho a trata
+  como 1 coluna), e a caixa, sempre abaixo de 1 bloco pelo teto, cabe no vão de 1; a altura da brecha sai do mesmo jeito, pela altura da
+  caixa. O 2 × 2 da criatura larga que esta linha dizia contava a largura sem o teto (a decisão do integrador, 22/11/2026: vale o
+  código);
 - **a lava:** a luz dela fazia a bolha (a luz de 12 a 13 nas 2 primeiras voltas); o vizinho do fogo (`DANGER_FIRE`) não paga a luz;
 - **a saída de emergência:** o bote da caça anda sem caminho, e a conta zerava; agora conta o tempo em que ela QUER andar (o caminho ou o
   passo do corpo) sem sair do lugar, e a pausa do aviso não zera;
