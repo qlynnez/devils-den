@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 21/11/2026
+atualizado: 22/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **83 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **84 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -99,6 +99,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-rodada-de-shader-so-vale-com-o-shader-em-uso]] | o shader que não compila não para o jogo: o Iris o desliga e segue sem ele; a rodada só vale com "Using shaderpack" e sem "Failed to create shader rendering pipeline" no log, e a combinação nova de opções de um shader de terceiros se abre uma vez antes de medir | FORTE | jogo |
 | [[o-script-que-roda-nao-se-edita]] | o bash lê o script aos pedaços enquanto roda: editar o `.sh` que roda corrompe a rodada; escreva o script novo com outro nome | FORTE | build |
 | [[a-noite-se-compara-no-mesmo-degrau]] | a luma da noite muda com o degrau de desenho (o Mínimo a 6 chunks mede de 3% a 4% mais escuro que o Sodium a 12): compare a noite no mesmo degrau e na mesma tela, e diga a referência | ÚTIL | jogo |
+| [[o-factor-baixo-solta-o-chao]] | o factor baixo do relevo do jogo (0,625 nas zonas "estilhaçadas") deixa o ruído 3D vencer a mais de 100 blocos e solta ilhas de chão no céu: o conserto é um piso no factor, escolhido medindo (a curva não é monótona), e a prova é a varredura de um mundo novo (`lab/varre_flutuantes.py`) | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -131,6 +132,7 @@ render e a pós).
 | "a estrada (o terreno) tem de chegar na altura do povoado" / "nivelar o chão em volta do prédio" / "a subida empinou perto da ponta" | [[emendar-somando-a-diferenca]] |
 | "a obra abre espaço no terreno" / "tem bloco solto no ar perto da estrada" / "como limpar o chão para construir?" | [[quem-corta-o-terreno-derruba-a-arvore]] |
 | "vamos explodir (desmoronar) prédios na geração" / "tem pedaço de parede, laje ou viga voando" | [[o-que-ficou-solto-desaba]] |
+| "tem chão (lama, pedra, areia) flutuando no céu" / "vamos mexer no relevo (achatar, picos, montanhas)" / "vamos tirar os blocos soltos com uma feature" | [[o-factor-baixo-solta-o-chao]] |
 | "o prédio grande encolhe para desviar da praça" / "monte de terra na frente do prédio" / "quarteirões da metrópole" / "a cidade ficou sobre o morro" | [[a-faixa-que-sobra-mostra-o-morro]] |
 | "vamos fazer um letreiro (símbolo, ícone)" / "o desenho não se entende" / "a textura parece outra coisa" | [[o-icone-pequeno-engana]] |
 | "a rodovia corta a cidade" / "quarteirões vazios em diagonal" / "trilho, linha de energia ou duto entre as cidades" | [[a-ligacao-termina-na-primeira-rua]] |
