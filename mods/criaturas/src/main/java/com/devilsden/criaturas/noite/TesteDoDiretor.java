@@ -156,6 +156,17 @@ public final class TesteDoDiretor {
 		return b.guardado != null;
 	}
 
+	/** O lugar guardado da busca do vulto do jogador agora (a 8ª onda: o GameTest o lê antes da virada), ou null. */
+	@Nullable
+	public static BlockPos guardadoDoVulto(ServerLevel level, UUID jogador) {
+		for (DiretorDaNoite.Busca b : DiretorDaNoite.mundo(level).buscas) {
+			if (b.jogador.equals(jogador) && b.tipo == DiretorDaNoite.TipoDeBusca.VULTO && b.guardado != null) {
+				return b.guardado.pos();
+			}
+		}
+		return null;
+	}
+
 	/** O prazo da vaga na mente do jogador (no relógio do dia), ou null sem a mente. */
 	@Nullable
 	public static Integer prazoDaVaga(ServerLevel level, UUID jogador, Vaga vaga) {

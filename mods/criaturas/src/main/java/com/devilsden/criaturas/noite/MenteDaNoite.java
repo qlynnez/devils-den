@@ -379,6 +379,15 @@ public final class MenteDaNoite {
 	}
 
 	/**
+	 * A busca de lugar do vulto (a 8ª onda): sai depois das 22.500 (de 22.501 a 22.999 nada nasce) e com a principal em uso (o aviso, o
+	 * nascer, a ativa: o vulto não sai no meio do aviso da caçada); senão, segue.
+	 */
+	public DaBusca daBuscaDoVulto(int r) {
+		Estado e = this.estado[Vaga.PRINCIPAL.ordinal()];
+		return r > JanelaDaNoite.CACADAS_FIM || e == Estado.AVISO || e == Estado.NASCENDO || e == Estado.ATIVA ? DaBusca.SAI : DaBusca.SEGUE;
+	}
+
+	/**
 	 * A hora em que nasce a criatura do aviso forçado no relógio {@code r} ({@link #forcar}, o {@code /dd criatura encenar}): no fim do
 	 * aviso curto; no crepúsculo, às 13.000 (o aviso que cabe nos 12 s) ou 5 s depois do reaviso das 13.000 ({@link #esperarAsCacadas}).
 	 * {@link PlanoDaNoite#SEM} quando o aviso não chega ao nascer dentro das caçadas (a 4ª e a 5ª reverificação): o passo é a cada segundo,

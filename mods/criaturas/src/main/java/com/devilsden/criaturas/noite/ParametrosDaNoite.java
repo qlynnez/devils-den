@@ -101,7 +101,8 @@ public final class ParametrosDaNoite {
 	public static final int VULTO_LONGE_LARGO = 88;
 	/**
 	 * O meio cone do sorteio da encenação em volta do olhar: 45° e, sem lugar até o preferir, o olhar inteiro do "à vista" (60°, o
-	 * {@code Visao.viu}); a metade dos sorteios dali vai a toda a volta, para o lugar guardado (a 7ª onda, o A-11a).
+	 * {@code Visao.viu}); 1 em cada 3 sorteios (o 2º dos 3 de cada busca por tique)
+	 * dali vai a toda a volta, para o lugar guardado (a 7ª onda, o A-11a).
 	 */
 	public static final double CONE_DA_ENCENACAO = 45.0;
 	public static final double CONE_LARGO = 60.0;
