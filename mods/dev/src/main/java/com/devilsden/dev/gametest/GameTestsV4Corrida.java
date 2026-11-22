@@ -45,10 +45,10 @@ import net.minecraft.world.level.block.state.properties.Half;
  * {@code estado.motivo} do diagnóstico, o tique e onde ela estava).
  * <ul>
  * <li><b>A olhada</b> (21/11/2026, as quedas só no cliente): o {@link #aEscaladoraNaParedeSemOPontoRoi} põe a escaladora da queda do cliente
- * (a {@code 4a02}: a largura 0,99, a altura 1,43) a 1 bloco do chão, encostada na parede do cômodo do teste da brecha, SEM velocidade (a
- * navegação que nunca achou caminho anda a 0): ela cai, pousa por volta do tique 6 e planeja no chão. A 1ª olhada (no tique 1) é sempre sem o
- * ponto (o {@code super.tick()} vem antes do {@code caca().tique()}) e no ar. O teste exige o plano até 3 tiques depois de ela pisar (a olhada
- * sem o ponto e a no ar não gastam a vaga de 20 tiques) e em até 3 s.</li>
+ * (a {@code 4a02}: a largura 0,89, 0,99 até 22/11/2026; a altura 1,43) a 1 bloco do chão, encostada na parede do cômodo do teste da brecha,
+ * SEM velocidade (a navegação que nunca achou caminho anda a 0): ela cai, pousa por volta do tique 6 e planeja no chão. A 1ª olhada (no tique
+ * 1) é sempre sem o ponto (o {@code super.tick()} vem antes do {@code caca().tique()}) e no ar. O teste exige o plano até 3 tiques depois de
+ * ela pisar (a olhada sem o ponto e a no ar não gastam a vaga de 20 tiques) e em até 3 s.</li>
  * <li><b>A presa no beiral</b>: o {@link #aEscaladoraPresaSobOBeiralRoi} a põe na altura da presa (a cabeça a 0,01 do beiral, y ≈ 1,56) COM a
  * velocidade de quem já andou: ela cai até ~1,18, a subida empurrada a devolve ao beiral, e ela fica presa (fora do chão, batendo em cima) e
  * rói a parede de lá, sem pisar e sem a saída de emergência. O {@link #aEscaladoraPresaNaoFicaPenduradaPeloTampao}: as paredes geradas e só o
@@ -59,14 +59,15 @@ import net.minecraft.world.level.block.state.properties.Half;
  * {@link #aFogueiraAlemDoJogadorFicaNaLista} (a fogueira 4 blocos além dele, a menos de 12 dela: a saída do cavar nunca no raio; ela presa
  * numa gaiola de pedra gerada, para a lista não se refazer em volta de um lugar mais perto dele).</li>
  * <li><b>A porta aberta</b> (a 7ª onda, o item 1): a porta de madeira aberta (a forçada por ela na N2 e a deixada pelo jogador) e o alçapão
- * aberto como porta deixam passar TODA largura (de 0,63 a 0,99): ela entra no cômodo em até 10 s. MEDIDO na rodada no cliente do a12e09d5
- * (22/11/2026 03:47, antes do conserto): a porta deixada aberta não deixou passar NENHUMA largura (0,63, 0,70, 0,81, 0,89 e 0,99: presa no
- * vão, a saída de emergência a levou), o alçapão aberto também não (0,99), e a forçada deixou passar só as largas (0,81, 0,89 e 0,99, em ~81
- * tiques; 0,63 e 0,70 presas): o limiar da porta que ela não encosta antes de abrir fica abaixo da menor largura (0,63; a conta: 13/16 do vão
- * com ela no meio, 0,625). A 0,99 não passa nem no VÃO SEM PORTA ({@link #oVaoSemPortaDeixaPassarALargura099}, vermelho na rodada do ANTES de
- * 04:30: presa na boca do vão, 0,005 de folga de cada lado, e a saída de emergência a leva aos 40 tiques; a 0,89 passa em ~49 tiques): é o
- * limite do vão de 1 bloco, não da folha. Os três testes da 0,99 deixada aberta ficam OPCIONAIS ({@code required = false}) até a decisão
- * do integrador (a largura máxima do genoma, ou ela se alinhar ao vão).</li>
+ * aberto como porta deixam passar TODA largura (de 0,63 à máxima, o {@code Genoma.LARGURA_MAXIMA}): ela entra no cômodo em até 10 s. MEDIDO
+ * na rodada no cliente do a12e09d5 (22/11/2026 03:47, antes do conserto): a porta deixada aberta não deixou passar NENHUMA largura (0,63,
+ * 0,70, 0,81, 0,89 e 0,99: presa no vão, a saída de emergência a levou), o alçapão aberto também não (0,99), e a forçada deixou passar só as
+ * largas (0,81, 0,89 e 0,99, em ~81 tiques; 0,63 e 0,70 presas): o limiar da porta que ela não encosta antes de abrir fica abaixo da menor
+ * largura (0,63; a conta: 13/16 do vão com ela no meio, 0,625). A 0,99, a largura máxima de então, não passava nem no VÃO SEM PORTA (vermelho
+ * nas rodadas de 04:30 e 04:43: presa na boca do vão, 0,005 de folga de cada lado, e a saída de emergência a levava aos 40 tiques; a 0,89
+ * passou em ~49 tiques): o limite do vão de 1 bloco, não da folha. A decisão do integrador (22/11/2026 ~05:38): o {@code
+ * Genoma.LARGURA_MAXIMA} a 0,89, a maior medida passando no vão; os testes da largura máxima ({@link #oVaoSemPortaDeixaPassarALarguraMaxima},
+ * a porta deixada aberta, a forçada e o alçapão) usam a constante.</li>
  * <li><b>O gancho do levantar</b>: o {@link #oLevantarSaiPeloGancho} (o evento 103 também pelo {@code emitir}, com o tique guardado).</li>
  * </ul>
  */
@@ -74,7 +75,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	private static final BlockState PEDREGULHO = Blocks.COBBLESTONE.defaultBlockState();
 	private static final BlockState TERRA = Blocks.DIRT.defaultBlockState();
 	private static final BlockState PEDRA = Blocks.STONE.defaultBlockState();
-	/** A escaladora da queda do cliente (o {@code aBrechaNoComodoDePedregulho}, 21/11/2026 17:23): a largura 0,99, a altura 1,43. */
+	/**
+	 * A escaladora da queda do cliente (o {@code aBrechaNoComodoDePedregulho}, 21/11/2026 17:23): a largura 0,89 (a máxima; 0,99 até
+	 * 22/11/2026), a altura 1,43.
+	 */
 	static final long ESCALADORA = 0x4A02L;
 	/** O tempo de cada teste (15 s): no trem, a escaladora do teste da brecha planeja em ~1 s. */
 	static final int TEMPO = 300;
@@ -602,10 +606,12 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	/**
 	 * A PORTA ABERTA DEIXA ELA PASSAR (a 7ª onda da revisão, 22/11/2026, o item 1: a folha da porta aberta ocupa 3/16 do vão, e a navegação mira
 	 * o meio do bloco): o cômodo de pedra gerada (o vão de 3 × 3) com a porta de madeira POSTA na parede sul (ou, com {@code alcapao}, dois
-	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no fundo do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
+	 * alçapões abertos de pé no vão de 1 × 2), a noite 2, o jogador no MEIO do vão; ela, da largura dada e sem o gene de escalar, 4 blocos ao
 	 * sul. A porta FORÇADA por ela (fechada: ela a abre de 6 a 10 s) ou DEIXADA aberta pelo jogador. Ela tem de estar DENTRO do cômodo (o meio
 	 * dela além da face de dentro da parede) em até {@link #DENTRO_EM} tiques depois de a porta abrir (a deixada: desde o começo). Com
-	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho).
+	 * {@code vaoSemPorta}, o mesmo vão de 1 × 2 sem nada (a medida do vão sozinho). Ele no meio, a 3 do lado de fora de cada parede: com ele no
+	 * fundo, a 2 do lado de fora da parede de trás, o caminho por fora também "chegava", e a 0,81 deu a volta pelo norte em duas rodadas (22/11/2026
+	 * 04:32 e 05:35: "o caminho chega (14 nós)", ela em (8 ou 9, 0, 1)).
 	 */
 	static void aPortaAbertaDeixaPassar(GameTestHelper a, double largura, boolean forcada, boolean alcapao, int tempo) {
 		aPortaAbertaDeixaPassar(a, largura, forcada, alcapao, false, tempo);
@@ -629,7 +635,7 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			GameTestsV4Abrigo.por(a, 4, 1, 6, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), true);
 		}
 		BlockPos porta = a.absolutePos(new BlockPos(4, 0, 6));
-		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 3.5);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
 		long semente = sementeDeLargura(0x4A30L, largura);
 		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, semente, 2);
 		GameTestsV4Abrigo.aoFim(a, tempo, c, j);
@@ -685,14 +691,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		aPortaAbertaDeixaPassar(a, 0.80, true, false, 600);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_090", timeoutTicks = 600)
-	public void aPortaForcadaDeixaPassarALargura090(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.90, true, false, 600);
-	}
-
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_099", timeoutTicks = 600)
-	public void aPortaForcadaDeixaPassarALargura099(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.99, true, false, 600);
+	/** A largura máxima do genoma ({@code Genoma.LARGURA_MAXIMA}, 0,89 desde 22/11/2026; os testes de 0,90 e 0,99 de antes viraram este). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_max", timeoutTicks = 600)
+	public void aPortaForcadaDeixaPassarALarguraMaxima(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, Genoma.LARGURA_MAXIMA, true, false, 600);
 	}
 
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_aberta_063", timeoutTicks = 300)
@@ -710,35 +712,25 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		aPortaAbertaDeixaPassar(a, 0.80, false, false, 300);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_aberta_090", timeoutTicks = 300)
-	public void aPortaDeixadaAbertaDeixaPassarALargura090(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.90, false, false, 300);
+	/** A porta deixada aberta na largura máxima ({@code Genoma.LARGURA_MAXIMA}; a 0,99 de antes ficava presa no vão). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_aberta_max", timeoutTicks = 300)
+	public void aPortaDeixadaAbertaDeixaPassarALarguraMaxima(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, Genoma.LARGURA_MAXIMA, false, false, 300);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_aberta_099", timeoutTicks = 300, required = false)
-	public void aPortaDeixadaAbertaDeixaPassarALargura099(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.99, false, false, 300);
+	/** O alçapão aberto como porta na largura máxima. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_aberto_max", timeoutTicks = 300)
+	public void oAlcapaoDeixadoAbertoDeixaPassarALarguraMaxima(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, Genoma.LARGURA_MAXIMA, false, true, 300);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_aberto_099", timeoutTicks = 300, required = false)
-	public void oAlcapaoDeixadoAbertoDeixaPassarALargura099(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.99, false, true, 300);
-	}
-
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_aberto_090", timeoutTicks = 300)
-	public void oAlcapaoDeixadoAbertoDeixaPassarALargura090(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.90, false, true, 300);
-	}
-
-	/** O vão de 1 × 2 sem porta (a medida do vão sozinho, a 7ª onda): a 0,99 cabe com 0,005 de cada lado. */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_vao_099", timeoutTicks = 300, required = false)
-	public void oVaoSemPortaDeixaPassarALargura099(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.99, false, false, true, 300);
-	}
-
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_vao_090", timeoutTicks = 300)
-	public void oVaoSemPortaDeixaPassarALargura090(GameTestHelper a) {
-		aPortaAbertaDeixaPassar(a, 0.90, false, false, true, 300);
+	/**
+	 * O vão de 1 × 2 sem porta na largura máxima (a regra escrita: "passa no vão de 1 bloco em qualquer escala"). A 0,99 de antes cabia com
+	 * 0,005 de cada lado e ficava presa na boca do vão (as rodadas de 22/11/2026 04:30 e 04:43); a 0,89 passou em ~49 tiques.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_vao_max", timeoutTicks = 300)
+	public void oVaoSemPortaDeixaPassarALarguraMaxima(GameTestHelper a) {
+		aPortaAbertaDeixaPassar(a, Genoma.LARGURA_MAXIMA, false, false, true, 300);
 	}
 
 	// ---------------------------------------------------------------- o roer a cada estalo (a 7ª onda, o item 6)

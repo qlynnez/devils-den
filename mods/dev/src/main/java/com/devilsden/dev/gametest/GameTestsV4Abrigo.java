@@ -112,10 +112,11 @@ import net.minecraft.world.phys.Vec3;
  * leva a marca do posto (o mesmo que o jogador pôr: o caminho do item está no {@link #oAnexoGravaOPostoEApagaOQuebrado}). A noite N vai pela
  * ponte provisória ({@code PonteDaEntidade.definirNoite}; no merge com o pacote 1, o {@code setNoite} da entidade).
  * <p>
- * O TAMANHO (a ressalva do 6º expresso, 20/11/2026): o genoma da V2 sorteia a escala de 0,70 a 1,40 (a largura de 0,63 a 1,26, a altura de
- * 0,875 a 1,75). O teste cuja geometria tem uma premissa de tamanho (a porta, o buraco e o corredor de 1 bloco de largura; o túnel e o
- * alçapão de 1 bloco de altura; a medida rente à lava por coluna) escolhe a semente pelo corpo ({@link #sementeDeTamanho}); os outros
- * valem para qualquer corpo, e a criatura larga abre a brecha de 2 × 2. Cada criatura anota o tamanho no log ({@code [medida] a criatura}).
+ * O TAMANHO (a ressalva do 6º expresso, 20/11/2026): o genoma da V2 sorteia a escala de 0,70 a 1,40 (a largura de 0,63 a 0,89, no teto
+ * {@code Genoma.LARGURA_MAXIMA} desde 22/11/2026, antes 0,99; a altura rastejando de 0,875 a 1,75). O teste cuja geometria tem uma premissa
+ * de tamanho (a porta, o buraco e o corredor de 1 bloco de largura; o túnel e o alçapão de 1 bloco de altura; a medida rente à lava por
+ * coluna) escolhe a semente pelo corpo ({@link #sementeDeTamanho}); os outros valem para qualquer corpo. Cada criatura anota o tamanho no
+ * log ({@code [medida] a criatura}).
  * <p>
  * O SOL (a regra do integrador, 20/11/2026 ~03:35): com o pacote 1, ela se enterra fora da faixa da noite com o céu à vista; o mundo do
  * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
@@ -253,15 +254,17 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 	}
 
 	/**
-	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura abaixo de {@code larguraMax} (a porta e o
-	 * corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça), sem o gene de escalar. O genoma
-	 * da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,99 (o teto Genoma.LARGURA_MAXIMA: toda escala passa no vão
-	 * de 1 bloco; na porta ABERTA também, desde 22/11/2026, porque a folha aberta não a segura: o PortaAbertaMixin) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela cabe no túnel de 1).
+	 * A 1ª semente de {@code base} em diante cujo corpo cabe na geometria do teste: a largura SEM o teto ({@link #larguraSemTeto}) abaixo de
+	 * {@code larguraMax} (a porta e o corredor de 1 bloco) e a altura rastejando acima de {@code alturaMin} (o alçapão na altura da cabeça),
+	 * sem o gene de escalar. O genoma da V2 (20/11/2026) sorteia a escala de 0,70 a 1,40: a largura de 0,63 a 0,89 (o teto
+	 * Genoma.LARGURA_MAXIMA desde 22/11/2026, antes 0,99: toda escala passa no vão de 1 bloco; na porta ABERTA também, porque a folha aberta
+	 * não a segura: o PortaAbertaMixin) e a altura rastejando de 0,875 a 1,75 (a baixa passa por baixo do alçapão; abaixo da escala 0,8 ela
+	 * cabe no túnel de 1).
 	 */
 	static long sementeDeTamanho(long base, double larguraMax, double alturaMin) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
-			if (g.largura() < larguraMax && g.altura(false) > alturaMin && !g.escalador()) {
+			if (larguraSemTeto(g) < larguraMax && g.altura(false) > alturaMin && !g.escalador()) {
 				return s;
 			}
 		}
@@ -605,11 +608,20 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 		return GameTestsV0.soDoTeste(a, j);
 	}
 
+	/**
+	 * A largura do corpo SEM o teto da caixa (0,9 × a escala): a conta das sementes dos testes. Com o teto 0,89 (22/11/2026) toda largura fica
+	 * abaixo dos 0,98 de antes, e a conta pela largura da caixa mudaria a semente de quatro testes (o da saída de emergência e três da
+	 * GameTestsV4); pela escala, cada teste segue com a criatura dele (só a caixa da grande fica mais estreita).
+	 */
+	static float larguraSemTeto(Genoma g) {
+		return Genoma.LARGURA * g.escala();
+	}
+
 	/** A 1ª semente de {@code base} em diante da SILENCIOSA (o jeito da caça), de 1 coluna e sem o gene de escalar. */
 	static long sementeSilenciosa(long base, double larguraMax) {
 		for (long s = base; ; s++) {
 			Genoma g = Genomas.sortear(s);
-			if (g.largura() < larguraMax && !g.escalador() && NumerosDaCaca.de(g).jeito() == JeitoDaCaca.SILENCIOSA) {
+			if (larguraSemTeto(g) < larguraMax && !g.escalador() && NumerosDaCaca.de(g).jeito() == JeitoDaCaca.SILENCIOSA) {
 				return s;
 			}
 		}
@@ -1248,7 +1260,8 @@ public class GameTestsV4Abrigo implements FabricGameTest {
 				a.setBlock(new BlockPos(x, -1, z), Blocks.LAVA);
 			}
 		}
-		// a largura de 1 coluna: o corpo largo (2 × 2) passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
+		// a largura de 1 coluna (toda criatura, desde o teto da caixa; a semente segue a de antes, pelo larguraSemTeto): o corpo de 2 colunas
+		// passaria por cima da borda do lago sem tocar a lava, e a medida ficaria ambígua
 		CriaturaDoVirus c = criatura(a, 0, 0, 0, sementeDeTamanho(0x4A06L, 0.98, 0.0), 2);
 		aoFim(a, 60, c);
 		a.runAfterDelay(5, () -> {
