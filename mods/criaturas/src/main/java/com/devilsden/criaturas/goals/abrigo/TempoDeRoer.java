@@ -142,9 +142,10 @@ public final class TempoDeRoer {
 	/**
 	 * A porta de madeira posta que ela FORÇA (da N2; na N1, bate): a de folha de través ({@link Folhas#atravessada}: a porta comum fechada,
 	 * o alçapão posto no chão do vão e aberto, a porta de lado aberta), o alçapão fechado (o tampão) e o portão fechado. A folha encostada
-	 * (a porta aberta no batente, a porta de lado fechada contra a parede, o alçapão aberto contra a parede) é passagem, não porta a forçar:
-	 * forçar a de través é tirar a folha do vão (abrir a fechada, fechar a aberta), e a de lado, fechada, não vira porta de novo (a 8ª onda
-	 * da revisão, 22/11/2026, o item 2).
+	 * (a porta aberta no batente, a porta de lado fechada contra a parede, o alçapão aberto contra a parede) é passagem, não porta a forçar
+	 * (a 8ª onda da revisão, 22/11/2026, o item 2). Forçar a de través é tirar a folha do vão: a fechada abre; a que já está aberta é rompida
+	 * (a 9ª onda, o laço: antes, forçar a aberta a fechava, e a porta entre batentes sem face firme, de través aberta e fechada, abria e
+	 * fechava sem fim).
 	 */
 	static boolean aForcar(BlockGetter level, BlockPos pos, BlockState estado) {
 		if (Folhas.lado(estado) != null) {

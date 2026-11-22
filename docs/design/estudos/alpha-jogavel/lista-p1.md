@@ -129,7 +129,7 @@ Depois de enviar: o número do projeto (Project ID) e o link ao agente; ele conf
 | P1-5 | **a ficha do YOSBR** (feita, `docs/modpack/yosbr.md`, e a linha no catálogo) | os campos do catálogo; o 374274 / 4581910 conferido na CurseForge em 22/11/2026 |
 | P1-6 | **o build do main final** (a máquina, depois do hash): o `mod_version=0.2.0` | o relatório do trem com o build e o GameTest verdes; as 79 digitais iguais à base |
 | P1-7 | **o jar exato** `devilsden-0.2.0+1.20.1.jar` (`confere` e `envio`) | as 4 travas; o portão dos sons aberto; o sha256 e o MD5 ditos; o `envio\` só com ele |
-| P1-8 | **o servidor de fumaça** (`servidor --gametest`, pela fila do cliente) | a rodada A: os 7 módulos de servidor dizem "carregado", nenhum erro, a parada no EULA sem aceite; a B: todos os GameTests do dev verdes com o jar provado; o jar provado é o mesmo arquivo do `envio\`; o `summon` pelo console **não** se prova (o corte, abaixo) |
+| P1-8 | **o servidor de fumaça** (`servidor --gametest`, pela fila do cliente) | a rodada A: os 7 módulos de servidor dizem "carregado", nenhum erro, a parada no EULA sem aceite; a B: todos os GameTests do dev verdes com o jar provado; o jar provado é o mesmo arquivo do `envio\`; o `summon` pelo console se prova na rodada B, pelo GameTest `GameTestsV0.oSummonPeloConsoleFunciona` (abaixo) |
 | P1-9 | **o log da instalação limpa** (lido pelo agente) | o "Loading N mods" com o `devilsden`, os 8 módulos, o Fabric API, o Sodium, o Iris, o Sound Physics e o YOSBR; nenhum erro de mixin; "142 modelos de carro lidos"; "a entrega do shader: COPIADO"; as linhas `Applying default options for <arquivo>` do YOSBR (o `options.txt`, o `config/iris.properties` e os 3 do Sound Physics); nenhum relatório de erro |
 | P1-10 | **a RAM recomendada com número** | a menor das 3 (4, 6, 8 GB) sem fechar, sem travada longa e com a **Mem** abaixo de ~85% no F3 + L; o número vai à página ([P1]) |
 | P1-11 | **o pack exportado e a 2ª importação** | o `confere-export` diz CONFERE; a 2ª importação abre, mostra a tela e cria o mundo |
@@ -155,14 +155,11 @@ Ordem curta: M4 a M8 logo depois do expresso final, antes de outro build (a trav
 
 **Os servidores, ditos como são:** a fumaça de servidor prova que o jar carrega fora do dev e que os GameTests passam no servidor; o
 diretor da criatura nasce por jogador e o loot abre com o clique, então a caçada e o loot com um jogador conectado só se provam se o
-dono entrar num servidor (fora desta frente). **O `summon` pelo console também não se prova** (o corte, a revisão independente de
-22/11/2026): a rodada A para no aviso do EULA sem aceite; a B roda o GameTestServer do Fabric, que cancela o servidor dedicado (o
-`MainMixin`) e roda os testes sem console, num mundo plano. O console pede o servidor dedicado de pé com o EULA aceito, e só o dono
-aceita. As duas saídas, ao integrador: (a) um GameTest do dev (a família dev-gt, não a M) que roda `summon devilsden_criaturas:criatura`
-pela mesma fonte do console (`getCommands().performPrefixedCommand(createCommandSourceStack(), ...)`) e confere a entidade no nível,
-dentro da rodada B; (b) a pergunta ao dono: aceitar o EULA só na pasta descartável da fumaça, para uma rodada C (o servidor dedicado
-com o mundo do Devils Den, o `summon` pela entrada e o `stop`), que provaria também o servidor dedicado subir com um mundo, o que
-nenhuma rodada de hoje faz. Se o corte ficar, o plano muda na 2.5 e na 5.4 (o integrador).
+dono entrar num servidor (fora desta frente). **O `summon` pelo console** (22/11/2026, a revisão independente e o integrador): provado no GameTest
+`GameTestsV0.oSummonPeloConsoleFunciona` (a V0), que roda o `summon devilsden_criaturas:criatura` pela mesma fonte do console
+(`getCommands().performPrefixedCommand(createCommandSourceStack(), ...)`) e confere a entidade no nível; ele roda no trem e na
+rodada B do M8, no servidor de produção com o jar provado. O servidor dedicado de verdade (o console, o mundo do Devils Den e o
+`stop`) pede o EULA aceito, e só o dono aceita: fica com ele, como opção (a rodada C, numa pasta descartável).
 
 ## 5. A versão, o nome do jar e o changelog
 
@@ -250,7 +247,8 @@ nenhuma rodada de hoje faz. Se o corte ficar, o plano muda na 2.5 e na 5.4 (o in
 - **O YOSBR e o `options.txt` criado antes pelo app:** a prova são as linhas `Applying default options for <arquivo>` do YOSBR no
   `latest.log` (o P1-9) e o botão do áudio direcional ON antes de qualquer clique (o passo 8). A tela do passo 7 prova a 1ª abertura
   da G3 (ela nasce da falta do `config/devilsden/graficos.json`), não o YOSBR. Se falhar, o caminho é o integrador.
-- **O `summon` pelo console:** não se prova nesta frente (o corte e as duas saídas, na seção 4).
+- **O `summon` pelo console:** provado no GameTest `GameTestsV0.oSummonPeloConsoleFunciona` (a seção 4); o servidor dedicado de
+  verdade, com o EULA, fica com o dono (a opção da rodada C).
 - **O nome do arquivo do shader:** o pack leva o `iris.properties` com `DevilsDenShaders.zip`, e o jar entrega esse nome (a G3).
 - **O app oferece outro arquivo** no "Add More Content" (o Sound Physics 1.4.10 no lugar do 1.5.1): o `confere-export` recusa.
 - **O tempo do dono:** as 3 sessões curtas da seção 0, fora das medidas da máquina sozinha.

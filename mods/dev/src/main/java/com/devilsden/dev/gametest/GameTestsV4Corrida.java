@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.Vec3;
@@ -271,9 +272,13 @@ public class GameTestsV4Corrida implements FabricGameTest {
 
 	/**
 	 * A 1ª semente de {@code base} em diante com a largura a ±0,012 da pedida, sem o gene de escalar (a porta, não a parede) e que não
-	 * ESPREITA (o {@code JeitoDaCaca.QUE_ESPREITA} ronda de longe e não vem até ele: a 4a5e, a 0,81 de antes, deu a volta pelo norte e saiu da
-	 * arena nas rodadas no cliente de 22/11/2026, 04:32 a 07:31, sem chegar à porta; a 8ª onda). As outras larguras ficam com a semente de
-	 * antes (a 0,63 corre, a 0,70 é paciente, a 0,89 é silenciosa); a 0,80 passa da 4a5e à 4a9a (corre, 0,79).
+	 * ESPREITA. O {@code JeitoDaCaca.QUE_ESPREITA}, no código, só age quando ela o percebe e é vista por ele a mais de 6 blocos, sem a
+	 * presença estourada: recua, flanqueia e volta pelas costas ({@code MetaDaInvestida}, o RECUAR e o FLANQUEAR). O filtro é escolha do
+	 * teste para a porta DEIXADA aberta e o vão, em que ele a vê pelo vão (olha para o sul, para a porta) e o recuo muda o tempo do teste. Não
+	 * explica a queda da porta FORÇADA de 0,80: com a porta fechada, ele não a vê e o ramo não roda; ela caiu também com a 4a9a, que corre
+	 * (22/11/2026, 08:34), e no commit só com os testes, sem causa achada (a 9ª onda: o teste sozinho no roteiro alpha-aa-v4p2i). As voltas
+	 * pelo norte de 04:32 e 05:35 vinham da geometria (o caminho por fora também chegava; o {@link #aPortaAbertaDeixaPassar}). Só a 0,80 mudou
+	 * de semente (a 4a5e, que espreita, passou à 4a9a, que corre, 0,79); a 0,63 (corre), a 0,70 (paciente) e a 0,89 (silenciosa) ficam.
 	 */
 	static long sementeDeLargura(long base, double largura) {
 		for (long s = base; ; s++) {
@@ -776,7 +781,18 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		aPortaAbertaDeixaPassar(a, 0.70, true, false, 600);
 	}
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_080", timeoutTicks = 600)
+	/**
+	 * A porta forçada na largura 0,80: NÃO OBRIGATÓRIO (a 9ª onda, a decisão do integrador ~09:15 para o item 103: a causa não achada em
+	 * ~20 min). Passa no trem sempre (o 24º e o 25º: 178 de 178) e caiu no cliente em 4 de 5 rodadas da 8ª onda (07:04, 07:19, 07:32 e
+	 * 08:34), com a 4a5e e com a 4a9a, também no commit só com os testes; na 9ª passou no runall (outro lugar, 10:02) e sozinha em 3000
+	 * (10:15). O que as quedas mostram: o plano sai ("ficar em (4, 0, 7), a 1ª PORTA") e a porta não abre, porque o lugar onde ela ACHA que
+	 * ele está ({@code MetasDoAbrigo.ondeEle}) foi parar a sudeste do cômodo, a ~10 a 20 blocos (07:04: ela em (17, 2, 14) relativo, a 4,9
+	 * dele; 07:32: em (15, 2, 19), a 3,9), e a caçada "alcança" esse ponto: ela vai para lá e não força nada. O mesmo aconteceu com o
+	 * {@code GameTestsV4Abrigo.aPortaNaN2Abre} sozinho em 2600 (10:14: "batidas 1; a caçada alcança: o caminho de agora chega a ≤ 2,5 blocos
+	 * (2611, 71, 21)", o alvo do caminho em (11, 0, 18) relativo). De onde vem esse ponto errado (a percepção, a memória ou a pista do
+	 * ouvido, fora do abrigo) segue em aberto; a linha na lista do depois.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_forcada_080", timeoutTicks = 600, required = false)
 	public void aPortaForcadaDeixaPassarALargura080(GameTestHelper a) {
 		aPortaAbertaDeixaPassar(a, 0.80, true, false, 600);
 	}
@@ -1059,9 +1075,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	}
 
 	/**
-	 * O ALÇAPÃO DE TRAVÉS ELA FORÇA NA N2 (a 8ª onda, o item 2): o mesmo vão; da N2, o TempoDeRoer dá PORTA à folha de través posta, ela a
-	 * força (6 a 10 s cada, com as batidas): forçar a folha de través é FECHÁ-LA (o alçapão fechado é chão e teto, o vão fica livre). Ela
-	 * entra depois de forçar. Antes, ela entrava sem forçar nada.
+	 * O ALÇAPÃO DE TRAVÉS ELA FORÇA NA N2 (a 8ª onda, o item 2; a 9ª, o laço): o mesmo vão; da N2, o TempoDeRoer dá PORTA à folha de través
+	 * posta, ela a força (6 a 10 s cada, com as batidas): forçar a folha que JÁ ESTÁ ABERTA de través é ROMPÊ-LA (o bloco sai, com o som de
+	 * romper, e o vão fica livre; a decisão do integrador, 22/11/2026 ~09:15). Ela entra depois de forçar, com no máximo uma forçada por
+	 * folha. Antes da 8ª onda, ela entrava sem forçar nada; na 8ª, forçar a fechava, e o alçapão fechado no vão voltava a ser porta (o laço).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_travessa_n2", timeoutTicks = 700)
 	public void oAlcapaoAtravessadoElaForcaNaN2(GameTestHelper a) {
@@ -1092,9 +1109,113 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		a.succeedWhen(() -> {
 			a.assertTrue(dentro[0] >= 0, "ela ainda não entrou nem o alcançou do vão (portas " + e.portas + ", batidas " + e.batidas + "); " + e.motivo());
 			BlockState s = a.getLevel().getBlockState(baixo);
-			a.assertTrue(s.is(Blocks.OAK_TRAPDOOR) && !s.getValue(TrapDoorBlock.OPEN), "o alçapão de baixo não ficou fechado: " + s);
+			a.assertFalse(s.is(Blocks.OAK_TRAPDOOR), "o alçapão de baixo, aberto de través, não foi rompido: " + s);
+			a.assertTrue(e.portas <= 2, "o laço: " + e.portas + " forçadas nos dois alçapões (no máximo uma por folha)");
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o alçapão de través na N2: %d forçados, %d batidas, dentro no tique %d", e.portas,
 					e.batidas, dentro[0]));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	/**
+	 * A PORTA ENTRE BATENTES SEM FACE FIRME NÃO É ZONA SEGURA (a 9ª onda, o laço; a decisão do integrador, 22/11/2026 ~09:15): o cômodo de
+	 * pedra gerada com a porta de carvalho POSTA no vão de 1 × 2 da parede sul e o {@code batente} POSTO dos dois lados dela, nas duas alturas
+	 * (a cerca de carvalho ou a grade de ferro: sem face cheia, e mais caros de roer que a porta), a dobradiça do lado de um deles. A folha
+	 * aberta fica contra o batente, sem face firme: de través aberta e fechada. N2, ele no meio do cômodo, ela 4 blocos ao sul. Ela força a
+	 * porta fechada (abre) e ROMPE a aberta de través (o bloco sai, e o vão fica livre), com no máximo 2 forçadas, e entra (ou o alcança do
+	 * vão). Antes, ela abria pela metade de baixo, fechava pela de cima (o forçar alternava o OPEN) e replanejava sem fim: zona segura a noite
+	 * toda (a conferência da 8ª onda, o wf_08fd097a-f34: o caso da cela arrombada do presídio, a porta posta entre as grades geradas).
+	 */
+	static void aPortaEntreBatentes(GameTestHelper a, BlockState batente, String qual) {
+		GameTestsV4Abrigo.arena(a);
+		GameTestsV4Abrigo.comodo(a, 4, 4, PEDRA, false);
+		for (int y = 0; y <= 1; y++) {
+			GameTestsV4Abrigo.por(a, 3, y, 6, batente, true);
+			GameTestsV4Abrigo.por(a, 5, y, 6, batente, true);
+		}
+		BlockState baixo = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.SOUTH).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER)
+				.setValue(DoorBlock.HINGE, DoorHingeSide.LEFT).setValue(DoorBlock.OPEN, false);
+		GameTestsV4Abrigo.por(a, 4, 0, 6, baixo, true);
+		GameTestsV4Abrigo.por(a, 4, 1, 6, baixo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), true);
+		BlockPos porta = a.absolutePos(new BlockPos(4, 0, 6));
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 4.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, sementeDeLargura(0x4A30L, 0.70), 2);
+		GameTestsV4Abrigo.aoFim(a, 800, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		long[] dentro = {-1};
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			if (e.portas > 2) {
+				acabou[0] = true;
+				String m = String.format(Locale.ROOT, "%s: o LAÇO: %d forçadas na mesma porta (no máximo 2: abrir a fechada, romper a aberta de través); a "
+						+ "porta agora %s; ela em %s; %s", qual, e.portas, a.getLevel().getBlockState(porta), onde(a, c).toShortString(), e.motivo());
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+				return;
+			}
+			if (dentro[0] < 0 && (dentroDoComodo(a, c) || alcancouDoVao(a, c, j))) {
+				dentro[0] = a.getTick();
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(dentro[0] >= 0, String.format(Locale.ROOT, "%s: ela ainda não entrou nem o alcançou do vão (portas %d, batidas %d); a porta %s; ela "
+					+ "em %s; %s", qual, e.portas, e.batidas, a.getLevel().getBlockState(porta), onde(a, c).toShortString(), e.motivo()));
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "%s: %d forçadas, %d batidas, dentro (ou o alcançou) no tique %d; a porta %s", qual,
+					e.portas, e.batidas, dentro[0], a.getLevel().getBlockState(porta).getBlock().getName().getString()));
+			GameTestsV4Abrigo.tirar(a, c, j);
+		});
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_entre_cercas", timeoutTicks = 800)
+	public void aPortaEntreCercasNaoPrendeEla(GameTestHelper a) {
+		aPortaEntreBatentes(a, Blocks.OAK_FENCE.defaultBlockState(), "a porta posta entre cercas");
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_porta_entre_grades", timeoutTicks = 800)
+	public void aPortaEntreGradesNaoPrendeEla(GameTestHelper a) {
+		aPortaEntreBatentes(a, Blocks.IRON_BARS.defaultBlockState(), "a porta posta entre grades de ferro");
+	}
+
+	/**
+	 * O ALÇAPÃO DE TRAVÉS COM UMA BARREIRA DE DENTRO, SEM LAÇO (a 9ª onda, o laço do alçapão): os alçapões de través ({@link
+	 * #alcapoesAtravessados}) e, por dentro, a fileira de vidro POSTO em z = 4 (x de 3 a 5, as três alturas), ele atrás dela em (4.5, 0, 3.5),
+	 * N2. Ela força cada alçapão uma vez (rompe a folha aberta de través: no máximo 2 forçadas) e quebra o vidro. Antes (a 8ª onda), forçar
+	 * fechava o alçapão, o fechado no vão voltava ao caminho como nó TRAPDOOR, ela o reabria de través, e assim sem fim, sem chegar ao vidro
+	 * (a conferência da 8ª onda, o verificador, com o pedregulho no lugar do vidro).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_alcapao_barreira", timeoutTicks = 900)
+	public void oAlcapaoAtravessadoComBarreiraSemLaco(GameTestHelper a) {
+		alcapoesAtravessados(a);
+		for (int x = 3; x <= 5; x++) {
+			for (int y = 0; y <= 2; y++) {
+				GameTestsV4Abrigo.por(a, x, y, 4, Blocks.GLASS.defaultBlockState(), true);
+			}
+		}
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 3.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 10, sementeDeLargura(0x4A30L, 0.70), 2);
+		GameTestsV4Abrigo.aoFim(a, 900, c, j);
+		GameTestsV4Abrigo.cacar(c, j);
+		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0] || e.portas <= 2) {
+				return;
+			}
+			acabou[0] = true;
+			String m = String.format(Locale.ROOT, "o LAÇO do alçapão: %d forçadas nos dois alçapões (no máximo uma por folha), vidros %d; o de baixo agora %s; "
+					+ "ela em %s; %s", e.portas, e.vidros, a.getLevel().getBlockState(a.absolutePos(new BlockPos(4, 0, 6))), onde(a, c).toShortString(),
+					e.motivo());
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.fail(m);
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(e.vidros >= 1, String.format(Locale.ROOT, "ela não chegou à barreira de dentro (vidros 0, portas %d, batidas %d); ela em %s; %s",
+					e.portas, e.batidas, onde(a, c).toShortString(), e.motivo()));
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "o alçapão de través com a barreira de dentro: %d forçadas, %d vidros", e.portas, e.vidros));
 			GameTestsV4Abrigo.tirar(a, c, j);
 		});
 	}
