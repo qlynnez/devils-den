@@ -11,6 +11,7 @@ recebeu) e se confere que o jar provado é o montado dos jars do commit validado
 """
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
@@ -103,3 +104,90 @@ def test_a_fumaca_diz_o_commit_e_o_md5_do_jar_provado_igual_ao_de_envio(provados
     saida = capsys.readouterr().out
     assert md5 in saida and commit in saida, "a saída não diz o MD5 e o commit do jar provado"
     assert "o mesmo arquivo do de envio" in saida
+
+
+# --- a P1 (22/11/2026): o zip do shader na trava do commit, os padrões do YOSBR no zip de teste e o confere-export ----------------------
+
+def zip_do_shader_do_commit(mudar=None, tirar=None):
+    """O zip do shader como o build o monta (o zipDoShader do mods/graficos/build.gradle): a pasta do commit, fora o que o Zip do
+    Gradle deixa de fora; `mudar` acrescenta uma linha a um arquivo, `tirar` deixa um de fora."""
+    pasta = mm.GERADOS_NO_BUILD["graficos"]["devilsden_graficos/DevilsDenShaders.zip"]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for rel in mm.arquivos_do_commit(pasta):
+            dentro = rel[len(pasta) + 1:]
+            if Path(dentro).name in mm.FORA_DO_ZIP_DO_GRADLE or dentro == tirar:
+                continue
+            dados = (mm.RAIZ / rel).read_bytes()
+            z.writestr(dentro, dados + b"\n// mudado" if dentro == mudar else dados)
+    return buf.getvalue(), pasta
+
+
+def test_a_trava_aceita_o_zip_do_shader_do_commit():
+    dados, pasta = zip_do_shader_do_commit()
+    assert mm.confere_zip_do_shader(dados, pasta) == []
+
+
+def test_a_trava_recusa_o_zip_do_shader_mudado_ou_sem_a_licenca():
+    dados, pasta = zip_do_shader_do_commit(mudar="shaders/shaders.properties")
+    assert mm.confere_zip_do_shader(dados, pasta) == ["diferente do commit no zip do shader: shaders/shaders.properties"]
+    dados, pasta = zip_do_shader_do_commit(tirar="LICENSE")
+    problemas = mm.confere_zip_do_shader(dados, pasta)
+    assert "falta no zip do shader: LICENSE" in problemas
+    assert "o zip do shader não traz o LICENSE MIT do Photon (sixthsurge)" in problemas
+
+
+def test_o_zip_de_teste_leva_o_config_yosbr_inteiro_do_commit(commit, tmp_path):
+    jar = tmp_path / "devilsden-teste.jar"
+    jar.write_bytes(b"o jar de mentira")
+    zipado = mm.monta_zip_de_teste(jar, commit, tmp_path / "teste.zip", completo=True)
+    with zipfile.ZipFile(zipado) as z:
+        dentro = {n[len("overrides/config/yosbr/"):]: z.read(n) for n in z.namelist() if n.startswith("overrides/config/yosbr/")}
+    assert dentro == dict(mm.padroes_do_yosbr())
+    assert {"options.txt", "config/iris.properties", "config/sound_physics_remastered/soundphysics.properties"} <= set(dentro)
+    assert b"version:3465\n" in dentro["options.txt"] and b"directionalAudio:true\n" in dentro["options.txt"]
+    assert b"\r\n" not in b"".join(dentro.values())
+
+
+def export_falso(tmp_path, mexe=None, mais=()):
+    """Um zip como o do Export do app: o manifest com os 5 de fora e o nosso projeto de mod (um ID de mentira), e o config/yosbr do
+    commit nos overrides. `mexe` muda o manifest; `mais` acrescenta (nome, bytes)."""
+    manifest = {"minecraft": {"version": "1.20.1", "modLoaders": [{"id": "fabric-0.19.5", "primary": True}]},
+                "manifestType": "minecraftModpack", "manifestVersion": 1, "name": "Devils Den", "version": mm.PACK_VERSAO,
+                "author": "o dono", "overrides": "overrides",
+                "files": [{"projectID": a["projectID"], "fileID": a["fileID"], "required": True} for a in [mm.FABRIC_API] + mm.DE_FORA]
+                + [{"projectID": 999999, "fileID": 1234567, "required": True}]}
+    if mexe:
+        mexe(manifest)
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    destino = tmp_path / "exportado.zip"
+    with zipfile.ZipFile(destino, "w") as z:
+        z.writestr("manifest.json", json.dumps(manifest))
+        z.writestr("modlist.html", "<ul></ul>")
+        for nome, dados in mm.padroes_do_yosbr():
+            z.writestr(f"overrides/config/yosbr/{nome}", dados)
+        for nome, dados in mais:
+            z.writestr(nome, dados)
+    return destino
+
+
+def test_o_export_certo_confere(tmp_path):
+    linhas = mm.confere_export(export_falso(tmp_path), projeto_do_mod=999999)
+    assert any(x.startswith("os overrides: só o config/yosbr") for x in linhas)
+    assert any("o projeto 999999" in x for x in linhas)
+
+
+def test_o_export_com_desvio_e_recusado(tmp_path):
+    def sound_physics_beta(man):
+        for f in man["files"]:
+            if f["projectID"] == 535489:
+                f["fileID"] = 6352921
+    casos = [export_falso(tmp_path / "a", mais=[("overrides/mods/devilsden-0.2.0+1.20.1.jar", b"jar")]),
+             export_falso(tmp_path / "b", mais=[("overrides/options.txt", b"renderDistance:32\n")]),
+             export_falso(tmp_path / "c", mexe=sound_physics_beta),
+             export_falso(tmp_path / "d", mexe=lambda man: man["files"].pop())]
+    for caso in casos:
+        with pytest.raises(mm.Recusa):
+            mm.confere_export(caso, projeto_do_mod=999999)
+    with pytest.raises(mm.Recusa):
+        mm.confere_export(export_falso(tmp_path / "e"), projeto_do_mod=111111)

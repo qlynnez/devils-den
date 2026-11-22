@@ -14,11 +14,23 @@
 
   1. O Fabric API é o 8784061 (0.92.12+1.20.1). O 9295874 que os zips de 30/10 a 05/11 levavam é o da 26.3.
   2. A trava do commit: os jars saem do build verde do trem (o relatório mais novo da pasta do build: o build e o GameTest verdes), do
-     commit cujo `mods/` é igual ao do HEAD; em cada jar, o id e a versão, cada recurso do commit idêntico byte a byte (o fabric.mod.json
-     com a versão expandida), cada .java com o .class, nenhum .class de topo sem o .java, nenhum recurso fora do commit, nenhum jar mudado
-     depois do relatório. Não monta durante o build inteiro (a vaga1).
+     commit cujo `mods/` E `pack/` são iguais aos do HEAD (o `pack/shaderpacks/` entra no jar dos gráficos); em cada jar, o id e a
+     versão, cada recurso do commit idêntico byte a byte (o fabric.mod.json com a versão expandida), cada .java com o .class, nenhum
+     .class de topo sem o .java, nenhum recurso fora do commit, nenhum jar mudado depois do relatório. O único recurso que o build gera
+     é o zip do shader do gráficos (`devilsden_graficos/DevilsDenShaders.zip`, a G3): ele se confere arquivo a arquivo contra a pasta
+     `pack/shaderpacks/DevilsDenShaders/` do commit (a P1, 22/11/2026: antes, a trava o recusava como "recurso fora do commit"). Não
+     monta durante o build inteiro (a vaga1).
   3. O portão dos sons (a Q15, o contrato com a V6): o jar de ENVIO só sai com `python lab/sons_da_criatura.py --portao` aberto; o de
      teste sai com o aviso.
+  4. Os créditos dentro do jar (a P1): o `LICENSE` MIT do Photon (sixthsurge) e o `CREDITOS.txt` no zip do shader do gráficos; o
+     `creditos.txt` das criaturas com uma linha por `.ogg` da pasta dos sons.
+
+*** OS PADRÕES DO YOSBR (a G3 e a S1) ***
+
+  Os zips de teste levam a pasta `pack/config/yosbr/` do commit inteira em `overrides/config/yosbr/` (o options.txt, o iris.properties e
+  o preset do Sound Physics), o fim de linha em LF; o options.txt tem de ter o `version:3465` e o `directionalAudio:true`, e o
+  iris.properties o `shaderPack=DevilsDenShaders.zip` com o `enableShaders=false`. É o mesmo `config/yosbr` que o pack publicado leva
+  pelo export do app (a P1); antes, o zip de teste levava só um options.txt de 2 linhas.
 
 *** COMO RODAR ***
 
@@ -38,6 +50,11 @@
                                            P0 python lab/monta_modpack.py servidor --gametest (com DD_SENHA_DESDE para guardar a
                                            hora). Sozinho, toma uma vaga leve e recusa (ou espera, com --espera) durante o build
                                            inteiro e a medida da máquina sozinha.
+    python lab/monta_modpack.py confere-export ZIP [--projeto-do-mod ID]
+                                           o zip que o app exportou (Share Profile, Export) contra a lista da 2.5 do plano, sem
+                                           build nem trava: o 1.20.1 e o Loader 0.19.5; os 5 de fora com os arquivos certos (o
+                                           Sound Physics é o 7032237, um Alpha: o app pode oferecer outro) e o nosso projeto de mod;
+                                           nenhum jar no zip; os overrides só com o config/yosbr, igual ao pack/config/yosbr do commit
   opções: --build PASTA (padrão: a pasta do build do trem), --saida PASTA (padrão: C:\\Users\\pedro\\.devilsden-build\\curseforge),
           --commit-do-build HASH (quando a pasta do build não tem o relatório do trem)
 
@@ -88,6 +105,14 @@ DE_FORA = [
      "arquivo": "yosbr-0.1.2.jar", "bytes": 17373, "tipo": "Release"},
 ]
 O_FABRIC_API_ERRADO = 9295874   # o 0.165.0+26.3: o que os zips de 30/10 a 05/11 levavam
+PACK_VERSAO = "1.1.0-alpha"     # a versão do pack da Alpha jogável ("Devils Den Alpha 1.1", Release): a do export no app (a P1)
+
+# O que o build GERA dentro de um jar (não é arquivo rastreado em mods/<m>/src): o zip do shader do gráficos, que o
+# mods/graficos/build.gradle (o zipDoShader) monta da pasta do pack. A trava o confere contra a pasta do commit, arquivo a arquivo.
+GERADOS_NO_BUILD = {"graficos": {"devilsden_graficos/DevilsDenShaders.zip": "pack/shaderpacks/DevilsDenShaders"}}
+# Os nomes que o Zip do Gradle deixa de fora por padrão (os "default excludes"): o .gitattributes da pasta do shader não entra no zip.
+FORA_DO_ZIP_DO_GRADLE = {".gitattributes", ".gitignore", ".gitmodules", ".DS_Store", ".cvsignore", ".hgignore", ".bzrignore"}
+YOSBR_DO_PACK = "pack/config/yosbr"   # os padrões que o YOSBR copia na 1ª abertura (a G3 e a S1): o único override do pack
 
 
 class Recusa(Exception):
@@ -154,10 +179,43 @@ def iguais(a, b):
     return a.replace(b"\r\n", b"\n") == b.replace(b"\r\n", b"\n")
 
 
+def confere_zip_do_shader(dados, pasta_rel):
+    """O zip do shader que o build pôs no jar dos gráficos contra a pasta do commit: os mesmos arquivos (fora os que o Zip do Gradle
+    deixa de fora), cada um idêntico (o fim de linha igualado), e os créditos: o LICENSE MIT do Photon e o CREDITOS.txt (a P1)."""
+    problemas = []
+    esperados = {}
+    for rel in arquivos_do_commit(pasta_rel):
+        dentro = rel[len(pasta_rel) + 1:]
+        if Path(dentro).name not in FORA_DO_ZIP_DO_GRADLE and not dentro.endswith("~"):
+            esperados[dentro] = rel
+    if not esperados:
+        return [f"a pasta {pasta_rel} não está no commit"]
+    try:
+        z = zipfile.ZipFile(io.BytesIO(dados))
+    except zipfile.BadZipFile:
+        return ["o zip do shader não abre"]
+    with z:
+        nomes = {n for n in z.namelist() if not n.endswith("/")}
+        for dentro in sorted(set(esperados) - nomes):
+            problemas.append(f"falta no zip do shader: {dentro}")
+        for dentro in sorted(nomes - set(esperados)):
+            problemas.append(f"no zip do shader e fora do commit: {dentro}")
+        for dentro in sorted(nomes & set(esperados)):
+            if not iguais(z.read(dentro), (RAIZ / esperados[dentro]).read_bytes()):
+                problemas.append(f"diferente do commit no zip do shader: {dentro}")
+        licenca = z.read("LICENSE").decode("utf-8", "replace") if "LICENSE" in nomes else ""
+        if "MIT License" not in licenca or "sixthsurge" not in licenca:
+            problemas.append("o zip do shader não traz o LICENSE MIT do Photon (sixthsurge)")
+        if "CREDITOS.txt" not in nomes:
+            problemas.append("o zip do shader não traz o CREDITOS.txt")
+    return problemas
+
+
 def confere_jar(m, jar, versao):
     """A trava do commit para um módulo: devolve a lista dos problemas (vazia = o jar é do commit)."""
     problemas = []
     base = f"mods/{m}/src"
+    gerados = GERADOS_NO_BUILD.get(m, {})
     with zipfile.ZipFile(jar) as z:
         nomes = {n for n in z.namelist() if not n.endswith("/")}
         fmj = json.loads(z.read("fabric.mod.json").decode("utf-8"))
@@ -187,8 +245,14 @@ def confere_jar(m, jar, versao):
                 continue
             if f + ".class" not in nomes:
                 problemas.append(f"falta o .class de {f}.java")
+        for n, pasta in gerados.items():
+            if n not in nomes and arquivos_do_commit(pasta):
+                problemas.append(f"falta no jar: {n} (o build o gera de {pasta})")
         for n in sorted(nomes):
             if n.startswith("META-INF/"):
+                continue
+            if n in gerados:
+                problemas += confere_zip_do_shader(z.read(n), gerados[n])
                 continue
             if n.endswith(".class"):
                 topo = n[:-len(".class")].split("$")[0]
@@ -219,13 +283,16 @@ def jars_do_commit(build, commit_dado, saida):
         prova.append(f"o relatório do trem: {rel['arquivo'].name} (o commit {commit}; o build exit=0; o GameTest VERDE)")
     commit = git("rev-parse", "--short=8", commit).strip()
     head = git("rev-parse", "--short=8", "HEAD").strip()
-    diff = subprocess.run(["git", "-C", str(RAIZ), "diff", "--quiet", commit, "HEAD", "--", "mods/"])
+    # o pack/ também entra no build: o pack/shaderpacks/ vira o zip do shader dentro do jar dos gráficos (a G3)
+    diff = subprocess.run(["git", "-C", str(RAIZ), "diff", "--quiet", commit, "HEAD", "--", "mods/", "pack/"])
     if diff.returncode != 0:
-        raise Recusa(f"o mods/ do HEAD {head} difere do commit do build {commit}: os jars são velhos; peça um build novo (o trem)")
-    sujo = git("status", "--porcelain", "--", "mods/").strip()
+        raise Recusa(f"o mods/ ou o pack/ do HEAD {head} difere do commit do build {commit}: os jars são velhos; peça um build novo "
+                     "(o trem)")
+    sujo = git("status", "--porcelain", "--", "mods/", "pack/").strip()
     if sujo:
-        raise Recusa("o mods/ deste checkout tem mudança fora do commit: a trava confere contra o commit, não contra o rascunho")
-    prova.append(f"o mods/ do HEAD {head} é igual ao do commit do build {commit}; o mod_version {versao}")
+        raise Recusa("o mods/ ou o pack/ deste checkout tem mudança fora do commit: a trava confere contra o commit, não contra o "
+                     "rascunho")
+    prova.append(f"o mods/ e o pack/ do HEAD {head} são iguais aos do commit do build {commit}; o mod_version {versao}")
     copia = saida / f"jars-{commit}"
     copia.mkdir(parents=True, exist_ok=True)
     copiados = {}
@@ -243,7 +310,52 @@ def jars_do_commit(build, commit_dado, saida):
                          + (f" (e mais {len(problemas) - 6})" if len(problemas) > 6 else ""))
         copiados[m] = destino
         prova.append(f"{m}: {destino.name} ({destino.stat().st_size:,} bytes) é do commit".replace(",", "."))
+    prova += confere_creditos(copiados)
     return commit, versao, copiados, prova
+
+
+def confere_creditos(copiados):
+    """A trava 4 (a P1): os créditos que viajam dentro do jar. O creditos.txt das criaturas tem a linha de cada .ogg da pasta dos sons;
+    o LICENSE do Photon e o CREDITOS.txt do shader a trava 2 já conferiu no zip do gráficos. Devolve a linha da prova."""
+    pasta = "assets/devilsden_criaturas/sounds/"
+    with zipfile.ZipFile(copiados["criaturas"]) as z:
+        nomes = z.namelist()
+        oggs = {n[len(pasta):] for n in nomes if n.startswith(pasta) and n.endswith(".ogg")}
+        texto = z.read(pasta + "creditos.txt").decode("utf-8", "replace") if pasta + "creditos.txt" in nomes else ""
+    linhas = [x for x in texto.splitlines() if x.strip() and not x.startswith("#")]
+    sem = sorted(oggs - {x.split("|")[0].strip() for x in linhas})
+    if sem:
+        raise Recusa(f"o creditos.txt das criaturas não tem a linha de {len(sem)} sons (ex.: {', '.join(sem[:3])})")
+    eleven = sum(1 for x in linhas if "elevenlabs.io" in x)
+    with zipfile.ZipFile(copiados["graficos"]) as z:
+        shader = any(n in z.namelist() for n in GERADOS_NO_BUILD["graficos"])
+    return [f"os créditos: o creditos.txt das criaturas cobre os {len(oggs)} .ogg ({eleven} do ElevenLabs, com o elevenlabs.io); "
+            + ("o LICENSE MIT do Photon e o CREDITOS.txt no zip do shader do gráficos" if shader else "o gráficos SEM o zip do shader")]
+
+
+def padroes_do_yosbr():
+    """Os padrões do YOSBR do commit: a pasta pack/config/yosbr inteira (a G3 e a S1), o fim de linha em LF. Devolve
+    [(o caminho dentro de config/yosbr, os bytes)]; recusa sem as garantias do options.txt, do iris.properties e do Sound Physics."""
+    if git("status", "--porcelain", "--", YOSBR_DO_PACK).strip():
+        raise Recusa(f"o {YOSBR_DO_PACK} deste checkout tem mudança fora do commit")
+    arquivos = []
+    for rel in arquivos_do_commit(YOSBR_DO_PACK):
+        dados = (RAIZ / rel).read_bytes()
+        if b"\0" not in dados:
+            dados = dados.replace(b"\r\n", b"\n")
+        arquivos.append((rel[len(YOSBR_DO_PACK) + 1:], dados))
+    texto = {nome: d.decode("utf-8", "replace") for nome, d in arquivos}
+    opcoes = texto.get("options.txt", "").splitlines()
+    iris = texto.get("config/iris.properties", "").splitlines()
+    faltas = [g for g, ok in (
+        (f"o options.txt com o version:{DATA_VERSION}", f"version:{DATA_VERSION}" in opcoes),
+        ("o options.txt com o directionalAudio:true", "directionalAudio:true" in opcoes),
+        ("o iris.properties com o shaderPack=DevilsDenShaders.zip", "shaderPack=DevilsDenShaders.zip" in iris),
+        ("o iris.properties com o enableShaders=false", "enableShaders=false" in iris),
+        ("o preset do Sound Physics", "config/sound_physics_remastered/soundphysics.properties" in texto)) if not ok]
+    if faltas:
+        raise Recusa(f"os padrões do YOSBR ({YOSBR_DO_PACK}) sem: " + "; ".join(faltas))
+    return sorted(arquivos)
 
 
 def portao_dos_sons():
@@ -341,12 +453,13 @@ def monta_zip_de_teste(jar, commit, destino, completo):
     lista = "".join(f'<li><a href="https://www.curseforge.com/projects/{a["projectID"]}">{a["nome"]}</a> ({a["arquivo"]})</li>\n'
                     for a in arquivos)
     lista += f"<li>Devils Den ({jar.name}, o jar único com os módulos: {', '.join(MODS)})</li>\n"
-    opcoes = f"version:{DATA_VERSION}\ndirectionalAudio:true\n"
+    padroes = padroes_do_yosbr()   # o mesmo config/yosbr que o pack publicado leva pelo export do app
     destino.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destino, "w") as z:
         entra(z, "manifest.json", (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8"), quando)
         entra(z, "modlist.html", f"<ul>\n{lista}</ul>\n".encode("utf-8"), quando)
-        entra(z, "overrides/config/yosbr/options.txt", opcoes.encode("utf-8"), quando)
+        for nome, dados in padroes:
+            entra(z, f"overrides/config/yosbr/{nome}", dados, quando)
         entra(z, f"overrides/mods/{jar.name}", jar.read_bytes(), quando, comprime=False)
     with zipfile.ZipFile(destino) as z:
         if z.testzip() is not None:
@@ -356,6 +469,72 @@ def monta_zip_de_teste(jar, commit, destino, completo):
             if campo not in lido:
                 raise Recusa(f"o manifest do zip não tem o campo {campo}")
     return destino
+
+
+def confere_export(caminho, projeto_do_mod=None):
+    """O zip que o app exportou (Share Profile, Export) contra a lista da 2.5 do plano (a P1): o manifest nunca se escreve à mão, mas se
+    confere. Devolve as linhas da conferência; recusa no primeiro desvio. Não precisa do build: nada de jar se lê."""
+    if not caminho.exists():
+        raise Recusa(f"não achei o zip: {caminho}")
+    linhas = []
+    with zipfile.ZipFile(caminho) as z:
+        if z.testzip() is not None:
+            raise Recusa("o zip exportado não abre")
+        nomes = [n for n in z.namelist() if not n.endswith("/")]
+        if "manifest.json" not in nomes:
+            raise Recusa("o zip não tem o manifest.json na raiz")
+        man = json.loads(z.read("manifest.json").decode("utf-8-sig"))
+        mc = man.get("minecraft") or {}
+        if mc.get("version") != MINECRAFT:
+            raise Recusa(f"o Minecraft do manifest é {mc.get('version')}, não o {MINECRAFT}")
+        primarios = [x.get("id") for x in mc.get("modLoaders") or [] if x.get("primary")]
+        if primarios != [f"fabric-{LOADER}"]:
+            raise Recusa(f"o loader do manifest é {primarios}, não o fabric-{LOADER}")
+        if man.get("manifestType") != "minecraftModpack" or man.get("manifestVersion") != 1:
+            raise Recusa("o manifest não é do formato minecraftModpack, versão 1")
+        esperados = {d["projectID"]: d for d in [FABRIC_API] + DE_FORA}
+        outros = []
+        for f in man.get("files") or []:
+            p, a = f.get("projectID"), f.get("fileID")
+            if not f.get("required", False):
+                raise Recusa(f"o projeto {p} está como opcional no manifest (required false)")
+            if p in esperados:
+                e = esperados.pop(p)
+                if a != e["fileID"]:
+                    raise Recusa(f"o {e['nome']} é o arquivo {a}, não o {e['fileID']} ({e['arquivo']}): troque o arquivo no perfil do app")
+                linhas.append(f"{e['nome']}: o projeto {p}, o arquivo {a} ({e['arquivo']})")
+            else:
+                outros.append((p, a))
+        if esperados:
+            raise Recusa("faltam no manifest: " + ", ".join(e["nome"] for e in esperados.values()))
+        if len(outros) != 1:
+            raise Recusa(f"o manifest tem {len(outros)} projetos além dos 5 de fora (o esperado: só o nosso projeto de mod): {outros}")
+        p, a = outros[0]
+        if projeto_do_mod and p != projeto_do_mod:
+            raise Recusa(f"o projeto a mais é o {p}, não o nosso projeto de mod {projeto_do_mod}")
+        linhas.append(f"o nosso projeto de mod: o projeto {p}, o arquivo {a}"
+                      + ("" if projeto_do_mod else " (o ID não conferido: passe --projeto-do-mod)"))
+        jars = [n for n in nomes if n.lower().endswith(".jar")]
+        if jars:
+            raise Recusa(f"o zip leva jar (a CurseForge recusa mod de fora dela no pack): {jars[:3]}")
+        ov = (man.get("overrides") or "overrides").strip("/") + "/config/yosbr/"
+        fora = [n for n in nomes if n not in ("manifest.json", "modlist.html") and not n.startswith(ov)]
+        if fora:
+            raise Recusa(f"o zip leva o que não é do config/yosbr: {fora[:5]} (no Export, marque só a pasta config/yosbr)")
+        padroes = dict(padroes_do_yosbr())
+        dentro = {n[len(ov):]: n for n in nomes if n.startswith(ov)}
+        if set(dentro) != set(padroes):
+            raise Recusa(f"o config/yosbr do zip não é o do commit: faltam {sorted(set(padroes) - set(dentro))}, "
+                         f"sobram {sorted(set(dentro) - set(padroes))}")
+        difere = sorted(n for n in padroes if not iguais(z.read(dentro[n]), padroes[n]))
+        if difere:
+            raise Recusa(f"o config/yosbr do zip difere do {YOSBR_DO_PACK} do commit em: {difere}")
+        linhas.append(f"os overrides: só o config/yosbr, os {len(padroes)} arquivos iguais aos do {YOSBR_DO_PACK} do commit")
+        nome, versao = man.get("name"), man.get("version")
+        linhas.append(f"o nome \"{nome}\", a versão \"{versao}\", o autor \"{man.get('author')}\""
+                      + ("" if (nome, versao) == ("Devils Den", PACK_VERSAO)
+                         else f" (AVISO: o plano diz o nome \"Devils Den\" e a versão \"{PACK_VERSAO}\")"))
+    return linhas
 
 
 def resumo(p):
@@ -631,7 +810,9 @@ def servidor_de_fumaca(a, commit, versao, copiados):
 
 def main():
     ap = argparse.ArgumentParser(description="o pacote do Devils Den para a CurseForge (ver o docstring)")
-    ap.add_argument("modo", choices=["teste", "envio", "confere", "servidor"])
+    ap.add_argument("modo", choices=["teste", "envio", "confere", "servidor", "confere-export"])
+    ap.add_argument("zip", nargs="?", type=Path, help="confere-export: o zip que o app exportou")
+    ap.add_argument("--projeto-do-mod", type=int, help="confere-export: o ID do nosso projeto de mod na CurseForge")
     ap.add_argument("--build", type=Path, default=BUILD_DO_TREM)
     ap.add_argument("--saida", type=Path, default=SAIDA_PADRAO)
     ap.add_argument("--commit-do-build")
@@ -639,6 +820,13 @@ def main():
     ap.add_argument("--espera", action="store_true", help="servidor: espera a vaga em vez de recusar")
     a = ap.parse_args()
     try:
+        if a.modo == "confere-export":
+            if not a.zip:
+                raise Recusa("diga o zip exportado: python lab/monta_modpack.py confere-export <zip> [--projeto-do-mod ID]")
+            for linha in confere_export(a.zip, a.projeto_do_mod):
+                print("  " + linha)
+            print(f"CONFERE: {a.zip}")
+            return 0
         commit, versao, copiados, prova = jars_do_commit(a.build, a.commit_do_build, a.saida)
         if a.modo == "servidor":
             for linha in prova:
