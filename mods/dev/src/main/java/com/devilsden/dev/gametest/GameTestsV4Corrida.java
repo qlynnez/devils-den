@@ -755,7 +755,11 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			}
 		});
 		a.succeedWhen(() -> {
-			a.assertTrue(dentro[0] >= 0, qual + " ainda não deixou ela entrar nem alcançá-lo (aberta no tique " + abriu[0] + ")");
+			// a falha diz onde ela está e o que o roer viu (a 0,80 forçada caía no cliente sem abrir a porta: "aberta no tique -1", 22/11/2026)
+			a.assertTrue(dentro[0] >= 0, String.format(Locale.ROOT, "%s ainda não deixou ela entrar nem alcançá-lo (aberta no tique %d): ela em %s "
+					+ "(x %.2f, z %.2f), a fase %s, portas %d, batidas %d, saídas %d; %s", qual, abriu[0], onde(a, c).toShortString(),
+					c.getX() - a.absolutePos(BlockPos.ZERO).getX(), c.getZ() - a.absolutePos(BlockPos.ZERO).getZ(), c.fase(), e.portas, e.batidas,
+					e.saidas, e.motivo()));
 			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a porta aberta: %s, a largura %.2f: %s %d tiques depois de abrir", qual, c.getBbWidth(),
 					como[0], dentro[0] - abriu[0]));
 			GameTestsV4Abrigo.tirar(a, c, j);
