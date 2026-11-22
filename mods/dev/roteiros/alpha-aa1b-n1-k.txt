@@ -1,0 +1,55 @@
+# A AA-1b da Alpha jogável (22/11/2026): A PROVA DO CONSERTO DO A-11 (o pedido do integrador, ~04:32): a 1ª noite natural com o BAIXO, no
+# MESMO ponto e olhar da N1 da R6 e do controle, (22,5; 70; 195,5), o yaw 0 e o pitch 0 (o A-11a: a revelação e os vultos sem lugar no
+# cone do olhar; o A-11b: o ensino que nasce longe e não chega), num mundo novo (o medida_alpha_aa_11), sobre a junção 24 com o commit da
+# V5-p1 (o alpha-aa-v5p1k). O que deve sair: a revelação, 1 a 3 vultos e o ensino com contato e sem morte. Com a máquina sozinha:
+#   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-n1-k
+limite 25
+distancia 12
+mundo medida_alpha_aa_11 20261003
+comando ddc graficos degrau baixo
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida desligar
+comando ddc som registro liga
+sobrevivencia
+esperar 100
+comando tp @s 22.5 70.0 195.5 0 0
+sincronizar 100
+comando ddc graficos
+comando data get entity @s Inventory
+comando data get entity @s SelectedItem
+comando dd criatura registrar aa1b_n123_k
+comando time set 11000
+comando dd teste jogador parado 48 aa1b_n1_k_parado
+medir_fps 700 aa1b_n1_k_parado_fps jogador fundo
+comando ddc som
+esperar 1600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 2400
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3600
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3500
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+comando dd teste jogador desligar
+comando data get entity @s Inventory
+comando time set 30000
+esperar 100
+comando dd criatura contar 256
+comando ddc som
+comando dd criatura registrar parar
+sincronizar 600
+sair
