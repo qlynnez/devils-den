@@ -135,6 +135,24 @@ Depois de enviar: o número do projeto (Project ID) e o link ao agente; ele conf
 | P1-11 | **o pack exportado e a 2ª importação** | o `confere-export` diz CONFERE; a 2ª importação abre, mostra a tela e cria o mundo |
 | P1-12 | **o texto ao integrador**: o `docs/curseforge/` (o estado, o jar, as fumaças, o changelog, os créditos, as marcas [G] [S] [P1]) e a memória `curseforge-modpack` | o integrador escreve; o `python lab/t_docs.py` passa |
 
+### 4.1 O plano da parte da máquina (depois do hash final; a passagem para quem a rodar)
+
+Da pasta `C:\Users\pedro\.devilsden-build\wt-alpha-p1`, com o `I=/c/Users/pedro/.devilsden-build/integrador`:
+
+| passo | o comando | o tempo |
+|---|---|---|
+| M1 | o integrador commita `mod_version=0.2.0` no main, **de preferência antes do expresso que prova o main final**: aí o build desse expresso é o da P1 e não há outro | — |
+| M2 | `git merge <o main final>` no `alpha-p1` (o `mods/` e o `pack/` iguais aos do build) | 1 min |
+| M3 | só se o build do main final não tiver o 0.2.0: **o build único** pelo trem (`bash $I/expresso.sh <n> alpha-p1`: o ramo só traz o `lab/` e os docs, nenhuma digital muda) ou pela vaga1 deste worktree; os dois já põem o `--offline`, fecham as vagas leves e esperam as rodadas | ~70 min do build + ~4 min do GameTest (+ até 30 min da janela leve) |
+| M4 | `python lab/monta_modpack.py confere` (as 4 travas; a cópia dos 8 jars em `curseforge\jars-<commit>\`) | 1 a 2 min |
+| M5 | os jars de 0.1.0 de `envio\` e de `teste\` vão para `curseforge\intermediarios-0.1.0\` | 1 min |
+| M6 | `python lab/monta_modpack.py envio` (o jar de envio; o sha256 na saída e o MD5 à parte) | 1 a 2 min |
+| M7 | `python lab/monta_modpack.py teste` (o jar e os 2 zips da instalação limpa) e a pasta `curseforge\pack-1.1.0\config\yosbr\` (a cópia de `padroes_do_yosbr()`, para a seção 3) | 2 min |
+| M8 | `bash $I/maquina_sozinha.sh P1 python lab/monta_modpack.py servidor --gametest` (a fila do cliente; antes de outro trem sobrescrever o jar do dev do build) | ~5 min da máquina (a A ~30 s; a B com os 142 GameTests, ~2 a 5 min; em 20/11, 71 em 48 s) + a espera da fila |
+| M9 | o integrador marca a instalação limpa do dono (a seção 1) fora das medidas; o agente lê o log e as medidas da instância depois de cada parte | ~1 h 20 min do dono |
+
+Ordem curta: M4 a M8 logo depois do expresso final, antes de outro build (a trava recusa jar mudado depois do relatório).
+
 **Os servidores, ditos como são:** a fumaça de servidor prova que o jar carrega fora do dev e que os GameTests passam no servidor; o
 diretor da criatura nasce por jogador e o loot abre com o clique, então a caçada e o loot com um jogador conectado só se provam se o
 dono entrar num servidor (fora desta frente).
