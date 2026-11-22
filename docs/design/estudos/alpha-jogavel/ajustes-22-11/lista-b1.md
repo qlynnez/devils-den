@@ -65,3 +65,15 @@ cobre: a 1ª tarefa da frente B1 dos ajustes de 22/11/2026 (o pedido `pedidos/B1
   ruído refeito do escopo): o piso muda o relevo dali. Depois da junção, o espigão do print 17:31:36 muda junto.
 - **O vulcão:** o cone que cai em factor baixo fica mais liso; conferir o vulcão do M1h (o "topo em Y 172") e o mais perto da área.
 - **O save do dono** guarda os flutuantes já gerados; o conserto vale nos chunks novos (a emenda vira degrau). Jogar num mundo novo.
+
+## 9. O resultado (22/11/2026, ~20:05)
+
+| id | feito | onde ficou | a prova |
+|---|---|---|---|
+| B1.1 a B1.5 | sim | `lab/gera_terra.py:40-52` (`FATOR_MINIMO` 3,5 e o porquê), `:124-129` (o `factor.json` e o sloped_cheese), `:134-147` (o `conferir_factor`), `:250` (o roteador), `:470-474` (a conferência no fim); o JSON: `factor.json` (novo), `sloped_cheese.json:27`, `ermo.json:234` | o gerador passa; o diff do JSON só nos 3 arquivos |
+| B1.6 | sim: o 3,5 | a tabela no doc 06, "O relevo" | os 2 sorteios: todo piso de 2,67 a 3,95 zera os pedaços com vão ≥ 20; o 3,5 muda 8,0% do mapa |
+| B1.7 | sim | `lab/varre_flutuantes.py` e a linha no `01-ambiente.md` | no save do dono e no ANTES: a lente de 47 (vão 140) e o L de 4 (vão 92), com os outros 15 pedaços de vão ≥ 20 |
+| B1.8 a B1.10 | sim | o roteiro; as pranchas `b1-print-antes-depois.jpg` e `b1-ilhas-antes-depois.jpg`, nesta pasta | os ALTOS de terreno da área: 11 (1.231 blocos) → **0**; o topo da área: Y 186 → Y 92; `--zero` sai com 0 no DEPOIS |
+| B1.11 | sim | a vaga leve | `:terra:compileJava :terra:processResources` e o `RoteiroTest` (22 casos) verdes |
+| B1.12 | para o trem | — | — |
+| B1.13 a B1.15 | sim | o doc 06, a lição `o-factor-baixo-solta-o-chao` (84 lições), o `01-ambiente.md` | o `python lab/t_docs.py` |
