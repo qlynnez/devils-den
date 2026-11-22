@@ -530,6 +530,9 @@ def confere_export(caminho, projeto_do_mod=None):
         if difere:
             raise Recusa(f"o config/yosbr do zip difere do {YOSBR_DO_PACK} do commit em: {difere}")
         linhas.append(f"os overrides: só o config/yosbr, os {len(padroes)} arquivos iguais aos do {YOSBR_DO_PACK} do commit")
+        ram = mc.get("recommendedRam")
+        linhas.append(f"a RAM recomendada no manifest: {ram} MB" if ram else
+                      "AVISO: o manifest sem a RAM recomendada (o recommendedRam): ponha a memória medida no perfil antes do Export")
         nome, versao = man.get("name"), man.get("version")
         linhas.append(f"o nome \"{nome}\", a versão \"{versao}\", o autor \"{man.get('author')}\""
                       + ("" if (nome, versao) == ("Devils Den", PACK_VERSAO)
