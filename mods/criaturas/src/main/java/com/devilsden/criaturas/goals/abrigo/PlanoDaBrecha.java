@@ -41,7 +41,12 @@ public final class PlanoDaBrecha {
 	 * Com o teto do jogo (768), ela acabava antes (a rodada no cliente de 22/11/2026 07:20: "767 visitados", o plano nulo também sem as
 	 * fogueiras), o sem plano armava o cavar, e ela cavava para dentro do prédio de porta posta. Só a busca da brecha (no máximo uma a cada
 	 * 20 tiques, mais a sem o calor); a navegação segue com o teto do jogo. Um prédio maior com a porta do outro lado ainda passa do teto
-	 * (o cavar cobre o caso).
+	 * (o cavar cobre o caso). O mesmo dobro vale para o ANDADO: o {@code PathFinder} do jogo só põe na fila o nó com o caminho andado abaixo do
+	 * alcance da busca (o seguir, 48: {@code PathFinder.java:89-91}), e o andado de cada nó é o do ÚLTIMO pai que o olhou, não o do melhor (o
+	 * {@code walkedDistance} se reescreve antes do teste do custo): na busca que dá a volta no prédio, ele incha. Com ela atrás da parede do
+	 * fundo, a 3 dele, a porta (BREACH, aberta) nunca entrava na fila: o nó da frente dela saía da fila com o custo 24,4 e o andado inchado
+	 * acima de 47 (a sonda {@code aPortaPostaEAchadaDeCadaLado}, 22/11/2026 08:25: "(4, 0, 11) BREACH, fechado false, g 0.0"; dos outros 5
+	 * lados o plano saía). O alcance da busca da brecha é o seguir × a profundidade (96), e a região dela, esse alcance + 8.
 	 */
 	static final float PROFUNDIDADE = 2.0F;
 
@@ -67,7 +72,7 @@ public final class PlanoDaBrecha {
 		// a fogueira perto de onde ele está, mesmo fora dos cubos (a 7ª onda, o item 4)
 		avaliador.fontes().incluirDestino(level, onde);
 		BlockPos alvoPos = chao(level, onde);
-		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE);
+		float seguir = (float) c.getAttributeValue(Attributes.FOLLOW_RANGE) * PROFUNDIDADE;
 		int k = (int) seguir + 8;
 		BlockPos de = c.blockPosition();
 		PathNavigationRegion regiao = new PathNavigationRegion(level, de.offset(-k, -k, -k), de.offset(k, k, k));
