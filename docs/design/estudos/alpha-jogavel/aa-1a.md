@@ -320,6 +320,20 @@ O mesmo `alpha-aa-noites` e o mesmo `alpha-aa-tique`, os mundos refeitos do zero
   contra +0,72 no ANTES: a perseguição custa mais com a onda, ainda 2,5% do tique; sem nenhuma de novo, 3,47.
 - **Nada no disco:** 0 entidades `devilsden_` em 16 arquivos `entities/*.mca` ✓; ao meio-dia, `vivas=0` ✓.
 
+### 5.4 O DEPOIS da 1ª noite, do ermo batendo e do abrigo (o main `3e387735`; 22/11/2026, 00:15 a 00:49)
+
+- **⚠ A 1ª noite agora MATA quem fica parado** (o achado A-10): o kit, o chamado (11.815), a revelação (12.775, a 40,1 blocos, "à vista,
+  contra o céu do crepúsculo") e o título seguem ✓; mas a caçada de ensino (nascida 314 s depois das 13.000, a 45,8 blocos; o contato em 9 s)
+  **bateu 8 vezes de ~3 em 9 s** (das 19.540 às 19.726: a vida de 20 a 0,3) e o jogador de teste morreu ("pela criatura, de noite; 2 itens até
+  o dia"); a noite contou como "pego". No ANTES, a mesma caçada bateu 2 vezes (a vida a 11,3), o perdeu e foi embora. O teto "de 2 a 3" do
+  código é do DANO de cada golpe (o `ContextoDaNoite.golpe`), não do número de golpes; com ~1 golpe a cada 1,3 s nos 15 a 25 s do ensino, quem
+  não reage morre em ~9 s.
+- **O ermo batendo:** a atordoou 2 vezes (o GRANDE, 41 e 49 tiques), ela voltou ("cresce") e o matou (6 golpes): igual ao ANTES ✓.
+- **O abrigo na N5 com a caçada do diretor** (a criatura do cômodo tirada, o A-09): o diretor pôs a espreitadora (149 s, a 55 blocos; rondou
+  até < 16 em 98 s, sem ver o jogador fechado) e a caçadora (283 s, a 24,2 blocos); **a brecha em 23,6 s e 20,1 s** (2 blocos) ✓; ela o pegou
+  **1 vez**, com a graça, e as duas se enterraram (2 mortes virtuais na noite, contra 64 com a criatura sem dono no ANTES) ✓; 0 vultos (2
+  `sem_lugar`: fechado, nada à vista). **A marca do posto:** 42 e 73, depois da brecha 42 e 71, a 2.000 blocos 0, de volta 42 e 71 ✓.
+
 ## 6. O jogador sintético (o ANTES da onda de consertos)
 
 ⚑ **O ANTES** (o integrador, 21/11/2026 ~02:45): a revisão independente confirmou 46 achados, e a onda de consertos (17 frentes) muda a
@@ -399,24 +413,24 @@ mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
 | A-02 | a V5 (o diretor: o `saber`) e o dono | **O parado morre sempre, também DENTRO e coberto:** 100% na arena (a céu aberto); no mundo, no ermo (26 s depois de ela nascer) e dentro do mercado mobiliado, no escuro coberto (18 s; a V5, no depósito, 39 s). A meta de 40 a 70% "vale para o parado no escuro e coberto" (a 8.8 do doc 21): o coberto também não a cumpre | `run/saida/aa_mercado_parado/noite.csv`; a seção 6 | a pergunta de desenho do `saber` (o dono, a Q51 nova do integrador); o DEPOIS da onda (o PROCURA) medido no mesmo mercado |
 | A-03 | a S1 (o eco) e a B0 (a fábrica) | **O jogo de teste com `-Pdevilsden.som` não leva o preset do pack:** o `run/config/sound_physics_remastered/` fica com o padrão do mod, sem as 15 tags `#devilsden_nucleo:som/*` (30 linhas a menos na oclusão e na refletividade). Toda medida "com tudo junto" que não copia à mão (o doc 23, a linha 917, manda copiar) ouve o eco sem os materiais; as 4 noites e o tique desta auditoria rodaram assim (o horário, a caça e o tique não dependem disso), o resto com o preset copiado | o `diff` do `pack/config/yosbr/config/sound_physics_remastered/` contra o `run/config/` (a cópia de antes em `run/config/sound_physics_remastered-antes-do-preset/`) | o bloco `-Pdevilsden.som` do `mods/dev/build.gradle` copiar os 3 arquivos do preset para o `run/config/` antes do `runClient` (ou o `rodada_em.sh` com a chave) |
 | A-04 | a V5 e a V4 (aberto, já anotado) | O tempo presa nos lugares densos: o p95 3 s por minuto na avenida (a meta, < 1 s), igual à V5 | `run/saida/aa_rua_foge/noite.csv` (as linhas `presa`) | a navegação entre os móveis (a proposta da V5 à V4) |
-| A-05 | a V5 (aberto, já anotado) | Dentro de um prédio, 0 vultos (2 `sem_lugar`), como na V5 | `run/saida/aa_mercado_parado/noite.csv` | o vulto ouvido e não visto (a 8.11 do doc 21), depois da noite do dono |
+| A-05 | a V5 (aberto, já anotado; **no DEPOIS, 2 vultos dentro do mercado**: a onda parece tê-lo resolvido) | Dentro de um prédio, 0 vultos (2 `sem_lugar`), como na V5 | `run/saida/aa_mercado_parado/noite.csv` | o vulto ouvido e não visto (a 8.11 do doc 21), depois da noite do dono |
 | A-06 | a V4 (a lista do abrigo) | A seção G da `lista-v4-abrigo.md` propõe os eventos 104 (roer) e 105 (bater); o código tem `ROER = 106` e `BATER = 107` (104 e 105 são o recuo e o sem efeito, como a V3 e a V6 usam) | `EventosDaCriatura.java:21-27` | a linha da lista |
 | A-07 | a V4 e a V2 (as listas) | A V4F-03 diz "a caixa dela (1,25) não cabe" no túnel de 1 bloco; com a escala da V2 (0,70 a 1,40) a caixa rastejando vai de 0,875 a 1,75: abaixo da escala 0,8 ela cabe e entra andando | `Genoma.java:56-62` e `:278-279` | a linha da lista; um GameTest com uma semente pequena, se o túnel precisar valer para todas |
 | A-08 | o integrador (o ambiente) — **BLOQUEIO, consertado às 19:03** (o integrador baixou o jar com a rede; as rodadas abriram de novo às 20:28) | **O build `--offline` não configura mais o meu worktree desde as 11:57, nem com a pasta de build nova:** o Loom refaz as mappings em camadas (`LayeredMappingsFactory` → `IntermediaryMappingLayer` → `IntermediaryMappingsProvider.provide`, o `--stacktrace` às 17:15) e pede o `net.fabricmc:intermediary:1.20.1:v2`, que **saiu do cache do Gradle** (a pasta `~/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/` não existe; a limpeza automática do Gradle, o `gc.properties` de 21/11 00:36, tira o que ficou 30 dias sem uso, e o jar é de 03/10). 5 rodadas e 2 testes na vaga leve caíram em 14 a 76 s ("Could not download intermediary-1.20.1-v2.jar ... No cached version available for offline mode"). O trem e a G1 ainda constroem (o cache de configuração deles); **qualquer worktree que reconfigure cai no mesmo muro**. Parei de tentar às 17:15 (cada tentativa reescreve os jars do Minecraft no cache do Loom; o `layered` ficou inteiro, 975.481 bytes) | `saida_alpha-aa-censo2-falhou-1157.log`, `saida_alpha-aa-censo2.log`, `saida_alpha-aa-noite1.log`, `saida_alpha-aa-noites-b.log` (a pasta de build) e `wt-alpha-aa-build2/teste-loom-2.log` (o stacktrace) | o jar de volta ao cache por um build com a rede (o integrador: eu não baixo nada), por exemplo `gradlew.bat :decoracao:compileJava --refresh-dependencies` sem o `--offline`; e a limpeza automática do cache desligada (no Gradle de hoje, um init script em `~/.gradle/init.d/`), para não perder os outros jars de 03/10 |
-| A-09 | a V5 (o diretor) e a V4 (a caça) | **A criatura sem dono não respeita a graça:** a do `dd criatura abrigo comodo` (o dev), depois de romper o cômodo na N5, matou o jogador de teste parado 64 vezes na mesma noite (uma a cada ~7,5 s), sem se enterrar depois de pegar; e o diretor não pôs a caçada da N5. No jogo só o dev invoca a criatura sem dono (o diretor põe todas), então não é defeito de quem joga; mas a regra "se enterra depois de pegar" mora no diretor, não na criatura | `run/saida/aa_abrigo_n5/noite.csv` (64 `morte_virtual`, 392 `golpe_virtual`) | a criatura que pega e não é do diretor também se enterra (ou o diretor a adota, como o `porCacadora` das arenas); o roteiro do abrigo tira a criatura do cômodo e deixa a caçada do diretor (o DEPOIS) |
+| A-09 | a V5 (o diretor) e a V4 (a caça) | **A criatura sem dono não respeita a graça:** a do `dd criatura abrigo comodo` (o dev), depois de romper o cômodo na N5, matou o jogador de teste parado 64 vezes na mesma noite (uma a cada ~7,5 s), sem se enterrar depois de pegar; e o diretor não pôs a caçada da N5. No jogo só o dev invoca a criatura sem dono (o diretor põe todas), então não é defeito de quem joga; mas a regra "se enterra depois de pegar" mora no diretor, não na criatura | `run/saida/aa_abrigo_n5/noite.csv` (64 `morte_virtual`, 392 `golpe_virtual`) | a criatura que pega e não é do diretor também se enterra (ou o diretor a adota, como o `porCacadora` das arenas); o roteiro do abrigo tira a criatura do cômodo e deixa a caçada do diretor: feito no DEPOIS (a brecha em 20 a 24 s, 1 morte com a graça, as duas se enterram) |
+| A-10 | a V5 (o diretor: a N1 encenada) e o dono | **No DEPOIS, a caçada de ensino da 1ª noite mata quem fica parado:** 8 golpes de ~3 em 9 s, a morte "pela criatura, de noite" (no ANTES, 2 golpes e ela foi embora). O "golpe de 2 a 3" do plano (a 413) virou um teto de DANO por golpe, e o ensino dura 15 a 25 s: um jogador novo que congela morre na 1ª noite. A pergunta da 8.9 do doc 21 ("deu medo sem matar?") pede o contrário | `run/saida/aa_n1_parado/jogador.csv` e `saida_alpha-aa-noite1.log` (o DEPOIS, 00:15) | um teto de GOLPES no ensino (2 a 3 golpes e ela se enterra), ou a vida mínima no ensino (ela não tira o último ponto); medir de novo a N1 com o jogador parado e com o que foge |
 
 
 ## 9. O que não foi feito, e o DEPOIS
 
 **Não feito (com o porquê e o dono):**
-- **A N5 do abrigo com a caçada do diretor** (a espreitadora no mundo, a M-04): o abrigo rodou com a criatura do cômodo, que não é do
-  diretor (o A-09); o DEPOIS refaz com a criatura do cômodo tirada.
 - **O contar dos móveis no aeroporto e no hospital** (o guarda-volumes, o armário de provas e 13 vasculháveis) e 4 das Ruínas (o equipamento
   de soldado, a 3ª lixeira, a banca de jornal, o guichê): não nasceram onde o censo contou.
+- **O censo no DEPOIS:** não refeito (o integrador: "o loot muda pouco"); os 3 mundos do censo são do ANTES.
 - **Da AA-1b** (fora deste corte): as 21 ações da V3 em captura, as fotos de perto da V1, as pranchas da V2, o FPS (a V1, a V2, a S1, a E1),
   o WAV e o kit de escuta (a S0, a S1, a S2, a E1).
 
-**O DEPOIS (o integrador, 21/11/2026 ~02:45: "deixe-o pronto para rodar de novo"):** os mesmos roteiros sobre o main novo.
+**O DEPOIS (o integrador, 21/11/2026 ~02:45; FEITO às 21:20 a 00:49 sobre o `3e387735`: a 5.3, a 5.4 e a 6.1):** os mesmos roteiros sobre o main novo. Para medir de novo:
 1. O ramo `alpha-aa` com o main de então (o merge do main no ramo; os roteiros `alpha-aa-*` só existem aqui).
 2. Apagar `<pasta de build>/run/saves/medida_alpha_aa_2`, `_3` e `_4` (o `rodada_em.sh` só apaga os `teste_*`) e mover o `run/saida/aa_*` do
    ANTES para o lado; copiar o preset do eco (`pack/config/yosbr/config/sound_physics_remastered/*.properties` para o
@@ -435,7 +449,7 @@ mudá-los, e o DEPOIS os mede de novo com os mesmos roteiros.
 
 ## 10. O custo
 
-A transcrição desta AA-1a (o `custo_da_frente.py`, 21/11/2026 17:18): **~29,8 M eq** (542 chamadas; o cache novo 0,83 M, o lido 271 M, a
-saída 0,33 M) e os 2 subagentes da classificação das listas, ~2,3 M eq: **~32 M eq** (o alvo 50, o teto 70). ⚠ Quase metade é a ESPERA na
-fila do cliente (das 05:31 às 11:49 e das 12:05 às 17:09: o trem com 4 builds inteiros, a G1 e a G3 medindo, a AA-V6), ~1,3 M eq por hora
-de espera em chamadas de 3 min.
+A transcrição desta AA-1a (o `custo_da_frente.py`, 22/11/2026 00:52): **~47 M eq** (o ANTES e o medidor até 17:18, ~30,6; a retomada depois
+do A-08, os lugares raros, a N1, o abrigo e o DEPOIS, ~16) e os 2 subagentes da classificação das listas, ~2,3 M eq: **~49 a 50 M eq** (o
+alvo 50, o teto 70). ⚠ Quase metade é a ESPERA na fila do cliente e da vaga1 (o trem com 7 builds inteiros no dia, a G1, a G3 e as frentes da
+onda medindo), ~1,5 M eq por hora de espera em chamadas de 3 min: o contexto passou de 400 mil tokens, e cada chamada de espera relê tudo.
