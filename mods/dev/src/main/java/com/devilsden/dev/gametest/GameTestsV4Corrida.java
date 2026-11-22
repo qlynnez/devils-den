@@ -56,9 +56,14 @@ import net.minecraft.world.level.block.state.properties.Half;
  * <li><b>A fogueira e o cavar</b>: o {@link #aFogueiraQueApagaNaoArmaOCavar} (a fogueira que apaga logo depois de uma olhada sem plano não
  * arma o cavar), o {@link #oBuracoComFogueiraForaDoPontoElaCava} (a fogueira que não fecha nada não segura o cavar), o
  * {@link #aPortaGuardadaPeloFogoNaoArmaOCavar} (a única brecha posta fechada pelo calor, longe dos dois: não cava) e o
- * {@link #aFogueiraAlemDoJogadorFicaNaLista} (a fogueira 4 blocos além dele, a menos de 12 dela: a saída do cavar nunca no raio).</li>
+ * {@link #aFogueiraAlemDoJogadorFicaNaLista} (a fogueira 4 blocos além dele, a menos de 12 dela: a saída do cavar nunca no raio; ela presa
+ * numa gaiola de pedra gerada, para a lista não se refazer em volta de um lugar mais perto dele).</li>
  * <li><b>A porta aberta</b> (a 7ª onda, o item 1): a porta de madeira aberta (a forçada por ela na N2 e a deixada pelo jogador) e o alçapão
- * aberto como porta deixam passar TODA largura (de 0,63 a 0,99): ela entra no cômodo em até 10 s.</li>
+ * aberto como porta deixam passar TODA largura (de 0,63 a 0,99): ela entra no cômodo em até 10 s. MEDIDO na rodada no cliente do a12e09d5
+ * (22/11/2026 03:47, antes do conserto): a porta deixada aberta não deixou passar NENHUMA largura (0,63, 0,70, 0,81, 0,89 e 0,99: presa no
+ * vão, a saída de emergência a levou), o alçapão aberto também não (0,99), e a forçada deixou passar só as largas (0,81, 0,89 e 0,99, em ~81
+ * tiques; 0,63 e 0,70 presas): o limiar da porta que ela não encosta antes de abrir fica abaixo da menor largura (0,63; a conta: 13/16 do vão
+ * com ela no meio, 0,625).</li>
  * <li><b>O gancho do levantar</b>: o {@link #oLevantarSaiPeloGancho} (o evento 103 também pelo {@code emitir}, com o tique guardado).</li>
  * </ul>
  */
@@ -524,7 +529,9 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	/**
 	 * A FOGUEIRA ALÉM DO JOGADOR FICA NA LISTA (a 7ª onda, o item 4): ela a 9 blocos dele (no cubo de 12 dela, e o dele não se varria), o
 	 * jogador numa caixinha de pedra gerada (sem brecha), N2, e a fogueira acesa 4 blocos além dele, fora do cubo dela. A criatura de raio 6.
-	 * A saída do cavar nunca cai no raio da fogueira acesa (com a lista sem a fogueira, ela saía da terra ao lado dele, dentro do raio).
+	 * A saída do cavar nunca cai no raio da fogueira acesa (com a lista sem a fogueira, ela saía da terra ao lado dele, dentro do raio). Ela
+	 * fica presa numa gaiola de pedra gerada (o vão de 1 × 2 com o teto): solta, ela andava até ele antes de cavar, e a lista se refazia em
+	 * volta de um lugar a menos de 12 da fogueira (a rodada do a12e09d5, 22/11/2026 03:47: verde sem o conserto, a saída em (7, 0, -1)).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_lista_fogo", timeoutTicks = 260)
 	public void aFogueiraAlemDoJogadorFicaNaLista(GameTestHelper a) {
@@ -533,6 +540,15 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			for (int z = -1; z <= 1; z++) {
 				for (int y = 0; y <= 2; y++) {
 					boolean vao = (x == 9 || x == 10) && z == 0 && y <= 1;
+					GameTestsV4Abrigo.por(a, x, y, z, vao ? Blocks.AIR.defaultBlockState() : PEDRA, false);
+				}
+			}
+		}
+		// a gaiola dela, de pedra gerada: o vão de 1 × 2 em (0, 0, 0) com o teto (ela não anda até ele; a lista fica em volta daqui)
+		for (int x = -1; x <= 1; x++) {
+			for (int z = -1; z <= 1; z++) {
+				for (int y = 0; y <= 2; y++) {
+					boolean vao = x == 0 && z == 0 && y <= 1;
 					GameTestsV4Abrigo.por(a, x, y, z, vao ? Blocks.AIR.defaultBlockState() : PEDRA, false);
 				}
 			}
@@ -701,7 +717,8 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	 * O LEVANTAR SAI PELO GANCHO (a 7ª onda, o item 8): o fim do atordoado manda o evento 103 pelo {@code emitir}, que guarda o tique no
 	 * servidor, como os outros 7 eventos nossos (antes saía pelo {@code broadcastEntityEvent} direto, e o {@code emitidoEm(LEVANTAR)} ficava em
 	 * -1 com o evento saindo). O atordoado do dano acumulado (o {@code pedirAtordoado} sem dano antes: 4 a 8 s caída e o levantar; o grande se
-	 * enterra e não levanta); de volta à caça, o 103 tem tique.
+	 * enterra e não levanta); no 1º tique de volta à caça, o 103 tem tique. A conferência é nesse tique (a rodada do a12e09d5, 22/11/2026
+	 * 03:47: de pé, ela pegou o jogador perto, a graça a enterrou, e a falha saiu como "ainda ENTERRANDO", sem dizer do gancho).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_levantar", timeoutTicks = 400)
 	public void oLevantarSaiPeloGancho(GameTestHelper a) {
@@ -712,10 +729,22 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.cacar(c, j);
 		boolean foi = c.pedirAtordoado(a.getLevel().damageSources().generic());
 		a.assertTrue(foi && c.fase() == Fase.ATORDOADA, "o pedido do atordoado não a atordoou: " + c.fase());
+		long[] voltou = {-1};
+		a.onEachTick(() -> {
+			if (voltou[0] >= 0 || c.fase() != Fase.CACA) {
+				return;
+			}
+			voltou[0] = a.getLevel().getGameTime();
+			if (c.emitidoEm(EventosDaCriatura.LEVANTAR) < 0) {
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail("ela levantou (de volta à caça no tique " + voltou[0] + ") e o evento LEVANTAR (103) não tem tique no gancho: o emitidoEm "
+						+ c.emitidoEm(EventosDaCriatura.LEVANTAR));
+			}
+		});
 		a.succeedWhen(() -> {
-			a.assertTrue(c.fase() == Fase.CACA, "ainda " + c.fase());
-			a.assertTrue(c.emitidoEm(EventosDaCriatura.LEVANTAR) >= 0, "ela levantou, e o evento LEVANTAR (103) não tem tique no gancho (o emitidoEm)");
-			GameTestsV4Abrigo.medida("o levantar pelo gancho: no tique " + c.emitidoEm(EventosDaCriatura.LEVANTAR));
+			a.assertTrue(voltou[0] >= 0, "ainda " + c.fase() + " (não voltou à caça)");
+			GameTestsV4Abrigo.medida("o levantar pelo gancho: o 103 no tique " + c.emitidoEm(EventosDaCriatura.LEVANTAR) + ", de volta à caça no "
+					+ voltou[0]);
 			GameTestsV4Abrigo.tirar(a, c, j);
 		});
 	}
