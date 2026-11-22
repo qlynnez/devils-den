@@ -207,8 +207,9 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaTravada ? abreDeLado : 0;
 			m.portaDireita.yRot = be.portaAberta() == 1 && !direitaEmbaixo ? -abreDeLado : 0;
 		}
-		// o porta-malas: sobe, levanta ou desce (em X); a porta de trás da ambulância e a do baú abrem de lado (em Y)
-		float malas = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
+		// o porta-malas: sobe, levanta ou desce (em X); a porta de trás da ambulância e a do baú abrem de lado (em Y). ⛑ 22/11/2026 (a B5 dos
+		// ajustes da Alpha): o quanto, pelos amassados (o teto pesado emperra a tampa do hatch: TipoDeCarro.aberturaDaTampa)
+		float malas = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().aberturaDaTampa(be.amassado()) : 0;
 		m.portaMalas.xRot = be.tipo().tampaDeLado ? 0 : malas;
 		m.portaMalas.yRot = be.tipo().tampaDeLado ? malas : 0;
 		mecanismo(m, be, esquerdaTravada, direitaEmbaixo);

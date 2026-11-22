@@ -681,7 +681,7 @@ public enum TipoDeCarro {
 			.extras(new String[] {"lona", "lona_rasgada", "malas_1", "malas_2", "malas_3"}, new double[] {0, 0, 0, 0, 0})
 			.perfil(new int[][] {{-60, -58, 7}, {-58, -57, 10}, {-57, -34, 15}, {-34, -10, 10}, {-10, -6, 12}, {-6, 18, 10}, {18, 46, 33}, {46, 52, 10}, {52, 57, 12}, {57, 58, 10}, {58, 60, 7}, {-58, 58, 10, 0}, {-58, 58, 10, 1}, {-58, 58, 10, 2}, {-58, 58, 10, 3}, {-58, 58, 10, 4}})),
 	HATCH_SEM_TETO(new Ficha(Categoria.MAQUINA, 58, 28)
-			.abertura(1.5F)
+			.abertura(0.0F)
 			.eixos(-18, 17).massa(0.9F)
 			.portas(4)
 			.afunda(0)
@@ -1296,6 +1296,18 @@ public enum TipoDeCarro {
 	/** O modelo tem a forma f na zona? */
 	public boolean temForma(Amassado.Zona z, int f) {
 		return (this.formas[z.ordinal()] >> f & 1) != 0;
+	}
+
+	/**
+	 * O quanto a tampa abre com estes amassados (o giro do porta_malas no CarroRenderer, com a porta aberta 2): a abertura do tipo, ou 0
+	 * com a tampa emperrada. ⛑ 22/11/2026 (a frente B5 dos ajustes da Alpha; PROPOSTA do agente): a dobradiça da tampa do HATCH fica no alto
+	 * do teto; no teto pesado (o afundado e o torto) a moldura e o vidro da tampa descem com ele, e aberta ela ficaria de 1 a 3 px solta da
+	 * dobradiça (o TampaPresaNaDobradicaTest). O teto pesado a emperra fechada, como a traseira pesada fecha o porta-malas
+	 * (Amassado.coerente). Só o desenho: a ficha guarda a porta aberta 2 (o sinal do "já vasculhado") e nada do mundo muda. O hatch de
+	 * rodas com o teto pesado é raro (a garagem desabada, o de baixo da pilha do lixão); o capotado e o deitado já não abrem a tampa.
+	 */
+	public float aberturaDaTampa(int amassado) {
+		return this == HATCH && Amassado.pesado(amassado, Amassado.Zona.TETO) ? 0 : this.abertura;
 	}
 
 	/**

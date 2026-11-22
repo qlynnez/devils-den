@@ -329,7 +329,16 @@ def hatch():
     bancos(m, 13, 0, 13, meio)
     # a tampa traseira (vidro e porta), presa no alto do teto
     m.grupo("porta_malas", (0, 22, 25))
-    m.cubo("tampa_vidro", (-meio + 1, 13, 25), (meio - 1, 22, 25), "vidro", grupo="porta_malas")
+    # ⛑ 22/11/2026 (a frente B5 dos ajustes da Alpha; o dono: "o porta-malas do carro fica literalmente levitando"): a tampa se ligava à
+    # dobradiça só pelo vidro, um plano de espessura 0, e sem o vidro (o "sem") a chapa de baixo boiava a 9 px dela, aberta. Agora a
+    # MOLDURA do vidro, na cor do carro (a face de dentro, o interior, como a da chapa): as duas colunas e a travessa de cima, de 1 px ou
+    # mais em toda medida, encostadas na dobradiça (a aresta y 22, z 25) e na chapa (y 13); o vidro no vão. Dentro de z <= 25 e y <= 22:
+    # o perfil manual do HATCH (lab/tipos_java.py), a ficha e a Pegada não mudam. Os amassados a cortam e a aparam como ao vidro (o
+    # zonear em y 18; o teto pesado a apara no teto baixo); o carro do teto cortado a tira (lab/veiculos/_sem_teto.py)
+    for lado, x0, x1 in (("e", -meio + 1, -meio + 3), ("d", meio - 3, meio - 1)):
+        m.cubo(f"tampa_coluna_{lado}", (x0, 13, 24), (x1, 22, 25), faces={"n": "interior"}, grupo="porta_malas")
+    m.cubo("tampa_travessa", (-meio + 3, 20, 24), (meio - 3, 22, 25), faces={"n": "interior"}, grupo="porta_malas")
+    m.cubo("tampa_vidro", (-meio + 3, 13, 25), (meio - 3, 20, 25), "vidro", grupo="porta_malas")
     m.cubo("tampa", (-meio + 1, 3, 25), (meio - 1, 13, 28), faces={"s": "traseira", "n": "interior", "b": "chassi"},
            grupo="porta_malas")
     rodas(m, meio - 2, -18, 17)

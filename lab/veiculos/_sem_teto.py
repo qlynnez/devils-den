@@ -46,8 +46,9 @@ def cortar(base):
     for c in m.cubos:
         nome = c["nome"]
         de, ate = c["de"], c["ate"]
-        # o teto, os vidros dos lados e o de trás, o vidro da tampa do hatch: fora
-        if nome == "teto" or nome.startswith(("vidro_e_", "vidro_d_", "vidro_traseiro", "tampa_vidro")):
+        # o teto, os vidros dos lados e o de trás, o vidro da tampa do hatch e a moldura dele (⛑ 22/11/2026, a frente B5: as colunas e a
+        # travessa iriam em pé até y 22, sem o teto): fora
+        if nome == "teto" or nome.startswith(("vidro_e_", "vidro_d_", "vidro_traseiro", "tampa_vidro", "tampa_coluna_", "tampa_travessa")):
             continue
         # as portas (as da frente, nos grupos das portas; a de trás do sedã): tiradas
         if c["grupo"] in ("porta_esquerda", "porta_direita") or nome.startswith("porta_tras"):
@@ -81,7 +82,10 @@ def cortar(base):
 def meta(base):
     largura = 28
     if base == "hatch":
-        return {"tipo": "HATCH_SEM_TETO", "categoria": "MAQUINA", "comprimento": 58, "largura": largura, "portas": 4, "abertura": 1.5,
+        # a abertura 0 (⛑ 22/11/2026, a frente B5 dos ajustes da Alpha): a dobradiça da tampa do hatch fica no teto, que foi cortado; a
+        # meia tampa que levantava boiava no ar (7 px acima dos tocos). Ela não levanta mais: o porta-malas abre só pela tela (o
+        # CarroRenderer só lê a abertura). Proposta do integrador
+        return {"tipo": "HATCH_SEM_TETO", "categoria": "MAQUINA", "comprimento": 58, "largura": largura, "portas": 4, "abertura": 0.0,
                 "eixoFrente": -18, "eixoTras": 17, "massa": 0.9, "fundoSemRodas": 3, "perfil": [[-29, -9, 13], [-9, 25, 22], [25, 29, 13]],
                 "amassa": True}
     return {"tipo": "SEDA_SEM_TETO", "categoria": "MAQUINA", "comprimento": 68, "largura": largura, "portas": 4, "abertura": 1.2,
