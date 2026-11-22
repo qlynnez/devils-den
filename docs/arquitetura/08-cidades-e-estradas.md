@@ -282,7 +282,8 @@ espigão do print, uma casa num pedestal de 8 com um entalhe de 25, e outra com 
   mais que 8, nenhum piso cabe e o prédio tenta outro lugar;
 - o prédio que o declive recusou ganha mais tentativas (`TENTATIVAS_NO_MORRO`, 16 em vez de 8; as 8 primeiras com os sorteios de
   antes). ⚑ Proposta do agente: só ele; o que só esbarra no `livre` fica com as 8 de antes. Assim, onde o declive não recusa nada (o
-  chão plano, o chão de ondas dos mundos das digitais), a planta sai idêntica à de antes, bit a bit;
+  chão plano, o chão de ondas dos mundos das digitais), a planta sai idêntica à de antes, bit a bit
+  ([[../aprendizados/a-regra-de-lugar-compensa-so-quem-ela-recusa]]);
 - a ruína que fica sem prédio guarda só o entulho das explosões (elas não dependem dos prédios).
 
 Não mudaram: o `Povoado` da ruína (e os 8 leitores do `ruinaDaCelula`), o estabelecimento solto (os 4 cantos a até 5 do piso) e as
