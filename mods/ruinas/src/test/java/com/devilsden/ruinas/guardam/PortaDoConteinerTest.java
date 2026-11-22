@@ -52,10 +52,20 @@ class PortaDoConteinerTest {
 
 		/** Um contêiner de 6 de porta ao norte, de x0 a x0+1, de y0 a y0+1: a porta 'parte' em z = 1 e o corpo de z = 2 a z = 6. */
 		Mundo conteiner(int x0, int y0, String parte, String cor) {
+			return this.conteiner(x0, y0, parte, cor, 6);
+		}
+
+		/** O mesmo, de 'comprimento' (6 ou 12, como a geração): o corpo de z = 2 a z = comprimento. */
+		Mundo conteiner(int x0, int y0, String parte, String cor, int comprimento) {
+			return this.conteiner(x0, y0, parte, cor, comprimento, 1);
+		}
+
+		/** O mesmo, com a porta no plano z = zPorta (a geração começa cada fileira por si): o corpo de zPorta + 1 a zPorta + comprimento - 1. */
+		Mundo conteiner(int x0, int y0, String parte, String cor, int comprimento, int zPorta) {
 			for (int x = x0; x <= x0 + 1; x++) {
 				for (int y = y0; y <= y0 + 1; y++) {
-					this.pecas.put(new BlockPos(x, y, 1), new Peca(parte, NORTE, cor));
-					for (int z = 2; z <= 6; z++) {
+					this.pecas.put(new BlockPos(x, y, zPorta), new Peca(parte, NORTE, cor));
+					for (int z = zPorta + 1; z < zPorta + comprimento; z++) {
 						this.pecas.put(new BlockPos(x, y, z), new Peca("lado", NORTE, cor));
 					}
 				}
@@ -106,7 +116,12 @@ class PortaDoConteinerTest {
 		}
 
 		Porta porta(int x, int y) {
-			return PortaDoConteiner.achar(this, new BlockPos(x, y, 1), NORTE);
+			return this.porta(x, y, 1);
+		}
+
+		/** O clique no bloco de porta (x, y, z): a porta no plano z. */
+		Porta porta(int x, int y, int z) {
+			return PortaDoConteiner.achar(this, new BlockPos(x, y, z), NORTE);
 		}
 	}
 
@@ -373,8 +388,10 @@ class PortaDoConteinerTest {
 	 * O LIMITE DE UM LADO SÓ, na pilha (a 4ª reverificação, 21/11/2026): não precisa da porta e alcança a pilha inteira da mesma cor. A pilha
 	 * de 3 azul, intacta, e o jogador tira só a camada de cima do CORPO do contêiner do topo (y = 6, x 1-2, z 2-6: 10 blocos). Em cada fatia
 	 * do corpo, a coluna vira um trecho de 5, ímpar, que não vota; sobra a fatia da porta, +2, abaixo da VANTAGEM: as 3 portas dão "já
-	 * revirado", também A e B, que nem encostam no estrago (sem marca e sem loot a mais). Com um bloco de volta, as 3 são achadas; com a camada
-	 * y = 5 também tirada (o trecho volta a ser par), A e B voltam, e C, sem corpo, fica sem sortear.
+	 * revirado", também A e B, que nem encostam no estrago (sem marca e sem loot a mais). Com um bloco de volta, as 3 são achadas: só no Mundo,
+	 * que não conhece a marca (no jogo o bloco posto nasce marcado e não vota; o que dá o mesmo é um bloco que ficou, 9 dos 10 tirados). Com a
+	 * camada y = 5 também tirada (o trecho volta a ser par), A e B voltam, e C, a da ponta, perde o sorteio de vez: sem a camada de fora, o
+	 * corpo dela nunca vota a favor, e sem corpo ela nem tem fatia.
 	 */
 	@Test
 	void oLimiteDeUmLadoSoACamadaDeCimaDoCorpoDoTopo() {
@@ -422,5 +439,88 @@ class PortaDoConteinerTest {
 				ja(m, x, y, "a coluna de fora do corpo de A tirada");
 			}
 		}
+	}
+
+	/**
+	 * O ALCANCE do limite de um lado só, de lado (a 5ª reverificação), com as portas no mesmo plano: o vizinho mais comprido tem fatias fora
+	 * do corpo do da ponta, e elas votam por ele (o alcance é pelas fatias: o oAlcanceDoLimiteDeUmLadoSoEPelasFatias). A de 6 (x 1-2) e B de 12
+	 * (x 3-4) lado a lado, da mesma cor, as portas no mesmo plano (a geração sorteia cada fileira do pátio por si). O jogador tira a coluna de
+	 * fora do corpo de A (x = 1, y 1-2, z 2-6: 10 blocos): A dá "já revirado", mas B é achado, porque as fatias de z = 7 a z = 12, além do corpo
+	 * de A, só têm o corpo dele, um trecho de 2, que vota. Cortada a coluna de fora do corpo de B (x = 4, z 2-12: 22 blocos), os dois ficam sem sorteio.
+	 */
+	@Test
+	void oLimiteDeUmLadoSoNaoAlcancaOVizinhoMaisComprido() {
+		Mundo cortadoA = new Mundo().conteiner(1, 1, "porta", "azul", 6).conteiner(3, 1, "porta", "azul", 12);
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 6; z++) {
+				cortadoA.tira(1, y, z);
+			}
+		}
+		for (int x = 1; x <= 2; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(cortadoA, x, y, "A, de 6, com a coluna de fora do corpo tirada");
+			}
+		}
+		todos(cortadoA, 3, 1, "B, de 12, ao lado de A cortada");
+		Mundo cortadoB = new Mundo().conteiner(1, 1, "porta", "azul", 6).conteiner(3, 1, "porta", "azul", 12);
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 12; z++) {
+				cortadoB.tira(4, y, z);
+			}
+		}
+		for (int x = 1; x <= 4; x++) {
+			for (int y = 1; y <= 2; y++) {
+				ja(cortadoB, x, y, "B, de 12, com a coluna de fora do corpo tirada (22 blocos)");
+			}
+		}
+	}
+	/** Os 4 blocos da porta de canto (cx, cy, cz) acham essa porta, inteira; ou nenhum acha porta inteira (já revirado). */
+	private static void naPorta(Mundo m, int cx, int cy, int cz, boolean achada, String caso) {
+		for (int x = cx; x <= cx + 1; x++) {
+			for (int y = cy; y <= cy + 1; y++) {
+				Porta p = m.porta(x, y, cz);
+				if (achada) {
+					assertEquals(new BlockPos(cx, cy, cz), p.canto(), caso + ": o canto da porta do bloco (" + x + ", " + y + ", " + cz + ")");
+					assertEquals(true, p.inteira(), caso + ": a porta do bloco (" + x + ", " + y + ", " + cz + ") inteira");
+				} else {
+					assertFalse(p.inteira(), caso + ": o bloco (" + x + ", " + y + ", " + cz + ") achou uma porta inteira");
+				}
+			}
+		}
+	}
+
+	/**
+	 * O ALCANCE do limite de um lado só é pelas FATIAS, não pelo comprimento (a conferência da 6ª onda): para de sortear o vizinho cujo corpo
+	 * fica TODO ao lado do corpo do da ponta; o que passa dele segue, porque as fatias fora do corpo do da ponta votam por ele. A geração
+	 * começa cada fileira por si, e as portas dos dois lados muitas vezes ficam em planos diferentes:
+	 * <ul>
+	 * <li>A de 6 com a porta em z = 1 e B de 6 com a porta em z = 3 (o corpo de B vai até z = 8): cortada a coluna de fora do corpo de A
+	 * (10 blocos), A dá "já revirado" e B é achado pelas fatias z = 7 e 8;</li>
+	 * <li>E de 12 com a porta em z = 1 e N de 6 com a porta DENTRO do corpo de E, em z = 4 (o corpo de N, de z = 5 a 9, todo ao lado do de E):
+	 * cortada a coluna de fora do corpo de E (22 blocos), os dois dão "já revirado"; antes do corte, os dois são achados.</li>
+	 * </ul>
+	 */
+	@Test
+	void oAlcanceDoLimiteDeUmLadoSoEPelasFatias() {
+		Mundo planos = new Mundo().conteiner(1, 1, "porta", "azul", 6, 1).conteiner(3, 1, "porta", "azul", 6, 3);
+		naPorta(planos, 1, 1, 1, true, "A, a porta em z = 1, antes do corte");
+		naPorta(planos, 3, 1, 3, true, "B, a porta em z = 3, antes do corte");
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 6; z++) {
+				planos.tira(1, y, z);
+			}
+		}
+		naPorta(planos, 1, 1, 1, false, "A, com a coluna de fora do corpo tirada");
+		naPorta(planos, 3, 1, 3, true, "B, a porta noutro plano, o corpo passa do de A");
+		Mundo dentro = new Mundo().conteiner(3, 1, "porta", "azul", 12, 1).conteiner(1, 1, "porta", "azul", 6, 4);
+		naPorta(dentro, 3, 1, 1, true, "E, de 12, antes do corte");
+		naPorta(dentro, 1, 1, 4, true, "N, de 6, a porta dentro do corpo de E, antes do corte");
+		for (int y = 1; y <= 2; y++) {
+			for (int z = 2; z <= 12; z++) {
+				dentro.tira(4, y, z);
+			}
+		}
+		naPorta(dentro, 3, 1, 1, false, "E, com a coluna de fora do corpo tirada (22 blocos)");
+		naPorta(dentro, 1, 1, 4, false, "N, o corpo todo ao lado do de E");
 	}
 }

@@ -84,11 +84,15 @@ ROUPA.
   dos vizinhos da mesma cor destruídas no comprimento inteiro, a porta inclusive, deixam o que sobra igual a contêineres inteiros deslocados
   de 1, e os deslocados sorteiam. De um lado só, e sem precisar da porta (a 4ª reverificação): a camada de fora do CORPO do contêiner da
   ponta do trecho, tirada no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do topo da pilha, ou a coluna
-  de fora do último da fileira), cala todas as fatias do corpo, e TODA porta intacta da mesma classe nesse trecho (a pilha inteira da mesma
-  cor, ou a fileira da mesma cor, mesmo as que nem encostam no estrago) dá "já revirado" enquanto o estrago ficar; com um bloco de volta, ou
-  com a camada seguinte também tirada, elas voltam a sortear. É com essa ressalva que vale a garantia "com o corpo do vizinho quebrado". O
-  mesmo preço aparece no pátio muito destruído (com 15% ou mais de todo bloco em volta, de 0,03 a 1,05% das portas intactas ficam sem
-  sortear enquanto o estrago ficar como está; a medida no doc 22). Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas sem marca.
+  de fora do último da fileira), cala as fatias do corpo dele, e dá "já revirado" toda porta intacta da mesma classe nesse trecho cujo corpo
+  fica TODO ao lado do corpo do da ponta (a pilha inteira da mesma cor; de lado, o vizinho com a porta no mesmo plano e o comprimento igual
+  ou menor, ou com a porta dentro do corpo do da ponta), mesmo as que nem encostam no estrago, enquanto o estrago ficar. O alcance é pelas
+  fatias: o vizinho cujo corpo passa do corpo do da ponta (a porta noutro plano, ou o mais comprido) segue sorteando, porque as fatias fora
+  do corpo do da ponta votam por ele (cortado o de 12, os dois param). Com a camada seguinte também tirada, as outras voltam a sortear; a da
+  ponta perde o sorteio de vez. No jogo não há bloco de volta: o posto nasce marcado e não vota (com 9 dos 10 blocos tirados, todas ainda
+  sorteiam). É com essa ressalva que vale a garantia "com o corpo do vizinho quebrado". O mesmo preço aparece no pátio muito destruído (com
+  15% ou mais de todo bloco em volta, de 0,03 a 1,05% das portas intactas ficam sem sortear enquanto o estrago ficar como está; a medida no
+  doc 22). Nunca sai loot a mais: cada sorteio gasta 4 portas fechadas sem marca.
 - **A banca de jornal (3 × 2 por 2 de alto):** as partes 0 a 2 na frente, da esquerda (o anti-horário da FACING) para a direita, e 3 a 5
   atrás (`Sinalizacao.java:1599-1601`); o bloco-chave é a parte 1 de baixo; o loot sai pela frente.
 - **A caçamba de entulho (3 × 2):** as partes como a banca (`PontosDeColeta.java:121-147`); o bloco-chave é a parte 1; o loot sai por cima.
@@ -106,7 +110,8 @@ ROUPA.
   reverificação (o corpo de fora do vizinho quebrado, o túnel, os blocos postos encostados e os que nem votam, os corpos de fora na mesma
   altura, o chão cavado, o corpo de baixo trocado por terra) e o pátio inteiro da mesma cor, 4 sorteios, um por porta.
 - `PortaDoConteinerTest` e `VarreduraDaPortaTest` (as Ruínas, sem o jogo): a escolha da porta pela votação, os mesmos cenários e as duas
-  formas do limite (24 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a tabela no doc 22).
+  formas do limite e o alcance do de um lado só (26 casos); a medida da regra, a vantagem de 3 ao lado da maioria simples e da de 2 (a
+  tabela no doc 22).
 - A rodada `alpha-l3` (o mundo `teste_alpha_l3`, a semente 20261003): a caixa militar numa base, a lixeira cheia numa calçada, a banca da
   feira e a porta de um contêiner do pátio (a foto antes e depois, de perto, a 3 blocos); o contêiner sobrevive ao chunk descarregar e
   voltar; o `/dd loot censo` da L0 e o `/dd loot ruinas contar` numa metrópole.

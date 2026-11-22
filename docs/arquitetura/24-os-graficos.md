@@ -544,7 +544,8 @@ o 2º monitor ligado; o shader em uso, nenhuma falha no log):
   com o 2º monitor ligado, e a base ficou ~18% abaixo da tela cheia das 12:05 (a causa não se separou). O `g1_p2_fps.sh` ou o lote da G3;
   conferir no `resumo.csv` de cada medida que a tela cheia pegou.
 - **A cor do Devils Den** (os céus de poeira dos biomas, que o Photon troca pelo azul): a G2. **O `.txt` do perfil e a entrega no
-  `preLaunch`:** a G3. **As camadas de cima dos veículos com o Iris** (a G0.16): o Carros.
+  `preLaunch`:** a G3. ~~**As camadas de cima dos veículos com o Iris** (a G0.16): o Carros~~ ⛑ **FEITO na G0b (20/11/2026)**: as
+  seções 4 e 5.
 - **As partículas da tempestade** somem na neblina do fundo (o `depthtex1`); no jogo quase somem também.
 - **A luz da mão** só existe com o shader (a Q44); a noite medida é sem tocha.
 

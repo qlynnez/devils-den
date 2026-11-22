@@ -21,7 +21,10 @@ public final class EventosDaCriatura {
 	public static final byte RECUO = 104;
 	/** (a V4) O golpe "sem efeito" durante a imunidade: o baque surdo (a V6), sem o tranco vermelho. */
 	public static final byte SEM_EFEITO = 105;
-	/** (a V4, o abrigo: reservado pelo integrador, 20/11/2026) O roer do bloco posto pelo jogador; o abrigo manda, a V3 anima, a V6 toca. */
+	/**
+	 * (a V4, o abrigo: reservado pelo integrador, 20/11/2026) O roer do bloco posto pelo jogador; o abrigo manda, a V3 anima. O evento não
+	 * toca nada (o {@code TocadorDaCriatura} não tem caso para ele): o som do roer sai no servidor, pelo {@code SonsDoAbrigo}.
+	 */
 	public static final byte ROER = 106;
 	/** (a V4, o abrigo: reservado pelo integrador, 20/11/2026) O bater e o arranhar na porta e na parede (a N1); o abrigo manda, a V3 anima. */
 	public static final byte BATER = 107;

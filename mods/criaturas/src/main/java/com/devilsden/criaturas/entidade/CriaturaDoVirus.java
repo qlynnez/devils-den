@@ -17,6 +17,7 @@ import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.percepcao.OuvidoDaCriatura;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
 import com.devilsden.criaturas.som.SonsDaCriatura;
+import com.devilsden.nucleo.AtravessaPassagemAberta;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.core.BlockPos;
@@ -84,7 +85,7 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  * A entidade não depende do mundo Devils Den (o GameTest roda no mundo plano): quem depende é o diretor.
  */
-public class CriaturaDoVirus extends Monster {
+public class CriaturaDoVirus extends Monster implements AtravessaPassagemAberta {
 	/** A ficha do tipo (o {@code CriaturaDoVirusFichaTest} a confere sem o jogo; o GameTest confere o tipo de verdade). */
 	public static final boolean SALVA_NO_DISCO = false;
 	public static final int RASTREIO_CHUNKS = 6;
@@ -524,7 +525,8 @@ public class CriaturaDoVirus extends Monster {
 				this.setHealth(this.getMaxHealth());
 				// a volta mudada (a V0 contava as voltas; a V4 escreve a história, a V2 desenha)
 				this.caca().registrarVolta(this.maquina.degrau());
-				this.level().broadcastEntityEvent(this, EventosDaCriatura.LEVANTAR);
+				// pelo emitir, como os outros nossos: o tique guardado no servidor (o GameTest do gancho confere; a 7ª onda da revisão, o item 8)
+				this.emitir(EventosDaCriatura.LEVANTAR);
 				this.sincronizarFase();
 			}
 			case VOLTOU -> {
@@ -631,8 +633,8 @@ public class CriaturaDoVirus extends Monster {
 	/** O golpe dela usa o tipo de dano nosso (a mensagem de morte própria); o resto é o do {@code Mob.doHurtTarget}. */
 	@Override
 	public boolean doHurtTarget(Entity alvo) {
-		// o teto do golpe da caçada de ensino da N1 (a V5: 2 a 3; sem teto fora dela)
-		float dano = ContextoDaNoite.golpe(this, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
+		// o golpe da caçada de ensino da N1 (a V5: o dano de 2 a 3, de 2 a 3 golpes e a trava da vida, a AA-1a, o A-10; fora dela, o de sempre)
+		float dano = ContextoDaNoite.golpe(this, alvo, (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE));
 		float recuo = (float) this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
 		DamageSource fonte = this.damageSources().source(DanoDaCriatura.CHAVE, this);
 		Player jogador = alvo instanceof Player p ? p : null;

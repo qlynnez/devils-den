@@ -32,6 +32,7 @@ import org.jetbrains.annotations.Nullable;
 public final class PlanoDaNoite {
 	public static final int SEM = -1;
 	static final long SAL_PLANO = 0xA1FA_0500L;
+	static final long SAL_GOLPES = 0xA1FA_0506L;
 
 	/** Um sinal: a hora, se é alarme falso e de onde veio (a pista, o precursor, o livre). */
 	public record Sinal(int relogio, boolean falso, String de) {
@@ -391,6 +392,14 @@ public final class PlanoDaNoite {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Quantos golpes a caçada de ensino dá, de 2 a 3, pela semente da noite (0 sem o ensino): no último ela se enterra (a AA-1a, o A-10: o
+	 * "golpe de 2 a 3" era só o teto do dano, e ela batia até o fim dos 15 a 25 s). Numa sorte à parte, sem mexer nos sorteios do plano.
+	 */
+	public int ensinoGolpes() {
+		return this.ensino == null ? 0 : new Sorte(this.semente ^ SAL_GOLPES).entre(ENSINO_GOLPES_MIN, ENSINO_GOLPES_MAX);
 	}
 
 	/** Uma linha para o {@code /dd criatura diretor}. */

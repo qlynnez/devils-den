@@ -1,0 +1,223 @@
+# A AA-1a da Alpha jogável (21/11/2026): O CENSO E O MEDIDOR NO MUNDO DE HOJE, de dia, com tudo junto (o main 71ad5ffc; a chave
+# -Pdevilsden.som, como as noites). O mundo novo medida_alpha_aa_1, a semente 20261003 (a mesma da L0 à L3: os números se comparam).
+#   0. o conferir: as receitas e os avanços do baú, do barril e do baú com armadilha fora; o baú bônus no_op (a L0);
+#   1. O CENSO (a L0, a L1, a L2, a L3): a metrópole (raio 256), a vila (128), a base (160), a indústria (160), o aeroporto (160) e o
+#      pátio da ferrovia (160): os baús, os baús com armadilha e os barris do jogo (a meta: 0), os guardados com a tabela e sem, os veículos
+#      com a tabela, os vasculháveis; e, na metrópole, o contar dos móveis por tipo (o dd loot moveis contar), os veículos contra a chance
+#      da lista (o dd loot veiculos medir) e as Ruínas que guardam (o dd loot ruinas contar). Depois, sem o jogo: o lab/conta_loot_moveis.py
+#      no save (os 25 papel x nível e o cofre, os baús 0) e o leitor das estruturas e das entidades do save;
+#   2. o vasculhar no mundo (a L1-p2): 40 lugares de 8 vasculháveis que a L1-p2 não amostrou (a chance de 25% x o "há algo");
+#   3. a cama da decoração marca o renascer (a L1-p2): usar, morrer, renascer ao lado;
+#   4. as Ruínas guardam (a L3): a caixa militar do paiol, a lixeira, a banca da feira e o contêiner, revirados;
+#   5. os veículos (a L2): as duas vitrines com os cliques em cada tipo e compartimento (o provar e o provar2) e os miúdos;
+#   6. a criatura (a V0, a V1, a V3): a vitrine de noite (sem a visão noturna e com ela), o desligar que recolhe, a caçada que some com o
+#      salto de 2.000 blocos e o meio-dia (0 vivas); no log, nenhum "Failed to load model", a biblioteca e as ações lidas sem recusa.
+# ⚑ A chamada (a máquina sozinha não é preciso: nada aqui é tempo):
+#   bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-dia alpha-aa-censo2
+limite 75
+distancia 12
+mundo medida_alpha_aa_1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doImmediateRespawn true
+comando time set noon
+comando weather clear
+comando effect give @s minecraft:night_vision 99999 0 true
+# ---------------------------------------------------------------- 0. o conferir
+comando dd loot conferir 1 aa_conferir
+sincronizar 400
+# as raízes do /dd da Alpha (a R-A1: cada raiz sozinha lista o que existe debaixo dela)
+comando dd criatura
+comando dd loot
+comando dd som
+comando dd graficos
+sincronizar 100
+# ---------------------------------------------------------------- 1. o censo: a metrópole
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot censo 256 aa_metropole
+aguardar_arquivo saida/aa_metropole/PRONTO 12000
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 4000
+esperar 200
+comando dd loot moveis contar 192 aa_moveis_metropole
+sincronizar 2000
+comando dd loot veiculos medir 10 aa_veiculos_metropole
+sincronizar 2000
+comando dd loot ruinas contar 160 aa_ruinas_metropole
+sincronizar 2000
+# ---------------------------------------------------------------- 2. o vasculhar no mundo (40 de cada)
+comando dd loot moveis amostra carrinho_de_compras 40
+sincronizar 600
+comando dd loot moveis amostra prateleira_de_parede 40
+sincronizar 600
+comando dd loot moveis amostra mesa_de_escritorio 40
+sincronizar 600
+comando dd loot moveis amostra balcao 40
+sincronizar 600
+comando dd loot moveis amostra lixeira_de_poste 40
+sincronizar 600
+comando dd loot moveis amostra armario_aereo 40
+sincronizar 600
+comando dd loot moveis amostra pia_de_cozinha 40
+sincronizar 600
+comando dd loot moveis amostra espelho_de_banheiro 40
+sincronizar 600
+comando dd loot moveis amostra gondola 40
+sincronizar 600
+# ---------------------------------------------------------------- 3. a cama marca o renascer
+comando dd loot moveis perto cama_de_casal 192
+sincronizar 600
+esperar 40
+comando dd loot moveis usar
+sincronizar 100
+comando dd loot moveis onde
+comando gamemode survival
+comando kill @s
+esperar 100
+comando dd loot moveis onde
+comando gamemode creative
+comando effect give @s minecraft:night_vision 99999 0 true
+# ---------------------------------------------------------------- 1. o censo: a vila, a base, a indústria, o aeroporto, a ferrovia
+comando dd ir_povoado vila 40 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 128 aa_vila
+aguardar_arquivo saida/aa_vila/PRONTO 4000
+comando dd base ir acesso 0 lado 16 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_base
+aguardar_arquivo saida/aa_base/PRONTO 6000
+comando dd base ir paiol 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar caixa_militar 8 0
+sincronizar 4000
+esperar 60
+comando dd loot ruinas revirar 100
+sincronizar 200
+comando dd loot ruinas revirar 100
+sincronizar 200
+comando dd industria ir escritorio 0 frente 25 8
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_industria
+aguardar_arquivo saida/aa_industria/PRONTO 6000
+comando dd aeroporto ir patio 0 cima 0 40
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_aeroporto
+aguardar_arquivo saida/aa_aeroporto/PRONTO 6000
+comando dd aeroporto ir patio 0 cima 0 40
+sincronizar 4000
+esperar 200
+comando dd loot veiculos medir 10 aa_veiculos_aeroporto
+sincronizar 2000
+comando dd ferrovia ir trem 0 cima 0 40
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa_ferrovia
+aguardar_arquivo saida/aa_ferrovia/PRONTO 6000
+comando dd ferrovia ir trem 0 cima 0 40
+sincronizar 4000
+esperar 200
+comando dd loot veiculos medir 10 aa_veiculos_ferrovia
+sincronizar 2000
+# ---------------------------------------------------------------- 4. as Ruínas guardam: a lixeira, a banca da feira, o contêiner
+comando dd coleta ir lixeira 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar lixeira 16
+sincronizar 4000
+esperar 60
+comando dd loot ruinas revirar 100
+sincronizar 200
+comando dd feira ir 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar banca_da_feira 12 seca
+sincronizar 4000
+esperar 60
+comando dd loot ruinas revirar 100
+sincronizar 200
+comando dd ferrovia ir conteineres 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot ruinas achar conteiner 12
+sincronizar 4000
+esperar 60
+comando dd loot ruinas revirar 100
+sincronizar 200
+# ---------------------------------------------------------------- 5. os veículos: as duas vitrines e os miúdos
+distancia 8
+comando tp @s 104 212 -14 0 30
+sincronizar 2000
+esperar 100
+comando dd loot veiculos vitrine 0 200 0 cheia
+sincronizar 6000
+esperar 100
+comando dd loot veiculos provar 0 200 0 aa_vitrine1
+sincronizar 2000
+esperar 40
+comando tp @s 2056 222 -24 0 35
+sincronizar 2000
+esperar 100
+comando dd loot veiculos vitrine2 2000 200 0 cheia
+sincronizar 10000
+esperar 100
+comando dd loot veiculos provar2 2000 200 0 aa_vitrine2
+sincronizar 3000
+esperar 40
+comando tp @s 2020 210 250 0 30
+sincronizar 2000
+esperar 100
+comando dd loot veiculos miudos 2000 200 260 aa_miudos
+sincronizar 3000
+esperar 40
+distancia 12
+# ---------------------------------------------------------------- 6. a criatura: a vitrine de noite, o desligar, a caçada que some
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando time set midnight
+comando effect clear @s minecraft:night_vision
+comando dd criatura vitrine 6
+sincronizar 200
+esperar 100
+brilho 0.5
+foto aa_vitrine_noite
+comando effect give @s minecraft:night_vision 99999 0 true
+esperar 40
+foto aa_vitrine_visao
+comando effect clear @s minecraft:night_vision
+comando kill @e[type=devilsden_criaturas:criatura]
+comando gamerule criaturasDaNoite true
+comando gamemode survival
+comando dd criatura medida imortal
+comando dd criatura invocar 424242 CACA 16
+esperar 200
+comando dd criatura contar 64
+comando dd criatura desligar
+esperar 100
+comando dd criatura contar 256
+comando dd criatura ligar
+comando dd criatura invocar 434343 CACA 16
+esperar 200
+comando dd criatura contar 64
+comando gamemode creative
+comando tp @s ~2000 ~ ~
+sincronizar 600
+esperar 200
+comando time set noon
+esperar 100
+comando tp @s ~-2000 ~ ~
+sincronizar 600
+esperar 200
+comando dd criatura contar 256
+comando dd criatura medida desligar
+sincronizar 600
+sair

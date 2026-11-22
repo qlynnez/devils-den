@@ -12,6 +12,7 @@ import java.util.Locale;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.MaquinaDaCriatura;
 import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.LugarDeNascer;
 import com.devilsden.criaturas.noite.MenteDaNoite;
@@ -403,7 +404,7 @@ class MenteDaNoiteTest {
 				for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
 					if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO) {
 						// ela nasce e caça com a linha livre (o ensino acaba pelo tempo)
-						v[0] = new VagaVista(true, Fase.CACA, 20.0, false, true, true);
+						v[0] = new VagaVista(true, Fase.CACA, 10.0, false, true, true);
 					}
 					if (p.tipo() == Tipo.NASCEU && p.papel() == Papel.ENSINO) {
 						ativa = r;
@@ -411,6 +412,8 @@ class MenteDaNoiteTest {
 				}
 			}
 			assertTrue(ativa > 0, "o ensino não nasceu: " + plano.resumo());
+			// colada (a 10 blocos): o contato no passo seguinte, e daí os 15 a 25 s (a 7ª onda, o A-11)
+			int contato = ativa + 20;
 			// 5 s de caçada, e o /time set leva o relógio às 13.000
 			int salto = ativa + 100;
 			for (int t = ativa + 20; t <= salto; t += 20) {
@@ -427,12 +430,11 @@ class MenteDaNoiteTest {
 				}
 			}
 			assertTrue(fim > 0, "o ensino não acabou depois da volta: " + plano.resumo());
-			int ensinoReal = (salto - ativa) + (fim - volta);
-			int teto = MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MAX + 20;
-			assertTrue(ensinoReal <= teto, String.format(Locale.ROOT, "o ensino durou %.1f s com a volta (o teto: sair da terra e 25 s); %s",
-					ensinoReal / 20.0, plano.resumo()));
-			assertTrue(ensinoReal >= MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_DURA_MIN - 20, String.format(Locale.ROOT,
-					"o ensino durou só %.1f s com a volta (o piso: sair da terra e 15 s); %s", ensinoReal / 20.0, plano.resumo()));
+			int ensinoReal = (salto - contato) + (fim - volta);
+			assertTrue(ensinoReal <= ParametrosDaNoite.ENSINO_DURA_MAX + 20, String.format(Locale.ROOT,
+					"o ensino durou %.1f s do contato com a volta (o teto: 25 s); %s", ensinoReal / 20.0, plano.resumo()));
+			assertTrue(ensinoReal >= ParametrosDaNoite.ENSINO_DURA_MIN - 20, String.format(Locale.ROOT,
+					"o ensino durou só %.1f s do contato com a volta (o piso: 15 s); %s", ensinoReal / 20.0, plano.resumo()));
 		}
 	}
 
@@ -644,12 +646,15 @@ class MenteDaNoiteTest {
 	/**
 	 * O aviso forçado (o /dd criatura encenar caca) diz a hora de verdade do nascer: 5 s depois, nas caçadas; no crepúsculo, às 13.000 ou
 	 * depois do reaviso das 13.000 (o {@code nascerDoForcado}, que a mensagem usa, bate com a mente). Antes, a mensagem dizia "nasce em 5 s"
-	 * também no crepúsculo. E (a 4ª reverificação) no fim da noite: de 22.382 em diante, o fim do aviso pode cair depois das 22.500, quando
-	 * nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da mente).
+	 * também no crepúsculo. E (a 4ª e a 5ª reverificação) no fim da noite: de 22.372 em diante, o nascer pode não caber até as 22.500,
+	 * quando nada nasce, e o {@code nascerDoForcado} diz SEM (o encenar não começa o aviso). Em cada uma das 20 fases do segundo (o passo da
+	 * mente); o pedido de nascer depois das 22.490 conta como sem nascer: a busca só aceita o lugar bom nos 10 tiques do começo e sai às
+	 * 22.501 (o {@code daBusca}), então sem chão mole a criatura não vem.
 	 */
 	@Test
 	void oEncenarNoCrepusculoDizAHoraDoNascer() {
-		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_380, 22_390, 22_450, 23_100 }) {
+		for (int r : new int[] { 12_600, 12_700, 12_780, 12_850, 12_890, 12_920, 15_000, 22_371, 22_372, 22_380, 22_381, 22_390, 22_450,
+				23_100 }) {
 			int dito = MenteDaNoite.nascerDoForcado(r);
 			boolean algumaSemNascer = false;
 			for (int fase = 1; fase <= 20; fase++) {
@@ -663,6 +668,10 @@ class MenteDaNoiteTest {
 							nasceu = t;
 						}
 					}
+				}
+				if (nasceu + ParametrosDaNoite.NASCER_PREFERIR > JanelaDaNoite.CACADAS_FIM) {
+					// a busca deste pedido sai às 22.501 antes de aceitar um lugar qualquer: sem chão mole, nada nasce
+					nasceu = -1;
 				}
 				if (dito == PlanoDaNoite.SEM) {
 					algumaSemNascer |= nasceu < 0;
@@ -762,5 +771,153 @@ class MenteDaNoiteTest {
 						plano.resumo()));
 			}
 		}
+	}
+
+	// ---------------------------------------------------------------- a AA-1a, o A-10 (22/11/2026)
+
+	/**
+	 * A caçada de ensino bate de 2 a 3 vezes e vai embora (o doc 21 8.9: "ela vem, bate de 2 a 3 e vai embora"; a AA-1a, o A-10): o plano dá
+	 * de 2 a 3 golpes pela semente da noite, o golpe a mais não sai, e nenhum golpe tira o último ponto de vida (a trava), nem no Difícil.
+	 * Antes, o "2 a 3" era só o teto do dano: o jogador parado levou 8 golpes em 9 s e morreu.
+	 */
+	@Test
+	void oEnsinoBateDe2A3EVaiEmbora() {
+		int dois = 0;
+		int tres = 0;
+		for (int k = 0; k < 40; k++) {
+			long semente = Genomas.mistura(8500L + k);
+			PlanoDaNoite plano = PlanoDaNoite.gerar(semente, 1, ParametrosDaNoite.NORMAL, false);
+			int golpes = plano.ensinoGolpes();
+			assertTrue(golpes >= ParametrosDaNoite.ENSINO_GOLPES_MIN && golpes <= ParametrosDaNoite.ENSINO_GOLPES_MAX, "os golpes do ensino: " + golpes);
+			assertEquals(golpes, PlanoDaNoite.gerar(semente, 1, ParametrosDaNoite.NORMAL, false).ensinoGolpes(), "a mesma semente, os mesmos golpes");
+			dois += golpes == 2 ? 1 : 0;
+			tres += golpes == 3 ? 1 : 0;
+			ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+			x.golpeMaximo = plano.ensinoGolpe;
+			x.golpesMaximos = golpes;
+			// o jogador parado e inteiro: ela tenta bater até o fim dos 15 a 25 s (~1 golpe a cada 1,3 s)
+			float vida = 20F;
+			int feridas = 0;
+			for (int i = 0; i < 12; i++) {
+				float d = ContextoDaNoite.golpe(x, 4F, vida, 1F);
+				assertTrue(d <= plano.ensinoGolpe, "o golpe passou do teto do dano: " + d);
+				if (d > 0F) {
+					feridas++;
+					vida -= d;
+				}
+			}
+			assertEquals(golpes, feridas, String.format(Locale.ROOT, "o ensino bateu %d vezes (o plano: %d golpes); %s", feridas, golpes,
+					plano.resumo()));
+		}
+		assertTrue(dois > 0 && tres > 0, "a semente sorteia 2 e 3: " + dois + " e " + tres);
+		// a trava: o jogador que chegou ferido não morre, nem no Difícil (o jogo multiplica o golpe por 1,5)
+		for (float escala : new float[] { 1F, 1.5F }) {
+			for (float inicio : new float[] { 1F, 2.5F, 5F, 7F }) {
+				ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+				x.golpeMaximo = 3F;
+				x.golpesMaximos = 3;
+				float vida = inicio;
+				for (int i = 0; i < 6; i++) {
+					vida -= ContextoDaNoite.golpe(x, 4F, vida, escala) * escala;
+				}
+				assertTrue(vida >= 1F - 1e-4F, String.format(Locale.ROOT, "o ensino tirou o último ponto: de %.1f a %.2f (× %.1f)", inicio, vida,
+						escala));
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- a 7ª onda (22/11/2026): o A-11 e o empurrão do ensino
+
+	/**
+	 * O ensino chega a quem fica parado (a 7ª onda, o A-11): os 15 a 25 s contam do contato (a < 16 blocos), não de sair da terra. Ela nasce
+	 * a 50 blocos e anda devagar (1,4 bloco/s, a da AA-1b): o ensino segue até ela chegar e dura de 15 a 25 s dali; a que nunca chega acaba
+	 * no teto de segurança. Antes, ela se enterrava pelo tempo a ~20 blocos, sem contato.
+	 */
+	@Test
+	void oEnsinoChegaAQuemFicaParado() {
+		for (int k = 0; k < 20; k++) {
+			for (boolean chega : new boolean[] { true, false }) {
+				PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8600L + k), 1, ParametrosDaNoite.NORMAL, false);
+				MenteDaNoite m = new MenteDaNoite(plano, false);
+				VagaVista[] v = nenhuma();
+				double dist = -1.0;
+				int nasceu = -1;
+				int contato = -1;
+				int fim = -1;
+				for (int r = ParametrosDaNoite.MENTE_DE; r <= JanelaDaNoite.CACADAS_FIM && fim < 0; r += 20) {
+					if (dist >= 0.0) {
+						dist = chega ? Math.max(3.0, dist - 1.4) : dist;
+						v[0] = new VagaVista(true, Fase.CACA, dist, false, true, true);
+					}
+					for (Pedido p : m.passo(olhar(r, v, 0F, false, false))) {
+						if (p.tipo() == Tipo.NASCER && p.papel() == Papel.ENSINO && dist < 0.0) {
+							dist = 50.0;
+							v[0] = new VagaVista(true, Fase.CACA, dist, false, true, true);
+						}
+						nasceu = p.tipo() == Tipo.NASCEU && p.papel() == Papel.ENSINO ? r : nasceu;
+						contato = p.tipo() == Tipo.CONTATO && p.vaga() == Vaga.PRINCIPAL && contato < 0 ? r : contato;
+						fim = p.tipo() == Tipo.ENTERRAR && p.papel() == Papel.ENSINO ? r : fim;
+					}
+				}
+				assertTrue(nasceu > 0 && fim > 0, "o ensino não nasceu ou não acabou: " + plano.resumo());
+				if (chega) {
+					assertTrue(contato > 0 && contato < fim, String.format(Locale.ROOT, "o ensino acabou %.1f s depois de nascer, antes de chegar; %s",
+							(fim - nasceu) / 20.0, plano.resumo()));
+					int dura = fim - contato;
+					assertTrue(dura >= ParametrosDaNoite.ENSINO_DURA_MIN - 20 && dura <= ParametrosDaNoite.ENSINO_DURA_MAX + 20, String.format(
+							Locale.ROOT, "o ensino durou %.1f s do contato (a regra: 15 a 25 s); %s", dura / 20.0, plano.resumo()));
+				} else {
+					int teto = MaquinaDaCriatura.TIQUES_EMERGINDO + ParametrosDaNoite.ENSINO_TETO;
+					assertTrue(contato < 0 && Math.abs(fim - nasceu - teto) <= 20, String.format(Locale.ROOT,
+							"a que nunca chega acabou %.1f s depois de nascer (o teto: %.1f s); %s", (fim - nasceu) / 20.0, teto / 20.0, plano.resumo()));
+				}
+			}
+		}
+	}
+
+	/**
+	 * O golpe do ensino não empurra (a 7ª onda): a trava deixa 1,0 de vida, e o empurrão de 0,4 do jogo o jogava da beira de uma queda; o da
+	 * caçadora comum empurra como no jogo. A conta pura; o empurrão de verdade, no GameTest {@code oGolpeDoEnsinoNaoEmpurra}.
+	 */
+	@Test
+	void oGolpeDoEnsinoNaoEmpurra() {
+		ContextoDaNoite.Contexto ensino = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		ensino.golpeMaximo = 3F;
+		ensino.golpesMaximos = 3;
+		ContextoDaNoite.Contexto cacadora = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.CACADORA, 3, false, ParametrosDaNoite.NORMAL);
+		assertFalse(ContextoDaNoite.empurra(ensino), "o golpe do ensino empurra: com a vida em 1,0, a queda da beira o mata");
+		assertTrue(ContextoDaNoite.empurra(cacadora), "o golpe da caçadora comum deixou de empurrar");
+		assertTrue(ContextoDaNoite.empurra(null), "o golpe da criatura sem o diretor deixou de empurrar");
+	}
+
+	/**
+	 * O golpe na janela de invulnerabilidade dele não conta (a AA-1b, 22/11/2026): o bote logo depois do golpe caía nos 10 tiques de
+	 * invulnerabilidade do jogador, não feria e contava, e o ensino ia embora depois de 1 golpe de verdade.
+	 */
+	@Test
+	void oGolpeNaJanelaDeInvulnerabilidadeNaoConta() {
+		ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, Vaga.PRINCIPAL, Papel.ENSINO, 1, false, ParametrosDaNoite.NORMAL);
+		x.golpeMaximo = 3F;
+		x.golpesMaximos = 2;
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 20F, 1F, true) > 0F, "o 1º golpe não saiu");
+		// a 8ª onda: na janela (de qualquer fonte) o golpe sai com 0: o jogo não fere, e ele não conta
+		assertEquals(0F, ContextoDaNoite.golpe(x, 4F, 17F, 1F, false), "o golpe na janela de invulnerabilidade saiu com dano: o jogo fere o que passa do da janela");
+		assertEquals(1, x.golpesDados, "o bote na janela de invulnerabilidade (não fere) contou como golpe");
+		assertTrue(ContextoDaNoite.golpe(x, 4F, 17F, 1F, true) > 0F, "o 2º golpe de verdade não saiu");
+		assertEquals(2, x.golpesDados, "os 2 golpes de verdade");
+	}
+
+	/**
+	 * A busca do vulto sai depois das 22.500 (de 22.501 a 22.999 nada nasce) e com a principal em uso (o aviso da caçada): a 8ª onda, como a
+	 * da caçada pelo {@code daBusca}. Antes, a espera de 30 s do vulto passava das duas bordas.
+	 */
+	@Test
+	void oVultoNaoSaiNaMadrugadaNemNoAvisoDaCacada() {
+		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(8700L), 3, ParametrosDaNoite.NORMAL, false);
+		MenteDaNoite m = new MenteDaNoite(plano, false);
+		assertEquals(MenteDaNoite.DaBusca.SEGUE, m.daBuscaDoVulto(JanelaDaNoite.CACADAS_FIM), "o vulto não segue às 22.500, com a principal livre");
+		assertEquals(MenteDaNoite.DaBusca.SAI, m.daBuscaDoVulto(JanelaDaNoite.CACADAS_FIM + 1), "o vulto seguiria às 22.501, na madrugada");
+		assertFalse(m.forcar(Vaga.PRINCIPAL, Papel.CACADORA, 15_000).isEmpty(), "o aviso forçado não veio");
+		assertEquals(MenteDaNoite.DaBusca.SAI, m.daBuscaDoVulto(15_010), "o vulto seguiria no meio do aviso da caçada");
 	}
 }

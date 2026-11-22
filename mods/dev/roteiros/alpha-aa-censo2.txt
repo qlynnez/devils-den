@@ -1,0 +1,96 @@
+# A AA-1a da Alpha jogável (21/11/2026): O CENSO NUMA SEMENTE QUE NENHUMA FRENTE USOU (20261122; as frentes mediram todas na 20261003),
+# com tudo junto (o main 71ad5ffc), e O CENSO DOS LUGARES RAROS (o pedido do integrador, 21/11/2026 ~03:00: a rodada B da L1-p1, 8.249
+# chunks, achou 19 dos 25 papel x nível e o cofre; faltaram o comida_t2, o comida_t3, o comida_t4, o arma_t2, o geral_t4 e o remedio_t3,
+# os dos lugares raros; "o censo MAIOR, até cada um dos 25 aparecer pelo menos uma vez no mundo", pelas buscas do /dd):
+#   - a metrópole (raio 256): o censo, o contar dos móveis, os veículos contra a chance da lista e as Ruínas que guardam;
+#   - o T2: dois quartéis de bombeiros (o dd decoracao4s ir epr) e duas farmácias (o dd decoracao ir farmacia);
+#   - o T3: duas delegacias (o dd decoracao4s ir grade_delegacia) e dois presídios (o dd presidio ir);
+#   - o T4: duas bases com refeitório (o dd base ir refeitorio) e a base aérea (o dd base_aerea ir).
+# Os baús, os baús com armadilha e os barris do jogo (a meta: 0), os guardados com a tabela e sem, os veículos com a tabela, os
+# vasculháveis. Depois, sem o jogo: o lab/conta_loot_moveis.py no save (os 25 papel x nível e o cofre: quem aparece, quantas vezes) e o
+# leitor das estruturas e das entidades do save.
+# ⚑ A chamada: bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.som alpha-aa-dia alpha-aa-censo2
+limite 45
+distancia 12
+mundo medida_alpha_aa_5 20261122
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+comando dd loot conferir 1 aa2_conferir
+sincronizar 400
+# ---------------------------------------------------------------- a metrópole
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 200
+comando dd loot censo 256 aa2_metropole
+aguardar_arquivo saida/aa2_metropole/PRONTO 12000
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 4000
+esperar 200
+comando dd loot moveis contar 192 aa2_moveis_metropole
+sincronizar 2000
+comando dd loot veiculos medir 10 aa2_veiculos_metropole
+sincronizar 2000
+comando dd loot ruinas contar 160 aa2_ruinas_metropole
+sincronizar 2000
+# ---------------------------------------------------------------- o T2: os quartéis de bombeiros e as farmácias
+comando dd decoracao4s ir epr 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa2_quartel_0
+aguardar_arquivo saida/aa2_quartel_0/PRONTO 3000
+comando dd decoracao4s ir epr 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa2_quartel_1
+aguardar_arquivo saida/aa2_quartel_1/PRONTO 3000
+comando dd decoracao ir farmacia 0
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa2_farmacia_0
+aguardar_arquivo saida/aa2_farmacia_0/PRONTO 3000
+comando dd decoracao ir farmacia 1
+sincronizar 8000
+esperar 200
+comando dd loot censo 48 aa2_farmacia_1
+aguardar_arquivo saida/aa2_farmacia_1/PRONTO 3000
+# ---------------------------------------------------------------- o T3: as delegacias e os presídios
+comando dd decoracao4s ir grade_delegacia 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa2_delegacia_0
+aguardar_arquivo saida/aa2_delegacia_0/PRONTO 3000
+comando dd decoracao4s ir grade_delegacia 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 64 aa2_delegacia_1
+aguardar_arquivo saida/aa2_delegacia_1/PRONTO 3000
+comando dd presidio ir 0 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa2_presidio_0
+aguardar_arquivo saida/aa2_presidio_0/PRONTO 4000
+comando dd presidio ir 1 cima 0 60
+sincronizar 8000
+esperar 200
+comando dd loot censo 112 aa2_presidio_1
+aguardar_arquivo saida/aa2_presidio_1/PRONTO 4000
+# ---------------------------------------------------------------- o T4: as bases com refeitório e a base aérea
+comando dd base ir refeitorio 0 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa2_base_refeitorio_0
+aguardar_arquivo saida/aa2_base_refeitorio_0/PRONTO 6000
+comando dd base ir refeitorio 1 cima 0 30
+sincronizar 8000
+esperar 200
+comando dd loot censo 160 aa2_base_refeitorio_1
+aguardar_arquivo saida/aa2_base_refeitorio_1/PRONTO 6000
+comando dd base_aerea ir inteira 0 cima 0 80
+sincronizar 8000
+esperar 200
+comando dd loot censo 192 aa2_base_aerea
+aguardar_arquivo saida/aa2_base_aerea/PRONTO 8000
+sincronizar 600
+sair

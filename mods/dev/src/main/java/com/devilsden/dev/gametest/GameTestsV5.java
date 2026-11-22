@@ -10,6 +10,7 @@ import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
@@ -177,8 +178,21 @@ public class GameTestsV5 implements FabricGameTest {
 		// com a caça da V4, ela persegue e bate: a Resistência V mantém o jogador do teste vivo
 		j.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2_000, 4, false, false));
 		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 6), 0xA1FA_0510L);
+		// a rede do tempo esgotado (22/11/2026, a higiene dos GameTests): no teste que falha por tempo, o jogador e a criatura saem e o relógio
+		// volta; solta, a criatura caçaria o jogador de teste de outro lote
+		ajudante.runAfterDelay(398, () -> {
+			sair(ajudante, j);
+			c.discard();
+			relogio(level, relogioAntes);
+		});
 		Advancement conquista = level.getServer().getAdvancements().getAdvancement(DevilsDenCriaturas.id("noite/ela_voltou"));
-		ajudante.assertTrue(conquista != null, "a conquista noite/ela_voltou não carregou");
+		if (conquista == null) {
+			sair(ajudante, j);
+			c.discard();
+			relogio(level, relogioAntes);
+			ajudante.fail("a conquista noite/ela_voltou não carregou");
+			return;
+		}
 		ajudante.runAfterDelay(25, () -> {
 			// a barra inteira menos meio ponto: o atordoado ACUMULADO da V4 (4 a 8 s caída e o levantar); o de ≥ 40 seria o grande (15 a 30 s fora)
 			c.hurt(level.damageSources().playerAttack(j), (float) CriaturaDoVirus.VIDA - 0.5F);
@@ -828,5 +842,200 @@ public class GameTestsV5 implements FabricGameTest {
 			relogio(level, relogioAntes);
 			ajudante.succeed();
 		});
+	}
+
+	/**
+	 * A-10 (a AA-1a, 22/11/2026): a caçada de ensino com o jogador PARADO e ferido (5 de vida) bate de 2 a 3 vezes e vai embora: no último
+	 * golpe ela se enterra, o golpe a mais não sai, e nenhum golpe tira o último ponto de vida (a trava). Antes, o "2 a 3" era só o teto do
+	 * dano: no mundo, ela bateu 8 vezes em 9 s e o matou.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 300)
+	public void oEnsinoComOJogadorParadoBateDe2A3EVaiEmbora(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		j.setHealth(5.0F);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		ContextoDaNoite.Contexto x = TesteDoDiretor.comoEnsino(c, 3.0F, 3);
+		c.setNoAi(true);
+		GameTestsV4Abrigo.aoFim(a, 300, c, j);
+		float[] vida = { j.getHealth() };
+		int[] feridas = { 0 };
+		boolean[] ligada = { false };
+		a.runAfterDelay(61, () -> {
+			c.setNoAi(false);
+			GameTestsV4Abrigo.cacar(c, j);
+			ligada[0] = true;
+		});
+		a.onEachTick(() -> {
+			if (ligada[0] && j.getHealth() < vida[0]) {
+				feridas[0]++;
+			}
+			vida[0] = j.getHealth();
+		});
+		a.runAfterDelay(61 + 220, () -> {
+			a.assertTrue(x.golpesDados >= 2, "ela não chegou a bater: " + x.golpesDados + " golpes (a fase " + c.fase() + ")");
+			a.assertTrue(x.golpesDados <= 3 && feridas[0] <= 3, "ela bateu demais: " + x.golpesDados + " golpes, " + feridas[0] + " feridas");
+			a.assertTrue(!j.isDeadOrDying() && j.getHealth() >= 1.0F, "o golpe do ensino tirou o último ponto: a vida " + j.getHealth());
+			a.assertTrue(c.isRemoved() || c.fase() == Fase.ENTERRANDO, "ela não foi embora depois do último golpe: a fase " + c.fase());
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A 7ª onda (22/11/2026): o golpe do ensino não empurra. A trava deixa 1,0 de vida, e o empurrão de 0,4 do jogo (o knockback de todo dano
+	 * com entidade) jogava o jogador da beira de uma queda, e a queda o matava. O golpe da caçadora comum empurra como no jogo (o controle).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_empurra", timeoutTicks = 120)
+	public void oGolpeDoEnsinoNaoEmpurra(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		ServerPlayer outro = GameTestsV4Abrigo.jogador(a, 10.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		CriaturaDoVirus comum = GameTestsV4Abrigo.criatura(a, 10, 0, 7, GameTestsV4.sementeQueAtaca(0x5A60L, 0, false), 3);
+		c.setNoAi(true);
+		comum.setNoAi(true);
+		TesteDoDiretor.comoEnsino(c, 3.0F, 3);
+		GameTestsV4Abrigo.aoFim(a, 120, c, comum, j, outro);
+		// o jogador recém-posto não se fere nos primeiros 60 tiques (o spawnInvulnerableTime)
+		a.runAfterDelay(70, () -> {
+			Vec3 antes = j.getDeltaMovement();
+			float vida = j.getHealth();
+			c.doHurtTarget(j);
+			a.assertTrue(j.getHealth() < vida, "o golpe do ensino não saiu: a vida " + j.getHealth());
+			a.assertTrue(j.getDeltaMovement().equals(antes), "o golpe do ensino empurrou: " + j.getDeltaMovement() + " (antes " + antes + ")");
+			Vec3 antesDoOutro = outro.getDeltaMovement();
+			comum.doHurtTarget(outro);
+			a.assertTrue(!outro.getDeltaMovement().equals(antesDoOutro), "o golpe da caçadora comum não empurrou (o controle)");
+			GameTestsV4Abrigo.tirar(a, c, comum, j, outro);
+			a.succeed();
+		});
+	}
+
+	/**
+	 * A-11a (a 7ª onda; refeito na 8ª, 22/11/2026): quem olha para perto (uma parede a 2 blocos) não vê lugar nenhum da encenação; o lugar
+	 * atrás dele, na linha livre, fica GUARDADO, a busca do vulto espera (até 30 s), e quando ele vira para o lugar guardado (lido ANTES da
+	 * virada) o vulto sai EXATAMENTE ali, conferido 3 tiques depois (ainda saindo da terra: não cai por tempo). Os chunks vão até 72 blocos
+	 * na direção dele, para o céu atrás do lugar ser lido (a nota 3, que nenhum outro lugar desta cena passa).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_guardada", timeoutTicks = 300)
+	public void oVultoGuardadoDisparaQuandoEleVira(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		long relogioAntes = level.getDayTime();
+		relogio(level, diaNovo(level) + 18_000L);
+		BlockPos base = ajudante.absolutePos(new BlockPos(1, 1, 1));
+		// o lugar a 30 blocos atrás dele, para longe do ponto de nascer do mundo (a encenação nunca a < 24 dele)
+		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
+		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
+		BlockPos pes = BlockPos.containing(base.getX() + 0.5 + dir.x * 30.0, base.getY(), base.getZ() + 0.5 + dir.z * 30.0);
+		BlockPos alem = BlockPos.containing(base.getX() + 0.5 + dir.x * 72.0, base.getY(), base.getZ() + 0.5 + dir.z * 72.0);
+		int cx0 = Math.min(base.getX(), alem.getX()) - 8 >> 4;
+		int cx1 = Math.max(base.getX(), alem.getX()) + 8 >> 4;
+		int cz0 = Math.min(base.getZ(), alem.getZ()) - 8 >> 4;
+		int cz1 = Math.max(base.getZ(), alem.getZ()) + 8 >> 4;
+		for (int cx = cx0; cx <= cx1; cx++) {
+			for (int cz = cz0; cz <= cz1; cz++) {
+				level.setChunkForced(cx, cz, true);
+			}
+		}
+		// o corredor livre do jogador até o lugar, o chão embaixo; e a parede a 2 blocos do outro lado, para onde ele olha
+		for (int i = 0; i <= 34; i++) {
+			int x = Mth.floor(base.getX() + 0.5 + dir.x * i);
+			int z = Mth.floor(base.getZ() + 0.5 + dir.z * i);
+			for (int dx = -4; dx <= 4; dx++) {
+				for (int dz = -4; dz <= 4; dz++) {
+					level.setBlockAndUpdate(new BlockPos(x + dx, base.getY() - 1, z + dz), Blocks.STONE.defaultBlockState());
+					for (int dy = 0; dy <= 3; dy++) {
+						level.setBlockAndUpdate(new BlockPos(x + dx, base.getY() + dy, z + dz), Blocks.AIR.defaultBlockState());
+					}
+				}
+			}
+		}
+		for (int w = -5; w <= 5; w++) {
+			for (int dy = -1; dy <= 5; dy++) {
+				level.setBlockAndUpdate(BlockPos.containing(base.getX() + 0.5 - dir.x * 2.0 - dir.z * w, base.getY() + dy,
+						base.getZ() + 0.5 - dir.z * 2.0 + dir.x * w), Blocks.STONE.defaultBlockState());
+			}
+		}
+		ServerPlayer j = jogador(ajudante, new BlockPos(1, 1, 1));
+		float paraOLugar = (float) (Mth.atan2(dir.z, dir.x) * Mth.RAD_TO_DEG) - 90.0F;
+		virar(j, paraOLugar + 180.0F);
+		TesteDoDiretor.abrirNoite(level, j);
+		ajudante.onEachTick(() -> TesteDoDiretor.tique(level));
+		ajudante.runAfterDelay(10, () -> {
+			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) == null, "o lugar atrás dele está à vista (o controle do teste)");
+			ajudante.assertTrue(TesteDoDiretor.lugarGuardado(level, j, pes) != null, "o lugar atrás dele, na linha livre, não serve para guardar");
+			ajudante.assertTrue(TesteDoDiretor.vultoGuardado(level, j, pes), "o vulto não guardou o lugar");
+		});
+		// 10 s olhando a parede: nada sai (sempre à vista), e a busca segue; o lugar guardado é lido ANTES da virada, e ele vira para lá
+		BlockPos[] guardado = { null };
+		boolean[] antes = { false, false };
+		ajudante.runAfterDelay(210, () -> {
+			antes[0] = TesteDoDiretor.criaturasDe(level, j.getUUID()).isEmpty();
+			antes[1] = TesteDoDiretor.buscas(level, j.getUUID(), "VULTO") == 1;
+			guardado[0] = TesteDoDiretor.guardadoDoVulto(level, j.getUUID());
+			if (guardado[0] != null) {
+				Vec3 d = Vec3.atBottomCenterOf(guardado[0]).subtract(j.position());
+				virar(j, (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F);
+			}
+		});
+		// 3 tiques depois da virada: o vulto ainda sai da terra (49 tiques), no lugar guardado
+		ajudante.runAfterDelay(213, () -> {
+			List<CriaturaDoVirus> l = TesteDoDiretor.criaturasDe(level, j.getUUID());
+			boolean noGuardado = guardado[0] != null && l.size() == 1 && l.get(0).blockPosition().distManhattan(guardado[0]) <= 1;
+			String onde = l.isEmpty() ? "nenhum lugar" : l.get(0).blockPosition().toShortString();
+			String qual = guardado[0] == null ? "nenhum" : guardado[0].toShortString();
+			// a limpeza antes das conferências: a falha não deixa a noite nem os chunks forçados para os lotes seguintes
+			l.forEach(CriaturaDoVirus::discard);
+			for (int cx = cx0; cx <= cx1; cx++) {
+				for (int cz = cz0; cz <= cz1; cz++) {
+					level.setChunkForced(cx, cz, false);
+				}
+			}
+			sair(ajudante, j);
+			relogio(level, relogioAntes);
+			ajudante.assertTrue(antes[0], "o vulto saiu sem estar à vista");
+			ajudante.assertTrue(antes[1], "a busca do vulto desistiu antes de ele virar");
+			ajudante.assertTrue(guardado[0] != null, "a busca do vulto não tinha lugar guardado na hora da virada");
+			ajudante.assertTrue(noGuardado, "o vulto não saiu no lugar guardado " + qual + ": " + l.size() + " criaturas, em " + onde);
+			ajudante.succeed();
+		});
+	}
+
+	/**
+	 * A 8ª onda (22/11/2026): o golpe do ensino na janela de invulnerabilidade aberta por OUTRA fonte (a queda, o fogo: aqui 1,0 de dano
+	 * comum) sai com 0: não fere e não conta. Antes, o jogo feria o que passava do dano da janela (3 - 1 = 2) e o golpe não contava.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_janela", timeoutTicks = 120)
+	public void oGolpeNaJanelaDeOutraFonteNaoFere(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		c.setNoAi(true);
+		ContextoDaNoite.Contexto x = TesteDoDiretor.comoEnsino(c, 3.0F, 2);
+		GameTestsV4Abrigo.aoFim(a, 120, c, j);
+		// o jogador recém-posto não se fere nos primeiros 60 tiques (o spawnInvulnerableTime)
+		a.runAfterDelay(70, () -> {
+			float vida = j.getHealth();
+			j.hurt(a.getLevel().damageSources().generic(), 1.0F);
+			c.doHurtTarget(j);
+			float depois = j.getHealth();
+			int golpes = x.golpesDados;
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.assertTrue(Math.abs(vida - 1.0F - depois) < 0.01F, "o golpe do ensino na janela de outra fonte feriu: " + vida + " -> " + depois);
+			a.assertTrue(golpes == 0, "o golpe do ensino na janela de outra fonte contou: " + golpes + " golpes");
+			a.succeed();
+		});
+	}
+
+	/** Vira o jogador de teste (o corpo e a cabeça) para o rumo {@code yaw}, olhando reto. */
+	private static void virar(ServerPlayer j, float yaw) {
+		j.setYRot(yaw);
+		j.setYHeadRot(yaw);
+		j.yHeadRotO = yaw;
+		j.setXRot(0.0F);
 	}
 }

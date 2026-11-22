@@ -53,7 +53,8 @@ import org.jetbrains.annotations.Nullable;
  * blocos); nas outras mortes, a noite fica marcada ({@code morreu}: não sai como sobrevivida), a caçada segue e o degrau não desce. Antes, o
  * modo dava a graça em toda morte virtual de noite, e a morte cancelada não marcava nada: a medida não era a do jogo. No modo IMORTAL nada
  * disso: a morte só se conta, e a caçada segue (o tempo presa, o custo do tique).
- * O que o modo não reproduz: o empurrão do golpe e o desgaste da armadura (o golpe virtual não chega ao {@code hurt}); o tranco vermelho na
+ * O que o modo não reproduz: o empurrão do golpe, o desgaste da armadura e a janela de 10 tiques de invulnerabilidade que o golpe abre (o
+ * golpe virtual não chega ao {@code hurt}; por isso, no ensino, cada golpe virtual fere e conta: a 8ª onda); o tranco vermelho na
  * tela. <b>O tempo presa</b> também mora aqui: com o modo ligado, a cada segundo, cada criatura do diretor em caça ou procura que QUER andar (o
  * caminho com o fim a mais de 1,5 bloco, ou o passo pedido ao corpo: a mesma regra da saída de emergência da V4) e não sai do lugar conta 1 s
  * presa; a cada minuto de perseguição dela, uma linha {@code presa} no CSV.
