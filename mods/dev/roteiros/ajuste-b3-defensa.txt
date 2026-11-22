@@ -16,6 +16,10 @@ comando time set noon
 comando clima parar tempestade_de_areia
 comando clima parar tempestade_de_poeira
 comando gamemode spectator
+# as fotos no degrau Baixo (o padrão; a 2ª rodada ANTES abriu nele, guardado no fim da 1ª), com a distância 12
+comando ddc graficos degrau baixo
+sincronizar 200
+esperar 100
 distancia 12
 # ------------------------------------------------------------------------------------------ 1. a reta (o acostamento a oeste da pista)
 comando dd ir -4818 425 3 14 5
