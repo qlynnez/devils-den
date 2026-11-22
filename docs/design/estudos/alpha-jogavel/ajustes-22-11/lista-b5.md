@@ -29,6 +29,20 @@ cobre: a 1ª tarefa da frente B5 dos ajustes de 22/11/2026 (o pedido em `pedidos
 - **O plano de reserva** (não girar a tampa do hatch sem vidro): a moldura cabe no teto de custo.
 - **As outras tampas soltas** que o teste achar fora do hatch (os tipos que não são da família C-hatch): vão ao integrador, com a medida.
 
+## O que a medida achou (22/11/2026)
+
+- **A moldura prende a tampa** (a medida do .bbmodel e dos PNG, o mesmo do teste): o vão do hatch caiu de 9 px (nos 3 vidros: o vidro é um
+  plano e não conta como sólido) para 0, com a chapa e a moldura numa ilha só, nas formas da traseira 0, 1 e 5 e do teto 0, 1 e 5.
+- **O teto pesado** (o afundado e o torto): a moldura desce com o teto (aparada em y 19 e 21, como as colunas da cabine), e a tampa aberta
+  ficaria a 3 px (afundado) e a 1 px (torto) da dobradiça. Daí a linha 6 (a proposta). O escopo dizia que o teto abre nas formas 0, 1 e 5;
+  o código não fecha a tampa pelo teto (`Amassado.coerente` só olha a traseira; o `sinalDaTampa` também): o hatch de rodas com o teto pesado
+  da garagem desabada (`Garagens4C2`) e o de baixo da pilha do lixão (`LixaoDaVila4C2`) abriam a tampa pelo jogador.
+- **O sem teto** sai do modelo igual byte a byte (a moldura sai com o vidro); só a abertura 0 muda.
+- **Fora da família:** a picape dupla com a traseira leve (as formas 1 e 5) fica com a tampa 1 px solta (a tampa de pé desliza com a ponta
+  batida, `lab/amassados.py`, `ponta`, e o pivô dela fica na face de fora, z 39). O escopo media só a forma normal. O teste a guarda como a
+  TAMPA SOLTA CONHECIDA (no máximo 1 px; pede para tirar a linha quando consertarem); o conserto vai ao integrador. A picape (0,02 px, o
+  deslize de 0,02 da ponta batida) e a porta do contêiner (só planos, presa pela beira) passam.
+
 ## As digitais
 
 Nenhuma das 79 muda (o escopo): só o desenho, dentro do mesmo perfil manual; a abertura só é lida no `CarroRenderer`. A prova é o trem.
