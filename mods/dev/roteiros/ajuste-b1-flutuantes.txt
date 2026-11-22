@@ -1,0 +1,74 @@
+# A FRENTE B1 dos ajustes da Alpha (22/11/2026): O SOLO QUE FLUTUA (o pedido em docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/B1.md;
+# a lista, lista-b1.md, na mesma pasta). Um mundo NOVO (o rodada_em.sh apaga o teste_b1_flutuantes antes: a foto só prova em mundo novo)
+# com a SEMENTE DO DONO, -977011983113982915: o print dele (17:30:43) e os pedaços altos que o escopo achou no save dele.
+#   1. a ÁREA MEDIDA: o /dd mapa de raio 384 em volta de (-3040, 850): 48 x 48 chunks, x -3424..-2657 e z 464..1231, os 3 pontos dentro.
+#      Depois, sem o jogo: python lab/varre_flutuantes.py <save> --caixa -3424 464 -2657 1231 (o ANTES e o DEPOIS na mesma área);
+#   2. as FOTOS, com a câmera parada pelo tp absoluto (o mesmo quadro no ANTES e no DEPOIS; o olho fica 1,62 acima do pé):
+#      - o print: a lente de 47 blocos em (-2857..-2855, 182..186, 568..576) e o L em (-2848, 160..162, 568..569), da câmera do dono
+#        (~(-2790, 170, 567), olhando para oeste, quase na horizontal) e de perto (a ~27 blocos, de sudeste, a lente e o L no quadro);
+#      - a ilha de 1.111 blocos em (-2736..-2719, 87..106, 892..902), com o pedaço de 30 em cima: do sul (a ~32) e do leste (a ~34);
+#      - o pedaço de 158 blocos em (-3364..-3356, 77..88, 1123..1129): do leste (a ~30) e do sul (a ~30);
+#      - a vista larga da zona "estilhaçada" (factor 0,625), de cima, a leste do print;
+#   3. o vulcão mais perto: o /dd ir_vulcao escreve o centro no log (o factor do cone se confere sem o jogo; doc 06, "O relevo").
+# O ANTES roda no commit da lista (sem o conserto: o código do main); o DEPOIS, no ramo com o conserto. Entre os dois, o save e as fotos do
+# ANTES saem do run/ (o DEPOIS apaga o save e escreve as fotos com os mesmos nomes). A chamada (nada aqui é tempo: sem a máquina sozinha):
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> ajuste-b1-flutuantes
+limite 80
+distancia 12
+mundo teste_b1_flutuantes -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando gamemode spectator
+# ---------------------------------------------------------------- 1. a área medida
+comando tp @s -3040 140 850 90 0
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b1_area
+aguardar_arquivo saida/b1_area/PRONTO 60000
+# ---------------------------------------------------------------- 2. as fotos
+# o print: a câmera do dono, olhando para oeste (a lente acima do centro do quadro, o L abaixo)
+comando tp @s -2790 170 567 86 0
+sincronizar 2000
+esperar 200
+foto b1_print_dono
+# o print de perto: de sudeste, a lente e o L no quadro
+comando tp @s -2836 180 590 141 15
+sincronizar 2000
+esperar 200
+foto b1_print_perto
+# a ilha de 1.111 blocos: do sul e do leste
+comando tp @s -2727.5 102 928 180 12
+sincronizar 2000
+esperar 200
+foto b1_ilha_sul
+comando tp @s -2694 92 897.5 90 -6
+sincronizar 2000
+esperar 200
+foto b1_ilha_leste
+# o pedaço de 158 blocos: do leste e do sul
+comando tp @s -3331 88 1126.5 91 15
+sincronizar 2000
+esperar 200
+foto b1_peca158_leste
+comando tp @s -3359.5 90 1154 179 19
+sincronizar 2000
+esperar 200
+foto b1_peca158_sul
+# a vista larga da zona estilhaçada, de cima, a leste do print, olhando para oeste e para baixo
+comando tp @s -2700 190 600 100 25
+sincronizar 2000
+esperar 300
+foto b1_vista_larga
+# ---------------------------------------------------------------- 3. o vulcão mais perto (só o centro no log; pouca geração)
+distancia 4
+comando dd ir_vulcao 0 120 90
+sincronizar 4000
+esperar 40
+distancia 12
+sair
