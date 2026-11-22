@@ -1576,6 +1576,10 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   quem fica parado via o aviso e nada mais.
   E (o A-11b, o controle da AA-1b) o ensino NASCE de 24 a 32 blocos, fora da vista (a faixa de sempre só depois da metade da busca,
   sem lugar ali): a 52,9 blocos ela empacou a ~20 dele; a 31,4, chegou em 6 s.
+  ⚑ A prova da AA-1b (22/11/2026): o ensino dava só 1 golpe e ia embora 7 a 9 s depois do contato (o "sumiu" do registro é o texto de
+  sempre da saída do mundo; aqui era o enterrar do último golpe, 40 tiques depois dele). O golpe contava cada chamada, e o bote logo
+  depois do golpe caía nos 10 tiques de invulnerabilidade dele: não feria, mas contava. Agora o golpe na janela de invulnerabilidade
+  (o `invulnerableTime` > 10) não conta: são 2 a 3 golpes que ferem. A saída de emergência da V4 não entrou.
 - **A graça:** ELA o pegou (⚑ 21/11/2026: a morte pela criatura, ou com uma caçadora na CAÇA atrás dele a < 16 blocos, a queda na fuga, o
   empurrão dela; o plano, a tabela da 2.1, "ela pegou o jogador", e a Q11 no padrão): todas as dele se enterram, e também a que o pegou e
   toda criatura do diretor com ele como alvo (em grupo, a caçadora de outro jogador); daí até o amanhecer só sinais; a noite seguinte vem

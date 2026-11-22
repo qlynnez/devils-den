@@ -988,6 +988,32 @@ public class GameTestsV5 implements FabricGameTest {
 		});
 	}
 
+	/**
+	 * A AA-1b (22/11/2026): o golpe do ensino que cai na janela de invulnerabilidade dele (o bote logo depois do golpe) não fere e não conta;
+	 * antes contava, e o ensino ia embora depois de 1 golpe de verdade. Dois golpes no mesmo tique: 1 conta, a vida cai 1 vez.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_ensino_parado", timeoutTicks = 120)
+	public void oBoteNaJanelaNaoContaComoGolpe(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 5.5);
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 4, 0, 7, GameTestsV4.sementeQueAtaca(0x5A50L, 0, false), 1);
+		c.setNoAi(true);
+		ContextoDaNoite.Contexto x = TesteDoDiretor.comoEnsino(c, 3.0F, 2);
+		GameTestsV4Abrigo.aoFim(a, 120, c, j);
+		// o jogador recém-posto não se fere nos primeiros 60 tiques (o spawnInvulnerableTime)
+		a.runAfterDelay(70, () -> {
+			float vida = j.getHealth();
+			c.doHurtTarget(j);
+			float depois = j.getHealth();
+			c.doHurtTarget(j);
+			a.assertTrue(depois < vida && j.getHealth() == depois, "a vida não caiu 1 vez só: " + vida + " → " + depois + " → " + j.getHealth());
+			a.assertTrue(x.golpesDados == 1, "o golpe na janela de invulnerabilidade contou: " + x.golpesDados + " golpes");
+			GameTestsV4Abrigo.tirar(a, c, j);
+			a.succeed();
+		});
+	}
+
 	/** Vira o jogador de teste (o corpo e a cabeça) para o rumo {@code yaw}, olhando reto. */
 	private static void virar(ServerPlayer j, float yaw) {
 		j.setYRot(yaw);
