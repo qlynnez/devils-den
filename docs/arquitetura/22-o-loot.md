@@ -335,11 +335,16 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   contêineres inteiros deslocados de 1 (o `PortaDoConteinerTest.oLimite...` prova que os dois mundos dão a mesma resposta), e os quadrados
   deslocados sorteiam. DE UM LADO SÓ, e sem precisar da porta (a 4ª reverificação, 21/11/2026): basta tirar a camada de fora do CORPO do
   contêiner da ponta do trecho, no comprimento do corpo (10 blocos no contêiner de 6, 22 no de 12: a camada de cima do corpo do contêiner
-  do topo da pilha, ou a coluna de fora do corpo do último da fileira). Em cada fatia do corpo o trecho fica ímpar e não vota, sobra a
-  fatia da porta, +2, abaixo da VANTAGEM, e TODA porta intacta da mesma classe nesse trecho dá "já revirado": a pilha inteira da mesma
-  cor, ou a fileira da mesma cor, mesmo as portas que nem encostam no estrago. Sem marca e sem loot a mais, enquanto o estrago ficar: com
-  um bloco de volta, ou com a camada seguinte também tirada (o trecho volta a ser par), elas voltam a sortear
-  (`PortaDoConteinerTest.oLimiteDeUmLadoSo...`). A garantia "com o corpo do vizinho quebrado", acima, vale com essa ressalva. Os
+  do topo da pilha, ou a coluna de fora do corpo do último da fileira). Em cada fatia do corpo do contêiner da ponta o trecho fica ímpar e
+  não vota, sobra a fatia da porta, +2, abaixo da VANTAGEM, e dá "já revirado" toda porta intacta da mesma classe nesse trecho que não passa
+  do comprimento do contêiner da ponta, mesmo as que nem encostam no estrago: a pilha inteira da mesma cor (a pilha tem um comprimento só)
+  e, de lado, o vizinho de comprimento igual ou menor. O vizinho mais comprido segue sorteando, porque as fatias além do corpo do da ponta
+  votam por ele (a 5ª reverificação: o de 12 ao lado do de 6 cortado; cortado o de 12, 22 blocos, os dois ficam sem sorteio). Sem marca e
+  sem loot a mais, enquanto o estrago ficar: com a camada seguinte também tirada (o trecho volta a ser par), as outras voltam a sortear, e
+  a da ponta perde o sorteio de vez (sem a camada de fora, o corpo dela nunca vota a favor). No jogo não há "bloco de volta": o bloco
+  posto pelo jogador nasce marcado e não vota (só o `Mundo` do teste, que não conhece a marca, ou um `/setblock` o devolvem); com 9 dos 10
+  blocos tirados, todas ainda sorteiam (`PortaDoConteinerTest.oLimiteDeUmLadoSo...`). A garantia "com o corpo do vizinho quebrado",
+  acima, vale com essa ressalva. Os
   atravessados que sobram no estrago pesado da medida (com a vantagem de 3: 4 cliques com 15% em 2 fileiras, um quadrado de duas portas
   já quebradas; nenhum com 20%; de 12 a 20 com 30%) são o caso dos dois lados: o corpo dos vizinhos destruído no padrão do contêiner
   deslocado. Nunca sai loot a mais: cada
@@ -372,8 +377,8 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
   `osDoisPostosNasPontasNuncaAtravessam`); o chão cavado debaixo do corpo não muda nada (`oChaoCavadoDebaixoDoCorpoNaoMudaNada`), nem o corpo
   de baixo trocado por terra (`aPilhaComOCorpoDeBaixoTrocadoPorTerraNuncaAtravessa`); e o pátio inteiro da mesma cor, as 2 fileiras
   encostadas em pilhas de 2, nada quebrado, sorteia 4 vezes, uma por porta (`oPatioInteiroDaMesmaCorSorteiaUmaVezCadaPorta`, o pedido do
-  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (24 casos: os mesmos cenários, o bloco posto sem a marca, a
-  pilha de 3 com os vizinhos cortados e as duas formas do limite), e o `VarreduraDaPortaTest` mede a regra (abaixo).
+  integrador). O `PortaDoConteinerTest` prova a escolha da porta sem o jogo (25 casos: os mesmos cenários, o bloco posto sem a marca, a
+  pilha de 3 com os vizinhos cortados, as duas formas do limite e o alcance do de um lado só), e o `VarreduraDaPortaTest` mede a regra (abaixo).
 - **As mensagens** ao jogador pelas chaves de tradução da L0 (`devilsden_ruinas.vasculhar.nada` e `.ja_revirado`, nas duas línguas; a
   revisão independente de 21/11/2026: nada fixo em português).
 - **O som** (provisório, até a S0): o som de bater do próprio bloco, mais baixo e mais grave, no bloco-chave (`RuinasQueGuardam.tocarSom`).
@@ -393,9 +398,9 @@ serializado, a tabela da `TabelasDoLoot`, a chance, o valor da forma aberta).
 - O `CandidatosDasRuinasTest` (as Ruínas, sem o jogo): os 23, cada um com a decisão e a razão; cada forma com a tabela que existe e a chance
   entre 0 e 1; as propriedades e os valores de verdade (o blockstate de cada bloco); a tag é a lista dos que guardam; a lista-l3.md bate com a
   classe.
-- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 24 casos (o D16, o D24, a atravessada, os
-  cenários de borda da 3ª reverificação e as duas formas do limite). O `VarreduraDaPortaTest`: a medida da regra, as asserções até 20% de estrago no build
-  e a varredura grande atrás da chave (o "O que foi medido", abaixo).
+- O `PortaDoConteinerTest` (as Ruínas, sem o jogo): a escolha da porta do contêiner pela votação, 25 casos (o D16, o D24, a atravessada, os
+  cenários de borda da 3ª reverificação, as duas formas do limite e o alcance do de um lado só). O `VarreduraDaPortaTest`: a medida da
+  regra, as asserções até 20% de estrago no build e a varredura grande atrás da chave (o "O que foi medido", abaixo).
 - O `GameTestsL3` (no trem): os 23 no registro, os 13 no índice do clique; a caixa militar solta uma vez e abre; as gavetas marcam no anexo
   (o 2º clique "já foi revirado", o chunk para salvar); a porta do contêiner abre as 4 com um sorteio só (a de baixo continua fechada); a
   banca de jornal abre as 12; a caixa posta pelo jogador não solta; os que não guardam não vasculham em nenhuma forma.
@@ -459,8 +464,8 @@ ordem maioria simples / vantagem de 2 / vantagem de 3 (a do jogo):
   revirado" juntos (a votação é do quadrado), em 1 dos 4.000 alvos com 15% (2 fileiras: 0,03%), 7 e 9 com 20% (0,18 e 0,23%) e 29 e 42 com
   30% (0,73 e 1,05%), e em nenhum deles outro clique achou a porta. Ela nunca é roubada e não recebe marca: fica fechada e volta a sortear
   se o estrago em volta mudar (o jogador quebra o resto do vizinho, e o trecho volta a acabar na porta). Fora do acaso da medida, o limite
-  de um lado só (acima) tem o mesmo preço: a camada de fora do corpo do contêiner da ponta, cortada no comprimento inteiro, deixa sem
-  sorteio toda porta intacta da mesma classe no trecho, enquanto o estrago ficar.
+  de um lado só (acima) tem esse preço para as portas do trecho até o comprimento do contêiner da ponta, que voltam com a camada seguinte
+  tirada; a da ponta perde o sorteio de vez.
 - **Os atravessados que sobram com 15% (2 fileiras) e com 30%** vêm do corpo dos vizinhos destruído no padrão do contêiner deslocado: o
   mesmo caso do limite (acima). Juntam metades de portas já quebradas, ou de portas inteiras com o próprio corpo também quebrado; a porta do
   alvo, com o corpo inteiro, só achou outro quadrado com os blocos postos sem a marca, que no jogo nem votam.
