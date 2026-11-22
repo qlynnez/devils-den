@@ -121,7 +121,7 @@ import net.minecraft.world.phys.Vec3;
  * GameTest é de dia. Cada teste com criatura põe a meia-noite ({@code setDayTime(18000)}, no {@link #arena}) no lote só dele e devolve o
  * relógio de antes no fim.
  * <p>
- * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall gametestsv4abrigo}
+ * Rodam no trem, depois do build ({@code gradlew.bat :dev:runGametest}), e no cliente de teste pelo {@code /test runall GameTestsV4Abrigo}
  * (o roteiro {@code alpha-v4p2}).
  */
 public class GameTestsV4Abrigo implements FabricGameTest {
