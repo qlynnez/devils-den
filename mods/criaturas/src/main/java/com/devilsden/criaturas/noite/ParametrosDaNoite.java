@@ -99,6 +99,14 @@ public final class ParametrosDaNoite {
 	/** A faixa larga do vulto (a 7ª onda, o A-11), como a da revelação. */
 	public static final int VULTO_PERTO_LARGO = 16;
 	public static final int VULTO_LONGE_LARGO = 88;
+	/**
+	 * O meio cone do sorteio da encenação em volta do olhar: 45° e, sem lugar até o preferir, o olhar inteiro do "à vista" (60°, o
+	 * {@code Visao.viu}); a metade dos sorteios dali vai a toda a volta, para o lugar guardado (a 7ª onda, o A-11a).
+	 */
+	public static final double CONE_DA_ENCENACAO = 45.0;
+	public static final double CONE_LARGO = 60.0;
+	/** O vulto espera até 30 s por um lugar à vista (o guardado dispara quando ele vira para lá; a 7ª onda, o A-11a). */
+	public static final int VULTO_ESPERA = 30 * SEGUNDO;
 	/** À vista de 2 a 8 s: o sair da terra (2,46 s) e o olhar. */
 	public static final int VULTO_OLHA_MIN = 0;
 	public static final int VULTO_OLHA_MAX = 5 * SEGUNDO + 10;
@@ -181,6 +189,9 @@ public final class ParametrosDaNoite {
 	 * tempo antes de chegar a quem fica parado); até o contato, o teto de segurança, contado de quando ela sai da terra.
 	 */
 	public static final int ENSINO_TETO = 60 * SEGUNDO;
+	/** O ensino nasce de 24 a 32 blocos, fora da vista (a 7ª onda, o A-11b: a 52,9 blocos ela empacou a ~20); depois da metade da busca, a faixa de sempre. */
+	public static final int ENSINO_NASCE_PERTO = 24;
+	public static final int ENSINO_NASCE_LONGE = 32;
 	public static final int ENSINO_GOLPE_MIN = 2;
 	public static final int ENSINO_GOLPE_MAX = 3;
 	/** "Ela vem, bate de 2 a 3 e vai embora" (o doc 21 8.9; a AA-1a, o A-10): os golpes da caçada de ensino, pela semente da noite. */
