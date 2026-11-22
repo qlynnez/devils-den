@@ -1,0 +1,54 @@
+# A AA-1b da Alpha jogável (22/11/2026): A NOITE 1 DE 4, o ermo, o jogador de teste PARADO, a N3 forçada (uma caçada por noite).
+# Tudo junto (o pedido da AA, 4.1, item 3): a criatura, o loot dos móveis e dos veículos no mundo, o som (o Sound Physics com o preset
+# do pack, o vento da S2) e o shader (o degrau Baixo do menu, o sugerido para a placa integrada: o Devils Den Shaders da G1-p2), no
+# código final da Alpha. O modo de medida (o golpe virtual, a graça) e o jogador de teste da E1 nos MESMOS lugares da AA-1a (o
+# alpha-aa-noites e o alpha-aa-noites-b, sem shader), para comparar; e o FPS do jogador (o VSync e o teto) de fundo pela noite inteira.
+# ⚑ SÓ COM A MÁQUINA SOZINHA (as noites e o FPS de fundo):
+#   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som \
+#     alpha-aa1b-n-ermo-parado alpha-aa1b-n-ermo-foge alpha-aa1b-n-rua-foge alpha-aa1b-n-mercado-parado   (o mundo medida_alpha_aa_7)
+#   e, noutra chamada: alpha-aa1b-n1 (o mundo novo medida_alpha_aa_8) alpha-aa1b-n-ermo-bate alpha-aa1b-n5-abrigo (o medida_alpha_aa_9)
+# O mundo tem nome SEM teste_ (o rodada_em.sh não o apaga): o 1º roteiro de cada mundo o cria, os outros o reabrem. Para medir de
+# novo, apague <pasta de build>/run/saves/medida_alpha_aa_7, _8 e _9 antes. Depois: python lab/calibra_noite.py noites <pasta de build>/run/saida
+limite 20
+distancia 12
+mundo medida_alpha_aa_7 20261003
+comando ddc graficos degrau baixo
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida ligar
+comando ddc som registro liga
+sobrevivencia
+esperar 200
+comando ddc graficos
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 12400
+comando dd criatura noite 3
+comando dd criatura registrar aa1b_ermo_parado
+comando dd teste jogador parado 48 aa1b_ermo_parado
+medir_fps 560 aa1b_ermo_parado_fps jogador fundo
+comando ddc som
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando ddc som
+esperar 5100
+comando dd criatura diretor
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando time set 30000
+esperar 200
+comando dd criatura contar 256
+comando ddc som
+sair

@@ -1,0 +1,183 @@
+# A AA-1b da Alpha jogável (22/11/2026): O CUSTO DO DESENHO DA CRIATURA NOS DEGRAUS (a V1.29, que nunca rodou com a máquina sozinha, e a
+# V2.66, a vitrine). O alpha-v1-custo passo a passo (o chão de concreto, as fileiras de 5, as mesmas sementes 20261200 a 20261219, de
+# noite, sem a visão noturna, a câmera parada no espectador; 0, 5, 10 e 20 de perto, as 20 de meia distância e de longe, e 0 de novo) em
+# 3 degraus: o Mínimo (o Sodium sem shader), o Baixo (o sugerido para a placa integrada) e o Ultra (a sombra dos BEs, o mais pesado).
+# Em cada estado, o medir_fps livre de 20 s (o VSync e o teto soltos só durante a medida) e as linhas "a medida do desenho (10 s ...)"
+# do MedidorDoDesenho (liga com o arquivo devilsden_medir_criaturas na pasta run).
+# ⚑ SÓ COM A MÁQUINA SOZINHA:
+#   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som alpha-aa1b-custo
+limite 30
+mundo teste_aa1b_custo 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando gamemode spectator
+comando fill ~-4 ~-1 ~3 ~22 ~-1 ~24 devilsden_ruinas:concreto
+comando fill ~-4 ~ ~3 ~22 ~8 ~24 air
+comando summon marker ~ ~ ~ {Tags:["v1p"]}
+sincronizar 200
+comando time set midnight
+# ---------------------------------------------------------------- o degrau minimo
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+comando ddc graficos degrau minimo
+sincronizar 100
+esperar 600
+medir_fps 20 aa1b_custo_minimo_00
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261200L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261201L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261202L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~8.5 {semente:20261203L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~8.5 {semente:20261204L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_minimo_05
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~12.5 {semente:20261205L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~12.5 {semente:20261206L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~12.5 {semente:20261207L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~12.5 {semente:20261208L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~12.5 {semente:20261209L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_minimo_10
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~16.5 {semente:20261210L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~16.5 {semente:20261211L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~16.5 {semente:20261212L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~16.5 {semente:20261213L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~16.5 {semente:20261214L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261215L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~20.5 {semente:20261216L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~20.5 {semente:20261217L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~20.5 {semente:20261218L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~20.5 {semente:20261219L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+foto aa1b_custo_minimo_20_perto
+medir_fps 20 aa1b_custo_minimo_20
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~2 ~-9.5 0 10
+sincronizar 100
+esperar 200
+foto aa1b_custo_minimo_20_meia
+medir_fps 20 aa1b_custo_minimo_20_meia
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~4 ~-28.5 0 8
+sincronizar 100
+esperar 200
+foto aa1b_custo_minimo_20_longe
+medir_fps 20 aa1b_custo_minimo_20_longe
+comando kill @e[type=devilsden_criaturas:criatura]
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_minimo_00_fim
+# ---------------------------------------------------------------- o degrau baixo
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+comando ddc graficos degrau baixo
+sincronizar 100
+esperar 600
+medir_fps 20 aa1b_custo_baixo_00
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261200L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261201L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261202L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~8.5 {semente:20261203L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~8.5 {semente:20261204L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_baixo_05
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~12.5 {semente:20261205L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~12.5 {semente:20261206L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~12.5 {semente:20261207L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~12.5 {semente:20261208L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~12.5 {semente:20261209L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_baixo_10
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~16.5 {semente:20261210L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~16.5 {semente:20261211L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~16.5 {semente:20261212L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~16.5 {semente:20261213L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~16.5 {semente:20261214L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261215L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~20.5 {semente:20261216L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~20.5 {semente:20261217L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~20.5 {semente:20261218L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~20.5 {semente:20261219L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+foto aa1b_custo_baixo_20_perto
+medir_fps 20 aa1b_custo_baixo_20
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~2 ~-9.5 0 10
+sincronizar 100
+esperar 200
+foto aa1b_custo_baixo_20_meia
+medir_fps 20 aa1b_custo_baixo_20_meia
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~4 ~-28.5 0 8
+sincronizar 100
+esperar 200
+foto aa1b_custo_baixo_20_longe
+medir_fps 20 aa1b_custo_baixo_20_longe
+comando kill @e[type=devilsden_criaturas:criatura]
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_baixo_00_fim
+# ---------------------------------------------------------------- o degrau ultra
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+comando ddc graficos degrau ultra
+sincronizar 100
+esperar 1200
+medir_fps 20 aa1b_custo_ultra_00
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~8.5 {semente:20261200L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~8.5 {semente:20261201L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~8.5 {semente:20261202L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~8.5 {semente:20261203L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~8.5 {semente:20261204L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_ultra_05
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~12.5 {semente:20261205L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~12.5 {semente:20261206L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~12.5 {semente:20261207L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~12.5 {semente:20261208L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~12.5 {semente:20261209L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_ultra_10
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~16.5 {semente:20261210L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~16.5 {semente:20261211L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~16.5 {semente:20261212L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~16.5 {semente:20261213L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~16.5 {semente:20261214L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~0.5 ~ ~20.5 {semente:20261215L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~4.5 ~ ~20.5 {semente:20261216L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~8.5 ~ ~20.5 {semente:20261217L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~12.5 ~ ~20.5 {semente:20261218L,NoAI:1b,Rotation:[180f,0f]}
+comando execute at @e[type=marker,tag=v1p,limit=1] run summon devilsden_criaturas:criatura ~16.5 ~ ~20.5 {semente:20261219L,NoAI:1b,Rotation:[180f,0f]}
+sincronizar 100
+esperar 200
+foto aa1b_custo_ultra_20_perto
+medir_fps 20 aa1b_custo_ultra_20
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~2 ~-9.5 0 10
+sincronizar 100
+esperar 200
+foto aa1b_custo_ultra_20_meia
+medir_fps 20 aa1b_custo_ultra_20_meia
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~4 ~-28.5 0 8
+sincronizar 100
+esperar 200
+foto aa1b_custo_ultra_20_longe
+medir_fps 20 aa1b_custo_ultra_20_longe
+comando kill @e[type=devilsden_criaturas:criatura]
+comando execute at @e[type=marker,tag=v1p,limit=1] run tp @s ~8.5 ~0.6 ~1.5 0 14
+sincronizar 100
+esperar 200
+medir_fps 20 aa1b_custo_ultra_00_fim
+comando dd criatura contar 96
+comando ddc graficos
+sincronizar 100
+sair

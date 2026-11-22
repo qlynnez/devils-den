@@ -1,0 +1,77 @@
+# A AA-1b da Alpha jogável (22/11/2026): O ABRIGO POSTO na N5 forçada (o dd criatura abrigo comodo 5: o cômodo de pedregulho com a
+# marca do posto em volta do jogador de teste PARADO; a criatura do cômodo tirada, como no DEPOIS da AA-1a, e a caçada do diretor);
+# depois, ao meio-dia, a marca do posto sai e volta com o chunk (o salto de 2.000 blocos).
+# Tudo junto (o pedido da AA, 4.1, item 3): a criatura, o loot dos móveis e dos veículos no mundo, o som (o Sound Physics com o preset
+# do pack, o vento da S2) e o shader (o degrau Baixo do menu, o sugerido para a placa integrada: o Devils Den Shaders da G1-p2), no
+# código final da Alpha. O modo de medida (o golpe virtual, a graça) e o jogador de teste da E1 nos MESMOS lugares da AA-1a (o
+# alpha-aa-noites e o alpha-aa-noites-b, sem shader), para comparar; e o FPS do jogador (o VSync e o teto) de fundo pela noite inteira.
+# ⚑ SÓ COM A MÁQUINA SOZINHA (as noites e o FPS de fundo):
+#   bash .../maquina_sozinha.sh AA-1b bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris -Pdevilsden.som \
+#     alpha-aa1b-n-ermo-parado alpha-aa1b-n-ermo-foge alpha-aa1b-n-rua-foge alpha-aa1b-n-mercado-parado   (o mundo medida_alpha_aa_7)
+#   e, noutra chamada: alpha-aa1b-n1 (o mundo novo medida_alpha_aa_8) alpha-aa1b-n-ermo-bate alpha-aa1b-n5-abrigo (o medida_alpha_aa_9)
+# O mundo tem nome SEM teste_ (o rodada_em.sh não o apaga): o 1º roteiro de cada mundo o cria, os outros o reabrem. Para medir de
+# novo, apague <pasta de build>/run/saves/medida_alpha_aa_7, _8 e _9 antes. Depois: python lab/calibra_noite.py noites <pasta de build>/run/saida
+limite 25
+distancia 12
+mundo medida_alpha_aa_9 20261003
+comando ddc graficos degrau baixo
+brilho 0.5
+comando gamerule doWeatherCycle false
+comando weather clear
+comando dd criatura medida ligar
+comando ddc som registro liga
+sobrevivencia
+esperar 200
+comando ddc graficos
+comando spreadplayers 1900 0 0 1 false @s
+sincronizar 600
+comando gamemode creative
+sobrevivencia
+comando clear @s
+comando effect give @s minecraft:saturation 1 20 true
+comando dd criatura medida ligar
+comando time set 36400
+comando dd criatura noite 5
+comando dd criatura registrar aa1b_abrigo_n5
+esperar 600
+comando dd criatura abrigo comodo 5
+esperar 20
+comando kill @e[type=devilsden_criaturas:criatura]
+comando dd criatura abrigo postos
+comando dd teste jogador parado 48 aa1b_abrigo_n5
+medir_fps 520 aa1b_abrigo_n5_fps jogador fundo
+esperar 1200
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+comando ddc som
+esperar 2400
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+esperar 3000
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura abrigo postos
+esperar 3900
+comando dd criatura diretor
+comando dd criatura contar 128
+comando dd criatura medida estado
+comando dd teste jogador desligar
+comando dd criatura registrar parar
+comando time set 54000
+esperar 200
+comando dd criatura contar 256
+comando dd criatura abrigo postos
+comando gamemode creative
+distancia 2
+comando tp @s ~2000 ~150 ~
+esperar 900
+comando dd criatura abrigo postos
+comando tp @s ~-2000 ~-150 ~
+esperar 300
+comando dd criatura abrigo postos
+distancia 12
+comando dd criatura medida desligar
+sincronizar 600
+sair
