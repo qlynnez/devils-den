@@ -35,7 +35,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * é o cômodo do teste da brecha (a parede de 4 de altura, sem beiral: ela pode passar por cima e planejar no telhado). O
  * {@link #aEscaladoraPresaSobOBeiralRoi} é o abrigo fechado com BEIRAL (o telhado 1 bloco além das paredes, como em muita casa de jogador): ela
  * sobe e fica presa debaixo dele, fora do chão em toda olhada. Os dois exigem que ela comece a roer (a 1ª rachadura); o do beiral, também
- * sem a saída de emergência antes (presa na parede de um abrigo fechado, ela tem de roer a parede, não sumir e voltar). A falha mostra cada
+ * sem a saída de emergência antes (presa na parede de um abrigo fechado, ela tem de roer a parede, não sumir e voltar); o da parede sem
+ * beiral, desde 21/11/2026 22:2x, também o PLANO em até 3 s ({@link #PLANO_ATE}: ela planeja no 1º momento em que pisa). A falha mostra cada
  * olhada do {@code canUse} (o {@code estado.motivo} do diagnóstico, com onde ela estava).
  * <p>
  * O CONSERTO (aprovado pelo integrador, 21/11/2026 ~19:4x; o mesmo ramo, depois do {@code 05196a90}, com estes testes sem mudança): a
@@ -53,10 +54,17 @@ public class GameTestsV4Corrida implements FabricGameTest {
 	static final long ESCALADORA = 0x4A02L;
 	/** O tempo de cada teste (15 s): no trem, a escaladora do teste da brecha planeja em ~1 s. */
 	static final int TEMPO = 300;
+	/**
+	 * O plano da escaladora na parede SEM beiral em até 3 s (o pedido do integrador, 21/11/2026 22:2x): ela sobe livre ("no ar") e planeja no
+	 * 1º momento em que pisa, no telhado ou na base. Com a olhada "no ar" gastando a vaga de 20 tiques, as olhadas a pegavam fora do chão a cada
+	 * volta (sobe, chega ao alto, cai, sobe de novo), e o plano vinha por volta do tique 120 (as duas rodadas no cliente de 21/11/2026 22:08 e
+	 * 22:13).
+	 */
+	static final int PLANO_ATE = 60;
 
 	/**
 	 * As OLHADAS do {@code RoerOAbrigo.canUse}: cada {@code estado.motivo} novo (o objeto, não o texto: cada saída escreve um) é uma olhada;
-	 * o motivo vazio é o plano. Guarda a 1ª e as 12 primeiras, com o tique e onde ela estava (no chão, na parede, no ar).
+	 * o motivo vazio é o plano. Guarda a 1ª, as 12 primeiras e o 1º plano, com o tique e onde ela estava (no chão, na parede, no ar).
 	 */
 	static final class Olhadas {
 		private final GameTestHelper a;
@@ -73,6 +81,8 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		@Nullable
 		String primeira;
 		boolean planejou;
+		/** O tique do 1º plano (-1: nenhum ainda). */
+		long tPlano = -1;
 
 		Olhadas(GameTestHelper a, CriaturaDoVirus c, EstadoDoAbrigo e) {
 			this.a = a;
@@ -90,29 +100,35 @@ public class GameTestsV4Corrida implements FabricGameTest {
 			}
 			this.ultimo = m;
 			this.quantas++;
+			long t = this.a.getLevel().getGameTime() - this.t0;
 			boolean parede = !this.c.onGround() && this.c.onClimbable();
 			if (parede) {
 				this.naParede++;
 			}
+			boolean primeiroPlano = false;
 			if (m.isEmpty()) {
+				primeiroPlano = !this.planejou;
 				this.planejou = true;
+				if (this.tPlano < 0) {
+					this.tPlano = t;
+				}
 			} else if (parede && m.contains("no ar")) {
 				this.noArNaParede++;
 			}
 			if (this.primeira == null) {
 				this.primeira = m;
 			}
-			if (this.linhas.size() < 12) {
-				this.linhas.add(String.format(Locale.ROOT, "t%d %s (%s, y %.2f)", this.a.getLevel().getGameTime() - this.t0,
-						m.isEmpty() ? "o PLANO" : m, this.c.onGround() ? "no chão" : parede ? "na parede" : "no ar",
-						this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY()));
+			if (this.linhas.size() < 12 || primeiroPlano) {
+				this.linhas.add(String.format(Locale.ROOT, "t%d %s (%s, y %.2f)", t, m.isEmpty() ? "o PLANO" : m,
+						this.c.onGround() ? "no chão" : parede ? "na parede" : "no ar", this.c.getY() - this.a.absolutePos(BlockPos.ZERO).getY()));
 			}
 		}
 
 		@Override
 		public String toString() {
-			return String.format(Locale.ROOT, "%d olhadas (%d na parede, %d delas pelo \"no ar\"): %s%s", this.quantas, this.naParede,
-					this.noArNaParede, String.join("; ", this.linhas), this.quantas > this.linhas.size() ? "; ..." : "");
+			return String.format(Locale.ROOT, "%d olhadas (%d na parede, %d delas pelo \"no ar\"; o 1º plano no tique %d): %s%s", this.quantas,
+					this.naParede, this.noArNaParede, this.tPlano, String.join("; ", this.linhas),
+					this.quantas > this.linhas.size() ? String.format(Locale.ROOT, " (+%d fora da lista)", this.quantas - this.linhas.size()) : "");
 		}
 	}
 
@@ -154,8 +170,10 @@ public class GameTestsV4Corrida implements FabricGameTest {
 
 	/**
 	 * A ESCALADORA NA PAREDE, SEM O PONTO, NO CÔMODO DO TESTE DA BRECHA: o cômodo de pedregulho posto (o mesmo do
-	 * {@code aBrechaNoComodoDePedregulho}), na N2, o jogador no meio; ela encostada na parede sul, no ar. A 1ª olhada do {@code canUse} é sem o
-	 * ponto e com ela na parede; ela tem de começar a roer (a 1ª rachadura, onde for: a parede ou o telhado) nos 15 s.
+	 * {@code aBrechaNoComodoDePedregulho}, a parede SEM beiral), na N2, o jogador no meio; ela encostada na parede sul, no ar. A 1ª olhada do
+	 * {@code canUse} é sem o ponto e com ela na parede. Ela sobe livre e tem de PLANEJAR em até 3 s ({@link #PLANO_ATE}: no 1º momento em que
+	 * pisa, no telhado ou na base; o pedido do integrador, 21/11/2026 22:2x) e começar a roer (a 1ª rachadura, onde for: a parede ou o telhado)
+	 * nos 15 s.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v4c_parede", timeoutTicks = TEMPO)
 	public void aEscaladoraNaParedeSemOPontoRoi(GameTestHelper a) {
@@ -171,14 +189,28 @@ public class GameTestsV4Corrida implements FabricGameTest {
 		GameTestsV4Abrigo.cacar(c, j);
 		EstadoDoAbrigo e = MetasDoAbrigo.estado(c);
 		Olhadas o = new Olhadas(a, c, e);
-		a.onEachTick(o::ver);
+		boolean[] acabou = new boolean[1];
+		a.onEachTick(() -> {
+			if (acabou[0]) {
+				return;
+			}
+			o.ver();
+			if (!o.planejou && a.getLevel().getGameTime() - o.t0 > PLANO_ATE) {
+				// sem plano em 3 s: falha já, com as olhadas (e tira o que o teste pôs)
+				acabou[0] = true;
+				String m = "a escaladora na parede sem beiral não planejou em 3 s (ela tem de planejar no 1º momento em que pisa, no telhado ou na base); " + o;
+				GameTestsV4Abrigo.tirar(a, c, j);
+				a.fail(m);
+			}
+		});
 		a.succeedWhen(() -> {
 			a.assertTrue(!e.rachadasOnde.isEmpty(), "a escaladora na parede não começou a roer (nenhuma rachadura); " + o);
 			a.assertTrue(o.primeira != null && o.primeira.startsWith("sem ponto"),
 					"o cenário não aconteceu: a 1ª olhada não foi sem o ponto (" + o.primeira + "); " + o);
+			a.assertTrue(o.tPlano >= 0 && o.tPlano <= PLANO_ATE, "o 1º plano depois de 3 s: no tique " + o.tPlano + "; " + o);
 			BlockPos onde = e.rachadasOnde.get(0);
-			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a escaladora na parede, sem o ponto, no cômodo: a 1ª rachadura no tique %d, em %s; %s",
-					e.primeiraRachadura - o.t0, onde.toShortString(), o));
+			GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a escaladora na parede, sem o ponto, no cômodo: o plano no tique %d, a 1ª rachadura no tique %d, em %s; %s",
+					o.tPlano, e.primeiraRachadura - o.t0, onde.toShortString(), o));
 			GameTestsV4Abrigo.tirar(a, c, j);
 		});
 	}
