@@ -1,9 +1,9 @@
 ---
 title: O pendurado só existe preso de verdade: encostado no que o segura, por peças de 1 px ou mais
-atualizado: 05/11/2026
+atualizado: 22/11/2026
 forca: FORTE
 tema: jogo
-responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar por um fio fino" · "tem um vão entre a peça e o teto"
+responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar por um fio fino" · "tem um vão entre a peça e o teto" · "a tampa aberta boia atrás do carro"
 ---
 
 ## A regra
@@ -19,10 +19,16 @@ responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar p
   fios finos. Agora o painel e a placa encostam no teto por um perfil da largura toda, a placa pendurada fica presa por uma ponta e o
   monitor torto pende de um cabo de 1 px com a braçadeira. O `PenduradosPresosTest` lê cada modelo em voxels de 1/4 de px: 16 dos 38
   modelos estavam soltos antes, 0 agora; os 2.289 pendurados da amostra da 2S e da 2A têm o apoio firme e o modelo encostado nele.
+- **22/11/2026, a B5 dos ajustes da Alpha** (o dono: "o porta-malas do carro fica literalmente levitando"): a tampa do hatch se ligava à
+  dobradiça só pelo vidro, um plano de espessura 0; sem o vidro, aberta, a chapa boiava a 9 px. Agora a moldura de 2 x 1 px a prende. A
+  peça que GIRA tem o apoio no EIXO dela: o `TampaPresaNaDobradicaTest` mede, por tipo, vidro e forma amassada, a parte sólida visível
+  encostada no eixo e numa ilha só. A medida de antes, só na forma normal, não via o amassado que tira a peça do eixo (o teto pesado do
+  hatch; a traseira leve da picape dupla, 1 px).
 
 ## Como usar
 - Desenhe a partir do apoio: primeiro a peça que segura, encostada na face do teto ou da parede; depois a peça pendurada.
 - Rode o `PenduradosPresosTest` em todo pendurado novo, e confira no mundo o apoio (o teto firme acima, a parede atrás).
+- A peça que gira (a tampa, a porta): meça no eixo da dobradiça, em todas as formas amassadas que deixam abrir, e não só na normal.
 
 ## Os limites
 - O que não aparece no mundo perto das rodadas (o painel suspenso, a até 32.000 blocos) só se prova na vitrine, com o bloco no papel
@@ -30,5 +36,5 @@ responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar p
 - A peça na parede tem a sua lição: [[a-parede-do-piso-nao-e-a-de-cima]].
 
 ## De onde veio
-`lab/decoracao3_2a.py` · o `PenduradosPresosTest` · [[../arquitetura/14-a-decoracao]] · [[../arquitetura/12-os-aeroportos]] · as
+`lab/decoracao3_2a.py` · o `PenduradosPresosTest` · o `TampaPresaNaDobradicaTest` e [[../arquitetura/09-os-carros]] · [[../arquitetura/14-a-decoracao]] · [[../arquitetura/12-os-aeroportos]] · as
 respostas do dono: [[respostas-dos-75]]
