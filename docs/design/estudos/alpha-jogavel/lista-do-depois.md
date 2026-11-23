@@ -1,7 +1,7 @@
 # A lista do depois da Alpha: o que ficou conhecido, de gravidade baixa, sem segurar o main final
 
 atualizado: 22/11/2026
-cobre: os defeitos de gravidade baixa e os números de meta que as revisões independentes e a autoauditoria acharam e que ficaram para depois da Alpha (o main final `2287cc2b`, o 29º expresso, 22/11/2026), com a origem de cada um
+cobre: os defeitos de gravidade baixa e os números de meta que as revisões independentes e a autoauditoria acharam e que ficaram para depois da Alpha (o main final `2287cc2b`, o 29º expresso, 22/11/2026; desde a junção 30, os dos ajustes de 22/11/2026), com a origem de cada um
 
 > O critério do integrador (22/11/2026): só um defeito de jogo ALTO ou MÉDIO segura o main final; o resto vem para cá. **Nada aqui
 > impede a Alpha.** As metas citadas são PROPOSTAS do plano e das listas, não números do dono; as perguntas ao dono estão no
@@ -42,6 +42,17 @@ cobre: os defeitos de gravidade baixa e os números de meta que as revisões ind
 ## O loot (dado ao dono)
 
 - Dos 6 móveis que guardam mais perto do centro da metrópole, só 1 tinha itens. É ~29% dos guardados com a tabela, a conta da L1.
+
+## Os carros (os ajustes de 22/11/2026)
+
+- **A tampa da picape dupla com a traseira leve fica 1 px solta da dobradiça** (achada pelo `TampaPresaNaDobradicaTest` da B5 dos
+  ajustes de 22/11/2026, a [[ajustes-22-11/lista-b5]]; confirmada pela revisão independente da junção 30, `wf_41b8eade-1a4`): nas formas
+  1 e 5 da traseira (as leves), a tampa de pé desliza 1 px para a frente com a ponta batida (`lab/amassados.py`, `ponta`), e o pivô dela
+  fica na face de fora (z 39). Aberta, pela geração ou pelo jogador, ela fica a 1 px (1/16 de bloco) da dobradiça: o defeito da B5 em
+  escala pequena. Já existia antes da B5 e fica fora da família do hatch. O conserto proposto: não deslizar a tampa da picape dupla nas
+  formas leves, ou mover o pivô junto; gerar a picape dupla de novo e tirar a linha `SOLTA_CONHECIDA` do
+  `mods/carros/src/test/java/com/devilsden/carros/TampaPresaNaDobradicaTest.java:61` (e o `SOLTA_CONHECIDA_PX` da :62). O teste pede isso
+  sozinho: ele falha quando a tampa conhecida passa a encostar.
 
 ## Os textos
 

@@ -40,7 +40,8 @@ cobre: a 1ª tarefa da frente B5 dos ajustes de 22/11/2026 (o pedido em `pedidos
 - **O sem teto** sai do modelo igual byte a byte (a moldura sai com o vidro); só a abertura 0 muda.
 - **Fora da família:** a picape dupla com a traseira leve (as formas 1 e 5) fica com a tampa 1 px solta (a tampa de pé desliza com a ponta
   batida, `lab/amassados.py`, `ponta`, e o pivô dela fica na face de fora, z 39). O escopo media só a forma normal. O teste a guarda como a
-  TAMPA SOLTA CONHECIDA (no máximo 1 px; pede para tirar a linha quando consertarem); o conserto vai ao integrador. A picape (0,02 px, o
+  TAMPA SOLTA CONHECIDA (no máximo 1 px; pede para tirar a linha quando consertarem); o conserto vai ao integrador, e a linha
+  está na [[../lista-do-depois]] (a revisão da junção 30). A picape (0,02 px, o
   deslize de 0,02 da ponta batida) e a porta do contêiner (só planos, presa pela beira) passam.
 
 ## As provas (22/11/2026)

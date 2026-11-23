@@ -163,7 +163,7 @@ render e a pós).
 | "os testes passaram, mas não aparece nenhum" / "a medida deu 0" / "é só raro" | [[um-zero-na-medida-e-defeito]] |
 | "a troca deu zero" / "o veículo novo entra no lugar do de hoje" / "por que a troca nunca acontece?" | [[a-troca-no-lugar-confere-so-o-que-e-novo]] |
 | "a traseira ficou invisível" / "vejo através do carro" / "os furos estão boiando" / "vou pôr o furo na porta" | [[o-decalque-no-ar]] |
-| "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" | [[o-pendurado-preso-de-verdade]] |
+| "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" / "a tampa aberta boia atrás do carro" | [[o-pendurado-preso-de-verdade]] |
 | "o bloco virou um cubo roxo e preto" / "a variante sumiu no jogo" / "Invalid rotation found" / "posso girar 12 graus?" | [[o-giro-do-modelo-so-tem-cinco-angulos]] |
 | "a defensa não se conecta na diagonal" / "na estrada torta saiu a escada" / "vou girar a peça de 22,5 em 22,5 para seguir a rodovia" / "nas subidas sobra o degrau" | [[a-linha-em-qualquer-angulo-tem-dono-por-faixa]] |
 | "a quina afundou no chão" / "o tombado atravessa o vizinho" / "o colchão em pé entra na parede" / "como desenhar o dominó?" | [[o-tombado-gira-na-beira-do-lado-da-queda]] |
