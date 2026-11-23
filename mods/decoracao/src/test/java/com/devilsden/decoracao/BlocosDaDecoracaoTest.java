@@ -207,9 +207,9 @@ class BlocosDaDecoracaoTest {
 		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.EMENDAM), conjunto(lab, "EMENDAM = {", "}"), "o EMENDAM do lab");
 		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.FORA_DA_REGRA), conjunto(lab, "FORA_DA_REGRA = {", "}"),
 				"o FORA_DA_REGRA do lab");
-		java.util.Set<String> java = new java.util.TreeSet<>();
+		java.util.Set<String> doJava = new java.util.TreeSet<>();
 		for (CaixasDaMobilia.Composto c : CaixasDaMobilia.COMPOSTOS) {
-			java.add(c.a().id() + "," + c.b().id() + "," + c.teto());
+			doJava.add(c.a().id() + "," + c.b().id() + "," + c.teto());
 		}
 		java.util.Set<String> py = new java.util.TreeSet<>();
 		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(\"([a-z_]+)\", \"([a-z_]+)\", ([0-9.]+)\\)")
@@ -217,8 +217,8 @@ class BlocosDaDecoracaoTest {
 		while (m.find()) {
 			py.add(m.group(1) + "," + m.group(2) + "," + Double.parseDouble(m.group(3)));
 		}
-		org.junit.jupiter.api.Assertions.assertEquals(java, py, "os COMPOSTOS do lab");
-		assertTrue(java.size() == 5 && CaixasDaMobilia.EMENDAM.size() > 10, "as listas da B4 vazias");
+		org.junit.jupiter.api.Assertions.assertEquals(doJava, py, "os COMPOSTOS do lab");
+		assertTrue(doJava.size() == 5 && CaixasDaMobilia.EMENDAM.size() > 10, "as listas da B4 vazias");
 	}
 
 	// ======================================================================= a tabela das caixas reais (a B4 dos ajustes da Alpha, 22/11/2026)
