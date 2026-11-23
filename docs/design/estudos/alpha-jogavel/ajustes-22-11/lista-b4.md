@@ -26,6 +26,6 @@ cobre: a lista da frente B4 dos ajustes da Alpha (o extintor dentro da cadeira d
 - A decoração contra a obra (a parede, o chão, o entulho: 56 de lado e 20 no chão no mundo do dono) e contra os emprestados das Ruínas e
   dos Carros (a luminária caída): outra família, a da conta contra o Volume e o mundo (a D1 do escopo; o pedido B4 §3.3).
 - A base, a indústria, o lixo do térreo (o `Rua4D.noTerreo`) e os guardados (o baú que vira móvel, posto pelo `Mobiliar`): as listas deles
-  não passam pelo `parteDois`, e os arquivos são de outra família. A medida: BASE_IND_B4. Na lista do depois da Alpha
+  não passam pelo `parteDois`, e os arquivos são de outra família. A medida: nas 120 bases da amostra do `InterioresDaBaseTest`, 45 brigas em 33.839 peças (0,13%); nas 720 obras da indústria do `Frente4ATest`, 68 em 94.174 (0,07%; a maior parte, 22, o armário de aço contra a porta-pallet); o lixo do térreo e os guardados não têm medida própria, mas o save novo da B4 (todos os blocos da decoração da área das fotos, com eles) deu 0 pares (o `NadaDentroDeNadaTest.aBaseEAIndustriaForaDoPasse` e o `--conta`, 22/11/2026). Na lista do depois da Alpha
   ([[../lista-do-depois]]), a decisão do dono de estender o passe a elas.
 - O mundo já gerado do dono não muda: a regra vale para chunk novo e mundo novo.

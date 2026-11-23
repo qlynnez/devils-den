@@ -56,7 +56,7 @@ cobre: os defeitos de gravidade baixa e os números de meta que as revisões ind
 
 - **O passe final da B4 não cobre a base, a indústria, o lixo do térreo nem os guardados** (a revisão da junção 30, 22/11/2026). As listas
   deles não passam pelo `Interiores.parteDois` (o `InterioresDaBase`, o `InterioresDaIndustria`, o `Rua4D.noTerreo` e o baú que vira móvel
-  no `Mobiliar`), e os arquivos são de outra família. A medida: BASE_IND_B4. Para o dono decidir: estender o passe a essas listas (a mesma
+  no `Mobiliar`), e os arquivos são de outra família. A medida: nas 120 bases da amostra do `InterioresDaBaseTest`, 45 brigas em 33.839 peças (0,13%); nas 720 obras da indústria do `Frente4ATest`, 68 em 94.174 (0,07%; a maior parte, 22, o armário de aço contra a porta-pallet); o lixo do térreo e os guardados não têm medida própria, mas o save novo da B4 (todos os blocos da decoração da área das fotos, com eles) deu 0 pares (o `NadaDentroDeNadaTest.aBaseEAIndustriaForaDoPasse` e o `--conta`, 22/11/2026). Para o dono decidir: estender o passe a essas listas (a mesma
   conta, o `CaixasDaMobilia.brigas`, no fim de cada uma). A origem: a [[ajustes-22-11/lista-b4]] e o doc [[../../../arquitetura/14-a-decoracao]].
 
 ## A fábrica (o integrador)

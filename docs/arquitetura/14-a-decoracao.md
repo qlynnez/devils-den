@@ -1406,7 +1406,7 @@ lição: [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]].
   As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.344 caixas, 490 que passam da célula; 681 KB). O estado com
   mais de um modelo, que o jogo sorteia pela posição (o "_b" espelhado dos livros caídos, das garrafas de vidro, das latas amassadas e da
   sacola rasgada), grava a UNIÃO das caixas de todos (o lado seguro; a revisão da junção 30). Na memória, a tabela guarda só o norte, em
-  dados planos, e cada caixa se vira na hora da conta: HEAP_B4 (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
+  dados planos, e cada caixa se vira na hora da conta: 2,6 MB (2.767.616 bytes, a conta dos vetores no `NadaDentroDeNadaTest.aTabelaCabeNoHeap`) (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
   `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` refaz a tabela em Java a partir dos JSON e reprova a velha: o modelo novo pede o lab.
 - **A conta** (`CaixasDaMobilia`, sem o jogo): a geometria virada pelo rumo; o bloco do mundo de cada móvel (a regra do
   `Mobiliar.porNoLugar`: o de parede no bloco de cima do piso, o pendurado e o do ar no y dele, o quadro no de cima); a PENETRAÇÃO pelo eixo
@@ -1433,17 +1433,17 @@ lição: [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]].
 - **Só a decoração contra a decoração:** a parede, o chão, o entulho (o escopo: 56 de lado e 20 no chão no mundo do dono) e os emprestados
   das Ruínas e dos Carros (a luminária caída) são outra família. A base e a indústria (as listas do `InterioresDaBase` e do
   `InterioresDaIndustria`) não passam pelo `parteDois`: o passe não as cobre, nem o lixo do térreo (o `Rua4D.noTerreo`) e os
-  guardados (o baú que vira móvel, posto pelo `Mobiliar`). A medida: BASE_IND_B4. A decisão do dono de estender o passe a elas está na
-  [[../design/estudos/alpha-jogavel/lista-do-depois]].
+  guardados (o baú que vira móvel, posto pelo `Mobiliar`). A medida: nas 120 bases da amostra do `InterioresDaBaseTest`, 45 brigas em 33.839 peças (0,13%); nas 720 obras da indústria do `Frente4ATest`, 68 em 94.174 (0,07%; a maior parte, 22, o armário de aço contra a porta-pallet); o lixo do térreo e os guardados não têm medida própria, mas o save novo da B4 (todos os blocos da decoração da área das fotos, com eles) deu 0 pares (o `NadaDentroDeNadaTest.aBaseEAIndustriaForaDoPasse` e o `--conta`, 22/11/2026). A decisão do dono de estender o passe a elas está na
+  `docs/design/estudos/alpha-jogavel/lista-do-depois.md`.
 - **A regra de antes** (`RegraDaSobreposicao`, o molde da `RegraDaAutoauditoria`): as provas das frentes de antes que afirmam as digitais e as
   frações rodam nela; a prova da B4 é o `NadaDentroDeNadaTest` (o par do print, 1,0 px nos 4 rumos; nas amostras, nenhuma briga com a
   regra e o limite: só muda a peça que brigava, o estado voltado ou fora; a regra do mundo inteira, o `InterioresTest.conferir`, que ganhou
-  a asserção "objeto dentro de objeto"). Medido em 22/11/2026: nos 20 tipos da amostra das digitais (840 prédios), 178 brigas na
-  regra de antes e 0 com a regra (133 estados voltados, 36 peças fora; a digital de 17 dos 20 tipos muda, o parque, a igreja e a feira não);
+  a asserção "objeto dentro de objeto"). Medido em 22/11/2026: nos 20 tipos da amostra das digitais (840 prédios), 177 brigas na
+  regra de antes e 0 com a regra (134 estados voltados, 34 peças fora; a digital de 17 dos 20 tipos muda, o parque, a igreja e a feira não);
   na amostra das frentes (2.440 prédios: a delegacia, o terminal, o presídio, a praça, o parque, o sobrado, a casa, o hospital, os postos, os
-  bombeiros, o esqueleto, o muro, a estação, a plataforma, o armazém), 555 e 0 (430 voltados, 95 fora). Nenhum móvel x variante some das
-  amostras, fora os declarados (o `PODEM_SUMIR`: o armário aéreo despencado, que não fica em cima do fogão nem da pia, e o medidor de bagagem
-  no estado 2, que passa 1,97 px de um lado). Com a regra ligada passam inteiros a autoauditoria (os mínimos e a complementaridade), o
+  bombeiros, o esqueleto, o muro, a estação, a plataforma, o armazém), 554 e 0 (430 voltados, 94 fora). Nenhum móvel x variante some das
+  amostras, fora os declarados (o `PODEM_SUMIR`: o armário aéreo despencado, que não fica em cima do fogão nem da pia); o que sai de cada móvel
+  fica em até 15% dele (o teto afirmado). Com a regra ligada passam inteiros a autoauditoria (os mínimos e a complementaridade), o
   aeroporto, o loot, os guardados, a 2S, o comércio e as prévias; as provas da 2A, 3D, 4A, 4S, 4D, das digitais da 2S e o InterioresTest
   rodam na regra de antes (elas afirmam o mundo de antes).
 - **No mundo:** `python lab/caixas_reais.py --conta <pasta do mundo> [x0 z0 x1 z1]` reconta os pares num save (só lê; a mesma tabela e as
