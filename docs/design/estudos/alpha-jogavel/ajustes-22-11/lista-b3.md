@@ -91,3 +91,15 @@ Três achados médios, consertados no ramo. A geometria não mudou (as juntas ig
 | 1. a mureta na ponte | a outra coluna do acostamento de um pedaço com a defensa (a lâmina passa por ela) caía na mureta: o cubo de concreto atravessado pela lâmina (de 3% das colunas a 15° a 28% a 44°) | `Defensas.semMureta` (o pedaço pelo `TracadoDaDefensa.daColuna`, pelo chão dela): sem a mureta; a mureta fica nos pedaços sem a defensa, como antes da B3 | o teste do conjunto: nenhum ponto da lâmina por dentro de um cubo |
 | 2. a ponte da ravina e da cratera | a existência pelo chão cru não via os carvers nem as crateras: a defensa sumia das pontes deles e a Estrada punha a mureta (a curva torta do print) | a opção (b) da revisão: a existência pelo chão do mundo da coluna dona (o que a Estrada lê); a ponta de cada lado pelo vizinho que está, no cliente; a colisão com as pontas continuando | o teste do conjunto (as emendas, a simetria dos fins) e a foto da curva torta refeita |
 | 3. o custo na geração | o chão cru (o `getBaseHeight`, ~2 ms) em toda coluna dona de toda rodovia, até 3 vezes onde há defensa | o chão do mundo já lido pela Estrada (o mesmo array para a defensa, a mureta e o poste de luz): nenhuma medida | o teste (as medidas do `Rodovias.custo()` iguais antes e depois das decisões) e o roteiro `ajuste-b3-custo` no main e no ramo |
+
+**As provas da seção 7** (22/11/2026, 22:54 a 23:22):
+- Na vaga leve: o `DefensaContinuaTest` 5 de 5 (o teste novo do conjunto com a Estrada, em 2.608 chunks com as colunas da Estrada: 26.404
+  donas, 3.433 colunas sem a mureta, 14.217 com ela, nenhum ponto da lâmina num cubo, 23.722 emendas a 6e-8, 234 de 410 postes tirados e
+  nenhum na lâmina, nenhuma medida do chão cru); o `Frente3RTest` 6 de 6; o `ObrasDaQuedaTest` 14 de 14 (a busca da chamada nova no
+  `Estrada.place`: a ordem a de antes); o `CacheDeFormasTest` 5 de 5.
+- O teste novo achou mais duas coisas, consertadas: a quina da seção na junta entrava até 0,23 bloco na coluna seguinte (na ponta, no cubo
+  da mureta): a seção agora é cortada pela linha da faixa; e a lâmina no chão "continuava" com a vizinha um bloco acima, na subida: ela
+  agora nunca continua (cada pedaço caído tampado).
+- O custo no jogo (o `ajuste-b3-custo`): o main 26.566 medidas do chão cru em 55,9 s, o ramo 24.745 em 53,4 s.
+- As fotos refeitas com o código final (o `ajuste-b3-defensa` e o `ajuste-b3-subida`, 23:13 a 23:21): a curva torta de volta com a
+  defensa na ponte da ravina; o FPS na ponte 483 no Baixo e 49,1 no Ultra. As pranchas `b3-defensa-1.jpg` e `b3-defensa-2.jpg` refeitas.

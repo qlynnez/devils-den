@@ -935,7 +935,10 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos. O conjunto com a Estrada (depois da revisão da junção 30: as
   colunas da Estrada em 2.608 chunks, a ponte em toda a rodovia): 26.404 donas, 3.433 colunas do acostamento sem a mureta e 14.217 com
   ela; nenhum ponto da lâmina dentro de um cubo da mureta; 23.722 emendas com o pior canto a 6e-8 bloco; a maior inclinação 0,334 (a do
-  greide); 234 dos 410 postes de luz tirados e nenhum onde a lâmina passa; nenhuma medida do chão cru. O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
+  greide); 234 dos 410 postes de luz tirados e nenhum onde a lâmina passa; nenhuma medida do chão cru. No jogo (o roteiro
+  `ajuste-b3-custo`, o mesmo caminho num mundo novo da semente do dono): o main fez 26.566 medidas do chão cru em 55,9 s; o ramo, depois
+  da revisão, 24.745 em 53,4 s (a diferença é a dos chunks que cada rodada gera; a defensa não soma nenhuma). O FPS na ponte com o código
+  final: 483 no Baixo (1,86 ms) e 49,1 no Ultra (19,8 ms), dentro das rodadas de antes. O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
   placa integrada), duas rodadas de cada lado: no Baixo (247 chunks), ANTES 442 e 503 FPS (a mediana 2,06 e 1,81 ms), DEPOIS 428 e 472
   (2,14 e 1,95 ms); no Ultra (935 chunks, o shader), ANTES 39,5 e 42,9 (24,3 e 22,7 ms), DEPOIS 50,2 e 45,8 (19,1 e 21,3 ms). A diferença
   fica dentro da variação entre rodadas do mesmo lado (13% no Baixo): o desenho da lâmina não pesa de um jeito que a medida veja. As
