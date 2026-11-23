@@ -31,6 +31,20 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * não são setor nem têm a cena da 2S, todo móvel de antes continua no lugar (o que é novo é da 2S); nas bases, só o alojamento e o paiol.
  */
 class DigitaisDa2STest {
+	/**
+	 * A regra de antes da B4 dos ajustes da Alpha (22/11/2026: o passe final, nada dentro de nada): as provas desta classe afirmam o mundo de
+	 * antes dela (as digitais, os limites, os mínimos); a prova da B4 é o NadaDentroDeNadaTest.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(false);
+	}
+
 
 	/**
 	 * As provas desta classe são as da frente dela, na regra de antes da 4A (06/11/2026: a 4A muda o terminal, as bases e a indústria; a prova

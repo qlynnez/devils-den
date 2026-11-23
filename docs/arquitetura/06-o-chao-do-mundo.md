@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 21/11/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
+atualizado: 22/11/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -60,7 +60,89 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
 - O relevo do jogo é achatado em volta das planícies: novo = CENTRO + ACHATAMENTO × (offset −
   CENTRO), com CENTRO -0.45, ACHATAMENTO 0.40 e PICOS 0.30.
 - Medido: 94% das colunas entre Y 48 e 79. Os antigos fundos de oceano viram bacias rasas, que
-  são o Leito Seco.
+  são o Leito Seco. Conferido em 22/11/2026 com o piso do factor (abaixo), pelo terreno simulado na mesma área do M1 (1.024 × 1.024,
+  a semente 20261003, sem as cavernas): de 94,9% para 95,1%.
+- **O piso do factor** (desde 22/11/2026, a frente B1 dos ajustes da Alpha; o dono: "mostra alguns blocos do solo flutuando e isso
+  precisa ser ajustado" e, depois do escopo, "Pode alisar"; a lição [[../aprendizados/o-factor-baixo-solta-o-chao]]):
+  - **O porquê.** O `factor` do jogo diz quanto a densidade do terreno cai por bloco acima do chão. Nas zonas "estilhaçadas" do jogo
+    (o windswept savanna) ele vale 0,625: a densidade cai só 0,0049 por bloco, e o ruído 3D (o `base_3d_noise`, até ~1) vence a mais
+    de 100 blocos de altura. Saíam ilhas de lama seca soltas no céu. O print do dono (17:30:43) é a lente de 47 blocos a 120 a 140
+    blocos acima do chão, em (−2857..−2855, 182..186, 568..576), com o L de 4 blocos logo abaixo.
+  - **Como.** O `density_function/ermo/factor.json` é `max(FATOR_MINIMO, minecraft:overworld/factor)`, com `FATOR_MINIMO` 3,5
+    (`lab/gera_terra.py`). O `sloped_cheese` e a superfície preliminar do roteador (o `initial_density_without_jaggedness`) leem
+    ele.
+  - **As travas.** Antes de gravar, o gerador confere os JSON de mundo do mod (o `conferir_relevo`). Cada função do relevo do jogo
+    só pode aparecer no lugar dela: o factor só no `ermo/factor.json`, o offset e a jaggedness só nas nossas cópias, e o depth e o
+    sloped_cheese do jogo em lugar nenhum, porque citar um deles traz de volta o factor sem o piso e o relevo sem o achatamento. O
+    terreno (o `final_density`, pelo `ermo/sloped_cheese`) e a superfície preliminar têm de ler o nosso factor. Se não, o gerador para
+    sem gravar nada. O `RelevoDoErmoTest` (mods/terra/src/test) confere o mesmo no build, com o piso de 3,5, e prova que pega as 4
+    voltas (o roteador com o sloped_cheese do jogo, a superfície preliminar e o sloped_cheese do mod com o factor do jogo, uma função
+    nova com o depth do jogo). Desde a revisão da junção 30: antes, a trava só procurava o texto do factor.
+  - **O que muda no mundo.** Só os chunks novos, em 8,0% do mapa (as zonas de factor < 3,5); as de 0,625, as que soltavam o chão
+    alto, são ~0,35% dele.
+    - **O relevo.** Os pináculos, os arcos e os beirais viram morros. O offset (a altura média do relevo) não muda, mas a altura real
+      cai onde havia os pináculos. Na área medida, nas zonas de factor < 0,8, o topo médio foi de Y 74,1 para 68,8 e o p95 de 121 para
+      78; nas de factor ≥ 3,5, ficou igual (os saves da prova, abaixo).
+    - **A pedra no fundo das covas.** O roteador também lê o piso, e a superfície preliminar dele (o `initial_density_without_jaggedness`)
+      sobe nas zonas de factor baixo. O fundo das covas e das bacias mais fundas fica abaixo dela e perde a regra de superfície (o
+      `above_preliminary_surface`): mostra pedra crua no lugar da areia queimada ou da lama seca, como no resto do mapa. Na área
+      medida, a pedra no topo foi de 16.195 para 17.165 colunas (+6%), e 92% das colunas novas estão em factor < 3,5 (o resto vaza
+      pela interpolação nos cantos do chunk). O formato do chão não depende disso: os flutuantes saem só pelo `sloped_cheese`.
+      ⚑ **Decisão do dono** (o integrador a leva a ele, 22/11/2026): se ele não quiser a pedra, o roteador volta ao factor do jogo e
+      o piso fica só no `sloped_cheese`.
+    - **O vulcão.** O lugar dele sai só da semente, sem olhar o factor. Na semente do dono, 4 dos 64 vulcões de 32 × 32 km (~6%) têm o
+      platô em factor < 3,5. Neles o piso alisa também o topo, e o pico desce até ~20 blocos (simulado: em (5288, 9345), de Y 202 para
+      182). Os outros, como os 2 medidos (o do M1h e o mais perto da área da B1, em (−1885, 2391)), ficam com o topo igual. Só ~10%
+      da encosta, onde o factor é < 3,5, fica mais lisa.
+  - **A medida que escolheu o 3,5.** O `sloped_cheese` do mod simulado em blocos (as células 4 × 8 × 4, sem as cavernas e sem o
+    vulcão), com o ruído do 1.20.1 refeito em Python (o escopo da B1; os scripts e os resultados guardados em
+    `C:\Users\pedro\.devilsden-build\arquivo-alpha\b1-medida-do-piso\`). Foram 2 sorteios de 240 áreas de 160 × 160 da semente do
+    dono, por faixa do factor, pesadas pela fração de cada faixa no mapa. Contam os pedaços sem ligação com o chão pelas 6 faces, por
+    100 km², nas faixas onde o piso age (o factor < 3,95):
+
+| piso | o mapa mudado | os pedaços com vão ≥ 20 (sorteio 1 / 2) | os rente ao chão, vão < 20 (1 / 2) | o topo mais alto (1 / 2) |
+|---|---|---|---|---|
+| o do jogo | 0 | 44 / 48 (7.015 / 8.828 blocos) | 101 / 128 | Y 193 / 192 |
+| 2,0 | 2,7% | 8 / 3 | 78 / 92 | Y 113 / 110 |
+| 2,67 | 3,1% | 0 / 0 | 47 / 71 | Y 113 / 98 |
+| 3,0 | 5,8% | 0,5 / 0 (1 bloco) | 59 / 64 | Y 112 / 98 |
+| 3,25 | 7,0% | 0 / 0 | 52 / 45 | Y 120 / 97 |
+| **3,5** | **8,0%** | **0 / 0** | **37 / 30** | **Y 98 / 97** |
+| 3,6 | 8,4% | 0 / 0 | 28 / 25 | Y 97 / 97 |
+| 3,75 | 9,1% | 0 / 0 | 39 / 24 | Y 97 / 104 |
+| 3,95 | 10,0% | 0 / 0 | 40 / 32 | Y 96 / 98 |
+| 4,69 | 46,9% | 0 / 0 | 19 / 3 | Y 82 / 82 |
+
+  - De 2,67 a 3,95, só o 3,0 deixou pedaço com vão ≥ 20 (0,5 por 100 km², num dos 2 sorteios); o 3,5 zera nos dois. Nem essa curva
+    nem a dos rente ao chão é monótona (o 3,95 deixa mais rente ao chão que o 3,6), porque um piso mais alto corta o pescoço de um
+    pináculo e solta a cabeça. O 3,5 fica entre os que deixam menos e muda os ~8% que
+    o dono aceitou. O 3,6 deixaria um pouco menos, em troca de 0,4% a mais do mapa: a escolha do 3,5 é **proposta do agente**. Acima
+    de 3,95, o piso muda 47% do mapa (o 3,95 é o factor de um terço dele).
+  - **Medido no jogo** (22/11/2026). O roteiro `ajuste-b1-flutuantes`, num mundo novo com a semente do dono: o `/dd mapa` de 768 ×
+    768 em volta de (−3040, 850), com 23% da área em factor < 3,5. A varredura é `python lab/varre_flutuantes.py <save> --caixa
+    -3424 464 -2657 1231`, no ANTES (o código do main) e no DEPOIS (com o piso):
+
+| a área medida | os pedaços de terreno com vão ≥ 20 | na trava (ALTO ou ILHA) | o topo | as colunas entre Y 48 e 79 |
+|---|---|---|---|---|
+| ANTES | 17 (1.245 blocos) | 14 (1.473 blocos): 11 ALTOS e 8 ILHAS (5 são as duas): a ilha de 1.111 em (−2736..−2719, 87..106, 892..902), a lente do print, o L, a ilha de 158... | Y 186 | 93,8% |
+| DEPOIS | 6 (14 blocos) | **0** (o `--zero` sai com 0) | Y 92 | 97,2% |
+
+  - **A trava** (o `--zero`) conta os pedaços de terreno de duas espécies. O ALTO tem vão ≥ 20 e o fundo 8 ou mais acima do chão em
+    volta: é a ilha no céu. A ILHA tem 10 blocos ou mais, vão ≥ 8 e o fundo 4 ou mais acima do chão em volta: é a ilha baixa ou a
+    cabeça de pináculo solta, como a de 158 blocos em (−3364..−3356, 77..88, 1123..1129), com vão 17. A ILHA entrou na revisão da
+    junção 30: a trava só dos ALTOS deixava passar a de 158 (na caixa só dela, `--caixa -3370 1118 -3350 1135`, saía 0; agora sai 1).
+    No save do dono inteiro, a ILHA pega as 11 ilhas do ruído das zonas do piso e só 4 pedaços das outras zonas; sem o "acima ≥ 4",
+    pegaria 18 destes (as tampas das ravinas, a pedra dentro das cavernas). ⚠ A trava vale na área do roteiro: no save do dono
+    inteiro, ela acha também 38 pedaços das zonas onde o piso não age (36 ALTOS pequenos, como os degraus de cascalho dos espinhos de
+    rocha), que são das outras fontes (a lista do depois da B1).
+  - Os 6 pedaços com vão ≥ 20 que ficam (14 blocos) são os mesmos do ANTES que estão fora da trava: ficam no nível do chão em volta ou
+    abaixo dele, em factor 5 ou mais. Não são do relevo: são de outras fontes (a lista do depois da B1). Todos os pedaços soltos de
+    terreno da área foram de 316 (2.154 blocos) para 285 (596 blocos). O mundo novo do ANTES repete o save do dono: os mesmos 17
+    pedaços com vão ≥ 20, nos mesmos lugares. O espigão da ruína da B2, em (−3043, 906), vira morro: o topo das colunas em volta
+    passou de Y 100–133 para Y 62–83, e a ruína dali muda junto.
+
+![O print do dono ANTES e DEPOIS do piso do factor](../design/estudos/alpha-jogavel/ajustes-22-11/b1-print-antes-depois.jpg)
+![As ilhas ANTES e DEPOIS do piso do factor](../design/estudos/alpha-jogavel/ajustes-22-11/b1-ilhas-antes-depois.jpg)
 
 ### Os biomas
 
@@ -138,7 +220,9 @@ O bioma vulcânico é o mais raro (5%), e cada um tem um vulcão de ~100 blocos 
     sal de uma semente, a caixa do roteiro m4a2-fg, usam a mesma conta: [[12-os-aeroportos]]).
 - **O relevo (DensidadeVulcao "altura"):** o cone soma ao offset do terreno. São 100 blocos num
   platô de raio 20, descendo côncavo até o chão em raio 300. Como entra no terreno, cavernas e
-  regras de superfície valem nele. Medido: topo em Y 172, com o chão em volta na média Y 77.
+  regras de superfície valem nele. Medido: topo em Y 172, com o chão em volta na média Y 77. O piso do factor (22/11/2026) não
+  muda o topo dos vulcões com o platô em factor ≥ 3,5 (~94% deles, o do M1h entre eles); nos ~6% com o platô em factor < 3,5,
+  alisa também o topo, e o pico desce até ~20 blocos ("O relevo").
 - **O bioma (DensidadeVulcao "regiao"):** dentro da região, o roteador põe temperatura 1,5, e só o
   vulcânico aceita temperatura acima de 1,2 ([[../aprendizados/bioma-por-geometria-pela-temperatura]]).
 - **As features do bioma:**
@@ -259,11 +343,21 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   deixou de ser cortada abaixo de 1,2 (`VULCANICO` em lab/gera_terra.py).
 - **Nuvens cortando o vulcão:** as nuvens do jogo ficam na altura Y 192, perto do topo (Y ~170). A
   atmosfera é do M2.
+- **Chão solto no céu de novo** (a lama seca, a pedra, a areia queimada no ar, acima do chão em volta): o relevo do jogo voltou a algum
+  JSON do relevo (o factor, o depth ou o sloped_cheese do jogo: o `lab/gera_terra.py` para sem gravar e o `RelevoDoErmoTest` da
+  Terra reprova no build), ou o `FATOR_MINIMO` desceu abaixo de 2,67 (a medida, em "O relevo"). Num mundo novo, na área do roteiro
+  `ajuste-b1-flutuantes`: `python lab/varre_flutuantes.py <save> --caixa -3424 464 -2657 1231 --zero` (a trava: os ALTOS e as
+  ILHAS de terreno). O save antigo guarda o chão solto já gerado: a foto e a varredura só valem em mundo novo.
+- **Pedaço solto rente ao chão** (a tampa fina de lama seca sobre a ravina, o degrau do espinho de rocha, o escombro da cratera): não
+  é o relevo. Fica na lista do depois da B1 (os ajustes de 22/11/2026).
 
 ## O que conferir antes de mexer
 
 - **Mudar ou apagar um id** de bioma, bloco ou fluido quebra os mundos existentes ([[ids-em-portugues]]).
 - **Raridades e tamanhos** ficam todos em `lab/gera_terra.py`, com o porquê de cada número.
+- **O relevo** (CENTRO, ACHATAMENTO, PICOS, FATOR_MINIMO ou uma função de densidade nova) solta ou prende o chão: o piso do factor se
+  confere medindo, porque a curva não é monótona ([[../aprendizados/o-factor-baixo-solta-o-chao]]). Depois, um mundo novo com a
+  semente do dono (o roteiro `ajuste-b1-flutuantes`) e a trava da varredura (os ALTOS e as ILHAS, o `--zero`).
 - **Bioma novo:** precisa de entrada em `fonte_de_biomas()`, `calibrar()`, `analisa_biomas.py`, na
   regra de superfície e nas cores do mapa (Cores.java).
 - **O tamanho e a raridade do vulcão** ficam em Vulcoes.java (CELULA, RAIO_REGIAO, ALTURA,

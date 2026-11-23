@@ -231,7 +231,7 @@
                           "argument1": "devilsden_terra:ermo/depth",
                           "argument2": {
                             "type": "minecraft:cache_2d",
-                            "argument": "minecraft:overworld/factor"
+                            "argument": "devilsden_terra:ermo/factor"
                           }
                         }
                       }

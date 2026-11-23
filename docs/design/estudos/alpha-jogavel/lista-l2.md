@@ -1,6 +1,6 @@
 # A lista da L2: os veículos guardam (a tabela por categoria e por tipo)
 
-atualizado: 21/11/2026
+atualizado: 22/11/2026
 cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner; o pacote 2, o resto: a seção 3): a regra do lado do clique e do corte, os compartimentos de cada tipo (por trás e pela frente e pelo lado), a tabela da L0, os lugares da tela, a chance de ter loot (a Q37), o estado que esvazia, o sinal da tampa, a semente, o que fica fora com a razão; os tipos do pacote 2 com a proposta; as provas
 
 > O que está aqui é **PROPOSTA do agente** (os compartimentos, os cortes, as chances, os lugares), salvo as palavras do dono:
@@ -44,6 +44,10 @@ cobre: a 1ª tarefa da frente L2 (o pacote 1, o clique e o contêiner; o pacote 
   `LootTable.fill` com o contexto CHEST, a origem no ponto clicado e o jogador (a sorte, o `THIS_ENTITY`). Depois, os itens.
 - **O sinal:** abrir o compartimento atrás da tampa passa a ficha à porta aberta 2 (o desenho mostra a tampa aberta; a colisão não muda),
   se nenhuma porta estava aberta e a traseira não está amassada pesada (a regra do `Amassado.coerente`: a traseira pesada fecha a tampa).
+  ⛑ 22/11/2026 (a B5 dos ajustes da Alpha; o dono: "o porta-malas do carro fica literalmente levitando"): a tampa do hatch aberta boiava
+  (presa à dobradiça só pelo vidro); agora tem a moldura. O desenho do sinal é o do `TipoDeCarro.aberturaDaTampa`: o hatch do teto cortado
+  não levanta a meia tampa (a abertura 0: a dobradiça foi com o teto), e o hatch com o teto pesado fica com a tampa fechada (proposta da
+  B5). A ficha passa à porta aberta 2 do mesmo jeito (`docs/design/estudos/alpha-jogavel/ajustes-22-11/lista-b5.md`).
 - **Quebrar derrama:** o que o veículo tem cai no chão (o compartimento ainda fechado sorteia antes, como o baú do jogo).
 
 ## 2. Os tipos do pacote 1 (23)
@@ -119,7 +123,7 @@ não (embaixo é a caixa da asa e o trem): só o de cima.
 | AMBULANCIA_DE_CAIXA | o armário do módulo (TRAS, ≥ −22; as folhas abertas e a porta de correr aberta deixam vazio) e a cabine | `veiculos/ambulancia` 9, 40%; `veiculos/cabine` 5, 30% |
 | AUTO_ESCADA, AUTO_RESGATE, CCI_DO_AEROPORTO | os armários (TRAS: ≥ −48, ≥ −40, ≥ −52) e a cabine | `veiculos/bombeiro` 9, 35%, 40%, 35%; `veiculos/cabine` 5, 30% |
 | PICAPE_DE_COMANDO | a caçamba (TRAS, ≥ 13; a tampa) ou, com a `caixa`, a caixa de ferramentas; a cabine | `veiculos/cacamba` 9, 20%; `veiculos/bombeiro` 9, 35%; `veiculos/cabine` 5, 30% |
-| HATCH_SEM_TETO e SEDA_SEM_TETO | o porta-malas (TRAS, ≥ 21 e ≥ 18; a tampa) e o porta-luvas | `veiculos/portamalas` 9, 30% e 35%; `veiculos/cabine` 5, 20% |
+| HATCH_SEM_TETO e SEDA_SEM_TETO | o porta-malas (TRAS, ≥ 21 e ≥ 18; a tampa: no hatch, desde 22/11/2026, só pela tela, a meia tampa não levanta) e o porta-luvas | `veiculos/portamalas` 9, 30% e 35%; `veiculos/cabine` 5, 20% |
 | ONIBUS_ARTICULADO e a traseira dele | o salão (TODAS) | `veiculos/bagageiro` 18, 40% |
 | AUTO_DE_LINHA_DO_METRO | a cabine (FRENTE, < −19) e, com as `caixas`, as caixas da plataforma | `veiculos/cabine` 5, 30%; `carga/mercadoria` 9, 25% |
 | AUTO_DE_LINHA, REACH_STACKER, ESCAVADEIRA_HIDRAULICA | a cabine (TODAS: o corpo é a cabine; a do reach stacker e a da escavadeira ficam no meio) | `veiculos/cabine` 5, 30%, 25%, 20% |

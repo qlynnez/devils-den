@@ -32,6 +32,20 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class InterioresTest {
 	/**
+	 * A regra de antes da B4 dos ajustes da Alpha (22/11/2026: o passe final, nada dentro de nada): as provas desta classe afirmam o mundo de
+	 * antes dela (as digitais, os limites, os mínimos); a prova da B4 é o NadaDentroDeNadaTest.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaB4() {
+		RegraDaSobreposicao.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * As provas desta classe são as das frentes de antes, na regra de antes da 4S (12/11/2026: a 4S muda o hospital, a farmácia, a
 	 * delegacia, o quartel, o presídio e os públicos do abrigo de mangueira; a prova dela é o Frente4STest).
 	 */
@@ -290,6 +304,14 @@ class InterioresTest {
 			Interiores.Movel outra = porCelula.get(((long) ox << 40) ^ ((long) m.y() << 20) ^ oz);
 			assertTrue(outra != null && outra.mobilia() == m.mobilia() && outra.pes() != m.pes() && outra.rumo() == m.rumo(), "a cama partida: " + m);
 			assertTrue(ox >> 4 == m.x() >> 4 && oz >> 4 == m.z() >> 4, "o duplo atravessa a divisa de chunk (o Mobiliar não o põe): " + m);
+		}
+		// a B4 dos ajustes da Alpha (22/11/2026): NADA DENTRO DE NADA, como a do Frente3ITest (o de parede em cima do que passa do bloco), pela
+		// caixa real de cada móvel (CaixasDaMobilia): nenhum par em que um entra no outro mais de 0,05 px, fora o de propósito (o print do dono:
+		// o extintor 1 px dentro da cadeira de pressão)
+		if (RegraDaSobreposicao.ativa()) {
+			List<CaixasDaMobilia.Briga> brigas = CaixasDaMobilia.brigasDosMoveis(moveis);
+			assertTrue(brigas.isEmpty(), () -> "objeto dentro de objeto: " + moveis.get(brigas.get(0).a()) + " x " + moveis.get(brigas.get(0).b()) + ", "
+					+ brigas.get(0).px() + " px (e mais " + (brigas.size() - 1) + ")");
 		}
 		// o caminho e a densidade, cômodo a cômodo (a densidade do ambiente: o mercado e o galpão enchem mais, a 4ª leva)
 		for (int kc = 0; kc < comodos.size(); kc++) {

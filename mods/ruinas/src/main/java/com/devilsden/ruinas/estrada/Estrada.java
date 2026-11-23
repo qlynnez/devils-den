@@ -155,12 +155,17 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		fez = com.devilsden.ruinas.militar.QuedasDeHelicoptero.construir(level, x0, z0, rodovias) || fez;
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
+		// o chão do mundo de cada coluna, lido antes de construí-la (a defensa, a mureta e o poste de luz perguntam pelo mesmo: a revisão da
+		// junção 30 da frente B3, 22/11/2026)
+		int[] chaos = new int[256];
 		if (colunas != null) {
 			// a calçada de cada lote (a 2R, 30/10/2026): o material de cada lote das cidades em volta (vazia na regra de antes)
 			List<CalcadaDosLotes> calcadas = CalcadaDosLotes.perto(rodovias, x0, z0);
+			BlockPos.MutableBlockPos aqui = new BlockPos.MutableBlockPos();
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
-					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas, calcadas);
+					chaos[i] = chao(level, aqui, x0 + (i & 15), z0 + (i >> 4));
+					construir(level, rodovias, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas, calcadas, chaos[i]);
 					fez = true;
 				}
 			}
@@ -169,7 +174,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// (que pulam o trilho e as reservas da cancela), dos prédios, do mobiliário e dos carros
 		boolean trilhos = Trilhos.construir(level, x0, z0, rodovias, colunas);
 		if (colunas != null && fez) {
-			postes(level, rodovias, x0, z0, trechos, colunas, quedas);
+			postes(level, rodovias, x0, z0, trechos, colunas, quedas, chaos);
 		}
 		fez |= trilhos;
 		// a cerca de arame farpado e a porteira da rodovia (a decoração parte 3, a frente 3O, 31/10/2026): fora da faixa da pista (a 13,5 a 17,5
@@ -248,8 +253,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	}
 
 	// ------------------------------------------------------------------------------ uma coluna
-	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas,
-			List<CalcadaDosLotes> calcadas) {
+	private static void construir(WorldGenLevel level, Rodovias rodovias, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas,
+			List<CalcadaDosLotes> calcadas, int chao) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		double a = Math.abs(c.lado());
 		Via via = c.trecho().via();
@@ -258,7 +263,6 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		Leito.Faixa faixa = Leito.faixa(via, a);
 		int h = (int) Math.floor(c.altura());
 		boolean meioBloco = c.altura() - h >= 0.5;
-		int chao = chao(level, pos, x, z);
 		boolean ponte = Leito.ponte(h, chao);
 		Piso piso = Piso.de(level.getBiome(pos.set(x, h, z)));
 		boolean destruido = d.destruido(c.trecho(), c.estacao());
@@ -293,10 +297,15 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
 			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
-			// a defensa metálica da 3R (31/10/2026) no lugar da mureta, na coluna de fora da ponte da rodovia (Defensas; null na regra de antes)
-			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, true, d);
+			// a defensa metálica da 3R (31/10/2026) no lugar da mureta, na coluna de fora da ponte da rodovia (Defensas; null na regra de antes);
+			// desde a frente B3 dos ajustes (22/11/2026), só na coluna dona de um pedaço da linha, com a ficha da lâmina contínua
+			Defensas.Defensa defensa = Defensas.naColuna(rodovias, c, x, z, h, chao, true);
 			if (defensa != null) {
-				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+				Defensas.por(level, pos.set(x, h + 1, z), defensa);
+				return;
+			}
+			// a outra coluna do acostamento num pedaço com a defensa: sem a mureta (a lâmina contínua passa por ela; a revisão da junção 30)
+			if (Defensas.semMureta(rodovias, c, x, z, h, chao)) {
 				return;
 			}
 			// a mureta da ponte: um bloco de altura, com falhas
@@ -308,10 +317,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			calcada(level, pos, x, z, h, meioBloco, piso, d, c, calcadas);
 		} else {
 			colocar(level, pos.set(x, h, z), piso.acostamento);
-			// a defensa metálica da 3R (31/10/2026) em cima do acostamento do aterro alto e da curva fechada (Defensas; nenhum bloco da pista muda)
-			net.minecraft.world.level.block.state.BlockState defensa = Defensas.naColuna(c, h, chao, false, d);
+			// a defensa metálica da 3R (31/10/2026) em cima do acostamento do aterro alto e da curva fechada (Defensas; nenhum bloco da pista muda);
+			// desde a frente B3 dos ajustes (22/11/2026), só na coluna dona de um pedaço da linha, com a ficha da lâmina contínua
+			Defensas.Defensa defensa = Defensas.naColuna(rodovias, c, x, z, h, chao, false);
 			if (defensa != null) {
-				level.setBlock(pos.set(x, h + 1, z), defensa, 2);
+				Defensas.por(level, pos.set(x, h + 1, z), defensa);
 			}
 		}
 	}
@@ -462,7 +472,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * o pé, o braço ou o caído, não nasce), pela conta: o braço e o caído passam para o chunk vizinho.
 	 */
 	private static void postes(WorldGenLevel level, Rodovias rodovias, int x0, int z0, List<Trecho> trechos, Coluna[] colunas,
-			List<QuedaNaMetropole.Plano> quedas) {
+			List<QuedaNaMetropole.Plano> quedas, int[] chaos) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		Desgaste d = rodovias.desgaste();
 		for (Trecho t : trechos) {
@@ -502,6 +512,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				}
 				PostesDeLuz.Poste p = ObrasDaQueda.poste(quedas, deAntes, Set.of());
 				if (p == null) {
+					continue;
+				}
+				// o poste no trecho com a defensa some, como antes (a frente B3 dos ajustes, 22/11/2026: a regra da conta; antes, a lâmina não era
+				// firme por cima e o poste não nascia; a lâmina contínua passa pela coluna vizinha do dono e o atravessaria)
+				if (Defensas.tiraOPoste(rodovias, t, p, (int) Math.floor(c.altura()), chaos[(bz - z0) * 16 + (bx - x0)])) {
 					continue;
 				}
 				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista
