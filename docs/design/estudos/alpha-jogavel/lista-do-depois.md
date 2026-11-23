@@ -70,6 +70,35 @@ cobre: os defeitos de gravidade baixa e os números de meta que as revisões ind
   no `Mobiliar`), e os arquivos são de outra família. A medida: nas 120 bases da amostra do `InterioresDaBaseTest`, 45 brigas em 33.839 peças (0,13%); nas 720 obras da indústria do `Frente4ATest`, 68 em 94.174 (0,07%; a maior parte, 22, o armário de aço contra a porta-pallet); o lixo do térreo e os guardados não têm medida própria, mas o save novo da B4 (todos os blocos da decoração da área das fotos, com eles) deu 0 pares (o `NadaDentroDeNadaTest.aBaseEAIndustriaForaDoPasse` e o `--conta`, 22/11/2026). Para o dono decidir: estender o passe a essas listas (a mesma
   conta, o `CaixasDaMobilia.brigas`, no fim de cada uma). A origem: a [[ajustes-22-11/lista-b4]] e o doc [[../../../arquitetura/14-a-decoracao]].
 
+## O relevo e as ruínas (a B1 e a B2 dos ajustes de 22/11/2026)
+
+- **Os pedaços pequenos rente ao chão**, que não vêm do relevo: as tampas finas de lama seca sobre as ravinas, os degraus dos espinhos de
+  rocha e o escombro das crateras. O piso do factor não os pega. Um conserto à parte custa ~15 a 30 M eq (o escopo da B1).
+- **A trava do relevo e a alternativa do dono:** se o dono escolher o piso só no `sloped_cheese` (para o fundo das covas não virar pedra), a
+  trava do `gera_terra.py` e o `RelevoDoErmoTest` precisam aceitar essa forma (a conferência `wf_90a92db3-9b4`).
+- **O texto da trava da B1:** uma tampa de ravina de 118 blocos do save do dono entra na trava, e os 36 ALTOS de fora não são todos
+  "pequenos". Falta ajustar a frase no doc 06 e na lição.
+- **O doc 08 da B2:** o "Onde quebra" ficou com o número velho das ruínas sem prédio. Os alvos novos do roteiro `ajuste-b2-ruina` tiram a
+  casa B do print do quadro na rodada ANTES (o main).
+
+## As defensas (a B3 dos ajustes de 22/11/2026)
+
+- **Os bloqueios militares nas rodovias tortas** têm o mesmo defeito que a defensa tinha: a concertina, as barreiras em chicana e os sacos
+  de areia, em 4 direções e em escada.
+- **A colisão em cima da ponta que desce:** o servidor monta a forma como se as duas pontas continuassem, e o desenho desce até o chão. Perto
+  de uma ponta, o jogador esbarra numa caixa mais alta que a lâmina.
+- **O dono e o vizinho que decidem diferente:** com a existência pelo chão de cada coluna, o poste de luz pode ficar onde a lâmina passa, e a
+  cabeceira da ponte pode ficar sem a mureta e sem a lâmina, quando o chão das duas colunas dá "onde" diferentes. É raro.
+- **A cruz da 3R e o contrato `amassadas`** continuam pelo chão cru e podem discordar da defensa nas pontes de carver e de cratera.
+- **Os docs da B3 depois da opção (b):** a abertura da `lista-b3` ainda diz que a existência é pelo chão cru, e algumas provas da lista não
+  têm teste.
+
+## A decoração, os restos da conferência (a B4)
+
+- Nenhum teste exercita o `composto()` (o lado a lado, o mesmo y, o teto).
+- A medida do heap conta só os vetores; com o mapa das chaves, a tabela passa dos 4 MB que o `aTabelaCabeNoHeap` diz limitar.
+- A medida da base e da indústria fora do passe custa ~102 s em cada trem e não afirma nada.
+
 ## A fábrica (o integrador)
 
 - **O build do expresso deve parar o daemon do Gradle no fim** (o `gradlew --stop`). Assim a fumaça da P1 e as rodadas com a máquina
