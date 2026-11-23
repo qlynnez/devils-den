@@ -2331,6 +2331,20 @@ tabela por tipo (os compartimentos, os cortes, as chances, a razão de cada um q
 - A rodada `alpha-l2p2` (o mundo `teste_alpha_l2p2`, o roteiro `mods/dev/roteiros/alpha-l2p2.txt`, 20/11/2026): a vitrine2, as telas de
   10 s, o jato médio clicado por célula, os miúdos e a chance no pátio do aeroporto, na seção "O que foi medido" do doc 22.
 
+### Na conta e no jogo (a B5 dos ajustes da Alpha, 22/11/2026)
+- **A medida do .bbmodel e dos PNG** (a mesma conta do `TampaPresaNaDobradicaTest`, num script de rascunho): no main, o HATCH ficava a 9 px
+  da dobradiça nos 3 vidros (o vidro é um plano e não conta como sólido) e o HATCH_SEM_TETO a 9 px sempre; os outros 23 tipos com a tampa
+  que abre encostavam (0 px) na forma normal. Com a moldura, o HATCH encosta (0 px, a chapa e a moldura numa ilha só) nas formas da
+  traseira 0, 1 e 5 e do teto 0, 1 e 5; no teto pesado ficaria a 3 px (afundado) e a 1 px (torto): a linha do `aberturaDaTampa`. A
+  conta em todas as formas achou a picape dupla com a traseira leve a 1 px (a tampa solta conhecida) e a picape a 0,02 px (dentro da folga).
+- **O hatch do teto cortado** sai do gerador igual byte a byte (o `.bbmodel` e os 7 PNG); só a abertura 0 muda.
+- **No jogo** (o roteiro `mods/dev/roteiros/ajuste-b5.txt`, um mundo novo `teste_ajuste_b5`, a semente 20261003): a vitrine do pacote 1
+  do `/dd loot veiculos`, três fichas trocadas pelo `/data merge` (o hatch sem vidro, o do teto cortado e o fechado), o `provar` e o
+  `abrir` (o sinal da tampa pelo caminho do clique) e as fotos no modo espectador. O ANTES (o main, num worktree à parte no commit de antes
+  da mudança) mostra a chapa solta atrás do teto (de cima, o vão escuro entre o teto e a chapa; de lado, só o plano do vidro a liga) e a
+  meia tampa do sem teto no ar; o DEPOIS, a moldura ligando o teto à chapa e o sem teto com a meia tampa no lugar. As pranchas (o contraste
+  puxado): `docs/design/estudos/alpha-jogavel/ajustes-22-11/b5-hatch-aberto.jpg`, `b5-de-perto.jpg` e `b5-sem-teto-e-fechado.jpg`.
+
 ## Onde quebra, e como se percebe
 
 - **Um carro na ilha da rotatória, no meio-fio, na calçada de fora ou com uma roda no ar no anel:** a regra das zonas da
