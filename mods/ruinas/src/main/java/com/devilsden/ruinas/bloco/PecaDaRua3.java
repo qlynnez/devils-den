@@ -64,9 +64,20 @@ public class PecaDaRua3 extends Letreiro {
 
 	/** A peça com a forma (olhando para o norte; null: o cubo) e as propriedades extras, nesta ordem. */
 	public static PecaDaRua3 de(BlockBehaviour.Properties propriedades, Forma forma, Property<?>... extras) {
+		return de(PecaDaRua3::new, propriedades, forma, extras);
+	}
+
+	/** O construtor de uma subclasse (a defensa com o block entity, a frente B3 dos ajustes da Alpha, 22/11/2026). */
+	@FunctionalInterface
+	public interface Fabrica<T extends PecaDaRua3> {
+		T nova(BlockBehaviour.Properties propriedades, Forma forma);
+	}
+
+	/** O mesmo, para uma subclasse: as propriedades extras chegam pelo fio antes do construtor dela. */
+	public static <T extends PecaDaRua3> T de(Fabrica<T> fabrica, BlockBehaviour.Properties propriedades, Forma forma, Property<?>... extras) {
 		PROPRIEDADES.set(List.of(extras));
 		try {
-			return new PecaDaRua3(propriedades, forma);
+			return fabrica.nova(propriedades, forma);
 		} finally {
 			PROPRIEDADES.remove();
 		}
