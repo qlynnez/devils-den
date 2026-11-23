@@ -61,14 +61,26 @@ public final class CaixasDaMobilia {
 			Mobilia.PORTA_DE_CELA, Mobilia.CORRIMAO_DE_PAREDE, Mobilia.FAIXA_GUIA_NO_PISO, Mobilia.TRILHO_DE_GANCHOS, Mobilia.BANDEIRINHAS,
 			Mobilia.PNEU_PINTADO, Mobilia.PRATELEIRA_PORTA_PALLET, Mobilia.GONDOLA, Mobilia.CEDULAS_ESPALHADAS);
 	/**
-	 * Os COMPOSTOS (proposta da B4): o par de dois móveis diferentes que o código põe um colado no outro de propósito, como uma peça só: a
-	 * grade da cela e a porta dela ("a porta aberta no meio" da grade, a 3ª leva: 0,77 px) e o pórtico detector ao lado do túnel do raio-x
-	 * ("o vão no sentido da esteira", a 2A: a esteira passa 0,4 px para a célula do pórtico; 1,77 px na variante 2). Pela regra pura, a porta
-	 * sairia da cela e o pórtico de 46% das revistas. E a coifa caída ao lado do fogão industrial (a 4D: o Comercio4D a põe sempre "ao lado"
-	 * dele, e o desenho dela passa 0,38 px de cada lado): pela regra pura, nenhuma coifa caída ficaria no jogo.
+	 * Um COMPOSTO (proposta da B4): o par de dois móveis diferentes que o código põe um colado no outro de propósito, como uma peça só. Vale
+	 * só no ARRANJO de propósito: lado a lado (o mesmo y, face com face) e até o TETO (px) que o desenho do arranjo pede; o mesmo par noutro
+	 * arranjo (o pórtico tombado deitado em cima da esteira, 4,0 px) é briga.
 	 */
-	static final Set<Set<Mobilia>> COMPOSTOS = Set.of(EnumSet.of(Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA),
-			EnumSet.of(Mobilia.ESTEIRA_DE_RAIO_X, Mobilia.PORTICO_DETECTOR), EnumSet.of(Mobilia.COIFA, Mobilia.FOGAO_INDUSTRIAL));
+	public record Composto(Mobilia a, Mobilia b, double teto) {
+		boolean de(Mobilia x, Mobilia y) {
+			return x == this.a && y == this.b || x == this.b && y == this.a;
+		}
+	}
+
+	/**
+	 * Os COMPOSTOS: a grade da cela e a porta dela ("a porta aberta no meio" da grade, a 3ª leva: 0,77 px); o pórtico detector ao lado do túnel
+	 * do raio-x ("o vão no sentido da esteira", a 2A: 0,4 px, 1,77 na variante 2 do raio-x); a coifa caída ao lado do fogão industrial (a 4D: o
+	 * Comercio4D a põe sempre "ao lado" dele; 0,38 px); o medidor de bagagem torto ao lado do balcão do portão (a 4A: o lado 1 vem primeiro;
+	 * 0,2 px); e o computador no chão ao lado da mesa de baia (a 4D: a variante 4; 0,38 px). Pela regra pura, a porta sairia da cela, o
+	 * pórtico de 46% das revistas, e nenhuma coifa caída, nenhum medidor torto do portão e nenhum computador v4 do lado 3 ficariam.
+	 */
+	public static final List<Composto> COMPOSTOS = List.of(new Composto(Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA, 1.0),
+			new Composto(Mobilia.ESTEIRA_DE_RAIO_X, Mobilia.PORTICO_DETECTOR, 2.0), new Composto(Mobilia.COIFA, Mobilia.FOGAO_INDUSTRIAL, 0.5),
+			new Composto(Mobilia.BALCAO_DO_PORTAO, Mobilia.MEDIDOR_DE_BAGAGEM, 0.5), new Composto(Mobilia.MESA_DE_BAIA, Mobilia.COMPUTADOR_NO_CHAO, 0.5));
 	/** Os que ficam fora da regra inteira: a cortina de trilho de 3 blocos (o pano desce pela célula do chão, que fica livre de propósito). */
 	static final Set<Mobilia> FORA_DA_REGRA = EnumSet.of(Mobilia.CORTINA_DE_TRILHO);
 
@@ -79,57 +91,85 @@ public final class CaixasDaMobilia {
 
 	/**
 	 * Uma CAIXA de verdade (px, no bloco dela: de 0 a 16), já virada pelo rumo: a alinhada (min e max) ou a orientada (o centro, os três eixos
-	 * unitários, as meias medidas; e o min e o max do envelope, para a conta rápida); a máscara das 27 células em que ela entra.
+	 * unitários, as meias medidas; e o min e o max do envelope, para a conta rápida); a máscara das 27 células em que ela entra. É o vetor de
+	 * TRABALHO da conta: a tabela guarda só o norte, em dados planos, e cada caixa se vira na hora (Geometria.caixa).
 	 */
 	static final class Caixa {
-		final int mascara;
-		final boolean alinhada;
+		int mascara;
+		boolean alinhada;
 		final double[] min = new double[3];
 		final double[] max = new double[3];
 		final double[] centro = new double[3];
 		final double[][] eixos = new double[3][3];
 		final double[] meias = new double[3];
-
-		private Caixa(int mascara, boolean alinhada) {
-			this.mascara = mascara;
-			this.alinhada = alinhada;
-		}
 	}
 
-	/** O modelo de um estado virado pelo rumo: as caixas, a máscara de todas e o volume (px³, a soma das caixas: o tamanho do móvel). */
+	/** Os números de cada caixa nos dados planos do norte: se é alinhada (1), o min, o max, o centro, os 3 eixos e as meias medidas. */
+	static final int POR_CAIXA = 22;
+
+	/**
+	 * O modelo de um estado VIRADO pelo rumo: uma vista dos dados planos do norte (a tabela guarda só o norte, em vez das caixas pré-giradas
+	 * nos 4 rumos, ~17 MB: a revisão da junção 30, 22/11/2026), com a máscara virada de cada caixa e a de todas, o volume (px³, a soma das
+	 * caixas: o tamanho do móvel), a mais baixa e a mais alta (o giro em y não as muda).
+	 */
 	public static final class Geometria {
-		final Caixa[] caixas;
+		private final double[] norte;
+		private final int rumo;
+		final int[] mascaras;
 		final int mascara;
 		final double volume;
 		/** A mais baixa e a mais alta das caixas (px, no bloco dele). */
 		final double base;
 		final double topo;
 
-		private Geometria(Caixa[] caixas) {
-			this.caixas = caixas;
+		private Geometria(double[] norte, int[] mascarasDoNorte, int rumo, double volume, double base, double topo) {
+			this.norte = norte;
+			this.rumo = rumo & 3;
+			this.mascaras = new int[mascarasDoNorte.length];
 			int m = 0;
-			double vol = 0;
-			double b = Double.MAX_VALUE;
-			double t = -Double.MAX_VALUE;
-			for (Caixa c : caixas) {
-				m |= c.mascara;
-				vol += 8 * c.meias[0] * c.meias[1] * c.meias[2];
-				b = Math.min(b, c.min[1]);
-				t = Math.max(t, c.max[1]);
+			for (int k = 0; k < this.mascaras.length; k++) {
+				this.mascaras[k] = girarMascara(mascarasDoNorte[k], this.rumo);
+				m |= this.mascaras[k];
 			}
 			this.mascara = m;
-			this.volume = vol;
-			this.base = b;
-			this.topo = t;
+			this.volume = volume;
+			this.base = base;
+			this.topo = topo;
 		}
 
-		/**
-		 * A CAMADA do chão (proposta da B4): o desenho inteiro rente ao piso, até 1 px de altura (a papelada, as folhas, as cédulas soltas, o
-		 * lixo espalhado, os cacos, o forro caído deitado). A camada que passa por baixo da beira de outro móvel é o papel debaixo dele, não um
-		 * objeto dentro do outro: fica fora da regra.
-		 */
-		public boolean camada() {
-			return this.base >= -TOLERANCIA && this.topo <= 1 + TOLERANCIA;
+		int caixas() {
+			return this.mascaras.length;
+		}
+
+		/** A caixa k virada pelo rumo, no vetor de trabalho c (os pontos e os vetores do norte, girados a cada quarto de volta). */
+		void caixa(int k, Caixa c) {
+			int o = k * POR_CAIXA;
+			double[] d = this.norte;
+			c.mascara = this.mascaras[k];
+			c.alinhada = d[o] != 0;
+			for (int i = 0; i < 3; i++) {
+				c.min[i] = d[o + 1 + i];
+				c.max[i] = d[o + 4 + i];
+				c.centro[i] = d[o + 7 + i];
+				c.meias[i] = d[o + 19 + i];
+				for (int q = 0; q < 3; q++) {
+					c.eixos[i][q] = d[o + 10 + 3 * i + q];
+				}
+			}
+			if (this.rumo == 0) {
+				return;
+			}
+			girar(c.min, this.rumo);
+			girar(c.max, this.rumo);
+			girar(c.centro, this.rumo);
+			for (int i = 0; i < 3; i++) {
+				girarVetor(c.eixos[i], this.rumo);
+				if (c.min[i] > c.max[i]) {
+					double t = c.min[i];
+					c.min[i] = c.max[i];
+					c.max[i] = t;
+				}
+			}
 		}
 
 		/** O modelo passa da célula dele (entra em alguma das 26 vizinhas mais que a tolerância)? */
@@ -141,6 +181,15 @@ public final class CaixasDaMobilia {
 		public boolean entraEm(int dx, int dy, int dz) {
 			return (this.mascara & (1 << bit(dx, dy, dz))) != 0;
 		}
+
+		/**
+		 * A CAMADA do chão (proposta da B4): o desenho inteiro rente ao pé do bloco, até 1 px de altura (a papelada, as folhas, as cédulas
+		 * soltas, o lixo espalhado, os cacos, o forro caído deitado). A camada que passa por baixo da beira de outro móvel é o papel debaixo
+		 * dele, não um objeto dentro do outro: fica fora da regra.
+		 */
+		public boolean camada() {
+			return this.base >= -TOLERANCIA && this.topo <= 1 + TOLERANCIA;
+		}
 	}
 
 	static int bit(int dx, int dy, int dz) {
@@ -150,11 +199,13 @@ public final class CaixasDaMobilia {
 	/** A tabela carregada (uma vez: a classe de dentro só carrega no primeiro uso, e a JVM garante a linha única). */
 	private static final class Tabela {
 		static final Tabela T = new Tabela();
-		/** As geometrias da tabela, viradas: [índice][rumo]. */
+		/** As geometrias da tabela, as vistas de cada rumo: [índice][rumo]. */
 		final Geometria[][] viradas;
 		/** Por bloco: a chave "estado/variante/parte" -> o índice da geometria. */
 		final Map<String, Map<String, Integer>> blocos = new HashMap<>();
 		final double tolerancia;
+		/** Os bytes dos vetores que a tabela retém (os dados planos e as máscaras do norte, e as 4 vistas): a medida do heap. */
+		long bytes;
 
 		private Tabela() {
 			JsonObject j;
@@ -173,22 +224,65 @@ public final class CaixasDaMobilia {
 			this.viradas = new Geometria[geos.size()][4];
 			for (int g = 0; g < geos.size(); g++) {
 				JsonArray caixas = geos.get(g).getAsJsonArray();
-				for (int rumo = 0; rumo < 4; rumo++) {
-					Caixa[] cs = new Caixa[caixas.size()];
-					for (int k = 0; k < cs.length; k++) {
-						cs[k] = virada(caixas.get(k).getAsJsonArray(), rumo);
+				double[] norte = new double[caixas.size() * POR_CAIXA];
+				int[] mascaras = new int[caixas.size()];
+				double vol = 0;
+				double b = Double.MAX_VALUE;
+				double t = -Double.MAX_VALUE;
+				for (int k = 0; k < caixas.size(); k++) {
+					JsonArray l = caixas.get(k).getAsJsonArray();
+					int o = k * POR_CAIXA;
+					mascaras[k] = l.get(0).getAsInt();
+					if (l.size() == 7) {
+						norte[o] = 1;
+						for (int i = 0; i < 3; i++) {
+							double a = l.get(1 + i).getAsDouble();
+							double z = l.get(4 + i).getAsDouble();
+							norte[o + 1 + i] = Math.min(a, z);
+							norte[o + 4 + i] = Math.max(a, z);
+							norte[o + 7 + i] = (a + z) / 2;
+							norte[o + 10 + 4 * i] = 1;
+							norte[o + 19 + i] = Math.abs(z - a) / 2;
+						}
+					} else {
+						for (int i = 0; i < 3; i++) {
+							norte[o + 7 + i] = l.get(1 + i).getAsDouble();
+							norte[o + 19 + i] = l.get(13 + i).getAsDouble();
+							for (int q = 0; q < 3; q++) {
+								norte[o + 10 + 3 * i + q] = l.get(4 + 3 * i + q).getAsDouble();
+							}
+						}
+						for (int q = 0; q < 3; q++) {
+							double rr = 0;
+							for (int i = 0; i < 3; i++) {
+								rr += norte[o + 19 + i] * Math.abs(norte[o + 10 + 3 * i + q]);
+							}
+							norte[o + 1 + q] = norte[o + 7 + q] - rr;
+							norte[o + 4 + q] = norte[o + 7 + q] + rr;
+						}
 					}
-					this.viradas[g][rumo] = new Geometria(cs);
+					vol += 8 * norte[o + 19] * norte[o + 20] * norte[o + 21];
+					b = Math.min(b, norte[o + 2]);
+					t = Math.max(t, norte[o + 5]);
 				}
+				for (int rumo = 0; rumo < 4; rumo++) {
+					this.viradas[g][rumo] = new Geometria(norte, mascaras, rumo, vol, b, t);
+				}
+				this.bytes += 16 + 8L * norte.length + 16 + 4L * mascaras.length + 4 * (16 + 4L * mascaras.length + 48);
 			}
-			for (Map.Entry<String, JsonElement> b : j.getAsJsonObject("blocos").entrySet()) {
+			for (Map.Entry<String, JsonElement> bl : j.getAsJsonObject("blocos").entrySet()) {
 				Map<String, Integer> dele = new HashMap<>();
-				for (Map.Entry<String, JsonElement> e : b.getValue().getAsJsonObject().entrySet()) {
+				for (Map.Entry<String, JsonElement> e : bl.getValue().getAsJsonObject().entrySet()) {
 					dele.put(e.getKey(), e.getValue().getAsInt());
 				}
-				this.blocos.put(b.getKey(), dele);
+				this.blocos.put(bl.getKey(), dele);
 			}
 		}
+	}
+
+	/** Os bytes que a tabela retém no heap (a conta dos vetores dela; a prova da B4 a imprime e a limita). */
+	static long bytesDaTabela() {
+		return Tabela.T.bytes;
 	}
 
 	/** O ponto (px) girado pelo rumo em volta do meio do bloco (o y = 90 x rumo do blockstate: o norte vira o leste no rumo 1). */
@@ -226,45 +320,6 @@ public final class CaixasDaMobilia {
 			r = n;
 		}
 		return r;
-	}
-
-	/** A caixa da linha da tabela (virada para o norte), virada pelo rumo. */
-	private static Caixa virada(JsonArray l, int rumo) {
-		int mascara = girarMascara(l.get(0).getAsInt(), rumo);
-		if (l.size() == 7) {
-			Caixa c = new Caixa(mascara, true);
-			double[] a = {l.get(1).getAsDouble(), l.get(2).getAsDouble(), l.get(3).getAsDouble()};
-			double[] b = {l.get(4).getAsDouble(), l.get(5).getAsDouble(), l.get(6).getAsDouble()};
-			girar(a, rumo);
-			girar(b, rumo);
-			for (int k = 0; k < 3; k++) {
-				c.min[k] = Math.min(a[k], b[k]);
-				c.max[k] = Math.max(a[k], b[k]);
-				c.centro[k] = (c.min[k] + c.max[k]) / 2;
-				c.meias[k] = (c.max[k] - c.min[k]) / 2;
-				c.eixos[k][k] = 1;
-			}
-			return c;
-		}
-		Caixa c = new Caixa(mascara, false);
-		double[] centro = {l.get(1).getAsDouble(), l.get(2).getAsDouble(), l.get(3).getAsDouble()};
-		girar(centro, rumo);
-		System.arraycopy(centro, 0, c.centro, 0, 3);
-		for (int i = 0; i < 3; i++) {
-			double[] u = {l.get(4 + 3 * i).getAsDouble(), l.get(5 + 3 * i).getAsDouble(), l.get(6 + 3 * i).getAsDouble()};
-			girarVetor(u, rumo);
-			c.eixos[i] = u;
-			c.meias[i] = l.get(13 + i).getAsDouble();
-		}
-		for (int k = 0; k < 3; k++) {
-			double rr = 0;
-			for (int i = 0; i < 3; i++) {
-				rr += c.meias[i] * Math.abs(c.eixos[i][k]);
-			}
-			c.min[k] = c.centro[k] - rr;
-			c.max[k] = c.centro[k] + rr;
-		}
-		return c;
 	}
 
 	/** A chave da tabela: o estado, a variante (a do bloco: de 0 ao número de variantes menos 1, até 15) e a parte. */
@@ -383,15 +438,22 @@ public final class CaixasDaMobilia {
 			return 0;
 		}
 		double maior = 0;
-		for (Caixa ca : a.caixas) {
-			if ((ca.mascara & comum) == 0) {
+		Caixa ca = new Caixa();
+		Caixa[] cbs = new Caixa[b.caixas()];
+		for (int k = 0; k < a.caixas(); k++) {
+			if ((a.mascaras[k] & comum) == 0) {
 				continue;
 			}
-			for (Caixa cb : b.caixas) {
-				if ((deslocada(cb.mascara, ddx, ddy, ddz) & ca.mascara & comum) == 0) {
+			a.caixa(k, ca);
+			for (int q = 0; q < cbs.length; q++) {
+				if ((deslocada(b.mascaras[q], ddx, ddy, ddz) & a.mascaras[k] & comum) == 0) {
 					continue;
 				}
-				maior = Math.max(maior, penetracao(ca, cb, 16.0 * ddx, 16.0 * ddy, 16.0 * ddz));
+				if (cbs[q] == null) {
+					cbs[q] = new Caixa();
+					b.caixa(q, cbs[q]);
+				}
+				maior = Math.max(maior, penetracao(ca, cbs[q], 16.0 * ddx, 16.0 * ddy, 16.0 * ddz));
 			}
 		}
 		return maior;
@@ -501,10 +563,13 @@ public final class CaixasDaMobilia {
 				|| m == Mobilia.BANDEIRINHAS && !Praca3D.noChaoDoCordao(p.variante) || m.noBlocoDeCima();
 	}
 
-	/** A peça é uma CAMADA do chão (Geometria.camada; o de parede, o pendurado e o do ar nunca)? */
+	/**
+	 * A peça é uma CAMADA do chão (Geometria.camada: o desenho rente ao pé do bloco dele, até 1 px)? Só pelo desenho, como a recontagem do lab
+	 * (o mesmo critério nas duas cópias: entre os do alto, só o relógio de ponto v8 e v9, da indústria, que o passe não vê, tem esse desenho).
+	 */
 	static boolean camada(Peca p) {
 		Geometria g = p.geometria();
-		return g != null && !noAlto(p) && g.camada();
+		return g != null && g.camada();
 	}
 
 	/**
@@ -513,8 +578,7 @@ public final class CaixasDaMobilia {
 	 */
 	static boolean deProposito(Peca a, Peca b) {
 		return FORA_DA_REGRA.contains(a.mobilia) || FORA_DA_REGRA.contains(b.mobilia) || mesmoDuplo(a, b)
-				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia) || a.mobilia != b.mobilia && COMPOSTOS.contains(EnumSet.of(a.mobilia, b.mobilia))
-				|| camada(a) || camada(b);
+				|| a.mobilia == b.mobilia && EMENDAM.contains(a.mobilia) || camada(a) || camada(b);
 	}
 
 	/** Quanto as duas peças entram uma na outra (px), já com as exceções (o de propósito: 0). */
@@ -522,7 +586,21 @@ public final class CaixasDaMobilia {
 		if (a.fora || b.fora || deProposito(a, b)) {
 			return 0;
 		}
-		return penetracao(a.geometria(), a.x, a.y, a.z, b.geometria(), b.x, b.y, b.z);
+		double px = penetracao(a.geometria(), a.x, a.y, a.z, b.geometria(), b.x, b.y, b.z);
+		return px > TOLERANCIA && composto(a, b, px) ? 0 : px;
+	}
+
+	/** O par é um COMPOSTO no arranjo de propósito: lado a lado (o mesmo y, face com face) e até o teto dele? */
+	static boolean composto(Peca a, Peca b, double px) {
+		if (a.y != b.y || Math.abs(a.x - b.x) + Math.abs(a.z - b.z) != 1) {
+			return false;
+		}
+		for (Composto c : COMPOSTOS) {
+			if (c.de(a.mobilia, b.mobilia) && px <= c.teto() + 1e-9) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Uma BRIGA: as duas peças (o índice na lista) e quanto uma entra na outra (px). */

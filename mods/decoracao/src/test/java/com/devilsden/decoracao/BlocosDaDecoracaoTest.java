@@ -171,6 +171,56 @@ class BlocosDaDecoracaoTest {
 		assertTrue(vistoODoCarrinho == 1, "a conta com o giro não viu o carrinho de compras v5 (2,45 px acima)");
 	}
 
+	/** Os nomes dos móveis do conjunto (o id). */
+	private static java.util.Set<String> nomes(java.util.Set<Mobilia> ms) {
+		java.util.Set<String> l = new java.util.TreeSet<>();
+		for (Mobilia m : ms) {
+			l.add(m.id());
+		}
+		return l;
+	}
+
+	/** O trecho do texto entre o começo dado e o fim seguinte. */
+	private static String trecho(String texto, String de, String ate) {
+		int i = texto.indexOf(de);
+		assertTrue(i >= 0, "o lab sem o " + de);
+		return texto.substring(i + de.length(), texto.indexOf(ate, i + de.length()));
+	}
+
+	/** Os nomes entre aspas do conjunto do lab. */
+	private static java.util.Set<String> conjunto(String texto, String de, String ate) {
+		java.util.Set<String> l = new java.util.TreeSet<>();
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"([a-z_]+)\"").matcher(trecho(texto, de, ate));
+		while (m.find()) {
+			l.add(m.group(1));
+		}
+		return l;
+	}
+
+	/**
+	 * As DUAS CÓPIAS das exceções da B4 (a revisão da junção 30, 22/11/2026): o EMENDAM, o FORA_DA_REGRA e os COMPOSTOS (com o teto) do
+	 * lab/caixas_reais.py (a recontagem num save) são os do CaixasDaMobilia. A camada é a mesma conta nas duas (só pelo desenho).
+	 */
+	@Test
+	void asExcecoesDoLabSaoAsDoJava() throws IOException {
+		String lab = Files.readString(Path.of("../../lab/caixas_reais.py"), StandardCharsets.UTF_8);
+		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.EMENDAM), conjunto(lab, "EMENDAM = {", "}"), "o EMENDAM do lab");
+		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.FORA_DA_REGRA), conjunto(lab, "FORA_DA_REGRA = {", "}"),
+				"o FORA_DA_REGRA do lab");
+		java.util.Set<String> doJava = new java.util.TreeSet<>();
+		for (CaixasDaMobilia.Composto c : CaixasDaMobilia.COMPOSTOS) {
+			doJava.add(c.a().id() + "," + c.b().id() + "," + c.teto());
+		}
+		java.util.Set<String> py = new java.util.TreeSet<>();
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(\"([a-z_]+)\", \"([a-z_]+)\", ([0-9.]+)\\)")
+				.matcher(trecho(lab, "COMPOSTOS = [", "]\n"));
+		while (m.find()) {
+			py.add(m.group(1) + "," + m.group(2) + "," + Double.parseDouble(m.group(3)));
+		}
+		org.junit.jupiter.api.Assertions.assertEquals(doJava, py, "os COMPOSTOS do lab");
+		assertTrue(doJava.size() == 5 && CaixasDaMobilia.EMENDAM.size() > 10, "as listas da B4 vazias");
+	}
+
 	// ======================================================================= a tabela das caixas reais (a B4 dos ajustes da Alpha, 22/11/2026)
 
 	/** A TOLERÂNCIA da tabela (a do lab/caixas_reais.py e do CaixasDaMobilia). */
@@ -352,39 +402,60 @@ class BlocosDaDecoracaoTest {
 			for (Path f : arquivos.sorted().toList()) {
 				String bloco = f.getFileName().toString().replace(".json", "");
 				JsonObject variants = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("variants");
-				Map<String, Map<String, JsonObject>> porFacing = new HashMap<>();
+				// cada estado: a lista dos modelos que o jogo sorteia pela posição (o "_b" espelhado), ou um só
+				Map<String, Map<String, List<JsonObject>>> porFacing = new HashMap<>();
 				for (Map.Entry<String, JsonElement> v : variants.entrySet()) {
 					Map<String, String> props = new HashMap<>();
 					for (String par : v.getKey().split(",")) {
 						props.put(par.split("=")[0], par.split("=")[1]);
 					}
 					String chave = props.get("estado") + "/" + props.getOrDefault("variante", "0") + "/" + props.getOrDefault("parte", "-");
-					JsonElement a = v.getValue();
-					porFacing.computeIfAbsent(props.get("facing"), k -> new HashMap<>()).put(chave, a.isJsonArray() ? a.getAsJsonArray().get(0).getAsJsonObject()
-							: a.getAsJsonObject());
+					List<JsonObject> alts = new ArrayList<>();
+					if (v.getValue().isJsonArray()) {
+						for (JsonElement x : v.getValue().getAsJsonArray()) {
+							alts.add(x.getAsJsonObject());
+						}
+					} else {
+						alts.add(v.getValue().getAsJsonObject());
+					}
+					porFacing.computeIfAbsent(props.get("facing"), k -> new HashMap<>()).put(chave, alts);
 				}
 				String[] facings = {"north", "east", "south", "west"};
-				Map<String, JsonObject> norte = porFacing.get("north");
+				Map<String, List<JsonObject>> norte = porFacing.get("north");
 				for (int q = 0; q < 4; q++) {
-					for (Map.Entry<String, JsonObject> e : porFacing.get(facings[q]).entrySet()) {
-						JsonObject n = norte.get(e.getKey());
-						int y = e.getValue().has("y") ? e.getValue().get("y").getAsInt() : 0;
-						int yn = n.has("y") ? n.get("y").getAsInt() : 0;
-						assertTrue(n.get("model").equals(e.getValue().get("model")) && Math.floorMod(y - yn - 90 * q, 360) == 0,
-								bloco + " " + facings[q] + " " + e.getKey() + ": não é o norte girado (a conta gira pelo rumo)");
+					for (Map.Entry<String, List<JsonObject>> e : porFacing.get(facings[q]).entrySet()) {
+						List<JsonObject> n = norte.get(e.getKey());
+						assertTrue(n != null && n.size() == e.getValue().size(), bloco + " " + facings[q] + " " + e.getKey() + ": os modelos sorteados não são os do norte");
+						for (int k = 0; k < n.size(); k++) {
+							JsonObject a = e.getValue().get(k);
+							int y = a.has("y") ? a.get("y").getAsInt() : 0;
+							int yn = n.get(k).has("y") ? n.get(k).get("y").getAsInt() : 0;
+							assertTrue(n.get(k).get("model").equals(a.get("model")) && Math.floorMod(y - yn - 90 * q, 360) == 0,
+									bloco + " " + facings[q] + " " + e.getKey() + ": não é o norte girado (a conta gira pelo rumo)");
+						}
 					}
 				}
 				Map<String, List<double[]>> dele = new TreeMap<>();
-				for (Map.Entry<String, JsonObject> e : norte.entrySet()) {
-					JsonObject v = e.getValue();
-					double gx = v.has("x") ? v.get("x").getAsDouble() : 0;
-					double gy = v.has("y") ? v.get("y").getAsDouble() : 0;
+				for (Map.Entry<String, List<JsonObject>> e : norte.entrySet()) {
+					// a UNIÃO dos modelos sorteados (o lado seguro, como o lab): as caixas do 1º e, dos outros, as que ele ainda não tem
 					List<double[]> caixas = new ArrayList<>();
-					for (JsonElement el : elementos(v.get("model").getAsString().substring("devilsden_decoracao:block/".length()))) {
-						double[] c = caixa(el.getAsJsonObject(), gx, gy);
-						double[] comMascara = java.util.Arrays.copyOf(c, c.length + 1);
-						comMascara[c.length] = mascara(c);
-						caixas.add(comMascara);
+					java.util.Set<String> vistas = new java.util.HashSet<>();
+					for (int k = 0; k < e.getValue().size(); k++) {
+						JsonObject v = e.getValue().get(k);
+						double gx = v.has("x") ? v.get("x").getAsDouble() : 0;
+						double gy = v.has("y") ? v.get("y").getAsDouble() : 0;
+						for (JsonElement el : elementos(v.get("model").getAsString().substring("devilsden_decoracao:block/".length()))) {
+							double[] c = caixa(el.getAsJsonObject(), gx, gy);
+							double[] comMascara = java.util.Arrays.copyOf(c, c.length + 1);
+							comMascara[c.length] = mascara(c);
+							StringBuilder id = new StringBuilder();
+							for (double d : comMascara) {
+								id.append(Math.round(d * 1e4)).append(',');
+							}
+							if (vistas.add(id.toString()) || k == 0) {
+								caixas.add(comMascara);
+							}
+						}
 					}
 					dele.put(e.getKey(), caixas);
 				}

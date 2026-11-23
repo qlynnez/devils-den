@@ -1398,11 +1398,15 @@ O pedido do dono, depois de jogar a Alpha (o print do extintor da parede dentro 
 "seria preciso colocar uma lógica dentro da geração dos blocos de decoração em que um objeto não pode entrar dentro do outro". A causa era a
 ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do chão que existia NAQUELA hora, e a parte 3 (a 4S,
 `Aeroporto4A.por`) pôs a cadeira depois, sem olhar o de cima. No save do dono: 3.108 blocos da decoração, 20 pares objeto dentro de objeto
-(o escopo: `docs/design/estudos/alpha-jogavel/ajustes-22-11/escopo.md`, a seção B4; o pedido: `pedidos/B4.md`; a lista: `lista-b4.md`).
+(o escopo: `docs/design/estudos/alpha-jogavel/ajustes-22-11/escopo.md`, a seção B4; o pedido: `pedidos/B4.md`; a lista: `lista-b4.md`). A
+lição: [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]].
 - **A caixa real de cada modelo** (o `lab/caixas_reais.py` escreve o `data/devilsden_decoracao/caixas_reais.json`): por móvel x estado x
   variante x parte, virado para o norte, as caixas dos elementos com o giro do FaceBakery (a alinhada; a de 22,5 e 45 graus como caixa
   orientada: o envelope dela seria maior que ela) e a máscara das 27 células (a dele e as 26 vizinhas) em que cada uma entra mais de 0,05 px.
-  As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.324 caixas, 490 que passam da célula; 680 KB). O
+  As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.344 caixas, 490 que passam da célula; 681 KB). O estado com
+  mais de um modelo, que o jogo sorteia pela posição (o "_b" espelhado dos livros caídos, das garrafas de vidro, das latas amassadas e da
+  sacola rasgada), grava a UNIÃO das caixas de todos (o lado seguro; a revisão da junção 30). Na memória, a tabela guarda só o norte, em
+  dados planos, e cada caixa se vira na hora da conta: 2,6 MB (2.767.616 bytes, a conta dos vetores no `NadaDentroDeNadaTest.aTabelaCabeNoHeap`) (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
   `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` refaz a tabela em Java a partir dos JSON e reprova a velha: o modelo novo pede o lab.
 - **A conta** (`CaixasDaMobilia`, sem o jogo): a geometria virada pelo rumo; o bloco do mundo de cada móvel (a regra do
   `Mobiliar.porNoLugar`: o de parede no bloco de cima do piso, o pendurado e o do ar no y dele, o quadro no de cima); a PENETRAÇÃO pelo eixo
@@ -1420,29 +1424,33 @@ ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do 
   mesmo móvel: o assento de embarque, a longarina, o check-in e a esteira dele, o console de radar, o balcão refrigerado, o espelho falso, o
   quadro da investigação, as esteiras, a mesa do refeitório, o organizador de fila, a grade e a porta da cela, o corrimão, a faixa-guia, o
   trilho de ganchos, o cordão das bandeirinhas e o pneu pintado); os DOMINÓS (a porta-pallet da 3I e, proposta da B4, a gôndola do mercado
-  saqueado); a cortina de trilho de 3 blocos; os COMPOSTOS, proposta da B4 (o par de móveis diferentes que o código cola de propósito: a
-  grade da cela e a porta dela, 0,77 px; o pórtico detector ao lado do túnel do raio-x, 0,4 px e 1,77 px na variante 2 do raio-x: pela regra
-  pura, a porta sairia da cela e o pórtico de 46% das revistas; a coifa caída ao lado do fogão industrial, 0,38 px: o Comercio4D a põe sempre
-  ali, e nenhuma ficaria); e, proposta da B4, a CAMADA DO CHÃO (o desenho rente ao piso até 1 px: a papelada, as folhas,
+  saqueado); a cortina de trilho de 3 blocos; os COMPOSTOS, proposta da B4 (o par de móveis diferentes que o código cola de propósito, só no ARRANJO dele: lado a lado,
+  face com face, e até o teto: a grade e a porta da cela, 1 px; o pórtico ao lado do túnel do raio-x, 2 px; a coifa caída ao lado do fogão
+  industrial, o medidor de bagagem torto ao lado do balcão do portão e o computador no chão ao lado da mesa de baia, 0,5 px; pela regra pura,
+  a porta sairia da cela, o pórtico de 46% das revistas, e nenhuma coifa caída, nenhum medidor torto do portão e nenhum computador v4 do lado
+  da baia ficariam; o pórtico tombado deitado em cima da esteira, 4 px, é briga); e, proposta da B4, a CAMADA DO CHÃO (só pelo desenho, a mesma conta na recontagem do lab: rente ao piso, até 1 px: a papelada, as folhas,
   as cédulas soltas, o lixo espalhado, o forro deitado: o papel que passa por baixo da beira de um móvel está debaixo dele, não dentro).
 - **Só a decoração contra a decoração:** a parede, o chão, o entulho (o escopo: 56 de lado e 20 no chão no mundo do dono) e os emprestados
   das Ruínas e dos Carros (a luminária caída) são outra família. A base e a indústria (as listas do `InterioresDaBase` e do
-  `InterioresDaIndustria`) não passam pelo `parteDois`: o passe não as cobre.
+  `InterioresDaIndustria`) não passam pelo `parteDois`: o passe não as cobre, nem o lixo do térreo (o `Rua4D.noTerreo`) e os
+  guardados (o baú que vira móvel, posto pelo `Mobiliar`). A medida: nas 120 bases da amostra do `InterioresDaBaseTest`, 45 brigas em 33.839 peças (0,13%); nas 720 obras da indústria do `Frente4ATest`, 68 em 94.174 (0,07%; a maior parte, 22, o armário de aço contra a porta-pallet); o lixo do térreo e os guardados não têm medida própria, mas o save novo da B4 (todos os blocos da decoração da área das fotos, com eles) deu 0 pares (o `NadaDentroDeNadaTest.aBaseEAIndustriaForaDoPasse` e o `--conta`, 22/11/2026). A decisão do dono de estender o passe a elas está na
+  `docs/design/estudos/alpha-jogavel/lista-do-depois.md`.
 - **A regra de antes** (`RegraDaSobreposicao`, o molde da `RegraDaAutoauditoria`): as provas das frentes de antes que afirmam as digitais e as
   frações rodam nela; a prova da B4 é o `NadaDentroDeNadaTest` (o par do print, 1,0 px nos 4 rumos; nas amostras, nenhuma briga com a
   regra e o limite: só muda a peça que brigava, o estado voltado ou fora; a regra do mundo inteira, o `InterioresTest.conferir`, que ganhou
-  a asserção "objeto dentro de objeto"). Medido em 22/11/2026: nos 20 tipos da amostra das digitais (840 prédios), 178 brigas na
-  regra de antes e 0 com a regra (133 estados voltados, 36 peças fora; a digital de 17 dos 20 tipos muda, o parque, a igreja e a feira não);
+  a asserção "objeto dentro de objeto"). Medido em 22/11/2026: nos 20 tipos da amostra das digitais (840 prédios), 177 brigas na
+  regra de antes e 0 com a regra (134 estados voltados, 34 peças fora; a digital de 17 dos 20 tipos muda, o parque, a igreja e a feira não);
   na amostra das frentes (2.440 prédios: a delegacia, o terminal, o presídio, a praça, o parque, o sobrado, a casa, o hospital, os postos, os
-  bombeiros, o esqueleto, o muro, a estação, a plataforma, o armazém), 555 e 0 (430 voltados, 95 fora). Nenhum móvel x variante some das
-  amostras, fora os declarados (o `PODEM_SUMIR`: o armário aéreo despencado, que não fica em cima do fogão nem da pia, e o medidor de bagagem
-  no estado 2, que passa 1,97 px de um lado). Com a regra ligada passam inteiros a autoauditoria (os mínimos e a complementaridade), o
+  bombeiros, o esqueleto, o muro, a estação, a plataforma, o armazém), 554 e 0 (430 voltados, 94 fora). Nenhum móvel x variante some das
+  amostras, fora os declarados (o `PODEM_SUMIR`: o armário aéreo despencado, que não fica em cima do fogão nem da pia); o que sai de cada móvel
+  fica em até 15% dele (o teto afirmado). Com a regra ligada passam inteiros a autoauditoria (os mínimos e a complementaridade), o
   aeroporto, o loot, os guardados, a 2S, o comércio e as prévias; as provas da 2A, 3D, 4A, 4S, 4D, das digitais da 2S e o InterioresTest
   rodam na regra de antes (elas afirmam o mundo de antes).
 - **No mundo:** `python lab/caixas_reais.py --conta <pasta do mundo> [x0 z0 x1 z1]` reconta os pares num save (só lê; a mesma tabela e as
   mesmas exceções); o roteiro `ajuste-b4-sobreposicao` (a semente do dono: a farmácia do print e um caso de cada família). Num mundo
   novo com a semente do dono, os pares do save dele voltam nos mesmos lugares: na área das fotos, 9 pares em 1.489 blocos no main e 0 em
-  1.485 com a B4 (22/11/2026).
+  1.485 com a B4 (22/11/2026). A prancha ANTES/DEPOIS: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b4-nada-dentro-de-nada.jpg` (as
+  rodadas do roteiro no main e no ramo ajuste-b4).
 
 ## Onde quebra, e como se percebe
 - **Um móvel dentro do outro** (a B4): o modelo novo sem a tabela (o `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` reprova: rodar
@@ -1549,4 +1557,4 @@ ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do 
   `lab/caixas_reais.py`, a da recontagem), com o porquê.
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · a lição [[../aprendizados/a-parede-do-piso-nao-e-a-de-cima]] (o que se pendura confere a parede no bloco dele) · [[22-o-loot]] (o loot dos móveis, a L1)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · a lição [[../aprendizados/a-parede-do-piso-nao-e-a-de-cima]] (o que se pendura confere a parede no bloco dele) · [[22-o-loot]] (o loot dos móveis, a L1)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]] · a lição [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]] (a B4: nada dentro de nada)
