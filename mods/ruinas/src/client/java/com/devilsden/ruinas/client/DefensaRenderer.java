@@ -31,9 +31,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * trilhos; a opção B do escopo, como a lança da cancela e o arame da cerca): as faces do DesenhoDaDefensa (a lâmina de junta a junta, a
  * ponta, o corte e o poste), com as texturas do modelo de antes no atlas dos blocos. UMA passada só, num tipo de desenho só (o recorte das
  * entidades no atlas dos blocos, sem o descarte das faces de trás): a ferrugem é a outra textura, nunca uma camada por cima (a lição
- * o-iris-inverte-as-passadas-do-block-entity). O vizinho que faltou (o bloco quebrado, o chunk carregado sem ele) vira o CORTE (o "faltou"
- * do FiosRenderer), conferido a cada 40 tiques. Desenhado mesmo fora da tela do bloco (a lâmina passa dele), uma vez por quadro e só no
- * campo de visão (GuardaDoQuadro), até 256 blocos (o alcance do Ultra: a defensa some só com o chão).
+ * o-iris-inverte-as-passadas-do-block-entity). A PONTA de cada lado sai do vizinho que está no mundo (o DesenhoDaDefensa.fim, conferido a
+ * cada 40 tiques; a revisão da junção 30, 22/11/2026: a existência é pelo chão do mundo de cada coluna, e a geração não sabe do vizinho
+ * de outro chunk): o vizinho de pé CONTINUA; sem ele, a PONTA descendo ao chão ou o CORTE da ficha; o chunk dele ainda não carregado,
+ * continua. Desenhado mesmo fora da tela do bloco (a lâmina passa dele), uma vez por quadro e só no campo de visão (GuardaDoQuadro), até
+ * 256 blocos (o alcance do Ultra: a defensa some só com o chão).
  */
 public class DefensaRenderer implements BlockEntityRenderer<DefensaBlockEntity> {
 	private static final ResourceLocation LAMINA = DevilsDenRuinas.id("block/r3_lamina");
@@ -58,7 +60,8 @@ public class DefensaRenderer implements BlockEntityRenderer<DefensaBlockEntity> 
 		}
 		Level level = be.getLevel();
 		if (level != null && be.conferirVizinhos(level.getGameTime())) {
-			be.faltaram(faltou(level, be.getBlockPos(), f.fimA(), f.vizA()), faltou(level, be.getBlockPos(), f.fimB(), f.vizB()));
+			int forma = estado.getValue(BlocosDaRua3R.FORMA_7);
+			be.fins(fim(level, be.getBlockPos(), forma, f.fimA(), f.vizA()), fim(level, be.getBlockPos(), forma, f.fimB(), f.vizB()));
 		}
 		List<DesenhoDaDefensa.Quad> quads = be.quads();
 		Function<ResourceLocation, TextureAtlasSprite> atlas = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS);
@@ -79,27 +82,25 @@ public class DefensaRenderer implements BlockEntityRenderer<DefensaBlockEntity> 
 	}
 
 	/**
-	 * A ponta que CONTINUA perdeu o vizinho? (o chunk dele carregado e nenhuma defensa no bloco dono dele, um bloco para cima ou para baixo:
-	 * o jogador quebrou, ou a coluna era de outra estrada)
+	 * O fim de uma ponta pelo vizinho no mundo: a defensa no bloco dono dele (um bloco para cima ou para baixo) pela forma dela; sem ela, o
+	 * padrão da ficha (a PONTA ou o CORTE); o chunk dele ainda não carregado, CONTINUA (como o "faltou" do FiosRenderer).
 	 */
-	private static boolean faltou(Level level, BlockPos origem, int fim, int vizinho) {
-		if (fim != FichaDaDefensa.CONTINUA) {
-			return false;
-		}
+	private static int fim(Level level, BlockPos origem, int minhaForma, int padrao, int vizinho) {
 		int[] d = FichaDaDefensa.doVizinho(vizinho);
 		if (d == null) {
-			return true;
+			return padrao;
 		}
 		BlockPos alvo = origem.offset(d[0], d[1], d[2]);
 		if (!level.hasChunkAt(alvo)) {
-			return false;
+			return FichaDaDefensa.CONTINUA;
 		}
 		for (int dy = -1; dy <= 1; dy++) {
-			if (level.getBlockState(alvo.offset(0, dy, 0)).is(BlocosDaRua3R.DEFENSA_METALICA)) {
-				return false;
+			BlockState s = level.getBlockState(alvo.offset(0, dy, 0));
+			if (s.is(BlocosDaRua3R.DEFENSA_METALICA)) {
+				return DesenhoDaDefensa.fim(minhaForma, s.getValue(BlocosDaRua3R.FORMA_7), padrao);
 			}
 		}
-		return true;
+		return DesenhoDaDefensa.fim(minhaForma, -1, padrao);
 	}
 
 	@Override

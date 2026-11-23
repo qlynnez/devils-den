@@ -257,6 +257,36 @@ public final class TracadoDaDefensa {
 		return null;
 	}
 
+	/**
+	 * O pedaço do lado que passa pela coluna (x, z), com os vizinhos, ou null: o da dona, ou o da faixa dela (no comum, a coluna com o
+	 * inteiro da faixa no eixo dele; no da troca, a coluna dentro da caixa da corda), o de meio mais perto (a até 1,5). A outra coluna do
+	 * acostamento na faixa (a lâmina passa por ela) e o poste de luz perguntam por aqui (a revisão da junção 30, 22/11/2026).
+	 */
+	public static Vizinhanca daColuna(Trecho t, int lado, int x, int z, double estacao) {
+		int[] j = janela(t, estacao);
+		if (j == null) {
+			return null;
+		}
+		List<Pedaco> ps = pedacos(t, lado, j[0], j[1]);
+		Vizinhanca melhor = null;
+		double perto = 1.5;
+		for (int i = 2; i + 2 < ps.size(); i++) {
+			Pedaco p = ps.get(i);
+			if (p.dono(x, z)) {
+				return new Vizinhanca(ps.get(i - 1), p, ps.get(i + 1));
+			}
+			boolean naFaixa = p.comum() ? (p.a().eixo() == 0 ? x : z) == p.faixa()
+					: x + 1 > Math.min(p.a().x(), p.b().x()) && x < Math.max(p.a().x(), p.b().x()) && z + 1 > Math.min(p.a().z(), p.b().z())
+							&& z < Math.max(p.a().z(), p.b().z());
+			double d = Math.hypot(p.meioX() - (x + 0.5), p.meioZ() - (z + 0.5));
+			if (naFaixa && d < perto) {
+				perto = d;
+				melhor = new Vizinhanca(ps.get(i - 1), p, ps.get(i + 1));
+			}
+		}
+		return melhor;
+	}
+
 	/** O pedaço do lado que contém a estação s (da entrada, incluída, à saída), com os vizinhos, ou null. */
 	public static Vizinhanca naEstacao(Trecho t, int lado, double s) {
 		int[] j = janela(t, s);

@@ -885,7 +885,7 @@ a caçamba vai a ~20% dos esqueletos, e as de antes e a do muro ficam onde estav
 | o quê | onde e quanto (⚑) |
 |---|---|
 | a borracharia de beira de estrada (LA 16) | um lugar novo na `PlantaDaRodovia`, depois dos postos e no fim da lista dos prédios (os postos e o sorteio deles ficam os de antes; quem lê os prédios da rodovia, a cerca, as placas e a pista de terra, foge dela como foge do posto): a cada 1.200 blocos, 80% de tentar; nunca a menos de 600 de um posto, de outra ou da beira de uma cidade; o lote de 10 a 12 por 9 a 11 a 7 do meio da pista, a pista plana, o chão a até 3 do piso; o tipo novo `Predio.Tipo.BORRACHARIA` (a decoração a mobília como a OFICINA do posto); o desenho no `Borracharias` |
-| a defensa metálica (LA 17) | na coluna de fora do acostamento da rodovia, um bloco acima dele (`Defensas.naColuna`, chamada da `Estrada` coluna a coluna; desde a defensa contínua, só na coluna dona de um pedaço da linha, pela conta pura): na ponte, no lugar da mureta, em 80% dos pedaços de 64; no aterro alto (o asfalto a 3 ou mais do chão) em 60%; na curva fechada (mais de 25 graus em 40) em 15%. O estado em pedaços de 8: inteira; amassada para fora 8%; arrancada 6% (de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado); a lâmina no chão com os postes de pé 5%; os postes tortos 5%; a ferrugem forte em 25% dos pedaços de 64. Nenhum bloco da pista muda. ⚑ Desde 22/11/2026 é a DEFENSA CONTÍNUA (a frente B3 dos ajustes da Alpha, a seção abaixo): um bloco por pedaço da linha, a lâmina desenhada de junta a junta. Antes, a lâmina olhava para a pista no ângulo dela (o FACING e o ângulo fino de 22,5 graus), e este doc dizia "os blocos vizinhos na diagonal emendam": o medido no save do dono (o escopo dos ajustes, a seção B3) desmentiu; só emendavam a 0°, a 90° e na diagonal exata de 45°. O contrato `amassadas(rodovias, trecho)` dá à 3C os pedaços amassados que existem pela conta (o chão cru do greide no meio de cada um), fora das cidades das pontas (o `Defensas.naCidadeDaPonta`: a 7ª rodada de fotos achou a amassada da conta numa rua da metrópole) |
+| a defensa metálica (LA 17) | na coluna de fora do acostamento da rodovia, um bloco acima dele (`Defensas.naColuna`, chamada da `Estrada` coluna a coluna, com o chão que a Estrada lê; desde a defensa contínua, só na coluna dona de um pedaço da linha): na ponte, no lugar da mureta, em 80% dos pedaços de 64; no aterro alto (o asfalto a 3 ou mais do chão) em 60%; na curva fechada (mais de 25 graus em 40) em 15%. O estado em pedaços de 8: inteira; amassada para fora 8%; arrancada 6% (de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado); a lâmina no chão com os postes de pé 5%; os postes tortos 5%; a ferrugem forte em 25% dos pedaços de 64. Nenhum bloco da pista muda. ⚑ Desde 22/11/2026 é a DEFENSA CONTÍNUA (a frente B3 dos ajustes da Alpha, a seção abaixo): um bloco por pedaço da linha, a lâmina desenhada de junta a junta. Antes, a lâmina olhava para a pista no ângulo dela (o FACING e o ângulo fino de 22,5 graus), e este doc dizia "os blocos vizinhos na diagonal emendam": o medido no save do dono (o escopo dos ajustes, a seção B3) desmentiu; só emendavam a 0°, a 90° e na diagonal exata de 45°. O contrato `amassadas(rodovias, trecho)` dá à 3C os pedaços amassados que existem pela conta (o chão cru do greide no meio de cada um), fora das cidades das pontas (o `Defensas.naCidadeDaPonta`: a 7ª rodada de fotos achou a amassada da conta numa rua da metrópole) |
 
 **Os blocos** (o `BlocosDaRua3R`; as texturas 16 × 16 por código, os modelos e os blockstates do `lab/gera_rua_3r.py`, com a prévia
 ampliada; a vitrine `/dd rua3r vitrine`): o `cartaz_colado` (as 18 imagens, as 6 formas), o `cartaz_no_poste`, o `tapume` (com o cartaz
@@ -911,34 +911,57 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   coluna do ponto da linha no meio da faixa (a até 0,5 da linha: no acostamento). O da troca de eixo (perto de 45°: da última junta de x à
   primeira de z) e o comum cujo dono cairia fora do acostamento escolhem, entre as colunas perto da corda, a primeira no acostamento que
   não é a de um vizinho. Um bloco por pedaço: nunca dois na mesma faixa, nenhuma escada.
-- **A existência** (`Defensas.situacao`, pura): a estação do meio entre 8 e o comprimento − 8, fora da cidade da ponta, o `onde` pelo CHÃO
-  CRU do greide no meio do pedaço (como a cruz e o contrato `amassadas`; antes, o chão do mundo de cada coluna: algumas colunas mudaram, e
-  nenhuma digital mede), o `temNoPedaco` e a `forma` de antes. A pista destruída, o pedaço sem dono e a arrancada não têm bloco.
+- **A existência** (`Defensas.situacao`): a estação do meio entre 8 e o comprimento − 8, fora da cidade da ponta, o `onde` pelo CHÃO DO
+  MUNDO da coluna dona (o h, o chão e a ponte que a `Estrada` já leu nela, como antes da B3), o `temNoPedaco` e a `forma` de antes. A
+  pista destruída, o pedaço sem dono e a arrancada não têm bloco. ⚑ A 1ª versão (22/11/2026, o merge da junção 30) decidia pelo chão
+  cru do greide (o `getBaseHeight`): a revisão da junção 30 achou que ele não vê os carvers (o cânion, a ravina) nem as crateras, e a
+  defensa sumia das pontes deles (a curva torta do print perdeu um pedaço, que virou mureta); e que ele custava ~2 ms por coluna dona de
+  toda rodovia (~32 medidas por chunk, ~64 a 200 ms). O chão do mundo da própria coluna não custa nada e vê a ponte que a Estrada fez.
 - **A ficha** (`FichaDaDefensa`, no block entity do dono, o `DefensaBlockEntity`): a entrada, o meio e a saída (relativos ao bloco), o
   NÍVEL (o greide contínuo + 0,75: a pista com a laje, a ±4 px; a lâmina sobe sem degrau), a normal para a pista em cada junta (a
   meia-esquadria: o canto de um é o do vizinho), o amassado (a amassada e o poste torto como um afundamento contínuo, o seno do pedaço de
-  8: ⚑ proposta do agente), o FIM de cada ponta (CONTINUA, PONTA ou CORTE), o bloco dono de cada vizinho e o poste.
-- **Os fins:** o vizinho sem defensa pelo projeto dá a PONTA (a lâmina desce até o chão: a forma 5 no estado, a peça que nunca tinha sido
-  posta); o vizinho estragado (a arrancada, o só o poste, a pendurada, a lâmina no chão, a pista destruída) dá o CORTE (a lâmina acaba seca,
-  tampada). No cliente, o vizinho que faltou (quebrado; a coluna de outra estrada) vira o CORTE (o "faltou" do `FiosRenderer`).
+  8: ⚑ proposta do agente), o fim PADRÃO de cada ponta (o que vale sem o vizinho), o bloco dono de cada vizinho e o poste. A ficha não lê
+  o chão do vizinho: o chunk dele pode nem existir.
+- **Os fins, pelo vizinho que está** (no cliente, o `DesenhoDaDefensa.fim`, conferido a cada 40 tiques): as duas lâminas de pé
+  CONTINUAM; o vizinho estragado (o só o poste, a pendurada, a deitada) dá o CORTE (a deitada nunca continua: ela fica no chão do próprio
+  bloco, e na subida o vizinho está um bloco acima; cada pedaço caído fica tampado); sem o vizinho, o padrão da
+  ficha: o CORTE se ele é estrago pela conta pura (a arrancada que falta, a pista destruída), a PONTA se não (a lâmina desce até o chão: o
+  trecho acaba, ou a coluna é de outra estrada, ou o jogador a quebrou). O chunk do vizinho ainda não carregado: continua. Os dois lados de
+  uma emenda acham o mesmo. A colisão (o servidor não confere o vizinho) é a das duas pontas continuando.
 - **Os postes:** um a cada 2 pedaços (a faixa par; o da troca sempre), como nas defensas de verdade; o só o poste e a pendurada, o deles.
 - **O bloco** (`DefensaMetalica`, a `PecaDaRua3` com o `EntityBlock`): o estado `continua` (o da geração) tem o modelo vazio; o de antes
   (os saves velhos, a vitrine, o item) fica com o modelo de antes. A forma de colisão segue a corda (as caixas do `DesenhoDaDefensa`,
   guardadas no block entity; a forma dinâmica); a luz, a oclusão e o apoio não leem o block entity (o fio da luz e o da malha).
 - **O desenho** (`DefensaRenderer`, pelo `DesenhoDaDefensa`, puro): a lâmina de 2 px de junta a junta pelo meio, de 5 a 10 px acima do
-  nível, de 3 a 5 px da linha para a pista; o poste de C atrás dela. UMA passada (o recorte das entidades no atlas dos blocos, sem o descarte
+  nível, de 3 a 5 px da linha para a pista; o poste de C atrás dela. A seção de cada junta é cortada pela linha da faixa (o x ou o z inteiro
+  da junta, pela direção da linha ali; os dois vizinhos cortam igual): a lâmina de um dono não sai da faixa dele (antes, a quina passava
+  até 0,23 bloco para dentro da coluna seguinte: na ponta, no cubo da mureta); a ponta que não continua recua 0,005 (a tampa fora do
+  plano da face do bloco vizinho). UMA passada (o recorte das entidades no atlas dos blocos, sem o descarte
   das faces de trás): a ferrugem é a outra textura ([[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]]). A `GuardaDoQuadro` e
   até 256 blocos (a defensa some só com o chão).
+- **A mureta** (a revisão da junção 30): na ponte, a outra coluna do acostamento num pedaço com a defensa (o naColuna dá null porque
+  ela não é a dona) fica SEM a mureta (`Defensas.semMureta`: o pedaço da linha que passa por ela, o `TracadoDaDefensa.daColuna`, tem o bloco
+  pelo chão dela); antes, o cubo de concreto ficava atravessado pela lâmina (de 3% das colunas do acostamento a 15° a 28% a 44°). A mureta
+  fica só nos pedaços sem a defensa (as pontes sem ela, 20%, e os vãos da arrancada), como antes da B3.
 - **O poste de luz** no trecho com a defensa: some, como antes (o padrão do integrador). Antes sumia porque a lâmina não era firme por
-  cima (`Estrada.postes`); agora é a regra da conta (`Defensas.tiraOPoste`: o pedaço da linha na estação dele tem o bloco). A conta dos
-  postes e dos fios não muda.
-- **As provas:** o `DefensaContinuaTest` (o traçado sem escada nas rodovias do hash, a junta pelos dois vizinhos em janelas diferentes, os
-  cantos de cada emenda, a altura sem degrau, os fins, o poste a cada 2, a ficha pelo NBT, o poste de luz); o roteiro `ajuste-b3-defensa`
+  cima (`Estrada.postes`); agora é a mesma regra da mureta (`Defensas.tiraOPoste`: o pedaço da linha que passa pela coluna do poste tem o
+  bloco pelo chão dela, o que a `Estrada` leu antes de construí-la). A conta dos postes e dos fios não muda (⚠ o fio do vizinho de um poste
+  tirado acaba no meio do vão: já era assim antes da B3; está na lista do depois).
+- **O custo da geração:** nenhuma medida do chão cru (o `Rodovias.custo()`); o traçado é conta de geometria (~35 pedaços por coluna do
+  acostamento, sem mundo).
+- **As provas:** o `DefensaContinuaTest` (o traçado sem escada nas rodovias do hash, a junta pelos dois vizinhos em janelas diferentes, a
+  ficha pelo NBT, os fins pelo vizinho, e o conjunto com a Estrada: as colunas de verdade dela numa ponte em toda a rodovia, nenhum cubo da
+  mureta nem poste de luz onde a lâmina passa, os cantos de cada emenda, a altura sem degrau e nenhuma medida do chão cru); o roteiro `ajuste-b3-defensa`
   (o mundo novo da semente do dono: a reta, a curva torta do print, a subida, a ponte e a amassada, de perto e de longe, ANTES e DEPOIS, e o
   FPS na ponte no Baixo e no Ultra, com a máquina sozinha) e a prancha da frente ([[05-ferramentas-de-teste]]).
 - **O medido em 22/11/2026:** o `DefensaContinuaTest` nas 13 rodovias do hash: 48.048 pedaços, 12 da troca de eixo, nenhum sem dono,
-  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos; 1.622 emendas com o pior canto a 6e-8 bloco; a maior
-  inclinação da lâmina num pedaço 0,334 (a do greide). O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
+  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos. O conjunto com a Estrada (depois da revisão da junção 30: as
+  colunas da Estrada em 2.608 chunks, a ponte em toda a rodovia): 26.404 donas, 3.433 colunas do acostamento sem a mureta e 14.217 com
+  ela; nenhum ponto da lâmina dentro de um cubo da mureta; 23.722 emendas com o pior canto a 6e-8 bloco; a maior inclinação 0,334 (a do
+  greide); 234 dos 410 postes de luz tirados e nenhum onde a lâmina passa; nenhuma medida do chão cru. No jogo (o roteiro
+  `ajuste-b3-custo`, o mesmo caminho num mundo novo da semente do dono): o main fez 26.566 medidas do chão cru em 55,9 s; o ramo, depois
+  da revisão, 24.745 em 53,4 s (a diferença é a dos chunks que cada rodada gera; a defensa não soma nenhuma). O FPS na ponte com o código
+  final: 483 no Baixo (1,86 ms) e 49,1 no Ultra (19,8 ms), dentro das rodadas de antes. O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
   placa integrada), duas rodadas de cada lado: no Baixo (247 chunks), ANTES 442 e 503 FPS (a mediana 2,06 e 1,81 ms), DEPOIS 428 e 472
   (2,14 e 1,95 ms); no Ultra (935 chunks, o shader), ANTES 39,5 e 42,9 (24,3 e 22,7 ms), DEPOIS 50,2 e 45,8 (19,1 e 21,3 ms). A diferença
   fica dentro da variação entre rodadas do mesmo lado (13% no Baixo): o desenho da lâmina não pesa de um jeito que a medida veja. As

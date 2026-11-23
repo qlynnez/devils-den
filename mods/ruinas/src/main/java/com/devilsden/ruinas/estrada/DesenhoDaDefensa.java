@@ -41,6 +41,19 @@ public final class DesenhoDaDefensa {
 				|| forma == BlocosDaRua3R.PONTA;
 	}
 
+	/**
+	 * O FIM de uma ponta pelo vizinho que está no mundo (o cliente; a revisão da junção 30, 22/11/2026): a forma do bloco do vizinho, ou −1
+	 * sem ele. As duas lâminas de pé CONTINUAM; o resto dá o CORTE (o vizinho estragado: o só o poste, a pendurada, a deitada; e a deitada
+	 * nunca continua: ela fica no chão do próprio bloco, e na subida o vizinho está um bloco acima: cada pedaço caído fica tampado); sem o
+	 * vizinho, o PADRÃO da ficha (a PONTA, ou o CORTE do estrago pela conta). Os dois lados de uma emenda acham o mesmo.
+	 */
+	public static int fim(int minhaForma, int formaDoVizinho, int padrao) {
+		if (formaDoVizinho < 0) {
+			return padrao;
+		}
+		return dePe(minhaForma) && dePe(formaDoVizinho) ? FichaDaDefensa.CONTINUA : FichaDaDefensa.CORTE;
+	}
+
 	private static double[] p(double x, double y, double z) {
 		return new double[] {x, y, z};
 	}
@@ -73,11 +86,47 @@ public final class DesenhoDaDefensa {
 	private static final double[][] NO_CHAO = {{3, -2}, {5, -2}, {5, 3}, {3, 3}};
 
 	/** A seção de uma ponta da lâmina de pé: a do fim (o nível, o amassado) ou a da PONTA (descida ao chão do bloco: de −2 a 3 px). */
-	private static Secao secaoDaPonta(double x, double nivel, double z, double nx, double nz, double fora, double baixo, int fim) {
+	private static Secao secaoDaPonta(double x, double nivel, double z, double nx, double nz, double fora, double baixo, int fim, double[] meio) {
 		if (fim == FichaDaDefensa.PONTA) {
-			return secao(x, 0, z, nx, nz, NO_CHAO);
+			return naJunta(secao(x, 0, z, nx, nz, NO_CHAO), x, z, nx, nz, fim, meio);
 		}
-		return secao(x, nivel, z, nx, nz, dePe(fora, baixo));
+		return naJunta(secao(x, nivel, z, nx, nz, dePe(fora, baixo)), x, z, nx, nz, fim, meio);
+	}
+
+	/** O recuo da ponta que não continua para dentro da faixa (a tampa não fica no plano da face do bloco vizinho: as duas piscariam). */
+	static final double RECUO = 0.005;
+
+	/**
+	 * A seção da JUNTA cortada pela linha da faixa (a revisão da junção 30, 22/11/2026): cada canto anda ao longo da linha (a direção dela na
+	 * junta, perpendicular à normal) até o x inteiro da junta (a de eixo x: o x relativo inteiro) ou o z inteiro (a de eixo z). Antes, a seção
+	 * ia pela normal e a quina passava até 0,23 bloco para dentro da coluna da faixa seguinte (na ponta, para dentro do cubo da mureta). Os
+	 * dois vizinhos cortam igual (a mesma junta, a mesma normal); a ponta que não continua recua o RECUO para o lado do meio do pedaço.
+	 */
+	private static Secao naJunta(Secao s, double x, double z, double nx, double nz, int fim, double[] meio) {
+		int eixo = x == Math.rint(x) ? 0 : z == Math.rint(z) ? 1 : -1;
+		if (eixo < 0) {
+			return s;
+		}
+		double dx = nz;
+		double dz = -nx;
+		double de = eixo == 0 ? dx : dz;
+		if (Math.abs(de) < 0.2) {
+			return s;
+		}
+		double recuo = 0;
+		if (fim != FichaDaDefensa.CONTINUA) {
+			double para = eixo == 0 ? meio[0] - x : meio[1] - z;
+			recuo = Math.signum(para) * RECUO;
+		}
+		double[][] c = {s.ab(), s.fb(), s.ft(), s.at()};
+		double[][] r = new double[4][];
+		for (int i = 0; i < 4; i++) {
+			// o canto (x + n·nx, z + n·nz) anda t ao longo de (dx, dz) até a linha da faixa (mais o recuo)
+			double fora = (eixo == 0 ? c[i][0] - x : c[i][2] - z) - recuo;
+			double t = -fora / de;
+			r[i] = p(c[i][0] + t * dx, c[i][1], c[i][2] + t * dz);
+		}
+		return new Secao(r[0], r[1], r[2], r[3]);
 	}
 
 	/** O meio de duas seções (cada canto). */
@@ -88,14 +137,15 @@ public final class DesenhoDaDefensa {
 	/** As 3 seções da lâmina (a entrada, o meio, a saída) da forma, ou null (o só o poste). */
 	public static Secao[] secoes(FichaDaDefensa f, int forma) {
 		double[] nm = normalDoMeio(f);
+		double[] meio = {f.mx(), f.mz()};
 		if (dePe(forma)) {
 			Secao m = secao(f.mx(), f.my(), f.mz(), nm[0], nm[1], dePe(f.foraM(), f.baixoM()));
 			// a ponta de um lado só desce o pedaço inteiro: o meio a meia altura (a de dois lados, o pedaço sozinho, desce dos dois)
 			if (f.fimA() == FichaDaDefensa.PONTA ^ f.fimB() == FichaDaDefensa.PONTA) {
 				m = meio(m, secao(f.mx(), 0, f.mz(), nm[0], nm[1], NO_CHAO));
 			}
-			return new Secao[] {secaoDaPonta(f.ax(), f.ay(), f.az(), f.nax(), f.naz(), f.foraA(), f.baixoA(), f.fimA()), m,
-					secaoDaPonta(f.bx(), f.by(), f.bz(), f.nbx(), f.nbz(), f.foraB(), f.baixoB(), f.fimB())};
+			return new Secao[] {secaoDaPonta(f.ax(), f.ay(), f.az(), f.nax(), f.naz(), f.foraA(), f.baixoA(), f.fimA(), meio), m,
+					secaoDaPonta(f.bx(), f.by(), f.bz(), f.nbx(), f.nbz(), f.foraB(), f.baixoB(), f.fimB(), meio)};
 		}
 		double[][] ny;
 		if (forma == BlocosDaRua3R.LAMINA_NO_CHAO) {
@@ -107,8 +157,10 @@ public final class DesenhoDaDefensa {
 		} else {
 			return null;
 		}
-		return new Secao[] {secao(f.ax(), 0, f.az(), f.nax(), f.naz(), ny), secao(f.mx(), 0, f.mz(), nm[0], nm[1], ny),
-				secao(f.bx(), 0, f.bz(), f.nbx(), f.nbz(), ny)};
+		// a deitada e a pendurada nunca continuam (o chão de cada bloco): as duas pontas recuam
+		return new Secao[] {naJunta(secao(f.ax(), 0, f.az(), f.nax(), f.naz(), ny), f.ax(), f.az(), f.nax(), f.naz(), FichaDaDefensa.CORTE, meio),
+				secao(f.mx(), 0, f.mz(), nm[0], nm[1], ny),
+				naJunta(secao(f.bx(), 0, f.bz(), f.nbx(), f.nbz(), ny), f.bx(), f.bz(), f.nbx(), f.nbz(), FichaDaDefensa.CORTE, meio)};
 	}
 
 	/** As faces da defensa da ficha com a forma do estado (os fins já com o "faltou" do cliente). */

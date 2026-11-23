@@ -18,11 +18,11 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
 | B3-1 | **A linha da defensa**: a paralela em meia-esquadria a \|lado\| = borda − 0,5 (4,0 na rodovia: o meio do acostamento de 1), ponto a ponto da curva do trecho (os vértices a cada 4); é a linha do poste de luz e da cruz | classe nova `estrada/TracadoDaDefensa.java` | o teste: todo ponto da linha a 4,0 ± 0,01 do eixo (a `Povoados.posicao`) |
 | B3-2 | **As juntas e os pedaços**: nos segmentos de eixo maior x, a linha corta cada x inteiro; nos de z, cada z inteiro; um pedaço vai de uma junta à seguinte, e o pedaço da troca de eixo vai da última junta de x à primeira de z (a regra do escopo). A junta é calculada só com os dados do segmento: os dois vizinhos acham o mesmo número | `TracadoDaDefensa` | o teste: a saída de cada pedaço é a entrada do seguinte (a menos de 1e-9), em reta, curva, 45° e na troca de eixo |
 | B3-3 | **O dono**: um bloco por pedaço, a coluna que contém o ponto da linha no meio da faixa (no pedaço da troca, a coluna do acostamento mais perto da linha que não é a de um vizinho). Nunca dois no mesmo x da faixa; todo dono numa coluna de acostamento ou de ponte (\|lado\| em [3,5, 4,5)) | `TracadoDaDefensa` | o teste: em N rodovias da semente, um dono por pedaço, nenhum repetido, todos no acostamento |
-| B3-4 | **A existência pura** do pedaço (a estação do meio): s em [8, comprimento − 8], fora da cidade da ponta, não destruído, o `onde` pelo chão cru (`Greide.chaoEm` do dono, como a `Rua3R.temDefensa`), o `temNoPedaco` e a `forma` de hoje. Hoje a Estrada lia o chão do mundo: algumas colunas mudam (o escopo, "Os riscos") | `Defensas.java:104-134` (o `naColuna`) | o teste: a mesma resposta pelos dois vizinhos; nenhuma digital mede (a prova é o trem) |
+| B3-4 | **A existência** do pedaço (a estação do meio): s em [8, comprimento − 8], fora da cidade da ponta, não destruído, o `onde` pelo chão do mundo da coluna dona (o que a Estrada lê, como antes da B3), o `temNoPedaco` e a `forma` de hoje. ⚑ A 1ª versão era pelo chão cru do greide: a revisão da junção 30 a desfez (a seção 7) | `Defensas.situacao` | o teste do conjunto com a Estrada; nenhuma digital mede (a prova é o trem) |
 | B3-5 | **A ficha** (record puro, `estrada/FichaDaDefensa.java`): a entrada, o meio e a saída (x, y, z relativos ao bloco), a normal para a pista em cada ponta, o amassado de cada ponto, o tipo de cada ponta (CONTINUA, PONTA ou CORTE), o vizinho de cada lado (dx, dy, dz) e o poste; a codificação em int[] para o NBT | classe nova | o teste: ida e volta pelo NBT igual a 1/1024 de bloco |
 | B3-6 | **A altura contínua** (a subida sem degrau, §3.3 do pedido): a junta em `Greide.altura(s) + 0,75` (a pista com a laje, a ±4 px); as duas pontas de uma emenda na mesma altura | `TracadoDaDefensa` | o teste: nenhum degrau entre vizinhos (< 1e-6) na fileira da subida |
-| B3-7 | **Os postes a cada 2** (§3.4): o poste no pedaço de índice par da faixa (x ou z) e no da troca; o "só o poste" e a pendurada mantêm o deles | `TracadoDaDefensa` | o teste: em toda fileira, nunca 2 pedaços seguidos sem poste nem 2 seguidos com |
-| B3-8 | **As pontas** (§3.5): o fim de cada trecho pela conta (o vizinho sem defensa pelo projeto: o `onde`, o `temNoPedaco`, a cidade, o comprimento) é a PONTA (a forma 5 no estado e a lâmina descendo até o chão no desenho); o vizinho estragado (a arrancada, o só poste, a pendurada, a lâmina no chão, a pista destruída) é o CORTE (a lâmina acaba seca) | `Defensas` e `FichaDaDefensa` | o teste: toda fileira começa e acaba em PONTA ou CORTE; contagem das formas 5 > 0 |
+| B3-7 | **Os postes a cada 2** (§3.4): o poste no pedaço de índice par da faixa (x ou z) e no da troca; o "só o poste" e a pendurada mantêm o deles | `TracadoDaDefensa` | nunca 2 pedaços seguidos sem poste (na troca de eixo podem sair 2 seguidos com: o da troca tem sempre) |
+| B3-8 | **As pontas** (§3.5): o fim de cada lado pelo vizinho que está no mundo (o cliente: o `DesenhoDaDefensa.fim`): de pé, CONTINUA; o estragado (o só poste, a pendurada, a deitada contra a de pé), o CORTE; sem ele, o padrão da ficha: o CORTE do estrago pela conta (a arrancada que falta, a pista destruída) ou a PONTA (a lâmina descendo até o chão). ⚑ A 1ª versão decidia na geração (e punha a forma 5 no estado) | `Defensas`, `FichaDaDefensa`, `DesenhoDaDefensa`, `DefensaRenderer` | o teste: a simetria da emenda; pontas e cortes > 0 |
 | B3-9 | **O amassado contínuo** (proposta do agente): a amassada e o poste torto viram um afundamento suave ao longo do pedaço de 8 (o seno, zero nas bordas do pedaço de 8): as pontas de uma emenda com o mesmo amassado | `FichaDaDefensa` | o teste: o amassado da saída igual ao da entrada do vizinho |
 
 ## 2. O bloco, o block entity e o desenho
@@ -40,7 +40,7 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
 | id | o que muda | onde | a prova |
 |---|---|---|---|
 | B3-15 | A Estrada pede a defensa com o greide (o `Rodovias` chega ao `construir`) e escreve a ficha no block entity depois do bloco | `Estrada.java:251-317` | as fotos; o teste do `naColuna` |
-| B3-16 | **O poste de luz no trecho com defensa: como hoje** (§3.6): some. Hoje some porque a lâmina não é firme por cima (`Estrada.java:513-520`); agora é uma regra da conta: o poste cujo pedaço da linha tem o bloco da defensa não nasce (a lâmina passa pela coluna vizinha do dono e o atravessaria). A conta dos postes (e dos fios) não muda | `Estrada.java:489-523` e `Defensas` | o teste: nenhum poste nascido num pedaço com defensa |
+| B3-16 | **O poste de luz no trecho com defensa: como hoje** (§3.6): some. Hoje some porque a lâmina não é firme por cima (`Estrada.java:513-520`); agora é a regra da mureta (a seção 7): o poste cujo pedaço da linha (o que passa pela coluna dele) tem o bloco pelo chão da coluna dele não nasce. A conta dos postes (e dos fios) não muda | `Estrada.postes` e `Defensas.tiraOPoste` | o teste do conjunto: nenhum poste de luz onde a lâmina passa |
 
 ## 4. As provas no jogo e os docs
 
@@ -53,6 +53,9 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
 | B3-21 | O doc 08 (a seção da defensa; a linha 865 corrigida: o medido desmente "os vizinhos na diagonal emendam"), o doc 05 (o roteiro) e a lição, se responder uma classe de propostas | `docs/arquitetura/08-cidades-e-estradas.md`, `05-ferramentas-de-teste.md` | o `python lab/t_docs.py` |
 
 ## 5. Fora desta frente (para a lista do depois)
+- O fio do poste de luz vizinho de um poste tirado pela defensa acaba no meio do vão, no ar (o `apagado` do `Estrada.postes` não inclui a
+  regra; já era assim antes da B3, quando o poste sumia pelo `isFaceSturdy`). Somar a regra ao `apagado` pede o chão do mundo da coluna
+  do poste vizinho, que pode estar noutro chunk (a revisão da junção 30, o achado baixo).
 - Os bloqueios militares nas rodovias tortas (a concertina, as barreiras em chicana e os sacos, em 4 direções e em escada:
   `BloqueiosMilitares.java:381-433`): o mesmo defeito, item à parte (o pedido, §3.7).
 - A vitrine da 3R (o `mods/dev`) continua com as peças de antes (fora das famílias desta frente): a defensa contínua se vê no mundo.
@@ -79,3 +82,24 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
   ponte dos dois lados, a amassada e a ponte no Ultra), nesta pasta; ANTES à esquerda, DEPOIS à direita, no Baixo.
 - **Fora:** o GameTest do bloco com a ficha (o escopo o listava; o pedido não, e os GameTests moram no `mods/dev`, fora das famílias desta
   frente): a ficha, a forma pela corda e o desenho foram provados no teste puro e nas fotos.
+
+## 7. A revisão da junção 30 (22/11/2026, o workflow wf_41b8eade-1a4)
+Três achados médios, consertados no ramo. A geometria não mudou (as juntas iguais pelos dois vizinhos, o determinismo entre chunks).
+
+| achado | o defeito | o conserto | a prova |
+|---|---|---|---|
+| 1. a mureta na ponte | a outra coluna do acostamento de um pedaço com a defensa (a lâmina passa por ela) caía na mureta: o cubo de concreto atravessado pela lâmina (de 3% das colunas a 15° a 28% a 44°) | `Defensas.semMureta` (o pedaço pelo `TracadoDaDefensa.daColuna`, pelo chão dela): sem a mureta; a mureta fica nos pedaços sem a defensa, como antes da B3 | o teste do conjunto: nenhum ponto da lâmina por dentro de um cubo |
+| 2. a ponte da ravina e da cratera | a existência pelo chão cru não via os carvers nem as crateras: a defensa sumia das pontes deles e a Estrada punha a mureta (a curva torta do print) | a opção (b) da revisão: a existência pelo chão do mundo da coluna dona (o que a Estrada lê); a ponta de cada lado pelo vizinho que está, no cliente; a colisão com as pontas continuando | o teste do conjunto (as emendas, a simetria dos fins) e a foto da curva torta refeita |
+| 3. o custo na geração | o chão cru (o `getBaseHeight`, ~2 ms) em toda coluna dona de toda rodovia, até 3 vezes onde há defensa | o chão do mundo já lido pela Estrada (o mesmo array para a defensa, a mureta e o poste de luz): nenhuma medida | o teste (as medidas do `Rodovias.custo()` iguais antes e depois das decisões) e o roteiro `ajuste-b3-custo` no main e no ramo |
+
+**As provas da seção 7** (22/11/2026, 22:54 a 23:22):
+- Na vaga leve: o `DefensaContinuaTest` 5 de 5 (o teste novo do conjunto com a Estrada, em 2.608 chunks com as colunas da Estrada: 26.404
+  donas, 3.433 colunas sem a mureta, 14.217 com ela, nenhum ponto da lâmina num cubo, 23.722 emendas a 6e-8, 234 de 410 postes tirados e
+  nenhum na lâmina, nenhuma medida do chão cru); o `Frente3RTest` 6 de 6; o `ObrasDaQuedaTest` 14 de 14 (a busca da chamada nova no
+  `Estrada.place`: a ordem a de antes); o `CacheDeFormasTest` 5 de 5.
+- O teste novo achou mais duas coisas, consertadas: a quina da seção na junta entrava até 0,23 bloco na coluna seguinte (na ponta, no cubo
+  da mureta): a seção agora é cortada pela linha da faixa; e a lâmina no chão "continuava" com a vizinha um bloco acima, na subida: ela
+  agora nunca continua (cada pedaço caído tampado).
+- O custo no jogo (o `ajuste-b3-custo`): o main 26.566 medidas do chão cru em 55,9 s, o ramo 24.745 em 53,4 s.
+- As fotos refeitas com o código final (o `ajuste-b3-defensa` e o `ajuste-b3-subida`, 23:13 a 23:21): a curva torta de volta com a
+  defensa na ponte da ravina; o FPS na ponte 483 no Baixo e 49,1 no Ultra. As pranchas `b3-defensa-1.jpg` e `b3-defensa-2.jpg` refeitas.
