@@ -1,6 +1,6 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 22/11/2026
+atualizado: 23/11/2026
 cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py
 ---
 
@@ -139,7 +139,8 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
     abaixo dele, em factor 5 ou mais. Não são do relevo: são de outras fontes (a lista do depois da B1). Todos os pedaços soltos de
     terreno da área foram de 316 (2.154 blocos) para 285 (596 blocos). O mundo novo do ANTES repete o save do dono: os mesmos 17
     pedaços com vão ≥ 20, nos mesmos lugares. O espigão da ruína da B2, em (−3043, 906), vira morro: o topo das colunas em volta
-    passou de Y 100–133 para Y 62–83, e a ruína dali muda junto.
+    passou de Y 100–133 para Y 62–83, e a ruína dali muda junto: na prova B1 + B2 (23/11/2026), as duas casas do print ficaram
+    assentadas no morro baixo ([[08-cidades-e-estradas#A ruína no morro (a B2 dos ajustes da Alpha, 22/11/2026)]]).
 
 ![O print do dono ANTES e DEPOIS do piso do factor](../design/estudos/alpha-jogavel/ajustes-22-11/b1-print-antes-depois.jpg)
 ![As ilhas ANTES e DEPOIS do piso do factor](../design/estudos/alpha-jogavel/ajustes-22-11/b1-ilhas-antes-depois.jpg)
