@@ -832,8 +832,10 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   aresta y 22, z 25) e na chapa (y 13); o vidro encolheu para o vão (x −11 a 11, y 13 a 20). Tudo dentro de z ≤ 25 e y ≤ 22: o perfil
   manual do HATCH (`lab/tipos_java.py`), a ficha e a Pegada não mudaram. Os amassados a cortam como ao vidro (o `zonear` em y 18: embaixo
   sem zona, em cima no teto) e o teto pesado a apara no teto baixo, como às colunas da cabine (nada passa do teto afundado). O táxi hatch é o
-  mesmo modelo. O hatch gerado de novo mudou o `.bbmodel` e os 7 PNG (a caixa de UV remontada: a ferrugem e a pintura de todo hatch saem
-  um pouco diferentes; só o desenho).
+  mesmo modelo. O hatch gerado de novo mudou o `.bbmodel` e os 7 PNG, mas a caixa de UV remontada só muda o lugar das faces no PNG: cada
+  face antiga sai com os mesmos texels (a semente da pintura é o nome da peça e da face, `lab/amassados.py`, `pintar`); à vista,
+  mudam só a moldura e o vidro traseiro menor (a revisão independente da junção 30, `wf_41b8eade-1a4`: as 4.890 faces com textura
+  nas 7 camadas, 0 texel opaco diferente).
 - **O hatch do teto cortado** (`lab/veiculos/_sem_teto.py`): a moldura sai junto com o vidro (o modelo e as texturas saíram iguais byte a
   byte) e a abertura é 0 (o META e o `TipoDeCarro`): a meia tampa, cuja dobradiça foi com o teto, não levanta; o porta-malas abre só pela
   tela (o sinal fica na ficha, sem desenho).
