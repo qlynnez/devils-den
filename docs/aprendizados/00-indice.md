@@ -8,7 +8,6 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
 coluna **a regra** antes de investigar qualquer coisa nova. São **86 lições** hoje.
-coluna **a regra** antes de investigar qualquer coisa nova. São **86 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
