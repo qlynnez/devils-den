@@ -1,0 +1,62 @@
+# A FRENTE B3 dos ajustes da Alpha, a revisão da junção 30 (22/11/2026): O CUSTO DA GERAÇÃO e as fotos refeitas da curva torta e da
+# ponte. O mundo NOVO da semente do dono (-977011983113982915), ao meio-dia, no degrau Baixo e na distância 12 (como o ajuste-b3-defensa),
+# o mesmo caminho no main e no ramo: a reta, a curva torta (as fotos: a defensa de volta na ponte da ravina), a subida, a ponte (as fotos:
+# nenhum cubo da mureta na lâmina) e a amassada; no fim, o dd ir_estrada escreve no log o Rodovias.custo() ("N medidas do chão em T ms"):
+# as medidas do chão cru (o getBaseHeight, ~2 ms cada) de toda a geração até ali. A defensa não deve somar nenhuma.
+#   bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris ajuste-b3-custo
+limite 30
+mundo teste_b3_custo -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando gamemode spectator
+comando ddc graficos degrau baixo
+sincronizar 200
+esperar 100
+distancia 12
+# ------------------------------------------------------------------------------------------ 1. a reta
+comando dd ir -4818 425 3 14 5
+sincronizar 6000
+esperar 400
+# ------------------------------------------------------------------------------------------ 2. a curva torta do print (as fotos refeitas)
+comando dd ir -5044 795 3 -86 5
+sincronizar 6000
+esperar 400
+comando tp @s -5045.5 60.0 794.5 -86.2 4.6
+sincronizar 200
+esperar 60
+foto b3_curva_perto
+comando tp @s -5047.5 66.0 789.5 -69.4 22.8
+sincronizar 200
+esperar 60
+foto b3_curva_longe
+# ------------------------------------------------------------------------------------------ 3. a subida
+comando dd ir -5505 882 3 77 0
+sincronizar 6000
+esperar 400
+# ------------------------------------------------------------------------------------------ 4. a ponte (as fotos refeitas)
+comando dd ir -6305 981 3 -103 8
+sincronizar 6000
+esperar 400
+comando tp @s -6305.5 69.0 981.0 -103.1 7.8
+sincronizar 200
+esperar 60
+foto b3_ponte_perto
+comando tp @s -6293.5 73.0 996.5 173.3 19.6
+sincronizar 200
+esperar 60
+foto b3_ponte_longe
+# ------------------------------------------------------------------------------------------ 5. a amassada
+comando dd ir -5715 899 3 -48 23
+sincronizar 6000
+esperar 400
+# ------------------------------------------------------------------------------------------ 6. o custo da geração até aqui (o log do dd ir_estrada)
+comando dd ir_estrada qualquer lado 10 5 20
+sincronizar 2000
+esperar 100
+sair

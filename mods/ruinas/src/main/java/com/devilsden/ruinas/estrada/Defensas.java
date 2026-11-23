@@ -6,23 +6,32 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.devilsden.ruinas.BlocosDaRua3R;
+import com.devilsden.ruinas.bloco.DefensaBlockEntity;
 import com.devilsden.ruinas.cidade.RegraDa3R;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A DEFENSA METÁLICA (o guard-rail; a decoração parte 3, a onda 3, a frente 3R, 31/10/2026; a lista §3.17, LA 17; ⚑ os números são proposta
- * do agente, para o dono julgar nas fotos): na coluna de fora do acostamento da rodovia, um bloco acima dele, onde a rodovia é PONTE (no
- * lugar da mureta: 80% das pontes), ATERRO ALTO (o asfalto a 3 ou mais do chão: 60%) ou CURVA fechada (a direção virando mais de 25 graus
- * em 40 blocos: 15%). Decidida coluna a coluna na Estrada, com o chão que a Estrada lê (o mesmo que decide o aterro e a ponte), em pedaços
- * de 64 ao longo da estação (o sal próprio, os canais 2460 a 2469); nenhum bloco da pista muda, e nenhum laço pergunta a outros trechos.
- * O estado em pedaços de 8: inteira; AMASSADA para fora (8%: a cena do carro batido nela é do Carros, pelo contrato amassadas); ARRANCADA
- * (6%: de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado na encosta); a LÂMINA NO CHÃO com os postes de pé (5%); os POSTES
- * TORTOS (5%); a ferrugem forte em 25% dos pedaços de 64. A lâmina olha para a pista, no ângulo dela (de 22,5 em 22,5 graus).
+ * do agente, para o dono julgar nas fotos): no acostamento da rodovia, um bloco acima dele, onde a rodovia é PONTE (no lugar da mureta: 80%
+ * das pontes), ATERRO ALTO (o asfalto a 3 ou mais do chão: 60%) ou CURVA fechada (a direção virando mais de 25 graus em 40 blocos: 15%), em
+ * pedaços de 64 ao longo da estação (o sal próprio, os canais 2460 a 2469); nenhum bloco da pista muda, e nenhum laço pergunta a outros
+ * trechos. O estado em pedaços de 8: inteira; AMASSADA para fora (8%: a cena do carro batido nela é do Carros, pelo contrato amassadas);
+ * ARRANCADA (6%: de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado na encosta); a LÂMINA NO CHÃO com os postes de pé (5%);
+ * os POSTES TORTOS (5%); a ferrugem forte em 25% dos pedaços de 64.
+ * <p>
+ * A DEFENSA CONTÍNUA (a frente B3 dos ajustes da Alpha, 22/11/2026; o dono: "os guard rails [...] são blocos que não se conectam"): a
+ * linha é a do TracadoDaDefensa (a paralela a borda − 0,5, um bloco por pedaço, sem escada: conta pura, as juntas iguais pelos dois
+ * vizinhos); a existência é a do pedaço pelo chão do mundo da coluna dona (o que a Estrada lê: a ponte da ravina e da cratera conta); o
+ * bloco leva o estado contínuo (o modelo vazio) e a FICHA no block entity, e o cliente desenha a lâmina de junta a junta, na altura
+ * contínua (sem o degrau nas subidas), com a ponta decidida pelo vizinho que está (CONTINUA; sem ele, a PONTA descendo ao chão ou o
+ * CORTE) e um poste a cada 2 pedaços (o DesenhoDaDefensa). A mureta e o poste de luz perguntam pela mesma regra, com o chão deles.
  */
 public final class Defensas {
 	/** O sal da defensa (os canais 2460 a 2469). */
@@ -101,36 +110,188 @@ public final class Defensas {
 		return BlocosDaRua3R.DEFENSA_INTEIRA;
 	}
 
+	// ============================================================================ a defensa contínua (a frente B3 dos ajustes, 22/11/2026)
+	/** O NÍVEL da lâmina: o greide contínuo mais isto (a pista com a laje, a ±4 px: o meio-bloco do asfalto em h + 1 ou h + 1,5). */
+	public static final double NIVEL = 0.75;
+
+	/** A defensa de uma coluna: o estado do bloco (o contínuo) e a ficha do block entity. */
+	public record Defensa(BlockState estado, FichaDaDefensa ficha) {
+	}
+
+	/** O que a conta diz de um pedaço da linha: a forma (−1: nenhum bloco) e se a defensa está no PROJETO ali. */
+	record Situacao(int forma, boolean projeto) {
+	}
+
 	/**
-	 * A defensa da coluna da Estrada (o trecho, a estação, o lado; o asfalto h, o chão do mundo, a ponte), ou null: só na rodovia, só na coluna
-	 * de fora do acostamento, só onde a rodovia pede e o pedaço tem.
+	 * A situação do pedaço pelo CHÃO DA COLUNA QUE PERGUNTA (o h, o chão e a ponte que a Estrada leu do mundo nela: a ravina, o cânion e a
+	 * cratera, que o chão cru do greide não vê, fazem a ponte). A revisão da junção 30 (22/11/2026): antes, a conta pura pelo chão cru tirava
+	 * a defensa das pontes de carver e media o getBaseHeight (~2 ms) em toda coluna dona. A estação é a do meio do pedaço; fora da faixa de
+	 * 8 a comprimento − 8 e na cidade da ponta, nada; a pista destruída, o pedaço sem dono e a arrancada não têm bloco.
 	 */
-	public static BlockState naColuna(Estrada.Coluna c, int h, int chao, boolean ponte, Desgaste d) {
-		if (!RegraDa3R.ativa()) {
-			return null;
+	static Situacao situacao(Rodovias r, Trecho t, int lado, TracadoDaDefensa.Pedaco p, int h, int chao, boolean ponte) {
+		double s = p.estacao();
+		if (s < 8 || s > t.comprimento() - 8 || naCidadeDaPonta(t, p.meioX(), p.meioZ())) {
+			return new Situacao(-1, false);
 		}
+		if (r.desgaste().destruido(t, s)) {
+			return new Situacao(-1, true);
+		}
+		Onde onde = onde(t, s, h, chao, ponte);
+		if (onde == null || !temNoPedaco(t, s, lado, onde)) {
+			return new Situacao(-1, false);
+		}
+		if (!p.temDono()) {
+			return new Situacao(-1, true);
+		}
+		return new Situacao(forma(t, s, lado), true);
+	}
+
+	/**
+	 * O fim PADRÃO da ponta que dá para o vizinho, o que vale quando o bloco dele não está no mundo (o cliente decide pelo vizinho que está:
+	 * o DesenhoDaDefensa.fim): o CORTE se o vizinho é estrago pela conta pura (a arrancada que falta, a pista destruída); a PONTA se não (o
+	 * trecho acaba: o chão do vizinho não pediu a defensa, ou ele é de outra estrada). Não lê o chão do vizinho: o chunk dele pode nem existir.
+	 */
+	static int fimSemVizinho(Rodovias r, Trecho t, int lado, TracadoDaDefensa.Pedaco q) {
+		double s = q.estacao();
+		if (s >= 8 && s <= t.comprimento() - 8 && !naCidadeDaPonta(t, q.meioX(), q.meioZ())
+				&& (r.desgaste().destruido(t, s) || forma(t, s, lado) < 0)) {
+			return FichaDaDefensa.CORTE;
+		}
+		return FichaDaDefensa.PONTA;
+	}
+
+	/**
+	 * O AMASSADO na estação s do lado (px para fora e para baixo): a amassada (o pedaço de 8 da forma 1, até 3 e 2 px) e o poste torto (a 3,
+	 * até 1,5 e 3 px) como um afundamento contínuo, o seno do pedaço de 8 (zero nas bordas dele): as duas pontas de uma emenda no mesmo.
+	 */
+	public static float[] amassado(Trecho t, double s, int lado) {
+		long sub = (long) Math.floor(s / 8);
+		double u = dado(t.semente(), sub * 2 + (lado > 0 ? 1 : 0), C_ESTADO);
+		double w = Math.sin(Math.PI * (s - sub * 8) / 8);
+		if (u < 0.08) {
+			return new float[] {(float) (3 * w), (float) (2 * w)};
+		}
+		if (u >= 0.19 && u < 0.24) {
+			return new float[] {(float) (1.5 * w), (float) (3 * w)};
+		}
+		return new float[] {0, 0};
+	}
+
+	/** A coluna está no acostamento de uma rodovia (|lado| em [borda − 1, borda)), com a regra da 3R? O lado dela (±1), ou 0. */
+	private static int ladoDoAcostamento(Estrada.Coluna c) {
 		Trecho t = c.trecho();
-		if (t.rua() || t.ferrovia()) {
-			return null;
+		if (!RegraDa3R.ativa() || t.rua() || t.ferrovia()) {
+			return 0;
 		}
 		double a = Math.abs(c.lado());
 		if (a < t.via().borda - 1 || a >= t.via().borda) {
+			return 0;
+		}
+		return c.lado() >= 0 ? 1 : -1;
+	}
+
+	/**
+	 * A defensa da coluna da Estrada (o trecho, a estação e o lado da coluna (x, z); o asfalto h: o bloco vai em h + 1; o chão e a ponte que
+	 * a Estrada leu do mundo nela), ou null: só no acostamento de rodovia, só na coluna DONA de um pedaço da linha (o TracadoDaDefensa: um
+	 * bloco por pedaço, sem escada) e só onde o chão dela pede a defensa. A ficha não lê o vizinho: a ponta é decidida no cliente.
+	 */
+	public static Defensa naColuna(Rodovias r, Estrada.Coluna c, int x, int z, int h, int chao, boolean ponte) {
+		Conta k = contaNaColuna(r, c, x, z, h, chao, ponte);
+		return k == null ? null : new Defensa(estado(c.trecho(), k.estacao(), k.lado(), k.forma()).setValue(BlocosDaRua3R.CONTINUA, true), k.ficha());
+	}
+
+	/** A conta da defensa de um pedaço, sem o bloco (o teste não sobe o registro do jogo): a forma, a ficha, a estação e o lado. */
+	record Conta(int forma, FichaDaDefensa ficha, double estacao, int lado) {
+	}
+
+	/** A conta do naColuna (sem o bloco), ou null. */
+	static Conta contaNaColuna(Rodovias r, Estrada.Coluna c, int x, int z, int h, int chao, boolean ponte) {
+		int lado = ladoDoAcostamento(c);
+		if (lado == 0) {
 			return null;
 		}
-		double s = c.estacao();
-		if (s < 8 || s > t.comprimento() - 8 || d.destruido(t, s)) {
+		TracadoDaDefensa.Vizinhanca v = TracadoDaDefensa.doDono(c.trecho(), lado, x, z, c.estacao());
+		return v == null ? null : conta(r, c.trecho(), lado, v, x, z, h, chao, ponte);
+	}
+
+	/**
+	 * A conta do pedaço da vizinhança no bloco (x, h + 1, z), pelo chão da coluna, ou null (nenhum bloco). A ficha: as juntas e o meio
+	 * relativos ao bloco, o nível contínuo, a normal para a pista, o amassado, o fim PADRÃO de cada ponta (o cliente troca pela CONTINUA
+	 * quando o vizinho está), os donos dos vizinhos e o poste (a faixa par e o da troca).
+	 */
+	static Conta conta(Rodovias r, Trecho t, int lado, TracadoDaDefensa.Vizinhanca v, int x, int z, int h, int chao, boolean ponte) {
+		TracadoDaDefensa.Pedaco p = v.pedaco();
+		Situacao eu = situacao(r, t, lado, p, h, chao, ponte);
+		if (eu.forma() < 0) {
 			return null;
 		}
-		int lado = c.lado() >= 0 ? 1 : -1;
-		Onde onde = onde(t, s, h, chao, ponte);
-		if (onde == null || !temNoPedaco(t, s, lado, onde)) {
-			return null;
+		int forma = eu.forma();
+		boolean dePe = DesenhoDaDefensa.dePe(forma);
+		TracadoDaDefensa.Junta ja = p.a();
+		TracadoDaDefensa.Junta jb = p.b();
+		float[] zero = {0, 0};
+		float[] da = dePe ? amassado(t, ja.s(), lado) : zero;
+		float[] dm = dePe ? amassado(t, p.estacao(), lado) : zero;
+		float[] db = dePe ? amassado(t, jb.s(), lado) : zero;
+		Greide g = r.greide();
+		int y0 = h + 1;
+		boolean poste = !p.comum() || (p.faixa() & 1) == 0;
+		FichaDaDefensa f = new FichaDaDefensa((float) (ja.x() - x), (float) (g.altura(t, ja.s()) + NIVEL - y0), (float) (ja.z() - z),
+				(float) (p.meioX() - x), (float) (g.altura(t, p.estacao()) + NIVEL - y0), (float) (p.meioZ() - z), (float) (jb.x() - x),
+				(float) (g.altura(t, jb.s()) + NIVEL - y0), (float) (jb.z() - z), (float) (-lado * ja.nx()), (float) (-lado * ja.nz()),
+				(float) (-lado * jb.nx()), (float) (-lado * jb.nz()), da[0], da[1], dm[0], dm[1], db[0], db[1], fimSemVizinho(r, t, lado, v.antes()),
+				fimSemVizinho(r, t, lado, v.depois()), vizinho(r, t, v.antes(), x, z, h), vizinho(r, t, v.depois(), x, z, h), poste);
+		return new Conta(forma, f, p.estacao(), lado);
+	}
+
+	/** O bloco dono do pedaço vizinho relativo a (x, h, z) (o h dele pela estação da coluna, a conta da Estrada), ou o SEM. */
+	private static int vizinho(Rodovias r, Trecho t, TracadoDaDefensa.Pedaco q, int x, int z, int h) {
+		if (!q.temDono()) {
+			return FichaDaDefensa.SEM;
 		}
-		int forma = forma(t, s, lado);
-		if (forma < 0) {
-			return null;
+		int n = t.xs().length;
+		Povoados.Posicao pos = Povoados.posicao(t, q.donoX() + 0.5, q.donoZ() + 0.5, Math.max(0, q.a().segmento() - 2),
+				Math.min(n - 1, q.b().segmento() + 3));
+		int hq = pos == null ? h : (int) Math.floor(r.greide().altura(t, pos.estacao()));
+		return FichaDaDefensa.vizinho(q.donoX() - x, hq - h, q.donoZ() - z);
+	}
+
+	/** Põe a defensa no lugar (o bloco e a ficha no block entity dele). */
+	public static void por(LevelAccessor level, BlockPos pos, Defensa d) {
+		level.setBlock(pos, d.estado(), 2);
+		if (level.getBlockEntity(pos) instanceof DefensaBlockEntity be) {
+			be.guardar(d.ficha());
 		}
-		return estado(t, s, lado, forma);
+	}
+
+	/**
+	 * A coluna do acostamento na PONTE que não é a dona (o naColuna deu null) fica SEM A MURETA quando o pedaço da linha que passa por ela
+	 * tem o bloco da defensa pelo chão dela (a revisão da junção 30, 22/11/2026: a lâmina contínua passa por essa coluna, e o cubo de concreto
+	 * da mureta ficava atravessado). Antes da B3, a defensa ia em toda coluna do acostamento do pedaço, e a mureta só nos pedaços sem ela.
+	 */
+	public static boolean semMureta(Rodovias r, Estrada.Coluna c, int x, int z, int h, int chao) {
+		int lado = ladoDoAcostamento(c);
+		if (lado == 0) {
+			return false;
+		}
+		TracadoDaDefensa.Vizinhanca v = TracadoDaDefensa.daColuna(c.trecho(), lado, x, z, c.estacao());
+		return v != null && situacao(r, c.trecho(), lado, v.pedaco(), h, chao, true).forma() >= 0;
+	}
+
+	/**
+	 * O POSTE DE LUZ no trecho com a defensa (o pedido do integrador, §3.6: como hoje, some): o poste cujo pedaço da linha (o que passa pela
+	 * coluna dele) tem o bloco da defensa pelo chão da coluna do poste (o h e o chão que a Estrada leu nela) não nasce; a lâmina contínua passa
+	 * pela coluna vizinha do dono e o atravessaria. A conta dos postes e dos fios não muda.
+	 */
+	public static boolean tiraOPoste(Rodovias r, Trecho t, PostesDeLuz.Poste p, int h, int chao) {
+		if (!RegraDa3R.ativa() || t.rua() || t.ferrovia()) {
+			return false;
+		}
+		TracadoDaDefensa.Vizinhanca v = TracadoDaDefensa.daColuna(t, p.lado(), p.x(), p.z(), p.estacao());
+		if (v == null) {
+			v = TracadoDaDefensa.naEstacao(t, p.lado(), p.estacao());
+		}
+		return v != null && situacao(r, t, p.lado(), v.pedaco(), h, chao, Leito.ponte(h, chao)).forma() >= 0;
 	}
 
 	/** O estado do bloco: a frente e o ângulo fino para a pista, a forma, a ferrugem do pedaço de 64. */

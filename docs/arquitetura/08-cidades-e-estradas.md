@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 21/11/2026
+atualizado: 22/11/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), a frente 3R da decoração parte 3 (RegraDa3R, Obras3R, Borracharias, estrada/Rua3R, estrada/Defensas, BlocosDaRua3R, lab/gera_rua_3r.py), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev); a decoração parte 3 (a frente 1R, 18/10/2026): a rua da parte 3 (o hidrante e o orelhão na lista à parte da Sinalizacao, o hidrantesPerto, o BlocosDaRua e o bloco/PecaDaRua3, o lab/gera_rua.py, o HidrantesTest), a vocação da vila (PlantaDaVila, a RegraDaParte3 e o semParte3 do Rodovias, as provas no PlantaDaVilaTest) e o /dd cidade (IrNaCidade, o roteiro d3-cidade.txt); a frente 3D (05/11/2026): a varanda larga da casa (cidade/Varandas3D, o gancho no Arquiteto.projetar, o Varandas3DTest); a frente 4R (10/11/2026): cidade/RegraDa4R, cidade/Obras4R, cidade/PostosDeSaude, BlocosDa4R, estrada/Rua4R, estrada/Lixao4R, o enfeite da FichaDosFios, lab/gera_4r.py e os r4_*.py, o Frente4RTest e o /dd decoracao4r (IrNa4R, VitrineDa4R); desde 13/11/2026, o posto de saúde por dentro (o Saude4S da decoração, a frente 4S); desde 20/11/2026, os blocos que guardam (o pacote guardam: CandidatosDasRuinas e RuinasQueGuardam, a frente L3 da Alpha) e a CacheDeFormas do bloco (o cache das formas da PecaDaRua3, 21/11/2026)
 ---
 
@@ -269,6 +269,29 @@ Em cada ruína do mapa, de 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5):
 muro, de 7 a 12 blocos de lado, na altura do chão do seu centro, sem se encostar e longe das
 rodovias. Mais 1 ou 2 explosões que espalham entulho em volta: "pedaços destruídos que o jogador
 nem reconhece" (o dono).
+
+**O declive de cada prédio (a B2 dos ajustes da Alpha, 22/11/2026).** "Duas casas sozinhas geradas na beira de uma montanha" (o dono,
+o print `2-vila-na-montanha` em `docs/design/estudos/alpha-jogavel/ajustes-22-11/`): o prédio ia para o primeiro lugar livre do disco,
+com o piso no chão cru do meio do lote, e a Construcao assenta qualquer piso (a fundação à mostra, o morro tirado acima dele). No
+espigão do print (no relevo do main), uma casa num pedestal de 8 com um entalhe de 25, e outra com um paredão de 15 e a fundação
+pendurada de 24. Agora:
+- depois do `livre` de cada tentativa, o `assento` mede o chão cru nos cantos das células de 4 do gerador
+  (`QuedasDoMundo.CELULA_DO_GERADOR`) que limitam as colunas do lote com 1 bloco de folga, cada canto uma vez por ruína, os 4 de fora
+  primeiro. Só os cantos que limitam alguma coluna: a coluna num múltiplo de 4 é ela mesma um canto, e a fileira seguinte não entra
+  (desde a revisão da junção 30, 22/11/2026: a conta de antes media uma fileira a mais em +x e +z, a até 5 blocos do lote);
+- o lugar vale se nenhum canto fica a mais de `DECLIVE` (4, o do assento das quedas de avião) do piso: pela lição
+  [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], o corte e o aterro de CADA coluna do lote e da folga ficam até 4;
+- o piso é o de antes (o chão do meio do lote) quando cabe; senão, o meio entre o canto mais alto e o mais baixo; se os cantos variam
+  mais que 8, nenhum piso cabe e o prédio tenta outro lugar;
+- o prédio que o declive recusou ganha mais tentativas (`TENTATIVAS_NO_MORRO`, 16 em vez de 8; as 8 primeiras com os sorteios de
+  antes). ⚑ Proposta do agente: só ele; o que só esbarra no `livre` fica com as 8 de antes. Assim, onde nenhum canto fica a mais de 4
+  do piso de antes (o chão plano; o chão de ondas dos mundos das digitais, que varia até ~2 nos cantos), nada é recusado, o piso fica o
+  de antes e a planta sai idêntica à de antes, bit a bit ([[../aprendizados/a-regra-de-lugar-compensa-so-quem-ela-recusa]]). Onde o
+  piso de antes não cabe, ele muda mesmo sem recusa (o meio do intervalo);
+- a ruína que fica sem prédio guarda só o entulho das explosões (elas não dependem dos prédios).
+
+Não mudaram: o `Povoado` da ruína (e os 8 leitores do `ruinaDaCelula`), o estabelecimento solto (os 4 cantos a até 5 do piso) e as
+vilas (o lote pega o piso da rua da frente). A regra de antes fica no `deAntes`, só para as provas do `PlantaDaRuinaTest`.
 
 ### O prédio desenhado inteiro (Arquiteto, Volume, Peca; M3c1)
 O pedido do dono (06/10/2026): prédios que pareçam completos, com escada interna, restos de vidro e de
@@ -862,13 +885,90 @@ a caçamba vai a ~20% dos esqueletos, e as de antes e a do muro ficam onde estav
 | o quê | onde e quanto (⚑) |
 |---|---|
 | a borracharia de beira de estrada (LA 16) | um lugar novo na `PlantaDaRodovia`, depois dos postos e no fim da lista dos prédios (os postos e o sorteio deles ficam os de antes; quem lê os prédios da rodovia, a cerca, as placas e a pista de terra, foge dela como foge do posto): a cada 1.200 blocos, 80% de tentar; nunca a menos de 600 de um posto, de outra ou da beira de uma cidade; o lote de 10 a 12 por 9 a 11 a 7 do meio da pista, a pista plana, o chão a até 3 do piso; o tipo novo `Predio.Tipo.BORRACHARIA` (a decoração a mobília como a OFICINA do posto); o desenho no `Borracharias` |
-| a defensa metálica (LA 17) | na coluna de fora do acostamento da rodovia, um bloco acima dele (`Defensas.naColuna`, chamada da `Estrada` coluna a coluna, com o chão que a Estrada lê): na ponte, no lugar da mureta, em 80% dos pedaços de 64; no aterro alto (o asfalto a 3 ou mais do chão) em 60%; na curva fechada (mais de 25 graus em 40) em 15%. O estado em pedaços de 8: inteira; amassada para fora 8%; arrancada 6% (de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado); a lâmina no chão com os postes de pé 5%; os postes tortos 5%; a ferrugem forte em 25% dos pedaços de 64. A lâmina olha para a pista no ângulo dela (o FACING e o ângulo fino de 22,5 graus, com a escala do jogo: os blocos vizinhos na diagonal emendam). Nenhum bloco da pista muda. O contrato `amassadas(rodovias, trecho)` dá à 3C os pedaços amassados que existem pela conta (o chão cru do greide no meio de cada um), fora das cidades das pontas (o `Defensas.naCidadeDaPonta`: a 7ª rodada de fotos achou a amassada da conta numa rua da metrópole) |
+| a defensa metálica (LA 17) | na coluna de fora do acostamento da rodovia, um bloco acima dele (`Defensas.naColuna`, chamada da `Estrada` coluna a coluna, com o chão que a Estrada lê; desde a defensa contínua, só na coluna dona de um pedaço da linha): na ponte, no lugar da mureta, em 80% dos pedaços de 64; no aterro alto (o asfalto a 3 ou mais do chão) em 60%; na curva fechada (mais de 25 graus em 40) em 15%. O estado em pedaços de 8: inteira; amassada para fora 8%; arrancada 6% (de 2 a 6 faltando, os postes que sobraram e um pedaço pendurado); a lâmina no chão com os postes de pé 5%; os postes tortos 5%; a ferrugem forte em 25% dos pedaços de 64. Nenhum bloco da pista muda. ⚑ Desde 22/11/2026 é a DEFENSA CONTÍNUA (a frente B3 dos ajustes da Alpha, a seção abaixo): um bloco por pedaço da linha, a lâmina desenhada de junta a junta. Antes, a lâmina olhava para a pista no ângulo dela (o FACING e o ângulo fino de 22,5 graus), e este doc dizia "os blocos vizinhos na diagonal emendam": o medido no save do dono (o escopo dos ajustes, a seção B3) desmentiu; só emendavam a 0°, a 90° e na diagonal exata de 45°. O contrato `amassadas(rodovias, trecho)` dá à 3C os pedaços amassados que existem pela conta (o chão cru do greide no meio de cada um), fora das cidades das pontas (o `Defensas.naCidadeDaPonta`: a 7ª rodada de fotos achou a amassada da conta numa rua da metrópole) |
 
 **Os blocos** (o `BlocosDaRua3R`; as texturas 16 × 16 por código, os modelos e os blockstates do `lab/gera_rua_3r.py`, com a prévia
 ampliada; a vitrine `/dd rua3r vitrine`): o `cartaz_colado` (as 18 imagens, as 6 formas), o `cartaz_no_poste`, o `tapume` (com o cartaz
 por cima), o `andaime` e o `andaime_caido`, a `cacamba_de_entulho` (3 × 2), a `coluna_do_coreto`, o `pneu_placa` (o pneu comum de hoje, os
 `pneus_topo` e `pneus_lado`, pintado de branco: nenhum desenho novo de pneu), a `defensa_metalica`, a `cruz_de_beira_de_estrada`, a
 `guarita_de_taxi` e a `vaga_pintada`. A fita é o material da base 7 (sem bloco próprio). Nenhuma letra.
+
+### A defensa contínua (TracadoDaDefensa, FichaDaDefensa, DesenhoDaDefensa; a frente B3 dos ajustes da Alpha, 22/11/2026)
+O pedido do dono depois de jogar a Alpha ([[../design/04-ajustes-da-alpha]], o defeito 3): "eles são blocos que não se conectam. Eles são
+colocados na diagonal, assim como os trilhos dos trens [...] Eu queria ver a mesma coisa com esses guard rails". A causa (o escopo,
+`docs/design/estudos/alpha-jogavel/ajustes-22-11/escopo.md`, a seção B3): a lâmina era a mesma caixa em todo bloco, presa ao meio dele e
+girada de 22,5 em 22,5 graus (o limite do JSON: [[../aprendizados/o-giro-do-modelo-so-tem-cinco-angulos]]); a defensa ia em toda coluna da
+faixa de fora, e na rodovia torta saía a escada (dois blocos no mesmo x) e o dente de serra (76% das emendas do save abriam); nas subidas,
+o degrau de 1 bloco (8%). O conserto é o princípio dos trilhos ([[10-a-ferrovia]]: o dono de cada passo e a emenda pela borda dividida) com
+o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o padrão do integrador no `pedidos/B3.md`). A regra geral:
+[[../aprendizados/a-linha-em-qualquer-angulo-tem-dono-por-faixa]].
+
+- **A linha** (`TracadoDaDefensa`, conta pura): a paralela em meia-esquadria ao eixo do trecho a |lado| = borda − 0,5 (4,0 na rodovia: o
+  meio do acostamento de 1; a linha do poste de luz e da cruz). O vértice i é o ponto do eixo mais σ·L·(n₀ + n₁)/(1 + n₀·n₁).
+- **As juntas:** no segmento da linha de eixo maior x, cada x inteiro que ele corta; no de z, cada z inteiro (o começo entra, o fim não). A
+  junta sai só dos dois vértices do segmento: os dois vizinhos acham o mesmo número, no mesmo bit, em qualquer chunk.
+- **Os pedaços e o dono:** um pedaço vai de uma junta à seguinte. O comum (de um inteiro ao seguinte, a faixa de 1 bloco) tem por dono a
+  coluna do ponto da linha no meio da faixa (a até 0,5 da linha: no acostamento). O da troca de eixo (perto de 45°: da última junta de x à
+  primeira de z) e o comum cujo dono cairia fora do acostamento escolhem, entre as colunas perto da corda, a primeira no acostamento que
+  não é a de um vizinho. Um bloco por pedaço: nunca dois na mesma faixa, nenhuma escada.
+- **A existência** (`Defensas.situacao`): a estação do meio entre 8 e o comprimento − 8, fora da cidade da ponta, o `onde` pelo CHÃO DO
+  MUNDO da coluna dona (o h, o chão e a ponte que a `Estrada` já leu nela, como antes da B3), o `temNoPedaco` e a `forma` de antes. A
+  pista destruída, o pedaço sem dono e a arrancada não têm bloco. ⚑ A 1ª versão (22/11/2026, o merge da junção 30) decidia pelo chão
+  cru do greide (o `getBaseHeight`): a revisão da junção 30 achou que ele não vê os carvers (o cânion, a ravina) nem as crateras, e a
+  defensa sumia das pontes deles (a curva torta do print perdeu um pedaço, que virou mureta); e que ele custava ~2 ms por coluna dona de
+  toda rodovia (~32 medidas por chunk, ~64 a 200 ms). O chão do mundo da própria coluna não custa nada e vê a ponte que a Estrada fez.
+- **A ficha** (`FichaDaDefensa`, no block entity do dono, o `DefensaBlockEntity`): a entrada, o meio e a saída (relativos ao bloco), o
+  NÍVEL (o greide contínuo + 0,75: a pista com a laje, a ±4 px; a lâmina sobe sem degrau), a normal para a pista em cada junta (a
+  meia-esquadria: o canto de um é o do vizinho), o amassado (a amassada e o poste torto como um afundamento contínuo, o seno do pedaço de
+  8: ⚑ proposta do agente), o fim PADRÃO de cada ponta (o que vale sem o vizinho), o bloco dono de cada vizinho e o poste. A ficha não lê
+  o chão do vizinho: o chunk dele pode nem existir.
+- **Os fins, pelo vizinho que está** (no cliente, o `DesenhoDaDefensa.fim`, conferido a cada 40 tiques): as duas lâminas de pé
+  CONTINUAM; o vizinho estragado (o só o poste, a pendurada, a deitada) dá o CORTE (a deitada nunca continua: ela fica no chão do próprio
+  bloco, e na subida o vizinho está um bloco acima; cada pedaço caído fica tampado); sem o vizinho, o padrão da
+  ficha: o CORTE se ele é estrago pela conta pura (a arrancada que falta, a pista destruída), a PONTA se não (a lâmina desce até o chão: o
+  trecho acaba, ou a coluna é de outra estrada, ou o jogador a quebrou). O chunk do vizinho ainda não carregado: continua. Os dois lados de
+  uma emenda acham o mesmo. A colisão (o servidor não confere o vizinho) é a das duas pontas continuando.
+- **Os postes:** um a cada 2 pedaços (a faixa par; o da troca sempre), como nas defensas de verdade; o só o poste e a pendurada, o deles.
+- **O bloco** (`DefensaMetalica`, a `PecaDaRua3` com o `EntityBlock`): o estado `continua` (o da geração) tem o modelo vazio; o de antes
+  (os saves velhos, a vitrine, o item) fica com o modelo de antes. A forma de colisão segue a corda (as caixas do `DesenhoDaDefensa`,
+  guardadas no block entity; a forma dinâmica); a luz, a oclusão e o apoio não leem o block entity (o fio da luz e o da malha).
+- **O desenho** (`DefensaRenderer`, pelo `DesenhoDaDefensa`, puro): a lâmina de 2 px de junta a junta pelo meio, de 5 a 10 px acima do
+  nível, de 3 a 5 px da linha para a pista; o poste de C atrás dela. A seção de cada junta é cortada pela linha da faixa (o x ou o z inteiro
+  da junta, pela direção da linha ali; os dois vizinhos cortam igual): a lâmina de um dono não sai da faixa dele (antes, a quina passava
+  até 0,23 bloco para dentro da coluna seguinte: na ponta, no cubo da mureta); a ponta que não continua recua 0,005 (a tampa fora do
+  plano da face do bloco vizinho). UMA passada (o recorte das entidades no atlas dos blocos, sem o descarte
+  das faces de trás): a ferrugem é a outra textura ([[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]]). A `GuardaDoQuadro` e
+  até 256 blocos (a defensa some só com o chão).
+- **A mureta** (a revisão da junção 30): na ponte, a outra coluna do acostamento num pedaço com a defensa (o naColuna dá null porque
+  ela não é a dona) fica SEM a mureta (`Defensas.semMureta`: o pedaço da linha que passa por ela, o `TracadoDaDefensa.daColuna`, tem o bloco
+  pelo chão dela); antes, o cubo de concreto ficava atravessado pela lâmina (de 3% das colunas do acostamento a 15° a 28% a 44°). A mureta
+  fica só nos pedaços sem a defensa (as pontes sem ela, 20%, e os vãos da arrancada), como antes da B3.
+- **O poste de luz** no trecho com a defensa: some, como antes (o padrão do integrador). Antes sumia porque a lâmina não era firme por
+  cima (`Estrada.postes`); agora é a mesma regra da mureta (`Defensas.tiraOPoste`: o pedaço da linha que passa pela coluna do poste tem o
+  bloco pelo chão dela, o que a `Estrada` leu antes de construí-la). A conta dos postes e dos fios não muda (⚠ o fio do vizinho de um poste
+  tirado acaba no meio do vão: já era assim antes da B3; está na lista do depois).
+- **O custo da geração:** nenhuma medida do chão cru (o `Rodovias.custo()`); o traçado é conta de geometria (~35 pedaços por coluna do
+  acostamento, sem mundo).
+- **As provas:** o `DefensaContinuaTest` (o traçado sem escada nas rodovias do hash, a junta pelos dois vizinhos em janelas diferentes, a
+  ficha pelo NBT, os fins pelo vizinho, e o conjunto com a Estrada: as colunas de verdade dela numa ponte em toda a rodovia, nenhum cubo da
+  mureta nem poste de luz onde a lâmina passa, os cantos de cada emenda, a altura sem degrau e nenhuma medida do chão cru); o roteiro `ajuste-b3-defensa`
+  (o mundo novo da semente do dono: a reta, a curva torta do print, a subida, a ponte e a amassada, de perto e de longe, ANTES e DEPOIS, e o
+  FPS na ponte no Baixo e no Ultra, com a máquina sozinha) e a prancha da frente ([[05-ferramentas-de-teste]]).
+- **O medido em 22/11/2026:** o `DefensaContinuaTest` nas 13 rodovias do hash: 48.048 pedaços, 12 da troca de eixo, nenhum sem dono,
+  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos. O conjunto com a Estrada (depois da revisão da junção 30: as
+  colunas da Estrada em 2.608 chunks, a ponte em toda a rodovia): 26.404 donas, 3.433 colunas do acostamento sem a mureta e 14.217 com
+  ela; nenhum ponto da lâmina dentro de um cubo da mureta; 23.722 emendas com o pior canto a 6e-8 bloco; a maior inclinação 0,334 (a do
+  greide); 234 dos 410 postes de luz tirados e nenhum onde a lâmina passa; nenhuma medida do chão cru. No jogo (o roteiro
+  `ajuste-b3-custo`, o mesmo caminho num mundo novo da semente do dono): o main fez 26.566 medidas do chão cru em 55,9 s; o ramo, depois
+  da revisão, 24.745 em 53,4 s (a diferença é a dos chunks que cada rodada gera; a defensa não soma nenhuma). O FPS na ponte com o código
+  final: 483 no Baixo (1,86 ms) e 49,1 no Ultra (19,8 ms), dentro das rodadas de antes. O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
+  placa integrada), duas rodadas de cada lado: no Baixo (247 chunks), ANTES 442 e 503 FPS (a mediana 2,06 e 1,81 ms), DEPOIS 428 e 472
+  (2,14 e 1,95 ms); no Ultra (935 chunks, o shader), ANTES 39,5 e 42,9 (24,3 e 22,7 ms), DEPOIS 50,2 e 45,8 (19,1 e 21,3 ms). A diferença
+  fica dentro da variação entre rodadas do mesmo lado (13% no Baixo): o desenho da lâmina não pesa de um jeito que a medida veja. As
+  pranchas: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b3-defensa-1.jpg` (a reta, a curva torta e a subida) e `b3-defensa-2.jpg`
+  (a ponte, a amassada e o Ultra), ANTES à esquerda, DEPOIS à direita, no Baixo.
+- **Fora:** os bloqueios militares nas rodovias tortas (a concertina, as barreiras e os sacos, em 4 direções e em escada:
+  `BloqueiosMilitares`) têm o mesmo defeito; ficam na lista do depois. A mureta das pontes sem defensa (20%) é de blocos cheios.
 
 ### A varanda larga da casa (Varandas3D; a decoração parte 3, a onda 3, a frente 3D, 05/11/2026)
 O único gancho da frente 3D nas Ruínas (a linha `quintal_e_varanda`, CO 36 ◆; ⚑ proposta do agente, para o dono julgar nas fotos): a
@@ -1889,6 +1989,45 @@ As fotos estão em `docs/design/fotos/m3b/` (a prancha: `prancha-m3b.png`; a pla
 `planta-da-vila.png`). Na 1ª rodada, quase nenhum prédio tinha telhado; na 2ª, 12% sobram quase
 inteiros.
 
+### A ruína no morro (a B2 dos ajustes da Alpha, 22/11/2026)
+Na conta (o `PlantaDaRuinaTest`, com os cantos da revisão da junção 30; as 1.593 ruínas de verdade do `Povoados.ruinaDaCelula` num
+quadrado de 38 × 38 km, cada relevo nas células do gerador; "acima de 4" é o pior corte ou aterro das colunas do lote; o estabelecimento
+solto fica fora da conta; com a B2, o pior canto que limita uma coluna do lote ou da folga, contado coluna a coluna, e a pior coluna do
+lote e da folga):
+
+| o relevo | a regra de antes: os prédios, acima de 4 / 8 / 15 (a pior coluna do lote) | com a B2: os prédios (dos de antes), as ruínas sem prédio | o pior canto e a pior coluna | as medidas do chão cru por ruína |
+|---|---|---|---|---|
+| o chão plano (as 200 do teste de sempre) | 337 (1,7 por ruína; 34 soltos) | as mesmas 200 plantas, bit a bit | 0 | ~3 |
+| o relevo (RelevoDeMentira) | 2.443; 2,8% / 0,0% / 0 (9) | 2.412 (98,7%); 12 (0,9%) | 4 e 4 | 32,2 (eram 3,2) |
+| o serrilhado | 2.530; 13,9% / 1,2% / 0 (14) | 2.366 (93,5%); 40 (2,9%) | 4 e 4 | 37,5 |
+| o morro (o serrilhado de dentes 42) | 2.575; 26,8% / 19,1% / 8,0% (37) | 1.958 (76,0%); 292 (20,8%) | 4 e 4 | 43,3 |
+
+No relevo do save do dono (o `simula_b2.py` da frente sobre o heightmap OCEAN_FLOOR de 37.212 chunks que o escopo leu, com o sorteio
+de 6.000 ruínas dele): a regra de antes, 1,86 prédios por ruína, 30,7% acima de 4, 13,7% acima de 8, 7,0% acima de 15 e 4,8% acima de
+20; com a B2, 94,4% dos prédios, 2,2% das ruínas sem prédio e ~45 cantos medidos por ruína (~0,1 s no jogo, uma vez por ruína; com
+a fileira a mais de cantos, antes da revisão da junção 30, eram 93,5%, 2,8% e ~51). A variante do escopo (16 tentativas para todo
+prédio) guarda 96,4%. No heightmap do save, que é o mundo e não o chão cru, 9,4% dos prédios da B2 ainda têm uma coluna a mais de 4 do
+piso (1,5% a mais de 8, eram 13,7%): o que vem depois do chão cru (as crateras,
+as ravinas, os arcos e os pináculos) não está nos cantos. O morro do teste tem o mesmo tanto de prédios acima de 4 que o mundo do dono,
+mas na contagem é mais duro (a serra de dentes altos não tem chão plano no disco); a contagem calibrada é a do serrilhado.
+
+No jogo, **SÓ A B2, NO RELEVO DO MAIN** (sem a B1; o roteiro `ajuste-b2-ruina`, a 1ª rodada, 22/11/2026 das ~19:40 às ~20:17, num
+mundo NOVO com a semente do dono, -977011983113982915; o assento ainda com a fileira a mais de cantos, de antes da revisão da junção
+30; o lote e o piso pelo `/dd ir_predio`, o chão em volta lido do save, no anel de 1 bloco fora do lote):
+- **com o main** (9307c7ee), o espigão do print: a casa de reboco no lote (-3048, 902) a (-3038, 910), o piso 78, o chão em volta de 70
+  a 103 (o entalhe de 25 e o pedestal de 8); a de tijolo no lote (-3038, 889) a (-3029, 895), o piso 118, o chão de 94 a 133 (o paredão
+  de 15 e a fundação pendurada de 24);
+- **com a B2**, nenhuma casa no espigão (a mais perto ficou a 400 blocos): a ruína guardou um muro de reboco no ombro a sudeste do topo,
+  o lote (-3024, 907) a (-3017, 913), o piso 103, o chão em volta de 99 a 107 (o corte e o aterro até 4), e o entulho das explosões; no
+  quadrado de 90 × 90 em volta do espigão, 138 blocos das Ruínas (eram 628);
+- a prancha: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b2-ruina-antes-depois.jpg`.
+
+⚑ **Na junção com a B1, este lugar muda** (a revisão da junção 30, 22/11/2026): o piso do factor da B1 faz do espigão um morro (o topo
+das colunas em volta cai de Y 100–133 para Y 62–83: [[06-o-chao-do-mundo]], "O relevo"); o assento lê ali outro chão cru, e o muro do
+piso 103 não sai. Pela leitura do save da B1 (o verificador da junção 30; uma estimativa, não medida no jogo), os cantos em volta dos
+dois lotes do print variam de 69 a 76 e de 71 a 74: as duas casas devem voltar ao lugar do print, num morro baixo, com o corte e o aterro
+até 4. A prova da B1 + B2 é a rodada do integrador no HEAD da junção, com o mesmo roteiro (os alvos refeitos para o morro novo).
+
 ### Os prédios completos (M3c1, 06/10/2026)
 | o quê | medida |
 |---|---|
@@ -2388,6 +2527,17 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Bloco voando num prédio:** o desabar do Arquiteto deixou passar algo. O ArquitetoTest confere 400
   prédios sorteados; se aparecer no jogo, foi peça posta depois dele (o entulho de fora fica só em
   chão firme).
+- **Casa da ruína solta pendurada no morro, com a fundação à mostra ou o morro cortado em paredão:** o `assento` da PlantaDaRuina
+  deixou de rodar, ou o `DECLIVE` subiu (a B2 dos ajustes da Alpha, 22/11/2026, ver "As ruínas soltas"). O PlantaDaRuinaTest confere,
+  no relevo, no serrilhado e no morro, cada canto das células e cada coluna do lote a até 4 do piso. Num mundo já gerado, a ruína de
+  antes fica (só o mundo novo prova). A conta mede o chão cru: a cratera, a ravina e o arco, que vêm depois, ainda podem deixar um corte
+  ou um aterro maior ([[../aprendizados/a-conta-nao-e-o-mundo]]). A casa da VILA no morro é outra coisa: o lote pega o piso da rua.
+- **Uma coluna da ruína solta com o corte de 5 a 8, ao lado de uma boca de túnel:** o noodle do ermo fica fora do interpolated do
+  final_density (o `ermo.json` do mod Terra); o túnel que abre na superfície exatamente num canto rebaixa o chão cru do canto, e as colunas
+  de dentro da célula, sem o túnel, ficam acima do que o `assento` viu. Raro; fica como o buraco que vem depois (a revisão da junção 30,
+  22/11/2026; a lição [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], "Os limites").
+- **Ruína sem prédio, só com o entulho:** o declive recusou os lugares do disco (no relevo do save do dono, 2,8% das ruínas, quase todas
+  no morro). É o padrão do pedido; o povoado continua no mapa.
 - **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).
 - **Prédio com o piso fora da rua:** o piso sai da altura da rua da frente; se mudar o greide das
   ruas, o piso muda junto.

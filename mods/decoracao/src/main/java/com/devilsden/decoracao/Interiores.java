@@ -1861,6 +1861,11 @@ public final class Interiores {
 		// a parte 3 (a 1D): o pós-passe dela, depois de tudo, com o sorteio próprio (SAL_PARTE_3): os estados aberto e quebrado, as variantes, os
 		// novos, o berço, o carrinho do terminal e a cena nova
 		parteTres(p, comodos, salas, qual, cena);
+		// a B4 dos ajustes da Alpha (22/11/2026): NADA DENTRO DE NADA, o passe final do prédio, depois de todas as frentes e antes da saída (a
+		// caixa real de cada móvel contra a dos vizinhos; o estado volta, senão sai o de menor prioridade; só tira, nenhum sorteio anda)
+		if (RegraDaSobreposicao.ativa()) {
+			nadaDentroDeNada(salas, antes);
+		}
 		List<Movel> moveis = new ArrayList<>();
 		List<Emprestado> emprestados = new ArrayList<>();
 		Ambiente[] fim = base.clone();
@@ -1873,6 +1878,218 @@ public final class Interiores {
 			fim[k] = salas[k].ambiente;
 		}
 		return new Mobiliado(moveis, emprestados, java.util.Collections.unmodifiableList(java.util.Arrays.asList(fim)), qual, cena);
+	}
+
+	// ===================================================================================== a B4 (os ajustes da Alpha, 22/11/2026)
+	// O pedido do dono (o print do extintor dentro da cadeira de pressão da farmácia): "seria preciso colocar uma lógica dentro da geração dos
+	// blocos de decoração em que um objeto não pode entrar dentro do outro". A causa era a ordem dos passes: o de parede da parte 2 conferia o
+	// móvel do chão que existia NAQUELA hora, e a parte 3 (a 4S) pôs a cadeira depois, sem olhar o de cima. O conserto é um lugar só, no fim:
+	// o padrão do integrador (o pedido B4 §3); o dono pode mudar.
+
+	/** O que entra na briga, do mais forte ao mais fraco: o duplo, o móvel do chão, a camada e o miúdo do chão, o de parede, do teto e do ar. */
+	static int prioridadeNaBriga(CaixasDaMobilia.Peca p) {
+		Mobilia m = p.mobilia;
+		if (m.duplo()) {
+			return 4;
+		}
+		return CaixasDaMobilia.noAlto(p) ? 1 : m.passavel() ? 2 : 3;
+	}
+
+	/**
+	 * Das duas, a que perde a briga: a de menor prioridade; empatadas, a que não é das receitas de sempre (proposta da B4: o que define o
+	 * cômodo fica, o acrescentado depois sai); depois a menor (o volume das caixas); por fim, a de depois na lista.
+	 */
+	static int quemSai(List<CaixasDaMobilia.Peca> pecas, int i, int j) {
+		CaixasDaMobilia.Peca a = pecas.get(i);
+		CaixasDaMobilia.Peca b = pecas.get(j);
+		int pa = prioridadeNaBriga(a);
+		int pb = prioridadeNaBriga(b);
+		if (pa != pb) {
+			return pa < pb ? i : j;
+		}
+		if (a.daReceita != b.daReceita) {
+			return a.daReceita ? j : i;
+		}
+		double va = a.geometria() == null ? 0 : a.geometria().volume;
+		double vb = b.geometria() == null ? 0 : b.geometria().volume;
+		if (Math.abs(va - vb) > 1e-6) {
+			return va < vb ? i : j;
+		}
+		return Math.max(i, j);
+	}
+
+	/** As peças com que a peça i briga hoje (o índice), as de fora não. */
+	private static Set<Integer> brigasDe(List<CaixasDaMobilia.Peca> pecas, int i) {
+		Set<Integer> s = new java.util.TreeSet<>();
+		CaixasDaMobilia.Peca a = pecas.get(i);
+		if (a.fora) {
+			return s;
+		}
+		for (int j = 0; j < pecas.size(); j++) {
+			CaixasDaMobilia.Peca b = pecas.get(j);
+			if (j != i && !b.fora && Math.abs(b.x - a.x) <= 2 && Math.abs(b.y - a.y) <= 2 && Math.abs(b.z - a.z) <= 2
+					&& CaixasDaMobilia.briga(a, b) > CaixasDaMobilia.TOLERANCIA) {
+				s.add(j);
+			}
+		}
+		return s;
+	}
+
+	/**
+	 * O estado que VOLTA (o pedido B4 §3.4): o tombado fica de pé, o aberto fecha e, proposta da B4, o quebrado volta inteiro (a privada sem a
+	 * tampa no box); todos gastos (o envelhecimento de 200 anos). Nunca no duplo (as duas metades mudariam juntas) nem no pendurado do teto (o
+	 * tombado dele é o caído no chão: o estado muda o bloco dele). Null: nada volta.
+	 */
+	static Mobilia.Estado estadoQueVolta(CaixasDaMobilia.Peca p) {
+		Mobilia.Estado e = p.estado();
+		if (p.mobilia.duplo() || p.mobilia.noTeto()) {
+			return null;
+		}
+		return e == Mobilia.Estado.TOMBADO || e == Mobilia.Estado.ABERTO || e == Mobilia.Estado.QUEBRADO ? Mobilia.Estado.GASTO : null;
+	}
+
+	/**
+	 * Tenta resolver a briga (i, j) VOLTANDO O ESTADO de uma das duas, ou das duas (a de menor prioridade primeiro): vale só se a briga acaba e
+	 * nenhuma briga nova nasce (as brigas da peça depois estão entre as de antes). Devolve se resolveu; senão, nada muda.
+	 */
+	private static boolean voltarEstado(List<CaixasDaMobilia.Peca> pecas, int i, int j) {
+		int primeira = quemSai(pecas, i, j);
+		int segunda = primeira == i ? j : i;
+		int[][] tentativas = {{primeira}, {segunda}, {primeira, segunda}};
+		for (int[] t : tentativas) {
+			Mobilia.Estado[] antes = new Mobilia.Estado[t.length];
+			List<Set<Integer>> brigasAntes = new ArrayList<>();
+			boolean pode = true;
+			for (int q = 0; q < t.length; q++) {
+				CaixasDaMobilia.Peca x = pecas.get(t[q]);
+				antes[q] = x.estado;
+				pode &= estadoQueVolta(x) != null;
+			}
+			if (!pode) {
+				continue;
+			}
+			for (int q : t) {
+				brigasAntes.add(brigasDe(pecas, q));
+			}
+			for (int q : t) {
+				pecas.get(q).estado = estadoQueVolta(pecas.get(q));
+			}
+			boolean ok = CaixasDaMobilia.briga(pecas.get(i), pecas.get(j)) <= CaixasDaMobilia.TOLERANCIA;
+			for (int q = 0; q < t.length && ok; q++) {
+				ok = brigasAntes.get(q).containsAll(brigasDe(pecas, t[q]));
+			}
+			if (ok) {
+				return true;
+			}
+			for (int q = 0; q < t.length; q++) {
+				pecas.get(t[q]).estado = antes[q];
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * NADA DENTRO DE NADA (a frente B4, 22/11/2026): o PASSE FINAL do prédio, depois de todas as frentes (a parte 2, a parte 3 e as ondas) e
+	 * antes da saída, sobre tudo o que foi posto nos cômodos (os do chão, os de parede, os do teto e os do ar; os emprestados das Ruínas e
+	 * dos Carros não: outra família). A caixa real de cada móvel (CaixasDaMobilia, a tabela do lab) contra a dos vizinhos: cada par em que um
+	 * entra no outro mais de 0,05 px (encostar não conta), fora o de propósito (as metades do duplo, as fileiras que emendam, a cortina de
+	 * trilho), se resolve na ordem da lista, sem sortear nada (o "só tira, o sorteio não anda"):
+	 * <ol>
+	 * <li>primeiro VOLTA O ESTADO: o tombado fica de pé e o aberto fecha (gastos), se a briga acaba sem nascer outra;</li>
+	 * <li>senão SAI a de menor prioridade: fica o duplo e o móvel grande do chão, sai o de parede (o do teto, o do ar) ou o miúdo (a camada do
+	 * chão); empatadas, sai a menor; o duplo sai inteiro (nunca meia cama). No print: sai o extintor, fica a cadeira de pressão.</li>
+	 * </ol>
+	 * Conta pura, pelo prédio inteiro (também a briga de dois cômodos): o mesmo em qualquer ordem dos chunks.
+	 */
+	static void nadaDentroDeNada(Sala[] salas, List<Movel> receitas) {
+		// os móveis das receitas de sempre (o lugar e o móvel): no empate de dois do chão, fica o da receita
+		Set<String> daReceita = new java.util.HashSet<>();
+		for (Movel m : receitas) {
+			daReceita.add(m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia());
+		}
+		List<CaixasDaMobilia.Peca> pecas = new ArrayList<>();
+		// de onde veio cada peça: {a sala, o tipo (0 o chão, 1 a parede, 2 o teto, 3 o ar), a célula ou o índice na lista}
+		List<int[]> origem = new ArrayList<>();
+		for (int k = 0; k < salas.length; k++) {
+			Sala s = salas[k];
+			if (s == null) {
+				continue;
+			}
+			for (int i : s.c.celulas) {
+				if (s.a.ocupa[i] == null || s.emprestada[i]) {
+					continue;
+				}
+				Movel m = s.movelDoChao(i);
+				CaixasDaMobilia.Peca x = CaixasDaMobilia.Peca.de(m);
+				x.daReceita = daReceita.contains(m.x() + "," + m.y() + "," + m.z() + "," + m.mobilia());
+				pecas.add(x);
+				origem.add(new int[] {k, 0, i});
+			}
+			List<List<Movel>> listas = List.of(s.deParede, s.deTeto, s.noAr);
+			for (int t = 0; t < 3; t++) {
+				for (int i = 0; i < listas.get(t).size(); i++) {
+					pecas.add(CaixasDaMobilia.Peca.de(listas.get(t).get(i)));
+					origem.add(new int[] {k, t + 1, i});
+				}
+			}
+		}
+		List<CaixasDaMobilia.Briga> brigas = CaixasDaMobilia.brigas(pecas);
+		if (brigas.isEmpty()) {
+			return;
+		}
+		for (CaixasDaMobilia.Briga b : brigas) {
+			int i = b.a();
+			int j = b.b();
+			if (CaixasDaMobilia.briga(pecas.get(i), pecas.get(j)) <= CaixasDaMobilia.TOLERANCIA || voltarEstado(pecas, i, j)) {
+				continue;
+			}
+			int sai = quemSai(pecas, i, j);
+			CaixasDaMobilia.Peca x = pecas.get(sai);
+			x.fora = true;
+			if (x.mobilia.duplo()) {
+				for (CaixasDaMobilia.Peca o : pecas) {
+					o.fora |= CaixasDaMobilia.mesmoDuplo(x, o);
+				}
+			}
+		}
+		// o que mudou volta para as salas: o estado e o que saiu (as listas refeitas na mesma ordem)
+		List<List<Movel>> novas = new ArrayList<>();
+		for (int q = 0; q < pecas.size(); q++) {
+			int[] o = origem.get(q);
+			Sala s = salas[o[0]];
+			CaixasDaMobilia.Peca x = pecas.get(q);
+			if (o[1] == 0) {
+				if (x.fora) {
+					s.a.ocupa[o[2]] = null;
+				} else {
+					s.a.estado[o[2]] = x.estado();
+				}
+			}
+		}
+		for (int k = 0; k < salas.length; k++) {
+			Sala s = salas[k];
+			if (s == null) {
+				continue;
+			}
+			List<List<Movel>> listas = List.of(s.deParede, s.deTeto, s.noAr);
+			novas.clear();
+			for (int t = 0; t < 3; t++) {
+				novas.add(new ArrayList<>());
+			}
+			for (int q = 0; q < pecas.size(); q++) {
+				int[] o = origem.get(q);
+				if (o[0] != k || o[1] == 0 || pecas.get(q).fora) {
+					continue;
+				}
+				Movel m = listas.get(o[1] - 1).get(o[2]);
+				Mobilia.Estado e = pecas.get(q).estado();
+				novas.get(o[1] - 1).add(e == m.estado() ? m : new Movel(m.x(), m.y(), m.z(), m.mobilia(), m.rumo(), e, m.pes(), m.variante()));
+			}
+			for (int t = 0; t < 3; t++) {
+				listas.get(t).clear();
+				listas.get(t).addAll(novas.get(t));
+			}
+		}
 	}
 
 	// ===================================================================================== a PARTE 3 (a decoração parte 3, a frente 1D, 18/10/2026)
@@ -2954,14 +3171,19 @@ public final class Interiores {
 		}
 
 
+		/** O móvel do chão da célula i, em coordenadas do mundo (o da saída; a B4 o lê antes dela). */
+		Movel movelDoChao(int i) {
+			return new Movel(this.p.x0() + i % this.w, this.p.piso() + this.c.y, this.p.z0() + i / this.w, this.a.ocupa[i], this.a.rumo[i],
+					this.a.estado[i], this.a.pes[i], this.a.variante[i]);
+		}
+
 		/** Os móveis do cômodo (os do chão na ordem das células, depois os de parede) e os emprestados. */
 		void saida(List<Movel> moveis, List<Emprestado> fora) {
 			for (int i : this.c.celulas) {
 				if (this.a.ocupa[i] == null || this.emprestada[i]) {
 					continue;
 				}
-				moveis.add(new Movel(this.p.x0() + i % this.w, this.p.piso() + this.c.y, this.p.z0() + i / this.w, this.a.ocupa[i], this.a.rumo[i],
-						this.a.estado[i], this.a.pes[i], this.a.variante[i]));
+				moveis.add(this.movelDoChao(i));
 			}
 			moveis.addAll(this.deParede);
 			// a base 1 (a 2S): os pendurados no teto, depois dos de parede

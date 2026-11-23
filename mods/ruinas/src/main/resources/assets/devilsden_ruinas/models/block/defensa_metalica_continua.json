@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "lamina": "devilsden_ruinas:block/r3_lamina",
+  "particle": "devilsden_ruinas:block/r3_lamina"
+ },
+ "elements": []
+}

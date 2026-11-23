@@ -21,6 +21,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 				BlocosRuinas.PECA_DA_CANCELA);
 		GuardaDoQuadro.iniciar();
 		BlockEntityRenderers.register(BlocosRuinas.TIPO_CANCELA, CancelaRenderer::new);
+		// a defensa contínua (a frente B3 dos ajustes da Alpha, 22/11/2026): a lâmina de junta a junta, pela ficha do bloco dono
+		BlockEntityRenderers.register(com.devilsden.ruinas.BlocosDaRua3R.TIPO_DEFENSA, DefensaRenderer::new);
 		// os vidros de antes e a vidraça que trinca no ponto do golpe (a frente 2G da atualização de variação, 17/10/2026)
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), BlocosRuinas.VIDRO_QUEBRADO_DE_ANTES, BlocosRuinas.VIDRO_SUJO_DE_ANTES,
 				BlocosRuinas.VIDRO_FUME_DE_ANTES, BlocosRuinas.VIDRACA, BlocosRuinas.VIDRACA_FUME);
