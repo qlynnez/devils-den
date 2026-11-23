@@ -287,12 +287,15 @@ class DefensaContinuaTest {
 						if (cx == d.x() && cz == d.z()) {
 							continue;
 						}
-						sobALamina.add(ck);
+						// a lâmina por dentro da coluna (a mais de 0,15 da beira) ou encostada (a quina da ponta do pedaço, na seção da junta,
+						// passa até 0,12 da linha da faixa na coluna vizinha)
+						double dentro = Math.min(Math.min(px - cx, cx + 1 - px), Math.min(pz - cz, cz + 1 - pz));
+						if (dentro > 0.15) {
+							sobALamina.add(ck);
+						}
 						if (muretas.contains(ck)) {
 							int hm = hDaMureta.get(ck);
-							// o cubo da mureta vai de hm + 1 a hm + 2: a lâmina por dentro dele (a mais de 0,15 da face) ou encostada (a quina da
-							// ponta do pedaço, na seção da junta, passa até 0,12 da linha da faixa no cubo vizinho)
-							double dentro = Math.min(Math.min(px - cx, cx + 1 - px), Math.min(pz - cz, cz + 1 - pz));
+							// o cubo da mureta vai de hm + 1 a hm + 2
 							if (py > hm + 1 && py < hm + 2 + 0.3) {
 								if (dentro > 0.15) {
 									atravessadas++;
