@@ -48,8 +48,10 @@ public final class PlantaDaRuina implements Planta {
 	/**
 	 * As tentativas do prédio que o declive recusou numa das suas (a B2; no relevo do mundo do dono, o escopo mediu ~95% dos prédios de
 	 * antes com 16 e o limite 4). ⚑ Proposta do agente: só esse prédio ganha as 8 a mais; o que só esbarra no livre (noutro prédio, numa
-	 * rodovia, num trilho) fica com as 8 de antes. Assim, onde o declive não recusa nada (o chão plano, o chão de ondas dos mundos das
-	 * digitais), a planta sai idêntica à de antes. Os sorteios das 8 primeiras são os de antes (k·131 + t·7 não colide até t = 15).
+	 * rodovia, num trilho) fica com as 8 de antes. Assim, onde nenhum canto das células que cobrem o lote (com a folga) fica a mais de
+	 * DECLIVE do piso de antes (o chão plano; o chão de ondas dos mundos das digitais, que varia até ~2 nos cantos), nada é recusado, o
+	 * piso fica o de antes e a planta sai idêntica à de antes. Onde o piso de antes não cabe, o piso muda mesmo sem recusa (o meio do
+	 * intervalo, no assento). Os sorteios das 8 primeiras são os de antes (k·131 + t·7 não colide até t = 15).
 	 */
 	static final int TENTATIVAS_NO_MORRO = 16;
 	/** O lugar em que nenhum piso deixa o corte e o aterro até DECLIVE. */
@@ -168,18 +170,23 @@ public final class PlantaDaRuina implements Planta {
 
 	/**
 	 * O PISO do prédio da ruína no lote (x0, z0)-(x1, z1), ou SEM_LUGAR (a B2, 22/11/2026: a ruína pendurada no morro). O chão cru é
-	 * medido nos cantos das células de 4 do gerador (QuedasDoMundo.CELULA_DO_GERADOR) que cobrem o lote com 1 bloco de folga, cada canto
-	 * uma vez por ruína ('cantos'), os 4 de fora primeiro. Pela lição o-canto-da-celula-e-o-teto-da-coluna, o chão de cada coluna fica entre
-	 * os cantos da célula dela: o piso a até DECLIVE de todos os cantos deixa o corte e o aterro de CADA coluna do lote até DECLIVE. O piso
-	 * é o de antes ('hoje', o chão do meio do lote) quando ele cabe; senão, o meio entre o canto mais alto e o mais baixo (o nível do
-	 * assento das quedas de avião); se os cantos variam mais que 2 × DECLIVE, nenhum piso cabe.
+	 * medido nos cantos das células de 4 do gerador (QuedasDoMundo.CELULA_DO_GERADOR) das colunas do lote com 1 bloco de folga (de x0 - 1
+	 * a x1 + 1), cada canto uma vez por ruína ('cantos'), os 4 de fora primeiro. Só os cantos que limitam alguma dessas colunas: a coluna
+	 * que cai num múltiplo de 4 é ela mesma um canto, e a fileira seguinte não entra (o i1 é o ceilDiv; a revisão da junção 30, 22/11/2026:
+	 * o floorDiv + 1 media uma fileira a mais em +x e +z, a até 5 blocos do lote). Pela lição o-canto-da-celula-e-o-teto-da-coluna, o chão
+	 * de cada coluna fica entre os cantos da célula dela: o piso a até DECLIVE de todos os cantos deixa o corte e o aterro de CADA coluna do
+	 * lote e da folga até DECLIVE. O piso é o de antes ('hoje', o chão do meio do lote) quando ele cabe; senão, o meio entre o canto mais
+	 * alto e o mais baixo (o nível do assento das quedas de avião); se os cantos variam mais que 2 × DECLIVE, nenhum piso cabe.
+	 * O limite (a revisão da junção 30): o noodle do ermo fica fora do interpolated do final_density; um túnel dele que abre na superfície
+	 * exatamente num canto rebaixa o chão cru desse canto, e as colunas de dentro da célula (sem o túnel) ficam acima dele. Se esse canto era
+	 * o mais alto, o corte de uma coluna pode passar de DECLIVE pela fundura do túnel (até ~4). É raro; fica como o buraco que vem depois.
 	 */
 	private static int assento(Greide greide, Map<Long, Integer> cantos, int x0, int z0, int x1, int z1, int hoje) {
 		int n = QuedasDoMundo.CELULA_DO_GERADOR;
 		int i0 = Math.floorDiv(x0 - 1, n);
-		int i1 = Math.floorDiv(x1 + 1, n) + 1;
+		int i1 = Math.floorDiv(x1 + 1 + n - 1, n);
 		int j0 = Math.floorDiv(z0 - 1, n);
-		int j1 = Math.floorDiv(z1 + 1, n) + 1;
+		int j1 = Math.floorDiv(z1 + 1 + n - 1, n);
 		int[] faixa = {Integer.MAX_VALUE, Integer.MIN_VALUE};
 		// os 4 cantos de fora primeiro (o lote no morro sai cedo); depois todos (os já medidos vêm do mapa)
 		for (int[] c : new int[][] {{i0, j0}, {i1, j1}, {i1, j0}, {i0, j1}}) {

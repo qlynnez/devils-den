@@ -85,11 +85,18 @@ PlantaDaRuina, até 4):
 - O teto que não dá para conferir antes (a obra grande, o lugar tentado muitas vezes) entra na conta da obra, sob demanda, pelos
   cantos e, onde eles variam mais que 2 × N, pela coluna; a conta continua pura (o chão cru do gerador, nunca o mundo).
 - A boca de uma caverna (a coluna abaixo do canto mais baixo) não é o chão: conta do canto, como um buraco a tapar.
+- Os cantos de uma faixa de colunas (de c0 a c1): do floorDiv de c0 por 4 ao ceilDiv de c1 por 4. A coluna num múltiplo de 4 é ela
+  mesma um canto, e a célula seguinte não entra; o floorDiv de c1 por 4 mais 1 mede uma fileira a mais, a até 5 blocos da obra, que
+  pode recusar o lugar ou mudar o nível à toa (a B2 até a revisão da junção 30, 22/11/2026: de 1,2% a 1,5% dos lotes mudavam de piso só por ela).
 
 ## Os limites
 - A propriedade vale para o chão CRU do gerador (a densidade e o `getBaseHeight`). O que vem depois (as crateras, as ravinas, as
   cavernas que abrem na superfície) cava abaixo dos cantos: é buraco a tapar, não corte.
 - Outro `noise_settings` (outro `size_horizontal`) muda a célula: conferir o `getCellWidth` antes de reusar o 4.
+- Só o que está dentro do `interpolated` do `final_density` se interpola na célula. No ermo, o noodle fica fora (o `min` com o
+  `overworld/caves/noodle`): o túnel que abre na superfície exatamente num CANTO rebaixa o chão cru dele, e as colunas de dentro da
+  célula, sem o túnel, ficam acima do canto rebaixado. Se ele era o mais alto, o teto pelos cantos fica baixo pela fundura do túnel
+  (até ~4 blocos): raro, e conta como o buraco que vem depois (a revisão da junção 30, 22/11/2026, na B2).
 
 ## De onde veio
 `python lab/fonte_mc.py NoiseBasedChunkGenerator` (o `iterateNoiseColumn`: o `NoiseChunk` de uma célula, o `updateForX` e o

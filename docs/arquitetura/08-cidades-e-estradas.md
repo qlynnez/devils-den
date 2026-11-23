@@ -273,17 +273,21 @@ nem reconhece" (o dono).
 **O declive de cada prédio (a B2 dos ajustes da Alpha, 22/11/2026).** "Duas casas sozinhas geradas na beira de uma montanha" (o dono,
 o print `2-vila-na-montanha` em `docs/design/estudos/alpha-jogavel/ajustes-22-11/`): o prédio ia para o primeiro lugar livre do disco,
 com o piso no chão cru do meio do lote, e a Construcao assenta qualquer piso (a fundação à mostra, o morro tirado acima dele). No
-espigão do print, uma casa num pedestal de 8 com um entalhe de 25, e outra com um paredão de 14 e a fundação pendurada de 15. Agora:
+espigão do print (no relevo do main), uma casa num pedestal de 8 com um entalhe de 25, e outra com um paredão de 15 e a fundação
+pendurada de 24. Agora:
 - depois do `livre` de cada tentativa, o `assento` mede o chão cru nos cantos das células de 4 do gerador
-  (`QuedasDoMundo.CELULA_DO_GERADOR`) que cobrem o lote com 1 bloco de folga, cada canto uma vez por ruína, os 4 de fora primeiro;
+  (`QuedasDoMundo.CELULA_DO_GERADOR`) que limitam as colunas do lote com 1 bloco de folga, cada canto uma vez por ruína, os 4 de fora
+  primeiro. Só os cantos que limitam alguma coluna: a coluna num múltiplo de 4 é ela mesma um canto, e a fileira seguinte não entra
+  (desde a revisão da junção 30, 22/11/2026: a conta de antes media uma fileira a mais em +x e +z, a até 5 blocos do lote);
 - o lugar vale se nenhum canto fica a mais de `DECLIVE` (4, o do assento das quedas de avião) do piso: pela lição
-  [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], o corte e o aterro de CADA coluna do lote ficam até 4;
+  [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], o corte e o aterro de CADA coluna do lote e da folga ficam até 4;
 - o piso é o de antes (o chão do meio do lote) quando cabe; senão, o meio entre o canto mais alto e o mais baixo; se os cantos variam
   mais que 8, nenhum piso cabe e o prédio tenta outro lugar;
 - o prédio que o declive recusou ganha mais tentativas (`TENTATIVAS_NO_MORRO`, 16 em vez de 8; as 8 primeiras com os sorteios de
-  antes). ⚑ Proposta do agente: só ele; o que só esbarra no `livre` fica com as 8 de antes. Assim, onde o declive não recusa nada (o
-  chão plano, o chão de ondas dos mundos das digitais), a planta sai idêntica à de antes, bit a bit
-  ([[../aprendizados/a-regra-de-lugar-compensa-so-quem-ela-recusa]]);
+  antes). ⚑ Proposta do agente: só ele; o que só esbarra no `livre` fica com as 8 de antes. Assim, onde nenhum canto fica a mais de 4
+  do piso de antes (o chão plano; o chão de ondas dos mundos das digitais, que varia até ~2 nos cantos), nada é recusado, o piso fica o
+  de antes e a planta sai idêntica à de antes, bit a bit ([[../aprendizados/a-regra-de-lugar-compensa-so-quem-ela-recusa]]). Onde o
+  piso de antes não cabe, ele muda mesmo sem recusa (o meio do intervalo);
 - a ruína que fica sem prédio guarda só o entulho das explosões (elas não dependem dos prédios).
 
 Não mudaram: o `Povoado` da ruína (e os 8 leitores do `ruinaDaCelula`), o estabelecimento solto (os 4 cantos a até 5 do piso) e as
@@ -1927,8 +1931,9 @@ prédios da B2 ainda têm uma coluna a mais de 4 do piso (1,4% a mais de 8, eram
 as ravinas, os arcos e os pináculos) não está nos cantos. O morro do teste tem o mesmo tanto de prédios acima de 4 que o mundo do dono,
 mas na contagem é mais duro (a serra de dentes altos não tem chão plano no disco); a contagem calibrada é a do serrilhado.
 
-No jogo (o roteiro `ajuste-b2-ruina`, num mundo NOVO com a semente do dono, -977011983113982915, 22/11/2026; o lote e o piso pelo
-`/dd ir_predio`, o chão em volta lido do save, no anel de 1 bloco fora do lote):
+No jogo, **SÓ A B2, NO RELEVO DO MAIN** (sem a B1; o roteiro `ajuste-b2-ruina`, a 1ª rodada, 22/11/2026 das ~19:40 às ~20:17, num
+mundo NOVO com a semente do dono, -977011983113982915; o assento ainda com a fileira a mais de cantos, de antes da revisão da junção
+30; o lote e o piso pelo `/dd ir_predio`, o chão em volta lido do save, no anel de 1 bloco fora do lote):
 - **com o main** (9307c7ee), o espigão do print: a casa de reboco no lote (-3048, 902) a (-3038, 910), o piso 78, o chão em volta de 70
   a 103 (o entalhe de 25 e o pedestal de 8); a de tijolo no lote (-3038, 889) a (-3029, 895), o piso 118, o chão de 94 a 133 (o paredão
   de 15 e a fundação pendurada de 24);
@@ -1936,6 +1941,12 @@ No jogo (o roteiro `ajuste-b2-ruina`, num mundo NOVO com a semente do dono, -977
   o lote (-3024, 907) a (-3017, 913), o piso 103, o chão em volta de 99 a 107 (o corte e o aterro até 4), e o entulho das explosões; no
   quadrado de 90 × 90 em volta do espigão, 138 blocos das Ruínas (eram 628);
 - a prancha: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b2-ruina-antes-depois.jpg`.
+
+⚑ **Na junção com a B1, este lugar muda** (a revisão da junção 30, 22/11/2026): o piso do factor da B1 faz do espigão um morro (o topo
+das colunas em volta cai de Y 100–133 para Y 62–83: [[06-o-chao-do-mundo]], "O relevo"); o assento lê ali outro chão cru, e o muro do
+piso 103 não sai. Pela leitura do save da B1 (o verificador da junção 30; uma estimativa, não medida no jogo), os cantos em volta dos
+dois lotes do print variam de 69 a 76 e de 71 a 74: as duas casas devem voltar ao lugar do print, num morro baixo, com o corte e o aterro
+até 4. A prova da B1 + B2 é a rodada do integrador no HEAD da junção, com o mesmo roteiro (os alvos refeitos para o morro novo).
 
 ### Os prédios completos (M3c1, 06/10/2026)
 | o quê | medida |
@@ -2441,6 +2452,10 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   no relevo, no serrilhado e no morro, cada canto das células e cada coluna do lote a até 4 do piso. Num mundo já gerado, a ruína de
   antes fica (só o mundo novo prova). A conta mede o chão cru: a cratera, a ravina e o arco, que vêm depois, ainda podem deixar um corte
   ou um aterro maior ([[../aprendizados/a-conta-nao-e-o-mundo]]). A casa da VILA no morro é outra coisa: o lote pega o piso da rua.
+- **Uma coluna da ruína solta com o corte de 5 a 8, ao lado de uma boca de túnel:** o noodle do ermo fica fora do interpolated do
+  final_density (o `ermo.json` do mod Terra); o túnel que abre na superfície exatamente num canto rebaixa o chão cru do canto, e as colunas
+  de dentro da célula, sem o túnel, ficam acima do que o `assento` viu. Raro; fica como o buraco que vem depois (a revisão da junção 30,
+  22/11/2026; a lição [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]], "Os limites").
 - **Ruína sem prédio, só com o entulho:** o declive recusou os lugares do disco (no relevo do save do dono, 2,8% das ruínas, quase todas
   no morro). É o padrão do pedido; o povoado continua no mapa.
 - **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).

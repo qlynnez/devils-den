@@ -21,7 +21,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 /**
  * A ruína solta: de 1 a 3 prédios bem destruídos, sem se encostar, perto do centro dela; ou, às vezes, um estabelecimento solto. Desde
  * a B2 dos ajustes da Alpha (22/11/2026, a ruína pendurada no morro): nenhum prédio de ruína com o corte ou o aterro acima de
- * PlantaDaRuina.DECLIVE, coluna a coluna, no relevo das células do gerador; e, onde o declive não recusa nada, a planta de antes.
+ * PlantaDaRuina.DECLIVE, coluna a coluna (o lote e a folga de 1), no relevo das células do gerador; e, onde nenhum canto das células do
+ * lote com a folga fica a mais de DECLIVE do piso de antes, a planta de antes.
  */
 class PlantaDaRuinaTest {
 	private static final Povoados POVOADOS = new Povoados(91, (x, z) -> false);
@@ -76,9 +77,10 @@ class PlantaDaRuinaTest {
 	}
 
 	/**
-	 * A B2 (22/11/2026): no chão plano o declive não recusa nada, e as 200 plantas (os prédios e as explosões) saem iguais às do main de
-	 * antes, bit a bit; a regra de antes (o deAntes) também. O mesmo vale para todo chão em que nenhum lote passa de DECLIVE do piso de
-	 * hoje (o chão de ondas dos mundos das digitais do Carros e da decoração).
+	 * A B2 (22/11/2026): no chão plano nenhum canto fica a mais de DECLIVE do piso de antes (nada é recusado e o piso fica o de antes), e as
+	 * 200 plantas (os prédios e as explosões) saem iguais às do main de antes, bit a bit; a regra de antes (o deAntes) também. O mesmo vale
+	 * para todo chão em que nenhum canto das células do lote com a folga fica a mais de DECLIVE do piso de antes (o chão de ondas dos
+	 * mundos das digitais do Carros e da decoração varia até ~2 nos cantos). Onde o piso de antes não cabe, o piso muda mesmo sem recusa.
 	 */
 	@Test
 	void noChaoPlanoAsPlantasSaoAsDeAntes() {
@@ -97,8 +99,9 @@ class PlantaDaRuinaTest {
 
 	/**
 	 * A B2 (22/11/2026) no relevo de mentira nas células do gerador (o chão de cada coluna entre os cantos da célula dela, como o do jogo):
-	 * - nenhum prédio de ruína (fora o estabelecimento solto, que a B2 não muda) com um canto das células do lote mais 1 de folga, nem uma
-	 *   coluna do lote, a mais de DECLIVE do piso: o corte e o aterro de cada coluna ficam até 4;
+	 * - nenhum prédio de ruína (fora o estabelecimento solto, que a B2 não muda) com um canto que limita uma coluna do lote ou da folga de
+	 *   1, nem uma coluna do lote ou da folga, a mais de DECLIVE do piso: o corte e o aterro de cada coluna ficam até 4 (o piorCanto
+	 *   conta os cantos coluna a coluna, à parte da conta do assento);
 	 * - a contagem: os prédios contra os de antes (o padrão do pedido: pelo menos 90%; no relevo do save do dono, o simula_b2 da frente
 	 *   mediu 93,5%); as ruínas sem prédio, os pisos que saíram do chão do meio e os prédios que mudaram de lugar, nenhum zero (a lição
 	 *   um-zero-na-medida-e-defeito);
@@ -191,7 +194,7 @@ class PlantaDaRuinaTest {
 			vaziasAntes += velha.predios().isEmpty() ? 1 : 0;
 			vaziasHoje += nova.predios().isEmpty() ? 1 : 0;
 			for (Predio p : velha.predios()) {
-				int pior = piorColuna(chao, p);
+				int pior = piorColuna(chao, p, 0);
 				piorAntes = Math.max(piorAntes, pior);
 				acimaAntes += pior > PlantaDaRuina.DECLIVE ? 1 : 0;
 				acima8Antes += pior > 8 ? 1 : 0;
@@ -199,7 +202,7 @@ class PlantaDaRuinaTest {
 			}
 			for (Predio p : nova.predios()) {
 				int canto = piorCanto(chao, p);
-				int coluna = piorColuna(chao, p);
+				int coluna = piorColuna(chao, p, 1);
 				piorCanto = Math.max(piorCanto, canto);
 				piorColuna = Math.max(piorColuna, coluna);
 				foraDoCanto += canto > PlantaDaRuina.DECLIVE ? 1 : 0;
@@ -232,29 +235,43 @@ class PlantaDaRuinaTest {
 		assertTrue(acimaAntes >= acimaDe4 * prediosAntes && acima15Antes >= acimaDe15 * prediosAntes,
 				"a regra de antes quase não passa de 4 (ou de 15) aqui: o chão de teste ficou suave");
 		assertTrue(prediosHoje >= contagem * prediosAntes, "a B2 tirou prédios demais: " + prediosHoje + " de " + prediosAntes);
-		assertTrue(pisosMudados > 0 && mudaramDeLugar > 0 && vaziasHoje >= vaziasAntes, "a regra não foi exercitada");
+		assertTrue(pisosMudados > 0 && mudaramDeLugar > 0 && vaziasHoje > vaziasAntes, "a regra não foi exercitada: " + pisosMudados
+				+ " pisos mudados, " + mudaramDeLugar + " prédios em outro lugar, " + vaziasHoje + " ruínas sem prédio (antes " + vaziasAntes + ")");
 		assertTrue((double) medidasHoje / ruinas.size() <= 120, "medidas do chão cru demais por ruína");
 		assertEquals(digitalDeAntes, dAntes, "a regra de antes no " + nome + " não é a do main");
 		assertEquals(digitalDaB2, dHoje, "as plantas da B2 no " + nome + " mudaram");
 	}
 
-	/** O pior canto das células de 4 do gerador que cobrem o lote com 1 de folga: a maior distância (blocos) ao piso. */
+	/**
+	 * O pior canto: para cada coluna do lote e da folga de 1 (de x0 - 1 a x1 + 1), os cantos da célula de 4 que a limitam (a coluna num
+	 * múltiplo de 4 é ela mesma um canto); a maior distância (blocos) de um deles ao piso. A conta é coluna a coluna, à parte da do assento
+	 * (a revisão da junção 30: a conta de antes repetia a do assento e não via a fileira a mais).
+	 */
 	private static int piorCanto(Chao chao, Predio p) {
 		int n = QuedasDoMundo.CELULA_DO_GERADOR;
 		int pior = 0;
-		for (int x = Math.floorDiv(p.x0() - 1, n) * n; x <= Math.floorDiv(p.x1() + 1, n) * n + n; x += n) {
-			for (int z = Math.floorDiv(p.z0() - 1, n) * n; z <= Math.floorDiv(p.z1() + 1, n) * n + n; z += n) {
-				pior = Math.max(pior, Math.abs(chao.canto(x, z) - p.piso()));
+		for (int x = p.x0() - 1; x <= p.x1() + 1; x++) {
+			for (int z = p.z0() - 1; z <= p.z1() + 1; z++) {
+				int cx = Math.floorDiv(x, n) * n;
+				int cz = Math.floorDiv(z, n) * n;
+				for (int dx = 0; dx <= (x == cx ? 0 : n); dx += n) {
+					for (int dz = 0; dz <= (z == cz ? 0 : n); dz += n) {
+						pior = Math.max(pior, Math.abs(chao.canto(cx + dx, cz + dz) - p.piso()));
+					}
+				}
 			}
 		}
 		return pior;
 	}
 
-	/** O pior corte ou aterro nas colunas do lote: a maior distância (blocos) do chão cru de uma coluna ao piso. */
-	private static int piorColuna(Chao chao, Predio p) {
+	/**
+	 * O pior corte ou aterro nas colunas do lote e de uma folga em volta: a maior distância (blocos) do chão cru de uma coluna ao piso. A
+	 * calibração usa a folga 0 (o lote, como a medida do save do dono); a prova da B2, a folga 1 (o que o assento promete).
+	 */
+	private static int piorColuna(Chao chao, Predio p, int folga) {
 		int pior = 0;
-		for (int x = p.x0(); x <= p.x1(); x++) {
-			for (int z = p.z0(); z <= p.z1(); z++) {
+		for (int x = p.x0() - folga; x <= p.x1() + folga; x++) {
+			for (int z = p.z0() - folga; z <= p.z1() + folga; z++) {
 				pior = Math.max(pior, Math.abs(chao.coluna(x, z) - p.piso()));
 			}
 		}

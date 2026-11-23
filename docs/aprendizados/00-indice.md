@@ -99,7 +99,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-rodada-de-shader-so-vale-com-o-shader-em-uso]] | o shader que não compila não para o jogo: o Iris o desliga e segue sem ele; a rodada só vale com "Using shaderpack" e sem "Failed to create shader rendering pipeline" no log, e a combinação nova de opções de um shader de terceiros se abre uma vez antes de medir | FORTE | jogo |
 | [[o-script-que-roda-nao-se-edita]] | o bash lê o script aos pedaços enquanto roda: editar o `.sh` que roda corrompe a rodada; escreva o script novo com outro nome | FORTE | build |
 | [[a-noite-se-compara-no-mesmo-degrau]] | a luma da noite muda com o degrau de desenho (o Mínimo a 6 chunks mede de 3% a 4% mais escuro que o Sodium a 12): compare a noite no mesmo degrau e na mesma tela, e diga a referência | ÚTIL | jogo |
-| [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde ela não morde, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
+| [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o

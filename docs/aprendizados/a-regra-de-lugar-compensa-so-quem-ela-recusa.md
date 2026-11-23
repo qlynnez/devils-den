@@ -13,8 +13,9 @@ não morde. Para isso:
    de cada tentativa não muda; as tentativas novas vêm depois delas);
 2. o que a regra devolve (o piso, a altura) é o de antes quando ele já cabe; só o que não cabe vai para o valor novo (o meio do intervalo);
 3. as tentativas a mais compensam só o que a regra recusou: o item que nunca foi recusado por ela fica com as tentativas de antes,
-   mesmo que esbarre nas outras conferências. Assim, num chão em que a regra não recusa nada, a planta sai igual à de antes, bit a bit,
-   e as digitais dos mundos de teste não mudam;
+   mesmo que esbarre nas outras conferências. Assim, num chão em que o valor de antes cabe em todo lugar tentado (nada é recusado e
+   nada muda de valor), a planta sai igual à de antes, bit a bit, e as digitais dos mundos de teste não mudam. "A regra não recusa
+   nada" não basta: o valor de antes que não cabe muda sem recusa (o item 2);
 4. a regra de antes fica num caminho só das provas (o `deAntes`), e o teste confere a digital dele contra a tirada do main ANTES do
    conserto: a calibração e a contagem comparam com o de antes de verdade.
 
@@ -36,6 +37,8 @@ não morde. Para isso:
   ([[o-chao-de-mentira-se-calibra-pelo-jogo]]).
 
 ## Os limites
+- A identidade pede as duas coisas: nenhuma recusa e o valor de antes cabendo. A revisão da junção 30 (22/11/2026) achou falsa a frase
+  da B2 "onde o declive não recusa nada, a planta sai idêntica": numa rampa de meio bloco por bloco, nada é recusado e o piso muda.
 - Vale para a regra que corrige um lugar. Quando a mudança é de propósito em todo lugar (o raio maior, mais prédios), as digitais mudam e
   a prova é a `RegraDa<id>` com as constantes novas.
 - A compensação parcial guarda um pouco menos do que a total (2 pontos na B2): se a contagem pesar mais que as digitais, a escolha é do
