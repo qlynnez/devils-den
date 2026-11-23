@@ -899,8 +899,9 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   meia-esquadria: o canto de um é o do vizinho), o amassado (a amassada e o poste torto como um afundamento contínuo, o seno do pedaço de
   8: ⚑ proposta do agente), o fim PADRÃO de cada ponta (o que vale sem o vizinho), o bloco dono de cada vizinho e o poste. A ficha não lê
   o chão do vizinho: o chunk dele pode nem existir.
-- **Os fins, pelo vizinho que está** (no cliente, o `DesenhoDaDefensa.fim`, conferido a cada 40 tiques): as duas lâminas de pé (ou as duas
-  deitadas) CONTINUAM; o vizinho estragado (o só o poste, a pendurada, a deitada contra a de pé) dá o CORTE; sem o vizinho, o padrão da
+- **Os fins, pelo vizinho que está** (no cliente, o `DesenhoDaDefensa.fim`, conferido a cada 40 tiques): as duas lâminas de pé
+  CONTINUAM; o vizinho estragado (o só o poste, a pendurada, a deitada) dá o CORTE (a deitada nunca continua: ela fica no chão do próprio
+  bloco, e na subida o vizinho está um bloco acima; cada pedaço caído fica tampado); sem o vizinho, o padrão da
   ficha: o CORTE se ele é estrago pela conta pura (a arrancada que falta, a pista destruída), a PONTA se não (a lâmina desce até o chão: o
   trecho acaba, ou a coluna é de outra estrada, ou o jogador a quebrou). O chunk do vizinho ainda não carregado: continua. Os dois lados de
   uma emenda acham o mesmo. A colisão (o servidor não confere o vizinho) é a das duas pontas continuando.
@@ -909,7 +910,10 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   (os saves velhos, a vitrine, o item) fica com o modelo de antes. A forma de colisão segue a corda (as caixas do `DesenhoDaDefensa`,
   guardadas no block entity; a forma dinâmica); a luz, a oclusão e o apoio não leem o block entity (o fio da luz e o da malha).
 - **O desenho** (`DefensaRenderer`, pelo `DesenhoDaDefensa`, puro): a lâmina de 2 px de junta a junta pelo meio, de 5 a 10 px acima do
-  nível, de 3 a 5 px da linha para a pista; o poste de C atrás dela. UMA passada (o recorte das entidades no atlas dos blocos, sem o descarte
+  nível, de 3 a 5 px da linha para a pista; o poste de C atrás dela. A seção de cada junta é cortada pela linha da faixa (o x ou o z inteiro
+  da junta, pela direção da linha ali; os dois vizinhos cortam igual): a lâmina de um dono não sai da faixa dele (antes, a quina passava
+  até 0,23 bloco para dentro da coluna seguinte: na ponta, no cubo da mureta); a ponta que não continua recua 0,005 (a tampa fora do
+  plano da face do bloco vizinho). UMA passada (o recorte das entidades no atlas dos blocos, sem o descarte
   das faces de trás): a ferrugem é a outra textura ([[../aprendizados/o-iris-inverte-as-passadas-do-block-entity]]). A `GuardaDoQuadro` e
   até 256 blocos (a defensa some só com o chão).
 - **A mureta** (a revisão da junção 30): na ponte, a outra coluna do acostamento num pedaço com a defensa (o naColuna dá null porque
@@ -928,8 +932,10 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   (o mundo novo da semente do dono: a reta, a curva torta do print, a subida, a ponte e a amassada, de perto e de longe, ANTES e DEPOIS, e o
   FPS na ponte no Baixo e no Ultra, com a máquina sozinha) e a prancha da frente ([[05-ferramentas-de-teste]]).
 - **O medido em 22/11/2026:** o `DefensaContinuaTest` nas 13 rodovias do hash: 48.048 pedaços, 12 da troca de eixo, nenhum sem dono,
-  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos; 1.622 emendas com o pior canto a 6e-8 bloco; a maior
-  inclinação da lâmina num pedaço 0,334 (a do greide). O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
+  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos. O conjunto com a Estrada (depois da revisão da junção 30: as
+  colunas da Estrada em 2.608 chunks, a ponte em toda a rodovia): 26.404 donas, 3.433 colunas do acostamento sem a mureta e 14.217 com
+  ela; nenhum ponto da lâmina dentro de um cubo da mureta; 23.722 emendas com o pior canto a 6e-8 bloco; a maior inclinação 0,334 (a do
+  greide); 234 dos 410 postes de luz tirados e nenhum onde a lâmina passa; nenhuma medida do chão cru. O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
   placa integrada), duas rodadas de cada lado: no Baixo (247 chunks), ANTES 442 e 503 FPS (a mediana 2,06 e 1,81 ms), DEPOIS 428 e 472
   (2,14 e 1,95 ms); no Ultra (935 chunks, o shader), ANTES 39,5 e 42,9 (24,3 e 22,7 ms), DEPOIS 50,2 e 45,8 (19,1 e 21,3 ms). A diferença
   fica dentro da variação entre rodadas do mesmo lado (13% no Baixo): o desenho da lâmina não pesa de um jeito que a medida veja. As
