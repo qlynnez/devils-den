@@ -12,15 +12,24 @@ A classe de cada pedaço:
              (o tijolo, o concreto, o vidro... das ruínas);
   - terreno: só blocos do chão do mundo (a lama seca, o cascalho, a pedra, a areia queimada, a rocha destruída, o basalto...).
 
+O ACIMA de cada pedaço é o bloco mais baixo dele menos o chão em volta (a mediana do topo do chão num anel de 8 blocos em volta da caixa
+dele). A TRAVA (o --zero) conta os pedaços de terreno de duas espécies, e os dois vêm do relevo de ruído (a lição o-factor-baixo-solta-o-chao):
+  - ALTO: vão >= VAO (20) e acima >= ACIMA (8): a ilha no céu (a lente de 47 blocos do print do dono: vão 140, acima 120);
+  - ILHA: 10 blocos ou mais, vão >= 8 e acima >= 4: a ilha baixa ou a cabeça de pináculo solta (a de 158 blocos do roteiro da B1, em
+    (-3364..-3356, 77..88, 1123..1129): vão 17, acima 7). Desde a revisão da junção 30 (22/11/2026: a ILHA passava pela trava).
+A tampa fina sobre a ravina e o pedaço dentro de um buraco do chão ficam no nível do chão em volta ou abaixo dele (acima < 4): não são do
+relevo e ficam fora da trava. ⚠ A trava vale na área do roteiro `ajuste-b1-flutuantes` (a prova da B1: 0 no DEPOIS). Noutras áreas, as
+outras fontes (o degrau do espinho de rocha, a tampa larga da ravina) também disparam: estão na lista do depois da B1.
+
 Só os chunks prontos ("full") contam. O pedaço que encosta num chunk que falta, ou na borda do que foi lido, fica INCERTO e não conta. A
 área se lê em ladrilhos de 256 x 256 com uma margem de 64 em volta: o pedaço que cruza a divisa de duas regiões conta inteiro, uma vez
 (no ladrilho do seu canto de x e z menores).
 
-    python lab/varre_flutuantes.py SAVE [--caixa X0 Z0 X1 Z1] [--vao 20] [--y0 30] [--json saida.json] [--zero]
+    python lab/varre_flutuantes.py SAVE [--caixa X0 Z0 X1 Z1] [--vao 20] [--acima 8] [--y0 30] [--json saida.json] [--zero]
 
 SAVE é a pasta do mundo (a que tem a region/) ou a própria region/. --caixa: só os pedaços com o canto (x e z menores) dentro dela, em
-blocos, inclusivo (sem ela, todos os chunks prontos). --zero: sai com 1 se houver pedaço de TERRENO com vão >= VAO (a prova do conserto
-da B1). Só lê; nada no save muda.
+blocos, inclusivo (sem ela, todos os chunks prontos). --vao e --acima: os limites do ALTO. --zero: sai com 1 se houver pedaço de TERRENO
+na trava (ALTO ou ILHA): a prova do conserto da B1. Só lê; nada no save muda.
 """
 import argparse
 import gzip
@@ -43,6 +52,10 @@ except Exception:                                                      # noqa: B
 YTOP = 320
 LADO = 256          # o lado do ladrilho (blocos, múltiplo de 16)
 MARGEM = 64         # a margem lida em volta de cada ladrilho (blocos, múltiplo de 16)
+# A ILHA da trava (a revisão da junção 30, 22/11/2026): o pedaço de terreno grande com vão médio e o fundo acima do chão em volta. Medido no
+# save do dono (37.212 chunks): com o "acima >= 4", ela pega as 11 ilhas do ruído das zonas de factor < 3,5 (a de 158 blocos entre elas) e
+# só 4 pedaços das zonas onde o piso não age; sem ele, pegaria 18 destes (as tampas das ravinas e os pedaços de pedra dentro das cavernas).
+ILHA_N, ILHA_VAO, ILHA_ACIMA = 10, 8, 4
 AR = ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
 ARVORE = ("devilsden_terra:tronco_morto",)
 MODS_DAS_OBRAS = ("devilsden_ruinas:", "devilsden_decoracao:", "devilsden_carros:", "devilsden_criaturas:")
@@ -308,7 +321,9 @@ def main():
     ap.add_argument("--acima", type=int, default=8, help="o ALTO: o fundo do pedaço a pelo menos isto acima do chão em volta")
     ap.add_argument("--y0", type=int, default=30, help="a camada do chão (a rocha de baixo); só se olha acima dela")
     ap.add_argument("--json", help="escreve todos os pedaços neste arquivo")
-    ap.add_argument("--zero", action="store_true", help="sai com 1 se houver pedaço ALTO de terreno (vão >= VAO e acima >= ACIMA)")
+    ap.add_argument("--zero", action="store_true",
+                    help="sai com 1 se houver pedaço de terreno na trava: ALTO (vão >= VAO e acima >= ACIMA) ou ILHA (10 blocos ou mais, "
+                         "vão >= 8 e acima >= 4)")
     a = ap.parse_args()
     pasta = os.path.join(a.save, "region") if os.path.isdir(os.path.join(a.save, "region")) else a.save
     t0 = time.time()
@@ -341,35 +356,42 @@ def main():
     print("  o save: %s" % pasta)
     print("  a área: x %d..%d, z %d..%d, y %d..%d; %d chunks prontos nela; %.0f s" % (x0, x1, z0, z1, a.y0, YTOP - 1, len(chunks),
                                                                                     time.time() - t0))
-    alto = lambda p: p["vao"] >= a.vao and p["acima"] is not None and p["acima"] >= a.acima   # noqa: E731
+    acima = lambda p: p["acima"] if p["acima"] is not None else -999   # noqa: E731
+    alto = lambda p: p["vao"] >= a.vao and acima(p) >= a.acima   # noqa: E731
+    ilha = lambda p: p["n"] >= ILHA_N and p["vao"] >= ILHA_VAO and acima(p) >= ILHA_ACIMA   # noqa: E731
+    na_trava = lambda p: p["classe"] == "terreno" and (alto(p) or ilha(p))   # noqa: E731
+    soma = lambda l: "%d / %d" % (len(l), sum(p["n"] for p in l))   # noqa: E731
     print("  os pedaços soltos (sem ligação com o chão pelas 6 faces), por classe (peças / blocos):")
-    print("     %-8s %15s %15s %24s %8s" % ("classe", "todos", "vão >= %d" % a.vao, "ALTOS (vão >= %d, acima >= %d)" % (a.vao, a.acima),
-                                           "o topo"))
+    print("     %-8s %15s %15s %15s %15s %8s" % ("classe", "todos", "vão >= %d" % a.vao, "ALTOS", "ILHAS", "o topo"))
     for c in ("terreno", "arvore", "obra"):
         todos = [p for p in pedacos if p["classe"] == c]
-        vao = [p for p in todos if p["vao"] >= a.vao]
-        altos = [p for p in vao if alto(p)]
-        print("     %-8s %7d / %6d %7d / %6d %15d / %6d %8s" % (
-            c, len(todos), sum(p["n"] for p in todos), len(vao), sum(p["n"] for p in vao), len(altos), sum(p["n"] for p in altos),
-            max([p["y"][1] for p in altos], default="-")))
+        altos, ilhas = [p for p in todos if alto(p)], [p for p in todos if ilha(p)]
+        print("     %-8s %15s %15s %15s %15s %8s" % (c, soma(todos), soma([p for p in todos if p["vao"] >= a.vao]), soma(altos), soma(ilhas),
+                                                   max([p["y"][1] for p in altos + ilhas], default="-")))
     print("  incertos (encostam num chunk que falta ou na borda lida): %d" % incertos)
-    print("  (o ALTO é a ilha no céu: o fundo dela fica a ACIMA ou mais do chão em volta, a mediana do topo do chão num anel de 8 blocos;")
-    print("   a tampa fina sobre a ravina e o pedaço dentro dela ficam no nível do chão ou abaixo)")
-    lista = sorted([p for p in pedacos if p["classe"] == "terreno" and p["vao"] >= a.vao], key=lambda p: (not alto(p), -p["n"], p["x"][0]))
-    altos = [p for p in lista if alto(p)]
+    print("  (o ACIMA é o fundo do pedaço menos o chão em volta, a mediana do topo do chão num anel de 8 blocos. O ALTO: vão >= %d e" % a.vao)
+    print("   acima >= %d, a ilha no céu. A ILHA: %d blocos ou mais, vão >= %d e acima >= %d, a ilha baixa ou a cabeça de pináculo solta." % (
+        a.acima, ILHA_N, ILHA_VAO, ILHA_ACIMA))
+    print("   A trava (--zero) conta os dois, de terreno; a tampa fina sobre a ravina e o pedaço dentro do buraco ficam fora)")
+    trava = [p for p in pedacos if na_trava(p)]
+    lista = sorted([p for p in pedacos if p["classe"] == "terreno" and (p["vao"] >= a.vao or ilha(p))],
+                   key=lambda p: (not na_trava(p), -p["n"], p["x"][0]))
+    print("  na trava: %s de terreno (ALTO ou ILHA)" % soma(trava))
     if lista:
-        print("  os pedaços de TERRENO com vão >= %d (os ALTOS primeiro, os maiores antes):" % a.vao)
+        print("  os pedaços de TERRENO da trava e os com vão >= %d (os da trava primeiro, os maiores antes):" % a.vao)
         for p in lista[:50]:
-            print("     %-5s %5d blocos  x %6d..%-6d y %4d..%-4d z %6d..%-6d vão %3d  acima %4s  %s" % (
-                "ALTO" if alto(p) else "", p["n"], p["x"][0], p["x"][1], p["y"][0], p["y"][1], p["z"][0], p["z"][1], p["vao"],
-                p["acima"], ", ".join("%s %d" % (k.split(":")[1], v) for k, v in list(p["blocos"].items())[:4])))
+            print("     %-9s %5d blocos  x %6d..%-6d y %4d..%-4d z %6d..%-6d vão %3d  acima %4s  %s" % (
+                "+".join(([] if not alto(p) else ["ALTO"]) + ([] if not ilha(p) else ["ILHA"])), p["n"], p["x"][0], p["x"][1],
+                p["y"][0], p["y"][1], p["z"][0], p["z"][1], p["vao"], p["acima"],
+                ", ".join("%s %d" % (k.split(":")[1], v) for k, v in list(p["blocos"].items())[:4])))
         if len(lista) > 50:
             print("     ... e mais %d" % (len(lista) - 50))
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
-            json.dump({"save": pasta, "caixa": [x0, z0, x1, z1], "y0": a.y0, "vao": a.vao, "acima": a.acima, "chunks_prontos": len(chunks),
-                       "incertos": incertos, "pedacos": pedacos}, f, ensure_ascii=False, indent=1)
-    return 1 if a.zero and altos else 0
+            json.dump({"save": pasta, "caixa": [x0, z0, x1, z1], "y0": a.y0, "vao": a.vao, "acima": a.acima,
+                       "ilha": [ILHA_N, ILHA_VAO, ILHA_ACIMA], "chunks_prontos": len(chunks), "incertos": incertos,
+                       "na_trava": len(trava), "pedacos": pedacos}, f, ensure_ascii=False, indent=1)
+    return 1 if a.zero and trava else 0
 
 
 if __name__ == "__main__":

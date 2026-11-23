@@ -45,7 +45,8 @@ PICOS = 0.30            # forca da "jaggedness" (o que deixa os picos pontiagudo
 # na superficie preliminar do roteador (ermo/factor.json).
 # MEDIDO, nao chutado (o sloped_cheese simulado em blocos, sem as cavernas: 2 sorteios de 240 areas de 160 x 160 da semente
 # do dono, pesadas pela fracao de cada faixa do factor no mapa; a tabela esta' em docs/arquitetura/06-o-chao-do-mundo.md):
-# - o factor do jogo da' ~45 pedacos soltos com vao >= 20 por 100 km2; todo piso de 2.67 a 3.95 zera isso;
+# - o factor do jogo da' ~45 pedacos soltos com vao >= 20 por 100 km2; de 2.67 a 3.95, so' o 3.0 deixou algum (0.5 por
+#   100 km2, num dos 2 sorteios), e o 3.5 zera nos dois;
 # - 3.5 fica entre os que deixam menos pedacos pequenos rente ao chao, e muda 8.0% do mapa (o que o dono aceitou);
 # - a curva NAO e' monotona: um piso mais alto corta o pescoco de um pinaculo e solta a cabeca. Confira medindo;
 # - acima de 3.95, o piso muda 47% do mapa (3.95 e' o factor de um terco dele).
@@ -86,13 +87,23 @@ def ler_vanilla(caminho):
         return json.loads(z.read(caminho).decode("utf-8"))
 
 
+# O que o gerador vai gravar (caminho -> objeto). Nada vai para o disco antes da conferencia do relevo (conferir_relevo): com o
+# relevo do jogo de volta, o gerador para sem gravar (a B1, 22/11/2026, a revisao da juncao 30).
+PENDENTES = {}
+
+
 def escrever(caminho, obj):
-    alvo = os.path.join(SAIDA, *caminho.split("/"))
-    os.makedirs(os.path.dirname(alvo), exist_ok=True)
-    with io.open(alvo, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    PENDENTES[caminho] = obj
     return caminho
+
+
+def gravar(pendentes):
+    for caminho, obj in pendentes.items():
+        alvo = os.path.join(SAIDA, *caminho.split("/"))
+        os.makedirs(os.path.dirname(alvo), exist_ok=True)
+        with io.open(alvo, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
 
 # ---------------------------------------------------------------- funcoes de densidade (relevo)
@@ -131,20 +142,44 @@ def funcoes_de_densidade():
     return feitos
 
 
-def conferir_factor():
-    """O factor do jogo so' pode aparecer dentro do ermo/factor.json: em qualquer outro JSON de mundo do mod, o piso nao vale
-    ali e o chao volta a soltar (a B1, 22/11/2026). Devolve a lista dos arquivos errados."""
+# As funcoes do relevo do jogo e o UNICO JSON de mundo do mod onde cada uma pode aparecer (None: em nenhum). O factor so' no
+# ermo/factor.json (o piso), o offset e a jaggedness so' nas nossas copias (o achatamento e os PICOS); o depth e o sloped_cheese
+# do jogo em lugar nenhum: citar um deles traz de volta o factor do jogo (sem o piso) e o relevo sem o achatamento, e o chao volta
+# a soltar. A mesma tabela esta' no RelevoDoErmoTest (mods/terra/src/test), que trava o JSON no build.
+RELEVO_DO_JOGO = {
+    "minecraft:overworld/factor": "density_function/ermo/factor.json",
+    "minecraft:overworld/offset": "density_function/ermo/offset.json",
+    "minecraft:overworld/jaggedness": "density_function/ermo/jaggedness.json",
+    "minecraft:overworld/depth": None,
+    "minecraft:overworld/sloped_cheese": None,
+}
+
+
+def conferir_relevo(pendentes):
+    """A conferencia do relevo, ANTES de gravar (a B1, 22/11/2026; desde a revisao da juncao 30 ela pega tambem a volta pelo
+    sloped_cheese e pelo depth do jogo, e nao so' o texto do factor): nos JSON de mundo do mod que o gerador vai gravar, e nas
+    sobras que ja' estao no disco e ele nao grava mais, nenhuma funcao do relevo do jogo fora do lugar (RELEVO_DO_JOGO), e o
+    terreno (o final_density, pelo ermo/sloped_cheese) e a superficie preliminar leem o nosso factor. Devolve a lista dos erros."""
+    prefixo = f"data/{NS}/worldgen/"
+    textos = {c[len(prefixo):]: json.dumps(o) for c, o in pendentes.items() if c.startswith(prefixo)}
     raiz = os.path.join(SAIDA, "data", NS, "worldgen")
-    errados = []
     for pasta, _, arquivos in os.walk(raiz):
         for nome in arquivos:
-            caminho = os.path.join(pasta, nome)
-            relativo = os.path.relpath(caminho, raiz).replace(os.sep, "/")
-            if nome.endswith(".json") and relativo != "density_function/ermo/factor.json":
-                with io.open(caminho, encoding="utf-8") as f:
-                    if '"minecraft:overworld/factor"' in f.read():
-                        errados.append(relativo)
-    return errados
+            relativo = os.path.relpath(os.path.join(pasta, nome), raiz).replace(os.sep, "/")
+            if nome.endswith(".json") and relativo not in textos:
+                with io.open(os.path.join(pasta, nome), encoding="utf-8") as f:
+                    textos[relativo] = f.read()
+    erros = [f"{relativo} cita {funcao}" for relativo, texto in sorted(textos.items())
+             for funcao, lugar in RELEVO_DO_JOGO.items() if f'"{funcao}"' in texto and relativo != lugar]
+    roteador = json.loads(textos.get("noise_settings/ermo.json", "{}")).get("noise_router", {})
+    queijo = textos.get("density_function/ermo/sloped_cheese.json", "")
+    if f'"{NS}:ermo/sloped_cheese"' not in json.dumps(roteador.get("final_density")):
+        erros.append("o final_density do noise_settings/ermo.json nao le o ermo/sloped_cheese")
+    if f'"{NS}:ermo/factor"' not in json.dumps(roteador.get("initial_density_without_jaggedness")):
+        erros.append("o initial_density_without_jaggedness do noise_settings/ermo.json nao le o ermo/factor")
+    if f'"{NS}:ermo/factor"' not in queijo:
+        erros.append("o density_function/ermo/sloped_cheese.json nao le o ermo/factor")
+    return erros
 
 
 # ---------------------------------------------------------------- regra de superficie
@@ -464,12 +499,15 @@ if __name__ == "__main__":
         print(f"  *** jar do Minecraft nao encontrado: {JAR} (rode um build do Loom antes)")
         sys.exit(1)
     feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_mundo()]
+    erros = conferir_relevo(PENDENTES)
+    if erros:
+        print("  *** o relevo do jogo voltou (sem o piso do factor ou sem o achatamento); NADA foi gravado:")
+        for e in erros:
+            print(f"     {e}")
+        sys.exit(1)
+    gravar(PENDENTES)
     print(f"  {len(feitos)} arquivos gerados em mods/terra/src/main/resources/:")
     for f in feitos:
         print(f"     {f}")
     print(f"  relevo: CENTRO={CENTRO} ACHATAMENTO={ACHATAMENTO} PICOS={PICOS} FATOR_MINIMO={FATOR_MINIMO}")
-    errados = conferir_factor()
-    if errados:
-        print(f"  *** o factor do jogo (sem o piso) ainda aparece em: {', '.join(errados)}")
-        sys.exit(1)
     print(f"  biomas: LIMITE_LEITO={LIMITE_LEITO} QUENTE={QUENTE} UMIDO={UMIDO} VULCANICO={VULCANICO}")
