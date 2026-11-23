@@ -203,7 +203,7 @@ class BlocosDaDecoracaoTest {
 	 */
 	@Test
 	void asExcecoesDoLabSaoAsDoJava() throws IOException {
-		String lab = Files.readString(Path.of("../../lab/caixas_reais.py"), StandardCharsets.UTF_8);
+		String lab = Files.readString(Path.of("../../lab/caixas_reais.py"), StandardCharsets.UTF_8).replace("\r\n", "\n"); // o git do Windows (autocrlf) põe CRLF
 		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.EMENDAM), conjunto(lab, "EMENDAM = {", "}"), "o EMENDAM do lab");
 		org.junit.jupiter.api.Assertions.assertEquals(nomes(CaixasDaMobilia.FORA_DA_REGRA), conjunto(lab, "FORA_DA_REGRA = {", "}"),
 				"o FORA_DA_REGRA do lab");
