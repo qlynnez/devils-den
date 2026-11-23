@@ -64,13 +64,13 @@ do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o al
 morro"): o dono achou duas casas de uma ruína num espigão (o piso no chão cru do MEIO do lote, sem conta de declive: um pedestal de 8 e
 um entalhe de 25). A regra nova confere o piso nos cantos de toda célula de 4 que cobre o lote com 1 de folga (o `assento` da
 PlantaDaRuina, até 4):
-- no PlantaDaRuinaTest, nos três relevos nas células (o relevo, o serrilhado e o morro de dentes 42), o pior canto e a pior coluna
-  ficaram em **4** (com a regra de antes, a pior coluna era 9, 14 e 37, e o pior canto 16, 19 e 50: o canto passa da coluna porque a
-  folga de 1 bloco e a célula inteira entram);
-- o preço: ~35 a 46 medidas do chão cru por ruína no teste e ~51 no relevo do save do dono (eram ~3; ~0,1 s no jogo, uma vez por
+- no PlantaDaRuinaTest, nos três relevos nas células (o relevo, o serrilhado e o morro de dentes 42), o pior canto (os que limitam uma
+  coluna do lote ou da folga, contados coluna a coluna) e a pior coluna do lote e da folga ficaram em **4** (com a regra de antes, a
+  pior coluna do lote era 9, 14 e 37);
+- o preço: ~32 a 43 medidas do chão cru por ruína no teste e ~45 no relevo do save do dono (eram ~3; ~0,1 s no jogo, uma vez por
   ruína), com os cantos guardados num mapa da ruína (as 16 tentativas e os 3 prédios repetem cantos) e os 4 de fora medidos primeiro;
-- o limite da lição, medido: no heightmap do save do dono (o mundo, e não o chão cru), 9,3% dos prédios da regra nova ainda têm uma
-  coluna a mais de 4 do piso (1,4% a mais de 8; com a regra de antes, 30,7% e 13,7%). O que vem depois do chão cru (as crateras, as
+- o limite da lição, medido: no heightmap do save do dono (o mundo, e não o chão cru), 9,4% dos prédios da regra nova ainda têm uma
+  coluna a mais de 4 do piso (1,5% a mais de 8, com os cantos da revisão da junção 30; com a regra de antes, 30,7% e 13,7%). O que vem depois do chão cru (as crateras, as
   ravinas, os arcos) não está nos cantos: o teto é do chão cru ([[a-conta-nao-e-o-mundo]]).
 
 ## Como usar
@@ -85,11 +85,18 @@ PlantaDaRuina, até 4):
 - O teto que não dá para conferir antes (a obra grande, o lugar tentado muitas vezes) entra na conta da obra, sob demanda, pelos
   cantos e, onde eles variam mais que 2 × N, pela coluna; a conta continua pura (o chão cru do gerador, nunca o mundo).
 - A boca de uma caverna (a coluna abaixo do canto mais baixo) não é o chão: conta do canto, como um buraco a tapar.
+- Os cantos de uma faixa de colunas (de c0 a c1): do floorDiv de c0 por 4 ao ceilDiv de c1 por 4. A coluna num múltiplo de 4 é ela
+  mesma um canto, e a célula seguinte não entra; o floorDiv de c1 por 4 mais 1 mede uma fileira a mais, a até 5 blocos da obra, que
+  pode recusar o lugar ou mudar o nível à toa (a B2 até a revisão da junção 30, 22/11/2026: de 1,2% a 1,5% dos lotes mudavam de piso só por ela).
 
 ## Os limites
 - A propriedade vale para o chão CRU do gerador (a densidade e o `getBaseHeight`). O que vem depois (as crateras, as ravinas, as
   cavernas que abrem na superfície) cava abaixo dos cantos: é buraco a tapar, não corte.
 - Outro `noise_settings` (outro `size_horizontal`) muda a célula: conferir o `getCellWidth` antes de reusar o 4.
+- Só o que está dentro do `interpolated` do `final_density` se interpola na célula. No ermo, o noodle fica fora (o `min` com o
+  `overworld/caves/noodle`): o túnel que abre na superfície exatamente num CANTO rebaixa o chão cru dele, e as colunas de dentro da
+  célula, sem o túnel, ficam acima do canto rebaixado. Se ele era o mais alto, o teto pelos cantos fica baixo pela fundura do túnel
+  (até ~4 blocos): raro, e conta como o buraco que vem depois (a revisão da junção 30, 22/11/2026, na B2).
 
 ## De onde veio
 `python lab/fonte_mc.py NoiseBasedChunkGenerator` (o `iterateNoiseColumn`: o `NoiseChunk` de uma célula, o `updateForX` e o
