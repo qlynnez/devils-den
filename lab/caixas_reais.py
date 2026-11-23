@@ -204,23 +204,31 @@ def tabela():
             raise SystemExit("blockstate sem variants (ou com multipart): " + bloco)
         por_facing = {}
         for k, v in d["variants"].items():
-            v = v[0] if isinstance(v, list) else v
+            # a lista: os modelos que o jogo sorteia pela posição (o "_b" espelhado dos livros, das garrafas, das latas, da sacola)
+            alts = v if isinstance(v, list) else [v]
             props = dict(p.split("=") for p in k.split(",")) if k else {}
-            por_facing.setdefault(props.get("facing"), {})[chave_de(props)] = v
+            por_facing.setdefault(props.get("facing"), {})[chave_de(props)] = alts
         norte = por_facing.get("north")
         if not norte or set(por_facing) != set(FACINGS):
             raise SystemExit("blockstate sem as quatro facings: " + bloco)
         # as outras facings são o modelo do norte girado de 90 em 90 graus (a conta gira pelo rumo)
         for q, fc in enumerate(FACINGS):
-            for ch, v in por_facing[fc].items():
+            for ch, alts in por_facing[fc].items():
                 n = norte.get(ch)
-                if n is None or v["model"] != n["model"] or v.get("x", 0) != n.get("x", 0) or (v.get("y", 0) - n.get("y", 0) - 90 * q) % 360:
+                if n is None or len(n) != len(alts) or any(v["model"] != m["model"] or v.get("x", 0) != m.get("x", 0)
+                                                           or (v.get("y", 0) - m.get("y", 0) - 90 * q) % 360 for v, m in zip(alts, n)):
                     raise SystemExit("a facing %s de %s %s não é o norte girado" % (fc, bloco, ch))
         dele = {}
         for ch in sorted(norte):
-            v = norte[ch]
-            gx, gy = v.get("x", 0), v.get("y", 0)
-            geo = tuple(tuple(linha(caixa(e, gx, gy))) for e in mods.elementos(v["model"]))
+            # a UNIÃO dos modelos sorteados (o lado seguro): as caixas do 1º e, dos outros, as que ele ainda não tem
+            caixas = []
+            for k, v in enumerate(norte[ch]):
+                gx, gy = v.get("x", 0), v.get("y", 0)
+                for e in mods.elementos(v["model"]):
+                    l = tuple(linha(caixa(e, gx, gy)))
+                    if k == 0 or l not in caixas:
+                        caixas.append(l)
+            geo = tuple(caixas)
             if geo not in indice:
                 indice[geo] = len(geometrias)
                 geometrias.append([list(e) for e in geo])
@@ -247,8 +255,11 @@ EMENDAM = {"assento_de_embarque", "cadeira_em_longarina", "balcao_de_check_in", 
            "grade_de_cela", "porta_de_cela", "corrimao_de_parede", "faixa_guia_no_piso", "trilho_de_ganchos", "bandeirinhas", "pneu_pintado",
            "prateleira_porta_pallet", "gondola", "cedulas_espalhadas"}
 FORA_DA_REGRA = {"cortina_de_trilho"}
-# os COMPOSTOS do CaixasDaMobilia (o par de dois móveis diferentes posto colado de propósito: a grade e a porta da cela; o pórtico ao lado do túnel)
-COMPOSTOS = [{"grade_de_cela", "porta_de_cela"}, {"esteira_de_raio_x", "portico_detector"}, {"coifa", "fogao_industrial"}]
+# os COMPOSTOS do CaixasDaMobilia (o par de dois móveis diferentes posto colado de propósito; vale só lado a lado, face com face, e até o
+# teto em px do arranjo): a grade e a porta da cela, o pórtico ao lado do túnel, a coifa caída ao lado do fogão, o medidor torto ao lado do
+# balcão do portão e o computador no chão ao lado da mesa de baia. O BlocosDaDecoracaoTest confere que as listas daqui são as do Java.
+COMPOSTOS = [("grade_de_cela", "porta_de_cela", 1.0), ("esteira_de_raio_x", "portico_detector", 2.0), ("coifa", "fogao_industrial", 0.5),
+             ("balcao_do_portao", "medidor_de_bagagem", 0.5), ("mesa_de_baia", "computador_no_chao", 0.5)]
 RUMO = {"north": 0, "east": 1, "south": 2, "west": 3}
 DX = [0, 1, 0, -1]
 DZ = [-1, 0, 1, 0]
@@ -422,8 +433,6 @@ def _de_proposito(pa, a, pb, b):
     (ba, qa, ca), (bb, qb, cb) = a, b
     if ba in FORA_DA_REGRA or bb in FORA_DA_REGRA or ba == bb and ba in EMENDAM:
         return True
-    if ba != bb and {ba, bb} in COMPOSTOS:
-        return True
     if ba == bb and "parte" in qa and qa.get("parte") != qb.get("parte") and qa.get("facing") == qb.get("facing") and pa[1] == pb[1]:
         cab, pes = (pa, pb) if qa["parte"] == "cabeceira" else (pb, pa)
         r = RUMO[qa["facing"]]
@@ -467,6 +476,9 @@ def conta(pasta, caixa=None):
                 for ca in a[2]:
                     for cb in b[2]:
                         maior = max(maior, _penetra(ca, cb, d))
+                # o composto no arranjo de propósito: lado a lado (o mesmo y, face com face) e até o teto dele
+                if maior > TOLERANCIA and pa[1] == pb[1] and abs(pa[0] - pb[0]) + abs(pa[2] - pb[2]) == 1                         and any({a[0], b[0]} == {c[0], c[1]} and maior <= c[2] + 1e-9 for c in COMPOSTOS):
+                    maior = 0
                 pares[(pa, pb)] = maior
     brigas = sorted(((p, v) for p, v in pares.items() if v > TOLERANCIA), key=lambda q: -q[1])
     print("a recontagem em %s%s: %d blocos da decoração, %d com a caixa da tabela, %d pares objeto dentro de objeto"

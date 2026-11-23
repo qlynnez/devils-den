@@ -66,13 +66,13 @@ class NadaDentroDeNadaTest {
 	}
 
 	/**
-	 * Os que podem sumir da amostra com a regra (o único da amostra brigava de verdade, e o móvel x variante continua no mundo onde não
-	 * encosta no vizinho): o medidor de bagagem no estado 2 (as variantes 2, 5, 8 e 11: o desenho passa 1,97 px de um lado; 1 dos 6 medidores
-	 * da amostra das frentes) e o armário aéreo despencado (a variante 5: pelo pedido B4 §3.7, ele não fica em cima do fogão nem da pia; na
-	 * amostra das frentes, ele fica nos outros lugares).
+	 * Os que podem sumir da amostra com a regra (o móvel x variante continua no mundo onde não briga): o armário aéreo despencado (a variante
+	 * 5: pelo pedido B4 §3.7, ele não fica em cima do fogão nem da pia; na amostra das frentes, ele fica nos outros lugares).
 	 */
-	static final java.util.Set<String> PODEM_SUMIR = java.util.Set.of("medidor_de_bagagem v2", "medidor_de_bagagem v5", "medidor_de_bagagem v8",
-			"medidor_de_bagagem v11", "armario_aereo v5");
+	static final java.util.Set<String> PODEM_SUMIR = java.util.Set.of("armario_aereo v5");
+
+	/** O teto do que SAI de cada móvel (com 20 peças ou mais na amostra): a fração do que a regra tira (o maior medido: 12%). */
+	static final double TETO_DO_QUE_SAI = 0.15;
 
 	/**
 	 * A PROVA DO LIMITE num prédio: com a regra, nenhuma briga; o que mudou da regra de antes é só a peça que brigava (o estado voltado a
@@ -159,6 +159,12 @@ class NadaDentroDeNadaTest {
 		// as frações: o que saiu de cada móvel sobre o que havia (os mínimos das frentes leem as frações)
 		Map<String, String> fracao = new TreeMap<>();
 		r.fora.forEach((m, n) -> fracao.put(m, n + "/" + r.pecasAntes.get(m)));
+		r.fora.forEach((m, n) -> {
+			int de = r.pecasAntes.get(m);
+			if (de >= 20 && n > TETO_DO_QUE_SAI * de) {
+				r.erros.add("a regra tira " + n + " de " + de + " " + m + " (o teto: " + TETO_DO_QUE_SAI + ")");
+			}
+		});
 		System.out.println("[NadaDentroDeNadaTest]   " + onde + ", saíram de quantos: " + fracao);
 		java.util.Set<String> zeros = new java.util.TreeSet<>(r.combosAntes);
 		zeros.removeAll(r.combosAgora);
@@ -252,7 +258,48 @@ class NadaDentroDeNadaTest {
 		assertTrue(r.brigasAntes > 0 && dasDigitais.isEmpty(), "a amostra sem nenhuma briga na regra de antes: a prova não prova nada");
 	}
 
-	/** A medida das brigas da amostra das frentes, na regra de antes: o censo por par de móveis (os que mais saem). */
+	/** O HEAP da tabela (a revisão da junção 30): os dados planos do norte e as vistas dos 4 rumos, a conta dos vetores que ela retém. */
+	@Test
+	void aTabelaCabeNoHeap() {
+		long b = CaixasDaMobilia.bytesDaTabela();
+		System.out.println("[medida] NadaDentroDeNadaTest: a tabela das caixas reais retém " + b + " bytes (" + Math.round(b / 104857.6) / 10.0
+				+ " MB) no heap");
+		assertTrue(b < 4L << 20, "a tabela passa de 4 MB: " + b);
+	}
+
+	/**
+	 * FORA DO PASSE (a medida que a revisão da junção 30 pediu): a base e a indústria não passam pelo Interiores.parteDois. Quantas brigas cada
+	 * uma tem hoje (as 40 bases de cada porte do InterioresDaBaseTest; as 120 obras da indústria do Frente4ATest).
+	 */
+	@Test
+	void aBaseEAIndustriaForaDoPasse() {
+		int[] base = new int[3];
+		for (com.devilsden.ruinas.militar.Bases.Porte porte : com.devilsden.ruinas.militar.Bases.Porte.values()) {
+			for (int k = 0; k < InterioresDaBaseTest.AMOSTRA; k++) {
+				List<Interiores.Movel> m = InterioresDaBaseTest.base(porte, k).moveis();
+				base[0]++;
+				base[1] += m.size();
+				base[2] += CaixasDaMobilia.brigasDosMoveis(m).size();
+			}
+		}
+		int[] ind = new int[3];
+		Map<String, int[]> pares = new TreeMap<>();
+		Frente4ATest.obras(120, o -> {
+			List<Interiores.Movel> m = InterioresDaIndustria.local(o.obra(), o.de(), o.semente(), o.estado());
+			ind[0]++;
+			ind[1] += m.size();
+			for (CaixasDaMobilia.Briga b : CaixasDaMobilia.brigasDosMoveis(m)) {
+				ind[2]++;
+				pares.computeIfAbsent(m.get(b.a()).mobilia().id() + " x " + m.get(b.b()).mobilia().id(), q -> new int[1])[0]++;
+			}
+		});
+		System.out.println("[medida] NadaDentroDeNadaTest: fora do passe, as bases: " + base[0] + " bases, " + base[1] + " peças, " + base[2]
+				+ " brigas; a indústria: " + ind[0] + " obras, " + ind[1] + " peças, " + ind[2] + " brigas");
+		pares.forEach((k, n) -> System.out.println("[NadaDentroDeNadaTest]   a indústria: " + n[0] + " " + k));
+		assertTrue(base[0] > 0 && ind[0] > 0);
+	}
+
+	/** A medida das brigas da amostra das frentes, na regra de antes: o censo de todos os pares (os dois móveis, a direção, o prédio). */
 	@Test
 	void oCensoNaRegraDeAntes() {
 		Map<String, int[]> censo = new TreeMap<>();
@@ -260,8 +307,6 @@ class NadaDentroDeNadaTest {
 		int predios = 0;
 		int pecas = 0;
 		int brigas = 0;
-		java.util.Set<String> olhar = java.util.Set.of("portico_detector", "porta_de_cela", "quadro_de_investigacao", "relogio_de_parede", "extintor",
-				"armario_aereo", "abrigo_de_mangueira", "bandejas_da_revista", "esteira_de_raio_x");
 		List<Predio> l = new ArrayList<>(AutoauditoriaDecoracaoTest.amostra());
 		for (Predio p : l) {
 			{
@@ -277,12 +322,7 @@ class NadaDentroDeNadaTest {
 					brigas++;
 					CaixasDaMobilia.Peca a = pl.get(b.a());
 					CaixasDaMobilia.Peca c = pl.get(b.b());
-					if (!olhar.contains(a.mobilia.id()) && !olhar.contains(c.mobilia.id())) {
-						continue;
-					}
-					String k = a.mobilia.id() + " v" + a.variante + " r" + a.rumo + " x " + c.mobilia.id() + " v" + c.variante + " r" + c.rumo + " | "
-							+ a.mobilia.id() + "[" + a.estado() + "] x " + c.mobilia.id() + "[" + c.estado() + "] (" + (c.x - a.x) + "," + (c.y - a.y) + ","
-							+ (c.z - a.z) + ") " + p.tipo();
+					String k = a.mobilia.id() + " x " + c.mobilia.id() + " (" + (c.x - a.x) + "," + (c.y - a.y) + "," + (c.z - a.z) + ") " + p.tipo();
 					censo.computeIfAbsent(k, q -> new int[1])[0]++;
 					maior.merge(k, b.px(), Math::max);
 				}

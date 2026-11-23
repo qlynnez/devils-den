@@ -52,6 +52,13 @@ cobre: os defeitos de gravidade baixa e os números de meta que as revisões ind
 - **Uma lição em `docs/aprendizados/`:** não agendar em massa dentro de um agendado do GameTest. No 27º, o agendado rodou 2 vezes e
   nasceram 2 criaturas.
 
+## A decoração (a B4 dos ajustes, nada dentro de nada)
+
+- **O passe final da B4 não cobre a base, a indústria, o lixo do térreo nem os guardados** (a revisão da junção 30, 22/11/2026). As listas
+  deles não passam pelo `Interiores.parteDois` (o `InterioresDaBase`, o `InterioresDaIndustria`, o `Rua4D.noTerreo` e o baú que vira móvel
+  no `Mobiliar`), e os arquivos são de outra família. A medida: BASE_IND_B4. Para o dono decidir: estender o passe a essas listas (a mesma
+  conta, o `CaixasDaMobilia.brigas`, no fim de cada uma). A origem: a [[ajustes-22-11/lista-b4]] e o doc [[../../../arquitetura/14-a-decoracao]].
+
 ## A fábrica (o integrador)
 
 - **O build do expresso deve parar o daemon do Gradle no fim** (o `gradlew --stop`). Assim a fumaça da P1 e as rodadas com a máquina
