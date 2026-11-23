@@ -32,9 +32,9 @@ import com.google.gson.JsonParser;
  * A TAMPA PRESA NA DOBRADIÇA (a frente B5 dos ajustes da Alpha, 22/11/2026; o dono: "o porta-malas do carro fica literalmente levitando").
  * A tampa do hatch se ligava à dobradiça só pelo vidro, um plano de espessura 0; sem o vidro, aberta, a chapa de baixo boiava a 9 px dela.
  * <p>
- * Em todo tipo com o bit TAMPA e a abertura diferente de 0, em cada vidro (o inteiro, o trincado, o sem) e em cada combinação das formas das
- * zonas que o grupo porta_malas tem e que deixam a tampa aberta (a traseira até o grau 1: a pesada fecha, o Amassado.coerente; o resto pelo
- * TipoDeCarro.aberturaDaTampa), as peças SÓLIDAS (as três medidas de 1 px ou mais) e VISÍVEIS (um texel opaco numa camada que o jogo
+ * Em todo tipo com o bit TAMPA e a abertura diferente de 0, em cada vidro (o inteiro, o trincado, o sem) e, nas zonas que o grupo porta_malas
+ * tem, em toda combinação das formas que o tipo tem e que deixam a tampa aberta (a forma sem peça no porta_malas também: as peças da zona
+ * somem; a traseira até o grau 1: a pesada fecha, o Amassado.coerente; o resto pelo TipoDeCarro.aberturaDaTampa), as peças SÓLIDAS (as três medidas de 1 px ou mais) e VISÍVEIS (um texel opaco numa camada que o jogo
  * sempre desenha: a pintura, a pintura 2, os detalhes daquele vidro):
  * <ul>
  * <li>encostam no EIXO da dobradiça (a reta pelo pivô do porta_malas, em X; em Y na tampa de lado): a menor distância da projeção dos cantos
@@ -207,13 +207,18 @@ class TampaPresaNaDobradicaTest {
 		return i;
 	}
 
-	/** Os amassados (as formas das zonas que o porta_malas tem, em toda combinação) com a tampa aberta. */
+	/**
+	 * Os amassados com a tampa aberta: em cada zona que o porta_malas tem, toda forma que o TIPO tem (e não só as que têm peça no
+	 * porta_malas: na forma sem peça, as da zona somem todas, e o que sobra tem de continuar preso), em toda combinação.
+	 */
 	private static List<Integer> amassadosQueAbrem(TipoDeCarro t, Tampa tampa) {
 		Map<Amassado.Zona, TreeSet<Integer>> opcoes = new TreeMap<>();
 		for (Peca p : tampa.pecas()) {
-			for (Map.Entry<Amassado.Zona, Integer> e : p.formas().entrySet()) {
-				if (t.temForma(e.getKey(), e.getValue())) {
-					opcoes.computeIfAbsent(e.getKey(), k -> new TreeSet<>()).add(e.getValue());
+			for (Amassado.Zona z : p.formas().keySet()) {
+				for (int f = 0; f < Amassado.formas(z); f++) {
+					if (t.temForma(z, f)) {
+						opcoes.computeIfAbsent(z, k -> new TreeSet<>()).add(f);
+					}
 				}
 			}
 		}

@@ -842,9 +842,9 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   (`Amassado.coerente`), o `TipoDeCarro.aberturaDaTampa(amassado)` dá 0 ao HATCH com o teto pesado, e a linha da abertura do `CarroRenderer`
   lê ele. Só o desenho: a ficha guarda a porta aberta 2 e nada do mundo muda. O caso é raro (o hatch de rodas com o teto pesado: a garagem
   desabada e o de baixo da pilha do lixão; o capotado e o deitado já não abrem a tampa).
-- **O teste** `TampaPresaNaDobradicaTest` (o Carros): em todo tipo com o bit TAMPA e a abertura diferente de 0, em cada vidro e em cada
-  combinação das formas das zonas que o `porta_malas` tem e que deixam a tampa aberta (a traseira até o grau 1; o resto pelo
-  `aberturaDaTampa`), as peças sólidas (as 3 medidas ≥ 1 px) e visíveis (um texel opaco na pintura, na pintura 2 ou nos detalhes daquele
+- **O teste** `TampaPresaNaDobradicaTest` (o Carros): em todo tipo com o bit TAMPA e a abertura diferente de 0, em cada vidro e, nas zonas
+  que o `porta_malas` tem, em toda combinação das formas que o tipo tem e que deixam a tampa aberta (a forma sem peça no `porta_malas`
+  também: as peças da zona somem; a traseira até o grau 1; o resto pelo `aberturaDaTampa`), as peças sólidas (as 3 medidas ≥ 1 px) e visíveis (um texel opaco na pintura, na pintura 2 ou nos detalhes daquele
   vidro) encostam no eixo da dobradiça (≤ 0,05 px, a projeção dos cantos girados no plano do giro) e formam uma ilha só, presa nele (os eixos
   separadores, com a folga de 0,05 px); a tampa só de planos (a porta do contêiner) vale pela beira deles. A distância e o toque são os da
   tampa fechada: o giro é em volta do eixo. A TAMPA SOLTA CONHECIDA: a picape dupla com a traseira leve (as formas 1 e 5) fica 1 px solta (a
