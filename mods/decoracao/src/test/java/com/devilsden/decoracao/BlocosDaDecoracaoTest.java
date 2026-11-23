@@ -6,8 +6,18 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 /**
  * Todo móvel (Mobilia) tem o blockstate com os três estados nas quatro facings, o modelo inteiro, o gasto (e o tombado, se tomba), o modelo
@@ -121,28 +131,308 @@ class BlocosDaDecoracaoTest {
 
 	/**
 	 * O que PASSA DO BLOCO (a parte 2: o extintor, o espelho e o varal não vão em cima): todo móvel cujo modelo, em qualquer variante ou
-	 * desenho do blockstate, passa de 16 px é Mobilia.passaDoBloco; e os de parede cabem no bloco deles (de 0 a 16).
+	 * desenho do blockstate, passa de 16 px é Mobilia.passaDoBloco; e os de parede cabem no bloco deles (de 0 a 16). Desde a B4 dos ajustes
+	 * da Alpha (22/11/2026), pela CAIXA REAL (o giro dos elementos: o teste de antes lia só o "to" em y e não viu o carrinho de compras v5,
+	 * 2,45 px acima). A exceção declarada: o carrinho de compras (a variante 5 vem no pós-passe da 4D, DEPOIS do de parede da parte 2, que só
+	 * via a 0; pôr o carrinho no passaDoBloco mudaria cômodos sem briga): o passe final da B4 (Interiores.nadaDentroDeNada) tira o de parede
+	 * em cima dele.
 	 */
 	@Test
 	void oQuePassaDoBlocoEstaNaLista() throws IOException {
-		java.util.regex.Pattern modelo = java.util.regex.Pattern.compile("\"devilsden_decoracao:block/([a-z0-9_]+)\"");
+		java.util.Set<Mobilia> doPasseFinal = java.util.Set.of(Mobilia.CARRINHO_DE_COMPRAS);
+		// os de parede que descem para o bloco do piso pelo giro (o teste de antes não via): o quadro da investigação torto (as variantes 3 e
+		// 5, até 5,1 px) e o espelho falso caído (a 12, 3,5 px); o passe final da B4 tira o de parede que entra no móvel de baixo
+		java.util.Set<Mobilia> descemPeloGiro = java.util.Set.of(Mobilia.QUADRO_DE_INVESTIGACAO, Mobilia.ESPELHO_FALSO);
+		Map<String, Map<String, List<double[]>>> tabela = tabelaDosJson();
+		int vistoODoCarrinho = 0;
 		for (Mobilia m : Mobilia.values()) {
-			String estados = Files.readString(ASSETS.resolve("blockstates/" + m.id() + ".json"), StandardCharsets.UTF_8);
-			java.util.regex.Matcher k = modelo.matcher(estados);
 			double topo = 0;
 			double base = 99;
-			while (k.find()) {
-				double[] t = alturas(k.group(1));
-				topo = Math.max(topo, t[1]);
-				base = Math.min(base, t[0]);
+			for (List<double[]> geo : tabela.get(m.id()).values()) {
+				for (double[] c : geo) {
+					// a caixa sem a máscara (o último número)
+					double[] mm = minMax(java.util.Arrays.copyOf(c, c.length - 1));
+					topo = Math.max(topo, mm[4]);
+					base = Math.min(base, mm[1]);
+				}
 			}
-			if (topo > 16.0001) {
-				assertTrue(m.passaDoBloco(), m + ": o modelo vai a " + topo + " px e o Mobilia.passaDoBloco não sabe");
+			if (topo > 16.05) {
+				if (doPasseFinal.contains(m)) {
+					vistoODoCarrinho++;
+				} else {
+					assertTrue(m.passaDoBloco(), m + ": o modelo vai a " + topo + " px e o Mobilia.passaDoBloco não sabe");
+				}
 			}
 			if (m.naParede()) {
-				assertTrue(base >= 0 && topo <= 16, m + ": o de parede sai do bloco dele (" + base + " a " + topo + ")");
+				assertTrue((base >= -0.05 || descemPeloGiro.contains(m) && base >= -5.2) && topo <= 16.05, m + ": o de parede sai do bloco dele (" + base + " a "
+						+ topo + ")");
 			}
 		}
+		assertTrue(vistoODoCarrinho == 1, "a conta com o giro não viu o carrinho de compras v5 (2,45 px acima)");
+	}
+
+	// ======================================================================= a tabela das caixas reais (a B4 dos ajustes da Alpha, 22/11/2026)
+
+	/** A TOLERÂNCIA da tabela (a do lab/caixas_reais.py e do CaixasDaMobilia). */
+	private static final double TOL = 0.05;
+
+	/** O giro à mão direita em volta do eixo (o FaceBakery: de i = eixo + 1 para j = eixo + 2), graus. */
+	private static double[] gira(double[] v, int eixo, double graus) {
+		double a = Math.toRadians(graus);
+		int i = (eixo + 1) % 3;
+		int j = (eixo + 2) % 3;
+		double[] p = v.clone();
+		p[i] = v[i] * Math.cos(a) - v[j] * Math.sin(a);
+		p[j] = v[i] * Math.sin(a) + v[j] * Math.cos(a);
+		return p;
+	}
+
+	/** O giro do blockstate (primeiro o x, depois o y, negativos: o rotationYXZ do BlockModelRotation), no vetor relativo ao meio. */
+	private static double[] giraBs(double[] v, double gx, double gy) {
+		double[] p = v;
+		if (gx != 0) {
+			p = gira(p, 0, -gx);
+		}
+		if (gy != 0) {
+			p = gira(p, 1, -gy);
+		}
+		return p;
+	}
+
+	/**
+	 * A caixa do elemento com os giros, como o lab escreve (sem a máscara): a alinhada [x0, y0, z0, x1, y1, z1] ou a orientada [cx, cy, cz, os
+	 * 3 eixos, as 3 meias medidas].
+	 */
+	private static double[] caixa(JsonObject e, double gx, double gy) {
+		double[] de = new double[3];
+		double[] ate = new double[3];
+		for (int k = 0; k < 3; k++) {
+			de[k] = e.getAsJsonArray("from").get(k).getAsDouble();
+			ate[k] = e.getAsJsonArray("to").get(k).getAsDouble();
+		}
+		double[] meio = {(de[0] + ate[0]) / 2, (de[1] + ate[1]) / 2, (de[2] + ate[2]) / 2};
+		double[][] eixos = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+		double ang = 0;
+		if (e.has("rotation")) {
+			JsonObject r = e.getAsJsonObject("rotation");
+			ang = r.get("angle").getAsDouble();
+			int ex = "xyz".indexOf(r.get("axis").getAsString());
+			double[] o = new double[3];
+			for (int k = 0; k < 3; k++) {
+				o[k] = r.getAsJsonArray("origin").get(k).getAsDouble();
+			}
+			if (ang != 0) {
+				double[] q = gira(new double[] {meio[0] - o[0], meio[1] - o[1], meio[2] - o[2]}, ex, ang);
+				meio = new double[] {q[0] + o[0], q[1] + o[1], q[2] + o[2]};
+				for (int i = 0; i < 3; i++) {
+					eixos[i] = gira(eixos[i], ex, ang);
+				}
+			}
+		}
+		double[] q = giraBs(new double[] {meio[0] - 8, meio[1] - 8, meio[2] - 8}, gx, gy);
+		meio = new double[] {q[0] + 8, q[1] + 8, q[2] + 8};
+		for (int i = 0; i < 3; i++) {
+			eixos[i] = giraBs(eixos[i], gx, gy);
+		}
+		double[] meias = {Math.abs(ate[0] - de[0]) / 2, Math.abs(ate[1] - de[1]) / 2, Math.abs(ate[2] - de[2]) / 2};
+		boolean girada = ang != 0 || gx % 90 != 0 || gy % 90 != 0;
+		if (!girada) {
+			double[] c = new double[6];
+			for (int k = 0; k < 3; k++) {
+				double rr = 0;
+				for (int i = 0; i < 3; i++) {
+					rr += meias[i] * Math.abs(eixos[i][k]);
+				}
+				c[k] = meio[k] - rr;
+				c[k + 3] = meio[k] + rr;
+			}
+			return c;
+		}
+		double[] c = new double[15];
+		System.arraycopy(meio, 0, c, 0, 3);
+		for (int i = 0; i < 3; i++) {
+			System.arraycopy(eixos[i], 0, c, 3 + 3 * i, 3);
+		}
+		System.arraycopy(meias, 0, c, 12, 3);
+		return c;
+	}
+
+	/** O envelope da caixa (sem a máscara): {x0, y0, z0, x1, y1, z1}. */
+	private static double[] minMax(double[] c) {
+		if (c.length == 6) {
+			return c;
+		}
+		double[] r = new double[6];
+		for (int k = 0; k < 3; k++) {
+			double rr = 0;
+			for (int i = 0; i < 3; i++) {
+				rr += c[12 + i] * Math.abs(c[3 + 3 * i + k]);
+			}
+			r[k] = c[k] - rr;
+			r[k + 3] = c[k] + rr;
+		}
+		return r;
+	}
+
+	/** A caixa entra na célula (dx, dy, dz) mais que a tolerância (o eixo separador contra a caixa da célula)? */
+	private static boolean entra(double[] c, int dx, int dy, int dz) {
+		double[] lo = {16.0 * dx, 16.0 * dy, 16.0 * dz};
+		double[] hi = {16.0 * dx + 16, 16.0 * dy + 16, 16.0 * dz + 16};
+		double[] mm = minMax(c);
+		double menor = Double.MAX_VALUE;
+		for (int k = 0; k < 3; k++) {
+			menor = Math.min(menor, Math.min(mm[k + 3] - lo[k], hi[k] - mm[k]));
+		}
+		if (c.length == 6 || menor <= TOL) {
+			return menor > TOL;
+		}
+		double[][] eixos = {{c[3], c[4], c[5]}, {c[6], c[7], c[8]}, {c[9], c[10], c[11]}};
+		double[][] base = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+		List<double[]> candidatos = new ArrayList<>(List.of(base));
+		candidatos.addAll(List.of(eixos));
+		for (double[] u : base) {
+			for (double[] v : eixos) {
+				double[] w = {u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]};
+				double n = Math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2]);
+				if (n > 1e-9) {
+					candidatos.add(new double[] {w[0] / n, w[1] / n, w[2] / n});
+				}
+			}
+		}
+		double[] cc = {(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2};
+		for (double[] n : candidatos) {
+			double pa = c[0] * n[0] + c[1] * n[1] + c[2] * n[2];
+			double ra = 0;
+			for (int i = 0; i < 3; i++) {
+				ra += c[12 + i] * Math.abs(eixos[i][0] * n[0] + eixos[i][1] * n[1] + eixos[i][2] * n[2]);
+			}
+			double pb = cc[0] * n[0] + cc[1] * n[1] + cc[2] * n[2];
+			double rb = 8 * (Math.abs(n[0]) + Math.abs(n[1]) + Math.abs(n[2]));
+			menor = Math.min(menor, Math.min(pa + ra - (pb - rb), pb + rb - (pa - ra)));
+			if (menor <= TOL) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** A máscara das 27 células da caixa (o bit (dy + 1) * 9 + (dz + 1) * 3 + (dx + 1)). */
+	private static int mascara(double[] c) {
+		int m = 0;
+		for (int dy = -1; dy <= 1; dy++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				for (int dx = -1; dx <= 1; dx++) {
+					if (entra(c, dx, dy, dz)) {
+						m |= 1 << ((dy + 1) * 9 + (dz + 1) * 3 + (dx + 1));
+					}
+				}
+			}
+		}
+		return m;
+	}
+
+	/** Os elementos do modelo (o pai do mesmo mod, se ele só troca as texturas). */
+	private static JsonArray elementos(String nome) throws IOException {
+		JsonObject j = JsonParser.parseString(Files.readString(ASSETS.resolve("models/block/" + nome + ".json"), StandardCharsets.UTF_8)).getAsJsonObject();
+		if (j.has("elements")) {
+			return j.getAsJsonArray("elements");
+		}
+		String pai = j.get("parent").getAsString();
+		assertTrue(pai.startsWith("devilsden_decoracao:block/"), nome + ": sem elementos e sem o pai da decoração");
+		return elementos(pai.substring("devilsden_decoracao:block/".length()));
+	}
+
+	/**
+	 * A TABELA REFEITA DOS JSON (a conta do lab/caixas_reais.py em Java): por bloco, a chave "estado/variante/parte" do norte -> as caixas de
+	 * cada elemento com a máscara no fim ([..., máscara]). As outras facings têm de ser o norte girado de 90 em 90 graus.
+	 */
+	static Map<String, Map<String, List<double[]>>> tabelaDosJson() throws IOException {
+		Map<String, Map<String, List<double[]>>> t = new TreeMap<>();
+		try (java.util.stream.Stream<Path> arquivos = Files.list(ASSETS.resolve("blockstates"))) {
+			for (Path f : arquivos.sorted().toList()) {
+				String bloco = f.getFileName().toString().replace(".json", "");
+				JsonObject variants = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("variants");
+				Map<String, Map<String, JsonObject>> porFacing = new HashMap<>();
+				for (Map.Entry<String, JsonElement> v : variants.entrySet()) {
+					Map<String, String> props = new HashMap<>();
+					for (String par : v.getKey().split(",")) {
+						props.put(par.split("=")[0], par.split("=")[1]);
+					}
+					String chave = props.get("estado") + "/" + props.getOrDefault("variante", "0") + "/" + props.getOrDefault("parte", "-");
+					JsonElement a = v.getValue();
+					porFacing.computeIfAbsent(props.get("facing"), k -> new HashMap<>()).put(chave, a.isJsonArray() ? a.getAsJsonArray().get(0).getAsJsonObject()
+							: a.getAsJsonObject());
+				}
+				String[] facings = {"north", "east", "south", "west"};
+				Map<String, JsonObject> norte = porFacing.get("north");
+				for (int q = 0; q < 4; q++) {
+					for (Map.Entry<String, JsonObject> e : porFacing.get(facings[q]).entrySet()) {
+						JsonObject n = norte.get(e.getKey());
+						int y = e.getValue().has("y") ? e.getValue().get("y").getAsInt() : 0;
+						int yn = n.has("y") ? n.get("y").getAsInt() : 0;
+						assertTrue(n.get("model").equals(e.getValue().get("model")) && Math.floorMod(y - yn - 90 * q, 360) == 0,
+								bloco + " " + facings[q] + " " + e.getKey() + ": não é o norte girado (a conta gira pelo rumo)");
+					}
+				}
+				Map<String, List<double[]>> dele = new TreeMap<>();
+				for (Map.Entry<String, JsonObject> e : norte.entrySet()) {
+					JsonObject v = e.getValue();
+					double gx = v.has("x") ? v.get("x").getAsDouble() : 0;
+					double gy = v.has("y") ? v.get("y").getAsDouble() : 0;
+					List<double[]> caixas = new ArrayList<>();
+					for (JsonElement el : elementos(v.get("model").getAsString().substring("devilsden_decoracao:block/".length()))) {
+						double[] c = caixa(el.getAsJsonObject(), gx, gy);
+						double[] comMascara = java.util.Arrays.copyOf(c, c.length + 1);
+						comMascara[c.length] = mascara(c);
+						caixas.add(comMascara);
+					}
+					dele.put(e.getKey(), caixas);
+				}
+				t.put(bloco, dele);
+			}
+		}
+		return t;
+	}
+
+	/**
+	 * A TABELA DAS CAIXAS REAIS ESTÁ EM DIA (a B4: o data/devilsden_decoracao/caixas_reais.json do lab/caixas_reais.py): refeita dos JSON
+	 * em Java, cada caixa de cada estado de cada bloco é a da tabela (a máscara exata, as medidas até 0,001 px). O modelo novo, ou mudado,
+	 * sem rodar o lab reprova aqui, e não no extintor dentro da cadeira.
+	 */
+	@Test
+	void aTabelaDasCaixasEstaEmDia() throws IOException {
+		Map<String, Map<String, List<double[]>>> refeita = tabelaDosJson();
+		JsonObject gravada = JsonParser.parseString(Files.readString(RECURSOS.resolve("data/devilsden_decoracao/caixas_reais.json"), StandardCharsets.UTF_8))
+				.getAsJsonObject();
+		assertTrue(Math.abs(gravada.get("tolerancia").getAsDouble() - TOL) < 1e-12 && Math.abs(CaixasDaMobilia.toleranciaDaTabela() - TOL) < 1e-12,
+				"a tolerância da tabela, do teste e do CaixasDaMobilia divergem");
+		JsonArray geos = gravada.getAsJsonArray("geometrias");
+		JsonObject blocos = gravada.getAsJsonObject("blocos");
+		String rode = " (rode python lab/caixas_reais.py)";
+		assertTrue(blocos.keySet().equals(refeita.keySet()), "os blocos da tabela não são os dos blockstates" + rode);
+		int caixas = 0;
+		for (Map.Entry<String, Map<String, List<double[]>>> b : refeita.entrySet()) {
+			JsonObject dele = blocos.getAsJsonObject(b.getKey());
+			assertTrue(dele.keySet().equals(b.getValue().keySet()), b.getKey() + ": as chaves da tabela não são as do blockstate" + rode);
+			for (Map.Entry<String, List<double[]>> e : b.getValue().entrySet()) {
+				JsonArray geo = geos.get(dele.get(e.getKey()).getAsInt()).getAsJsonArray();
+				assertTrue(geo.size() == e.getValue().size(), b.getKey() + " " + e.getKey() + ": o número de caixas mudou" + rode);
+				for (int k = 0; k < geo.size(); k++) {
+					JsonArray g = geo.get(k).getAsJsonArray();
+					double[] c = e.getValue().get(k);
+					assertTrue(g.size() == c.length, b.getKey() + " " + e.getKey() + " caixa " + k + ": o giro mudou" + rode);
+					assertTrue(g.get(0).getAsInt() == (int) c[c.length - 1], b.getKey() + " " + e.getKey() + " caixa " + k + ": a máscara mudou" + rode);
+					for (int q = 1; q < g.size(); q++) {
+						assertTrue(Math.abs(g.get(q).getAsDouble() - c[q - 1]) < 1e-3, b.getKey() + " " + e.getKey() + " caixa " + k + ": a medida mudou" + rode);
+					}
+					caixas++;
+				}
+			}
+		}
+		// o par do print: a cadeira de pressão passa 1 px para o bloco de cima (o extintor) e o carrinho v5 passa 2,45 (girado)
+		assertTrue(CaixasDaMobilia.geometria(Mobilia.CADEIRA_DE_PRESSAO, Mobilia.Estado.INTEIRO, 0, false, 0).entraEm(0, 1, 0), "a cadeira de pressão");
+		assertTrue(CaixasDaMobilia.geometria(Mobilia.CARRINHO_DE_COMPRAS, Mobilia.Estado.INTEIRO, 5, false, 2).entraEm(0, 1, 0), "o carrinho de compras v5");
+		assertTrue(caixas > 10_000, "poucas caixas: " + caixas);
 	}
 
 	/** O menor "from" e o maior "to" em y do modelo (seguindo o pai, quando o modelo só troca as texturas). */

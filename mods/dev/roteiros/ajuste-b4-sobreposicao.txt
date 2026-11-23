@@ -1,0 +1,79 @@
+# A FRENTE B4 dos ajustes da Alpha (22/11/2026): NADA DENTRO DE NADA (o pedido em docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/
+# B4.md; a lista, lista-b4.md, na mesma pasta). Um mundo NOVO (o rodada_em.sh apaga o teste_b4_sobreposicao antes: a foto só prova em
+# mundo novo) com a SEMENTE DO DONO, -977011983113982915: a farmácia do print dele (17:38:26) e um caso de cada família que o escopo
+# mediu no save dele, todos na mesma cidade (x -4890..-4690, z 690..915), de perto, com a câmera parada pelo tp absoluto (o mesmo quadro
+# no ANTES e no DEPOIS; o olho fica 1,62 acima do pé):
+#   1. o PRINT: a cadeira de pressão (-4854, 67, 841) com o extintor da parede no bloco de cima, 1,0 px dentro do encosto (o de parede em
+#      cima do que passa do bloco): de frente, do lado da sala (o norte), como o print, e de cima;
+#   2. a PORTA ABERTA: a geladeira aberta (-4690, 65, 743) com a porta dentro da mesa de jantar (-4691), 7,89 px;
+#   3. o TOMBADO: o guarda-roupa deitado (-4855, 65, 692) dentro da cama de casal (-4854), 8,17 px;
+#   4. o ARMÁRIO AÉREO despencado (a variante 5) em cima do fogão (-4797, 63/64, 836), 0,89 px;
+#   5. os DE PAREDE: o quadro da investigação (-4756, 66, 723) dentro do relógio (-4757), 0,25 px;
+#   6. a EXCEÇÃO da camada (proposta da B4): as cédulas no chão (-4734, 62, 915) debaixo da beira do balcão com caixa (-4735), 0,13 px: ficam.
+# Depois, sem o jogo, a recontagem dos pares no save (só lê; a mesma tabela e as mesmas exceções do Java):
+#   python lab/caixas_reais.py --conta <pasta de build>/run/saves/teste_b4_sobreposicao
+# O ANTES roda num worktree do main (sem o passe final); o DEPOIS, no ramo ajuste-b4. Entre os dois, o save e as fotos do ANTES saem do
+# run/ (o DEPOIS apaga o save e escreve as fotos com os mesmos nomes). A chamada (nada aqui é tempo: sem a máquina sozinha):
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> ajuste-b4-sobreposicao
+limite 60
+distancia 8
+mundo teste_b4_sobreposicao -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 99999 0 true
+# ---------------------------------------------------------------- a cidade inteira gerada (a vista de 8 chunks em volta de 3 pontos)
+comando tp @s -4800 110 760 0 90
+sincronizar 6000
+esperar 100
+comando tp @s -4760 110 880 0 90
+sincronizar 6000
+esperar 100
+comando tp @s -4850 110 700 0 90
+sincronizar 6000
+esperar 100
+# ---------------------------------------------------------------- 1. o print: a cadeira de pressão e o extintor
+# de frente (a câmera ao norte, olhando para o sul, um pouco para baixo: o aparelho à esquerda, como no print)
+comando tp @s -4853.5 66.75 839.2 0 12
+sincronizar 2000
+esperar 200
+foto b4_print_frente
+# de cima e de perto (o pé do extintor no alto do encosto)
+comando tp @s -4853.5 67.9 840.2 0 48
+sincronizar 1000
+esperar 100
+foto b4_print_cima
+# ---------------------------------------------------------------- 2. a porta aberta: a geladeira e a mesa de jantar
+comando tp @s -4692.9 65.7 743.5 -90 22
+sincronizar 2000
+esperar 200
+foto b4_porta_aberta
+# ---------------------------------------------------------------- 3. o tombado: o guarda-roupa deitado na cama de casal
+comando tp @s -4851.6 66.1 692.5 90 28
+sincronizar 2000
+esperar 200
+foto b4_tombado
+# ---------------------------------------------------------------- 4. o armário aéreo despencado em cima do fogão
+comando tp @s -4799.3 63.6 836.5 -90 12
+sincronizar 2000
+esperar 200
+foto b4_armario_aereo
+# ---------------------------------------------------------------- 5. os de parede: o quadro da investigação e o relógio
+comando tp @s -4756.0 64.9 720.9 0 0
+sincronizar 2000
+esperar 200
+foto b4_de_parede
+# ---------------------------------------------------------------- 6. a exceção da camada: as cédulas debaixo da beira do balcão
+comando tp @s -4731.8 62.9 915.5 90 45
+sincronizar 2000
+esperar 200
+foto b4_cedulas
+comando save-all flush
+sincronizar 1000
+esperar 100
