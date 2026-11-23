@@ -41,6 +41,22 @@ public final class DesenhoDaDefensa {
 				|| forma == BlocosDaRua3R.PONTA;
 	}
 
+	/**
+	 * O FIM de uma ponta pelo vizinho que está no mundo (o cliente; a revisão da junção 30, 22/11/2026): a forma do bloco do vizinho, ou −1
+	 * sem ele. As duas lâminas de pé (ou as duas deitadas) CONTINUAM; o vizinho estragado (o só o poste, a pendurada, a deitada contra a de
+	 * pé) dá o CORTE; sem o vizinho, o PADRÃO da ficha (a PONTA, ou o CORTE do estrago pela conta). Os dois lados de uma emenda acham o mesmo.
+	 */
+	public static int fim(int minhaForma, int formaDoVizinho, int padrao) {
+		if (formaDoVizinho < 0) {
+			return padrao;
+		}
+		if (dePe(minhaForma) && dePe(formaDoVizinho)
+				|| minhaForma == BlocosDaRua3R.LAMINA_NO_CHAO && formaDoVizinho == BlocosDaRua3R.LAMINA_NO_CHAO) {
+			return FichaDaDefensa.CONTINUA;
+		}
+		return FichaDaDefensa.CORTE;
+	}
+
 	private static double[] p(double x, double y, double z) {
 		return new double[] {x, y, z};
 	}

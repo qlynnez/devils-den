@@ -28,11 +28,11 @@ public class DefensaBlockEntity extends BlockEntity {
 	private FichaDaDefensa ficha;
 	private AABB caixa;
 	private VoxelShape forma;
-	/** As faces guardadas (o cliente) e a chave delas (a forma e os fins); os fins que faltaram e o tique da última conferida. */
+	/** As faces guardadas (o cliente) e a chave delas (a forma e os fins); os fins pelos vizinhos (−1: ainda não conferidos) e o tique da conferida. */
 	private List<DesenhoDaDefensa.Quad> quads;
 	private int chave = -1;
-	private boolean faltouA;
-	private boolean faltouB;
+	private int fimA = -1;
+	private int fimB = -1;
 	private long conferido = Long.MIN_VALUE;
 
 	public DefensaBlockEntity(BlockPos pos, BlockState estado) {
@@ -54,7 +54,7 @@ public class DefensaBlockEntity extends BlockEntity {
 		return this.ficha;
 	}
 
-	/** Hora de conferir os vizinhos (o "faltou" do cliente)? A cada 40 tiques do mundo. */
+	/** Hora de conferir os vizinhos (a ponta pelo vizinho que está, no cliente)? A cada 40 tiques do mundo. */
 	public boolean conferirVizinhos(long tique) {
 		if (this.conferido != Long.MIN_VALUE && tique >= this.conferido && tique - this.conferido < 40) {
 			return false;
@@ -63,21 +63,21 @@ public class DefensaBlockEntity extends BlockEntity {
 		return true;
 	}
 
-	/** Os vizinhos que faltaram na última conferida (a ponta que continuava vira o CORTE). */
-	public void faltaram(boolean a, boolean b) {
-		this.faltouA = a;
-		this.faltouB = b;
+	/** Os fins das duas pontas pelos vizinhos que estão (o DesenhoDaDefensa.fim), da última conferida. */
+	public void fins(int a, int b) {
+		this.fimA = a;
+		this.fimB = b;
 	}
 
-	/** As faces do desenho (a forma do estado, os fins com o que faltou), guardadas até mudar a chave; vazio sem a ficha. */
+	/** As faces do desenho (a forma do estado, os fins pelos vizinhos; antes da 1ª conferida, os da ficha), guardadas até mudar a chave. */
 	public List<DesenhoDaDefensa.Quad> quads() {
 		FichaDaDefensa f = this.ficha;
 		if (f == null) {
 			return List.of();
 		}
 		int forma = this.getBlockState().getValue(BlocosDaRua3R.FORMA_7);
-		int a = this.faltouA ? FichaDaDefensa.CORTE : f.fimA();
-		int b = this.faltouB ? FichaDaDefensa.CORTE : f.fimB();
+		int a = this.fimA >= 0 ? this.fimA : f.fimA();
+		int b = this.fimB >= 0 ? this.fimB : f.fimB();
 		int k = (forma * 3 + a) * 3 + b;
 		if (this.quads == null || k != this.chave) {
 			this.quads = DesenhoDaDefensa.quads(f.comFins(a, b), forma);
@@ -86,7 +86,10 @@ public class DefensaBlockEntity extends BlockEntity {
 		return this.quads;
 	}
 
-	/** A forma da colisão e do contorno (relativa ao bloco), da ficha, ou null sem ela. Guardada até a ficha mudar. */
+	/**
+	 * A forma da colisão e do contorno (relativa ao bloco), da ficha com as duas pontas CONTINUANDO (o servidor não confere os vizinhos: a
+	 * lâmina inteira até a junta, e nada passa por cima dela), ou null sem a ficha. Guardada até a ficha mudar.
+	 */
 	public VoxelShape forma(int formaDoEstado) {
 		FichaDaDefensa f = this.ficha;
 		if (f == null) {
@@ -95,7 +98,7 @@ public class DefensaBlockEntity extends BlockEntity {
 		VoxelShape s = this.forma;
 		if (s == null) {
 			s = Shapes.empty();
-			List<double[]> caixas = DesenhoDaDefensa.caixas(f, formaDoEstado);
+			List<double[]> caixas = DesenhoDaDefensa.caixas(f.comFins(FichaDaDefensa.CONTINUA, FichaDaDefensa.CONTINUA), formaDoEstado);
 			for (double[] c : caixas) {
 				s = Shapes.or(s, Shapes.box(c[0], c[1], c[2], c[3], c[4], c[5]));
 			}
@@ -109,8 +112,18 @@ public class DefensaBlockEntity extends BlockEntity {
 	public AABB caixaDeDesenho() {
 		if (this.caixa == null) {
 			BlockPos p = this.worldPosition;
-			double[] c = this.ficha == null ? new double[] {0, 0, 0, 1, 1, 1}
-					: DesenhoDaDefensa.alcance(DesenhoDaDefensa.quads(this.ficha, this.getBlockState().getValue(BlocosDaRua3R.FORMA_7)));
+			double[] c = {0, 0, 0, 1, 1, 1};
+			if (this.ficha != null) {
+				// a união dos dois jeitos de cada ponta (a que continua e a padrão: a ponta desce ao chão)
+				int forma = this.getBlockState().getValue(BlocosDaRua3R.FORMA_7);
+				for (FichaDaDefensa f : List.of(this.ficha, this.ficha.comFins(FichaDaDefensa.CONTINUA, FichaDaDefensa.CONTINUA))) {
+					double[] k = DesenhoDaDefensa.alcance(DesenhoDaDefensa.quads(f, forma));
+					for (int i = 0; i < 3; i++) {
+						c[i] = Math.min(c[i], k[i]);
+						c[i + 3] = Math.max(c[i + 3], k[i + 3]);
+					}
+				}
+			}
 			this.caixa = new AABB(p.getX() + c[0], p.getY() + c[1], p.getZ() + c[2], p.getX() + c[3], p.getY() + c[4], p.getZ() + c[5]).inflate(0.1);
 		}
 		return this.caixa;
@@ -128,6 +141,8 @@ public class DefensaBlockEntity extends BlockEntity {
 		this.forma = null;
 		this.quads = null;
 		this.chave = -1;
+		this.fimA = -1;
+		this.fimB = -1;
 		this.conferido = Long.MIN_VALUE;
 	}
 

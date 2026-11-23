@@ -727,6 +727,6 @@ class Frente3RTest {
 			assertTrue(defensa.getOrDefault("forma " + f, 0) > 0, "nenhuma defensa da forma " + f);
 		}
 		assertNull(RegraDa3R.naRegraDeAntes(() -> Defensas.naColuna(r, new Estrada.Coluna(rodovias.get(0), 50, rodovias.get(0).via().borda - 0.5, 80), 0,
-				0, 80)), "a defensa na regra de antes");
+				0, 80, 60, false)), "a defensa na regra de antes");
 	}
 }
