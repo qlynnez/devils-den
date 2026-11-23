@@ -70,10 +70,20 @@ cobre: a 1ª tarefa da frente B1 dos ajustes de 22/11/2026 (o pedido `pedidos/B1
 
 | id | feito | onde ficou | a prova |
 |---|---|---|---|
-| B1.1 a B1.5 | sim | `lab/gera_terra.py:40-52` (`FATOR_MINIMO` 3,5 e o porquê), `:124-129` (o `factor.json` e o sloped_cheese), `:134-147` (o `conferir_factor`), `:250` (o roteador), `:470-474` (a conferência no fim); o JSON: `factor.json` (novo), `sloped_cheese.json:27`, `ermo.json:234` | o gerador passa; o diff do JSON só nos 3 arquivos |
-| B1.6 | sim: o 3,5 | a tabela no doc 06, "O relevo" | os 2 sorteios: todo piso de 2,67 a 3,95 zera os pedaços com vão ≥ 20; o 3,5 muda 8,0% do mapa |
+| B1.1 a B1.5 | sim | `lab/gera_terra.py:40-53` (`FATOR_MINIMO` 3,5 e o porquê), `:135-140` (o `factor.json` e o sloped_cheese), `:285` (o roteador), `:149-182` (o `RELEVO_DO_JOGO` e o `conferir_relevo`, desde a revisão da junção 30), `:92-108` e `:502-508` (nada se grava antes da conferência); o JSON: `factor.json` (novo), `sloped_cheese.json:27`, `ermo.json:234` | o gerador passa; o diff do JSON só nos 3 arquivos; a conferência pega as 4 voltas do relevo do jogo |
+| B1.6 | sim: o 3,5 | a tabela no doc 06, "O relevo" | os 2 sorteios: de 2,67 a 3,95, só o 3,0 deixou pedaço com vão ≥ 20 (0,5 por 100 km², num sorteio); o 3,5 zera nos dois e muda 8,0% do mapa |
 | B1.7 | sim | `lab/varre_flutuantes.py` e a linha no `01-ambiente.md` | no save do dono e no ANTES: a lente de 47 (vão 140) e o L de 4 (vão 92), com os outros 15 pedaços de vão ≥ 20 |
-| B1.8 a B1.10 | sim | o roteiro; as pranchas `b1-print-antes-depois.jpg` e `b1-ilhas-antes-depois.jpg`, nesta pasta | os ALTOS de terreno da área: 11 (1.231 blocos) → **0**; o topo da área: Y 186 → Y 92; `--zero` sai com 0 no DEPOIS |
-| B1.11 | sim | a vaga leve | `:terra:compileJava :terra:processResources` e o `RoteiroTest` (22 casos) verdes |
+| B1.8 a B1.10 | sim | o roteiro; as pranchas `b1-print-antes-depois.jpg` e `b1-ilhas-antes-depois.jpg`, nesta pasta | a trava de terreno da área (o ALTO e a ILHA, desde a revisão da junção 30): 14 (1.473 blocos) → **0**; o topo da área: Y 186 → Y 92; `--zero` sai com 0 no DEPOIS e com 1 na caixa só da ilha de 158 do ANTES |
+| B1.11 | sim | a vaga leve; desde a revisão da junção 30, o `RelevoDoErmoTest` novo (mods/terra/src/test) | `:terra:compileJava :terra:processResources` e o `RoteiroTest` (22 casos) verdes; o `RelevoDoErmoTest` (3 casos, a vaga leve de 22:47) verde |
 | B1.12 | para o trem | — | — |
 | B1.13 a B1.15 | sim | o doc 06, a lição `o-factor-baixo-solta-o-chao` (84 lições), o `01-ambiente.md` | o `python lab/t_docs.py` |
+
+## 10. A revisão independente da junção 30 (22/11/2026, `wf_41b8eade-1a4`): os 5 achados baixos, consertados no ramo
+
+| achado | o conserto | a prova |
+|---|---|---|
+| 1 (confirmado). O `--zero` só contava o ALTO e deixava passar a ilha baixa ou a cabeça de pináculo solta (a ilha de 158 do roteiro: vão 17, acima 7) | `lab/varre_flutuantes.py`: a trava conta também a ILHA (10 blocos ou mais, vão ≥ 8, acima ≥ 4); o docstring, o help e a saída alinhados | na caixa só da ilha de 158 do ANTES (`--caixa -3370 1118 -3350 1135`), a trava de antes saía 0 e a de agora sai 1; a área inteira: ANTES 14 na trava (sai 1), DEPOIS 0 (sai 0); no save do dono inteiro, o "acima ≥ 4" deixa de fora 14 dos 18 pedaços das zonas sem o piso (as tampas das ravinas, a pedra das cavernas) |
+| 2. O piso no roteador tira a regra de superfície do fundo das covas: pedra crua no lugar da areia queimada ou da lama seca; a altura real cai ~5 nas zonas de factor < 0,8 | registrado no doc 06 ("O que muda no mundo") e na lição ("Os limites"); o roteador NÃO volta (a decisão é do dono, levada pelo integrador) | a pedra no topo da área: 16.195 → 17.165 colunas (+6%); o topo médio nas zonas < 0,8: 74,1 → 68,8 |
+| 3. "O piso não muda o topo do vulcão" valia só para os 2 medidos | o doc 06 ("O que muda no mundo" e "O vulcão"): ~6% dos vulcões têm o platô em factor < 3,5, e o pico desce até ~20 blocos | 4 dos 64 vulcões de 32 × 32 km na semente do dono (a conta do revisor, refeita; o centro da célula (−1, 0) bate com o log da prova) |
+| 4. "Todo piso de 2,67 a 3,95 zera" contradizia a linha do 3,0 | o `gera_terra.py`, o doc 06, a lição e esta lista: "só o 3,0 deixou algum (0,5 por 100 km², num sorteio)" | a tabela do doc 06 |
+| 5. A trava do gerador só procurava o texto do factor | o `conferir_relevo` (o depth e o sloped_cheese do jogo em lugar nenhum, o factor, o offset e a jaggedness só nas nossas cópias, e o terreno e a superfície preliminar lendo o nosso factor), ANTES de gravar; o `RelevoDoErmoTest` trava o mesmo no build | o gerador de hoje passa e as 4 voltas plantadas reprovam, no Python e no `RelevoDoErmoTest` (3 casos verdes na vaga leve, `:terra:test`) |
