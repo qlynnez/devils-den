@@ -102,7 +102,8 @@ class DefensaContinuaTest {
 		int pendurada = BlocosDaRua3R.PENDURADA;
 		assertEquals(FichaDaDefensa.CONTINUA, DesenhoDaDefensa.fim(inteira, amassada, FichaDaDefensa.PONTA));
 		assertEquals(FichaDaDefensa.CONTINUA, DesenhoDaDefensa.fim(torto, inteira, FichaDaDefensa.CORTE));
-		assertEquals(FichaDaDefensa.CONTINUA, DesenhoDaDefensa.fim(chao, chao, FichaDaDefensa.PONTA));
+		// a deitada fica no chão do próprio bloco: nunca continua (na subida, o vizinho está um bloco acima)
+		assertEquals(FichaDaDefensa.CORTE, DesenhoDaDefensa.fim(chao, chao, FichaDaDefensa.PONTA));
 		assertEquals(FichaDaDefensa.CORTE, DesenhoDaDefensa.fim(inteira, poste, FichaDaDefensa.PONTA));
 		assertEquals(FichaDaDefensa.CORTE, DesenhoDaDefensa.fim(inteira, pendurada, FichaDaDefensa.PONTA));
 		assertEquals(FichaDaDefensa.CORTE, DesenhoDaDefensa.fim(chao, inteira, FichaDaDefensa.PONTA));
@@ -287,18 +288,21 @@ class DefensaContinuaTest {
 						if (cx == d.x() && cz == d.z()) {
 							continue;
 						}
-						// a lâmina por dentro da coluna (a mais de 0,15 da beira) ou encostada (a quina da ponta do pedaço, na seção da junta,
-						// passa até 0,12 da linha da faixa na coluna vizinha)
+						// a lâmina por dentro da coluna (a mais de 0,02 da beira) ou encostada (a seção da junta fica na linha da faixa)
 						double dentro = Math.min(Math.min(px - cx, cx + 1 - px), Math.min(pz - cz, cz + 1 - pz));
-						if (dentro > 0.15) {
+						if (dentro > 0.02) {
 							sobALamina.add(ck);
 						}
 						if (muretas.contains(ck)) {
 							int hm = hDaMureta.get(ck);
 							// o cubo da mureta vai de hm + 1 a hm + 2
 							if (py > hm + 1 && py < hm + 2 + 0.3) {
-								if (dentro > 0.15) {
+								if (dentro > 0.02) {
 									atravessadas++;
+									if (atravessadas <= 6) {
+										System.out.printf("[B3] atravessa: a dona (%d, %d, %d) forma %d, fins %d %d, u %.2f metade %d, o ponto (%.2f, %.2f, %.2f) dentro %.2f, a mureta h %d%n",
+												d.x(), d.h() + 1, d.z(), forma, fa, fb, u, metade, px, py, pz, dentro, hm);
+									}
 								} else {
 									encostadas++;
 								}
@@ -320,11 +324,21 @@ class DefensaContinuaTest {
 				double[][] ca = {sa.ab(), sa.fb(), sa.ft(), sa.at()};
 				int[] ob = {d.x(), d.h() + 1, d.z()};
 				int[] oa = {seguinte.x(), seguinte.h() + 1, seguinte.z()};
+				double canto = 0;
 				for (int k = 0; k < 4; k++) {
 					for (int e = 0; e < 3; e++) {
-						piorCanto = Math.max(piorCanto, Math.abs(cb[k][e] + ob[e] - (ca[k][e] + oa[e])));
+						canto = Math.max(canto, Math.abs(cb[k][e] + ob[e] - (ca[k][e] + oa[e])));
 					}
 				}
+				if (canto > 1e-4 && canto > piorCanto) {
+					System.out.printf("[B3] canto aberto %.3f: (%d, %d, %d) com (%d, %d, %d); os trechos %d e %d; o vizinho dele aponta %s%n", canto, d.x(), d.h() + 1,
+							d.z(), seguinte.x(), seguinte.h() + 1, seguinte.z(), d.coluna().trecho().semente(), seguinte.coluna().trecho().semente(),
+							java.util.Arrays.toString(FichaDaDefensa.doVizinho(g.vizA())));
+					System.out.printf("[B3]   b de um (%.4f, %.4f, %.4f) a do outro (%.4f, %.4f, %.4f); as formas %d e %d; os cantos %s / %s%n", f.bx() + d.x(),
+							f.by() + d.h() + 1, f.bz() + d.z(), g.ax() + seguinte.x(), g.ay() + seguinte.h() + 1, g.az() + seguinte.z(), forma,
+							seguinte.conta().forma(), java.util.Arrays.toString(cb[1]), java.util.Arrays.toString(ca[1]));
+				}
+				piorCanto = Math.max(piorCanto, canto);
 				conta.merge("emendas", 1, Integer::sum);
 			}
 		}
