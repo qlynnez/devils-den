@@ -38,9 +38,9 @@ class PlantaDaRuinaTest {
 	static final long ANTES_NO_RELEVO = 0xD2E69A8152F916D8L;
 	static final long ANTES_NO_SERRILHADO = 0x202C6189A2B9EA5FL;
 	static final long ANTES_NO_MORRO = 0xA76CF5E68301BE58L;
-	static final long COM_A_B2_NO_RELEVO = 0x4D71C41EF728F2DAL;
-	static final long COM_A_B2_NO_SERRILHADO = 0x3C9C372BEFD7239BL;
-	static final long COM_A_B2_NO_MORRO = 0xE3BE7D78920BF1B9L;
+	static final long COM_A_B2_NO_RELEVO = 0xE912F282E34EF792L;
+	static final long COM_A_B2_NO_SERRILHADO = 0xC86BD9B5D74915B2L;
+	static final long COM_A_B2_NO_MORRO = 0x1A94563CE8FE7E62L;
 
 	@Test
 	void umATresPrediosDestruidosSemSeEncostar() {
@@ -103,7 +103,7 @@ class PlantaDaRuinaTest {
 	 *   1, nem uma coluna do lote ou da folga, a mais de DECLIVE do piso: o corte e o aterro de cada coluna ficam até 4 (o piorCanto
 	 *   conta os cantos coluna a coluna, à parte da conta do assento);
 	 * - a contagem: os prédios contra os de antes (o padrão do pedido: pelo menos 90%; no relevo do save do dono, o simula_b2 da frente
-	 *   mediu 93,5%); as ruínas sem prédio, os pisos que saíram do chão do meio e os prédios que mudaram de lugar, nenhum zero (a lição
+	 *   mediu 94,4%); as ruínas sem prédio, os pisos que saíram do chão do meio e os prédios que mudaram de lugar, nenhum zero (a lição
 	 *   um-zero-na-medida-e-defeito);
 	 * - o custo: as medidas do chão cru por ruína (no jogo, ~2 ms cada);
 	 * - a regra de antes é a do main (a digital tirada antes do conserto), e a da B2 fica guardada.
@@ -117,7 +117,7 @@ class PlantaDaRuinaTest {
 	/**
 	 * O mesmo no relevo serrilhado (os dentes das serras, um chão mais áspero que o relevo), nas células do gerador: a CALIBRAÇÃO da
 	 * contagem. No relevo do save do dono (o simula_b2 da frente, com o sorteio do escopo), a regra de antes passa de 4 em 30,7% dos
-	 * prédios e a B2 guarda 93,5% deles (2,8% das ruínas sem prédio); aqui, 13,9% e 91,3% (4,6%): a mesma ordem na contagem, a metade nos
+	 * prédios e a B2 guarda 94,4% deles (2,2% das ruínas sem prédio); aqui, 13,9% e 93,5% (2,9%): a mesma ordem na contagem, a metade nos
 	 * prédios acima de 4. A regra de antes tem de passar de 4 em pelo menos 10% (senão o chão ficou suave e a prova não prova), e a B2,
 	 * guardar pelo menos 90%.
 	 */
@@ -129,8 +129,8 @@ class PlantaDaRuinaTest {
 	/**
 	 * O mesmo no MORRO (o espigão do print: o corte de 25 e o aterro de 15), a CALIBRAÇÃO dos prédios acima de 4 e a prova de esforço: a
 	 * regra de antes tem de passar de 4 em pelo menos 20% dos prédios e de 15 em pelo menos 4% (no mundo do dono, 30,7% e 7,0%). Na
-	 * contagem ele é mais duro que o mundo do dono (a serra de dentes altos não tem chão plano no disco da ruína: 74,8% dos prédios e
-	 * 22,6% das ruínas sem prédio, contra 93,5% e 2,8% no relevo do save): o piso da contagem aqui é 70%.
+	 * contagem ele é mais duro que o mundo do dono (a serra de dentes altos não tem chão plano no disco da ruína: 76,0% dos prédios e
+	 * 20,8% das ruínas sem prédio, contra 94,4% e 2,2% no relevo do save): o piso da contagem aqui é 70%.
 	 */
 	@Test
 	void noMorroNenhumPredioDeRuinaPassaDoDeclive() {

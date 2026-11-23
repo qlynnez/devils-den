@@ -22,13 +22,13 @@ não morde. Para isso:
 ## O que foi medido
 22/11/2026 (a B2 dos ajustes da Alpha, a ruína pendurada no morro, [[../arquitetura/08-cidades-e-estradas]], "As ruínas soltas"):
 - o `PlantaDaRuinaTest`: no chão plano, as 200 plantas da regra nova com a mesma digital do main de antes (`0xEA04F341643E0DACL`); o
-  `deAntes` com a digital do main no relevo, no serrilhado e no morro; o piso de antes guardado em todo lote que cabe (no relevo, só 177
-  de 2.397 pisos mudaram);
-- o preço da compensação só para quem a regra recusou, no relevo do save do dono (o sorteio de 6.000 ruínas do escopo): 93,5% dos
-  prédios de antes, contra 95,5% com as 16 tentativas para todos (que dá tentativas a mais também a quem só esbarra noutro prédio e muda
-  as plantas do chão plano); as ruínas sem prédio, 2,8% nos dois;
-- os mundos das digitais (o chão de ondas de ±3 do Carros e da decoração) variam até ~2 blocos num lote: ali o declive de 4 não recusa
-  nada e o piso de antes cabe sempre.
+  `deAntes` com a digital do main no relevo, no serrilhado e no morro; o piso de antes guardado em todo lote que cabe (no relevo, só 154
+  de 2.412 pisos mudaram);
+- o preço da compensação só para quem a regra recusou, no relevo do save do dono (o sorteio de 6.000 ruínas do escopo): 94,4% dos
+  prédios de antes, contra 96,4% com as 16 tentativas para todos (que dá tentativas a mais também a quem só esbarra noutro prédio e muda
+  as plantas do chão plano); as ruínas sem prédio, 2,2% nos dois (com os cantos da revisão da junção 30);
+- os mundos das digitais (o chão de ondas de ±3 do Carros e da decoração) variam até ~2 blocos nos cantos de um lote: ali nenhum canto
+  passa de 4 do piso de antes, nada é recusado e o piso de antes fica.
 
 ## Como usar
 - Antes de pôr uma regra de lugar, ache as digitais que leem o que ela muda ([[quem-le-o-desenho-muda-junto]]) e o chão dos mundos delas.

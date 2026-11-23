@@ -64,13 +64,13 @@ do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o al
 morro"): o dono achou duas casas de uma ruína num espigão (o piso no chão cru do MEIO do lote, sem conta de declive: um pedestal de 8 e
 um entalhe de 25). A regra nova confere o piso nos cantos de toda célula de 4 que cobre o lote com 1 de folga (o `assento` da
 PlantaDaRuina, até 4):
-- no PlantaDaRuinaTest, nos três relevos nas células (o relevo, o serrilhado e o morro de dentes 42), o pior canto e a pior coluna
-  ficaram em **4** (com a regra de antes, a pior coluna era 9, 14 e 37, e o pior canto 16, 19 e 50: o canto passa da coluna porque a
-  folga de 1 bloco e a célula inteira entram);
-- o preço: ~35 a 46 medidas do chão cru por ruína no teste e ~51 no relevo do save do dono (eram ~3; ~0,1 s no jogo, uma vez por
+- no PlantaDaRuinaTest, nos três relevos nas células (o relevo, o serrilhado e o morro de dentes 42), o pior canto (os que limitam uma
+  coluna do lote ou da folga, contados coluna a coluna) e a pior coluna do lote e da folga ficaram em **4** (com a regra de antes, a
+  pior coluna do lote era 9, 14 e 37);
+- o preço: ~32 a 43 medidas do chão cru por ruína no teste e ~45 no relevo do save do dono (eram ~3; ~0,1 s no jogo, uma vez por
   ruína), com os cantos guardados num mapa da ruína (as 16 tentativas e os 3 prédios repetem cantos) e os 4 de fora medidos primeiro;
-- o limite da lição, medido: no heightmap do save do dono (o mundo, e não o chão cru), 9,3% dos prédios da regra nova ainda têm uma
-  coluna a mais de 4 do piso (1,4% a mais de 8; com a regra de antes, 30,7% e 13,7%). O que vem depois do chão cru (as crateras, as
+- o limite da lição, medido: no heightmap do save do dono (o mundo, e não o chão cru), 9,4% dos prédios da regra nova ainda têm uma
+  coluna a mais de 4 do piso (1,5% a mais de 8, com os cantos da revisão da junção 30; com a regra de antes, 30,7% e 13,7%). O que vem depois do chão cru (as crateras, as
   ravinas, os arcos) não está nos cantos: o teto é do chão cru ([[a-conta-nao-e-o-mundo]]).
 
 ## Como usar

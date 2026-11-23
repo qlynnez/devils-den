@@ -1913,21 +1913,24 @@ As fotos estão em `docs/design/fotos/m3b/` (a prancha: `prancha-m3b.png`; a pla
 inteiros.
 
 ### A ruína no morro (a B2 dos ajustes da Alpha, 22/11/2026)
-Na conta (o `PlantaDaRuinaTest`; as 1.593 ruínas de verdade do `Povoados.ruinaDaCelula` num quadrado de 38 × 38 km, cada relevo nas
-células do gerador; "acima de 4" é o pior corte ou aterro das colunas do lote; o estabelecimento solto fica fora da conta):
+Na conta (o `PlantaDaRuinaTest`, com os cantos da revisão da junção 30; as 1.593 ruínas de verdade do `Povoados.ruinaDaCelula` num
+quadrado de 38 × 38 km, cada relevo nas células do gerador; "acima de 4" é o pior corte ou aterro das colunas do lote; o estabelecimento
+solto fica fora da conta; com a B2, o pior canto que limita uma coluna do lote ou da folga, contado coluna a coluna, e a pior coluna do
+lote e da folga):
 
-| o relevo | a regra de antes: os prédios, acima de 4 / 8 / 15 | com a B2: os prédios (dos de antes), as ruínas sem prédio | o pior canto e a pior coluna | as medidas do chão cru por ruína |
+| o relevo | a regra de antes: os prédios, acima de 4 / 8 / 15 (a pior coluna do lote) | com a B2: os prédios (dos de antes), as ruínas sem prédio | o pior canto e a pior coluna | as medidas do chão cru por ruína |
 |---|---|---|---|---|
 | o chão plano (as 200 do teste de sempre) | 337 (1,7 por ruína; 34 soltos) | as mesmas 200 plantas, bit a bit | 0 | ~3 |
-| o relevo (RelevoDeMentira) | 2.443; 2,8% / 0,0% / 0 | 2.397 (98,1%); 18 (1,3%) | 4 e 4 (eram 16 e 9) | 35,4 (eram 3,2) |
-| o serrilhado | 2.530; 13,9% / 1,2% / 0 | 2.310 (91,3%); 64 (4,6%) | 4 e 4 (eram 19 e 14) | 41,7 |
-| o morro (o serrilhado de dentes 42) | 2.575; 26,8% / 19,1% / 8,0% | 1.927 (74,8%); 317 (22,6%) | 4 e 4 (eram 50 e 37) | 46,2 |
+| o relevo (RelevoDeMentira) | 2.443; 2,8% / 0,0% / 0 (9) | 2.412 (98,7%); 12 (0,9%) | 4 e 4 | 32,2 (eram 3,2) |
+| o serrilhado | 2.530; 13,9% / 1,2% / 0 (14) | 2.366 (93,5%); 40 (2,9%) | 4 e 4 | 37,5 |
+| o morro (o serrilhado de dentes 42) | 2.575; 26,8% / 19,1% / 8,0% (37) | 1.958 (76,0%); 292 (20,8%) | 4 e 4 | 43,3 |
 
 No relevo do save do dono (o `simula_b2.py` da frente sobre o heightmap OCEAN_FLOOR de 37.212 chunks que o escopo leu, com o sorteio
 de 6.000 ruínas dele): a regra de antes, 1,86 prédios por ruína, 30,7% acima de 4, 13,7% acima de 8, 7,0% acima de 15 e 4,8% acima de
-20; com a B2, 93,5% dos prédios, 2,8% das ruínas sem prédio e ~51 cantos medidos por ruína (~0,1 s no jogo, uma vez por ruína). A
-variante do escopo (16 tentativas para todo prédio) guardava 95,5%. No heightmap do save, que é o mundo e não o chão cru, 9,3% dos
-prédios da B2 ainda têm uma coluna a mais de 4 do piso (1,4% a mais de 8, eram 13,7%): o que vem depois do chão cru (as crateras,
+20; com a B2, 94,4% dos prédios, 2,2% das ruínas sem prédio e ~45 cantos medidos por ruína (~0,1 s no jogo, uma vez por ruína; com
+a fileira a mais de cantos, antes da revisão da junção 30, eram 93,5%, 2,8% e ~51). A variante do escopo (16 tentativas para todo
+prédio) guarda 96,4%. No heightmap do save, que é o mundo e não o chão cru, 9,4% dos prédios da B2 ainda têm uma coluna a mais de 4 do
+piso (1,5% a mais de 8, eram 13,7%): o que vem depois do chão cru (as crateras,
 as ravinas, os arcos e os pináculos) não está nos cantos. O morro do teste tem o mesmo tanto de prédios acima de 4 que o mundo do dono,
 mas na contagem é mais duro (a serra de dentes altos não tem chão plano no disco); a contagem calibrada é a do serrilhado.
 
