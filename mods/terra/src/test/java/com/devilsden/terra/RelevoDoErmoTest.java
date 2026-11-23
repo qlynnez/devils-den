@@ -49,7 +49,7 @@ class RelevoDoErmoTest {
 	static Map<String, String> textos() throws IOException {
 		Map<String, String> textos = new TreeMap<>();
 		try (Stream<Path> l = Files.walk(MUNDO)) {
-			for (Path p : l.filter(p -> p.toString().endsWith(".json")).toList()) {
+			for (Path p : l.filter(q -> q.toString().endsWith(".json")).toList()) {
 				textos.put(MUNDO.relativize(p).toString().replace('\\', '/'), Files.readString(p, StandardCharsets.UTF_8));
 			}
 		}
