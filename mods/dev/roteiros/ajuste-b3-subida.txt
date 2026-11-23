@@ -1,0 +1,27 @@
+# A FRENTE B3 dos ajustes da Alpha (22/11/2026): a subida de longe, refeita (no ajuste-b3-defensa, a câmera de lado ficou dentro do
+# morro ao sul da pista, nas duas rodadas). O mundo NOVO da semente do dono, ao meio-dia, no degrau Baixo e na distância 12, como o
+# ajuste-b3-defensa; a câmera alta sobre o meio da pista, na ponta de baixo (x -5502, y 72), olhando a subida para o oeste.
+#   bash .../rodada_em.sh <worktree> <pasta de build> -Pdevilsden.render=iris ajuste-b3-subida
+limite 15
+mundo teste_b3_subida -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando gamemode spectator
+comando ddc graficos degrau baixo
+sincronizar 200
+esperar 100
+distancia 12
+comando dd ir -5503 881 13 90 25
+sincronizar 6000
+esperar 400
+comando tp @s -5502.5 72.0 880.5 90 25
+sincronizar 200
+esperar 60
+foto b3_subida_longe
+sair

@@ -913,6 +913,14 @@ o desenho da lança da cancela e do arame da cerca (a opção B do escopo; o pad
   cantos de cada emenda, a altura sem degrau, os fins, o poste a cada 2, a ficha pelo NBT, o poste de luz); o roteiro `ajuste-b3-defensa`
   (o mundo novo da semente do dono: a reta, a curva torta do print, a subida, a ponte e a amassada, de perto e de longe, ANTES e DEPOIS, e o
   FPS na ponte no Baixo e no Ultra, com a máquina sozinha) e a prancha da frente ([[05-ferramentas-de-teste]]).
+- **O medido em 22/11/2026:** o `DefensaContinuaTest` nas 13 rodovias do hash: 48.048 pedaços, 12 da troca de eixo, nenhum sem dono,
+  repetido ou fora do acostamento; 47.263 juntas iguais pelos dois vizinhos; 1.622 emendas com o pior canto a 6e-8 bloco; a maior
+  inclinação da lâmina num pedaço 0,334 (a do greide). O FPS na ponte (x -6305, z 981; o `medir_fps 20` livre, a janela de 854 × 480, a
+  placa integrada), duas rodadas de cada lado: no Baixo (247 chunks), ANTES 442 e 503 FPS (a mediana 2,06 e 1,81 ms), DEPOIS 428 e 472
+  (2,14 e 1,95 ms); no Ultra (935 chunks, o shader), ANTES 39,5 e 42,9 (24,3 e 22,7 ms), DEPOIS 50,2 e 45,8 (19,1 e 21,3 ms). A diferença
+  fica dentro da variação entre rodadas do mesmo lado (13% no Baixo): o desenho da lâmina não pesa de um jeito que a medida veja. As
+  pranchas: `docs/design/estudos/alpha-jogavel/ajustes-22-11/b3-defensa-1.jpg` (a reta, a curva torta e a subida) e `b3-defensa-2.jpg`
+  (a ponte, a amassada e o Ultra), ANTES à esquerda, DEPOIS à direita, no Baixo.
 - **Fora:** os bloqueios militares nas rodovias tortas (a concertina, as barreiras e os sacos, em 4 direções e em escada:
   `BloqueiosMilitares`) têm o mesmo defeito; ficam na lista do depois. A mureta das pontes sem defensa (20%) é de blocos cheios.
 
