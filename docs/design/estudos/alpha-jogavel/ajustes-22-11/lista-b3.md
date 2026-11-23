@@ -69,3 +69,13 @@ dois vizinhos de uma emenda achem o mesmo número sem ler o mundo. As funções 
   some em 16 de 422); o `Frente3RTest`, 6 de 6 (as contas da 3R as de antes: 787 dos 1.182 pedaços de 64).
 - ⚠ A 1ª versão do teste conferia o desnível de um pedaço (< 0,6) e falhou com 0,72: era o pedaço da troca de eixo, de até 2,8 de
   comprido. O critério certo é a inclinação (no máximo a do greide, 1 em 3).
+- **As rodadas no jogo** (o mundo novo da semente do dono, com o Iris; o ANTES no main pelo worktree `wt-ajuste-b3-antes`, o DEPOIS no
+  ramo): o `ajuste-b3-defensa` duas vezes de cada lado (as 19:46 e as 20:31 ANTES; as 20:38 e as 20:54 DEPOIS) e o `ajuste-b3-subida` uma
+  vez de cada lado (21:02 e 21:04). Nenhum modelo faltando nem erro do código no log do cliente.
+- **O FPS na ponte** (o `medir_fps 20` livre, 854 × 480, a placa integrada): no Baixo, ANTES 442 e 503, DEPOIS 428 e 472 (a mediana
+  2,06 e 1,81 ms contra 2,14 e 1,95 ms); no Ultra, ANTES 39,5 e 42,9, DEPOIS 50,2 e 45,8 (24,3 e 22,7 ms contra 19,1 e 21,3 ms). Dentro
+  da variação entre rodadas do mesmo lado: nenhuma queda que a medida veja.
+- **As pranchas** (B3-20): `b3-defensa-1.jpg` (a reta, a curva torta do print e a subida, de perto e de longe) e `b3-defensa-2.jpg` (a
+  ponte dos dois lados, a amassada e a ponte no Ultra), nesta pasta; ANTES à esquerda, DEPOIS à direita, no Baixo.
+- **Fora:** o GameTest do bloco com a ficha (o escopo o listava; o pedido não, e os GameTests moram no `mods/dev`, fora das famílias desta
+  frente): a ficha, a forma pela corda e o desenho foram provados no teste puro e nas fotos.

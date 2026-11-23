@@ -2139,7 +2139,10 @@ dos dois lados (x -6307 a -6284, z 973 a 985) e a amassada (x -5721 a -5709, z 9
 (o `ddc graficos degrau`), com a foto de cada degrau. O ANTES roda no main num worktree à parte (o `wt-ajuste-b3-antes`, a pasta
 `wt-ajuste-b3-antes-build`), o DEPOIS no ramo, os dois com o Iris (`-Pdevilsden.render=iris`) e dentro do `maquina_sozinha.sh` (o FPS).
 ⚠ A 1ª versão buscava a amassada pelo `dd rua3r ir defensa_amassada` (a 590 blocos da ponte): a foto saiu cinza, os chunks não tinham
-chegado em 20 s; a fileira vai agora pelas coordenadas.
+chegado em 20 s; a fileira vai agora pelas coordenadas. ⚠ A 1ª rodada ANTES abriu sem degrau (a pasta de build nova, sem o shader) e a
+2ª no Baixo (o degrau guardado no fim da 1ª): o roteiro fixa o `ddc graficos degrau baixo` antes das fotos. A subida de longe de lado
+(-5519.5 66 897.5) ficava dentro do morro ao sul da pista: o `ajuste-b3-subida.txt` (o mundo novo `teste_b3_subida`, só essa foto, sem o
+FPS: não pede a máquina sozinha) a refez do alto, sobre o meio da pista (-5502.5 72 880.5, olhando para o oeste).
 
 ## Onde quebra, e como se percebe
 
