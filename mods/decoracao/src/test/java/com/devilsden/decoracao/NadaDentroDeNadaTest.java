@@ -170,14 +170,38 @@ class NadaDentroDeNadaTest {
 		r.erros.stream().limit(30).forEach(e -> System.out.println("[NadaDentroDeNadaTest]   ERRO " + e));
 	}
 
-	/** A amostra das digitais (os 20 tipos): nenhuma briga com a regra, o limite e as digitais (com a regra e na regra de antes). */
+	/**
+	 * As digitais dos 20 tipos do main 9307c7ee (todas as frentes e a autoauditoria; medidas no WIP 2 da B4, na regra de antes dela: o código
+	 * do main).
+	 */
+	static final Map<Predio.Tipo, Long> DO_MAIN = Map.ofEntries(Map.entry(Predio.Tipo.CASA, 0xCB9CBBB7BF301B5AL),
+			Map.entry(Predio.Tipo.SOBRADO, 0x2D6263B0AB04A689L), Map.entry(Predio.Tipo.PRACA, 0x7D7C05A6BA80E465L),
+			Map.entry(Predio.Tipo.TORRE, 0x8A3709CCCD2EF51EL), Map.entry(Predio.Tipo.EDIFICIO, 0xE98B520BB2CE27EAL),
+			Map.entry(Predio.Tipo.PARQUE, 0x2D2AD8050FC1C77BL), Map.entry(Predio.Tipo.LOJA, 0x14C5EA3F4D0AE6A9L),
+			Map.entry(Predio.Tipo.FARMACIA, 0x4C81F4946A9E1E9AL), Map.entry(Predio.Tipo.CONVENIENCIA, 0x8CB3CD8ACCA23231L),
+			Map.entry(Predio.Tipo.POSTO, 0x1C6B0E2BA9A0826BL), Map.entry(Predio.Tipo.MERCADO, 0xA2C7DF91C89F648AL),
+			Map.entry(Predio.Tipo.HOSPITAL, 0xBEA98B6949BA270EL), Map.entry(Predio.Tipo.DELEGACIA, 0x84B58B0E0E13A413L),
+			Map.entry(Predio.Tipo.ESCOLA, 0x25F1477AED1C0D7AL), Map.entry(Predio.Tipo.SHOPPING, 0xEEFF38899E5236E6L),
+			Map.entry(Predio.Tipo.IGREJA, 0xBEE1BDB2E81F5965L), Map.entry(Predio.Tipo.BOMBEIROS, 0x9A4A43E48008FC79L),
+			Map.entry(Predio.Tipo.BANCO, 0xF71CE25C314D4324L), Map.entry(Predio.Tipo.OFICINA, 0x7B2074318EB0A58AL),
+			Map.entry(Predio.Tipo.FEIRA, 0x9C958AECB9FCBF18L));
+
+	/**
+	 * A amostra das digitais (os 20 tipos): nenhuma briga com a regra, o limite e as DIGITAIS: na regra de antes, as do main; com a regra,
+	 * mudam só as dos tipos cuja amostra tem uma briga (todas elas mudam: a briga sempre tira ou volta alguma coisa).
+	 */
 	@Test
 	void naAmostraDasDigitais() {
 		Resumo r = new Resumo();
 		Map<Predio.Tipo, List<Predio>> amostra = DigitaisDa2STest.amostra();
-		for (List<Predio> t : amostra.values()) {
-			for (Predio p : t) {
+		java.util.Set<Predio.Tipo> comBriga = java.util.EnumSet.noneOf(Predio.Tipo.class);
+		for (Map.Entry<Predio.Tipo, List<Predio>> t : amostra.entrySet()) {
+			int antes = r.brigasAntes;
+			for (Predio p : t.getValue()) {
 				conferirLimite(p, Arquiteto.projetar(p, List.of()), r);
+			}
+			if (r.brigasAntes > antes) {
+				comBriga.add(t.getKey());
 			}
 		}
 		imprimir("os 20 tipos", r);
@@ -195,6 +219,8 @@ class NadaDentroDeNadaTest {
 		assertTrue(r.erros.isEmpty(), "o limite da B4: " + r.erros.subList(0, Math.min(10, r.erros.size())));
 		assertEquals(0, r.brigasDepois, "brigas com a regra");
 		assertTrue(r.brigasAntes > 0, "a amostra sem nenhuma briga na regra de antes: a prova não prova nada");
+		assertEquals(DO_MAIN, antes, "na regra de antes da B4, as digitais do main");
+		assertEquals(comBriga, new java.util.HashSet<>(mudaram), "com a regra, mudam só (e todas) as dos tipos com uma briga na amostra");
 	}
 
 	/**

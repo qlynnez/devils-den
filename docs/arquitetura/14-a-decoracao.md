@@ -1440,7 +1440,9 @@ ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do 
   aeroporto, o loot, os guardados, a 2S, o comércio e as prévias; as provas da 2A, 3D, 4A, 4S, 4D, das digitais da 2S e o InterioresTest
   rodam na regra de antes (elas afirmam o mundo de antes).
 - **No mundo:** `python lab/caixas_reais.py --conta <pasta do mundo> [x0 z0 x1 z1]` reconta os pares num save (só lê; a mesma tabela e as
-  mesmas exceções); o roteiro `ajuste-b4-sobreposicao` (a semente do dono: a farmácia do print e um caso de cada família).
+  mesmas exceções); o roteiro `ajuste-b4-sobreposicao` (a semente do dono: a farmácia do print e um caso de cada família). Num mundo
+  novo com a semente do dono, os pares do save dele voltam nos mesmos lugares: na área das fotos, 9 pares em 1.489 blocos no main e 0 em
+  1.485 com a B4 (22/11/2026).
 
 ## Onde quebra, e como se percebe
 - **Um móvel dentro do outro** (a B4): o modelo novo sem a tabela (o `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` reprova: rodar
@@ -1539,6 +1541,12 @@ ordem dos passes: o de parede da parte 2 (`Sala.naParede`) conferia o móvel do 
   roteiro `d3-dentro.txt` (o mundo novo `teste_d3_1d`; o aeroporto por dentro refeito no `d3-conserto.txt`; a vitrine
   em quatro fotos, pelo `tp` relativo à câmera dela: os 10 novos, o aberto e o quebrado, as variantes em duas); a fonte
   `decoracao3_dentro` do medidor (os móveis novos por ambiente, o fora da lista e as cenas novas por caminhada).
+- **Nada dentro de nada (a B4, 22/11/2026):** o `NadaDentroDeNadaTest` (o par do print; nas amostras dos 20 tipos e das frentes, nenhuma briga
+  com a regra, o limite, nenhum móvel x variante sumido fora do `PODEM_SUMIR`, a regra do mundo inteira pelo `InterioresTest.conferir`; as
+  digitais: na regra de antes, as do main, e com a regra mudam só e todas as dos tipos com briga; o censo das brigas na regra de antes), o
+  `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` e o topo com o giro. O móvel ou o modelo novo: `python lab/gera_decoracao.py`, depois
+  `python lab/caixas_reais.py`; o par de propósito novo entra no `EMENDAM` ou no `COMPOSTOS` do `CaixasDaMobilia` (e na cópia do
+  `lab/caixas_reais.py`, a da recontagem), com o porquê.
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · a lição [[../aprendizados/a-parede-do-piso-nao-e-a-de-cima]] (o que se pendura confere a parede no bloco dele) · [[22-o-loot]] (o loot dos móveis, a L1)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]
