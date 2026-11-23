@@ -43,6 +43,20 @@ cobre: a 1ª tarefa da frente B5 dos ajustes de 22/11/2026 (o pedido em `pedidos
   TAMPA SOLTA CONHECIDA (no máximo 1 px; pede para tirar a linha quando consertarem); o conserto vai ao integrador. A picape (0,02 px, o
   deslize de 0,02 da ponta batida) e a porta do contêiner (só planos, presa pela beira) passam.
 
+## As provas (22/11/2026)
+
+- **O teste novo** (a pré-checagem numa JVM pequena, fora do Gradle, com as classes compiladas pelas rodadas, porque a vaga leve do Carros
+  pede 9 GB e a máquina chegou no máximo a 8,0 GB disponíveis): no ramo, 24 tipos e 177 estados, nenhuma tampa solta (o pior vão: a picape,
+  0,02 px; o hatch, 0); a cópia dele no modelo do main (sem o `aberturaDaTampa`), 25 tipos e 207 estados, 57 soltos, exatamente o HATCH e
+  o HATCH_SEM_TETO, a 9 px. Os outros 2 testes (o sem teto não levanta; o teto pesado emperra a do hatch) passam no ramo. A rodada oficial
+  na vaga leve (o teste novo e o `CarrosTest`) ficou na fila da memória; o trem roda a suíte inteira.
+- **O `CarrosTest` na conta do modelo** (o script, nas regras dele): a caixa normal do hatch segue 28 x 23 x 58 (a ficha); o alto do teto
+  por forma 23, 23, 20, 22, 22, 23 (o afundado desce 3, o torto 1: as regras do `asFormasDosAmassadosBatemComOModelo`).
+- **As fotos** (o roteiro `ajuste-b5`, o mundo novo `teste_ajuste_b5`): o ANTES num worktree à parte no commit `ce0d25d2` (o main com a
+  lista e o roteiro), o DEPOIS no ramo; as pranchas `b5-hatch-aberto.jpg`, `b5-de-perto.jpg` e `b5-sem-teto-e-fechado.jpg` (nesta pasta).
+  O 1º ANTES saiu sem as fichas trocadas abertas (o `provar` só acha a ficha do tipo da vitrine) e com as vistas do alto caídas (o jogador
+  não voava): o roteiro ganhou o `abrir` e o modo espectador, e o ANTES foi refeito.
+
 ## As digitais
 
 Nenhuma das 79 muda (o escopo): só o desenho, dentro do mesmo perfil manual; a abertura só é lida no `CarroRenderer`. A prova é o trem.
