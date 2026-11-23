@@ -1366,7 +1366,8 @@ class ObrasDaQuedaTest {
 			int place = fonte.indexOf("public boolean place(");
 			int fim = fonte.indexOf("static Coluna[] colunas(", place);
 			String corpo = fonte.substring(place, fim);
-			return new Ordem(corpo.indexOf("construir(level, rodovias.desgaste()"), corpo.indexOf("Construcao.construir("),
+			// as ruas: a chamada do construir das colunas (desde a frente B3, 22/11/2026, com o Rodovias antes do Desgaste)
+			return new Ordem(corpo.indexOf("construir(level, rodovias"), corpo.indexOf("Construcao.construir("),
 					corpo.indexOf("ObrasDaQueda.construir("), corpo.indexOf("Mobiliario.construir("));
 		} catch (IOException e) {
 			throw new AssertionError(e);

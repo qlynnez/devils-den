@@ -229,7 +229,7 @@ class DefensaContinuaTest {
 					if (!chunks.add(chave(x0, z0))) {
 						continue;
 					}
-					Estrada.Coluna[] colunas = Estrada.colunas(r, r.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0);
+					Estrada.Coluna[] colunas = colunas(r, r.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0);
 					long antes = medidas(r);
 					for (int i = 0; i < 256; i++) {
 						Estrada.Coluna c = colunas[i];
@@ -368,6 +368,44 @@ class DefensaContinuaTest {
 		assertTrue(conta.getOrDefault("fim " + FichaDaDefensa.PONTA, 0) > 0, "nenhuma ponta");
 		assertTrue(conta.getOrDefault("fim " + FichaDaDefensa.CORTE, 0) > 0, "nenhum corte");
 		assertTrue(conta.getOrDefault("forma " + BlocosDaRua3R.DEFENSA_AMASSADA, 0) > 0, "nenhuma amassada");
+	}
+
+	/**
+	 * As colunas do chunk como a Estrada as acha: a cópia fiel do Estrada.colunas (a rodovia mais perto a até a borda + o talude, só o pedaço
+	 * de pé). Carregar a classe Estrada (uma Feature) pede o registro do jogo, que os testes das Ruínas não sobem.
+	 */
+	private static Estrada.Coluna[] colunas(Rodovias r, List<Trecho> trechos, int x0, int z0) {
+		int[][] faixas = new int[trechos.size()][];
+		double[][] dePe = new double[trechos.size()][];
+		for (int i = 0; i < trechos.size(); i++) {
+			faixas[i] = Povoados.indicesPerto(trechos.get(i), x0, z0, x0 + 15, z0 + 15, Rodovias.ALCANCE + Povoados.PASSO);
+			dePe[i] = faixas[i] == null ? null : r.faixaConstruida(trechos.get(i), x0, z0, x0 + 15, z0 + 15);
+		}
+		Estrada.Coluna[] colunas = new Estrada.Coluna[256];
+		for (int lz = 0; lz < 16; lz++) {
+			for (int lx = 0; lx < 16; lx++) {
+				Trecho melhorTrecho = null;
+				Povoados.Posicao melhor = null;
+				for (int i = 0; i < trechos.size(); i++) {
+					if (faixas[i] == null) {
+						continue;
+					}
+					Povoados.Posicao p = Povoados.posicao(trechos.get(i), x0 + lx + 0.5, z0 + lz + 0.5, faixas[i][0], faixas[i][1]);
+					if (p != null && dePe[i] != null && (p.estacao() < dePe[i][0] || p.estacao() > dePe[i][1])) {
+						continue;
+					}
+					if (p != null && Math.abs(p.lado()) < trechos.get(i).via().borda + Estrada.TALUDE
+							&& (melhor == null || Math.abs(p.lado()) < Math.abs(melhor.lado()))) {
+						melhor = p;
+						melhorTrecho = trechos.get(i);
+					}
+				}
+				if (melhor != null) {
+					colunas[lz * 16 + lx] = new Estrada.Coluna(melhorTrecho, melhor.estacao(), melhor.lado(), r.greide().altura(melhorTrecho, melhor.estacao()));
+				}
+			}
+		}
+		return colunas;
 	}
 
 	/** A forma da dona vizinha (pelo vizinho da ficha, um bloco para cima ou para baixo como o cliente), ou −1 sem ela. */
