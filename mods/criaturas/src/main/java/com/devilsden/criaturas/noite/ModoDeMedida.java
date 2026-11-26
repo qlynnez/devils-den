@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
@@ -181,12 +182,27 @@ public final class ModoDeMedida {
 		return false;
 	}
 
-	/** O dano que o jogo tiraria: a armadura e a dureza, a Resistência e a proteção dos encantamentos (o caminho do {@code actuallyHurt}). */
+	/**
+	 * O dano que o jogo tiraria: a armadura e a dureza, a Resistência e a proteção dos encantamentos (o caminho do {@code actuallyHurt}), com
+	 * as TAGS do tipo de dano como o jogo ({@code LivingEntity.getDamageAfterArmorAbsorb} e {@code getDamageAfterMagicAbsorb}, :1555-1598 do
+	 * 1.20.1; a J3, 26/11/2026): o {@code bypasses_armor} pula a armadura, o {@code bypasses_effects} pula a Resistência e os encantamentos, o
+	 * {@code bypasses_resistance} pula a Resistência, o {@code bypasses_enchantments} pula os encantamentos. O susto ({@code DanoDaCriatura.SUSTO})
+	 * tem todas: o dano virtual dele é o dano inteiro, e a morte virtual conta (antes, a Resistência V zerava o dano virtual de qualquer fonte).
+	 */
 	public static float depoisDaArmadura(ServerPlayer j, DamageSource fonte, float quanto) {
-		float d = CombatRules.getDamageAfterAbsorb(quanto, (float) j.getArmorValue(), (float) j.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
-		if (j.hasEffect(MobEffects.DAMAGE_RESISTANCE)) {
+		float d = quanto;
+		if (!fonte.is(DamageTypeTags.BYPASSES_ARMOR)) {
+			d = CombatRules.getDamageAfterAbsorb(d, (float) j.getArmorValue(), (float) j.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
+		}
+		if (fonte.is(DamageTypeTags.BYPASSES_EFFECTS)) {
+			return d;
+		}
+		if (j.hasEffect(MobEffects.DAMAGE_RESISTANCE) && !fonte.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
 			int nivel = (j.getEffect(MobEffects.DAMAGE_RESISTANCE).getAmplifier() + 1) * 5;
 			d = Math.max(d * (25 - nivel) / 25.0F, 0.0F);
+		}
+		if (d <= 0.0F || fonte.is(DamageTypeTags.BYPASSES_ENCHANTMENTS)) {
+			return Math.max(d, 0.0F);
 		}
 		int protecao = EnchantmentHelper.getDamageProtection(j.getArmorSlots(), fonte);
 		if (protecao > 0) {

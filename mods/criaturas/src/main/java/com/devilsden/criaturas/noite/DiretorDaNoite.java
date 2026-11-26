@@ -20,6 +20,7 @@ import com.devilsden.criaturas.entidade.Ordem;
 import com.devilsden.criaturas.genoma.Assinaturas;
 import com.devilsden.criaturas.genoma.Genomas;
 import com.devilsden.criaturas.genoma.Temperamentos.Temperamento;
+import com.devilsden.criaturas.goals.caca.RedeDoSusto;
 import com.devilsden.criaturas.noite.MenteDaNoite.Estado;
 import com.devilsden.criaturas.noite.MenteDaNoite.Olhar;
 import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
@@ -148,6 +149,8 @@ public final class DiretorDaNoite {
 	public static void iniciar() {
 		ConquistasDaNoite.registrar();
 		ModoDeMedida.iniciar();
+		// a J3 (26/11/2026): a regra de jogo do susto que mata no escuro (o registro no carregar da classe)
+		ParametrosDoSusto.iniciar();
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));
@@ -158,6 +161,7 @@ public final class DiretorDaNoite {
 			MUNDOS.clear();
 			ContextoDaNoite.limpar();
 			ConquistasDaNoite.limpar();
+			RedeDoSusto.limpar();
 		});
 	}
 
@@ -1210,6 +1214,36 @@ public final class DiretorDaNoite {
 	public static boolean emGraca(ServerLevel level, UUID jogador) {
 		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level).jogadorSe(jogador);
 		return ej != null && ej.pego && !ej.fechada && ej.diaDaConta == JanelaDaNoite.noite(level.getDayTime());
+	}
+
+	/**
+	 * O SILÊNCIO ANTES DO SUSTO (a J3, 26/11/2026; o pedido da J3, item 7): o vento morre de vez. Só o diretor escreve o Medo (o contrato do
+	 * {@code Medo} do núcleo): a {@code MetaDoSusto} chama aqui no começo do aviso, e o Medo vai a {@link ParametrosDoSusto#MEDO_DO_SILENCIO}
+	 * (1,0), segurado por {@code tiques} (o aviso, o bote e o susto). A mente do jogador fica sabendo ({@code MenteDaNoite.medoDoSusto}): ela
+	 * não manda um nível menor por cima enquanto o cliente segura o 1,0. A graça (a morte) zera o Medo, como hoje.
+	 */
+	public static void silencioDoSusto(ServerPlayer j, int tiques) {
+		Medo.enviar(j, ParametrosDoSusto.MEDO_DO_SILENCIO, tiques);
+		ServerLevel level = j.server.overworld();
+		MenteDaNoite mente = mundo(level).mentes.get(j.getUUID());
+		if (mente != null) {
+			mente.medoDoSusto(JanelaDaNoite.relogio(level.getDayTime()), ParametrosDoSusto.MEDO_DO_SILENCIO, tiques);
+		}
+		doSusto(j, "medo", -1.0, String.format(Locale.ROOT, "%.2f segurado %.1f s (o silêncio antes do susto)", ParametrosDoSusto.MEDO_DO_SILENCIO,
+				tiques / (double) SEGUNDO));
+	}
+
+	/**
+	 * Uma linha do susto no registro da noite (o {@code [noite] susto ...} do log e o CSV do {@code /dd criatura registrar}), com o degrau e a
+	 * intensidade do jogador (a J3). O estado e a mente vêm do mundo do diretor (o principal do servidor, como no {@code ModoDeMedida}); a luz
+	 * da linha, do mundo do jogador.
+	 */
+	public static void doSusto(ServerPlayer j, String evento, double distancia, String detalhe) {
+		ServerLevel diretor = j.server.overworld();
+		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(diretor).jogadorSe(j.getUUID());
+		MenteDaNoite mente = mundo(diretor).mentes.get(j.getUUID());
+		RegistroDaNoite.evento(j.serverLevel(), j, ej == null ? 0 : ej.degrauDaNoite, mente == null ? 0F : mente.intensidade(), evento, distancia,
+				detalhe);
 	}
 
 	/**

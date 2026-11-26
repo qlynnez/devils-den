@@ -23,6 +23,13 @@
       "licenca": "a referência ao evento do jogo instalado; nenhum arquivo do jogo vai no mod",
       "credito": "",
       "publica": true
+    },
+    "codigo": {
+      "nome": "feito por código no lab (lab/sons_da_criatura.py, o gerador: o ruído e o baque, a lição o-som-organico-nao-sai-do-codigo; a J3, o susto que mata no escuro, 26/11/2026)",
+      "autor": "o projeto Devils Den (gerado por código, sem gravação de terceiros)",
+      "licenca": "do projeto Devils Den: nenhum som de terceiros, gerado a cada rodada pela semente",
+      "credito": "",
+      "publica": true
     }
   },
   "fontes": {
@@ -31,7 +38,15 @@
     "c3": {"origem": "elevenlabs", "zip": "Sons Eleven Labs - Trailer 3.zip", "arquivo": "Horror_movie_creatur_#3-1792710906251.mp3", "data": "22/10/2026", "prompt": "idem a c1"},
     "c4": {"origem": "elevenlabs", "zip": "Sons Eleven Labs - Trailer 3.zip", "arquivo": "Horror_movie_creatur_#4-1792710907990.mp3", "data": "22/10/2026", "prompt": "idem a c1"},
     "g": {"origem": "elevenlabs", "zip": "Sons Eleven Labs - Trailer 3.zip", "arquivo": "Inhuman_creature_shr_#4-1792710943448.mp3", "data": "22/10/2026", "prompt": "Inhuman creature shriek layered with cracking bones, violent and close, horror, 3 seconds, no music"},
-    "p": {"origem": "elevenlabs", "zip": "Sons Eleven Labs - Trailer 3.zip", "arquivo": "Monster_slamming_int_#4-1792710973585.mp3", "data": "22/10/2026", "prompt": "Monster slamming into a heavy steel door from the other side, metal denting, scraping, 3 seconds, no music"}
+    "p": {"origem": "elevenlabs", "zip": "Sons Eleven Labs - Trailer 3.zip", "arquivo": "Monster_slamming_int_#4-1792710973585.mp3", "data": "22/10/2026", "prompt": "Monster slamming into a heavy steel door from the other side, metal denting, scraping, 3 seconds, no music"},
+    "gi1": {"origem": "codigo", "gerador": "impacto", "semente": 6201, "arquivo": "gerado por código: o impacto grave, a semente 6201", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gi2": {"origem": "codigo", "gerador": "impacto", "semente": 6202, "arquivo": "gerado por código: o impacto grave, a semente 6202", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gi3": {"origem": "codigo", "gerador": "impacto", "semente": 6203, "arquivo": "gerado por código: o impacto grave, a semente 6203", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gi4": {"origem": "codigo", "gerador": "impacto", "semente": 6204, "arquivo": "gerado por código: o impacto grave, a semente 6204", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gc1": {"origem": "codigo", "gerador": "chiado", "semente": 6211, "arquivo": "gerado por código: o chiado, a semente 6211", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gc2": {"origem": "codigo", "gerador": "chiado", "semente": 6212, "arquivo": "gerado por código: o chiado, a semente 6212", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gc3": {"origem": "codigo", "gerador": "chiado", "semente": 6213, "arquivo": "gerado por código: o chiado, a semente 6213", "data": "26/11/2026", "cortado": "26/11/2026"},
+    "gc4": {"origem": "codigo", "gerador": "chiado", "semente": 6214, "arquivo": "gerado por código: o chiado, a semente 6214", "data": "26/11/2026", "cortado": "26/11/2026"}
   },
   "cortes": {
     "e01": {"fonte": "c1", "de": 0.00, "ate": 0.62, "classe": "voz"},
@@ -110,7 +125,15 @@
     "t2": {"fonte": "p", "de": 0.55, "ate": 1.02, "classe": "surdo"},
     "l1": {"fonte": "c1", "de": 0.00, "ate": 3.70, "classe": "longa"},
     "l2": {"fonte": "c2", "de": 0.00, "ate": 3.25, "classe": "longa"},
-    "l3": {"fonte": "c4", "de": 0.50, "ate": 3.45, "classe": "longa"}
+    "l3": {"fonte": "c4", "de": 0.50, "ate": 3.45, "classe": "longa"},
+    "si1": {"fonte": "gi1", "de": 0.00, "ate": 1.40, "classe": "impacto"},
+    "si2": {"fonte": "gi2", "de": 0.00, "ate": 1.40, "classe": "impacto"},
+    "si3": {"fonte": "gi3", "de": 0.00, "ate": 1.40, "classe": "impacto"},
+    "si4": {"fonte": "gi4", "de": 0.00, "ate": 1.40, "classe": "impacto"},
+    "sc1": {"fonte": "gc1", "de": 0.00, "ate": 1.10, "classe": "chiado"},
+    "sc2": {"fonte": "gc2", "de": 0.00, "ate": 1.10, "classe": "chiado"},
+    "sc3": {"fonte": "gc3", "de": 0.00, "ate": 1.10, "classe": "chiado"},
+    "sc4": {"fonte": "gc4", "de": 0.00, "ate": 1.10, "classe": "chiado"}
   },
   "eventos": {
     "voz.estalos": {"camadas": ["perto", "medio", "longe"], "entradas": [{"corte": "e01"}, {"corte": "e02"}, {"corte": "e03"}, {"corte": "e04"}, {"corte": "e05"}, {"corte": "e06"}, {"corte": "e07"}, {"corte": "e08"}]},
@@ -137,6 +160,8 @@
     "diretor.chamado": {"camadas": ["longe"], "atenuacao": 16, "entradas": [{"corte": "l1"}, {"corte": "l2"}, {"corte": "l3"}]},
     "diretor.longe": {"camadas": ["longe"], "atenuacao": 16, "entradas": [{"corte": "g01"}, {"corte": "g02"}, {"corte": "g04"}, {"corte": "a01"}, {"corte": "a03"}, {"corte": "a05"}]},
     "diretor.aviso": {"camadas": ["longe"], "atenuacao": 16, "entradas": [{"corte": "x02"}, {"corte": "x03"}, {"corte": "a07"}]},
-    "diretor.pressagio": {"camadas": ["longe"], "atenuacao": 16, "entradas": [{"corte": "l1", "tom": 0.7}, {"corte": "l2", "tom": 0.72}, {"corte": "l3", "tom": 0.68}]}
+    "diretor.pressagio": {"camadas": ["longe"], "atenuacao": 16, "entradas": [{"corte": "l1", "tom": 0.7}, {"corte": "l2", "tom": 0.72}, {"corte": "l3", "tom": 0.68}]},
+    "susto.impacto": {"camadas": ["perto"], "entradas": [{"corte": "si1"}, {"corte": "si2"}, {"corte": "si3"}, {"corte": "si4"}]},
+    "susto.chiado": {"camadas": ["perto"], "entradas": [{"corte": "sc1"}, {"corte": "sc2"}, {"corte": "sc3"}, {"corte": "sc4"}]}
   }
 }

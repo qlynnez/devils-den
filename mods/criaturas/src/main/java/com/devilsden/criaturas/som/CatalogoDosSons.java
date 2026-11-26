@@ -82,7 +82,15 @@ public final class CatalogoDosSons {
 		DIRETOR_CHAMADO("diretor.chamado", SO_LONGE, true),
 		DIRETOR_LONGE("diretor.longe", SO_LONGE, true),
 		DIRETOR_AVISO("diretor.aviso", SO_LONGE, true),
-		DIRETOR_PRESSAGIO("diretor.pressagio", SO_LONGE, true);
+		DIRETOR_PRESSAGIO("diretor.pressagio", SO_LONGE, true),
+		/**
+		 * (a J3, 26/11/2026) O susto que mata no escuro: o impacto grave, por baixo da voz dela, só no ouvido da vítima (o
+		 * {@code client/SustoNaTela}, sem posição). Feito por código no lab (o ruído e o baque: a lição o-som-organico-nao-sai-do-codigo),
+		 * com as variantes que a cena escolhe pela semente.
+		 */
+		SUSTO_IMPACTO("susto.impacto", SO_PERTO, false),
+		/** (a J3) O chiado do susto (o ruído que sobe), junto do impacto; feito por código no lab, com as variantes da cena. */
+		SUSTO_CHIADO("susto.chiado", SO_PERTO, false);
 
 		private final String nome;
 		private final Set<Camada> camadas;

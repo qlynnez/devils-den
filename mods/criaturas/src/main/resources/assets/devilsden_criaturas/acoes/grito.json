@@ -11,7 +11,8 @@
  "qps": 24,
  "interpolacao": "catmullrom",
  "gatilhos": [
-  "evento:101"
+  "evento:101",
+  "evento:108"
  ],
  "mistura": {
   "entra": 0.1,

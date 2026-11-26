@@ -329,7 +329,7 @@ def acoes(tr=None):
              espelhavel=True, ik_alvos=True, tremor=(11 / QPS, 47 / QPS)),
         Acao("levantar", prep(acao_levantar(tr), plantar=False), rast, ["fase:LEVANTANDO", "evento:103"], entra=0.1, sai=0.15, espelhavel=True, ik_alvos=True,
              tremor=(0.0, 11 / QPS)),
-        Acao("grito", prep(acao_grito(tr), plantar=False), rast, ["evento:101"], entra=0.1, sai=0.2, espelhavel=True, ik_alvos=True),
+        Acao("grito", prep(acao_grito(tr), plantar=False), rast, ["evento:101", "evento:108"], entra=0.1, sai=0.2, espelhavel=True, ik_alvos=True),
         Acao("sem_efeito", prep(acao_sem_efeito(tr), plantar=False), rast, ["evento:105"], entra=0.04, sai=0.12, cabeca="jogador", apoios=True,
              espelhavel=True, sem_ik=True),
         Acao("roer", prep(acao_roer(tr), plantar=False), rast, ["evento:106"], entra=0.1, sai=0.15, espelhavel=True, ik_alvos=True),

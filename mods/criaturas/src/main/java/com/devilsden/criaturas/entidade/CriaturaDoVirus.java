@@ -131,7 +131,7 @@ public class CriaturaDoVirus extends Monster implements AtravessaPassagemAberta 
 	private byte ultimoEvento;
 	private int tiqueDoUltimoEvento = -1;
 	/** (a V4) No servidor: o tique do jogo da última saída de cada evento nosso, pelo código − 100 (−1: nunca). */
-	private final long[] emitidoEm = {-1L, -1L, -1L, -1L, -1L, -1L, -1L, -1L};
+	private final long[] emitidoEm = {-1L, -1L, -1L, -1L, -1L, -1L, -1L, -1L, -1L};
 	/** (a V4) A caça (a percepção, a memória, os degraus, a imunidade): criada na 1ª vez que se pede. */
 	@Nullable
 	private Caca caca;

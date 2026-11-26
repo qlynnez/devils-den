@@ -1118,5 +1118,47 @@
         "pitch": 0.68
       }
     ]
+  },
+  "criatura.susto.impacto.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.susto.impacto",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/si1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/si2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/si3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/si4",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "criatura.susto.chiado.perto": {
+    "subtitle": "subtitles.devilsden_criaturas.susto.chiado",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:criatura/perto/sc1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/sc2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/sc3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "devilsden_criaturas:criatura/perto/sc4",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

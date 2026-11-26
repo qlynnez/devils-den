@@ -1,0 +1,161 @@
+package com.devilsden.criaturas;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+
+import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.goals.caca.CenaDoSusto;
+import com.devilsden.criaturas.goals.caca.CenaDoSusto.Lado;
+import com.devilsden.criaturas.noite.ContextoDaNoite;
+import com.devilsden.criaturas.noite.MenteDaNoite;
+import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
+import com.devilsden.criaturas.noite.ParametrosDaNoite;
+import com.devilsden.criaturas.noite.ParametrosDoSusto;
+import com.devilsden.criaturas.noite.PlanoDaNoite;
+import com.devilsden.criaturas.percepcao.Percepcao;
+import com.devilsden.nucleo.Medo;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * O SUSTO QUE MATA NO ESCURO, sem o jogo (a J3, 26/11/2026; o pedido da J3, a seção 5 "As provas"): o escuro (a luz 0, 3, 4, 7 e 8; as mãos,
+ * a tocha de redstone), a permissão do diretor (o ensino, as encenadas, a criatura sem diretor), a cena pela semente (os lados, as faixas, o
+ * DO ALTO só na que escala, a mesma semente, a mesma cena) e o silêncio na conta da mente. O resto (a meta no mundo, a morte, a graça, a rede)
+ * é dos GameTests ({@code GameTestsSusto}, no dev); a cena na tela, da rodada no cliente.
+ */
+class SustoTest {
+	static final int SEMENTES = 10_000;
+
+	@Test
+	void oEscuro() {
+		// a luz de BLOCO nos olhos: até 3 é o escuro; o céu da noite não entra
+		assertTrue(Percepcao.semLuz(0, 0), "a luz 0");
+		assertTrue(Percepcao.semLuz(3, 0), "a luz 3 (a tocha a 11 blocos)");
+		assertFalse(Percepcao.semLuz(4, 0), "a luz 4 (a tocha a 10 blocos) protege");
+		assertFalse(Percepcao.semLuz(7, 0), "a luz 7");
+		assertFalse(Percepcao.semLuz(8, 0), "a luz 8");
+		assertFalse(Percepcao.semLuz(15, 0), "a luz 15");
+		// as mãos: o que acende no facho (≥ 8); a tocha de redstone (7) não conta
+		assertFalse(Percepcao.semLuz(0, 14), "a tocha na mão");
+		assertFalse(Percepcao.semLuz(0, 15), "a lanterna na mão");
+		assertFalse(Percepcao.semLuz(0, 10), "a tocha das almas na mão");
+		assertFalse(Percepcao.semLuz(0, 8), "a borda do facho (8)");
+		assertTrue(Percepcao.semLuz(0, 7), "a tocha de redstone (7) não é luz");
+		assertTrue(Percepcao.semLuz(3, 7), "a luz 3 e a tocha de redstone");
+		// a mesma régua do facho e do escuro da visão
+		assertEquals(Percepcao.LUZ_NA_MAO_MIN, 8);
+		assertEquals(Percepcao.ESCURO_ATE, 3);
+		for (int luz = 0; luz <= 15; luz++) {
+			for (int mao = 0; mao <= 15; mao++) {
+				assertEquals(luz <= 3 && mao < 8, Percepcao.semLuz(luz, mao), luz + "/" + mao);
+			}
+		}
+	}
+
+	@Test
+	void aPermissao() {
+		// a criatura sem diretor (o /summon, os GameTests da V4): a N3, assusta
+		assertTrue(ContextoDaNoite.podeAssustar((ContextoDaNoite.Contexto) null), "sem diretor");
+		// o ensino assusta desde a 1ª noite (a decisão do dono); as encenadas nunca
+		Map<Papel, Boolean> esperado = new EnumMap<>(Papel.class);
+		esperado.put(Papel.ENSINO, true);
+		esperado.put(Papel.CACADORA, true);
+		esperado.put(Papel.ESPREITADORA, true);
+		esperado.put(Papel.VULTO, false);
+		esperado.put(Papel.REVELACAO, false);
+		for (Papel p : Papel.values()) {
+			for (int noite = 1; noite <= 9; noite++) {
+				ContextoDaNoite.Contexto x = new ContextoDaNoite.Contexto(null, MenteDaNoite.Vaga.PRINCIPAL, p, noite, false, ParametrosDaNoite.NORMAL);
+				assertEquals(esperado.get(p), x.susto, p + " na N" + noite);
+				assertEquals(esperado.get(p), ContextoDaNoite.podeAssustar(x), p + " na N" + noite);
+			}
+		}
+		// a N1 do ensino: o susto vale, e a trava da vida dos golpes segue (o golpe do ensino nunca tira o último ponto)
+		ContextoDaNoite.Contexto ensino = new ContextoDaNoite.Contexto(null, MenteDaNoite.Vaga.PRINCIPAL, Papel.ENSINO, 1, false,
+				ParametrosDaNoite.NORMAL);
+		ensino.golpeMaximo = 3.0F;
+		ensino.golpesMaximos = 3;
+		assertTrue(ContextoDaNoite.podeAssustar(ensino));
+		assertEquals(0.5F, ContextoDaNoite.golpe(ensino, 3.0F, 1.5F, 1.0F), 1e-6F, "a trava da vida do golpe do ensino na N1");
+	}
+
+	@Test
+	void aCenaPelaSemente() {
+		Random r = new Random(20261126L);
+		for (boolean escala : new boolean[] {false, true}) {
+			Map<Lado, Integer> lados = new EnumMap<>(Lado.class);
+			Set<Integer> avisos = new HashSet<>();
+			Set<Integer> sustos = new HashSet<>();
+			int[] impactos = new int[CenaDoSusto.VARIANTES];
+			int[] chiados = new int[CenaDoSusto.VARIANTES];
+			for (int i = 0; i < SEMENTES; i++) {
+				long semente = CenaDoSusto.semente(r.nextLong(), r.nextInt(1_000_000), r.nextLong(), r.nextLong());
+				CenaDoSusto x = CenaDoSusto.de(semente, escala);
+				assertEquals(x, CenaDoSusto.de(semente, escala), "a mesma semente, a mesma cena");
+				lados.merge(x.lado(), 1, Integer::sum);
+				assertTrue(x.aviso() >= ParametrosDoSusto.AVISO_MIN && x.aviso() <= ParametrosDoSusto.AVISO_MAX, "o aviso " + x.aviso());
+				assertTrue(x.susto() >= ParametrosDoSusto.SUSTO_MIN && x.susto() <= ParametrosDoSusto.SUSTO_MAX, "o susto " + x.susto());
+				assertTrue(x.puxao() >= ParametrosDoSusto.PUXAO_MIN && x.puxao() <= ParametrosDoSusto.PUXAO_MAX, "o puxão " + x.puxao());
+				assertTrue(x.tremor() >= ParametrosDoSusto.TREMOR_MIN && x.tremor() <= ParametrosDoSusto.TREMOR_MAX, "o tremor " + x.tremor());
+				assertTrue(x.vinhetaDesde() >= 0.0F && x.vinhetaDesde() < 0.36F, "a vinheta " + x.vinhetaDesde());
+				assertTrue(x.tomDoImpacto() >= 0.85F && x.tomDoImpacto() <= 1.08F && x.tomDoChiado() >= 0.9F && x.tomDoChiado() <= 1.15F);
+				impactos[x.impacto()]++;
+				chiados[x.chiado()]++;
+				avisos.add(x.aviso());
+				sustos.add(x.susto());
+				// a inclinação pelo lado: de baixo, para baixo; do alto, para cima; e a câmera acaba no rosto dela
+				switch (x.lado()) {
+					case DE_BAIXO -> assertTrue(x.inclinacao() >= 35.0F && x.inclinacao() <= 55.0F, "de baixo " + x.inclinacao());
+					case DO_ALTO -> assertTrue(x.inclinacao() <= -20.0F && x.inclinacao() >= -35.0F, "do alto " + x.inclinacao());
+					default -> assertTrue(Math.abs(x.inclinacao()) <= 6.0F, x.lado() + " " + x.inclinacao());
+				}
+				assertEquals(x.lado() == Lado.DE_BAIXO ? x.susto() / 2 : 0, x.dePeDesde());
+				// o lado no mundo: a FRENTE com ela atrás dele vira as COSTAS; o resto da cena não muda
+				Lado mundo = CenaDoSusto.ladoNoMundo(x.lado(), 150.0);
+				assertEquals(x.lado() == Lado.FRENTE ? Lado.COSTAS : x.lado(), mundo);
+				CenaDoSusto y = x.comLado(mundo);
+				assertEquals(x.susto(), y.susto());
+				assertEquals(x.impacto(), y.impacto());
+				assertEquals(x.semente(), y.semente());
+				assertEquals(x.lado(), CenaDoSusto.ladoNoMundo(x.lado(), 60.0), "de frente, o lado pedido fica");
+			}
+			for (Lado l : Lado.values()) {
+				int n = lados.getOrDefault(l, 0);
+				if (l == Lado.DO_ALTO && !escala) {
+					assertEquals(0, n, "o DO ALTO na que não escala");
+				} else {
+					assertTrue(n > SEMENTES / 10, l + " quase nunca: " + n + (escala ? " (a que escala)" : ""));
+				}
+			}
+			assertEquals(ParametrosDoSusto.AVISO_MAX - ParametrosDoSusto.AVISO_MIN + 1, avisos.size(), "o aviso varia em toda a faixa");
+			assertEquals(ParametrosDoSusto.SUSTO_MAX - ParametrosDoSusto.SUSTO_MIN + 1, sustos.size(), "o susto varia em toda a faixa");
+			for (int k = 0; k < CenaDoSusto.VARIANTES; k++) {
+				assertTrue(impactos[k] > SEMENTES / 6 && chiados[k] > SEMENTES / 6, "a variante " + k + " do som quase nunca");
+			}
+			System.out.printf(Locale.ROOT, "[J3] a cena em %d sementes%s: os lados %s%n", SEMENTES, escala ? " (a que escala)" : "", lados);
+		}
+		// a semente mistura a criatura, o tique e a vítima: trocar qualquer um troca a cena
+		long a = CenaDoSusto.semente(1L, 100L, 2L, 3L);
+		assertFalse(a == CenaDoSusto.semente(9L, 100L, 2L, 3L) || a == CenaDoSusto.semente(1L, 101L, 2L, 3L)
+				|| a == CenaDoSusto.semente(1L, 100L, 7L, 3L), "a semente da cena não mistura tudo");
+	}
+
+	@Test
+	void oSilencioNaContaDaMente() {
+		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(62L), 2, ParametrosDaNoite.NORMAL, false);
+		MenteDaNoite m = new MenteDaNoite(plano, false);
+		int r = 15_000;
+		m.medoDoSusto(r, ParametrosDoSusto.MEDO_DO_SILENCIO, 80);
+		assertEquals(1.0F, m.medoNoCliente(r), 1e-6F, "o silêncio na conta do cliente");
+		assertEquals(1.0F, m.medoNoCliente(r + 80), 1e-6F, "segurado até o fim da cena");
+		assertEquals(0.5F, m.medoNoCliente(r + 80 + Medo.MEIA_VIDA_TIQUES), 1e-4F, "e cai pela meia-vida do cliente, como os outros");
+	}
+}
