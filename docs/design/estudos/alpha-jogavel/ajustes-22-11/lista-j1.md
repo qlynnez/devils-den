@@ -58,3 +58,27 @@ no mundo já inicializado).
 - `docs/arquitetura/08-cidades-e-estradas.md` (de costura): uma linha que aponta para o nascer (quem lê a planta);
 - `docs/design/estudos/alpha-jogavel/guia-para-jogar.md` (de costura): onde se nasce em cada dificuldade e o `spawn-protection=0` no
   servidor.
+
+## 4. O que saiu (26/11/2026)
+
+**Os testes** (a vaga leve, 20:33 a 20:36: `:ruinas:test --tests OndeONascerTest`, `:dev:test --tests RoteiroTest` e o
+`:dev:compileClientJava`): o `OndeONascerTest` 7 de 7 verdes (45 s; os 200 sais, 39 s) e o `RoteiroTest` 23 de 23 (com o
+`oMundoComADificuldade` e os 12 roteiros `j1-*` lidos pelo `Roteiro`).
+
+| a semente | o Normal, o Fácil e o Pacífico (a metrópole) | o Difícil (a vila) | o Hardcore (o ermo) |
+|---|---|---|---|
+| 20261003 (as rodadas) | (-2720, -4573), a 5.321 da origem; o 2º alvo (4295, -5063) | (-615, -887), a 1.079; o 2º (1159, -1694) | (1113, 5526), a 5.637 |
+| −977011983113982915 (o dono) | (-2866, -5124), a 5.871; o 2º (4653, -4343) | (359, 314), a 477; o 2º (560, -530) | (283, -7480), a 7.485 |
+
+- Os centros das duas sementes batem com os do escopo (a conta da semente portada para Python, conferida contra o jogo na 20261003).
+- **Os 200 sais:** os anéis acham sempre e batem com a busca bruta (7 × 7 células da metrópole, 9 × 9 da vila). A metrópole mais perto
+  da origem: mediana 3.858, p90 5.779, máximo 10.878 (o escopo, em 300 mundos: 4,0 km, 6,2 km e o p99 10,3 km). A vila: mediana 1.132,
+  p90 1.715, máximo 3.387. O Hardcore acha sempre: mediana de 3 pontos do anel, p90 7, máximo 16 (o teto é 400). As recusas pela conta
+  nos 200: a vila 356, a metrópole 65, a ruína 36, o vulcão 23, a rodovia 11, os sítios (as plantas) 10, o trilho 4, a queda de avião
+  1. As distâncias do ponto escolhido foram medidas de novo pelo teste, sem o `LongeDeTudo`.
+- **Os candidatos:** nas duas metrópoles e nas duas vilas, os 6 candidatos têm coluna da conta na espiral (167 a 342 colunas; na vila,
+  perto de metade na praça), todas na calçada de uma rua de povoado (ou na praça), fora do centro e do monumento, com os pés no topo inteiro da
+  calçada, a ±1 do chão da rua.
+- **O mundo de mentira:** o telhado (a altura e o oco), o buraco, a lava e o magma em volta, a lava no topo, a laje, o fio acima e o
+  morro do lado no ermo são recusados; a coluna boa serve; a espiral cobre 17 × 17 sem repetir, e a busca pula o que a conta não
+  aceita e para no máximo.
