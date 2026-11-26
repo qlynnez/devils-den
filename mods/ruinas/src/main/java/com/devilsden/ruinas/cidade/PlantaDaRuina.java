@@ -21,7 +21,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * Uma RUÍNA solta no meio do nada (M3b): 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5) e 1 ou 2
  * explosões que espalham entulho em volta, "pedaços destruídos que o jogador nem reconhece" (pedido
  * do dono). Cada prédio fica na altura do chão do seu centro. Nenhum encosta numa rodovia, nem (desde o M4A1a) no corredor
- * de um trilho (CorredorDoTrilho).
+ * de um trilho (CorredorDoTrilho). No jogo, desde a J2 (26/11/2026), o disco da ruína é 30% maior na área (16 a 39) e os prédios e as
+ * explosões vêm pela área (Povoado.pelaArea: os de 1 a 3 e os 1 ou 2 de antes vezes ~1,3, a densidade de antes).
  *
  * Desde a B2 dos ajustes da Alpha (22/11/2026, "duas casas sozinhas geradas na beira de uma montanha", o print do dono), o lugar de cada
  * prédio também olha o DECLIVE: o corte e o aterro de cada coluna do lote ficam até DECLIVE, conferidos nos cantos das células do gerador
@@ -119,7 +120,8 @@ public final class PlantaDaRuina implements Planta {
 		}
 		// a B2: o chão cru dos cantos das células do gerador, medido uma vez por ruína (as tentativas e os prédios repetem os cantos)
 		Map<Long, Integer> cantos = new HashMap<>();
-		int quantos = 1 + (int) (povoados.dado(sr, 1, 401) * 3);
+		// de 1 a 3 prédios, pela área (a J2: no disco maior da ruína, a densidade de antes; no mundo de antes, o mesmo número)
+		int quantos = ruina.pelaArea(1 + (int) (povoados.dado(sr, 1, 401) * 3), Povoados.Densidade.PREDIOS_DA_RUINA);
 		for (int k = 0; k < quantos; k++) {
 			int tentativas = TENTATIVAS;
 			for (int tentativa = 0; tentativa < tentativas; tentativa++) {
@@ -158,7 +160,7 @@ public final class PlantaDaRuina implements Planta {
 			}
 		}
 		int base = greide.chaoEm(ruina.x(), ruina.z());
-		int explosoes = 1 + (int) (povoados.dado(sr, 2, 401) * 2);
+		int explosoes = ruina.pelaArea(1 + (int) (povoados.dado(sr, 2, 401) * 2), Povoados.Densidade.EXPLOSOES_DA_RUINA);
 		for (int e = 0; e < explosoes; e++) {
 			double angulo = povoados.dado(sr, 3, 401 + e) * 2 * Math.PI;
 			double distancia = povoados.dado(sr, 4, 401 + e) * ruina.raio() * 0.6;

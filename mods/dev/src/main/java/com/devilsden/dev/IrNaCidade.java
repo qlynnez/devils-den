@@ -163,7 +163,8 @@ final class IrNaCidade {
 	static List<Povoado> metropolesNoRaio(Rodovias r, int px, int pz, int raio, int raioMinimo) {
 		List<Povoado> l = new ArrayList<>();
 		for (Povoado c : r.povoados().nosPerto(px, pz, raio / Povoados.CELULA_VILA + 1)) {
-			if (c.tipo() == Povoados.Tipo.METROPOLE && c.raio() >= raioMinimo && c.distancia(px, pz) <= raio + c.raio()) {
+			// o mínimo pelo raio SORTEADO (o do metrô: a J2, 26/11/2026); a distância, pelo disco
+			if (c.tipo() == Povoados.Tipo.METROPOLE && c.raioSorteado() >= raioMinimo && c.distancia(px, pz) <= raio + c.raio()) {
 				l.add(c);
 			}
 		}

@@ -165,11 +165,14 @@ public final class Bloqueios {
 	}
 
 	// =================================================================================================== as entradas
-	/** Os bloqueios da metrópole: 1 + raio / 150 nas ruas e avenidas. */
+	/**
+	 * Os bloqueios da metrópole: 1 + raio / 150 nas ruas e avenidas; desde a J2 (26/11/2026), o raio SORTEADO vezes a escala da área do disco
+	 * maior (Povoado.pelaArea: a densidade de antes). O da vila fica nos 25% (um por vila, como a feira e o banco).
+	 */
 	public static Bloqueios daMetropole(PlantaDaMetropole planta, Sinalizacao sinal, Povoados povoados, Greide greide, Desgaste desgaste) {
 		Povoado m = planta.metropole();
 		Plano plano = new Plano(m, planta.ruas(), sinal, desgaste, planta.queda());
-		int quantos = 1 + m.raio() / 150;
+		int quantos = m.pelaArea(1 + m.raioSorteado() / 150, Povoados.Densidade.BLOQUEIOS_DA_METROPOLE);
 		for (int k = 0; k < quantos; k++) {
 			plano.sortear(k, plano.r.nextDouble() < 0.6 ? Via.AVENIDA : Via.RUA);
 		}

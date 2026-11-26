@@ -23,7 +23,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * colocar metrópoles, cidades grandes", e o roteiro do M3 pôs nelas os "prédios altos e quebrados").
  * Conta pura, feita uma vez por metrópole e guardada (Rodovias). É a planta da vila em escala maior:
  *
- * - **As ruas em grade** dentro do círculo (raio de 380 a 520), com quarteirões de 46 a 57 blocos. A
+ * - **As ruas em grade** dentro do círculo (raio de 380 a 520; no jogo, desde a J2 de 26/11/2026, o disco de 433 a 593: a grade
+ *   enche o disco maior, e as contas que sobem com o tamanho saem do raio SORTEADO vezes a escala da área, Povoado.pelaArea),
+ *   com quarteirões de 46 a 57 blocos. A
  *   cruz do centro e cada terceira linha são AVENIDAS (15 blocos de uma calçada à outra, com o
  *   canteiro central); as outras, ruas como as da vila. A altura das esquinas é combinada como na
  *   vila, com a subida máxima mais suave (INCLINACAO), e o centro fica na altura da metrópole.
@@ -308,8 +310,8 @@ public final class PlantaDaMetropole implements Planta {
 			planta.lotes(povoados, planta.ruas.get(k), q, altura, rodovias, perto, estadoDaCidade, pesos);
 		}
 
-		// 5. as explosões: mais e mais altas que as da vila
-		int quantas = 8 + raio / 25;
+		// 5. as explosões: mais e mais altas que as da vila; pela área (a J2: o raio sorteado vezes a escala da área do disco maior)
+		int quantas = metro.pelaArea(8 + metro.raioSorteado() / 25, Povoados.Densidade.EXPLOSOES_DA_METROPOLE);
 		for (int e = 0; e < quantas; e++) {
 			double angulo = povoados.dado(sm, 5, e) * 2 * Math.PI;
 			double distancia = Math.sqrt(povoados.dado(sm, 6, e)) * raio * 0.9;
@@ -696,7 +698,8 @@ public final class PlantaDaMetropole implements Planta {
 			}
 		}
 		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
-		int quantos = Math.min(livres.size(), 6 + this.metropole.raio() / 60);
+		// pela área (a J2): o raio sorteado vezes a escala da área do disco maior, a densidade de antes
+		int quantos = Math.min(livres.size(), this.metropole.pelaArea(6 + this.metropole.raioSorteado() / 60, Povoados.Densidade.QUARTEIROES_INTEIROS));
 		Tipo[] ordem = {Tipo.TORRE, Tipo.TORRE, Tipo.TORRE, Tipo.SHOPPING, Tipo.HOSPITAL, Tipo.PARQUE, Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA,
 				Tipo.ESTACIONAMENTO, Tipo.DELEGACIA, Tipo.BOMBEIROS, Tipo.GALPAO, Tipo.GALPAO, Tipo.ESCOLA, Tipo.PARQUE, Tipo.SHOPPING,
 				Tipo.ESTACIONAMENTO, Tipo.MERCADO};

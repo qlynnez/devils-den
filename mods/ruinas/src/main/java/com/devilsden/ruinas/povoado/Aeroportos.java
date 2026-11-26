@@ -19,7 +19,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *
  * - QUEM TEM: a metrópole de raio RAIO_MINIMO (492) ou mais, só pela ficha dela (local e determinística). O raio é
  *   sorteado de 380 a 520, então ~20,4% têm aeroporto, as maiores. Duas classes pelo raio: REGIONAL (492 a 505) e
- *   INTERNACIONAL (506 a 520).
+ *   INTERNACIONAL (506 a 520). Desde a J2 (26/11/2026), o raio SORTEADO (o de antes da escala dos 30% na área); a cerca fica
+ *   a raio + folga do DISCO, o maior.
  * - ONDE (o SÍTIO): fora da cidade, a cerca a uma FOLGA de 160 a 560 da borda (a preferida sorteada, depois as vizinhas
  *   dela), num dos 16 rumos (a partir de um giro sorteado), com a pista de lado para a cidade (leste-oeste se a cidade
  *   fica ao norte ou ao sul). Vale o primeiro candidato que passa nos testes: longe dos vulcões, das outras metrópoles e
@@ -335,14 +336,17 @@ public final class Aeroportos {
 		return this.povoados;
 	}
 
-	/** A metrópole tem aeroporto? (só as maiores: o raio, nada mais) */
+	/**
+	 * A metrópole tem aeroporto? (só as maiores: o raio SORTEADO, nada mais). Pelo sorteado, e não pelo disco (a J2, 26/11/2026: os
+	 * povoados 30% maiores na área): no disco de 433 a 593, quase toda metrópole passaria dos 492; assim a fração fica a aprovada, ~20%.
+	 */
 	public static boolean tem(Povoado m) {
-		return m.tipo() == Tipo.METROPOLE && m.raio() >= RAIO_MINIMO;
+		return m.tipo() == Tipo.METROPOLE && m.raioSorteado() >= RAIO_MINIMO;
 	}
 
-	/** A classe pelo raio. */
+	/** A classe pelo raio SORTEADO (a J2: a metade internacional de antes). */
 	public static Classe classe(Povoado m) {
-		return m.raio() >= RAIO_INTERNACIONAL ? Classe.INTERNACIONAL : Classe.REGIONAL;
+		return m.raioSorteado() >= RAIO_INTERNACIONAL ? Classe.INTERNACIONAL : Classe.REGIONAL;
 	}
 
 	/** A semente do aeroporto da metrópole (com o sal próprio: nunca a semente crua do povoado). */

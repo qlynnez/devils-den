@@ -43,6 +43,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * O MEDIDOR DE REPETIÇÃO (a atualização de variação, frente 2P, 17/10/2026; o plano da variação, §6.3 e §11; o estudo, ER §5): nos mundos de
  * teste 11 e 22 (o Rodovias inteiro, 98 × 98 km, no relevo calibrado pelo jogo, o RelevoDeMentira das Ruínas, os estilos 25/25/25/25), as
  * caminhadas de 10 km pelas rodovias (as vistas de 160, 64 e 512), os círculos de 5 km do censo, as assinaturas, e as checagens do plano §11.
+ * Desde a J2 (26/11/2026), os dois mundos são os do JOGO (o mundoDoJogo: os povoados 30% maiores na área, nos mesmos centros); o
+ * mundo(sal) de antes fica para as buscas das outras classes.
  * <p>
  * Duas amostras. A PEQUENA (o build: 10 caminhadas por mundo, sem o censo) confere os limites duros de toda caminhada, os postos por 10 km e
  * o arranjo do posto com a folga da amostra (até 1,2 repetição por caminhada). A CHEIA (gradlew.bat :dev:test --tests
@@ -76,9 +78,24 @@ class VariedadeTest {
 		};
 	}
 
-	/** O mundo de teste do sal (o da sonda e o do MundoDaBase). */
+	/**
+	 * O mundo de teste do sal (o da sonda e o do MundoDaBase), no MAPA DE ANTES (os povoados sem a escala da J2): o das buscas (os
+	 * *NasBuscasTest, o ConsertoDaOnda1Test) e o do EpiDasGaragensDoMedidorTest, que conferem as buscas e os consertos no mundo que eles
+	 * mediram. O medidor desta classe mede o mundo do jogo (o mundoDoJogo).
+	 */
 	static Rodovias mundo(long sal) {
 		Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+		return new Rodovias(p, RelevoDeMentira::chao, vulcoes(sal), (x, z) -> PESOS, false);
+	}
+
+	/**
+	 * O MUNDO DO JOGO do sal (a J2, 26/11/2026): o mesmo do mundo(sal), com os povoados 30% maiores na área (o Povoados.doJogo, o mapa
+	 * que o jogo usa pelo SalDosPovoados): os mesmos centros, só os discos maiores. Todas as medidas desta classe são nele (o medidor mede o
+	 * mundo do jogo); nenhuma outra classe do dev usa os sais 11 e 22 no mapa escalado, e o Carros esquece os mapas estáticos dele depois de
+	 * cada classe (o EsquecerDepoisDaClasse): as cidades dos dois mapas têm as mesmas sementes e não se misturam.
+	 */
+	static Rodovias mundoDoJogo(long sal) {
+		Povoados p = Povoados.doJogo(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
 		return new Rodovias(p, RelevoDeMentira::chao, vulcoes(sal), (x, z) -> PESOS, false);
 	}
 
@@ -110,7 +127,7 @@ class VariedadeTest {
 		CensoDaParte3 censoDaParte3 = new CensoDaParte3();
 		StringBuilder custo = new StringBuilder();
 		for (long sal : SAIS) {
-			Rodovias r = mundo(sal);
+			Rodovias r = mundoDoJogo(sal);
 			IndustriasDoMundo ind = IndustriasDoMundo.de(r, vulcoes(sal));
 			long t1 = System.nanoTime();
 			for (Caminho c : caminhadas(r, sal, CAMINHADAS)) {
@@ -185,7 +202,7 @@ class VariedadeTest {
 		Medicao.Resumo hoje = new Medicao.Resumo();
 		List<Caminho> cs = new ArrayList<>();
 		for (long sal : CHEIA ? SAIS : new long[] {SAIS[0]}) {
-			Rodovias r = mundo(sal);
+			Rodovias r = mundoDoJogo(sal);
 			List<Caminho> doMundo = caminhadas(r, sal, CHEIA ? 30 : 6);
 			cs.addAll(doMundo);
 			Estabelecimentos.naRegraDeAntes(() -> {

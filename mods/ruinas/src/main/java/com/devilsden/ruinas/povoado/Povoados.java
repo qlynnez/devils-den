@@ -20,6 +20,10 @@ import java.util.function.BiPredicate;
  * - RUÍNA: quadrados de 640 blocos, 45% com uma (raio 14 a 34), menos dentro de vila ou metrópole.
  * Nada nasce onde o 'proibido' disser (as regiões dos vulcões).
  *
+ * NO JOGO, OS DISCOS 30% MAIORES NA ÁREA (a J2, 26/11/2026; o dono, 22/11/2026): o doJogo sorteia os mesmos centros e os mesmos raios e
+ * só no fim faz o disco = raio × √1,3 (a vila de 103 a 171, a metrópole de 433 a 593, a ruína de 16 a 39). O raio sorteado fica no
+ * Povoado (raioSorteado), para as proporções; o construtor de 2 argumentos é o mundo de antes (os testes, as digitais).
+ *
  * As RODOVIAS ligam cada vila e cada metrópole às duas mais perto (até 4.000 blocos), nos dois
  * sentidos. Cada trecho é uma curva suave (um arco e um "S", de lado e tamanho sorteados).
  *
@@ -30,11 +34,54 @@ public final class Povoados {
 	/** CRUZAMENTO é a esquina (ou o fim) de uma rua dentro da vila: não é povoado, mas tem altura própria. */
 	public enum Tipo { RUINA, VILA, METROPOLE, CRUZAMENTO }
 
-	public record Povoado(Tipo tipo, int x, int z, int raio, long semente) {
+	/**
+	 * Um povoado (ou uma esquina). O 'raio' é o do DISCO, o que o mundo ocupa; o 'raioSorteado' é o de antes da escala (a J2, 26/11/2026:
+	 * os povoados 30% maiores na área, o pedido do dono de 22/11/2026). Quem lê o raio cai numa de três classes (a lista da J2): a
+	 * GEOMETRIA (o disco, a borda, a folga até ela) lê o 'raio'; a PROPORÇÃO (quem tem metrô, aeroporto, shopping, hospital, banco) lê o
+	 * 'raioSorteado', e a fração das cidades com cada coisa fica a de antes; a DENSIDADE (as contas que sobem com o tamanho) usa o
+	 * pelaArea. No mundo de antes (o construtor de 5, a escala 1), os dois raios são o mesmo e toda conta dá o número de antes.
+	 */
+	public record Povoado(Tipo tipo, int x, int z, int raio, long semente, int raioSorteado) {
+		/** O povoado sem a escala (o mundo de antes, as esquinas, os sítios, os testes): o raio sorteado é o próprio raio. */
+		public Povoado(Tipo tipo, int x, int z, int raio, long semente) {
+			this(tipo, x, z, raio, semente, raio);
+		}
+
 		public double distancia(double px, double pz) {
 			double dx = px - this.x;
 			double dz = pz - this.z;
 			return Math.sqrt(dx * dx + dz * dz);
+		}
+
+		/** A escala da área deste povoado: o raio² ÷ o raio sorteado² (1 no mundo de antes; ~1,3 no do jogo, de 1,29 a 1,31 pelo arredondamento). */
+		public double escalaDaArea() {
+			if (this.raio == this.raioSorteado || this.raioSorteado <= 0) {
+				return 1;
+			}
+			return (double) this.raio * this.raio / ((double) this.raioSorteado * this.raioSorteado);
+		}
+
+		/**
+		 * 'n' coisas de antes, PELA ÁREA (a mesma densidade de antes no disco maior): n vezes a escala da área; a parte quebrada vira a chance
+		 * de mais um, num dado só deste povoado e desta conta (o sal SAL_DA_AREA, sem andar nenhum sorteio de antes). A média fica n vezes
+		 * a escala; na escala 1, n, sem dado nenhum. ⚑ Proposta da J2: o arredondamento pelo dado, e não o Math.round (que deixaria a ruína de
+		 * 1 prédio sempre com 1 e daria +33% à vila de 3 estabelecimentos).
+		 */
+		public int pelaArea(int n, Densidade conta) {
+			double alvo = n * this.escalaDaArea();
+			int inteiro = (int) Math.floor(alvo);
+			double quebrado = alvo - inteiro;
+			if (quebrado <= 0) {
+				return inteiro;
+			}
+			return inteiro + (uniforme(mistura(this.semente ^ SAL_DA_AREA ^ mistura(conta.ordinal() + 1L))) < quebrado ? 1 : 0);
+		}
+
+		/** O texto de antes (a FrotaSemAQuedaTest imprime o povoado na linha da digital); o raio sorteado só aparece quando é outro. */
+		@Override
+		public String toString() {
+			return "Povoado[tipo=" + this.tipo + ", x=" + this.x + ", z=" + this.z + ", raio=" + this.raio + ", semente=" + this.semente
+					+ (this.raioSorteado != this.raio ? ", raioSorteado=" + this.raioSorteado : "") + "]";
 		}
 	}
 
@@ -107,9 +154,41 @@ public final class Povoados {
 	public static final double LIGACAO_MAXIMA = 4000;
 	/** Passo dos pontos da curva da rodovia, em blocos. */
 	public static final double PASSO = 4;
+	/**
+	 * A ESCALA DA ÁREA do mundo do jogo (a J2, 26/11/2026): o dono pediu os povoados "pelo menos 30% maiores" (22/11/2026) e escolheu os 30%
+	 * na ÁREA, às ~19:05: o raio do disco é o sorteado × √1,3 (~1,14). A vila de 103 a 171, a metrópole de 433 a 593, a ruína de 16 a 39.
+	 */
+	public static final double ESCALA_DO_JOGO = 1.3;
+	/** O sal do dado da conta pela área (Povoado.pelaArea): a faixa da J2, 0xA1FA_61NN (o SaisTest). */
+	static final long SAL_DA_AREA = 0xA1FA_6100L;
+
+	/**
+	 * As contas que crescem PELA ÁREA no disco maior (a J2, a mesma densidade de antes), cada uma com o seu canal do dado do
+	 * Povoado.pelaArea (o ordinal + 1). ⚑ A nova entra no fim: trocar a ordem muda os povoados do jogo.
+	 */
+	public enum Densidade {
+		/** os estabelecimentos grandes da vila: 1 + raio/45 (PlantaDaVila) */
+		ESTABELECIMENTOS_DA_VILA,
+		/** as explosões da vila: 2 + raio/40 */
+		EXPLOSOES_DA_VILA,
+		/** os quarteirões inteiros da metrópole: 6 + raio/60 (PlantaDaMetropole) */
+		QUARTEIROES_INTEIROS,
+		/** as explosões da metrópole: 8 + raio/25 */
+		EXPLOSOES_DA_METROPOLE,
+		/** os prédios da ruína: de 1 a 3 (PlantaDaRuina) */
+		PREDIOS_DA_RUINA,
+		/** as explosões da ruína: 1 ou 2 */
+		EXPLOSOES_DA_RUINA,
+		/** os bloqueios da metrópole: 1 + raio/150 (Bloqueios) */
+		BLOQUEIOS_DA_METROPOLE,
+		/** as estações dos compartilhados da metrópole: de 6 a 9, o raio/60 (Sinalizacao) */
+		COMPARTILHADOS
+	}
 
 	private final long sal;
 	private final BiPredicate<Integer, Integer> proibido;
+	/** O raio do disco é o sorteado vezes isto (√ da escala da área); 1 no mundo de antes. */
+	private final double escalaDoRaio;
 	private final Map<Long, Povoado> cacheDeVilas = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, Povoado> mais) {
@@ -123,10 +202,30 @@ public final class Povoados {
 		}
 	};
 
-	/** 'proibido' diz onde nada nasce (x, z): as regiões dos vulcões. */
+	/**
+	 * O MUNDO DE ANTES (a escala 1): 'proibido' diz onde nada nasce (x, z), as regiões dos vulcões. É o dos testes, das digitais e do
+	 * HashDeAntes; o jogo usa o doJogo.
+	 */
 	public Povoados(long sal, BiPredicate<Integer, Integer> proibido) {
+		this(sal, proibido, 1);
+	}
+
+	/**
+	 * O mapa com os discos na 'escalaDaArea' (a J2): os mesmos centros, as mesmas sementes, as mesmas rodovias e os mesmos raios sorteados
+	 * do mundo de antes; só o disco cresce (o raio × √escala, depois de achar o centro).
+	 */
+	public Povoados(long sal, BiPredicate<Integer, Integer> proibido, double escalaDaArea) {
+		if (!(escalaDaArea >= 1)) {
+			throw new IllegalArgumentException("a escala da área dos povoados vai de 1 para cima: " + escalaDaArea);
+		}
 		this.sal = sal;
 		this.proibido = proibido;
+		this.escalaDoRaio = Math.sqrt(escalaDaArea);
+	}
+
+	/** O MAPA DO JOGO (o SalDosPovoados; os testes do mundo escalado): a ESCALA_DO_JOGO. */
+	public static Povoados doJogo(long sal, BiPredicate<Integer, Integer> proibido) {
+		return new Povoados(sal, proibido, ESCALA_DO_JOGO);
 	}
 
 	// --------------------------------------------------------------------------------- sorteio
@@ -146,7 +245,10 @@ public final class Povoados {
 		return mistura(this.sal ^ mistura(camada * 0x7F4A7C15L + cx * 0x632BE59BD9B4E019L + cz * 0x9E3779B97F4A7C15L));
 	}
 
-	/** Um povoado sorteado no quadrado (cx, cz) de lado 'celula', longe da borda o bastante para o raio. */
+	/**
+	 * Um povoado sorteado no quadrado (cx, cz) de lado 'celula', longe da borda o bastante para o raio. O raio e o centro saem como no mundo
+	 * de antes (a margem pelo raio sorteado); o disco cresce só no fim (a J2): os centros não andam.
+	 */
 	private Povoado sortear(Tipo tipo, long camada, int cx, int cz, int celula, double chance, int raioMin, int raioMax) {
 		long h = this.hashDaCelula(camada, cx, cz);
 		if (uniforme(h) >= chance) {
@@ -160,7 +262,8 @@ public final class Povoados {
 		if (this.proibido.test(x, z)) {
 			return null;
 		}
-		return new Povoado(tipo, x, z, raio, mistura(h ^ 3L));
+		int disco = this.escalaDoRaio == 1 ? raio : (int) Math.round(raio * this.escalaDoRaio);
+		return new Povoado(tipo, x, z, disco, mistura(h ^ 3L), raio);
 	}
 
 	public Povoado metropoleDaCelula(int cx, int cz) {
@@ -209,14 +312,19 @@ public final class Povoados {
 			if (Math.floorDiv(metro.x(), CELULA_VILA) == cx && Math.floorDiv(metro.z(), CELULA_VILA) == cz) {
 				return metro;
 			}
-			if (metro.distancia(meioX, meioZ) < metro.raio() + CELULA_VILA * 0.6) {
+			// pelo raio SORTEADO da metrópole (a J2): a regra de antes, e nenhuma vila some com o disco maior (a folga mínima medida no
+			// PovoadosEscaladosTest)
+			if (metro.distancia(meioX, meioZ) < metro.raioSorteado() + CELULA_VILA * 0.6) {
 				return null;
 			}
 		}
 		return this.sortear(Tipo.VILA, 2, cx, cz, CELULA_VILA, CHANCE_VILA, 90, 150);
 	}
 
-	/** A ruína do quadrado de ruína (cx, cz), se houver, fora de vila e de metrópole. */
+	/**
+	 * A ruína do quadrado de ruína (cx, cz), se houver, fora de vila e de metrópole: a 60 da borda dos DISCOS (no mundo do jogo, os maiores;
+	 * a ruína da beira que encostaria neles some).
+	 */
 	public Povoado ruinaDaCelula(int cx, int cz) {
 		Povoado r = this.sortear(Tipo.RUINA, 1, cx, cz, CELULA_RUINA, CHANCE_RUINA, 14, 34);
 		if (r == null) {

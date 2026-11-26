@@ -33,6 +33,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *   e lotes vazios. O estilo sai dos pesos do bioma.
  * - **As explosões:** 2 + raio/40 esferas soltas pela vila, que arrancam pedaços dos prédios
  *   (Arquiteto) e espalham entulho.
+ * - **O disco maior (a J2, 26/11/2026):** a grade enche o disco (o raio); as contas que sobem com o tamanho (as explosões, os
+ *   estabelecimentos grandes) saem do raio SORTEADO vezes a escala da área (Povoado.pelaArea), e os limiares (o shopping, o
+ *   hospital) leem o raio sorteado: a densidade e as proporções de antes.
  * - **Os estabelecimentos (M3c2):** os grandes (igreja, mercado, escola, delegacia, hospital,
  *   shopping, bombeiros, galpão) ocupam um quarteirão inteiro, de frente para a rua mais perto do
  *   centro; as lojas de rua, as farmácias e as lojas de conveniência ficam nos lotes de casa, mais na
@@ -232,8 +235,8 @@ public final class PlantaDaVila implements Planta {
 		// prédios: os de antes ficam nos mesmos lugares); sem a 4R, o lote fica vazio
 		PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
 
-		// 5. as explosões
-		int quantas = 2 + raio / 40;
+		// 5. as explosões (pela área: a J2)
+		int quantas = vila.pelaArea(2 + vila.raioSorteado() / 40, Povoados.Densidade.EXPLOSOES_DA_VILA);
 		for (int e = 0; e < quantas; e++) {
 			double angulo = povoados.dado(sv, 5, e) * 2 * Math.PI;
 			double distancia = Math.sqrt(povoados.dado(sv, 6, e)) * raio * 0.9;
@@ -351,7 +354,7 @@ public final class PlantaDaVila implements Planta {
 			}
 		}
 		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
-		int quantos = Math.min(livres.size(), 1 + this.vila.raio() / 45);
+		int quantos = Math.min(livres.size(), quantosEstabelecimentos(this.vila));
 		Tipo[] ordem = {Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO};
 		double[] chance = {0.8, 0.9, 0.85, 0.6, 0.45, 0.25, 0.35, 0.4};
 		// a vocação da vila (a decoração parte 3, a frente 1R, 18/10/2026): a ordem e as chances de cada vila, com o sal próprio; na regra de
@@ -370,7 +373,7 @@ public final class PlantaDaVila implements Planta {
 		for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
 			Tipo tipo = ordem[k];
 			double sorte = comVocacao ? dadoDaVocacao(this.vila, povoados, tentativa * 16L + k, C_SORTEIO) : povoados.dado(sv, 20 + k, 501);
-			if (tipo == Tipo.SHOPPING && this.vila.raio() < 120 || tipo == Tipo.HOSPITAL && this.vila.raio() < 100 || sorte >= chance[k]) {
+			if (!cabe(tipo, this.vila) || sorte >= chance[k]) {
 				continue;
 			}
 			escolhidos.add(tipo);
@@ -478,16 +481,28 @@ public final class PlantaDaVila implements Planta {
 	public static java.util.SortedSet<String> kitPlanejado(Povoado vila, Povoados povoados, int t) {
 		Kit kit = kit(vila, povoados, t);
 		java.util.SortedSet<String> l = new java.util.TreeSet<>();
-		int quantos = 1 + vila.raio() / 45;
+		int quantos = quantosEstabelecimentos(vila);
 		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
 			Tipo tipo = kit.ordem()[k];
-			if (tipo == Tipo.SHOPPING && vila.raio() < 120 || tipo == Tipo.HOSPITAL && vila.raio() < 100
-					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
+			if (!cabe(tipo, vila) || dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
 				continue;
 			}
 			l.add(tipo.name());
 		}
 		return l;
+	}
+
+	/**
+	 * Quantos estabelecimentos grandes a vila planeja: 1 + raio/45, pelo raio SORTEADO e pela área (a J2: no disco maior, a densidade de
+	 * antes; o planejado e o feito com o mesmo número).
+	 */
+	static int quantosEstabelecimentos(Povoado vila) {
+		return vila.pelaArea(1 + vila.raioSorteado() / 45, Povoados.Densidade.ESTABELECIMENTOS_DA_VILA);
+	}
+
+	/** O estabelecimento cabe no porte da vila? O shopping a partir do raio 120 e o hospital a partir do 100, o raio SORTEADO (a J2). */
+	static boolean cabe(Tipo tipo, Povoado vila) {
+		return !(tipo == Tipo.SHOPPING && vila.raioSorteado() < 120 || tipo == Tipo.HOSPITAL && vila.raioSorteado() < 100);
 	}
 
 	/** As vilas das 8 células de vila em volta (sem ela). */
