@@ -1,7 +1,7 @@
 ---
 title: Os ajustes da Alpha — o que o dono pediu depois de jogar (22/11/2026)
-atualizado: 22/11/2026
-cobre: o que o dono pediu em 22/11/2026, depois de jogar a Alpha 0.2.0 pelo perfil da CurseForge (das 17:16 às 18:00): as respostas da Q46 à Q54, os 5 defeitos dos prints, o nascimento pela dificuldade, os assentamentos 30% maiores, o susto que mata no escuro, as tochas que apagam e o som aprovado
+atualizado: 26/11/2026
+cobre: o que o dono pediu em 22/11/2026, depois de jogar a Alpha 0.2.0 pelo perfil da CurseForge (das 17:16 às 18:00): as respostas da Q46 à Q54, os 5 defeitos dos prints, o nascimento pela dificuldade, os assentamentos 30% maiores, o susto que mata no escuro, as tochas que apagam e o som aprovado; o começo da jogabilidade e da versão 0.2.1, com os padrões adotados (26/11/2026)
 ---
 
 # Os ajustes da Alpha (22/11/2026)
@@ -87,6 +87,46 @@ o dono decidiu:
 - **"Pode alisar":** o conserto dos flutuantes alisa também os pináculos e os arcos de ~8% do mapa.
 
 As outras escolhas menores seguem o padrão proposto no escopo, até o dono mudar.
+
+## 26/11/2026: a jogabilidade e a versão 0.2.1
+
+"Comece a jogabilidade e a versão 0.2.1" (o dono, 26/11/2026 ~19:15, depois do aviso de que os 5 defeitos estavam no main).
+
+- **A versão 0.2.1** é o `mod_version` 0.2.1 sobre o main `208991b0`, com os 5 defeitos consertados. Ela sai do 33º expresso, e o jar e o
+  zip de teste vão para o perfil da CurseForge.
+- **As frentes J1 a J4** são o G1 a G4 do escopo; o "G" colide com as frentes dos gráficos da Alpha. Os pedidos estão em
+  `estudos/alpha-jogavel/ajustes-22-11/pedidos/` (o `comum-jogabilidade.md` e os `J1.md` a `J4.md`).
+
+Os padrões que o integrador adotou saem das propostas do escopo e valem até o dono mudar:
+
+- **J1, o nascer:**
+  - o Pacífico nasce como o Fácil;
+  - dentro da cidade, um ponto sorteado numa calçada do miolo, e não o centro exato;
+  - o Hardcore pela semente, de 2 a 10 km da origem e longe de tudo;
+  - o lugar é escolhido uma vez, na criação do mundo.
+- **J2, os assentamentos:**
+  - a escala num construtor novo: os mesmos centros, só os discos crescem;
+  - o metrô em ~38% e o aeroporto em ~20% ficam (os limiares pelo raio de antes);
+  - o que cresce junto mantém a densidade de hoje, e a ruína ganha prédios;
+  - a frequência e os sítios de fora ficam como estão;
+  - o mundo novo, sem chave do mundo.
+- **J3, o susto:**
+  - o escuro é a luz de bloco ≤ 3 nos olhos, sem nada aceso nas mãos;
+  - o perto é o alcance do aviso e do bote da caçada;
+  - vale sempre que as condições batem;
+  - a cena é no mundo, sem imagem 2D;
+  - a mensagem é "%1$s morreu de medo no escuro.";
+  - é igual em todas as dificuldades, com a regra de jogo `sustoNoEscuro` para desligar.
+  - **Desde a 1ª noite** (a decisão do dono): o ensino da N1 também assusta no escuro, e os golpes dele seguem sem matar.
+- **J4, as tochas:**
+  - de 3 a 6 min por tocha posta;
+  - a chuva apaga a tocha exposta;
+  - o toco queimado fica e solta um graveto;
+  - a tocha acesa arrancada vira graveto, com 3 s de perdão;
+  - a chama baixa antes de apagar;
+  - a tocha na mão fica como hoje;
+  - a lanterna e a abóbora acesa queimam mais devagar;
+  - a Q50 (b) com o +2 perto do fogo e o recuo do calor.
 
 ## O som: aprovado
 
