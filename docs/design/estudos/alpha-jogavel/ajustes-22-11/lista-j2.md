@@ -1,0 +1,78 @@
+# A lista da J2: os assentamentos 30% maiores, na área
+
+atualizado: 26/11/2026
+cobre: a 1ª tarefa da frente J2 da jogabilidade (o pedido `pedidos/J2.md`, a causa e os números no `escopo.md`, seção "G2"): o que muda no mapa dos povoados e em quem lê o raio, onde (as linhas do main `75f4226c`), e a prova de cada linha
+
+> O padrão é o do pedido (o integrador; o dono pode mudar): a escala num construtor novo, os mesmos centros, só os discos crescem; as
+> proporções aprovadas pelo raio de antes; o que cresce junto, com a densidade de hoje; o mundo novo, sem chave. O que está marcado
+> **PROPOSTA do agente** é escolha desta frente, com o porquê.
+
+## 0. A regra que separa os leitores do raio
+
+O `Povoado` ganha o **raio sorteado** (o de antes da escala) ao lado do raio do disco. Cada leitor do raio cai numa de três classes,
+conferidas no código (o grep de `.raio()` em todos os mods, 26/11/2026):
+
+- **a geometria** (o disco, a borda, a folga até a borda, a grade das ruas, os sítios de fora que ficam a raio + folga): lê o raio do
+  disco, o maior. Não muda nada no código; são ~300 leituras (o `Ferrovias`, o `Pistas`, as `Bases`, os `Presidios`, as `Industrias`,
+  os `AterrosSanitarios`, as `Mineradoras`, a `QuedaNaMetropole`, o Carros, a decoração);
+- **a proporção** (quem tem metrô, aeroporto, shopping, hospital, banco, a 2ª oficina): lê o raio sorteado. Assim a fração das cidades
+  com cada coisa fica a de hoje;
+- **a densidade** (as contas que hoje sobem com o raio: as explosões, os estabelecimentos, os quarteirões inteiros, os bloqueios, a
+  sinalização, os caminhões; e a ruína): a conta de hoje pelo raio sorteado, vezes a escala da área do povoado.
+
+No mundo de antes, o raio sorteado É o raio e a escala é 1: toda conta nova dá o número de hoje, bit a bit.
+
+## 1. O que muda
+
+| # | o que muda | onde (o main `75f4226c`) | a prova |
+|---|---|---|---|
+| 1 | **O `Povoado` com o raio sorteado:** o 6º componente `raioSorteado`; o construtor de 5 (o de hoje) põe o raio sorteado igual ao raio (as esquinas, os sítios, os testes sintéticos). O `toString` fica o de hoje quando os dois são iguais (a `FrotaSemAQuedaTest` imprime o povoado na linha da digital) | `Povoados.java:33-39` | o `PovoadosEscaladosTest`: os povoados do construtor de hoje com o raio sorteado igual ao raio e o texto de antes; as 79 digitais iguais no trem |
+| 2 | **A escala da área e a conta pela área**, no `Povoado`: `escalaDaArea()` (o raio² ÷ o raio sorteado²: 1 no mundo de antes, ~1,30 no do jogo) e `pelaArea(n, canal)` (n vezes a escala; a parte quebrada vira a chance de mais um, num dado só dela: o sal `SAL_DA_AREA = 0xA1FA_6100L`, sem andar nenhum sorteio de antes). **PROPOSTA do agente:** o arredondamento pelo dado, e não o `Math.round`: a média fica exatamente 1,3 vez a de hoje (o `round` faria 1 → 1 na ruína de um prédio e 3 → 4 na vila, sem crescer nada ou crescendo 33%) | `Povoados.java:33-39` (novo) | o teste: escala 1 dá n sempre; na escala do jogo, a média de `pelaArea` em 10.000 povoados fica a 1% de n × 1,3 |
+| 3 | **O construtor novo** `Povoados(sal, proibido, escalaDaArea)` e a fábrica `Povoados.doJogo(sal, proibido)` com `ESCALA_DO_JOGO = 1,3`; o de 2 argumentos é a escala 1, o mundo de antes (o dos testes e do `HashDeAntes`) | `Povoados.java:126-130` | o teste: o mesmo sal nos dois construtores dá os mesmos centros, sementes e rodovias |
+| 4 | **O raio do disco depois do centro:** o `sortear` acha o raio e o centro como hoje (a margem pelo raio sorteado) e só no fim faz o disco = `round(raio × √1,3)`: a vila de 103 a 171, a metrópole de 433 a 593, a ruína de 16 a 39 | `Povoados.java:155-163` | o teste: cada povoado do mundo escalado tem o x, o z, a semente e o raio sorteado do de antes, e o disco = `round(sorteado × √1,3)`; as faixas 103-171, 433-593, 16-39 |
+| 5 | **A vila perto da metrópole** pelo raio sorteado da metrópole: nenhuma vila some | `Povoados.java:212` | o teste: as mesmas vilas e metrópoles nos dois mundos (64 × 64 km); a menor folga vila-metrópole medida (o escopo: 182) e nenhuma sobreposta |
+| 6 | **A ruína** continua a 60 de folga do disco de vila e de metrópole, agora o disco maior (a geometria). Algumas ruínas da beira somem (o escopo: ~1,7%) | `Povoados.java:226` (nada muda no código) | o teste: nenhuma ruína encosta num disco; a contagem contra a de antes (a queda medida) |
+| 7 | **O jogo usa o mundo escalado:** o `SalDosPovoados` chama o `Povoados.doJogo`. A J1 lê por ele | `SalDosPovoados.java:26` | o teste lê a mesma fábrica; a rodada no jogo (`/dd povoados`) |
+| 8 | **O metrô pelo raio sorteado:** o corte de 465 e as chances de 2 e 3 linhas; o `0,6 × raio` da 3ª linha e as pontas ficam no disco (a geometria). O `porteDoMetro(m)` novo, público, para as buscas do dev | `PlantaDoMetro.java:48, 493, 508-511` | o teste: a fração das metrópoles com o porte do metrô igual à de antes (~37%); as plantas de uma amostra com o metrô (as linhas cabem mais, nunca menos) |
+| 9 | **O aeroporto pelo raio sorteado:** o 492 e o internacional a partir de 506 | `Aeroportos.java:340, 345` | o teste: a fração com aeroporto (~20%) e a de internacionais iguais às de antes; os sítios que acharam lugar (o risco 3 do escopo: a cerca a raio + 148 de cada vila maior) |
+| 10 | **Os limiares da vila pelo raio sorteado:** o shopping a partir de 120 e o hospital a partir de 100 (no `estabelecimentos` e no `kitPlanejado`) | `PlantaDaVila.java:373, 484` | o teste: a fração de vilas com cada um no planejado, igual à de antes |
+| 11 | **Os estabelecimentos grandes da vila pela área:** `pelaArea(1 + sorteado / 45)`, o mesmo número no `estabelecimentos` e no `kitPlanejado` (a vocação das vizinhas lê o planejado) | `PlantaDaVila.java:354, 481` | o teste: o planejado e o feito com o mesmo teto; a média por vila ~1,3 vez a de antes (limitada pelos quarteirões livres e pelas chances) |
+| 12 | **As explosões da vila pela área:** `pelaArea(2 + sorteado / 40)`; cada explosão com os dados de hoje (as de antes ficam onde estavam, espalhadas pelo disco maior) | `PlantaDaVila.java:236` | o teste: a média por vila ~1,3 vez a de antes |
+| 13 | **Os quarteirões inteiros da metrópole pela área:** `pelaArea(6 + sorteado / 60)` | `PlantaDaMetropole.java:699` | o teste: os quarteirões inteiros por metrópole contra os de antes |
+| 14 | **As explosões da metrópole pela área:** `pelaArea(8 + sorteado / 25)` | `PlantaDaMetropole.java:312` | o teste: a média por metrópole ~1,3 vez a de antes |
+| 15 | **A ruína pela área:** os prédios (`1 + dado × 3`, de 1 a 3) e as explosões (1 ou 2) com `pelaArea`. **PROPOSTA do agente:** as explosões da ruína entram junto (o pedido diz "as explosões"; sem elas, a ruína maior fica com o mesmo estrago espalhado). O prédio solto (`SOLTO`) fica um | `PlantaDaRuina.java:122, 161` | o teste: os prédios por ruína ~1,3 vez os de antes; a regra B2 (o declive) segue valendo (o teste da B2 roda) |
+| 16 | **O banco e a 2ª oficina da vila pelo raio sorteado:** 115, 135 e 120 | `ComercioDaCidade.java:129-134` | o teste: a fração de vilas com banco, 2 bancos e 2 oficinas igual à de antes |
+| 17 | **Os bloqueios da metrópole pela área:** `pelaArea(1 + sorteado / 150)`. **PROPOSTA do agente:** o bloqueio da vila fica nos 25% de hoje (é um por vila, como a feira, o banco e a oficina; subir a chance tiraria barricadas, que só nascem na vila sem bloqueio) | `Bloqueios.java:172` (a vila, `:182`, não muda) | o teste: os bloqueios por metrópole contra os de antes |
+| 18 | **As estações dos compartilhados pela área:** o alvo de hoje (de 6 a 9, o raio/60) vezes a escala (de ~8 a ~12) | `Sinalizacao.java:1207` | o teste: as postas por metrópole contra as de antes |
+| 19 | **O caminhão de lixo da vila pela área:** o λ da vila (0,10, a conta "metros de rua ÷ 50 km") vezes a escala. O da metrópole já é pela área (o raio² ÷ 460²): nada muda nele | `NaColeta.java:111-112` | o medidor (o caminhão por 10 km, a catraca de 0,8) |
+| 20 | **As buscas do dev pelo raio sorteado:** o metrô (`IrNoMetro`), a queda na metrópole (`IrNaQuedaDaMetropole`: o "metro" do JSON e as mensagens) e o `metropolesNoRaio` (`IrNaCidade`, também usado pelo `IrNaDecoracaoDeFora`), pelo `porteDoMetro` | `IrNoMetro.java:105, 345`; `IrNaQuedaDaMetropole.java:330, 740, 1287`; `IrNaCidade.java:166` | o build do dev (a vaga leve) |
+| 21 | **O medidor no mundo do jogo:** o `VariedadeTest` mede as caminhadas no mundo escalado (o `mundoDoJogo`), com a pequena e a cheia; o `mundo(sal)` de hoje fica para as buscas (os `*NasBuscasTest`). Os caches do Carros por semente são esquecidos antes e depois (as cidades dos dois mundos têm as mesmas sementes) | `VariedadeTest.java:80-83, 101-110` | a pequena na vaga leve; a cheia (`-Dvariedade=cheia`); a catraca que estourar vai ao integrador com o número, sem afrouxar |
+
+Não mudam (o pedido, 3.6): as células e as chances (`Povoados.java:96-101`); as rodovias de centro a centro; os vulcões; as faixas do
+`sortear`; os sítios de fora e o estabelecimento solto; a regra B2; a `Construcao`, o `Rodovias` (o teto de 4.000 desenhos fica acima dos
+~1.460 prédios da metrópole maior) e a `ChaveDaQuedaNaMetropole` (sem chave do mundo).
+
+## 2. As provas
+
+| prova | onde | o que confere |
+|---|---|---|
+| a classe nova do mundo escalado | `mods/ruinas/src/test/java/com/devilsden/ruinas/povoado/PovoadosEscaladosTest.java` | (a) os mesmos centros, sementes e rodovias do mundo de antes; (b) as contagens (vilas, metrópoles, ruínas) e as folgas mínimas (vila-vila, vila-metrópole, ruína-povoado), nenhuma sobreposição; (c) toda vila com estrada (a mesma regra do `PovoadosTest`); (d) a fração com o porte do metrô (~37%) e com aeroporto (~20%, metade internacional), iguais às de antes; (e) `pelaArea` e `escalaDaArea`; (f) a digital nova do mundo escalado (os povoados de 64 × 64 km), conferida pelo teste |
+| as plantas no mundo escalado | o mesmo teste (ou um irmão, no relevo de mentira) | os prédios, as explosões, os estabelecimentos, os quarteirões inteiros e os bloqueios por povoado, antes e depois; nenhum prédio fora do disco |
+| os sítios de fora | o mesmo teste, no mundo do medidor (o `Rodovias` inteiro, 98 × 98 km) | as frações de metrópoles com aeroporto, indústria, base, presídio, aterro e mina, antes e depois; a "metrópole sem aeroporto" (o risco 3) |
+| o construtor de hoje igual ao de antes | o trem | as 79 digitais iguais (nenhum teste das digitais usa o construtor novo) |
+| o medidor | `VariedadeTest` (a pequena na vaga leve; a cheia) | as caminhadas no mundo escalado; as catracas e as faixas |
+| a rodada no jogo | um roteiro novo em `mods/dev/roteiros/`, num mundo NOVO | o `/dd povoados` e uma vila e uma metrópole de perto, de cima e da rua, ANTES (o main) e DEPOIS (o ramo); o tempo da 1ª visita a uma metrópole (o de 06/10/2026: 5,4 s) |
+| a prancha | `prancha_fotos.py` | ANTES e DEPOIS, a mesma vila e a mesma metrópole |
+
+## 3. As digitais
+
+Nenhuma das 79 muda, por construção: todos os testes das digitais usam o `new Povoados(sal, proibido)` de hoje, e no mundo de antes toda
+conta nova dá o número de hoje. Nasce uma digital nova, a do mundo escalado (a linha `[medida]` do `PovoadosEscaladosTest`).
+
+## 4. Os docs
+
+- `docs/arquitetura/08-cidades-e-estradas.md` (costura com a J1): os números dos povoados, a regra dos três leitores, o medido no mundo
+  escalado e o save velho (as cidades maiores só nos chunks novos, com emenda na borda);
+- o 10 (a ferrovia), o 11 (o metrô), o 12 (os aeroportos), o 15 a 20: só onde citam o raio;
+- o `05-ferramentas-de-teste.md` (costura com a J1): o `PovoadosEscaladosTest` e o medidor no mundo do jogo;
+- a rota nova guardada (`docs/design/estudos/rota-nova/levantamento-povoados-e-escala.md`): só a nota dos números que mudam.
