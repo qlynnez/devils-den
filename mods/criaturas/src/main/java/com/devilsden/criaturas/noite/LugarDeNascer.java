@@ -8,8 +8,7 @@ import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Visao;
 import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
-import com.devilsden.criaturas.navegacao.CustosDoCaminho;
-import com.devilsden.criaturas.navegacao.FontesDeCalor;
+import com.devilsden.criaturas.goals.abrigo.LuzesQueApagam;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +21,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -38,9 +39,9 @@ import org.jetbrains.annotations.Nullable;
  * e do ponto de nascer do mundo, na luz de bloco 0; a nota prefere o chão mole (ela sai da terra) e o escuro de uma estrutura (coberto).
  * Nunca a menos de 16;</li>
  * <li><b>a encenação</b> ({@link #daEncenacao}: o vulto e a revelação): no cone do jogador e À VISTA dele (a cabeça dela), a 24 a 64 (a
- * revelação, 32 a 48), a ≥ 24 de todos, NUNCA na luz de bloco ≥ 8 nem no raio da fogueira acesa (6) nem a ≤ 4 do fogo do chão (o padrão
- * do plano 1.2 até o dono responder; a revisão independente, 21/11/2026); a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do
- * olho, com nada atrás), o crepúsculo, a borda da luz (1 a 6), o chão mole;</li>
+ * revelação, 32 a 48), a ≥ 24 de todos; a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do olho, com nada atrás), o
+ * crepúsculo, PERTO DO FOGO (+2: a Q50 (b) do dono, a J4, 26/11/2026; de 21/11 a 26/11, a luz ≥ 8 e o fogo a impediam), a borda da luz (1
+ * a 6), o chão mole. Nunca DENTRO do fogo ({@link #serve});</li>
  * <li><b>a saída</b> ({@link #saida}): para longe do jogador, fora da TELA dele e para o escuro, com caminho;</li>
  * <li><b>o contexto do jogador</b> ({@link #contexto}): o interior e a largura do corredor, o alto, o buraco fechado.</li>
  * </ul>
@@ -197,18 +198,19 @@ public final class LugarDeNascer {
 				return null;
 			}
 		}
-		// o padrão do plano 1.2 até o dono responder: a luz de bloco ≥ 8 impede o nascer ali, e a fogueira acesa e o fogo do chão afastam
+		// a Q50 (b) do dono (22/11/2026; a J4): a luz e o fogo não impedem; perto do fogo, ela se lê na luz dele (+2)
 		int luz = level.getBrightness(LightLayer.BLOCK, p);
-		if (luz >= LUZ_QUE_IMPEDE_A_ENCENACAO || fogueiraNoRaio(level, p) || fogoDoChaoPerto(level, p)) {
-			return null;
-		}
 		boolean mole = chaoMole(level, p);
 		boolean ceu = ceuAtras(level, jogador, cabeca);
+		boolean fogo = pertoDoFogo(level, p, luz);
 		boolean borda = luz >= 1 && luz <= 6;
-		int nota = (ceu ? 3 : 0) + (crepusculo && ceu ? 2 : 0) + (borda ? 1 : 0) + (mole ? 1 : 0);
+		int nota = (ceu ? 3 : 0) + (crepusculo && ceu ? 2 : 0) + (fogo ? NOTA_PERTO_DO_FOGO : 0) + (borda ? 1 : 0) + (mole ? 1 : 0);
 		StringBuilder porque = new StringBuilder(String.format(Locale.ROOT, "a %.1f blocos, à vista", Math.sqrt(jogador.distanceToSqr(pes))));
 		if (ceu) {
 			porque.append(crepusculo ? ", contra o céu do crepúsculo" : ", contra o céu");
+		}
+		if (fogo) {
+			porque.append(", perto do fogo");
 		}
 		if (borda) {
 			porque.append(", na borda da luz");
@@ -237,7 +239,10 @@ public final class LugarDeNascer {
 		return serve(level, p, luzZero) ? p.immutable() : null;
 	}
 
-	/** O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca (e a luz de bloco 0, para a caçada). */
+	/**
+	 * O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca, sem fogo dentro (e a luz de bloco 0, para a caçada). O fogo não
+	 * colide: sem a conferência, a encenação perto do fogo (a Q50 b) podia sair DENTRO dele, e o dano a atordoaria no meio da cena (a J4).
+	 */
 	static boolean serve(ServerLevel level, BlockPos p, boolean luzZero) {
 		if (p.getY() <= level.getMinBuildHeight() || p.getY() >= level.getMaxBuildHeight() - 2) {
 			return false;
@@ -250,7 +255,18 @@ public final class LugarDeNascer {
 			return false;
 		}
 		AABB caixa = CAIXA_MAIOR.makeBoundingBox(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
-		return level.noCollision(caixa) && !level.containsAnyLiquid(caixa);
+		return level.noCollision(caixa) && !level.containsAnyLiquid(caixa) && !fogoNaCaixa(level, caixa);
+	}
+
+	/** Um bloco de fogo (a tag do fogo: o do jogo, o das almas, o verde do vulcão) dentro da caixa. */
+	static boolean fogoNaCaixa(ServerLevel level, AABB caixa) {
+		for (BlockPos q : BlockPos.betweenClosed(Mth.floor(caixa.minX), Mth.floor(caixa.minY), Mth.floor(caixa.minZ), Mth.floor(caixa.maxX - 1.0E-7),
+				Mth.floor(caixa.maxY - 1.0E-7), Mth.floor(caixa.maxZ - 1.0E-7))) {
+			if (level.getBlockState(q).is(BlockTags.FIRE)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Fora da vista e longe: a ≥ 24 de todo jogador, a ≥ 24 do ponto de nascer do mundo e fora da TELA de todos (o cone largo). */
@@ -324,24 +340,52 @@ public final class LugarDeNascer {
 	}
 
 	/**
-	 * Uma fogueira acesa (a do jogo, a das almas) com o lugar dentro do raio dela ({@code CustosDoCaminho.RAIO_MAX}, 6: o maior que a
-	 * navegação dela fecha), pela varredura das entidades de bloco dos chunks já carregados (o {@code FontesDeCalor} da V4).
+	 * PERTO DO FOGO (a Q50 (b), a J4, 26/11/2026; o "+2" de antes de 21/11, o {@code 66dda177^}): um fogo a ≤ {@link ParametrosDaNoite#FOGO_PERTO}
+	 * blocos (a caixa de 9 × 4 × 9 em volta dos pés: −1 a +2 na altura) cuja luz chega a eles (a luz de bloco nos pés > 0; PROPOSTA: o fogo
+	 * atrás da parede não a ilumina). O fogo: a tag do fogo (o do jogo, o das almas, o verde do vulcão), a fogueira acesa e, a D8 (1), a tocha
+	 * e a lanterna acesas (a chama baixa junto); a abóbora acesa não.
 	 */
-	static boolean fogueiraNoRaio(ServerLevel level, BlockPos p) {
-		FontesDeCalor fontes = new FontesDeCalor();
-		fontes.refazer(level, p, null);
-		return fontes.dentro(p, CustosDoCaminho.RAIO_MAX) != null;
+	public static boolean pertoDoFogo(ServerLevel level, BlockPos p) {
+		return pertoDoFogo(level, p, level.getBrightness(LightLayer.BLOCK, p));
 	}
 
-	/** Um fogo do chão (o do jogo, o radioativo da Terra: a tag do fogo) a ≤ 4 blocos (a caixa de 9 × 4 × 9 em volta dos pés). */
-	static boolean fogoDoChaoPerto(ServerLevel level, BlockPos p) {
-		for (BlockPos q : BlockPos.betweenClosed(p.offset(-FOGO_DO_CHAO_PERTO, -1, -FOGO_DO_CHAO_PERTO), p.offset(FOGO_DO_CHAO_PERTO, 2,
-				FOGO_DO_CHAO_PERTO))) {
-			if (level.isLoaded(q) && level.getBlockState(q).is(BlockTags.FIRE)) {
+	static boolean pertoDoFogo(ServerLevel level, BlockPos p, int luz) {
+		if (luz <= 0) {
+			return false;
+		}
+		for (BlockPos q : BlockPos.betweenClosed(p.offset(-FOGO_PERTO, -1, -FOGO_PERTO), p.offset(FOGO_PERTO, 2, FOGO_PERTO))) {
+			if (level.isLoaded(q) && ehFogo(level.getBlockState(q))) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	/** O bloco é fogo para a encenação: a tag do fogo, a fogueira acesa, a tocha e a lanterna acesas. */
+	public static boolean ehFogo(BlockState s) {
+		return s.is(BlockTags.FIRE) || CampfireBlock.isLitCampfire(s) || LuzesQueApagam.chamaAcesa(s.getBlock());
+	}
+
+	// ---------------------------------------------------------------- a medida do fogo (o [medida] da V5; a J4)
+	private static int encenacoes;
+	private static int encenacoesNoFogo;
+
+	/** Conta uma encenação que começou (a {@code Encenacao}), perto do fogo ou não. */
+	static void contarEncenacao(boolean fogo) {
+		encenacoes++;
+		if (fogo) {
+			encenacoesNoFogo++;
+		}
+	}
+
+	/** As encenações contadas desde que o servidor subiu (o {@code /dd criatura abrigo encenacoes}). */
+	public static int encenacoes() {
+		return encenacoes;
+	}
+
+	/** Quantas delas foram perto do fogo: se a fração passar de ~1 em 3, o {@link ParametrosDaNoite#NOTA_PERTO_DO_FOGO} vira 1. */
+	public static int encenacoesNoFogo() {
+		return encenacoesNoFogo;
 	}
 
 	/** O destino da saída: para longe do jogador, fora da vista dele e para o escuro, com caminho. Null se nenhum serve. */

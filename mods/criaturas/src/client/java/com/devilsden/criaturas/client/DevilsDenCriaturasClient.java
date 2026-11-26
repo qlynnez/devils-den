@@ -19,5 +19,7 @@ public class DevilsDenCriaturasClient implements ClientModInitializer {
 		// a V3 (20/11/2026): as ações da criatura em JSON (assets/devilsden_criaturas/acoes/), lidas no recarregar (o F3+T relê)
 		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new AcoesDaCriatura());
 		EntityRendererRegistry.register(CriaturaDoVirus.TIPO, DesenhistaDaCriatura::new);
+		// as luzes que apagam (a J4, 26/11/2026): a camada recortada dos blocos novos
+		CamadaDasLuzes.registrar();
 	}
 }

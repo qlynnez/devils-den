@@ -1,4 +1,8 @@
 {
+	"block.devilsden_criaturas.tocha_baixa": "Tocha Baixa",
+	"block.devilsden_criaturas.tocha_baixa_almas": "Tocha das Almas Baixa",
+	"block.devilsden_criaturas.tocha_queimada": "Tocha Queimada",
+	"block.devilsden_criaturas.lanterna_apagada": "Lanterna Apagada",
 	"entity.devilsden_criaturas.criatura": "Criatura do vírus",
 	"death.attack.devilsden_criaturas.criatura": "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam.",
 	"death.attack.devilsden_criaturas.criatura.player": "%1$s foi alcançado. Ela não morre: o fogo e a luz a afastam.",
