@@ -1,0 +1,120 @@
+# A frente J4 dos ajustes da Alpha (26/11/2026): as tochas que apagam (o pedido em docs/design/estudos/alpha-jogavel/ajustes-22-11/
+# pedidos/J4.md; a lista-j4.md, C3). A cena numa laje no alto (o y 199, longe do chão do mundo), de 15 x 11, com a parede de tijolo de pedra
+# atrás (o z 10): na parede (o z 9, a face sul) e no chão (o z 6), da esquerda para a direita, a TOCHA DE HOJE (acesa, sem relógio: o ANTES),
+# a CHAMA BAIXA e a TOCHA QUEIMADA (o DEPOIS), e as das almas (a acesa e a baixa); na frente (o z 3), a lanterna acesa e a APAGADA, a abóbora
+# acesa e a entalhada, e as duas penduradas. Tudo posto por setblock (sem relógio): nada muda durante as fotos. De dia e de noite, de perto e
+# de longe. Depois, longe da cena (o x 42), a SEQUÊNCIA de uma tocha só: o /dd criatura abrigo tocha relogio 20 dá o relógio de 20 s à tocha
+# do chão e à da parede (a janela de 20 a 40 s: a chama baixa no 1º pulso, 2 s), e as fotos da acesa, da baixa e da queimada. O mesmo
+# roteiro roda sem o shader e com ele (-Pdevilsden.render=iris, o config/iris.properties com o DevilsDenShaders.zip do worktree). Um mundo
+# novo (o rodada_em.sh apaga o teste_* antes); a semente 20261003; as criaturas desligadas.
+limite 30
+mundo teste_ajuste_j4 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+distancia 8
+comando tp @s 7.5 200 -2.5 180 10
+sincronizar 2000
+esperar 100
+# a laje e a parede
+comando fill 0 199 0 14 199 10 minecraft:smooth_stone
+comando fill 0 200 10 14 203 10 minecraft:stone_bricks
+comando fill 0 200 0 14 203 9 minecraft:air
+# na parede (o z 9, presas no z 10: a face sul)
+comando setblock 2 201 9 minecraft:wall_torch[facing=south]
+comando setblock 4 201 9 devilsden_criaturas:tocha_baixa_parede[facing=south]
+comando setblock 6 201 9 devilsden_criaturas:tocha_queimada_parede[facing=south]
+comando setblock 10 201 9 minecraft:soul_wall_torch[facing=south]
+comando setblock 12 201 9 devilsden_criaturas:tocha_baixa_almas_parede[facing=south]
+# no chão (o z 6)
+comando setblock 2 200 6 minecraft:torch
+comando setblock 4 200 6 devilsden_criaturas:tocha_baixa
+comando setblock 6 200 6 devilsden_criaturas:tocha_queimada
+comando setblock 10 200 6 minecraft:soul_torch
+comando setblock 12 200 6 devilsden_criaturas:tocha_baixa_almas
+# na frente (o z 3): a lanterna, a apagada, a abóbora acesa, a entalhada; as penduradas na viga do alto
+comando setblock 2 200 3 minecraft:lantern
+comando setblock 4 200 3 devilsden_criaturas:lanterna_apagada
+comando setblock 7 200 3 minecraft:jack_o_lantern[facing=south]
+comando setblock 9 200 3 minecraft:carved_pumpkin[facing=south]
+comando setblock 12 203 3 minecraft:stone_bricks
+comando setblock 14 203 3 minecraft:stone_bricks
+comando setblock 12 202 3 minecraft:lantern[hanging=true]
+comando setblock 14 202 3 devilsden_criaturas:lanterna_apagada[hanging=true]
+sincronizar 200
+esperar 60
+# ---------------------------------------------------------------- de dia
+comando tp @s 4.5 200 1.5 180 18
+sincronizar 200
+esperar 40
+foto j4_dia_tochas
+comando tp @s 4.5 200 4.2 180 38
+sincronizar 200
+esperar 40
+foto j4_dia_chao_perto
+comando tp @s 4.5 200.6 7.2 180 22
+sincronizar 200
+esperar 40
+foto j4_dia_parede_perto
+comando tp @s 11.5 200 1.5 180 18
+sincronizar 200
+esperar 40
+foto j4_dia_almas
+comando tp @s 8.5 200 -1.5 180 16
+sincronizar 200
+esperar 40
+foto j4_dia_lanternas
+comando tp @s 7.5 204 -11 180 14
+sincronizar 200
+esperar 40
+foto j4_dia_longe
+# ---------------------------------------------------------------- de noite (a luz: a acesa, o círculo menor da baixa, o escuro da queimada)
+comando time set midnight
+sincronizar 200
+esperar 200
+comando tp @s 4.5 200 1.5 180 18
+sincronizar 200
+esperar 60
+foto j4_noite_tochas
+comando tp @s 4.5 200 4.2 180 38
+sincronizar 200
+esperar 40
+foto j4_noite_chao_perto
+comando tp @s 4.5 200.6 7.2 180 22
+sincronizar 200
+esperar 40
+foto j4_noite_parede_perto
+comando tp @s 11.5 200 1.5 180 18
+sincronizar 200
+esperar 40
+foto j4_noite_almas
+comando tp @s 8.5 200 -1.5 180 16
+sincronizar 200
+esperar 40
+foto j4_noite_lanternas
+comando tp @s 7.5 204 -11 180 14
+sincronizar 200
+esperar 40
+foto j4_noite_longe
+# ---------------------------------------------------------------- a sequência de uma tocha só (o relógio pelo /dd), de noite
+comando fill 38 199 0 46 199 10 minecraft:smooth_stone
+comando fill 38 200 10 46 202 10 minecraft:stone_bricks
+comando fill 38 200 0 46 202 9 minecraft:air
+comando setblock 41 200 6 minecraft:torch
+comando setblock 43 201 9 minecraft:wall_torch[facing=south]
+comando tp @s 42.5 200 2.5 180 18
+sincronizar 200
+esperar 60
+comando dd criatura abrigo tocha relogio 20
+esperar 10
+comando dd criatura abrigo tocha
+foto j4_seq_1_acesa
+esperar 110
+foto j4_seq_2_baixa
+comando dd criatura abrigo tocha
+esperar 450
+foto j4_seq_3_queimada
+comando dd criatura abrigo tocha
+esperar 40

@@ -198,6 +198,10 @@ public final class LugarDeNascer {
 				return null;
 			}
 		}
+		// nunca DENTRO do fogo (a J4): o lugar guardado se confere de novo aqui, sem passar pelo serve da busca
+		if (fogoNaCaixa(level, CAIXA_MAIOR.makeBoundingBox(p.getX() + 0.5, p.getY(), p.getZ() + 0.5))) {
+			return null;
+		}
 		// a Q50 (b) do dono (22/11/2026; a J4): a luz e o fogo não impedem; perto do fogo, ela se lê na luz dele (+2)
 		int luz = level.getBrightness(LightLayer.BLOCK, p);
 		boolean mole = chaoMole(level, p);
