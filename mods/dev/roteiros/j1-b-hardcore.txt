@@ -1,0 +1,18 @@
+# A frente J1 (26/11/2026): onde o jogador nasce, pela dificuldade. O 1º olhar no mundo NOVO da semente -977011983113982915 (a do dono), no modo
+# hardcore: o meio do nada. A linha [nascer] e o /dd nascer vão para o log; o "Time elapsed" do jogo mede só os 441 chunks de depois da escolha.
+# As fotos: às 6h (a neblina da manhã, como o dono vê ao nascer) e ao meio-dia, do mesmo lugar e no mesmo olhar.
+limite 15
+distancia 12
+mundo teste_j1_b_hardcore -977011983113982915 hardcore
+esperar 40
+comando dd nascer
+sincronizar 200
+esperar 160
+foto j1_b_hardcore_6h
+comando time set noon
+sincronizar 100
+esperar 160
+foto j1_b_hardcore_meiodia
+comando dd nascer
+sincronizar 100
+sair

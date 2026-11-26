@@ -1,6 +1,6 @@
 # Como jogar a Alpha: o guia do dono
 
-atualizado: 22/11/2026
+atualizado: 26/11/2026
 cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde estão os mods, como abrir, a 1ª abertura, o mundo novo, as 3 noites e as notas), escrito a pedido do dono em 22/11/2026, e o registro da instalação limpa feita nesse dia
 
 > O pedido do dono (22/11/2026): "me deixa um guia passo a passo que me mostra como é que eu faço para jogar. Onde é que estão os
@@ -36,6 +36,14 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
    Clique em **Create**.
 6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta, o
    ermo seco, sem nenhum mob do Minecraft.
+   - **Onde se nasce, desde a versão 0.2.1** (a J1, 26/11/2026; o pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
+     No **Easy**, no **Normal** e no **Peaceful**, numa calçada do miolo da cidade grande mais perto, olhando para o centro; no **Hard**,
+     na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do nada, a 2 a 10 km da origem, longe de tudo. O lugar é
+     escolhido uma vez, na criação: mudar a dificuldade depois não o move. A tela só mostra o tipo de mundo Devils Den (a Q49 b). Os
+     detalhes: [[../../../arquitetura/06-o-chao-do-mundo]], "Onde o jogador nasce".
+   - **No servidor dedicado**, ponha `spawn-protection=0` no `server.properties`: com o padrão (16), quem não é operador não abre os
+     móveis com loot num quadrado de 33 × 33 em volta do ponto de nascer, agora no meio da cidade. A dificuldade e o `hardcore` do
+     `server.properties` valem na criação do mundo.
 
 ## As 3 noites (~1 h)
 
