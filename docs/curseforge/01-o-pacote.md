@@ -1,6 +1,6 @@
 ---
 title: O pacote — o jar único do projeto de mod, os zips de teste e as travas
-atualizado: 22/11/2026
+atualizado: 26/11/2026
 cobre: o script lab/monta_modpack.py (os modos teste, envio, confere, servidor e confere-export), de onde vêm os jars (o build verde do trem), a trava do commit, o jar único (jar-in-jar), os zips de teste com o manifest e os IDs da CurseForge conferidos, o portão dos sons, o servidor de fumaça de produção e como lançar uma versão nova
 ---
 
@@ -56,6 +56,7 @@ reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft
 | em 21/11/2026 (o main `71ad5ffc`, o build `ffa13a91`) | tamanho |
 |---|---|
 | o jar único `devilsden-0.1.0+1.20.1.jar` (o de envio e o de teste são o mesmo arquivo; **intermediário**: o final é da P1) | 66,1 MB (66.058.673 bytes; sha256 `9dc037a4…`; MD5 `de7db999…`). O de 20/11/2026 (66.040.058 bytes, MD5 `1325e741…`, do main `afc70385`) ficou velho |
+| o jar único `devilsden-0.2.1+1.20.1.jar` (26/11/2026, o main `0840f56f`, o trem `b13115b1`: a versão de teste com os 5 defeitos consertados) | 69,8 MB (69.828.533 bytes; sha256 `5f817973…`; MD5 `972832054e86299272de6d770731e075`); os zips `DevilsDen-teste-0.2.1.zip` (sha256 `29028301…`) e `-minimo.zip` (sha256 `faa7dadc…`) em `teste` |
 | dentro: o Carros | 45,0 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
 | dentro: a Atmosfera, as Ruínas, a decoração, as criaturas | 8,3 / 6,0 / 4,3 / 2,2 MB |
 | dentro: a terra, o núcleo, os gráficos | 134 / 17 / 2 KB |
@@ -104,6 +105,7 @@ jars de um build guardado, `--build <pasta> --commit-do-build <commit>`.
 |---|---|---|---|
 | 20/11/2026, 17:23 | o de envio de 20/11, MD5 `1325e741…` (o main `afc70385`, o build `5c5cb7b0`): as cópias que as duas rodadas usaram têm esse MD5 | PASSOU: 25 s; os 7 módulos de servidor disseram "carregado" (a decoração com os 282 móveis), nenhum erro de mixin nem exceção; parou no EULA, que ficou sem aceite; o gráficos, só do cliente, fica de fora, como deve | PASSOU: 48 s; os 71 GameTests do dev, 0 falhas e 0 erros |
 | 21/11/2026 | o de 21/11, MD5 `de7db999…` (o main `71ad5ffc`, o build `ffa13a91`): **intermediário** | não rodou: tirada da fila pelo integrador em 21/11/2026, porque o jar de 21/11/2026 do `71ad5ffc` (o MD5 `de7db999…`) é intermediário; o jar e a fumaça finais são da P1, depois da onda de consertos e da autoauditoria | não rodou (e o jar do dev do `ffa13a91` foi sobrescrito pelo trem seguinte, `bf90b42b`, que muda o dev) |
+| 26/11/2026, 20:41 | o de teste da 0.2.1, MD5 `972832054e86299272de6d770731e075` (o main `0840f56f`, o trem `b13115b1`); o de envio da 0.2.1 não existe | PASSOU: os 7 módulos de servidor disseram "carregado", 0 erros no log; parou no EULA, sem aceite | PASSOU: os 184 GameTests, 0 falhas e 0 erros |
 
 O log da última fumaça: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`; as pastas de cada rodada em
 `C:\Users\pedro\.devilsden-build\fumaca-servidor\`.
