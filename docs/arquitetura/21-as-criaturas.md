@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4 e o diretor da V5)
-atualizado: 22/11/2026
+atualizado: 26/11/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas)
 ---
 
@@ -1327,6 +1327,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
+- ⚑ **O susto** (a J3, 26/11/2026; a seção 9): no escuro, sem luz nenhuma, a `MetaDoSusto` (na prioridade 3, acima da investida) toma o
+  lugar do aviso, do bote e do golpe: o aviso do susto, o bote ao rosto, o susto (o evento 108) e a morte. Com luz (na mão ou nos olhos),
+  a investida abaixo, como sempre.
 - **A investida** (a CACA): segue o jogador na velocidade da caça (5,0 a 5,8 blocos/s pela velocidade do genoma, −30 a −50% na luz de bloco
   ≥ 8 nos pés dela); de 3 a 7 blocos, com a linha do golpe e fora do facho, o AVISO (12 a 20 tiques, parada, de frente, o evento 102) e o
   BOTE (7,0 a 7,5 blocos/s em linha reta por 20 a 30 tiques, o evento 100); encostada, o golpe a cada 20 a 30 tiques.
@@ -1663,6 +1666,9 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   esconderijo).
 - **A caçada de ensino** da N1: nasce de 180 a 360 s depois das 13.000, o golpe com o teto de 2 a 3, e acaba (ela se enterra) quando o
   jogador quebra a vista (≥ 4 s sem a linha livre, a ≥ 12 blocos) ou pelo tempo (15 a 25 s depois de sair da terra).
+  ⚑ **Desde 26/11/2026 a regra "a 1ª noite ensina e nunca mata" mudou** (a J3; a decisão do dono de 22/11/2026, ~19:05, no
+  `docs/design/04-ajustes-da-alpha.md`: "o susto que mata vale desde a 1ª noite"): a trava abaixo vale para os GOLPES do ensino, que
+  seguem sem matar; no escuro, sem luz nenhuma, o ensino dá o susto, e o susto mata (a seção 9). Com a tocha na mão, o ensino é o de antes.
   ⚑ A AA-1a (22/11/2026, o A-10): "ela vem, bate de 2 a 3 e vai embora" (a 8.9) vale para os GOLPES, não só para o dano: de 2 a 3
   golpes, pela semente da noite (o `PlanoDaNoite.ensinoGolpes`, numa sorte à parte; o ensino forçado fora da N1, 2), cada um com o
   teto de dano de sempre; no último ela se enterra (a ordem de sempre do fim do ensino, sem ficar perto dele sem bater), e o golpe a
@@ -2451,7 +2457,7 @@ senhor.
 | a noite | o que deve acontecer (o plano; o medido no pacote 1 e aqui) | o que olhar |
 |---|---|---|
 | antes da 1ª | o kit ao entrar: 4 tochas e 2 pães; ~1 min antes de escurecer, um som longe (o chamado: a hora de voltar) | o kit apareceu? o chamado se ouve e se entende como aviso? |
-| a 1ª (N1, a encenada) | o título "Noite 1"; **a revelação** no crepúsculo: ela sai do chão a 32 a 48 blocos (⚑ de 24 a 64 no alargar, a 7ª onda), contra o céu vermelho, olha e rasteja para o escuro, sem caçar; 1 a 2 vultos (aparece à vista e sai andando: nunca some na frente do senhor); 4 a 8 sinais (a porta que range, o vidro, o metal, um som longe), no máximo 1 alarme falso a cada 2 a 3 min; **a caçada de ensino** entre 3 e 6 min de noite: o som longe 5 a 12 s antes (e o vento cai em ~80% das vezes), ela vem, bate de 2 a 3, e vai embora quando o senhor quebra a vista dela (≥ 4 s a ≥ 12 blocos) ou 15 a 25 s depois de chegar a menos de 16 blocos do senhor (⚑ a 7ª onda, 22/11/2026; sem chegar, ela se enterra até ~1 min depois de sair da terra, o teto de segurança); ao amanhecer, "Noite 1 sobrevivida — recorde: 1" | deu medo sem matar? o aviso chegou antes dela? ela sumiu alguma vez na frente do senhor (defeito)? ficou presa em algum canto (defeito)? |
+| a 1ª (N1, a encenada) | o título "Noite 1"; **a revelação** no crepúsculo: ela sai do chão a 32 a 48 blocos (⚑ de 24 a 64 no alargar, a 7ª onda), contra o céu vermelho, olha e rasteja para o escuro, sem caçar; 1 a 2 vultos (aparece à vista e sai andando: nunca some na frente do senhor); 4 a 8 sinais (a porta que range, o vidro, o metal, um som longe), no máximo 1 alarme falso a cada 2 a 3 min; **a caçada de ensino** entre 3 e 6 min de noite: o som longe 5 a 12 s antes (e o vento cai em ~80% das vezes), ela vem, bate de 2 a 3, e vai embora quando o senhor quebra a vista dela (≥ 4 s a ≥ 12 blocos) ou 15 a 25 s depois de chegar a menos de 16 blocos do senhor (⚑ a 7ª onda, 22/11/2026; sem chegar, ela se enterra até ~1 min depois de sair da terra, o teto de segurança); ao amanhecer, "Noite 1 sobrevivida — recorde: 1" | deu medo sem matar? (⚑ desde 26/11/2026, no escuro sem luz nenhuma o ensino mata de susto: a seção 9) o aviso chegou antes dela? ela sumiu alguma vez na frente do senhor (defeito)? ficou presa em algum canto (defeito)? |
 | a 2ª: a **N2** se o senhor mudou de lugar; a **N3** se ficou (a ≤ 64 blocos de onde estava quando a 1ª começou) | na N2, em ~70% das noites, uma caçada de verdade, 4 a 6 min depois de escurecer; na **N3, a caçada em 100% das noites, 3 a 5 min depois de escurecer**; nas duas, a silenciosa (a que não faz som até chegar perto) ainda não vem: ela nunca vem nas 2 primeiras noites de verdade. A caçada não para até o senhor se esconder dela, atordoá-la, ou o dia chegar; ela ouve correr a 24 blocos e andar a 12 (agachado, nada); com a tocha na mão ela o vê a 48 a 64 blocos, no escuro só a 8; a até 3 blocos ela o sente mesmo através da parede (o faro); quem foge já não escapa sempre (o aviso andando atrás dele, a V4-p1: a seção 5); a tocha de frente para ela a faz recuar e dar a volta (o flanco); o fogo aos pés dela a derruba por 45 a 120 s; a espada a derruba por 4 a 8 s, e ela volta mudada (a crosta, o toco); a porta posta ela abre em 6 a 10 s, o vidro em 1 a 2, o pedregulho em 15 a 30; a fogueira com lenha a segura a 4 a 6 blocos | o senhor entendeu sozinho a luz e o fogo? a caçada cansou (tédio) ou apertou (medo)? morrer pareceu justo? |
 | a 3ª: a **N3** se mudou de lugar nas duas, ou se ficou na 2ª e mudou na 3ª (mudar zera a atração); a **N4** se mudou na 2ª e ficou na 3ª; a **N5** se ficou nas duas | na N3, uma caçada por noite, 3 a 5 min depois de escurecer; na **N4, a caçada 2,5 a 5 min depois de escurecer e, em 1 de 5 dessas noites, a noite pesada** (abaixo); na **N5, a caçada 2,5 a 5 min depois de escurecer, mais a espreitadora** (a que ronda fora da vista e dá a volta, 1 a 3 min depois de escurecer) **e, em 1 de 5 dessas noites, a noite pesada**: o presságio (o vento morre no pôr do sol), 2 caçadoras e o roer 30% mais rápido. Da 3ª noite de verdade em diante, **a silenciosa pode vir** (~8% das criaturas). Morto de noite, o que caiu dura até o dia; a noite seguinte só vem um degrau abaixo se foi ELA | ela ainda assusta na 3ª vez? a escalada da 1ª à 3ª pareceu justa ou depressa demais? as criaturas pareceram diferentes umas das outras? o FPS caiu com ela perto? |
 | no Difícil (não é o da sessão) | tudo um degrau à frente: **a 1ª noite já é a N2, sem a revelação e sem a caçada de ensino**, com a caçada de verdade em ~70% e a criatura que já rói e abre a porta posta | — |
@@ -2483,6 +2489,163 @@ no `degraus.csv` e nos números da caça (a V4).
   outra semente.
 - **O vulto de dentro:** a noite dentro de um prédio fica sem vultos (não há lugar à vista); a proposta (o vulto ouvido e não visto) espera
   a noite do dono.
+
+## 9. O susto que mata no escuro (a J3, 26/11/2026)
+
+O pedido do dono, de 22/11/2026 ([[../design/04-ajustes-da-alpha]], "O susto que mata no escuro"): "Caso o cara fique no escuro ou andando
+durante a noite sem iluminação nenhuma e tiver uma criatura por perto, ela nem ataque ele. Ela deu um jump scare, ou seja, assusta o jogador,
+e aí ele morra". A decisão dele, às ~19:05: **"o susto que mata vale desde a 1ª noite"**. O pedido da frente:
+`docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J3.md`; a lista: `.../ajustes-22-11/lista-j3.md`; o escopo: a seção G3 do
+`.../ajustes-22-11/escopo.md`. Tudo além das palavras do dono é o PADRÃO do integrador (o `04-ajustes-da-alpha.md`, "J3, o susto") ou
+PROPOSTA do agente, cada número uma constante do `ParametrosDoSusto`.
+
+### 9.1 Onde mora cada peça
+
+| a peça | o arquivo (em `mods/criaturas/src/`) |
+|---|---|
+| o escuro: a luz de BLOCO nos olhos ≤ 3 e nada que acende nas duas mãos (a emissão ≥ 8 do facho) | `main/.../percepcao/Percepcao.java` (`semLuz`, `luzDeBlocoNosOlhos`) |
+| a permissão do diretor (o campo `susto` do contexto, escrito no nascer pelo papel) | `main/.../noite/ContextoDaNoite.java` (`assusta`, `podeAssustar`) |
+| os números e a regra de jogo `sustoNoEscuro` | `main/.../noite/ParametrosDoSusto.java` |
+| a meta: o aviso do susto, o bote ao rosto, o susto e a morte | `main/.../goals/caca/MetaDoSusto.java`, na prioridade 3 do `MetasDaCaca` |
+| a cena pela semente (o lado, os tempos, o tremor, as variantes do som) | `main/.../goals/caca/CenaDoSusto.java` (conta pura, a mesma nos dois lados) |
+| o pacote só à vítima (o AVISO, a CENA, o FIM) | `main/.../goals/caca/RedeDoSusto.java` (o canal `devilsden_criaturas:susto`) |
+| o silêncio antes (o Medo 1,0) e a linha do registro | `main/.../noite/DiretorDaNoite.java` (`silencioDoSusto`, `doSusto`) e o `MenteDaNoite.medoDoSusto` |
+| o tipo de dano e as tags | `main/.../noite/DanoDaCriatura.java` (`SUSTO`), `main/resources/data/devilsden_criaturas/damage_type/susto.json`, `main/resources/data/minecraft/tags/damage_type/bypasses_*.json` |
+| o evento 108 e a animação | `main/.../entidade/EventosDaCriatura.java` (`SUSTO`); o `acoes/grito.json` (o gatilho `evento:108`, também no `lab/criaturas/acoes.py`); a marca `DE_PE` |
+| a cena na tela (a câmera, a 1ª pessoa, a vinheta, o clarão, o tremor) | `client/.../client/SustoNaTela.java` (registrada no `DevilsDenCriaturasClient`) |
+| só ela se acende | `client/.../client/DesenhistaDaCriatura.java` (o `getBlockLightLevel`) |
+| o som: a respiração no ouvido, o impacto e o chiado (só a vítima); a voz dela no 108 (todos) | `client/.../client/som/SonsDoSusto.java`; o caso do 108 no `client/.../client/som/TocadorDaCriatura.java` |
+| o impacto grave e o chiado feitos por código (4 variantes de cada) | `lab/sons_da_criatura.py` (a origem `codigo`, o `gerar`); `lab/criaturas/sons_da_criatura.json` (as fontes `gi1` a `gc4`, os cortes `si1` a `sc4`, os eventos `susto.impacto` e `susto.chiado`) |
+| os testes sem o jogo | `test/.../SustoTest.java` |
+| os GameTests (cada um num lote só dele) | `mods/dev/.../gametest/GameTestsSusto.java`; a chave `susto` das arenas no `GameTestsV5Calibracao` |
+| a rodada no cliente | `mods/dev/roteiros/j3-susto.txt` |
+
+### 9.2 A regra: o escuro, o perto, a permissão e a chave
+
+- **O escuro** (a D1 (a)): a luz de BLOCO nos olhos ≤ 3 (o `getBrightness(LightLayer.BLOCK)` do bloco dos olhos) e nada que acende nas duas
+  mãos: o que afasta no facho (a tocha 14, a lanterna 15, a tocha das almas 10; a tocha de redstone, 7, não). O céu da noite e a lua não
+  contam: a céu aberto à meia-noite, sem tocha, é o escuro (a VISÃO dela vê a penumbra de 4, a do céu; o susto, só a de bloco). A tocha posta
+  a até 10 blocos protege (a luz 14 cai 1 por bloco). A tocha que a J4 apaga tem luz 0: as duas regras concordam sem código a mais (a D9 (a)).
+- **O perto** (a D2 (a)): onde a investida abriria o aviso ou daria o golpe: vendo-o; de 3 a 7 blocos (e encostada: no escuro, o golpe
+  também vira o susto), até 5 contra quem foge; com a linha do golpe (a parede, a porta fechada e o vidro a cortam); fora da fogueira acesa
+  (o alvo no raio, a reta pelo raio, ela no raio); a que espreita, vista a mais de 6, e a paciente, vista a menos de 10, não abrem (como na
+  investida; a presença estourada abre).
+- **A permissão** (a D3, a decisão do dono): o campo `susto` do `ContextoDaNoite`, escrito no nascer pelo papel. As encenadas (o vulto e a
+  revelação) nunca; a caçadora, a espreitadora e o ENSINO sim, desde a 1ª noite. A criatura sem diretor (o `/summon`, os GameTests da V4)
+  fica com a noite comum: assusta. Quem está na graça não é vítima.
+- **Sempre que as condições batem** (a D4 (a)); **igual em todas as dificuldades** (a D7 (a): o tipo de dano não escala; o Pacífico não tem
+  criatura).
+- **A regra de jogo** `/gamerule sustoNoEscuro` (a D8 (a)), ligada no jogo; desligada, a caçada de antes. ⚑ PROPOSTA do agente: no
+  servidor dos GameTests (a propriedade `-Dfabric-api.gametest` do `:dev:runGametest`) ela NASCE DESLIGADA: os GameTests de antes (a V0, a
+  V4, a V5, a V6) rodam no mundo plano à meia-noite, que é o escuro do susto, e mediriam o susto em vez da caçada que provam. Os
+  `GameTestsSusto` a ligam no `@BeforeBatch` do lote deles e a desligam no `@AfterBatch` (que o jogo roda também quando o teste falha ou
+  estoura o tempo); as arenas a põem pela chave `susto` (o padrão, ligada). No `/test runall` do cliente (o mundo Devils Den, sem a
+  propriedade), ela vem ligada: quem roda os GameTests de antes ali põe `/gamerule sustoNoEscuro false` antes.
+
+### 9.3 A meta (a `MetaDoSusto`, a prioridade 3)
+
+| o passo | o tempo | o que acontece | o que salva |
+|---|---|---|---|
+| o AVISO | 12 a 20 tiques (a cena) | ela para (ou anda atrás de quem foge, na velocidade da caça) e olha para ele; o pacote AVISO vai só a ele (a respiração dela no ouvido); o diretor manda o Medo 1,0 (o vento morre de vez), segurado até o fim da cena | a luz na mão ou nos olhos; a linha do golpe cortada (a porta fechada); a fogueira; o atordoar (o golpe, o fogo): a meta para, o FIM vai a ele, e a investida volta |
+| o BOTE AO ROSTO | até 30 tiques | em linha reta, sem teleporte, na velocidade do bote do genoma (7,0 a 7,5 blocos/s; a navegação parada a cada tique, como no bote da investida), até ~1,2 bloco dele (de centro a centro, no chão): na FRENTE (e DO ALTO), para o ponto diante do rosto dele; nos outros lados, direto a ele | o mesmo do aviso (PROPOSTA: a luz salva também no bote); sem chegar ao rosto nem ao alcance do golpe (2,2, com a linha), ela volta à investida e não assusta de novo por 10 a 20 tiques (o recobrar) |
+| o SUSTO | 8 a 14 tiques (a cena) | o evento 108; a marca `DE_PE` (só se a caixa de pé cabe ali: no vão de 1 bloco ela segue rastejando; DE BAIXO, na metade); de frente, no rosto dele (se ele andou, ela volta ao rosto); o pacote CENA só a ele | só o fogo nela (a fase muda, a meta para, o FIM vai a ele) |
+| a MORTE | no fim do susto | o dano `devilsden_criaturas:susto` com ela como a fonte: a vida cheia, mais a absorção, mais 1 (PROPOSTA: finito) | o totem da imortalidade (o tipo não tem o `bypasses_invulnerability`); no modo de medida, a morte é virtual |
+
+O lado da cena sai da semente (a FRENTE, as COSTAS, DE BAIXO e, só na que escala, DO ALTO); a FRENTE pedida com ela atrás dele (a mais de
+100° do olhar) vira as COSTAS. A linha `[noite] susto_aviso`, `susto`, `susto_morte` ou `susto_escapou` (com o porquê) vai ao log a cada
+passo, com a luz de bloco nos olhos, o que está em cada mão e a emissão, a distância, o lado e os tempos. A meta interrompida por outra (o
+abrigo, nas prioridades 1 e 2) também manda o FIM.
+
+### 9.4 A morte, a graça e o modo de medida
+
+- **O tipo de dano** `devilsden_criaturas:susto` (o `damage_type/susto.json`: sem a escala da dificuldade, sem a exaustão) e as tags do jogo
+  `bypasses_armor`, `_shield`, `_effects`, `_resistance`, `_enchantments` e `_cooldown`: a armadura (e o desgaste dela), o escudo erguido, a
+  Resistência (até a V), a Proteção e o intervalo do golpe não seguram (o `LivingEntity.hurt` e o `getDamageAfter*Absorb` do 1.20.1).
+- **A mensagem** nas 3 chaves de hoje (a simples, a `.player` e a `.item`): "%1$s morreu de medo no escuro." (en_us: "%1$s was scared to
+  death in the dark.").
+- **A graça:** a criatura é a fonte, então a morte é "ela o pegou" pelo caminho de hoje (o `MorteNaNoite.depois` lê o `getEntity`, e o
+  `DiretorDaNoite.morteDeNoite` chama o `pego`): as dele se enterram, até o dia só sinais, a noite seguinte um degrau abaixo, e o que cai
+  dura até o dia. No máximo um susto por noite para cada jogador: a morte dá a graça (no modo de medida imortal, a caçada segue).
+- **O modo de medida** conta a morte virtual: o `ModoDeMedida.depoisDaArmadura` agora respeita as tags de dano como o jogo (antes, a
+  Resistência V zerava o dano virtual de qualquer fonte), e o dano do susto leva a vida que vale a 0. Sem a morte de verdade, o FIM desfaz a
+  cena do cliente.
+
+### 9.5 A rede e a cena no cliente (a D5 (a): no mundo, sem imagem 2D)
+
+O pacote `devilsden_criaturas:susto` vai SÓ à vítima (o molde do `Medo` do núcleo): o tipo (AVISO, CENA, FIM), a criatura (o id da
+entidade), a semente da cena, o lado no mundo e os tiques. Os outros jogadores veem a criatura de pé no rosto dele e ouvem a voz dela (o
+evento 108). No cliente da vítima, a `SustoNaTela`:
+
+- **a câmera** é puxada para o rosto dela (os olhos da caixa) em 2 a 4 tiques (~0,15 s, a saída suave), pelo giro e pela inclinação do
+  jogador a cada quadro (o `WorldRenderEvents.START`: vale do quadro seguinte); DE BAIXO começa olhando para baixo, DO ALTO para cima, e as
+  duas acabam no rosto; a 1ª pessoa é forçada (e devolvida no fim); a tela aberta (o inventário, o chat) fecha; os passos param (a entrada
+  parada; a de antes volta no fim);
+- **só ela se acende** no desenho: a luz de bloco do desenho dela sobe a 11 (PROPOSTA) em 1 tique, ou em 8 com o "ocultar os clarões"
+  (`hideLightningFlash`); nada se acende no mundo, e os outros a veem como sempre;
+- **o tremor** da câmera (1,5 a 3 graus, crescendo no susto) × a escala dos efeitos de distorção do jogo (`screenEffectScale`: 0 desliga);
+- **o clarão** curto (3 tiques, 18% de um tom pálido), só sem o "ocultar os clarões";
+- **a vinheta** fecha no preto pelas bordas (12 faixas, do começo dela, uma fração do susto, ao fim do susto), pelo HUD
+  (`HudRenderCallback`); o preto inteiro no fim;
+- **o fim:** o FIM do servidor, ela fora da caça no cliente (o fogo), a tela de morte (o preto se desfaz atrás dela em 1 s: ela ainda está
+  ali, até se enterrar), nenhuma morte em 30 tiques depois do susto (o modo de medida, o totem) ou o teto de 80 tiques: a vinheta se desfaz,
+  a câmera e os passos voltam. O F1 esconde a vinheta e o clarão (são do HUD); a câmera, a luz nela e o som ficam.
+
+### 9.6 O som (sem copiar nenhum jogo)
+
+- **A respiração** dela no aviso, no ouvido da vítima (sem posição): o `voz.respiracao` perto, no tom da voz do genoma e do subconjunto dela.
+- **A voz** no 108, com posição, para todos: o grito, ou o alarme (o da família ou o só dela), pela vez dela (o `TocadorDaCriatura`).
+- **Por baixo, só no ouvido da vítima:** o IMPACTO grave (um seno que cai de ~92-128 Hz a ~41-56 Hz, o corpo com saturação e o estalo de
+  ruído do ataque; de 1,15 a 1,33 s) e o CHIADO (ruído de 1,5 a 9 kHz que sobe em 0,2 a 0,3 s e se desfaz, com o tremor da amplitude; de
+  0,75 a 0,95 s), feitos por código no lab: o ruído e o baque, nunca a voz (a lição [[../aprendizados/o-som-organico-nao-sai-do-codigo]]).
+  4 variantes de cada (as sementes 6201 a 6204 e 6211 a 6214), a variante e o tom pela semente da cena. A origem `codigo` da lista
+  (`publica`: o portão da Q15 segue aberto); os créditos no `creditos.txt`. Os .ogg de antes saem bit a bit iguais.
+
+### 9.7 O que mudou do que valia
+
+- **"A 1ª noite ensina e nunca mata"** (a seção 6.5) mudou pela decisão do dono: a trava vale para os GOLPES do ensino; no escuro, sem luz
+  nenhuma, o ensino dá o susto, e o susto mata. Com a tocha na mão, o ensino é o de antes.
+- **"Nenhum susto de tela"** (o `plano.md` 5.4 e o `pedidos/V5.md`, item 8) era padrão do agente (a antiga Q21), listado no pedido da V5 por
+  engano como regra do dono; o pedido de 22/11/2026 o troca (as duas linhas corrigidas, com a fonte).
+- **"O escuro esconde quem fica quieto e agachado"** (a Q18 e a Q19; a 5.2) passa a valer só contra a que procura depois de perdê-lo: com a
+  Q51 (a), "ela nasce sabendo onde você está", quem passa a caçada no escuro é achado (o faro a ≤ 3 blocos) e morre no 1º contato.
+- **Atordoá-la no escuro** só dá nos 0,6 a 1,0 s do aviso (e no bote). Sem luz, lutar vira morrer.
+- **Os roteiros de antes** que põem a Resistência V no jogador parado à noite (o `alpha-v4p1`, o `alpha-v5`) mudam de resultado no mundo de
+  verdade: a regra lá é a do jogo (ligada). Quem os rodar de novo para medir a caçada de antes põe `comando gamerule sustoNoEscuro false`.
+
+### 9.8 Os contratos
+
+| com | o que |
+|---|---|
+| a J4 (as tochas que apagam, a cena no fogo) | o susto lê a luz do MOMENTO (a de bloco nos olhos e a da mão): a tocha que a J4 apaga deixa o lugar escuro (luz 0), e a queimada não vai à mão. O `ParametrosDaNoite`, o `LugarDeNascer`, o `Encenacao` e a pasta `goals/abrigo/` são da J4; o susto só chama o `Fogueiras.definirLenha` nos GameTests. As duas se medem juntas nas arenas da V5-p2 depois da junção |
+| a V4 (a caça e o abrigo) | a meta do susto lê o `Caca` (a vista, quem foge, a presença, o jeito, a fogueira, a navegação parada); a investida não muda. As metas do abrigo (1 e 2) passam na frente: a interrompida manda o FIM |
+| a V5 (o diretor) | o `ContextoDaNoite.podeAssustar` (o campo escrito no nascer), o `DiretorDaNoite.silencioDoSusto` (só o diretor escreve o Medo) e o `doSusto` (o registro); a graça pelo caminho de hoje |
+| a V3 (as ações) | o evento 108 dispara o grito (o `evento:108` no `grito.json` e no gerador); a marca `DE_PE` dispara o de pé |
+| a V6 (o som) | o caso do 108 no `TocadorDaCriatura`; os 2 sons novos no `CatalogoDosSons` (`SUSTO_IMPACTO`, `SUSTO_CHIADO`, só a camada perto) e na lista do lab |
+| a S2 (o vento) | o Medo 1,0 do silêncio: o vento morre de vez; a graça manda o 0 |
+| o dev | os `GameTestsSusto` (a família Dev-gt-susto), a chave `susto` das arenas, o roteiro `j3-susto` |
+
+### 9.9 Como rodar
+
+- **Os testes sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.SustoTest` (o escuro de 0 a 15 com as mãos de 0 a
+  15, a permissão por papel e por noite, a cena em 10.000 sementes nas duas criaturas, o silêncio na conta da mente).
+- **Os GameTests:** os 14 da `GameTestsSusto` no trem (`gradlew.bat :dev:runGametest`), os lotes `j3_*`.
+- **No jogo:** `bash maquina_sozinha.sh J3 bash som_wav.sh <BD> bash rodada_em.sh <worktree> <BD> -Pdevilsden.render=iris j3-susto` (os
+  quadros de cada cena com a interface, em `saida/j3_*/quadros`, e o WAV, em `saida/j3_*/som.wav`).
+- **As arenas** com o susto: `DEVILSDEN_CALIBRACAO=...,susto=1` (o padrão) ou `susto=0` (a caçada de antes).
+
+### 9.10 O que o medido mostrou
+
+(a preencher com a vaga leve, o trem e a rodada)
+
+### 9.11 O que ainda não está aqui
+
+- **O "de baixo, saindo do chão" de verdade:** DE BAIXO é a câmera puxada para baixo, para ela rente aos pés dele, e ela se erguendo; ela não
+  cava nem sai da terra no meio do susto (o sair da terra leva 2,46 s). DO ALTO é a câmera para cima, na que escala; ela não cai do teto.
+- **O totem salva** do susto; no Devils Den nenhum mob o deixa, e o loot não o traz (o dono decide se vier).
+- **Quem sai do jogo no meio da cena não morre** (o padrão do agente do escopo, o risco 7): o alvo sai do mundo e a meta para.
+- **As arenas da V5-p2** com o susto e as tochas da J4, depois da junção (o escopo prevê as linhas sem luz perto de 100% de mortes).
+- **O servidor dedicado** com vários jogadores e o atraso da rede (a cena e a tela de morte podem descasar: a morte sai 0,4 a 0,7 s depois
+  do começo do susto).
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição

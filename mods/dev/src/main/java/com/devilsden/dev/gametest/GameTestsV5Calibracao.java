@@ -21,6 +21,7 @@ import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.ModoDeMedida;
+import com.devilsden.criaturas.noite.ParametrosDoSusto;
 import com.devilsden.criaturas.noite.RegistroDaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.dev.DevilsDenDev;
@@ -69,6 +70,11 @@ import net.minecraft.world.phys.Vec3;
  * como no jogo, 0,1 por metro); LUTADOR (sem luz, a espada de ferro: de frente para ela, o golpe carregado a cada 13 tiques a ≤ 3 blocos;
  * atordoada ela, corre para longe até ela voltar); TOCHA (a tocha na mão, sempre de frente para ela, e o fogo aos pés dela a ≤ 3,5 blocos na
  * frente dele, o isqueiro a cada 3 s); ENCAIXOTADO (na N5, dentro de uma caixa de pedregulho posto, 3 × 3 × 3, sem luz).
+ * <p>
+ * <b>O susto</b> (a J3, 26/11/2026): a chave {@code susto=1} (o padrão: o jogo de hoje, com o susto que mata no escuro) ou {@code susto=0}
+ * (a caçada de antes) põe a regra {@code sustoNoEscuro} no lote da calibração (no servidor do GameTest ela nasce desligada:
+ * {@code ParametrosDoSusto}); no fim, ela volta a desligada. As linhas sem luz (o PARADO, o CORREDOR, o LUTADOR, o ENCAIXOTADO) medem o susto;
+ * a morte por ele é a do jogo, virtual ({@code [noite] susto_morte} no {@code noite.csv}).
  * <p>
  * A saída: {@code saida/sintetico/cacadas.csv} (uma linha por caçada) e {@code saida/sintetico/noite.csv} (o registro do diretor), na pasta
  * do servidor do GameTest; o {@code lab/calibra_noite.py sintetico} lê e compara com as metas.
@@ -132,7 +138,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 	 * {@code politicas=PARADO+CORREDOR} com {@code saber=0+24} (a tocha e o lutador só no 1º saber), ou uma a uma por
 	 * {@code linhas=PARADO:saber=40;CORREDOR:alerta=16;ENCAIXOTADO:saber=12:noite=5}.
 	 */
-	record Config(int arenas, int rodadas, int janelaS, List<Linha> linhas) {
+	record Config(int arenas, int rodadas, int janelaS, List<Linha> linhas, boolean susto) {
 		static Config de(String texto) {
 			Map<String, String> k = new LinkedHashMap<>();
 			for (String par : texto.split(",")) {
@@ -176,7 +182,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				}
 			}
 			return new Config(Integer.parseInt(k.getOrDefault("arenas", "8")), Integer.parseInt(k.getOrDefault("rodadas", "13")),
-					Integer.parseInt(k.getOrDefault("janela", "240")), linhas);
+					Integer.parseInt(k.getOrDefault("janela", "240")), linhas, !"0".equals(k.getOrDefault("susto", "1")));
 		}
 	}
 
@@ -380,9 +386,11 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				throw new IllegalStateException("a pasta da calibração não abriu: " + e, e);
 			}
 			ModoDeMedida.ligar(true, true);
-			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; a saída em {}",
-					this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(), config.linhas().stream().map(Linha::nome).toList(), "-",
-					this.pasta);
+			// a J3: o susto que mata no escuro na calibração pela chave (o padrão: ligado, o jogo de hoje)
+			ParametrosDoSusto.definir(this.level, config.susto());
+			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; o susto {}; "
+					+ "a saída em {}", this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(),
+					config.linhas().stream().map(Linha::nome).toList(), "-", config.susto() ? "ligado" : "desligado", this.pasta);
 		}
 
 		void tique() {
@@ -402,6 +410,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 
 		void desligarTudo() {
 			ModoDeMedida.ligar(false);
+			ParametrosDoSusto.definir(this.level, false);
 			RegistroDaNoite.desligar();
 			for (long[] c : this.forcados) {
 				this.level.setChunkForced((int) c[0], (int) c[1], false);
