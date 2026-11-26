@@ -2144,6 +2144,26 @@ chegado em 20 s; a fileira vai agora pelas coordenadas. ⚠ A 1ª rodada ANTES a
 (-5519.5 66 897.5) ficava dentro do morro ao sul da pista: o `ajuste-b3-subida.txt` (o mundo novo `teste_b3_subida`, só essa foto, sem o
 FPS: não pede a máquina sozinha) a refez do alto, sobre o meio da pista (-5502.5 72 880.5, olhando para o oeste).
 
+### A J2 dos ajustes da Alpha (26/11/2026): o mundo escalado nos testes, o medidor no mundo do jogo e o roteiro ajuste-j2-povoados
+Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% maiores, na área"). O jogo usa o `Povoados.doJogo`; o
+`new Povoados(sal, proibido)` de 2 argumentos é o mapa de antes, o de todos os testes de antes e das digitais.
+
+- **As provas do mundo escalado** (as Ruínas): o `PovoadosEscaladosTest` (64 × 64 km no sal do `PovoadosTest`: os mesmos centros, as
+  folgas, toda vila com estrada, as frações pelo raio sorteado, o `pelaArea`, o texto do povoado, o mundo da semente do dono perto do
+  spawn e a DIGITAL nova do mundo escalado, a linha `[medida]`), o `PlantasEscaladasTest` (o mundo 11 do `HashDeAntes` nos dois mapas:
+  os prédios por km², as explosões, os estabelecimentos, os bloqueios, o metrô, a borda e o tempo da planta) e o
+  `SitiosNoMundoEscaladoTest` (o mundo 11 inteiro: o aeroporto, a indústria, a base, o presídio, o aterro, a mina, a pista de terra, o
+  pátio da ferrovia e as quedas do ermo, sorteados e achados nos dois mapas).
+- **O medidor** (`VariedadeTest`) mede o mundo do jogo (o `mundoDoJogo(sal)`); o `mundo(sal)` de antes fica para as buscas (os
+  `*NasBuscasTest`, o `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). A comparação, à mão: `-Dvariedade=antes` (a pequena) e
+  `-Dvariedade=cheia-antes` (a cheia) medem o mapa de antes. ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros
+  e a decoração guardam contas em mapas estáticos pela semente: os dois mapas do mesmo sal nunca na mesma classe de teste (o Carros
+  esquece os dele depois de cada classe, o `EsquecerDepoisDaClasse`; a decoração, não).
+- **O roteiro `ajuste-j2-povoados.txt`** (o mundo novo `teste_j2_povoados`, a semente do dono -977011983113982915): o `dd povoados` em
+  volta do spawn, a vila e a metrópole mais perto de cima e da rua (a câmera na borda de antes, de frente para o centro), e a 1ª visita à
+  metrópole pelo `dd metropole ir rotatoria 0 cima 0 6` (o tempo: a linha "Can't keep up" do servidor). O ANTES roda no main
+  (`75f4226c`) no próprio worktree da J2 (o checkout do main, o roteiro fora do Git), o DEPOIS no ramo.
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não

@@ -103,6 +103,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-noite-se-compara-no-mesmo-degrau]] | a luma da noite muda com o degrau de desenho (o Mínimo a 6 chunks mede de 3% a 4% mais escuro que o Sodium a 12): compare a noite no mesmo degrau e na mesma tela, e diga a referência | ÚTIL | jogo |
 | [[o-factor-baixo-solta-o-chao]] | o factor baixo do relevo do jogo (0,625 nas zonas "estilhaçadas") deixa o ruído 3D vencer a mais de 100 blocos e solta ilhas de chão no céu: o conserto é um piso no factor, escolhido medindo (a curva não é monótona), e a prova é a varredura de um mundo novo (`lab/varre_flutuantes.py`) | FORTE | jogo |
 | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
+| [[crescer-o-mundo-separa-os-leitores-do-tamanho]] | crescer um tamanho do mundo separa quem o lê: a geometria lê o novo, a proporção (os limiares) lê o de antes e a densidade multiplica pela área; o mundo de antes fica num construtor próprio, com o texto dos records igual | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -202,5 +203,6 @@ render e a pós).
 | "o perfil clareia a noite em X% contra o Mínimo" / "a G1 e a G3 deram números diferentes para a mesma noite" / "vou calibrar a noite de um degrau" | [[a-noite-se-compara-no-mesmo-degrau]] |
 | "a regra nova tira prédios: vamos subir as tentativas" / "o declive vai mudar as digitais?" / "vamos pôr o declive também nas vilas" | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
+| "vamos fazer as cidades (a megalópole, a vila grande, o sítio) maiores" / "o metrô foi para quase toda metrópole" / "pus um campo num record e as digitais mudaram" | [[crescer-o-mundo-separa-os-leitores-do-tamanho]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

@@ -1,0 +1,68 @@
+# A J2 dos ajustes da Alpha (26/11/2026): OS POVOADOS 30% MAIORES NA ÁREA. Num mundo NOVO (o rodada_em.sh apaga o teste_* antes) com a
+# semente do dono, as mesmas fotos ANTES (o main 75f4226c) e DEPOIS (o ramo ajuste-j2): os centros são os mesmos nos dois mapas, só os
+# discos crescem. As câmeras saem do PovoadosEscaladosTest.oMundoDoDono (26/11/2026), perto do spawn do dono (-48, 144):
+# - a VILA A em (359, 314), o raio 140 → 160 no jogo (a de 309 blocos a leste do spawn, que o dono não viu: o escopo G2);
+# - a METRÓPOLE M1 em (-2866, -5124), o raio 425 → 485 (a mais perto do spawn, a 6 km).
+# O "dd ir X Z altura yaw pitch" mira o chão de (X, Z): a câmera fica 'altura' acima e recua pelo yaw (0 olha para +z, 180 para -z).
+# - a borda de antes da vila: o alvo na rua da cruz norte-sul em z 454 (o raio 140), a câmera em z ~471 (dentro do disco de 160, fora do
+#   de 140), olhando o centro; a da metrópole: o alvo em z -4699 (o raio 425), a câmera em z ~-4667 (dentro do de 485);
+# - a franja da metrópole, de fora: o alvo em z -4674 (450 do centro: fora do disco de antes, dentro do novo), a câmera a ~170 ao sul.
+# A 1ª VISITA à metrópole: o "dd metropole ir rotatoria 0 cima 0 6" (o mesmo comando das rodadas da Alpha, que paravam o servidor 11 a
+# 15 s), a partir de um ponto entre o spawn e a M1 (o índice 0 é a M1); o tempo é a linha "Can't keep up! ... Running N ms" do log.
+# ⚑ A chamada: bash .../rodada_em.sh <worktree> <pasta de build> ajuste-j2-povoados; as fotos saem em <pasta de build>/run/screenshots e o
+# mapa em <pasta de build>/run/saida/j2_povoados (copiar os de antes para outro lugar antes da rodada de depois: os nomes são os mesmos).
+limite 40
+distancia 16
+mundo teste_j2_povoados -977011983113982915
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando gamemode spectator
+sincronizar 200
+# ---------------------------------------------------------------- o mapa dos povoados: 16 x 16 km em volta do spawn, 16 blocos por pixel
+comando dd povoados 8192 16 j2_povoados
+sincronizar 2000
+# ---------------------------------------------------------------- a vila A: de cima, de sudoeste (a vila inteira)
+comando dd ir 359 314 120 30 45
+sincronizar 3000
+esperar 1500
+foto j2_vila_de_cima
+# a borda de antes, da rua: o alvo na cruz norte-sul no raio 140, a câmera de frente para o centro
+comando dd ir 359 454 3 180 15
+sincronizar 2000
+esperar 300
+foto j2_vila_borda
+# o centro da vila (a praça), de perto
+comando dd ir 359 314 12 180 20
+sincronizar 2000
+esperar 300
+foto j2_vila_centro
+# ---------------------------------------------------------------- a metrópole M1: a 1ª visita (o tempo no log)
+comando tp @s -1500 200 -2500
+sincronizar 3000
+esperar 500
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 500
+foto j2_metropole_centro
+# a franja do sul, de fora: o alvo a 450 do centro (fora do disco de antes, dentro do novo)
+comando dd ir -2866 -4674 60 180 20
+sincronizar 3000
+esperar 1000
+foto j2_metropole_franja
+# a borda de antes, da rua: o alvo na avenida norte-sul no raio 425, a câmera de frente para o centro
+comando dd ir -2866 -4699 4 180 10
+sincronizar 2000
+esperar 300
+foto j2_metropole_borda
+# de cima, do sul (a metade sul da cidade até o centro)
+comando dd ir -2866 -5124 110 180 25
+sincronizar 3000
+esperar 1000
+foto j2_metropole_de_cima
+esperar 100
+sair

@@ -1,6 +1,6 @@
 ---
 title: A energia — a rede elétrica morta do mundo de antes (a frente 1E da atualização de variação)
-atualizado: 19/11/2026
+atualizado: 26/11/2026
 cobre: a frente 1E da atualização de variação (mod Ruínas, mod Carros e devilsden_dev) — os postes das rodovias por regime (estrada/RedeDaRodovia, PostesDeLuz) e os fios desenhados (estrada/FichaDosFios, bloco/FiosBlockEntity, client/FiosRenderer), o poste de madeira, a cruzeta e o isolador (bloco/PosteDeMadeira, bloco/Cruzeta, bloco/IsoladorDoPoste, BlocosDaEnergia, client/CamadasDaEnergia, lab/gera_energia.py), as subestações das cidades e as linhas de alta tensão (o pacote energia: SubestacoesDasCidades, SubestacoesDoMundo, LinhasDeTransmissao, LinhasDoMundo, TorresDaLinha, DesenhosDaEnergia, ObrasDaEnergia), a subestação de cada planta industrial (industria/Desenhos), o carro no poste de madeira (Carros, NoPoste), os testes RedeDaRodoviaTest, SubestacoesTest, LinhasTest, PreviaDaEnergiaTest, PostesDeLuzTest, PlantaDaIndustriaTest, NoPosteTest e RodoviasDeAntesTest, o comando /dd energia (IrNaEnergia), as peças 25 a 32 do /dd postes e o roteiro variacao-energia.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a base 7 dos fios: o estilo do fio (o material, o desbotado, o enfeite), as pontas fora dos postes, os enfeites no vão, as quedas curtas, o nó dos fios e a âncora do estai (BlocosDaEnergia), e a vitrine /dd fios vitrine (VitrineDosFios)
 ---
 
@@ -25,6 +25,9 @@ combina com o furto de cabo. Tudo o que não está entre aspas é proposta do ag
 | o carro no poste de madeira | o batido de madeira também tem o carro (o NoPoste do Carros, com o sorteio próprio) |
 
 ## Como funciona
+
+> **Desde a J2 (26/11/2026):** o "raio" das folgas desta página é o do DISCO do povoado, 30% maior na área no jogo (a metrópole
+> de 433 a 593, a vila de 103 a 171, a ruína de 16 a 39; [[08-cidades-e-estradas]]): as zonas das linhas e as subestações partem da borda do disco maior; o resto é o de antes.
 
 ### A rede da rodovia (RedeDaRodovia, PostesDeLuz)
 

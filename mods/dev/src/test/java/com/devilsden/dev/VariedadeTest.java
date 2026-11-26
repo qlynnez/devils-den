@@ -61,7 +61,12 @@ class VariedadeTest {
 	static final double[] PESOS = {25, 25, 25, 25};
 	static final int LADO = 98304;
 	static final int MARGEM = 16_000;
-	static final boolean CHEIA = "cheia".equals(System.getProperty("variedade"));
+	static final boolean CHEIA = "cheia".equals(System.getProperty("variedade")) || "cheia-antes".equals(System.getProperty("variedade"));
+	/**
+	 * A COMPARAÇÃO DA J2 (26/11/2026), à mão: -Dvariedade=antes (a pequena) ou -Dvariedade=cheia-antes (a cheia) medem o MAPA DE ANTES (o
+	 * mundo(sal), os povoados sem a escala), para pôr ao lado da medida do mundo do jogo. No build (sem a chave), o mundo do jogo.
+	 */
+	static final boolean DE_ANTES = "antes".equals(System.getProperty("variedade")) || "cheia-antes".equals(System.getProperty("variedade"));
 	static final int CAMINHADAS = CHEIA ? 30 : 10;
 	static final double RAIO_DO_CIRCULO = 5_000;
 
@@ -95,6 +100,9 @@ class VariedadeTest {
 	 * cada classe (o EsquecerDepoisDaClasse): as cidades dos dois mapas têm as mesmas sementes e não se misturam.
 	 */
 	static Rodovias mundoDoJogo(long sal) {
+		if (DE_ANTES) {
+			return mundo(sal);
+		}
 		Povoados p = Povoados.doJogo(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
 		return new Rodovias(p, RelevoDeMentira::chao, vulcoes(sal), (x, z) -> PESOS, false);
 	}
@@ -178,7 +186,8 @@ class VariedadeTest {
 		System.out.print(Relatorio.texto(resumo));
 		System.out.print(Relatorio.textoDaParte3(resumo));
 		System.out.print(Relatorio.texto(checagens));
-		System.out.printf(Locale.ROOT, "[variedade] a amostra %s: %d caminhadas, %d checagens;%s %.1f s no todo%n", CHEIA ? "cheia" : "pequena", resumo.n(),
+		System.out.printf(Locale.ROOT, "[variedade] a amostra %s (%s): %d caminhadas, %d checagens;%s %.1f s no todo%n", CHEIA ? "cheia" : "pequena",
+				DE_ANTES ? "o mapa de antes" : "o mundo do jogo, a J2", resumo.n(),
 				checagens.size(), custo, (System.nanoTime() - t0) / 1e9);
 		assertTrue(resumo.n() >= 2 * CAMINHADAS * 0.9, "poucas caminhadas: " + resumo.n());
 		List<String> furos = new ArrayList<>();

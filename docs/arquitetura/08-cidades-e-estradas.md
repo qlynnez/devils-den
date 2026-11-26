@@ -64,6 +64,45 @@ amontoam, e nenhum pedaço do mapa fica longe demais de algo.
   povoados não seguem os vulcões ([[../aprendizados/semente-no-terreno-vem-de-um-ruido]]).
 - ⚑ **Os números são proposta do agente**, para o dono ajustar pelo mapa e pelas fotos.
 
+### Os povoados 30% maiores, na área (a J2, 26/11/2026)
+O dono, depois de jogar a Alpha (22/11/2026): "eu tive a sensação de que o mapa está meio vazio"; as cidades "pelo menos 30% maiores",
+todo assentamento. Ele escolheu os 30% **na área** (o raio × √1,3 ≈ 1,14) às ~19:05 ([[../design/04-ajustes-da-alpha]]; o pedido e a
+lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `lista-j2.md`).
+
+- **O construtor novo:** o `Povoados.doJogo(sal, proibido)` (a `ESCALA_DO_JOGO` 1,3) é o mapa do jogo, pelo `SalDosPovoados`. O `new
+  Povoados(sal, proibido)` de 2 argumentos é o MUNDO DE ANTES (a escala 1): o dos testes, das digitais e do `HashDeAntes`.
+- **Os mesmos centros:** o `sortear` acha o raio e o centro como antes (a margem pelo raio sorteado) e só no fim faz o disco =
+  `round(raio × √1,3)`. As mesmas sementes, as mesmas rodovias de centro a centro, os mesmos vulcões; só os discos crescem. O raio da
+  tabela de cima é o SORTEADO; o disco no jogo:
+
+  | tipo | o raio sorteado | o disco no jogo |
+  |---|---|---|
+  | metrópole | 380 a 520 | 433 a 593 |
+  | vila | 90 a 150 | 103 a 171 |
+  | ruína | 14 a 34 | 16 a 39 |
+- **O `Povoado` guarda os dois raios:** o `raio` é o do disco; o `raioSorteado`, o de antes da escala (o construtor de 5 argumentos põe os
+  dois iguais: as esquinas, os sítios, os testes sintéticos). O texto do povoado e o do `HashDeAntes` ficam os de antes quando os dois são
+  iguais (as digitais).
+- **Os três leitores do raio:**
+  - a **geometria** (o disco, a borda, a folga até a borda, a grade das ruas, os sítios de fora a raio + folga) lê o disco: a grade enche
+    o disco maior, com as ruas, os quarteirões, os lotes e os prédios do tamanho de antes;
+  - a **proporção** lê o raio sorteado: o metrô a partir de 465 e as chances de 2 e 3 linhas ([[11-o-metro]]), o aeroporto a partir de
+    492 e o internacional a partir de 506 ([[12-os-aeroportos]]), o shopping (120) e o hospital (100) da vila, o banco (115 e 135) e a 2ª
+    oficina (120). A fração de cidades com cada coisa fica a aprovada (a memória `metro-e-aeroportos-aprovados`). As buscas do dev também
+    (o `PlantaDoMetro.porteDoMetro`);
+  - a **densidade** (as contas que subiam com o raio): a conta de antes pelo raio sorteado, vezes a escala da área do povoado
+    (`Povoado.pelaArea`: a parte quebrada vira a chance de mais um, no sal `0xA1FA_6100`, por conta do enum `Povoados.Densidade`). São os
+    estabelecimentos grandes da vila (1 + raio/45), as explosões da vila (2 + raio/40) e da metrópole (8 + raio/25), os quarteirões inteiros
+    (6 + raio/60), os bloqueios da metrópole (1 + raio/150), as estações dos compartilhados (de 6 a 9), os prédios (de 1 a 3) e as
+    explosões (1 ou 2) da ruína, e o λ do caminhão de lixo da vila (o da metrópole já era pelo raio²).
+- **Ficam como estavam:** a frequência (as células e as chances); a vila que some perto da metrópole (pelo raio SORTEADO dela: nenhuma
+  vila some); os sítios de fora (o tamanho e o sorteio; o lugar fica a raio + folga do disco maior); o estabelecimento solto; o bloqueio
+  da vila (25%, um por vila); a regra B2 da ruína.
+- **A ruína da beira:** ela fica a 60 de folga dos DISCOS, os maiores; a que encostaria neles some.
+- **O save velho:** não há chave do mundo. Um mundo de antes aberto com esta versão ganha as cidades maiores só nos chunks novos: a
+  cidade que já foi gerada fica como estava, e a borda dela ganha uma emenda com o anel novo, que só nasce nos chunks ainda não gerados
+  ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]). O dono joga num mundo novo.
+
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
 - **O desenho:** a rodovia vai de centro a centro, numa curva suave (um arco de até 6% do

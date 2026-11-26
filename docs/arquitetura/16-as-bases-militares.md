@@ -1,6 +1,6 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada e as correções do chão): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
-atualizado: 10/11/2026
+atualizado: 26/11/2026
 cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 16/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 16/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt; desde 17/10/2026 (a atualização de variação, frente 1C), as correções do chão: o acampamento no nível do terreno com o anel do talude e a rampa, os sacos dos ninhos num nível só, a barraca longe do ninho, o conserto do double da junção do acesso das bases e dos distritos (IndustriasDoMundo), a arte do bloco pneus das Ruínas (lab/gera_texturas.py), os testes novos do BloqueiosMilitaresTest, do BasesTest e do IndustriasTest, a prévia oAcampamentoNoChaoAntesEDepois, o filtro do chão no /dd bloqueio_militar acampamento e o roteiro variacao-correcoes.txt; desde 30/10/2026 (a decoração parte 3, a frente 2B), a Campanha, as Antenas, a BarracaGrande, as QuedasDeHelicoptero, a PecaComForma e os blocos novos (lab/militar_2b.py, lab/calcado.py e lab/mochila.py), o rompido e o NaBase.daQueda no Carros, a sala_de_radio na decoração, o /dd campanha (ir, contar e vitrine) do devilsden_dev, os testes CampanhaTest, DigitaisMilitaresTest, DigitalDosMilitaresTest, DigitalDosInterioresDaBaseTest e CampanhaNasBuscasTest, e o roteiro d3-2b.txt; desde 30/10/2026 (a frente 2C, no mod Carros), o caça em manutenção, as peças do hangar do caça e os pertences no bloqueio da entrada (NaBase2C); desde 31/10/2026 (a frente 2S, na decoração), as bases por dentro: a roupa de cama e o despencado dos beliches, o baú de pé de cama, a partida às pressas, o paiol arrombado, lacrado e enterrado, os blocos militares da 2B emprestados (InterioresDaBase, Frente2STest, DigitaisDa2STest); desde 10/11/2026 (a frente 4A, na decoração), o caldeirão, a plataforma, o macaco, o console, a central militar, o armário do soldado, o baú de madeira crua e os miúdos de verdade (Base4A, Frente4ATest)
 ---
 
@@ -322,6 +322,10 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
 **proposta do agente**.
 
 ## Onde fica a base (Bases, a conta pura)
+
+> **Desde a J2 (26/11/2026):** o "raio" das folgas desta página é o do DISCO do povoado, 30% maior na área no jogo (a metrópole
+> de 433 a 593, a vila de 103 a 171, a ruína de 16 a 39; [[08-cidades-e-estradas]]): a base sai mais longe do centro, o sorteio é o de antes e o lugar foi medido de novo
+> (o `SitiosNoMundoEscaladoTest`).
 
 - QUEM TEM: a **metrópole**, pelo dado da semente dela com o sal próprio (`Bases.CHANCE`, 30%); uma parte não acha lugar. O PORTE (na 1ª
   rodada; a 2ª está acima): o **posto** (50%), o **batalhão** (35%) e a **base aérea** (15%, só nas metrópoles de raio 465 ou mais; nas

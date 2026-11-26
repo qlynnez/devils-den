@@ -31,8 +31,11 @@ class PovoadosEscaladosTest {
 	private static final int LADO = 65536;
 	/** As ruínas: 100 × 100 quadrados de 640 (64 × 64 km). */
 	private static final int RUINAS = LADO / Povoados.CELULA_RUINA;
-	/** A DIGITAL do mundo escalado (os nós e as ruínas da área, na ordem das células): tirada na 1ª rodada da J2, 26/11/2026. */
-	static final long DIGITAL = 0L;
+	/**
+	 * A DIGITAL do mundo escalado (os nós e as ruínas da área, na ordem das células: o tipo, o x, o z, o disco, o raio sorteado e a semente):
+	 * tirada na 1ª rodada da J2, 26/11/2026 (665 vilas, 58 metrópoles, 4.574 ruínas).
+	 */
+	static final long DIGITAL = 0xA768CCB6F5D7C2D5L;
 
 	private static Povoados antes() {
 		return new Povoados(SAL, (x, z) -> false);
@@ -313,8 +316,45 @@ class PovoadosEscaladosTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] J2, a escala da área de %d povoados: média %.4f, de %.4f a %.4f%n", todos.size(), soma / todos.size(), menor,
 				maior);
-		assertTrue(menor > 1.25 && maior < 1.36, "a escala da área fora de ~1,3");
+		// a ruína pequena arredonda mais: o raio 17 vira 19 (1,249) e o 18 vira 21 (1,361), medido em 26/11/2026
+		assertTrue(menor > 1.24 && maior < 1.37, "a escala da área fora de ~1,3: de " + menor + " a " + maior);
 		assertEquals(1.3, soma / todos.size(), 0.01);
+	}
+
+	/**
+	 * O MUNDO DO DONO (a semente -977011983113982915, a partida de 22/11/2026; o spawn em (-48, 144), o level.dat do escopo G2): as cidades
+	 * perto do spawn, antes e no jogo, para as câmeras do roteiro ajuste-j2-povoados (os centros são os mesmos nos dois mapas).
+	 */
+	@Test
+	void oMundoDoDono() throws java.io.IOException {
+		long salDosVulcoes = com.devilsden.ruinas.estrada.SementeDoJogo.salDosVulcoes(-977011983113982915L);
+		Povoados j = Povoados.doJogo(Povoados.mistura(salDosVulcoes ^ 0x50F0AD05_C1DADE5L),
+				(x, z) -> com.devilsden.terra.vulcao.Vulcoes.naRegiao(salDosVulcoes, x, z));
+		int sx = -48;
+		int sz = 144;
+		List<Povoado> perto = new ArrayList<>(j.nosPerto(sx, sz, 4));
+		for (int cx = Math.floorDiv(sx, Povoados.CELULA_METROPOLE) - 2; cx <= Math.floorDiv(sx, Povoados.CELULA_METROPOLE) + 2; cx++) {
+			for (int cz = Math.floorDiv(sz, Povoados.CELULA_METROPOLE) - 2; cz <= Math.floorDiv(sz, Povoados.CELULA_METROPOLE) + 2; cz++) {
+				Povoado m = j.metropoleDaCelula(cx, cz);
+				if (m != null && !perto.contains(m)) {
+					perto.add(m);
+				}
+			}
+		}
+		perto.sort((p, q) -> Double.compare(p.distancia(sx, sz), q.distancia(sx, sz)));
+		StringBuilder t = new StringBuilder();
+		int vilas = 0;
+		int metropoles = 0;
+		for (Povoado p : perto) {
+			boolean vila = p.tipo() == Tipo.VILA;
+			if (vila ? vilas++ >= 4 : metropoles++ >= 2) {
+				continue;
+			}
+			t.append(String.format(Locale.ROOT, "; %s em (%d, %d), o raio %d → %d, a %.0f do spawn (a borda de antes a %.0f)",
+					vila ? "a vila" : "a metrópole", p.x(), p.z(), p.raioSorteado(), p.raio(), p.distancia(sx, sz), p.distancia(sx, sz) - p.raioSorteado()));
+		}
+		System.out.println("[medida] J2, o mundo do dono perto do spawn (-48, 144)" + t);
+		assertTrue(metropoles > 0 && vilas > 0, "nenhuma cidade perto do spawn do dono");
 	}
 
 	@Test

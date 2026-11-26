@@ -63,6 +63,24 @@ class SitiosNoMundoEscaladoTest {
 		return new Conta(nome, s, a);
 	}
 
+	/** O mesmo, em todos os nós (as vilas e as metrópoles: a pista de terra). */
+	private static Conta contarNosNos(String nome, Rodovias r, Predicate<Povoado> sorteado, Function<Povoado, Object> sitio) {
+		int s = 0;
+		int a = 0;
+		Povoados p = r.povoados();
+		for (int cx = 0; cx < LADO / Povoados.CELULA_VILA; cx++) {
+			for (int cz = 0; cz < LADO / Povoados.CELULA_VILA; cz++) {
+				Povoado c = p.noDaCelula(cx, cz);
+				if (c == null || !sorteado.test(c)) {
+					continue;
+				}
+				s++;
+				a += sitio.apply(c) != null ? 1 : 0;
+			}
+		}
+		return new Conta(nome, s, a);
+	}
+
 	private static Conta[] contas(Rodovias r) {
 		Aeroportos aero = r.aeroportos().aeroportos();
 		Industrias ind = IndustriasDoMundo.de(r, HashDeAntes.vulcoes(MUNDO)).industrias();
@@ -70,13 +88,18 @@ class SitiosNoMundoEscaladoTest {
 		Presidios pres = PresidiosDoMundo.de(r).presidios();
 		AterrosSanitarios ater = AterrosSanitariosDoMundo.de(r).aterros();
 		Mineradoras minas = MineradorasDoMundo.de(r).minas();
+		com.devilsden.ruinas.povoado.Pistas pistas = r.pistas().pistas();
+		com.devilsden.ruinas.povoado.Ferrovias ferrovias = r.ferrovias();
 		return new Conta[] {
 			contar("o aeroporto", r, Aeroportos::tem, aero::sitio),
 			contar("a indústria", r, ind::sorteada, ind::sitio),
 			contar("a base", r, bases::sorteada, bases::sitio),
 			contar("o presídio", r, pres::sorteada, pres::sitio),
 			contar("o aterro", r, ater::sorteada, ater::sitio),
-			contar("a mina", r, minas::sorteada, minas::sitio)};
+			contar("a mina", r, minas::sorteada, minas::sitio),
+			contarNosNos("a pista de terra", r, pistas::sorteada, pistas::sitio),
+			contar("o pátio da ferrovia", r, m -> true, ferrovias::patio),
+			new Conta("as quedas do ermo", 0, r.quedas().perto(0, 0, LADO, LADO, 0).size())};
 	}
 
 	@Test
