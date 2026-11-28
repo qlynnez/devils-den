@@ -29,6 +29,9 @@ de tokens, para a gente já chegar o mais longe possível e começar a trabalhar
   - a F6, o articulado e o ônibus de 3 partes;
   - a F3, as caixas, que sai da junção 34 porque usa o medidor da F1;
   - a AR0b, a medida da oferta da Floresta Morta para as fazendas (28/11/2026), a mais barata que podia rodar com a F3 e a F6 abertas.
+    Ela fechou no mesmo dia (~7,4 M eq), com a conferência `wf_bf89e2c2-738`: pela pegada com 80% de Floresta (a regra da P38), a fazenda
+    grande cabe em ~440 manchas por mundo de 98 × 98 km; pelo disco de 250 todo na Floresta, em ~10. A P40 virou a escolha do critério
+    (o padrão: o da P38). A medida está no doc 06 e no [[estudo-area-rural]]; a prancha é a `ar0b-floresta-faixas.jpg`.
 
   A F1 e a B4 fecharam em 28/11/2026 e entraram no main na versão 0.2.2 (`56a773b5`). A F3 e a F6 vão na junção 35, com a J2.
 
