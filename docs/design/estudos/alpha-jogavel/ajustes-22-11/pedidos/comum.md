@@ -1,6 +1,6 @@
 # O pedido comum das frentes dos 5 defeitos (22/11/2026)
 
-atualizado: 22/11/2026
+atualizado: 28/11/2026
 cobre: as regras que valem para as 5 frentes dos defeitos que o dono achou jogando a Alpha (B1 a B5): o que ler, o ramo, as travas, o build, as fotos, as digitais, o custo, o relatório
 
 > O integrador manda cada subagente ler este arquivo e o pedido da frente dele (`B1.md` a `B5.md`, nesta pasta). O dono decidiu às ~19:05
@@ -34,6 +34,8 @@ cobre: as regras que valem para as 5 frentes dos defeitos que o dono achou jogan
    - As suítes inteiras, o build inteiro e os GameTests vão no trem do integrador. Nunca rode uma vaga leve enquanto ele roda (a vaga
      espera sozinha).
    - Use `--offline` (a vaga já põe). Nenhum teste afirma tempo.
+   - Uma vaga leve por worktree de cada vez: duas no mesmo worktree apagam os resultados uma da outra (a J2, 28/11/2026). Para parar
+     uma vaga, mate o processo dela pelo PID: o `TaskStop` não mata o `vaga_leve.sh` filho.
 6. **As fotos no jogo.**
    - As fotos vêm de um roteiro em `mods/dev/roteiros/`, num MUNDO NOVO: o `rodada_em.sh` apaga o save `teste_*` antes, porque a foto só
      prova em mundo novo (a lição `foto-de-mudanca-so-em-mundo-novo`). O comando:
