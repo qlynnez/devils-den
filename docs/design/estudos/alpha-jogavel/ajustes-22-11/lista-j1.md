@@ -105,3 +105,18 @@ o `/dd nascer` e as 2 fotos. Nenhum ERROR no log, nenhum erro de tag nem de mixi
   os prédios dos dois lados e, ao meio-dia, as torres da metrópole ao fundo.
 - **As pranchas:** `j1-nascer-semente-a.jpg` e `j1-nascer-semente-b.jpg`, nesta pasta: em cada semente, o 1º olhar de hoje (o ermo) e o
   de cada modo, às 6h (a neblina da manhã, como o dono vê ao nascer) e ao meio-dia, do mesmo lugar e com o mesmo olhar.
+
+**O tempo de criar o mundo, MEDIDO** (28/11/2026, das 00:30 às 00:37, dentro do `maquina_sozinha.sh`: os roteiros `j1-a-hoje`,
+`j1-a-normal`, `j1-b-hoje` e `j1-b-normal`, cada um num cliente novo):
+
+| o mundo | do "criando o mundo" ao "Starting" | do "Starting" ao "Preparing start region" (a escolha, ou a busca do jogo) | o "Time elapsed" (os 441 chunks) | do "criando" ao jogador entrar |
+|---|---|---|---|---|
+| a, hoje | 5 s | 16 s (a busca do jogo pelo clima, 15 s) | 10,1 s | 34 s |
+| a, Normal | 4 s | 17 s (a escolha, 16,3 s) | 15,7 s | 38 s |
+| b, hoje | 4 s | 14 s (a busca do jogo, 13 s) | 11,6 s | 32 s |
+| b, Normal | 3 s | 20 s (a escolha, 18,7 s) | 15,4 s | 40 s |
+
+- A metrópole custa **+4 a +8 s** no total (o escopo estimava +8 a +25 s). A escolha substitui a busca do jogo (que já levava 13 a 15 s)
+  e custa só +1 a +6 s a mais que ela; os 441 chunks da cidade, +4 a +5,6 s.
+- Com a máquina dividida com outras frentes (as duas levas da rodada), a escolha foi de 11,7 s (a vila da 20261003) a 35 s (a metrópole
+  do dono, com as vagas leves da J2 e a rodada da J4 rodando), e o total de 25 a 59 s.

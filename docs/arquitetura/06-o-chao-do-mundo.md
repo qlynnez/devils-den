@@ -103,6 +103,12 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
   lado do centro (o `OndeONascer.yawNaCidade`; na praça da vila, para o monumento), e na 1ª entrada do jogador (sem tempo de jogo,
   parado no ponto) o olhar vira para lá. O jogo sempre põe o 1º olhar para o sul. Olhar direto para o centro deu na parede do prédio
   da frente, a 2 blocos, na 1ª rodada (26/11/2026, a semente do dono, o Normal): na cidade densa, só a rua tem vista.
+- **Medido** (28/11/2026, 00:30 a 00:37, a máquina sozinha, os roteiros `j1-*`): criar o mundo até o jogador entrar levou 34 s (a
+  semente 20261003) e 32 s (a do dono) no nascer de hoje, e 38 s e 40 s na metrópole: +4 a +8 s (o escopo estimava +8 a +25 s). A escolha
+  (16,3 s e 18,7 s, quase toda na planta da metrópole e nos sítios do mundo) toma o lugar da busca do jogo pelo clima, que levava 13 a
+  15 s; os 441 chunks da cidade levam 15,4 a 15,7 s, contra 10,1 a 11,6 s no ermo. Com a máquina dividida com outras frentes (27/11/2026),
+  a escolha foi de 11,7 s (a vila) a 35 s (a metrópole). Nas duas sementes, o 1º candidato serviu, sem nenhuma coluna recusada na
+  cidade; no Hardcore, 25 e 38 colunas recusadas (o chão acidentado) antes da boa.
 - **Uma vez só:** o lugar é escolhido na criação. Mudar a dificuldade depois (o menu, o `/difficulty`, o `server.properties`) não o
   move.
 - **As rodadas do integrador:** o passo `mundo NOME SEMENTE [dificuldade]` do roteiro cria o mundo na dificuldade pedida (o `hardcore`
