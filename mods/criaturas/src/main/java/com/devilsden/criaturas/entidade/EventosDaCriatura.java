@@ -28,8 +28,14 @@ public final class EventosDaCriatura {
 	public static final byte ROER = 106;
 	/** (a V4, o abrigo: reservado pelo integrador, 20/11/2026) O bater e o arranhar na porta e na parede (a N1); o abrigo manda, a V3 anima. */
 	public static final byte BATER = 107;
+	/**
+	 * (a J3, 26/11/2026) O SUSTO que mata no escuro ({@code goals/caca/MetaDoSusto}): ela de pé (a marca {@code DE_PE}), de frente, no rosto
+	 * dele; a V3 anima pelo grito ({@code acoes/grito.json}, o gatilho {@code evento:108}) e a V6 toca a voz dela (o grito ou o alarme, pela
+	 * cena). A cena na tela e o impacto vão só à vítima, pelo pacote {@code devilsden_criaturas:susto}.
+	 */
+	public static final byte SUSTO = 108;
 
-	public static final byte[] TODOS = {BOTE, GRITO, GIRO, LEVANTAR, RECUO, SEM_EFEITO, ROER, BATER};
+	public static final byte[] TODOS = {BOTE, GRITO, GIRO, LEVANTAR, RECUO, SEM_EFEITO, ROER, BATER, SUSTO};
 
 	private EventosDaCriatura() {
 	}

@@ -8,6 +8,7 @@ import java.util.UUID;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.goals.abrigo.FugirDoCalor;
 import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
 
 import net.minecraft.core.BlockPos;
@@ -31,10 +32,16 @@ import org.jetbrains.annotations.Nullable;
  * "Fora da tela" é o cone largo ({@link LugarDeNascer#naTela}, 80° para cada lado do olhar), não os 60° da {@code Visao}: com o campo de
  * visão alto, a borda da tela larga passa dos 60°, e ela sumia ali, à vista (a revisão independente, 21/11/2026). Os segundos à vista do
  * registro seguem os 60°.
+ * <p>
+ * <b>A cena no fogo</b> (a Q50 (b) do dono, a J4, 26/11/2026): o lugar perto do fogo serve e ganha nota. Antes de ir embora (andando ou se
+ * enterrando), a encenada perto do fogo ou no raio de uma fogueira acesa (o {@code FugirDoCalor.calorAqui}: o anel do raio de 4 a 6 fora da
+ * caixa do bônus perto do fogo, a revisão da J4) RECUA DO CALOR (a D8 (2)): o recuo da caça ({@code Caca.recuar}: a marca RECUANDO e o evento 104, a
+ * ação "recuo" que já existe) de 1 a 2 s no lugar, olhando o jogador; o {@code FugirDoCalor} não age nela (o {@code livre()}). Cada
+ * encenação conta para a medida do fogo ({@link LugarDeNascer#encenacoesNoFogo}).
  */
 final class Encenacao {
 	enum Passo {
-		SAINDO_DA_TERRA, OLHANDO, INDO, ENTERRANDO
+		SAINDO_DA_TERRA, OLHANDO, RECUANDO, INDO, ENTERRANDO
 	}
 
 	final CriaturaDoVirus criatura;
@@ -48,6 +55,9 @@ final class Encenacao {
 	int tiques;
 	int foraDaVista;
 	int vistaTiques;
+	/** Ela já recuou do calor (uma vez só), e por quantos tiques. */
+	boolean recuou;
+	int recuo;
 
 	Encenacao(CriaturaDoVirus criatura, UUID jogador, Papel papel, boolean chaoMole, int olhar, @Nullable MenteDaNoite mente) {
 		this.criatura = criatura;
@@ -56,6 +66,8 @@ final class Encenacao {
 		this.chaoMole = chaoMole;
 		this.olhar = olhar;
 		this.mente = mente;
+		// a medida do fogo (a J4): a encenação que começa perto do fogo
+		LugarDeNascer.contarEncenacao(criatura.level() instanceof ServerLevel s && LugarDeNascer.pertoDoFogo(s, criatura.blockPosition()));
 	}
 
 	/** Um tique; falso quando acabou (ela saiu do mundo ou ficou se enterrando). */
@@ -81,6 +93,18 @@ final class Encenacao {
 					olharPara(c, j);
 				}
 				if (this.tiques >= this.olhar) {
+					if (!this.recuou && (LugarDeNascer.pertoDoFogo(level, c.blockPosition()) || FugirDoCalor.calorAqui(c) != null)) {
+						this.recuar(level, j, r);
+					} else {
+						this.sair(level, j, r);
+					}
+				}
+			}
+			case RECUANDO -> {
+				if (j != null) {
+					olharPara(c, j);
+				}
+				if (this.tiques >= this.recuo) {
 					this.sair(level, j, r);
 				}
 			}
@@ -108,6 +132,17 @@ final class Encenacao {
 			}
 		}
 		return !c.isRemoved();
+	}
+
+	/** Perto do fogo, antes de ir: o recuo do calor (a marca RECUANDO e o evento 104, pela caça), de 1 a 2 s, no lugar. */
+	private void recuar(ServerLevel level, @Nullable ServerPlayer j, RandomSource r) {
+		this.recuou = true;
+		this.recuo = RECUO_DA_ENCENACAO_MIN + r.nextInt(RECUO_DA_ENCENACAO_MAX - RECUO_DA_ENCENACAO_MIN + 1);
+		this.criatura.getNavigation().stop();
+		this.criatura.caca().recuar(this.recuo, 0);
+		this.passo = Passo.RECUANDO;
+		this.tiques = 0;
+		this.registrar(level, j, "vulto_recuou", String.format(Locale.ROOT, "recua do calor por %.1f s antes de ir", this.recuo / (double) SEGUNDO));
 	}
 
 	/** Depois de olhar: se enterra no chão mole (o vulto, metade das vezes) ou anda para fora da vista. */

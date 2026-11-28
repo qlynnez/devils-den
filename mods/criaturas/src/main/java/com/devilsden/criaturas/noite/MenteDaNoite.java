@@ -1035,6 +1035,17 @@ public final class MenteDaNoite {
 		return v < Medo.PISO ? 0F : (float) v;
 	}
 
+	/**
+	 * O silêncio do susto (a J3, 26/11/2026): o diretor mandou o Medo {@code nivel} segurado por {@code tiques} fora do passo da mente
+	 * ({@code DiretorDaNoite.silencioDoSusto}). O cliente TROCA o nível dele pelo recebido ({@code MedoNoCliente.receber}), então a conta
+	 * do cliente passa a ser exatamente essa; a mente só manda na subida ({@link #medoNoCliente} + a subida) e não põe um nível menor por cima
+	 * do silêncio.
+	 */
+	public void medoDoSusto(int r, float nivel, int tiques) {
+		this.medoEnviado = nivel;
+		this.medoSegurarAte = r + Math.max(0, tiques);
+	}
+
 	/** Os pulsos de Escuridão: só no auge (a intensidade ≥ 85 e a caçadora já chegou, a ≤ 12), nunca como aviso de aproximação. */
 	private void escuridao(int r, List<Pedido> out) {
 		if (this.intensidade < ESCURIDAO_INTENSIDADE || r < this.escuridaoCooldown) {

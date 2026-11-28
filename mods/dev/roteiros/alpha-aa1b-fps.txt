@@ -14,6 +14,7 @@
 # A rodada só vale com "Using shaderpack: DevilsDenShaders.zip" no latest.log e sem "Failed to create shader rendering pipeline".
 limite 40
 mundo teste_aa1b_fps 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando gamerule criaturasDaNoite false

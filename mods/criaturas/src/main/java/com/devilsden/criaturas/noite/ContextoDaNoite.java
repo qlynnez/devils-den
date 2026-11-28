@@ -44,7 +44,9 @@ import org.jetbrains.annotations.Nullable;
  * <li>{@link #encenada(CriaturaDoVirus)}: o vulto e a revelação, que o diretor move sozinho: as metas da V4 não a movem (o {@code canUse}
  * falso);</li>
  * <li>{@link #golpe(CriaturaDoVirus, Entity, float)}: o golpe da caçada de ensino (o teto do dano, o de golpes e a trava da vida);</li>
- * <li>{@link #atordoado(CriaturaDoVirus)}: × 1,3 no tempo do atordoado no Fácil.</li>
+ * <li>{@link #atordoado(CriaturaDoVirus)}: × 1,3 no tempo do atordoado no Fácil;</li>
+ * <li>{@link #podeAssustar(CriaturaDoVirus)} (a J3, 26/11/2026): o susto que mata no escuro, escrito no nascer pelo papel (as encenadas
+ * nunca; o ensino sim, desde a 1ª noite).</li>
  * </ul>
  * Mora na memória (a criatura nunca vai para o disco): o diretor tira quando ela sai do mundo, e tudo zera quando o servidor para.
  */
@@ -72,6 +74,13 @@ public final class ContextoDaNoite {
 		/** Os golpes da caçada de ensino (0: sem teto) e os que ela já deu: no último ela se enterra (a AA-1a, o A-10). */
 		public int golpesMaximos;
 		public int golpesDados;
+		/**
+		 * O SUSTO (a J3, 26/11/2026): ela pode dar o susto que mata no escuro (a {@code MetaDoSusto})? Escrito no nascer, pelo papel
+		 * ({@link #assusta}): as encenadas (o vulto e a revelação) nunca; a caçadora, a espreitadora e o ENSINO sim. O ensino assusta pela
+		 * decisão do dono de 22/11/2026 ("desde a 1ª noite": o {@code docs/design/04-ajustes-da-alpha.md}); a trava da vida dos GOLPES do
+		 * ensino ({@link ContextoDaNoite#golpe}) segue: só o susto mata na N1.
+		 */
+		public boolean susto;
 
 		public Contexto(@Nullable UUID dono, @Nullable Vaga vaga, Papel papel, int noite, boolean pesada, int dificuldade) {
 			this.dono = dono;
@@ -80,7 +89,23 @@ public final class ContextoDaNoite {
 			this.noite = noite;
 			this.pesada = pesada;
 			this.dificuldade = dificuldade;
+			this.susto = assusta(papel);
 		}
+	}
+
+	/** O papel que pode dar o susto (a J3): todos, menos as encenadas (o vulto e a revelação, que o diretor move e que nunca atacam). */
+	public static boolean assusta(Papel papel) {
+		return papel != Papel.VULTO && papel != Papel.REVELACAO;
+	}
+
+	/** A criatura pode dar o susto (a J3)? Sem o diretor (o {@code /summon}, os GameTests da V4), a noite comum, a N3: pode. */
+	public static boolean podeAssustar(CriaturaDoVirus c) {
+		return podeAssustar(de(c));
+	}
+
+	/** A conta pura do {@link #podeAssustar(CriaturaDoVirus)}: sem contexto, pode; com ele, o campo escrito no nascer. */
+	public static boolean podeAssustar(@Nullable Contexto x) {
+		return x == null || x.susto;
 	}
 
 	private static final Map<UUID, Contexto> POR_CRIATURA = new HashMap<>();

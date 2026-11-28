@@ -14,6 +14,7 @@
 limite 25
 distancia 12
 mundo medida_alpha_aa_9 20261003
+comando gamerule sustoNoEscuro false
 comando ddc graficos degrau baixo
 brilho 0.5
 comando gamerule doWeatherCycle false

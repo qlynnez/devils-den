@@ -14,7 +14,9 @@ import java.util.regex.Pattern;
  * Lê o roteiro de teste ({@code run/roteiro.txt}): um passo por linha, {@code #} comenta.
  *
  * <pre>
- * mundo &lt;nome&gt; &lt;semente&gt;             cria (ou abre, se já existir) um mundo e espera ele carregar
+ * mundo &lt;nome&gt; &lt;semente&gt; [dificuldade]  cria (ou abre, se já existir) um mundo e espera ele carregar; a dificuldade
+ *                                     (pacifico, facil, normal, dificil ou hardcore, desde a J1, 26/11/2026) escolhe onde se nasce;
+ *                                     sem ela, o mundo de sempre (Criativo, Normal) e o nascer do jogo, perto da origem
  * esperar &lt;ticks&gt;                      espera (20 ticks = 1 segundo)
  * comando &lt;texto...&gt;                   roda um comando, sem a barra (ex.: time set noon)
  * aguardar_arquivo &lt;caminho&gt; &lt;ticks&gt;  espera um arquivo aparecer (ex.: saida/m0/PRONTO)
@@ -141,6 +143,11 @@ public final class Roteiro {
 	public static final String QUEDA_EM_TODA_METROPOLE = "queda_em_toda_metropole";
 	/** As chaves que o passo "chave" sabe ligar. */
 	public static final List<String> CHAVES = List.of(QUEDA_EM_TODA_METROPOLE);
+	/**
+	 * As dificuldades do passo "mundo" (a J1, 26/11/2026): o 3º argumento, que escolhe onde se nasce (o hardcore é a Sobrevivência no
+	 * Difícil com o hardcore). Sem ele, o passo é o de antes: o Criativo no Normal, com o nascer do jogo pedido ao mod dev.
+	 */
+	public static final List<String> DIFICULDADES = List.of("pacifico", "facil", "normal", "dificil", "hardcore");
 
 	private Roteiro() {
 	}
@@ -193,6 +200,11 @@ public final class Roteiro {
 		return passos;
 	}
 
+	/** A dificuldade do passo "mundo" (a J1), ou null: o mundo de antes, com o nascer do jogo. */
+	public static String dificuldade(Passo mundo) {
+		return mundo.args().size() >= 3 ? mundo.texto(2) : null;
+	}
+
 	/** O limite da rodada deste roteiro, em ms: o do passo "limite" (a E1), ou os 20 min de sempre. */
 	public static long limiteMs(List<Passo> passos) {
 		for (Passo p : passos) {
@@ -241,7 +253,15 @@ public final class Roteiro {
 	private static void validarNumeros(Passo passo) {
 		try {
 			switch (passo.acao()) {
-				case "mundo" -> passo.longo(1);
+				case "mundo" -> {
+					passo.longo(1);
+					if (passo.args().size() > 3) {
+						throw erro(passo, "'mundo NOME SEMENTE [dificuldade]'");
+					}
+					if (passo.args().size() == 3 && !DIFICULDADES.contains(passo.texto(2))) {
+						throw erro(passo, "dificuldade desconhecida '" + passo.texto(2) + "' (as dificuldades: " + String.join(", ", DIFICULDADES) + ")");
+					}
+				}
 				case "esperar" -> passo.inteiro(0);
 				case "aguardar_arquivo" -> passo.inteiro(1);
 				case "sincronizar" -> passo.inteiro(0);

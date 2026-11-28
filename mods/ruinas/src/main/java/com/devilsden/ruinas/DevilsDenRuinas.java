@@ -84,6 +84,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		// o Rodovias, nas threads da geração, só lê o que ficou guardado (ChaveDaQuedaNaMetropole)
 		ServerWorldEvents.LOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.abrir(mundo));
 		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.fechar(mundo));
+		// onde o jogador nasce no mundo novo, pela dificuldade (a frente J1 dos ajustes da Alpha, 26/11/2026): a escolha que a Terra chama no
+		// setInitialSpawn (o NascerDoMundo) e a virada do 1º olhar para o centro da cidade
+		com.devilsden.ruinas.nascer.NascerPelaDificuldade.registrar();
 		// o terreno reservado da Terra (11/10/2026): as cicatrizes do terreno que passam para os chunks vizinhos (a cratera e o espinho do
 		// leito seco) não nascem no chão aplainado das metrópoles, onde o vizinho já pronto as deixaria voando acima da rua, do núcleo da
 		// queda de avião e dentro dos prédios (TerrenoReservado; Rodovias.chaoDeMetropoleEncosta: pela conta, o mesmo em qualquer ordem)

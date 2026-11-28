@@ -231,6 +231,20 @@ public final class TocadorDaCriatura implements OuvinteDoSom {
 					this.tocar(c, s, alarme, d, k, 1.0F, s.voz.timbreDaFamilia() ? "o alarme da família" : "o alarme só dela " + s.voz.alarme());
 				}
 			}
+			case EventosDaCriatura.SUSTO -> {
+				// o susto que mata no escuro (a J3, 26/11/2026): a voz dela no rosto da vítima, o grito ou o alarme (o da família ou o só dela),
+				// pela vez dela (nunca a mesma duas vezes); o impacto e o chiado são só da vítima (o SonsDoSusto, pelo pacote da cena)
+				if ((VozDaCriatura.misturar(s.semente, s.vez) & 1L) == 0L) {
+					this.tocar(c, s, Som.GRITO, d, -1, 1.0F, "o susto: o grito");
+				} else {
+					Som alarme = s.voz.somDoAlarme();
+					Camada camada = VozDaCriatura.camada(alarme, d);
+					if (camada != null) {
+						int k = s.voz.entradaDoAlarme(entradas(SonsDaCriatura.evento(alarme, camada)), s.vez);
+						this.tocar(c, s, alarme, d, k, 1.0F, "o susto: o alarme " + (s.voz.timbreDaFamilia() ? "da família" : "só dela"));
+					}
+				}
+			}
 			case EventosDaCriatura.LEVANTAR -> this.tocar(c, s, Som.LEVANTAR, d, -1, 1.0F, "levantando");
 			case EventosDaCriatura.RECUO -> this.tocar(c, s, Som.RECUO, d, -1, 1.0F, "o recuo");
 			case EventosDaCriatura.SEM_EFEITO -> this.tocar(c, s, Som.SEM_EFEITO, d, -1, 1.0F, "o golpe sem efeito");

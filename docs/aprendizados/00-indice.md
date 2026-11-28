@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 22/11/2026
+atualizado: 28/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **87 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **94 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -64,7 +64,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[um-zero-na-medida-e-defeito]] | os testes de proteção (não encosta, não sobrepõe, é raro) passam com zero itens: todo item novo tem um teste que exige ao menos um no mundo de amostra, e um zero na medida é defeito a explicar antes do build | FORTE | build |
 | [[a-troca-no-lugar-confere-so-o-que-e-novo]] | o veículo novo que entra no lugar de um de hoje confere só o que acrescenta: a reserva que o de hoje já ocupa não pode barrar a troca, senão ela nunca acontece e nenhum teste percebe | FORTE | jogo |
 | [[o-decalque-no-ar]] | o decalque (plano em parte transparente: os furos, a fuligem, o rasgo) só vale colado a 0,3–0,7 px de uma chapa que aparece sempre junto; na peça que pode faltar, ele vai com a peça; o furo de bala é marca opaca | FORTE | jogo |
-| [[o-pendurado-preso-de-verdade]] | o pendurado só existe preso de verdade: o apoio firme (o teto acima, a parede atrás) e o modelo encostado nele por peças de 1 px ou mais, sem ar (o fio de 0,3 px some de longe) | FORTE | jogo |
+| [[o-pendurado-preso-de-verdade]] | o pendurado só existe preso de verdade: o apoio firme (o teto acima, a parede atrás) e o modelo encostado nele por peças de 1 px ou mais, sem ar (o fio de 0,3 px some de longe); o apoio fino fica no meio do bloco: encoste no apoio medido no modelo, nunca na divisa | FORTE | jogo |
 | [[o-giro-do-modelo-so-tem-cinco-angulos]] | o giro do elemento no modelo de bloco só vale em 0, ±22,5 e ±45 graus; com outro, o jogo recusa o modelo inteiro e a variante vira o cubo roxo (nenhum teste da conta vê) | FORTE | jogo |
 | [[a-linha-em-qualquer-angulo-tem-dono-por-faixa]] | o que segue a estrada em qualquer ângulo (a defensa, a mureta, a barreira) não emenda com a peça presa ao meio do bloco: a linha, as juntas onde ela corta cada x (ou z) inteiro, um dono por faixa e a altura contínua; a existência pelo chão da própria coluna (nunca o chão cru por coluna) e a ponta pelo vizinho que está; o desenho é do block entity ou do modelo em código | FORTE | jogo |
 | [[o-tombado-gira-na-beira-do-lado-da-queda]] | o móvel inclinado gira sobre a beira de baixo do lado para onde cai, e o que se apoia no vizinho escorrega o pé (a altura × sen do ângulo); com a origem do outro lado, a quina afunda e o topo atravessa | FORTE | jogo |
@@ -103,6 +103,13 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-noite-se-compara-no-mesmo-degrau]] | a luma da noite muda com o degrau de desenho (o Mínimo a 6 chunks mede de 3% a 4% mais escuro que o Sodium a 12): compare a noite no mesmo degrau e na mesma tela, e diga a referência | ÚTIL | jogo |
 | [[o-factor-baixo-solta-o-chao]] | o factor baixo do relevo do jogo (0,625 nas zonas "estilhaçadas") deixa o ruído 3D vencer a mais de 100 blocos e solta ilhas de chão no céu: o conserto é um piso no factor, escolhido medindo (a curva não é monótona), e a prova é a varredura de um mundo novo (`lab/varre_flutuantes.py`) | FORTE | jogo |
 | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
+| [[o-ponto-de-nascer-e-a-coluna]] | o jogo põe o jogador no 1º bloco de face cheia de cima para baixo da coluna do ponto (o y não conta) e espalha por `spawnRadius`: escolha a coluna de apoio cheio no topo, ponha o `spawnRadius` 0 e vire o olhar só no JOIN | FORTE | jogo |
+| [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] | o bloco do jogo que muda com o tempo (a tocha que apaga) vai no tique agendado do jogo (um `@Inject` no `ServerLevel.tickBlock`), com o dado num anexo do chunk: o tempo para com o chunk parado de graça; o que o jogador pega de volta se decide na tabela de loot com uma condição | ÚTIL | jogo |
+| [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
+| [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela no passo, recortado de UMA ordem para todos os passos e todos os biomas: só a cópia no mesmo lugar de todas as listas é segura; pôr, tirar ou trocar uma feature (até no fim do passo) pode mudar a semente de outros passos (o `OrdemDasFeaturesTest`) | FORTE | jogo |
+| [[comportamento-novo-nasce-desligado-no-gametest]] | o comportamento novo que mudaria os GameTests de antes ganha uma regra de jogo que nasce desligada no servidor do GameTest (a propriedade fabric-api.gametest); os testes novos a ligam no @BeforeBatch e desligam no @AfterBatch, que roda também na falha | FORTE | build |
+| [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] | no 1.20.1, o `relativePos` do GameTest gira 180° a mais: com a rotação NONE, ir e voltar dá o espelho pela origem; o lugar absoluto vira relativo pela diferença da origem (`absolutePos(BlockPos.ZERO)`), conferida na volta | ÚTIL | build |
+| [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] | o que o jogo só lê em chunk que tica (o céu atrás, as fontes de calor) depende do arranjo do servidor no GameTest: force todos os chunks da conta, até o fim da linha mais longa, e espere que tiquem antes do 1º passo | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -163,7 +170,7 @@ render e a pós).
 | "os testes passaram, mas não aparece nenhum" / "a medida deu 0" / "é só raro" | [[um-zero-na-medida-e-defeito]] |
 | "a troca deu zero" / "o veículo novo entra no lugar do de hoje" / "por que a troca nunca acontece?" | [[a-troca-no-lugar-confere-so-o-que-e-novo]] |
 | "a traseira ficou invisível" / "vejo através do carro" / "os furos estão boiando" / "vou pôr o furo na porta" | [[o-decalque-no-ar]] |
-| "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" / "a tampa aberta boia atrás do carro" | [[o-pendurado-preso-de-verdade]] |
+| "o painel está flutuando" / "o cabo não aparece" / "vou pendurar por um fio fino" / "tem um vão entre a peça e o teto" / "a tampa aberta boia atrás do carro" / "o tênis fica longe do poste" | [[o-pendurado-preso-de-verdade]] |
 | "o bloco virou um cubo roxo e preto" / "a variante sumiu no jogo" / "Invalid rotation found" / "posso girar 12 graus?" | [[o-giro-do-modelo-so-tem-cinco-angulos]] |
 | "a defensa não se conecta na diagonal" / "na estrada torta saiu a escada" / "vou girar a peça de 22,5 em 22,5 para seguir a rodovia" / "nas subidas sobra o degrau" | [[a-linha-em-qualquer-angulo-tem-dono-por-faixa]] |
 | "a quina afundou no chão" / "o tombado atravessa o vizinho" / "o colchão em pé entra na parede" / "como desenhar o dominó?" | [[o-tombado-gira-na-beira-do-lado-da-queda]] |
@@ -201,6 +208,13 @@ render e a pós).
 | "vou acertar o lote enquanto ele roda" / "o lote fez uma coisa que não está no script" / "o .sh parou no meio com um erro estranho" | [[o-script-que-roda-nao-se-edita]] |
 | "o perfil clareia a noite em X% contra o Mínimo" / "a G1 e a G3 deram números diferentes para a mesma noite" / "vou calibrar a noite de um degrau" | [[a-noite-se-compara-no-mesmo-degrau]] |
 | "a regra nova tira prédios: vamos subir as tentativas" / "o declive vai mudar as digitais?" / "vamos pôr o declive também nas vilas" | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] |
+| "vou tirar o spring_lava só do bioma novo" / "vou pôr um filtro no lago do jogo" / "vou pôr uma feature nova no fim do passo" / "um bioma novo com outra lista muda o mundo?" / "a lava contada mudou entre o antes e o depois" | [[o-indice-da-feature-no-passo-e-a-semente-dela]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
+| "vamos mudar onde o jogador nasce" / "nasceu dentro da laje" / "nasceu no telhado" / "nasce olhando a parede" / "quanto custa criar o mundo?" | [[o-ponto-de-nascer-e-a-coluna]] |
+| "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |
+| "a variante de parede solta como a do chão" / "o bloco quebrado não solta nada" / "a tabela de loot existe e não é usada" | [[o-dropslike-pede-o-bloco-ja-registrado]] |
+| "o comportamento novo quebra os GameTests das outras frentes" / "ligo a regra no começo do meu teste e desligo no fim" | [[comportamento-novo-nasce-desligado-no-gametest]] |
+| "a criatura do GameTest nasceu longe do lugar" / "converti o lugar absoluto com o relativePos" | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] |
+| "passa no ramo sozinho e falha no trem" / "a nota mudou entre dois passos sem nada mudar" | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

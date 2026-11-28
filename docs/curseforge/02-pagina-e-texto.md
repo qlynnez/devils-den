@@ -1,6 +1,6 @@
 ---
 title: A página do Devils Den na CurseForge — o texto, a logo e os campos do modpack
-atualizado: 20/11/2026
+atualizado: 28/11/2026
 cobre: o nome, o resumo, a descrição (o inglês primeiro, o português embaixo), a logo, os créditos, os avisos e as notas de versão da página do modpack; o texto da Alpha jogável (a P0 escreve, a P1 fecha as linhas marcadas e sobe) e o que mudou do texto de 30/10/2026
 ---
 
@@ -20,6 +20,8 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
 - Saíram as duas frases que ficaram falsas: "nenhum mob comum, o perigo é o próprio ambiente" e a noite perigosa como coisa do
   futuro Fear The Reaper. Entraram a criatura, o "sem dormir", o loot nos móveis e nos veículos e "sobreviva o máximo de noites".
 - Entraram os créditos dos mods de fora e o dos sons do ElevenLabs, e o aviso do Linux com o JACK.
+- Entrou o aviso do servidor (28/11/2026, a J1 dos ajustes da Alpha): o `spawn-protection=0`. Com o padrão (16), quem não é
+  operador não abre os móveis com loot perto do ponto onde se nasce ([[../arquitetura/06-o-chao-do-mundo]]).
 - O texto de 30/10/2026, o que está hoje no projeto 1774805, fica no histórico do Git (o commit `afc70385`).
 
 ## As marcas (a P1 fecha antes de subir)
@@ -71,6 +73,9 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
 > **Linux:** if the game closes when the sound starts and your system uses JACK, launch it with ALSOFT_DRIVERS=pulse (a known
 > Sound Physics Remastered issue). [S]
 >
+> **Running a server?** Set `spawn-protection=0` in `server.properties`. With the default (16), only operators can open the
+> furniture with loot near the world spawn.
+>
 > **Credits:** Fabric API · Sodium · Iris Shaders · Sound Physics Remastered [S] · YOSBR · the Photon shader by sixthsurge (MIT
 > license) [G] · creature sounds made with ElevenLabs (elevenlabs.io).
 >
@@ -109,6 +114,9 @@ Desde a Alpha jogável (19/11/2026), o objetivo do jogador é "sobreviver às no
 >
 > **Linux:** se o jogo fechar quando o som começa e o seu sistema usa o JACK, abra o jogo com ALSOFT_DRIVERS=pulse (um problema
 > conhecido do Sound Physics Remastered). [S]
+>
+> **Vai montar um servidor?** Ponha `spawn-protection=0` no `server.properties`. Com o padrão (16), só os operadores abrem os
+> móveis com loot perto do ponto onde se nasce.
 >
 > **Créditos:** Fabric API · Sodium · Iris Shaders · Sound Physics Remastered [S] · YOSBR · o shader Photon, de sixthsurge
 > (licença MIT) [G] · os sons da criatura feitos com o ElevenLabs (elevenlabs.io).

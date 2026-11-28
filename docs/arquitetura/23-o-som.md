@@ -1,6 +1,6 @@
 ---
 title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
-atualizado: 22/11/2026
+atualizado: 28/11/2026
 cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
@@ -692,9 +692,9 @@ O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/desi
 
 | a peça | o arquivo |
 |---|---|
-| a LISTA (dado): as origens com a licença, as fontes, os 77 cortes, os 25 eventos com as camadas e as entradas | `lab/criaturas/sons_da_criatura.json` |
+| a LISTA (dado): as origens com a licença, as fontes, os 85 cortes, os 27 eventos com as camadas e as entradas (desde 28/11/2026, com os 8 cortes e os 2 eventos do susto da J3) | `lab/criaturas/sons_da_criatura.json` |
 | o script que corta, filtra, iguala e codifica; o `--portao`; a prancha; o kit de escuta | `lab/sons_da_criatura.py` |
-| os .ogg (159: OGG Vorbis mono, 44,1 kHz, q4, bit a bit iguais a cada rodada), o `sounds.json`, os créditos | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/criatura/<camada>/<corte>.ogg`, `.../assets/devilsden_criaturas/sounds.json`, `.../sounds/creditos.txt` |
+| os .ogg (167 desde 28/11/2026: os 159 das tomadas e os 8 do susto da J3; OGG Vorbis mono, 44,1 kHz, q4, bit a bit iguais a cada rodada), o `sounds.json`, os créditos | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/criatura/<camada>/<corte>.ogg`, `.../assets/devilsden_criaturas/sounds.json`, `.../sounds/creditos.txt` |
 | o catálogo (os nomes dos eventos e as camadas: o que o Java toca) | `mods/criaturas/src/main/java/com/devilsden/criaturas/som/CatalogoDosSons.java` |
 | a voz pelo genoma, as camadas pela distância, a curva, a silenciosa (conta pura) | `som/VozDaCriatura.java` |
 | o registro, os ganchos da V0 e os de fora (o roer, o arranhar) | `som/SonsDaCriatura.java`; o lado do cliente se põe pelo `som/OuvinteDoSom.java` |
@@ -808,6 +808,7 @@ tags `inside_step_sound_blocks` e `combination_step_sound_blocks`, como o jogo f
 | o levantar | o evento 103 | a subida da tomada 4 (do silêncio ao rosnado), o gemido da 2, a respiração da 4 |
 | o recuo do facho | o evento 104 | o fim do grito, a respiração, a áspera |
 | o golpe sem efeito | o evento 105 | o baque surdo: o golpe no aço com o passa-baixa de 450 Hz |
+| o susto (a J3, 28/11/2026) | o evento 108, o susto que mata no escuro | a voz dela pela cena, no `TocadorDaCriatura` (o grito, ou o alarme da família, ou o só dela); só para a vítima, por baixo, o impacto grave e o chiado (o `susto.impacto` e o `susto.chiado`); no aviso, a respiração dela no ouvido (a `voz.respiracao`, perto) |
 | a ferida | o `handleDamageEvent` do cliente (no máximo 1 a cada 8 tiques) | os estouros curtos |
 | o queimar | a ferida pelo fogo | o grito no tom 0,75 a 0,8 + o chiado do fogo do jogo por referência (`entity.generic.burn`, o tom 0,7) |
 | o atordoado | a fase passa a ATORDOADA | o gemido que cai (o fim da tomada 1, a 2) |
@@ -847,7 +848,9 @@ teste confere que nenhum arquivo, nenhum crédito e nenhuma linha da lista a cit
 rampas (a voz 8 e 70 ms; o curto 3 e 30; o ao contrário 60 e 20), o passa-alta de 60 Hz, o filtro da camada e o nível eficaz igual (a voz
 −18 dBFS, o curto −20, a longa −20; o pico ≤ −1 dBFS). **A paleta de hoje:** 77 cortes (26 da voz em 4 faixas, 16 alarmes ao contrário, 6 do
 grito, 3 do bote, 13 do passo, 4 do roer, 3 do arranhar, 2 do baque, 3 longos e 1 do levantar) em 159 .ogg (as camadas), 1,9 MB, de 0,16 a
-3,72 s. A meta do pedido (40 a 80 pedaços DE VOZ distintos) vem com as tomadas do prompt (V6.11).
+3,72 s (20/11/2026). Desde 28/11/2026 (a J3, o susto que mata no escuro), mais 8 cortes e 2 eventos, só para a vítima: os si1 a
+si4 (o impacto grave, o `susto.impacto`) e os sc1 a sc4 (o chiado, o `susto.chiado`), feitos por código no lab, nunca a voz. A paleta
+passa a 85 cortes, 27 eventos e 167 .ogg. A meta do pedido (40 a 80 pedaços DE VOZ distintos) vem com as tomadas do prompt (V6.11).
 
 ### V6.9 O portão da licença (a Q15)
 

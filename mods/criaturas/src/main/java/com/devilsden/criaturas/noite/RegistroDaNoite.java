@@ -30,8 +30,10 @@ import org.jetbrains.annotations.Nullable;
  * {@code vulto}, {@code vulto_saiu}, {@code nascimento}, {@code contato}, {@code sumiu}, {@code pista}, {@code contida}, {@code solta},
  * {@code enterrar}, {@code atordoamento}, {@code volta}, {@code brecha} (a V4 chama {@link DiretorDaNoite#brechaAberta}), {@code medo},
  * {@code escuridao}, {@code queda_do_vento}, {@code morte}, {@code titulo}, {@code fim_da_noite}, {@code kit}, {@code conquista},
- * {@code sem_lugar}, {@code memoria}. O modo de medida (o pacote 2, {@link ModoDeMedida}) acrescenta {@code golpe_virtual},
- * {@code morte_virtual}, {@code morte_cancelada} e {@code presa}; com ele ligado, a vida é a que vale (a do jogo menos o dano virtual).
+ * {@code sem_lugar}, {@code memoria}; desde 28/11/2026, {@code vulto_recuou} (a J4: o vulto recua do calor do fogo antes de ir) e os do
+ * susto que mata no escuro (a J3, a {@code MetaDoSusto}): {@code susto_aviso}, {@code susto}, {@code susto_escapou} e {@code susto_morte}.
+ * O modo de medida (o pacote 2, {@link ModoDeMedida}) acrescenta {@code golpe_virtual}, {@code morte_virtual}, {@code morte_cancelada},
+ * {@code presa} e, desde a J3, {@code susto_virtual}; com ele ligado, a vida é a que vale (a do jogo menos o dano virtual).
  */
 public final class RegistroDaNoite {
 	public static final String CABECALHO = "hora,tique,relogio,dia,degrau,jogador,evento,distancia,luz_bloco,luz_ceu,fome,vida,intensidade,detalhe,x,y,z";

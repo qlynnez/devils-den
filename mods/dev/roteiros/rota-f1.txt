@@ -1,0 +1,298 @@
+# A FRENTE F1 DA ROTA NOVA (27/11/2026): os presos do poste (o tênis, a pipa, a armação e a sacola) e os relógios rachados e quebrados (o
+# pedido em docs/design/estudos/rota-nova/pedidos/F1.md; a lista, lista-f1.md, na pasta de cima). Um mundo NOVO (o rodada_em.sh apaga o
+# teste_rn_f1 antes: a foto só prova em mundo novo), a semente 20261003. O ANTES e o DEPOIS rodam este MESMO roteiro: o ANTES com as
+# ferramentas do dev novas (o tenis_poste só com o tênis, o sacola_poste, a vitrine dos relógios) e os modelos de antes; o DEPOIS, com tudo.
+# Os pontos são os que o JOGO achou (o /dd), a partir da origem fixa na metrópole das rodadas (-2720, -4573; a mesma da 4R). De perto: a 3
+# blocos, na altura dos olhos ou de baixo; dentro, com a visão noturna. As nuvens: o run/options.txt com renderClouds:"false".
+#   1. a vitrine dos relógios, no ar, longe da cidade (-1200, -4560): as 5 grades (o de parede inteiro e gasto, o de ponto inteiro e
+#      gasto, o das Ruínas) a 3 e a 5 blocos: a mistura pelo cliente aparece numa grade do mesmo estado;
+#   2. a vitrine dos fios (-1200, -4660): o tênis do vão de perto;
+#   3. a rua da vila: o tênis de perto (de 3/4 com a luminária no quadro, de baixo dos dois lados, de frente), a sacola, a pipa e a
+#      armação no poste, a pipa na árvore da praça;
+#   4. um escritório e uma diretoria com o relógio de parede (com a visão noturna); o relógio da rotatória e o da estação.
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f1
+limite 60
+distancia 12
+mundo teste_rn_f1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+# ------------------------------------------------------------------------------------------ 1. a vitrine dos relógios (no ar)
+comando dd ir -1200 -4560 14 0 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r relogios
+sincronizar 2000
+esperar 120
+comando dd decoracao4r relogios ver 0 5
+sincronizar 2000
+esperar 80
+foto f1_relogios_parede_inteiro_5
+comando dd decoracao4r relogios ver 0 3
+sincronizar 2000
+esperar 60
+foto f1_relogios_parede_inteiro_3
+comando dd decoracao4r relogios ver 1 5
+sincronizar 2000
+esperar 60
+foto f1_relogios_parede_gasto_5
+comando dd decoracao4r relogios ver 1 3
+sincronizar 2000
+esperar 60
+foto f1_relogios_parede_gasto_3
+comando dd decoracao4r relogios ver 2 4
+sincronizar 2000
+esperar 60
+foto f1_relogios_ponto_inteiro_4
+comando dd decoracao4r relogios ver 3 4
+sincronizar 2000
+esperar 60
+foto f1_relogios_ponto_gasto_4
+comando dd decoracao4r relogios ver 4 5
+sincronizar 2000
+esperar 60
+foto f1_relogios_ruinas_5
+comando dd decoracao4r relogios ver 4 3
+sincronizar 2000
+esperar 60
+foto f1_relogios_ruinas_3
+# ------------------------------------------------------------------------------------------ 2. a vitrine dos fios: o tênis do vão
+comando dd ir -1200 -4660 2 0 0
+sincronizar 8000
+esperar 400
+comando dd fios vitrine
+sincronizar 6000
+esperar 100
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~26 ~2 ~-6.5 0 6
+sincronizar 2000
+esperar 100
+foto f1_fios_enfeites
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~27.7 ~2.5 ~-0.5 0 12
+sincronizar 2000
+esperar 60
+foto f1_fios_tenis_3
+comando dd ir -1200 -4660 2 0 0
+comando tp @s ~27.7 ~2.0 ~0.5 0 4
+sincronizar 2000
+esperar 60
+foto f1_fios_tenis_2
+# ------------------------------------------------------------------------------------------ 3. a rua da vila: os presos do poste
+# (a revisão da F1, 28/11/2026: a 1ª chamada do /dd carrega o lugar; a 2ª acha a peça no mundo e mira na altura de verdade dela, e o rumo
+# livre mais perto do pedido separa o "lado" do "outro_lado")
+comando dd decoracao4r origem -2720 -4573
+comando dd decoracao4r ir tenis_poste 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir tenis_poste 0 diagonal 3 1
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_diagonal
+comando dd decoracao4r ir tenis_poste 0 lado 3 -1
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_lado_de_baixo
+comando dd decoracao4r ir tenis_poste 0 outro_lado 3 -1
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_outro_lado_de_baixo
+comando dd decoracao4r ir tenis_poste 0 frente 3 0
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_frente
+comando dd decoracao4r ir tenis_poste 0 diagonal_tras 5 2
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_com_a_luminaria
+# do lado da rua, a 5 e a 8 blocos (a revisão)
+comando dd decoracao4r ir tenis_poste 0 lado 5 0
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_lado_5
+comando dd decoracao4r ir tenis_poste 0 outro_lado 5 0
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_outro_lado_5
+comando dd decoracao4r ir tenis_poste 0 lado 8 1
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_lado_8
+comando dd decoracao4r ir tenis_poste 0 outro_lado 8 1
+sincronizar 2000
+esperar 120
+foto f1_tenis_0_outro_lado_8
+comando dd decoracao4r ir tenis_poste 1 diagonal 3 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir tenis_poste 1 diagonal 3 0
+sincronizar 2000
+esperar 120
+foto f1_tenis_1_diagonal
+comando dd decoracao4r ir sacola_poste 0 diagonal 3 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir sacola_poste 0 diagonal 3 0
+sincronizar 2000
+esperar 120
+foto f1_sacola_0_diagonal
+comando dd decoracao4r ir sacola_poste 0 lado 3 -1
+sincronizar 2000
+esperar 120
+foto f1_sacola_0_lado_de_baixo
+# a pipa e a armação no poste, de frente, a câmera na altura delas (as 4 primeiras da busca: a pipa inteira e a armação)
+comando dd decoracao4r ir pipa_poste 0 frente 4 1
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir pipa_poste 0 frente 4 1
+sincronizar 2000
+esperar 120
+foto f1_pipa_0_frente
+comando dd decoracao4r ir pipa_poste 0 diagonal 4 1
+sincronizar 2000
+esperar 120
+foto f1_pipa_0_diagonal
+comando dd decoracao4r ir pipa_poste 1 frente 4 1
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir pipa_poste 1 frente 4 1
+sincronizar 2000
+esperar 120
+foto f1_pipa_1_frente
+comando dd decoracao4r ir pipa_poste 2 frente 4 1
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir pipa_poste 2 frente 4 1
+sincronizar 2000
+esperar 120
+foto f1_pipa_2_frente
+comando dd decoracao4r ir pipa_poste 3 frente 4 1
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir pipa_poste 3 frente 4 1
+sincronizar 2000
+esperar 120
+foto f1_pipa_3_frente
+# a pipa na árvore da praça: mais longe e na altura dela
+comando dd decoracao4r ir pipa_arvore 0 frente 5 0
+sincronizar 6000
+esperar 300
+comando dd decoracao4r ir pipa_arvore 0 frente 5 0
+sincronizar 2000
+esperar 120
+foto f1_pipa_arvore_frente
+comando dd decoracao4r ir pipa_arvore 0 diagonal 5 0
+sincronizar 2000
+esperar 120
+foto f1_pipa_arvore_diagonal
+# ------------------------------------------------------------------------------------------ 4. os relógios no mundo
+# (a revisão da F1: o /dd decoracao4r perto acha o bloco do relógio nos chunks carregados e mira o mostrador a 3 e a 5 blocos)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando tp @s -10068.5 64.0 4512.6 0 2
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_parede 12 3
+sincronizar 2000
+esperar 150
+foto f1_industria_relogio_3
+comando dd decoracao4r perto relogio_de_parede 12 5
+sincronizar 2000
+esperar 150
+foto f1_industria_relogio_5
+comando dd decoracao3i ir relogio 0 frente 3 0
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_ponto 12 3
+sincronizar 2000
+esperar 150
+foto f1_ponto_3i
+comando dd decoracao3i ir relogio 1 frente 3 0
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_ponto 12 3
+sincronizar 2000
+esperar 150
+foto f1_ponto_3i_1
+comando dd decoracao ir escritorio 0
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_parede 24 3
+sincronizar 2000
+esperar 150
+foto f1_escritorio_0
+comando dd decoracao ir escritorio 1
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_parede 24 3
+sincronizar 2000
+esperar 150
+foto f1_escritorio_1
+comando dd decoracao ir recepcao 0
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_parede 24 3
+sincronizar 2000
+esperar 150
+foto f1_recepcao_0
+comando dd decoracao ir escola 0
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio_de_parede 24 3
+sincronizar 2000
+esperar 150
+foto f1_escola_0
+comando effect clear @s minecraft:night_vision
+# a rotatória: a MESMA origem do ANTES (a metrópole das rodadas), a torre do relógio e o relógio das Ruínas mais perto dela
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+comando dd metropole ir relogio 0 fora 12 6
+sincronizar 6000
+esperar 400
+foto f1_rotatoria_torre_0
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1_rotatoria_relogio_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1_rotatoria_relogio_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 3000
+esperar 100
+comando dd metropole ir relogio 1 fora 12 6
+sincronizar 6000
+esperar 400
+foto f1_rotatoria_torre_1
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1_rotatoria_1_relogio_3
+# a estação (da rodada m4a1b-estacoes: a partir de -20250 -6835), o mostrador a 3 e a 5 blocos
+comando dd ir -20250 -6835 120 0 90
+sincronizar 6000
+esperar 300
+comando dd ferrovia ir estacao 0 ao_longo 12 4
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1_estacao_relogio_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1_estacao_relogio_5
+comando dd ferrovia ir estacao 1 ao_longo 12 4
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1_estacao_1_relogio_3

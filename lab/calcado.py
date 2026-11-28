@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """O MODULO DO CALCADO (a decoracao parte 3, a lista secao 4: "o calcado, um modulo do lab, cada calcado no seu desenho"; a frente 2B,
 30/10/2026; proposta do agente). Quem desenha primeiro e' o dono da arte: os COTURNOS (2B). Depois usam: as botas do epi_de_prontidao (2A),
-as botinas dos epis_largados e os objetos_perdidos (3I), o tenis do preso_no_fio (4R). Cada calcado e' uma funcao que devolve os elementos
+as botinas dos epis_largados e os objetos_perdidos (3I); o tenis pendurado no poste da rua da vila (a 4R, refeito na F1 da rota nova:
+o tenis_pendurado). Cada calcado e' uma funcao que devolve os elementos
 do modelo (o JSON do Minecraft: from, to, faces) e uma que pinta as texturas 16 x 16 (por codigo, nenhuma copiada). Sem marca, sem letra.
 
     import calcado
@@ -120,7 +121,7 @@ def botina(x, z, de_pe=True, rachada=False, giro=0.0):
 
 
 def tenis(x, z, de_lado=False, sola_para_cima=False, giro=0.0):
-    """O TENIS perdido (a frente 3I: os objetos_perdidos; o tenis do preso_no_fio da 4R usa o mesmo desenho): a sola branca, o cabedal na
+    """O TENIS perdido (a frente 3I: os objetos_perdidos; o do poste da 4R, desde a F1 da rota nova, e' o tenis_pendurado): a sola branca, o cabedal na
     cor ("couro"), a faixa do lado ("detalhe") e a boca com o lado de dentro escuro ("dentro"); de lado (a sola para o leste) ou de sola
     para cima. O bico para o norte, o canto em (x, z)."""
     els = []
@@ -138,6 +139,41 @@ def tenis(x, z, de_lado=False, sola_para_cima=False, giro=0.0):
         els.append(_el((x + 0.2, 1, z + 0.5), (x + 3.3, 3, z + 7), "couro", rot=rot))
         els.append(_el((x + 0.15, 1.5, z + 2), (x + 3.35, 2.2, z + 5), "detalhe", rot=rot))
         els.append(_el((x + 0.6, 3, z + 4.2), (x + 2.9, 3.1, z + 6.4), "dentro", "u", rot=rot))
+    return els
+
+
+def tenis_pendurado(x, y, z, sola_ao_norte=True):
+    """O TENIS PENDURADO pelo cadarco (a frente F1 da rota nova, 27/11/2026: o do poste da rua da vila; o dono, 14/11/2026, "refazer para parecer
+    um tenis de verdade" e "reduzir para uma escala coerente"): um pe' de BICO PARA BAIXO, na medida de um tenis (~28 cm: 4,5 px de comprido,
+    2 de largo, 2 de alto no calcanhar, afinando para o bico), o calcanhar e a boca em cima. O canto de baixo do pe' em (x, y, z): a largura em
+    x (de x a x + 2), o comprido em y (o bico em y, a boca em y + 4,5) e a altura em z (a sola de 0,75 px do lado de fora, o peito do pe' e a
+    lingua do lado de dentro, por onde sai o cadarco). As texturas: "sola" (a borracha clara), "couro" (o cabedal na cor), "detalhe" (a
+    biqueira e a lingua, claras) e "dentro" (a boca escura). O calcado.tenis da 3I (o tenis perdido no chao) nao muda."""
+    s = 1 if sola_ao_norte else -1
+
+    def zz(a, b):
+        # a altura do pe' (de 0, a sola de fora, a 2, o peito de dentro) no z do mundo
+        return (z + a, z + b) if s == 1 else (z + 2 - b, z + 2 - a)
+
+    els = []
+    a, b = zz(0, 0.75)
+    els.append(_el((x, y, a), (x + 2, y + 4.5, b), "sola"))
+    # o cabedal: alto no calcanhar (de cima), baixo no bico (de baixo)
+    a, b = zz(0.75, 2)
+    els.append(_el((x + 0.1, y + 2.2, a), (x + 1.9, y + 4.3, b), "couro", "nsewd"))
+    a, b = zz(0.75, 1.55)
+    els.append(_el((x + 0.1, y + 0.5, a), (x + 1.9, y + 2.2, b), "couro", "nsewd"))
+    # a biqueira clara no bico
+    a, b = zz(0.75, 1.45)
+    els.append(_el((x + 0.15, y, a), (x + 1.85, y + 0.5, b), "detalhe", "nsewd"))
+    # a lingua clara no peito do pe' (do lado de dentro, por onde o cadarco sai), perto da boca
+    a, b = zz(2, 2.25)
+    els.append(_el((x + 0.55, y + 2.6, a), (x + 1.45, y + 4.2, b), "detalhe"))
+    # o colarinho do calcanhar: em cima, a boca escura (a face de cima com o "dentro": nenhuma face por cima de outra)
+    a, b = zz(0.75, 2)
+    gola = _el((x + 0.1, y + 4.3, a), (x + 1.9, y + 4.5, b), "couro", "nsewud")
+    gola["faces"]["up"] = {"texture": "#dentro"}
+    els.append(gola)
     return els
 
 

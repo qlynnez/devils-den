@@ -5,7 +5,11 @@
 
 O som orgânico vem de GRAVAÇÃO (as tomadas do ElevenLabs que o dono gerou, ou a reserva CC0 que ele baixa), nunca do código. Este script
 só CORTA, apara o silêncio das pontas, põe as rampas, iguala o nível, filtra as camadas da distância (o ar come o agudo) e codifica: nenhum
-som nasce aqui. A música "GHOSTEMANE - BONESAW" do zip do trailer NUNCA entra: a fonte é recusada pelo nome e pela duração (> 10 s).
+som ORGÂNICO nasce aqui. A música "GHOSTEMANE - BONESAW" do zip do trailer NUNCA entra: a fonte é recusada pelo nome e pela duração (> 10 s).
+
+A exceção (a J3, o susto que mata no escuro, 26/11/2026; o pedido da J3, item 10): o IMPACTO grave e o CHIADO que tocam por baixo da voz
+dela no susto nascem aqui, pelo gerador (a origem "codigo" da lista, o campo "gerador" da fonte, com a semente de cada variante). É o que a
+lição permite: o ruído e o baque, nunca a voz, a respiração ou o rangido. Mesma semente, mesmo som (bit a bit, como os outros .ogg).
 
 *** O QUE LÊ E O QUE ESCREVE ***
 
@@ -77,6 +81,9 @@ CLASSES = {
     "curto": {"rms": -20.0, "entra": 0.003, "sai": 0.030, "min": 0.10, "max": 0.50},
     "surdo": {"rms": -18.0, "entra": 0.003, "sai": 0.120, "min": 0.40, "max": 1.0},
     "longa": {"rms": -20.0, "entra": 0.040, "sai": 0.250, "min": 2.0, "max": 4.0},
+    # a J3 (26/11/2026): os do susto, feitos por código (o gerador abaixo)
+    "impacto": {"rms": -17.0, "entra": 0.002, "sai": 0.200, "min": 0.50, "max": 1.6},
+    "chiado": {"rms": -23.0, "entra": 0.120, "sai": 0.080, "min": 0.40, "max": 1.2},
 }
 PICO_MAXIMO = -1.0           # dBFS
 SURDO_HZ = 450.0             # o baque surdo (o golpe sem efeito): o golpe no aço sem o metal
@@ -106,6 +113,39 @@ def decodificar(dados):
     return np.frombuffer(p.stdout, dtype=np.float32).astype(np.float64)
 
 
+def gerar(fonte):
+    """A fonte FEITA POR CÓDIGO (a J3, o susto; a origem "codigo"): o "gerador" e a "semente" da fonte → as amostras (mono, 44,1 kHz).
+    Só o ruído e o baque (a lição o-som-organico-nao-sai-do-codigo): o IMPACTO é um baque grave que cai de tom (o seno que desce, o corpo
+    com um pouco de saturação e o estalo de ruído do ataque); o CHIADO é ruído na faixa de 1,5 a 9 kHz que sobe rápido e se desfaz, com o
+    tremor da amplitude. A semente muda os tons, os tempos e a textura de cada variante."""
+    r = np.random.default_rng(int(fonte["semente"]))
+    g = fonte["gerador"]
+    if g == "impacto":
+        dur = r.uniform(1.05, 1.35)
+        t = np.arange(int(dur * TAXA)) / TAXA
+        f0, f1 = r.uniform(92.0, 128.0), r.uniform(41.0, 56.0)
+        queda = r.uniform(0.10, 0.22)
+        freq = f1 + (f0 - f1) * np.exp(-t / queda)
+        fase = 2 * np.pi * np.cumsum(freq) / TAXA
+        corpo = np.sin(fase) + r.uniform(0.25, 0.45) * np.sin(2 * fase + r.uniform(0, np.pi))
+        env = np.exp(-t / r.uniform(0.30, 0.48)) * (1 - np.exp(-t / 0.004))
+        corpo = np.tanh(r.uniform(1.4, 2.4) * corpo * env)
+        ruido = filtrar(r.standard_normal(len(t)), r.uniform(500.0, 900.0), 4) * np.exp(-t / r.uniform(0.018, 0.035))
+        y = corpo + r.uniform(0.35, 0.6) * ruido / (np.max(np.abs(ruido)) + 1e-9)
+        return y / (np.max(np.abs(y)) + 1e-9)
+    if g == "chiado":
+        dur = r.uniform(0.75, 1.05)
+        t = np.arange(int(dur * TAXA)) / TAXA
+        y = filtrar(r.standard_normal(len(t)), r.uniform(1400.0, 1900.0), 2, "highpass")
+        y = filtrar(y, r.uniform(7000.0, 9500.0), 2)
+        sobe = r.uniform(0.18, 0.32)
+        env = np.where(t < sobe, (t / sobe) ** 2, np.exp(-(t - sobe) / r.uniform(0.14, 0.26)))
+        tremor = 1.0 + r.uniform(0.25, 0.45) * np.sin(2 * np.pi * r.uniform(17.0, 29.0) * t + r.uniform(0, np.pi))
+        y = y * env * tremor
+        return y / (np.max(np.abs(y)) + 1e-9)
+    sys.exit(f"o gerador {g} não existe (só o impacto e o chiado: a lição o-som-organico-nao-sai-do-codigo)")
+
+
 def achar_zip(pedido):
     for z in ([pedido] if pedido else []) + ZIPS:
         if z and os.path.isfile(z):
@@ -125,6 +165,10 @@ def carregar_fontes(lista, zip_pedido, pasta_fontes):
         motivo = recusada(f["arquivo"])
         if motivo:
             sys.exit(f"RECUSADA a fonte {fid}: {motivo}")
+        if "gerador" in f:
+            # a fonte feita por código (a J3): nada a ler do zip
+            fontes[fid] = gerar(f)
+            continue
         if pasta_fontes and os.path.isfile(os.path.join(pasta_fontes, f["arquivo"])):
             with open(os.path.join(pasta_fontes, f["arquivo"]), "rb") as h:
                 dados = h.read()
@@ -293,7 +337,7 @@ def linha_de_credito(lista, cid, camada):
     if f.get("url"):
         partes.append(f"url: {f['url']}")
     partes += [f"autor: {f.get('autor', o['autor'])}", f"licença: {o['licenca']}",
-               f"data: {f['data']} (gerado), {lista['atualizado']} (cortado)",
+               f"data: {f['data']} (gerado), {f.get('cortado', lista['atualizado'])} (cortado)",
                f"fonte: {f['arquivo']}, {trecho}{', ao contrário' if c.get('contrario') else ''}, a camada {camada}"]
     return " | ".join(partes)
 

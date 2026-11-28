@@ -16,9 +16,14 @@ import net.minecraft.world.entity.ai.goal.GoalSelector;
  * AS PRIORIDADES (o integrador, 20/11/2026 ~02:45): o abrigo (o pacote 2) usa 1 e 2 (a saída de emergência, o fugir do calor; o roer, a
  * porta, o arranhar), para interromper a caçada parada na parede; a caça usa ≥ 3: o boiar na água (só o pulo) em 3, e as metas da caça em 4
  * (as quatro são de fases diferentes, nunca disputam). O alvo é escrito pela percepção do {@link Caca}: nenhuma meta no {@code targetSelector}.
+ * <p>
+ * O SUSTO (a J3, 26/11/2026): a {@link MetaDoSusto} na prioridade 3, acima da investida (4) e abaixo do abrigo (1 e 2), na mesma do boiar (que
+ * só usa o pulo, a flag JUMP: as duas nunca disputam). No escuro, ela toma o lugar do aviso, do bote e do golpe da investida.
  */
 public final class MetasDaCaca {
 	public static final int PRIORIDADE_BOIAR = 3;
+	/** O susto que mata no escuro (a J3): acima da investida, abaixo do abrigo. */
+	public static final int PRIORIDADE_SUSTO = 3;
 	public static final int PRIORIDADE_CACA = 4;
 
 	private MetasDaCaca() {
@@ -27,6 +32,7 @@ public final class MetasDaCaca {
 	/** As metas (o {@code goalSelector}) e os alvos (o {@code targetSelector}) da caça. */
 	public static void registrar(CriaturaDoVirus criatura, GoalSelector metas, GoalSelector alvos) {
 		metas.addGoal(PRIORIDADE_BOIAR, new FloatGoal(criatura));
+		metas.addGoal(PRIORIDADE_SUSTO, new MetaDoSusto(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaFuga(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaInvestida(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaBusca(criatura));

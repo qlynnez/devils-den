@@ -9,7 +9,7 @@ import numpy as np
 
 import calcado
 import gera_rua as g
-from r4_base import B, E, F, R, bloco, deitar_x, mover, opaca, rng, rodar, salvar, vazia
+from r4_base import B, E, F, R, bloco, deitar_x, modelo, mover, opaca, rng, rodar, salvar, vazia
 from r4_base import chapa as _chapa
 from r4_cidade import _recortar
 
@@ -71,17 +71,33 @@ def texturas():
             t[y, x] = (*g.desbotar(np.array([[c]], float), 0.25, "pipa%d" % (x + 16 * y))[0, 0], 255)
     salvar(t, "pipa_papel")
     salvar(chapa("vareta", (190, 166, 112), 10, 0.08, 0.0), "vareta")
-    salvar(chapa("linha", (226, 224, 214), 4, 0.05, 0.0), "linha")
+    # a linha da pipa: o barbante velho, bege-cinza de 200 anos (a revisão da F1: o branco limpo de antes parecia uma abraçadeira nova)
+    salvar(chapa("linha", (172, 164, 146), 6, 0.12, 0.06, poeira=(120, 110, 92)), "linha")
     t = chapa("sacola", (220, 218, 208), 10, 0.10, 0.0)
     for y in range(16):
         for x in range(16):
             if (x * 7 + y * 3) % 11 == 0:
                 t[y, x, :3] = t[y, x, :3] * 0.85
     salvar(t, "sacola")
-    salvar(chapa("tenis_sola", (226, 224, 214), 8, 0.12), "tenis_sola")
+    # a sola: a borracha clara amarelada de 200 anos, com o SOLADO desenhado onde a UV explícita do tênis pendurado lê (as linhas 0 a 4 e as
+    # colunas 5 a 10: a face da sola tem 2 x 4,5 px e passa do bloco; a revisão da F1: a chapa lisa lia como uma placa branca): o salto um
+    # tom mais escuro (a linha 0, junto da boca), duas ranhuras escuras de 1 px atravessadas (as linhas 1 e 3) e a borda escura (as colunas
+    # 5, 7, 8 e 10: as beiradas das 4 faces); o conjunto um pouco mais escuro, a sola ainda clara
+    t = chapa("tenis_sola", (188, 182, 164), 8, 0.10)
+    for x in range(16):
+        t[0, x, :3] = t[0, x, :3] * 0.86
+        for y in (1, 3):
+            t[y, x, :3] = t[y, x, :3] * 0.52
+    for x in (5, 7, 8, 10):
+        for y in range(5):
+            t[y, x, :3] = t[y, x, :3] * 0.82
+    salvar(t, "tenis_sola")
     salvar(chapa("tenis_couro", (52, 74, 120), 10, 0.10), "tenis_couro")
     salvar(chapa("tenis_detalhe", (210, 210, 206), 6, 0.06, 0.0), "tenis_detalhe")
     salvar(chapa("tenis_dentro", (40, 38, 36), 6, 0.06, 0.0), "tenis_dentro")
+    # o cadarco (a F1 da rota nova, 27/11/2026; o dono: "duas linhas finas, iguais as da fiacao eletrica"; a P1: o cinza do cabo, 1 px): o
+    # cinza do CABO do FiosRenderer (0,22 = RGB 56), com o grao leve
+    salvar(chapa("cadarco", (56, 56, 56), 4, 0.05, 0.0, poeira=(70, 68, 64)), "cadarco")
     # a pista de obstaculos: as tabuas cinzentas de tempo, o tubo galvanizado, a malha do arame baixo, a corrente
     t = chapa("tabua_de_treino", (132, 120, 104), 16, 0.18, 0.08)
     for x in range(0, 16, 4):
@@ -406,36 +422,99 @@ def manilha(e):
 
 
 # ================================================================================================= a pipa presa
+# O APOIO DE VERDADE (a F1 da rota nova, 27/11/2026; o levantamento das ressalvas, 1.2): o pendurado encosta no apoio, nao na divisa do bloco.
+# O poste de metal e' a barra de 4 x 4 px no MEIO do bloco (de 6 a 10): o BRACO deitado, no bloco de cima do tenis e da sacola, fica em
+# y 22 a 26 e z 6 a 10 (ao longo do x: o tenis e a sacola ficam de traves, Rua4R.pipasNosPostes); o CANO em pe', no bloco ao sul da pipa e da
+# armacao, em x 6 a 10 e z 22 a 26. Antes (a 4R), o desenho supunha o apoio no y 16 e no z 16: o tenis, a sacola, a pipa e a armacao
+# ficavam a 6 px dele, no ar. A volta no apoio: os lados a 0,3 px das faces dele (a licao duas-faces-no-mesmo-plano-piscam) e o lado do
+# peso deitado na face (o de cima no braco; o de tras no cano, puxado pela pipa): dois solidos de costas nao piscam.
+BRACO = (22, 26, 6, 10)    # o braco: y de 22 a 26, z de 6 a 10
+CANO = (6, 10, 22, 26)     # o cano: x de 6 a 10, z de 22 a 26
+FOLGA_DO_APOIO = 0.3
+
+
+def _subida(x, y0, z0, y1, z1, t):
+    """O fio de 1 x 1 px de (y0, z0) a (y1, z1) na fatia x (de x a x + 1), girado em volta do eixo x (o eixo do braco) pelo angulo de 22,5
+    mais perto da inclinacao (o jogo so aceita 0, 22,5 e 45: a licao do cubo roxo); o comprido acerta a altura y1."""
+    ang = -22.5 if z1 < z0 else 22.5 if z1 > z0 else 0
+    c = math.cos(math.radians(ang))
+    comprido = (y1 - y0) / c
+    el = B((x, y0, z0 - 0.5), (x + 1, y0 + comprido, z0 + 0.5), t)
+    if ang:
+        el["rotation"] = R("x", ang, (x + 0.5, y0, z0))
+    return el
+
+
+def _volta_no_braco(x0, x1, t, lados="ns", de=None, ate=None):
+    """A volta por cima do braco (na fatia de x0 a x1, 1 px de grosso): o lado do norte e o do sul a 0,3 px das faces dele (z 4,7 a 5,7 e 10,3
+    a 11,3), do y 21,5 ao 26, e a travessa deitada na face de cima (y 26 a 27), de 'de' a 'ate' em z (sem eles, de um lado ao outro). 'lados':
+    os lados que descem ("ns" a volta inteira, a alca da sacola; "n" ou "s" a meia volta, o cadarco de um pe' so', que vai ate o no')."""
+    y0, y1, z0, z1 = BRACO
+    f = FOLGA_DO_APOIO
+    els = []
+    if "n" in lados:
+        els.append(B((x0, 21.5, z0 - f - 1), (x1, y1, z0 - f), t))
+    if "s" in lados:
+        els.append(B((x0, 21.5, z1 + f), (x1, y1, z1 + f + 1), t))
+    els.append(B((x0, y1, z0 - f - 1 if de is None else de), (x1, y1 + 1, z1 + f + 1 if ate is None else ate), t))
+    return els
+
+
+def _volta_no_cano(y0, t):
+    """A volta da linha no cano (de y0 a y0 + 1): os lados e a frente a 0,3 px das faces dele (o vao de x 5,7 a 10,3 e de z 21,7 a 26,3) e o
+    de tras deitado na face de tras (z 26), puxado pela pipa; 1 px de grosso."""
+    x0, x1, z0, z1 = CANO
+    f = FOLGA_DO_APOIO
+    y1 = y0 + 1
+    return [B((x0 - f - 1, y0, z0 - f - 1), (x1 + f + 1, y1, z0 - f), t), B((x0 - f - 1, y0, z0 - f), (x0 - f, y1, z1 + 1), t),
+            B((x1 + f, y0, z0 - f), (x1 + f + 1, y1, z1 + 1), t), B((x0 - f, y0, z1), (x1 + f, y1, z1 + 1), t)]
+
+
 def pipa(e):
     forma = e["forma"]
     t = {"p": "pipa_papel", "v": "vareta", "l": "linha", "s": "sacola", "sola": "tenis_sola", "couro": "tenis_couro", "detalhe": "tenis_detalhe",
-         "dentro": "tenis_dentro"}
+         "dentro": "tenis_dentro", "c": "cadarco"}
     if forma in (0, 1):
-        # a pipa enroscada (o losango de papel de pe, rente ao que a segura, no sul), as varetas em cruz, a rabiola e a linha dando voltas
+        # a pipa enroscada (o losango de papel de pe, de costas para o que a segura, no sul), as varetas em cruz, a rabiola e a linha: as voltas
+        # na frente dela (na arvore, o tronco e' cheio e comeca no z 16: o resto fica dentro dele) e a linha esticada ate o cano do poste, com
+        # a volta nele (um modelo so' serve aos dois apoios)
         els = [B((7.75, 1, 13.4), (8.25, 15, 13.9), "v"), B((2, 9.5, 13.4), (14, 10, 13.9), "v")]
         if forma == 0:
             els.append(E((3.8, 3.8, 14), (12.2, 12.2, 14.2), {"north": F("p"), "south": F("p")}, R("z", 45, (8, 8, 14.1))))
             els += [B((7.8, -1, 13.8), (8.2, 1, 14.2), "l"), B((7.2, -3, 13.6), (8.8, -1, 14.4), "p"), B((7.8, -5, 13.8), (8.2, -3, 14.2), "l"),
                     B((7.4, -7, 13.6), (8.6, -5, 14.4), "p")]
         else:
-            els += [B((9, 11, 13.9), (12, 13, 14.1), "p"), B((4, 4, 13.9), (6, 7, 14.1), "p")]
-        # a linha presa: as voltas em volta do apoio (do x 6 ao 10, do z 13,4 ao 16)
+            # os restos do papel rasgado presos nas varetas (a F1: antes, os dois pedaços boiavam longe delas, o PresosDa4RTest os achou soltos)
+            els += [B((9.5, 8.6, 13.9), (12.5, 10.8, 14.1), "p"), B((7.1, 3.2, 13.9), (9.0, 6.0, 14.1), "p")]
         els += [B((5.5, 14, 13.4), (10.5, 15, 16), "l"), B((6, 10, 14), (7, 15, 16), "l")]
+        # a linha esticada da pipa ao cano (1 px) e a volta nele
+        els += [B((7.5, 14, 16), (8.5, 15, CANO[2] - FOLGA_DO_APOIO - 1), "l")] + _volta_no_cano(14, "l")
         return "pipa_presa_%d" % forma, t, els, "pipa_papel"
     if forma == 2:
-        # o par de tenis pendurado pelos cadarcos (do apoio de cima, o y 16): cada tenis de bico para baixo
-        els = [B((6.5, 12, 7.5), (7.2, 16, 8.2), "l"), B((8.8, 12, 7.8), (9.5, 16, 8.5), "l"), B((7, 15.4, 7.5), (9.3, 16, 8.5), "l")]
-        for x, z in ((4.5, 6), (8.5, 7)):
-            sapato = calcado.tenis(0, 0)
-            deitado = deitar_x(sapato, 1)
-            mover(deitado, x, 12, z)
-            els += deitado
+        # o par de tenis pendurado pelos cadarcos: um pe' de cada lado do meio do braco, de bico para baixo, a boca a 4 e a 4,5 px abaixo dele;
+        # cada cadarco (1 px, o cinza do cabo) sobe da lingua do pe' ate o lado do braco, girado 22,5 graus, da' a volta por cima e os dois se
+        # juntam no no' em cima do braco (y 26,2 a 27,4, preso pelas travessas deitadas na face de cima)
+        # cada pe' torcido 22,5 graus no cadarco (em volta do eixo de pe', pelo meio da boca), um para cada lado: de qualquer lado se ve um
+        # pedaco da sola e um do cabedal (de chapado, a sola sozinha lia como uma placa branca)
+        els = rodar(calcado.tenis_pendurado(5.5, 13.5, 5.0, sola_ao_norte=True), "y", 22.5, (6.5, 18.0, 6.0))
+        els += rodar(calcado.tenis_pendurado(8.6, 13.0, 9.0, sola_ao_norte=False), "y", -22.5, (9.6, 17.5, 10.0))
+        lado_n = BRACO[2] - FOLGA_DO_APOIO - 0.5
+        lado_s = BRACO[3] + FOLGA_DO_APOIO + 0.5
+        els += [_subida(6.6, 17.9, 6.85, 21.6, lado_n, "c"), _subida(8.4, 17.4, 9.15, 21.6, lado_s, "c")]
+        els += _volta_no_braco(6.6, 7.6, "c", "n", ate=8.3) + _volta_no_braco(8.4, 9.4, "c", "s", de=7.7)
+        # o no': os dois cadarcos amarrados em cima do braco
+        els.append(B((7.1, 26.2, 7.3), (8.9, 27.4, 8.7), "c"))
         return "pipa_presa_2", t, els, "tenis_couro"
     if forma == 3:
-        # a sacola presa: amarrotada, presa pela alca no apoio de cima
-        els = [B((6, 12, 7), (10, 16, 9), "s"), B((4, 5, 5), (12, 12, 11), "s"), B((5, 3, 6), (11, 5, 10), "s"), B((5, 10, 4.5), (8, 12, 5), "s")]
+        # a sacola presa pela alca no braco: amarrotada logo embaixo dele (a boca a 3 px), as alcas subindo dos dois lados e a volta por cima
+        els = [B((5.4, 11.6, 6.3), (10.6, 17.2, 9.7), "s"), B((6.1, 10.4, 6.8), (9.6, 11.6, 9.2), "s"), B((6.4, 17.2, 6.9), (9.4, 19, 9.1), "s"),
+               B((4.8, 13, 5.7), (6.6, 15.6, 6.3), "s"), B((9.6, 15.2, 9.7), (11.2, 16.8, 10.3), "s")]
+        lado_n = BRACO[2] - FOLGA_DO_APOIO - 0.5
+        lado_s = BRACO[3] + FOLGA_DO_APOIO + 0.5
+        els += [_subida(7.0, 18.6, 6.9, 21.6, lado_n, "s"), _subida(8.0, 18.6, 9.1, 21.6, lado_s, "s")]
+        els += _volta_no_braco(7.0, 9.0, "s")
         return "pipa_presa_3", t, els, "sacola"
-    # a linha da pipa ate o chao (o fio fino de cima a baixo, uma volta no pe)
+    # a linha da pipa ate o chao (o fio fino de cima a baixo, uma volta no pe; nenhuma conta a poe no mundo)
     return "pipa_presa_4", t, [B((7.7, 0.5, 7.7), (8.3, 16, 8.3), "l"), B((5, 0, 6), (11, 0.5, 10), "l")], "linha"
 
 
@@ -738,7 +817,10 @@ def modelos():
     bloco("cavalete_com_pisca", {"forma": range(3)}, cavalete)
     bloco("pilarete", {"forma": range(10)}, pilarete)
     bloco("manilha", {"forma": range(4)}, manilha)
-    bloco("pipa_presa", {"forma": range(5)}, pipa)
+    bloco("pipa_presa", {"forma": range(5)}, pipa, item_de="pipa_presa_item")
+    # o ICONE do item (a revisão da F1): a pipa inteira sem a linha esticada ate' o cano e sem a volta nele (o que passa do z 16 saia do slot)
+    nome, t, els, part = pipa({"forma": 0})
+    modelo("pipa_presa_item", t, [e for e in els if e["to"][2] <= 16.0001], part)
     bloco("obstaculo_de_treino", {"forma": range(8)}, obstaculo)
     bloco("maca_de_lona", {"forma": range(5)}, maca)
     bloco("cadeira_de_campanha", {"forma": range(5), "cor": range(2)}, cadeira)

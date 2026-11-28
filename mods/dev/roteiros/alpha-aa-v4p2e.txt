@@ -18,6 +18,7 @@
 # passaram nas rodadas de 22/11 00:55 a 01:34; nos de 1800 a 3000 (a rodada do eab3c0db, 04:11) o fogo e a brecha caíram, a criatura longe.
 distancia 8
 mundo teste_alpha_aa_v4p2e 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando gamerule criaturasDaNoite false

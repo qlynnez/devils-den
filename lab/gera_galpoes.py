@@ -24,6 +24,7 @@ As texturas saem de lab/gera_texturas.py ("o terminal de carga e a estacao", sem
 import itertools
 import json
 import os
+import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources")
@@ -128,18 +129,32 @@ def letreiro_estacao():
     loot("letreiro_estacao", [{"type": "minecraft:item", "name": NS + "letreiro_estacao"}])
 
 
+# A MISTURA PELO CLIENTE no relogio das Ruinas (a F1 da rota nova, 27/11/2026; a P4 do dono, 14/11/2026: as rachaduras tambem nos outros
+# relogios): a estacao, a torre de 4 relogios e o centro da rotatoria, a ceu aberto ha 200 anos; a lista de cada hora com a face inteira, a
+# rachada e a quebrada (as texturas do lab/gera_texturas.py, o _relogio) e o peso (PROPOSTA do agente: o inteiro 30%, o rachado 40%, o
+# quebrado 30%; o medido vale). O cliente sorteia pela posicao (o MisturaDoClienteTest da decoracao confere a conta). --sem-mistura: a de antes.
+FACES_DO_RELOGIO = (("", 3), ("_rachado", 4), ("_quebrado", 3))
+SEM_MISTURA = "--sem-mistura" in sys.argv
+
+
 def relogio():
     variantes = {}
     for hora in range(4):
-        nome = "relogio_%d" % hora
-        modelo(nome, {"parent": "minecraft:block/cube", "textures": {
-            "particle": tex(nome), "north": tex(nome), "south": tex(nome), "east": tex("letreiro_lado"), "west": tex("letreiro_lado"),
-            "up": tex("letreiro_lado"), "down": tex("letreiro_lado")}})
+        for desgaste, _ in FACES_DO_RELOGIO:
+            nome = "relogio_%d%s" % (hora, desgaste)
+            modelo(nome, {"parent": "minecraft:block/cube", "textures": {
+                "particle": tex(nome), "north": tex(nome), "south": tex(nome), "east": tex("letreiro_lado"), "west": tex("letreiro_lado"),
+                "up": tex("letreiro_lado"), "down": tex("letreiro_lado")}})
         for facing, y in FACINGS.items():
-            v = {"model": NS + "block/" + nome}
-            if y:
-                v["y"] = y
-            variantes["facing=%s,hora=%d" % (facing, hora)] = v
+            lista = []
+            for desgaste, peso in FACES_DO_RELOGIO[:1] if SEM_MISTURA else FACES_DO_RELOGIO:
+                v = {"model": NS + "block/relogio_%d%s" % (hora, desgaste)}
+                if y:
+                    v["y"] = y
+                if peso != 1 and not SEM_MISTURA:
+                    v["weight"] = peso
+                lista.append(v)
+            variantes["facing=%s,hora=%d" % (facing, hora)] = lista[0] if len(lista) == 1 else lista
     estados("relogio", {"variants": variantes})
     item("relogio", {"parent": NS + "block/relogio_0"})
     loot("relogio", [{"type": "minecraft:item", "name": NS + "relogio"}])
@@ -311,10 +326,11 @@ def conferir():
                 print("ERRO", nome, estado, "casa com", quantos, "chaves")
                 erros += 1
         for v in bs.values():
-            m = v["model"].split("block/")[1]
-            if not os.path.exists(os.path.join(pasta_m, m + ".json")):
-                print("ERRO", nome, "modelo inexistente", m)
-                erros += 1
+            for w in v if isinstance(v, list) else [v]:
+                m = w["model"].split("block/")[1]
+                if not os.path.exists(os.path.join(pasta_m, m + ".json")):
+                    print("ERRO", nome, "modelo inexistente", m)
+                    erros += 1
     for n in ESCRITOS["block"]:
         m = json.load(open(os.path.join(pasta_m, n + ".json"), encoding="utf-8"))
         for e in m.get("elements", []):

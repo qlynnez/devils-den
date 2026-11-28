@@ -78,6 +78,21 @@ class RoteiroTest {
 		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo x semente_errada")));
 	}
 
+	@Test
+	void oMundoComADificuldade() {
+		// a J1 (26/11/2026): o 3º argumento do "mundo" escolhe onde se nasce; sem ele, o mundo de antes (o nascer do jogo)
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_j1 20261003 hardcore", "sair"));
+		assertEquals("hardcore", Roteiro.dificuldade(passos.get(0)));
+		for (String d : Roteiro.DIFICULDADES) {
+			assertEquals(d, Roteiro.dificuldade(Roteiro.ler(List.of("mundo teste_j1 20261003 " + d)).get(0)));
+		}
+		assertEquals(null, Roteiro.dificuldade(Roteiro.ler(List.of("mundo teste 20261003")).get(0)));
+		IllegalArgumentException errada = assertThrows(IllegalArgumentException.class,
+				() -> Roteiro.ler(List.of("mundo teste 20261003 medio")));
+		assertTrue(errada.getMessage().startsWith("linha 1") && errada.getMessage().contains("dificuldade desconhecida"), errada.getMessage());
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo teste 20261003 normal sobra")));
+	}
+
 	/**
 	 * O PASSO "chave" (M4A2h-e, 10/10/2026; a crítica do plano do M4A2h, 9): "chave queda_em_toda_metropole" liga a chave "todas" da queda na
 	 * metrópole só no mundo NOVO, então vem antes do "mundo". A prova, pela mesma conta do Roteiro: a chave depois do "mundo", sem o "mundo"

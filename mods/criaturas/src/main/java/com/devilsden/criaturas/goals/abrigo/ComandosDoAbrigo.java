@@ -6,6 +6,7 @@ import java.util.Locale;
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.noite.LugarDeNascer;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -17,6 +18,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,6 +38,11 @@ import net.minecraft.world.phys.AABB;
  * <li>{@code postos [X Z]}: as posições postas no chunk do jogador e nos 9 em volta (a marca que volta com o chunk); com X Z, o chunk de lá,
  * se está carregado (longe dele, a prova de que saiu da memória);</li>
  * <li>{@code fogueira SEGUNDOS}: a lenha das fogueiras a ≤ 8 blocos;</li>
+ * <li>{@code tocha}, {@code tocha SEGUNDOS} e {@code tocha relogio SEGUNDOS} (a J4, 26/11/2026): as luzes com relógio a ≤ 8 blocos (o resto,
+ * a janela do aviso, a idade); o resto delas; e o relógio a toda luz que queima a ≤ 8 blocos, com ou sem ele (a tocha do comando, a prova no
+ * jogo);</li>
+ * <li>{@code encenacoes} e {@code encenacoes zerar} (a J4): as encenações perto do fogo desde que o mundo abriu (o servidor subiu) ou desde o
+ * último zerar; a fração de verdade sai do GameTest {@code aFracaoDasEncenacoesPertoDoFogo};</li>
  * <li>{@code noite N [PESADA]}: a noite das criaturas a ≤ 64 blocos (a ponte provisória; no merge, o {@code setNoite} da entidade);</li>
  * <li>{@code estado}: as contas do abrigo da criatura mais perto.</li>
  * </ul>
@@ -56,11 +63,86 @@ final class ComandosDoAbrigo {
 										.executes(ComandosDoAbrigo::postosEm))))
 						.then(Commands.literal("fogueira").then(Commands.argument("segundos", IntegerArgumentType.integer(0, 3600))
 								.executes(ComandosDoAbrigo::fogueira)))
+						.then(Commands.literal("tocha").executes(ComandosDoAbrigo::tocha)
+								.then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600)).executes(ComandosDoAbrigo::tochaResto))
+								.then(Commands.literal("relogio").then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600))
+										.executes(ComandosDoAbrigo::tochaRelogio))))
+						.then(Commands.literal("encenacoes").executes(ComandosDoAbrigo::encenacoes)
+								.then(Commands.literal("zerar").executes(ComandosDoAbrigo::encenacoesZerar)))
 						.then(Commands.literal("noite").then(Commands.argument("n", IntegerArgumentType.integer(1, 999))
 								.executes(ctx -> noite(ctx, false))
 								.then(Commands.argument("pesada", BoolArgumentType.bool())
 										.executes(ctx -> noite(ctx, BoolArgumentType.getBool(ctx, "pesada"))))))
 						.then(Commands.literal("estado").executes(ComandosDoAbrigo::estado)))));
+	}
+
+	/** {@code tocha}: as luzes com relógio a ≤ 8 blocos. */
+	private static int tocha(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = ctx.getSource().getLevel();
+		List<BlockPos> perto = LuzesQueApagam.comRelogioPerto(level, jogador.blockPosition(), 8);
+		if (perto.isEmpty()) {
+			dizer(ctx, "[abrigo] tocha: nenhuma luz com relógio a ≤ 8 blocos");
+			return 0;
+		}
+		for (BlockPos p : perto) {
+			RelogiosDoChunk.Relogio r = LuzesQueApagam.relogio(level, p);
+			if (r == null) {
+				continue;
+			}
+			dizer(ctx, String.format(Locale.ROOT, "[abrigo] tocha em %d %d %d (%s): resta %.0f s, a janela do aviso %.0f s, posta há %.0f s",
+					p.getX(), p.getY(), p.getZ(), BuiltInRegistries.BLOCK.getKey(level.getBlockState(p).getBlock()), r.resto() / 20.0,
+					r.baixa() / 20.0, (level.getGameTime() - r.postaEm()) / 20.0));
+		}
+		return perto.size();
+	}
+
+	/** {@code tocha SEGUNDOS}: o resto das luzes com relógio a ≤ 8 blocos. */
+	private static int tochaResto(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = ctx.getSource().getLevel();
+		int segundos = IntegerArgumentType.getInteger(ctx, "segundos");
+		int n = 0;
+		for (BlockPos p : LuzesQueApagam.comRelogioPerto(level, jogador.blockPosition(), 8)) {
+			if (LuzesQueApagam.definirResto(level, p, segundos * 20)) {
+				n++;
+			}
+		}
+		dizer(ctx, String.format(Locale.ROOT, "[abrigo] tocha: %d luz(es) com %d s de resto", n, segundos));
+		return n;
+	}
+
+	/** {@code tocha relogio SEGUNDOS}: o relógio a toda luz que queima a ≤ 8 blocos, com ou sem ele. */
+	private static int tochaRelogio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = ctx.getSource().getLevel();
+		int segundos = IntegerArgumentType.getInteger(ctx, "segundos");
+		BlockPos c = jogador.blockPosition();
+		int n = 0;
+		for (BlockPos p : BlockPos.betweenClosed(c.offset(-8, -8, -8), c.offset(8, 8, 8))) {
+			BlockState s = level.getBlockState(p);
+			if (LuzesQueApagam.tipo(s.getBlock()) != null && LuzesQueApagam.darRelogio(level, p, s, segundos * 20)) {
+				n++;
+			}
+		}
+		dizer(ctx, String.format(Locale.ROOT, "[abrigo] tocha relogio: %d luz(es) com o relógio de %d s", n, segundos));
+		return n;
+	}
+
+	/** {@code encenacoes}: a medida do fogo (a Q50 b): se a fração passar de ~1 em 3, o +2 vira +1. */
+	private static int encenacoes(CommandContext<CommandSourceStack> ctx) {
+		int n = LugarDeNascer.encenacoes();
+		int f = LugarDeNascer.encenacoesNoFogo();
+		dizer(ctx, String.format(Locale.ROOT, "[medida] as encenações desde que o mundo abriu (ou o último zerar): %d; perto do fogo: %d (%.1f%%; o "
+				+ "teto é ~33%%)", n, f, n == 0 ? 0.0 : 100.0 * f / n));
+		return n;
+	}
+
+	/** {@code encenacoes zerar}: zera a conta (uma medida nova no mesmo mundo). */
+	private static int encenacoesZerar(CommandContext<CommandSourceStack> ctx) {
+		LugarDeNascer.zerarMedida();
+		dizer(ctx, "[medida] as encenações: a conta zerada");
+		return 1;
 	}
 
 	private static void dizer(CommandContext<CommandSourceStack> ctx, String texto) {

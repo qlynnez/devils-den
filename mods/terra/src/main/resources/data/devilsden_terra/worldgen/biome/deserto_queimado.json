@@ -35,7 +35,7 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "devilsden_terra:lago_de_lava_subterraneo"
     ],
     [],
     [],
@@ -44,7 +44,7 @@
     [],
     [],
     [
-      "minecraft:spring_lava"
+      "devilsden_terra:fonte_de_lava"
     ],
     [
       "minecraft:glow_lichen",

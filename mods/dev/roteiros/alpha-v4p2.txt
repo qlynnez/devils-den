@@ -6,6 +6,7 @@
 # 4. a fogueira que apaga sem lenha (a linha "[abrigo] fogueira_apagou" do log e as fotos acesa e apagada).
 distancia 8
 mundo teste_alpha_v4p2 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando gamerule criaturasDaNoite false

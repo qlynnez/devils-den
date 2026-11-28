@@ -1,5 +1,6 @@
 package com.devilsden.dev;
 
+import com.devilsden.dev.mapa.ComandosAguas;
 import com.devilsden.dev.mapa.TarefaMapa;
 
 import net.fabricmc.api.ModInitializer;
@@ -141,6 +142,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosSom.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosGraficos.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> RaizesDaAlpha.registrar(dispatcher));
+		// as águas secas (a B4 da rota nova, 28/11/2026): o /dd aguas mapa, perfis e ir
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosAguas.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);
