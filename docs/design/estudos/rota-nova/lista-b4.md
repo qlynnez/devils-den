@@ -69,3 +69,21 @@ precisam dos povoados (o mar refeito e a contagem). Se o integrador preferir as 
 **Fora da B4 (de outras frentes, nada cortado):** o mar e o miolo das lagoas no `proibido` dos povoados do mundo novo (a 8.1b); o
 relevo das águas, o bioma Fundo do Oceano e a fundura (a 10.1, ⚑ P21 o fundo, P32); as pontes, a ferrovia e os sítios conferidos (a 10.2 e
 seguintes).
+
+## O estado (28/11/2026, ~02:00)
+
+Todas as 17 linhas feitas; nenhum corte. O que mudou do que a lista dizia, e por quê:
+- **B4.4, as lagoas:** a 1ª versão conferia o mar em 16 pontos de um anel, e o `AguasNoMundoTest` achou um dedo de mar entre dois deles
+  (a costa do jogo tem ~50 blocos); agora uma grade de 16 em 16 no disco, até 32 além da bacia.
+- **B4.5, os rios:** a máscara calibrada pela medida (o CORTE 0,20 e a RAMPA 0,15, PROPOSTA): com o CORTE em 0, um terço do vale virava
+  rio, um a cada ~0,9 km de reta (rio demais, o risco 12 do levantamento).
+- **B4.11, a caixa:** o `ForaDaReserva` não se cria num teste (o `PlacementModifier` pede o Bootstrap do jogo): o teste confere a conta
+  da lista e as caixas no JSON.
+- **B4.14, o mundo igual:** a lava que ESCORRE muda de uma rodada para outra com o mesmo código; a prova compara o que a geração põe (a
+  lava parada, o magma, as alturas), e o roteiro `rota-b4-controle` (o DEPOIS de novo) mostra o tamanho da variação. Os números no doc 06.
+- **B4.16:** mais a lição nova [[../../../aprendizados/o-indice-da-feature-no-passo-e-a-semente-dela]] (88 lições).
+
+⚑ **Os achados para o integrador e o dono (a P21 e a P22):** com o padrão −0,19, a metrópole das rodadas (−2720, −4573) tem o centro no
+mar (a continentalidade −0,250), 55 das 176 origens fixas dos roteiros caem no mar, e 179 das 220 rodovias do censo de 32 × 32 km cruzam
+o mar (a P22 padrão, "some", apagaria a malha); o mar do jogo são dezenas de manchas de 1 a 5 km, e não um oceano. Com −0,30, a metrópole
+das rodadas fica inteira em terra. Os mapas e as fotos: as pranchas em `C:\Users\pedro\.devilsden-build\wt-rota-b4-build\pranchas\`.

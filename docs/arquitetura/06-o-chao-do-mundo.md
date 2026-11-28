@@ -345,7 +345,7 @@ porque a 10.1 faz o relevo da lagoa e do rio por funções de densidade da Terra
 - **As `Lagoas`:** geometria pura, no molde do vulcão: quadrados de 3.072, uma lagoa em 40% deles (~1 a cada 24 km²), o raio de 60 a 260
   com a borda ondulada (± 15%), o MIOLO até 60% do raio (o fundo chato; o que vai para o `proibido`) e a fundura de 6 a 15 blocos (para
   a 10.1, subindo suave até a borda). Nunca numa região vulcânica (a bacia a mais de 64 da maior região do vulcão mais perto) nem no mar
-  (o centro e 16 pontos fora da borda em terra). A bacia nunca sai do quadrado dela. O sal é o dos vulcões com o `0xA1FA_8401`.
+  (uma grade de 16 em 16 no disco até 32 além da bacia, toda em terra). A bacia nunca sai do quadrado dela. O sal é o dos vulcões com o `0xA1FA_8401`.
 PV = 1 − abs(3 abs(estranheza) − 2)- **Os `Rios`:** o corredor é o vale do jogo (os "picos e vales", o `ridges_folded`: PV = 1 − |3·|estranheza| − 2|) vezes a
   MÁSCARA, o ruído novo e lento `devilsden_terra:rios` (as oitavas −10 e −9): a força vai de 0 (o vale fica como está) a 1. As faixas
   para a 10.1: a várzea (PV de −0,85 a −0,75), a margem (de −0,93 a −0,85) e o canal (abaixo de −0,93). Zero no mar e nas regiões
@@ -360,14 +360,23 @@ ermo cairiam ~20 lagos de lava e ~6 de magma. Agora todo lugar de lago termina n
 (`ForaDaReserva`), que confere a caixa inteira do lago (de 0 a 15 em x e em z a partir do ponto: o `LakeFeature` do 1.20.1; a fonte de
 lava, ±8, PROPOSTA) na lista nova `TerrenoReservado.RESERVAS_DA_ROTA_NOVA`. Os lugares do jogo (`lake_lava_surface`,
 `lake_lava_underground`, `spring_lava`) viraram cópias nossas com o filtro, no MESMO lugar das listas dos 5 biomas (o índice da feature no
-passo dá a semente dela: trocar uma pela outra em todos os biomas mantém as sementes); os nossos (o magma, os contaminados, os do vulcão)
+passo dá a semente dela: trocar uma pela outra em todos os biomas mantém as sementes;
+[[../aprendizados/o-indice-da-feature-no-passo-e-a-semente-dela]]); os nossos (o magma, os contaminados, os do vulcão)
 ganharam o filtro no fim. A lista fica VAZIA até a 8.4a (a megalópole) e a 9.1 (os sítios), que se inscrevem só com a chave da rota nova;
 o filtro não gasta o sorteio e, vazia, diz sempre sim. O `ReservaDosLagosTest` confere as peças (a lista, as caixas no JSON, as cópias no
 lugar).
 
 **O mundo igual (a prova, o ANTES e o DEPOIS).** O roteiro `rota-b4-antes` (o código do main) e o `rota-b4` (o ramo, a lista vazia), no
 mundo novo `teste_rn_b4` da semente 20261003, fazem o `/dd mapa 384` nas mesmas 3 áreas (o Ermo de Pedra, a Floresta Morta e o vulcão mais
-perto de (0, 200, 0)): ⟨RESULTADO⟩.
+perto de (0, 200, 0)), e o `rota-b4-controle` repete o DEPOIS com o mesmo código. Nas 3 áreas (2.304 chunks cada), o que a GERAÇÃO
+põe sai igual no ANTES, no DEPOIS e no CONTROLE: a lava parada das fontes e dos lagos (49.404, 47.302 e 39.431 blocos), o magma
+radioativo (10.865) e as alturas (o mínimo, o máximo, a média e o histograma das colunas). O que muda é o que acontece DEPOIS da geração,
+com os ticks até a contagem: a lava que escorre (`flowing_lava`: 2.561, 2.154 e 2.188 no ermo) e o que ela queima ou cobre (o fogo, o
+arbusto morto, o líquen e o tronco morto, de 1 a 10 blocos; no mapa das alturas, de 0 a 44 pixels de 589.824). Entre o DEPOIS e o
+CONTROLE, com o mesmo código, muda do mesmo jeito (de 0 a 5 pixels; a lava que escorre, de 30 a 170 blocos), e o ANTES escorreu mais no
+ermo porque a geração levou 58 s, contra 45. O vulcão sai idêntico nos três, pixel a pixel. Se a troca dos lugares de lago tivesse mudado
+uma semente, a lava parada mudaria aos milhares (as saídas guardadas em `C:/Users/pedro/.devilsden-build/wt-rota-b4-build/antes/` e
+`.../depois/`).
 
 **As medidas do mundo de hoje (28/11/2026, a semente 20261003).**
 
@@ -383,7 +392,36 @@ perto de (0, 200, 0)): ⟨RESULTADO⟩.
 - **Os vales do jogo** (o `/dd biomas 2048 4`, 4 × 4 km a cada 4 blocos; a largura é o menor dos dois cortes, a linha e a coluna): o PV
   abaixo de −0,75 em 17,8% da área (a largura, a mediana 52 blocos e o 90º percentil 124), abaixo de −0,85 em 10,9% (32 e 80) e abaixo de
   −0,93 em 5,1% (16 e 40). Uma reta cruza um vale a cada ~320 blocos: sem a máscara, haveria rio demais.
-- ⟨AS MEDIDAS DO TESTE E DO DEPOIS⟩
+- **A conta é a do jogo:** os 409 pontos do CSV do jogo (o recorte em `mods/ruinas/src/test/resources/agua/`) batem com a conta
+  refeita do `AguasNoMundoTest` até 1,0·10⁻⁴ (a quantização do `Climate`), na continentalidade e na estranheza; e o `/dd aguas mapa` do
+  jogo e o teste contam os mesmos povoados no mar em cada limite (a tabela abaixo).
+- **A largura das faixas da costa** (o intervalo de continentalidade da faixa dividido pelo gradiente, nos pontos dela; a mediana, e o 10º e o 90º percentis): a costa do jogo
+  (−0,19 a −0,11) 49 blocos (25 e 127), a plataforma (−0,30 a −0,19) 67 (35 e 187) e o talude (−0,36 a −0,30) 36 (19 e 105). Da linha
+  de −0,19 ao fundo de −0,36 são ~100 blocos: o fundo de 30 a 45 blocos da 10.1 cai nessa largura, numa rampa de ~1 em 3.
+- **O chão de hoje na costa e nos vales** (o `/dd aguas perfis`, 8 rumos a partir da origem): na costa de −0,19, o lado da terra fica
+  de 3,8 a 22,2 blocos acima do lado do mar (a mediana 8,7; o chão do lado do mar de Y 56 a 62): o Leito Seco de hoje é uma bacia rasa
+  que já passa da linha da costa, e de cima a costa não se vê no chão (as fotos da prancha). Nos 8 canais de vale achados, a fundura vai
+  de 1 a 32 blocos (a mediana 8) e a largura do vale de 28 a 92 (a mediana 40).
+- **Os povoados de hoje no mar** (o censo de 32 × 32 km em volta da origem: 12 metrópoles, 168 vilas, 1.056 ruínas e 220 rodovias com
+  434 km; o mapa de hoje, sem a J2; o centro no mar / o disco encostando no mar):
+
+| o limite | o mar | metrópoles | vilas | ruínas | rodovias que cruzam o mar | a metrópole das rodadas (−2720, −4573) |
+|---|---|---|---|---|---|---|
+| −0,11 | 37,0% | 2 / 9 | 67 / 104 | 366 / 414 | 194 de 220 (175 km) | o centro no mar (c = −0,250) |
+| −0,19 (o padrão) | 28,4% | 2 / 9 | 56 / 90 | 276 / 331 | 179 de 220 (137 km) | o centro no mar |
+| −0,30 | 18,7% | 1 / 5 | 32 / 67 | 186 / 230 | 153 de 220 (89 km) | em terra, o disco inteiro |
+
+- ⚑ **Os achados para a P21 e a P22 (o integrador leva ao dono):** (1) o mar do jogo não é um oceano: são dezenas de manchas de 1 a 5 km
+  espalhadas pelo mapa inteiro (os mapas da prancha), e com o padrão −0,19 a rodovia que cruza o mar e some (a P22) levaria 179 das 220
+  rodovias do censo; (2) a metrópole das rodadas, a origem de quase todos os roteiros, tem o centro na plataforma (c = −0,250): cai no mar
+  com o padrão; das 176 origens fixas dos roteiros da semente, 55 caem no mar com o padrão, 74 com −0,11 e 36 com −0,30.
+- **As lagoas** (com o mar de −0,19, em 64 × 64 km): 57 em 441 quadrados (13%), uma a cada ~75 km², de raio 60 a 254 (a mediana 145),
+  nenhuma no mar nem no vulcão (32 pontos da borda de cada uma, conferidos). Sem mar, 36% dos quadrados (a CHANCE de 40% menos os
+  vulcões, uma a cada ~26 km²): o mar espalhado em manchas tira dois terços delas. No mapa do jogo de 32 × 32 km: 13 com o mar de −0,11,
+  14 com o de −0,19 e 22 com o de −0,30. ⚑ PROPOSTA: se o dono quiser mais lagoas, sobe a CHANCE.
+- **Os rios** (a máscara calibrada, o CORTE 0,20 e a RAMPA 0,15, em 6 × 6 km a cada 4): o corredor em 2,9% da área e em 15% do vale;
+  uma reta cruza um rio a cada ~1,8 km, e a rodovia, a cada ~1,4 km (com o mar de −0,19, no censo). Com o CORTE em 0 eram 6,1% da área,
+  32% do vale e um rio a cada ~0,9 km de reta. No mapa do jogo de 32 × 32 km, o corredor em 3,5% da área com o mar de −0,19.
 
 ## Onde quebra, e como se percebe
 
