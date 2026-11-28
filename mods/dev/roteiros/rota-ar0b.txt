@@ -1,0 +1,65 @@
+# A FRENTE AR0b DA ROTA NOVA (28/11/2026): a medida da oferta da Floresta Morta para as fazendas (o pedido em
+# docs/design/estudos/rota-nova/pedidos/AR0b.md; a linha na lista-area-rural.md). Só pergunta à fonte de biomas (o /dd biomas, sem gerar
+# terreno), no código do main 6d366aba, num mundo NOVO (o rodada_em.sh apaga o save antes):
+# a semente das rodadas, 20261003. A semente do dono (-977011983113982915, a do mundo da J2) roda o rota-ar0b-dono.txt.
+# O executor cria um mundo por roteiro, por isso as 2 sementes são 2 roteiros iguais (o rota-ar0b.txt e o rota-ar0b-dono.txt).
+#   1. o tempo num raio pequeno: 2 x 2 km a cada 8 blocos (65.536 pontos), em volta da origem;
+#   2. a área de 32,8 x 32,8 km em volta da origem (o raio 16.384) a cada 8 blocos (16,8 milhões de pontos), em 16 ladrilhos de
+#      8,2 x 8,2 km (o raio 4.096: 1,05 milhão de pontos cada, o tamanho do b4_vales da B4). Um /dd biomas só, com o raio 16.384, faria o
+#      CSV do clima de ~0,9 GB num StringBuilder (o pico de ~3 GB na memória do jogo); cada ladrilho faz ~60 MB. O "execute positioned"
+#      muda só o centro da amostra: o jogador fica parado onde nasceu, com a distância 2, e nenhum chunk se gera além dos do nascer.
+#      Os ladrilhos (o z de cima para baixo, o x da esquerda para a direita): o centro em (-12288 + 8192 x, -12288 + 8192 z).
+# A análise junta os ladrilhos: python lab/analisa_biomas.py --oferta <pasta de build>/run/saida ar0b_20261003
+# A chamada (as 2 sementes juntas, na fila do cliente):
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-ar0b rota-ar0b-dono
+limite 40
+distancia 2
+mundo teste_rn_ar0b_20261003 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando gamemode spectator
+sincronizar 4000
+# ---------------------------------------------------------------- 1. o tempo num raio pequeno
+comando execute positioned 0 64 0 run dd biomas 1024 8 ar0b_20261003_medida
+sincronizar 6000
+# ---------------------------------------------------------------- 2. os 16 ladrilhos da área (sem gerar terreno)
+comando execute positioned -12288 64 -12288 run dd biomas 4096 8 ar0b_20261003_z0x0
+sincronizar 12000
+comando execute positioned -4096 64 -12288 run dd biomas 4096 8 ar0b_20261003_z0x1
+sincronizar 12000
+comando execute positioned 4096 64 -12288 run dd biomas 4096 8 ar0b_20261003_z0x2
+sincronizar 12000
+comando execute positioned 12288 64 -12288 run dd biomas 4096 8 ar0b_20261003_z0x3
+sincronizar 12000
+comando execute positioned -12288 64 -4096 run dd biomas 4096 8 ar0b_20261003_z1x0
+sincronizar 12000
+comando execute positioned -4096 64 -4096 run dd biomas 4096 8 ar0b_20261003_z1x1
+sincronizar 12000
+comando execute positioned 4096 64 -4096 run dd biomas 4096 8 ar0b_20261003_z1x2
+sincronizar 12000
+comando execute positioned 12288 64 -4096 run dd biomas 4096 8 ar0b_20261003_z1x3
+sincronizar 12000
+comando execute positioned -12288 64 4096 run dd biomas 4096 8 ar0b_20261003_z2x0
+sincronizar 12000
+comando execute positioned -4096 64 4096 run dd biomas 4096 8 ar0b_20261003_z2x1
+sincronizar 12000
+comando execute positioned 4096 64 4096 run dd biomas 4096 8 ar0b_20261003_z2x2
+sincronizar 12000
+comando execute positioned 12288 64 4096 run dd biomas 4096 8 ar0b_20261003_z2x3
+sincronizar 12000
+comando execute positioned -12288 64 12288 run dd biomas 4096 8 ar0b_20261003_z3x0
+sincronizar 12000
+comando execute positioned -4096 64 12288 run dd biomas 4096 8 ar0b_20261003_z3x1
+sincronizar 12000
+comando execute positioned 4096 64 12288 run dd biomas 4096 8 ar0b_20261003_z3x2
+sincronizar 12000
+comando execute positioned 12288 64 12288 run dd biomas 4096 8 ar0b_20261003_z3x3
+sincronizar 12000
+aguardar_arquivo saida/ar0b_20261003_z3x3/biomas_amplo.json 36000
+sair
