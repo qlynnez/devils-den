@@ -195,3 +195,9 @@ Nenhum alto. Os consertos (a sub-frente J2-revisão, o commit `18b26641`, e a J2
   J2 (o `Frente3DTest`, o `Frente4STest`, o `Frente4DTest` e o `NadaDentroDeNadaTest`); a nova é a do mundo escalado. O "79" e o "por
   construção" da §3 valem para as do mapa de antes, menos essas linhas HOSPITAL.
 - **O corrimão do jogo:** o `Frente4STest.oCorrimaoDaJ2NoJogo` liga a regra do jogo (55%) e confere a fração e as variantes.
+- **O que ficou para depois** (baixos de texto da reverificação, fora do custo da rodada; o integrador, 28/11/2026):
+  - a 2ª passada do metrô (as 7 entradas depois do `PlantaDoMetro.de`), se o dono quiser o metrô igual ao de antes;
+  - o corpo do doc 10 com os números de antes (520, 3.368 e 11.560) e as notas da J2 depois do rodapé nos docs 10, 16 e 18;
+  - o "voltam a 2" dos bloqueios militares sem a ressalva da regra da J2;
+  - o texto do `BasesDoMundo:500`, o doc 16:26 e o número da 1ª consulta no doc 16;
+  - o doc 09 (a linha que a revisão pediu).
