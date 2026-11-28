@@ -115,7 +115,7 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
 - **A ruína da beira:** ela fica a 60 de folga dos DISCOS, os maiores; a que encostaria neles some.
 - **O save velho:** A emenda fica na divisa dos chunks já gerados, onde ela passar, também no miolo: a cidade gerada pela metade sai com a outra metade de outra planta, com prédios e crateras cortados (o tipo dos lotes pela distância ÷ o disco, os estabelecimentos e as explosões pela área, as fachadas); os sítios de fora (o aeroporto, a base, o presídio, o aterro, a mina) também andam com o disco, e os bloqueios militares que a regra da J2 tira somem só nos chunks novos. Nada de chave do mundo: use um mundo novo ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]).
 - **A revisão (28/11/2026):** a vila escolhe os n = 1 + sorteado/45 primeiros como antes e as vagas a mais pulam o hospital e o shopping
-  (as frações deles no `kitPlanejado` ficam as de antes: 14,4% e 8,7%); os outros tipos crescem com a área (o kit 3,09 → 3,56). A
+  (as frações deles no `kitPlanejado` ficam as de antes: 14,4% e 8,7%); o total dos estabelecimentos grandes da vila cresce ×1,15 a ×1,19 (o medido; não ×1,3: as vagas a mais pulam o hospital e o shopping, e as chances cortam), e a mistura muda (os bombeiros e o galpão quase dobram). ⚑ Vai ao dono pelo integrador, com o padrão (A), deixar assim; até ele responder, a catraca no total (o `PlantasEscaladasTest`, ≥ ×1,15) não deixa o número cair calado (o kit 3,09 → 3,56). A
   metrópole do jogo ganha 7 entradas no fim da ordem dos quarteirões inteiros (12,58 → 16,17, ×1,285); as estações dos compartilhados
   6,83 → 8,67. A vila que encostaria numa metrópole é aparada a 16 do disco dela (`Povoados.aparada`: 5 em 2.000 × 2.000 células). As
   buscas da ferrovia e das pistas usam o `Povoados.MAIOR_DISCO` (593). O gancho da fachada (o `FachadasDaJ2`) já entrou nas plantas, antes
@@ -2817,3 +2817,7 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   fora) e pelas fotos (`/dd ir_predio TIPO 0 quina ...`).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[09-os-carros]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[23-o-som]] (o material e o som dos blocos das Ruínas, a S0)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+
+> **A reverificação da J2 (28/11/2026):** a regra da 1R também nas vagas a mais (a vila não repete o kit completo de uma vizinha de
+> prioridade maior), a planta da vila igual ao planejado; a 1ª visita custa mais na metrópole maior: 11,5 → 14,5 s (+26%) na 2ª rodada, que bate com a conta da planta da metrópole no teste (+35%, de 218 para 295 ms; com o gancho da fachada, de 159 para 313 ms) e com a sonda da reverificação; a 1ª rodada (12,9 → 11,9 s) teve a máquina dividida com as outras frentes; a vila aparada pode ficar MENOR que no mapa de antes: até 0,53 da área (10 das 23 aparadas nos 5 sais da reverificação; no sal do teste, o disco 84 contra o sorteado 106, com 33 prédios contra 59); é ~1 vila em 1,3 milhão (a colada numa metrópole). ⚑ Vai ao dono com o padrão: a vila aparada, sem sobreposição e sem sumir; as 7 entradas a mais da metrópole entram antes
+> do metrô e tiram 4 estações e 16 acessos em 150 metrópoles (a lista da J2, §9).

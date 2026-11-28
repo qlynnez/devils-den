@@ -2192,8 +2192,7 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   repetidas ÷ vista da oficina 0,64 → 0,644, do galpão 0,54 → 0,590, da loja 0,39 → 0,402, da conveniência 0,27 → 0,283, da farmácia
   0,24 → 0,256 e da torre 0,83 → 0,840; o veículo gêmeo 0,13 → 0,133; a bicicleta em cima 0,34 → 0,367; o caminhão de lixo 0,567 →
   0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
-  vê mais prédios (a repetição ÷ vista sobe); no galpão, também as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 2º
-  galpão. Depois da revisão (28/11/2026), subiram de novo ao medido a oficina 0,648, o galpão 0,614, a escola 0,195 e o mercado 0,132
+  vê mais prédios (a repetição ÷ vista sobe); no galpão, também as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 3º galpão de quarteirão (17 de 150 metrópoles) e o 2º fica mais comum (59 → 71 de 150); a escola e o mercado também estão nas 7 entradas novas, junto da subida das duas catracas deles. Depois da revisão (28/11/2026), subiram de novo ao medido a oficina 0,648, o galpão 0,614, a escola 0,195 e o mercado 0,132
   (as do dono, 25/10/2026), a bicicleta 0,383 e o bota-fora 0,467. Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
   geração (os bloqueios militares: a `BasesDoMundo`; a fachada: o `FachadasDaJ2`), e o corrimão do corredor do hospital desceu de 65% para
   55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). As duas que sobravam (a
@@ -2207,7 +2206,7 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   e a decoração guardam contas em mapas estáticos pela semente: os dois mapas do mesmo sal nunca na mesma classe de teste (o Carros
   esquece os dele depois de cada classe, o `EsquecerDepoisDaClasse`; a decoração, não).
 - **O roteiro `ajuste-j2-povoados.txt`** (o mundo novo `teste_j2_povoados`, a semente do dono -977011983113982915): o `dd povoados` em
-  volta do spawn, a vila e a metrópole mais perto de cima e da rua (a câmera na borda de antes, de frente para o centro), e a 1ª visita à
+  volta do spawn, a vila e a metrópole mais perto de cima e da rua (a câmera da vila no anel novo, r ≈ 156, e a da metrópole na borda de antes, r 425, de frente para o centro; o `dd ir` põe a câmera em X, Z, sem recuo), e a 1ª visita à
   metrópole pelo `dd metropole ir rotatoria 0 cima 0 6` (o tempo: a linha "Can't keep up" do servidor). O ANTES roda no main
   (`75f4226c`) no próprio worktree da J2 (o checkout do main, o roteiro fora do Git), o DEPOIS no ramo.
 

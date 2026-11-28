@@ -717,3 +717,8 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
   metrô e trocar as tabelas de cima.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[respostas-do-ajuste-m4a]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]]
+
+> **A J2, a reverificação (28/11/2026):** no mapa do jogo, as 7 entradas a mais dos quarteirões inteiros entram antes do
+> `PlantaDoMetro.de` e tiram do metrô 4 estações e 16 acessos em 150 metrópoles (a medida da reverificação; a 2ª passada depois do metrô
+> não coube no custo). Contra o mapa de antes, o metrô do jogo ainda cresce com o disco: nas 12 metrópoles do `PlantasEscaladasTest`, as
+> estações 46 → 56 e os acessos 78 → 94.

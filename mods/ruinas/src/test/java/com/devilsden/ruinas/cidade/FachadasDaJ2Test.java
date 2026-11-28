@@ -32,6 +32,11 @@ class FachadasDaJ2Test {
 	static final double[] PESOS = {25, 25, 25, 25};
 
 	static Rodovias mundo(long sal, boolean doJogo) {
+		return mundo(sal, doJogo, false);
+	}
+
+	/** O mundo do sal; 'todas': a queda de avião em toda metrópole (a chave do mundo da variedade). */
+	static Rodovias mundo(long sal, boolean doJogo, boolean todas) {
 		Povoados p = doJogo ? Povoados.doJogo(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z))
 				: new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
 		com.devilsden.ruinas.povoado.Ferrovias.Vulcoes vulcoes = (x0, z0, x1, z1) -> {
@@ -44,7 +49,27 @@ class FachadasDaJ2Test {
 			}
 			return c;
 		};
-		return new Rodovias(p, RelevoDeMentira::chao, vulcoes, (x, z) -> PESOS, false);
+		return new Rodovias(p, RelevoDeMentira::chao, vulcoes, (x, z) -> PESOS, todas);
+	}
+
+	/**
+	 * A REGRA NA METRÓPOLE COM A QUEDA (a reverificação da J2, 28/11/2026: a prova de cima passava também com o código de antes do conserto,
+	 * porque nenhuma sorteada para a queda tinha par). No mundo 11 do jogo com a queda em TODA metrópole, a metrópole do par de galpões (a
+	 * célula de metrópole 13, 3: o par a ~73 blocos da cheia de 27/11) tem o par sem a regra e nenhum com ela. Com o código de antes (a regra
+	 * fora das metrópoles com a queda), o par ficava, e esta prova reprova.
+	 */
+	@Test
+	void naMetropoleComAQuedaARegraRoda() {
+		Rodovias semRegra = mundo(11, true, true);
+		Rodovias comRegra = mundo(11, true, true);
+		Povoado m = comRegra.povoados().metropoleDaCelula(13, 3);
+		org.junit.jupiter.api.Assertions.assertNotNull(m, "a metrópole do par de galpões");
+		int antes = pares(FachadasDaJ2.semARegra(() -> List.copyOf(predios(semRegra, m))));
+		int depois = pares(predios(comRegra, m));
+		System.out.printf(Locale.ROOT, "[medida] a regra da fachada na metrópole (%d, %d) com a queda: %d pares sem a regra, %d com ela%n", m.x(), m.z(),
+				antes, depois);
+		assertTrue(antes > 0, "a metrópole com a queda não tem o par sem a regra: a prova não mede nada");
+		assertEquals(0, depois, "a fachada repetida à vista na metrópole com a queda");
 	}
 
 	/** As metrópoles do mundo inteiro (98 x 98 km) e as vilas das células de vila de 20 a 31 (a janela de 24 x 24 km no meio do mundo). */
