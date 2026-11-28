@@ -378,13 +378,20 @@ public final class PlantaDaVila implements Planta {
 		// perto do centro; o galpão e os bombeiros, os de fora): cada tipo fica no lugar de sempre, só o conjunto muda. Na regra de antes, os
 		// mesmos sorteios e a mesma ordem de antes
 		List<Tipo> escolhidos = new ArrayList<>();
-		for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
-			Tipo tipo = ordem[k];
-			double sorte = comVocacao ? dadoDaVocacao(this.vila, povoados, tentativa * 16L + k, C_SORTEIO) : povoados.dado(sv, 20 + k, 501);
-			if (!cabe(tipo, this.vila) || sorte >= chance[k] || escolhidos.size() >= daBase && soNaBase(tipo)) {
-				continue;
+		if (comVocacao) {
+			// a revisão da J2 (28/11/2026): a planta é o planejado (com a regra da 1R nas vagas a mais), na ordem, cortado pelos quarteirões
+			// livres; no mapa de antes, o mesmo laço de antes (as vagas são as da base)
+			List<Tipo> planejados = planejadoEmOrdem(this.vila, povoados, tentativa, quantosEstabelecimentos(this.vila), kitsDasVizinhas(this.vila, povoados, 0));
+			escolhidos.addAll(planejados.subList(0, Math.min(quantos, planejados.size())));
+		} else {
+			for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
+				Tipo tipo = ordem[k];
+				double sorte = povoados.dado(sv, 20 + k, 501);
+				if (!cabe(tipo, this.vila) || sorte >= chance[k] || escolhidos.size() >= daBase && soNaBase(tipo)) {
+					continue;
+				}
+				escolhidos.add(tipo);
 			}
-			escolhidos.add(tipo);
 		}
 		if (comVocacao) {
 			List<Tipo> deAntes = List.of(Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO);
@@ -487,7 +494,82 @@ public final class PlantaDaVila implements Planta {
 	 * bastando; quando faltam, a vila fica com os primeiros): o conjunto, ordenado pelo nome.
 	 */
 	public static java.util.SortedSet<String> kitPlanejado(Povoado vila, Povoados povoados, int t) {
-		return planejado(vila, povoados, t, quantosEstabelecimentos(vila));
+		return nomes(planejadoEmOrdem(vila, povoados, t, quantosEstabelecimentos(vila), kitsDasVizinhas(vila, povoados, 0)));
+	}
+
+	/** Os kits completos guardados, por mundo e pela semente da vila (a conta das vizinhas é recursiva: cada uma, uma vez). */
+	private static final java.util.Map<Povoados, java.util.Map<Long, java.util.SortedSet<String>>> KITS_COMPLETOS = new java.util.WeakHashMap<>();
+
+	/**
+	 * Os KITS COMPLETOS das vizinhas de prioridade maior (a regra da 1R no mapa do jogo, a reverificação da J2, 28/11/2026): a vaga a mais
+	 * que completaria o kit igual ao de uma delas é pulada. No mapa de antes não há vaga a mais, e a regra não entra.
+	 */
+	static java.util.Set<java.util.SortedSet<String>> kitsDasVizinhas(Povoado vila, Povoados povoados, int fundo) {
+		java.util.Set<java.util.SortedSet<String>> l = new java.util.HashSet<>();
+		if (quantosEstabelecimentos(vila) <= baseDosEstabelecimentos(vila) || fundo >= 40) {
+			return l;
+		}
+		long minha = prioridade(vila, povoados);
+		for (Povoado u : vizinhas(vila, povoados)) {
+			long dela = prioridade(u, povoados);
+			if (dela > minha || dela == minha && u.semente() > vila.semente()) {
+				l.add(kitCompleto(u, povoados, fundo + 1));
+			}
+		}
+		return l;
+	}
+
+	/** O kit completo da vila (o planejado na tentativa dela, com a regra da 1R), guardado. */
+	private static java.util.SortedSet<String> kitCompleto(Povoado vila, Povoados povoados, int fundo) {
+		synchronized (KITS_COMPLETOS) {
+			java.util.SortedSet<String> achado = KITS_COMPLETOS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).get(vila.semente());
+			if (achado != null) {
+				return achado;
+			}
+		}
+		java.util.SortedSet<String> kit = nomes(planejadoEmOrdem(vila, povoados, tentativa(vila, povoados), quantosEstabelecimentos(vila),
+				kitsDasVizinhas(vila, povoados, fundo)));
+		synchronized (KITS_COMPLETOS) {
+			KITS_COMPLETOS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).put(vila.semente(), kit);
+		}
+		return kit;
+	}
+
+	private static java.util.SortedSet<String> nomes(List<Tipo> tipos) {
+		java.util.SortedSet<String> l = new java.util.TreeSet<>();
+		for (Tipo tipo : tipos) {
+			l.add(tipo.name());
+		}
+		return l;
+	}
+
+	/**
+	 * O planejado EM ORDEM (a ordem da escolha) com até 'quantos': os da base (com o hospital e o shopping) e as vagas a mais, que pulam os
+	 * dois (soNaBase) e, na última vaga, o tipo que completaria o kit igual a um dos 'proibidos' (os kits completos das vizinhas de
+	 * prioridade maior: a regra da 1R). A planta pega o começo desta lista, cortado pelos quarteirões livres.
+	 */
+	static List<Tipo> planejadoEmOrdem(Povoado vila, Povoados povoados, int t, int quantos, java.util.Set<java.util.SortedSet<String>> proibidos) {
+		Kit kit = kit(vila, povoados, t);
+		List<Tipo> l = new ArrayList<>();
+		java.util.SortedSet<String> nomes = new java.util.TreeSet<>();
+		int daBase = Math.min(quantos, baseDosEstabelecimentos(vila));
+		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
+			Tipo tipo = kit.ordem()[k];
+			if (!cabe(tipo, vila) || l.size() >= daBase && soNaBase(tipo)
+					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
+				continue;
+			}
+			if (l.size() >= daBase && l.size() == quantos - 1 && !proibidos.isEmpty()) {
+				java.util.SortedSet<String> completo = new java.util.TreeSet<>(nomes);
+				completo.add(tipo.name());
+				if (proibidos.contains(completo)) {
+					continue;
+				}
+			}
+			l.add(tipo);
+			nomes.add(tipo.name());
+		}
+		return l;
 	}
 
 	/**
@@ -501,18 +583,7 @@ public final class PlantaDaVila implements Planta {
 
 	/** O planejado com até 'quantos': os da base (com o hospital e o shopping) e as vagas a mais, que pulam os dois (soNaBase). */
 	private static java.util.SortedSet<String> planejado(Povoado vila, Povoados povoados, int t, int quantos) {
-		Kit kit = kit(vila, povoados, t);
-		java.util.SortedSet<String> l = new java.util.TreeSet<>();
-		int daBase = Math.min(quantos, baseDosEstabelecimentos(vila));
-		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
-			Tipo tipo = kit.ordem()[k];
-			if (!cabe(tipo, vila) || l.size() >= daBase && soNaBase(tipo)
-					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
-				continue;
-			}
-			l.add(tipo.name());
-		}
-		return l;
+		return nomes(planejadoEmOrdem(vila, povoados, t, quantos, java.util.Set.of()));
 	}
 
 	/**

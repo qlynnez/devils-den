@@ -60,6 +60,8 @@ class PlantasEscaladasTest {
 		long bloqueios;
 		long quarteiroes;
 		long estacoes;
+		long metroEstacoes;
+		long metroAcessos;
 		int comMetro;
 		double alemDaBorda = Double.NEGATIVE_INFINITY;
 		long nanos;
@@ -116,6 +118,8 @@ class PlantasEscaladasTest {
 					long ns = System.nanoTime() - t0;
 					c.somar(m, pl, ns);
 					c.comMetro += pl.metro() != null ? 1 : 0;
+					c.metroEstacoes += pl.metro() != null ? pl.metro().estacoes().size() : 0;
+					c.metroAcessos += pl.metro() != null ? pl.metro().acessos().size() : 0;
 					c.bloqueios += r.bloqueios(m).lista().size();
 					c.quarteiroes += pl.quarteiroesInteiros();
 					c.estacoes += estacoes(r, m, pl);
@@ -123,6 +127,7 @@ class PlantasEscaladasTest {
 			}
 		}
 		int vilas = 0;
+		int divergencias = 0;
 		for (int cx = 0; cx < 48 && vilas < 40; cx++) {
 			for (int cz = 0; cz < 48 && vilas < 40; cz++) {
 				Povoado va = pa.noDaCelula(cx, cz);
@@ -139,6 +144,19 @@ class PlantasEscaladasTest {
 				j[1].somar(vj, plj, System.nanoTime() - t0);
 				// o planejado (a vocação das vizinhas) e o feito leem o mesmo número de estabelecimentos
 				assertTrue(PlantaDaVila.kitPlanejado(vj, pj, PlantaDaVila.tentativa(vj, pj)).size() <= PlantaDaVila.quantosEstabelecimentos(vj));
+				// a planta do jogo É o planejado, ou o começo dele cortado pelos quarteirões livres (a reverificação da J2, 28/11/2026: a prova do
+				// hospital e do shopping lê o planejado; aqui, o laço que põe os prédios)
+				List<Predio.Tipo> emOrdem = PlantaDaVila.planejadoEmOrdem(vj, pj, PlantaDaVila.tentativa(vj, pj), PlantaDaVila.quantosEstabelecimentos(vj),
+						PlantaDaVila.kitsDasVizinhas(vj, pj, 0));
+				java.util.Set<Predio.Tipo> naPlanta = new java.util.HashSet<>();
+				for (Predio pr : plj.predios()) {
+					if (ESTABELECIMENTOS.contains(pr.tipo())) {
+						naPlanta.add(pr.tipo());
+					}
+				}
+				if (naPlanta.size() > emOrdem.size() || !naPlanta.equals(new java.util.HashSet<>(emOrdem.subList(0, naPlanta.size())))) {
+					divergencias++;
+				}
 			}
 		}
 		int ruinas = 0;
@@ -170,6 +188,17 @@ class PlantasEscaladasTest {
 				+ "compartilhados postas por metrópole %.2f → %.2f (×%.3f)%n", (double) a[2].quarteiroes / a[2].cidades, (double) j[2].quarteiroes / j[2].cidades,
 				quarteiroes, (double) a[2].estacoes / a[2].cidades, (double) j[2].estacoes / j[2].cidades, (double) j[2].estacoes / Math.max(1, a[2].estacoes));
 		assertTrue(quarteiroes >= 1.2 && quarteiroes <= 1.4, "os quarteirões inteiros não cresceram com a área: ×" + quarteiroes);
+		// a reverificação da J2 (28/11/2026): as estações dos compartilhados numa faixa (o medido, ×1,268); a planta da vila igual ao planejado;
+		// a catraca do total dos estabelecimentos grandes da vila (o medido, ×1,15 a ×1,19: não pode cair calado); o metrô, só impresso
+		double estacoes = (double) j[2].estacoes / Math.max(1, a[2].estacoes);
+		double grandes = (double) j[1].estabelecimentos / Math.max(1, a[1].estabelecimentos);
+		System.out.printf(Locale.ROOT, "[medida] J2, a reverificação: as estações dos compartilhados ×%.3f; os estabelecimentos grandes da vila %d → %d (×%.3f); "
+				+ "a planta diferente do planejado em %d de %d vilas; o metrô das metrópoles: as estações %d → %d, os acessos %d → %d%n", estacoes,
+				a[1].estabelecimentos, j[1].estabelecimentos, grandes, divergencias, vilas, a[2].metroEstacoes, j[2].metroEstacoes, a[2].metroAcessos,
+				j[2].metroAcessos);
+		assertTrue(estacoes >= 1.15 && estacoes <= 1.4, "as estações dos compartilhados fora de ×1,15 a ×1,4: ×" + estacoes);
+		assertEquals(0, divergencias, "a planta da vila diferente do planejado (ou do começo dele)");
+		assertTrue(grandes >= 1.15, "o total dos estabelecimentos grandes da vila caiu: ×" + grandes);
 		// a densidade dos prédios fica a de antes (a grade enche o disco maior); as explosões crescem com a área
 		for (int k = 1; k < 3; k++) {
 			double densidade = (j[k].predios / j[k].km2) / (a[k].predios / a[k].km2);
