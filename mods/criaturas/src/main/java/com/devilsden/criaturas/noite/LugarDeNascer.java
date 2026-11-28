@@ -58,6 +58,10 @@ public final class LugarDeNascer {
 
 	/** Um lugar achado: os pés, a nota e o porquê; {@code fogo}, perto do fogo (o +2 da Q50 b; a medida da fração). */
 	public record Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque, boolean fogo) {
+		/** O de antes da medida do fogo (o {@code TesteDoDiretor} e quem mais o cria com os 6 campos): longe do fogo. */
+		public Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque) {
+			this(pos, nota, chaoMole, ceuAtras, coberto, porque, false);
+		}
 	}
 
 	private LugarDeNascer() {
