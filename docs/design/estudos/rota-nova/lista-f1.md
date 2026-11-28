@@ -78,4 +78,11 @@ cobre: a 1ª tarefa da frente F1 (o pedido em `pedidos/F1.md`; o pedido completo
 - **As fotos:** o roteiro novo (o /dd mira a altura de verdade da peça, o rumo livre mais perto do pedido, o `/dd decoracao4r perto` acha o
   mostrador da estação, da torre e do escritório), rodado no ANTES com os recursos e o `FiosRenderer` do main (a1cfbcca) postos no ramo só
   durante a rodada, e no DEPOIS com tudo; as pranchas refeitas.
+- **O resultado das rodadas (28/11/2026):** o ANTES (03:02 a 03:17, os recursos e o `FiosRenderer` do main) e o DEPOIS (03:24 a 03:40)
+  com o mesmo `rota-f1`, nenhum "Invalid rotation" nem "Failed to load model"; as pranchas `f1-tenis.jpg`, `f1-presos.jpg`,
+  `f1-relogios.jpg`, `f1-relogios-no-mundo.jpg` e `f1-fios.jpg` refeitas (a `f1-depois-no-mundo.jpg` saiu). O relógio das Ruínas no mundo
+  saiu nas torres da rotatória com estrago 1 (a da metrópole das rodadas e a de (2347, 8633)). **Não deu:** o mostrador da estação (as
+  duas estações perto das origens não têm o relógio, e o `rota-f1-b` não achou estação a até 6.000 blocos da metrópole nem torre de
+  estrago 0 entre as 6 seguintes); o 1º escritório não tem relógio a até 24 blocos (fica fora da prancha). O `rota-f1-b` rodou só no
+  DEPOIS (achou a outra face da mesma torre) e não entra nas pranchas.
 
