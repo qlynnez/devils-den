@@ -1328,7 +1328,16 @@ ele) e `encenacoes` (a medida do fogo); o roteiro `mods/dev/roteiros/ajuste-j4-t
 **O que o medido mostrou** (26/11/2026, na vaga leve): o `LuzesQueApagamTest` 3 de 3: a tocha de 3,0 a 6,0 min, a lanterna de 10,0 a 15,0,
 a janela de 20 a 40 s; a chuva apaga a tocha exposta em 4,9 s na mediana, 95% em 20,8 s, 94,5% até 20 s (200.000 sorteios, a fase do pulso
 junto); o anexo com 3 relógios grava com o chunk e volta igual. O `AbrigoTest` (5 de 5) e o `LinguasDasCriaturasTest` (1 de 1) seguem
-verdes.
+verdes. Os GameTests no cliente (o roteiro `ajuste-j4-gametests`, no mundo Devils Den; 28/11/2026 00:11, com o shader): 9 de 9 (a tocha
+posta apaga no tempo com a chama baixa antes, no chão e na parede; a do `setBlock` não ganha relógio; a arrancada dá graveto e nos 3 s
+volta inteira, a queimada dá graveto; o pilar leva o relógio; a lanterna e a abóbora; os blocos sem item e com a tabela certa; nunca
+dentro do fogo; o da V5 invertido; a chuva, na Floresta Morta: a exposta apaga, a coberta e a lanterna não). As duas rodadas de antes
+acharam dois defeitos, consertados: o relógio saía no `PlayerBlockBreakEvents.AFTER`, que a Fabric dispara antes do loot, e o
+`dropsLike` antes do registro deixava a queimada sem loot (as lições ligadas acima). O `aEncenadaRecuaDoCalorENaoFoge` roda só no
+servidor do trem (no mundo Devils Den o diretor de verdade tica as encenações junto). No jogo, a sequência de uma tocha só pelo `/dd`:
+a chama baixa no 1º pulso e o apagar em 400 tiques (20,0 s), "pelo tempo". As pranchas (sem e com o shader) estão em
+`docs/design/estudos/alpha-jogavel/ajustes-22-11/j4-*.jpg` e `j4s-*.jpg`: com o shader, a brasa da chama baixa brilha e a poça de luz
+encolhe, e o toco queimado fica escuro.
 
 ## 5. A caça (a V4, pacote 1)
 

@@ -92,5 +92,17 @@ sobre um índice:
   (o diretor de verdade tica as encenações junto): vai só no trem.
 - **A sequência no jogo** (o `/dd criatura abrigo tocha relogio 20`): a chama baixa no 1º pulso (`[abrigo] chama_baixou ... a tocha, a
   chama baixa`) e o apagar em 400 tiques (`[abrigo] tocha_apagou ... 20.0 s ... a tocha, pelo tempo`).
+- **A 2ª rodada no cliente** (27/11/2026 23:32, com o conserto do `AFTER`): de novo 8 de 9; o do graveto passou da arrancada (o graveto
+  depois dos 3 s) e caiu na queimada ("a queimada não deu o graveto: 0"). A causa: o `dropsLike` da tocha de parede pedia a tabela de loot
+  da do chão ANTES do registro, e o jogo guarda o nome na 1ª chamada (o do ar, sem loot). Consertado no `f67171a4`: cada bloco se registra
+  na hora em que nasce (o molde do `Blocks` do jogo); o GameTest dos blocos passou a conferir a tabela de cada um. A lição nova
+  `o-dropslike-pede-o-bloco-ja-registrado`.
 - **As fotos:** a 1ª rodada saiu com a câmera virada para o norte (o yaw 180 do `tp`), de costas para a cena; o roteiro foi refeito (o
-  yaw 0, a laje sob cada câmera).
+  yaw 0, a laje sob cada câmera), e a 2ª rodada deu as pranchas sem o shader: `j4-tochas-de-perto.jpg`, `j4-tochas-de-longe-e-lanternas.jpg`
+  e `j4-tocha-sequencia.jpg`, nesta pasta.
+- **A rodada final no cliente** (28/11/2026 00:08, com o shader, `-Pdevilsden.render=iris`): os GameTests 9 de 9 (o do graveto inteiro:
+  a arrancada depois dos 3 s dá graveto, a dos 3 s volta inteira, a queimada dá graveto, e o relógio sai no pulso seguinte; o dos
+  blocos confere a tabela de loot de cada um); as pranchas com o shader `j4s-tochas-de-perto.jpg`, `j4s-tochas-de-longe-e-lanternas.jpg`
+  e `j4s-tocha-sequencia.jpg` (a brasa da chama baixa brilha no grupo da tocha acesa; a poça de luz encolhe; a queimada fica escura).
+- **Fica para o trem e para a junção:** o `aEncenadaRecuaDoCalorENaoFoge` (só no servidor de teste), a suíte inteira e as digitais (nenhuma
+  deve mudar); a medida da fração das encenações perto do fogo nas arenas da V5-p2, junto da J3 (o `/dd criatura abrigo encenacoes`).
