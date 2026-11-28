@@ -1925,15 +1925,16 @@ e o teto do raro:
 Nos mundos 11 e 22 do `ComposicoesTest.mundo`:
 - o articulado de antes da F6 (a regra de antes): 267 entre os 4.908 ônibus da Frota da metrópole (3.085 aptos, 2.127 na avenida e 958 na
   rua; 609 sorteados), 0,48 por 10 km de rua; o maior giro 18,5 graus; o maior desencontro do pivô 1,45 px (o main de hoje);
-- AS VARIAÇÕES (medidas às 07:04, antes do escorregar da desengatada): dos 267 articulados, os mesmos de antes (os 8,7% ficam), nenhuma
-  172, o canivete 34 (de 20,0 a 32,9 graus; 15 na avenida e 19 na rua; 22 com a sanfona rasgada), a sanfona rasgada 36, a desengatada 10 (o
-  pivô dela a 0,79 a 2,32 blocos do da frente; o nariz até 1,7 px do chão), a tombada 15 (11 caídas para a esquerda, 4 para a direita); 5
-  carros soltos da Frota tirados (4 por canivetes, 1 por uma tombada). As tentativas que não couberam (`Articulados.MOTIVOS`): o canivete
-  pela largura 264 (cada sorteado tenta até 9 ângulos e 2 partes), pelo mobiliário 2; a desengatada pela pista 16 e pelo nariz 1; a tombada
-  pela largura 26 e pela pista 2;
+- AS VARIAÇÕES: dos 267 articulados, os mesmos de antes (os 8,7% ficam), nenhuma 167, o canivete 34 (de 20,0 a 32,9 graus; 15 na avenida e
+  19 na rua; 22 com a sanfona rasgada), a sanfona rasgada 36, a desengatada 15 (o pivô dela a 0,79 a 2,41 blocos do da frente; o nariz até
+  1,7 px do chão), a tombada 15 (11 caídas para a esquerda, 4 para a direita); 6 carros soltos da Frota tirados (4 por canivetes, 1 por uma
+  desengatada, 1 por uma tombada). As tentativas que não couberam (`Articulados.MOTIVOS`): o canivete pela largura 264 (cada sorteado tenta
+  até 9 ângulos e 2 partes) e pelo mobiliário 2; a desengatada pela largura 9, pelo nariz 2 e pelas rodas 1; a tombada pela largura 26 e
+  pela pista 2;
 - a prova do limite: em 10.912 chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações), na regra de antes da F6 tudo igual;
-  com ela, 163 chunks com as caixas mudadas, 2 carros tirados, e os outros 6.318 veículos, as poses, as paleteiras, os pneus e os miúdos
-  iguais;
+  com ela, 163 chunks com as caixas mudadas, 4 carros tirados, e os outros 6.322 veículos, as poses, as paleteiras, os pneus e os miúdos
+  iguais; as provas da 2ª parte da 4C (o `Frente4C2Test`, o `PatinetesEncostadosTest`, o `HelipontoEGaragem4C2Test`, o
+  `OficinaECarrinho4C2Test`) comparam o hoje com a F6 na regra de antes;
 - a busca das variações: o canivete, a desengatada e a tombada a até 12.000 blocos da metrópole do meio do mundo 11, a rasgada a até
   24.000 (7); na rodada de ANTES, o mesmo alvo;
 - o `AlcanceDoEnumTest`: o `ALCANCE_DA_RUA` 7, o `ALCANCE` 11, a `Mistura` sem estourar; o `CompartimentosDoVeiculoTest`: 63 tipos sem um

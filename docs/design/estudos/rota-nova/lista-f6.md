@@ -66,8 +66,9 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
 - **Feitas: as 19 linhas.** As provas na vaga leve: o `ArticuladosTest` (6 testes: o de antes da F6 igual ao main; as variações só entre os
   que já cabem, cada uma com a prova dela e mais de 0; a prova do limite em 10.912 chunks; a busca; a junta das 3 caixas; a vitrine), o
   `AlcanceDoEnumTest`, o `CompartimentosDoVeiculoTest`, o `MilitaresTest`, o `TrensTest`, o `CarrosTest`, o `Busca4C2Test`, o
-  `Frente4C2Test`, o `LixoNasRuasTest` (a digital das colunas igual) e o `ValorDePartidaDasRegrasTest`. Os números estão no doc 09 ("Na conta
-  (a F6 da rota nova...)").
+  `Frente4C2Test`, o `PatinetesEncostadosTest`, o `HelipontoEGaragem4C2Test`, o `OficinaECarrinho4C2Test` (os quatro da 4C2, agora com a F6 na
+  regra de antes do hoje), o `LixoNasRuasTest` (a digital das colunas igual), o `ValorDePartidaDasRegrasTest` e o `SaisTest`. Os números
+  estão no doc 09 ("Na conta (a F6 da rota nova...)"): o canivete 34, a rasgada 36, a desengatada 15 e a tombada 15 dos 267 articulados.
 - **As fotos:** o ANTES (07:53 a 08:18, o `RegraDaF6.DE_PARTIDA` trocado e desfeito) e o DEPOIS (07:26 a 07:51), o mesmo roteiro e os
   mesmos pontos, no mundo novo nas duas; nenhum "Invalid rotation" nem "Failed to load model". As pranchas: `f6-mundo-rasgada-desengatada.jpg`,
   `f6-mundo-tombada.jpg`, `f6-vitrine-2-partes.jpg` e `f6-vitrine-3-partes.jpg`, nesta pasta.
