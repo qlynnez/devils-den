@@ -33,7 +33,25 @@ public final class FachadasDaJ2 {
 	/** Quantas sementes novas, no máximo, antes de desistir (a fachada que não depende da semente fica a de antes). */
 	public static final int TENTATIVAS = 24;
 
+	/**
+	 * A CHAVE DOS TESTES (28/11/2026): dentro do semARegra, a regra não roda (o "antes" das plantas do mapa do jogo, no FachadasDaJ2Test: o
+	 * gancho no fim do PlantaDaVila.de e do PlantaDaMetropole.de já entrega a planta com ela). A planta pedida aqui dentro tem de ser de um
+	 * Rodovias só deste uso (ele guarda as plantas). No jogo, nunca.
+	 */
+	private static final ThreadLocal<Boolean> SEM_A_REGRA = ThreadLocal.withInitial(() -> false);
+
 	private FachadasDaJ2() {
+	}
+
+	/** A conta feita sem a regra (só os testes: a chave SEM_A_REGRA). */
+	public static <T> T semARegra(java.util.function.Supplier<T> conta) {
+		boolean antes = SEM_A_REGRA.get();
+		SEM_A_REGRA.set(true);
+		try {
+			return conta.get();
+		} finally {
+			SEM_A_REGRA.set(antes);
+		}
 	}
 
 	/** O que aconteceu numa planta: os prédios que sortearam de novo e os que não acharam outra fachada. */
@@ -127,10 +145,10 @@ public final class FachadasDaJ2 {
 
 	/**
 	 * A REGRA na lista dos prédios da planta da cidade (mexe na lista: troca o Predio que repetiria pelo da semente nova, no mesmo lugar da
-	 * lista). No mapa de antes, nada. Devolve a conta (quantos sortearam de novo, quantos ficaram sem saída).
+	 * lista). No mapa de antes (e dentro do semARegra), nada. Devolve a conta (quantos sortearam de novo, quantos ficaram sem saída).
 	 */
 	public static Conta naoRepetir(List<Predio> predios, Povoado cidade) {
-		if (cidade.escalaDaArea() <= 1) {
+		if (cidade.escalaDaArea() <= 1 || SEM_A_REGRA.get()) {
 			return Conta.NADA;
 		}
 		// os grupos do que a fachada lê sem o desenho: o tipo, o estilo e a largura de frente para o norte
