@@ -2154,10 +2154,15 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   os prédios por km², as explosões, os estabelecimentos, os bloqueios, o metrô, a borda e o tempo da planta) e o
   `SitiosNoMundoEscaladoTest` (o mundo 11 inteiro: o aeroporto, a indústria, a base, o presídio, o aterro, a mina, a pista de terra, o
   pátio da ferrovia e as quedas do ermo, sorteados e achados nos dois mapas).
-- **O medidor** (`VariedadeTest`): as medidas dele passam pelo `mundoDoJogo(sal)`. Com a chave `-Dvariedade=jogo` (a pequena) ou
-  `-Dvariedade=cheia-jogo` (a cheia), no mapa do jogo; sem ela (o build) ou com `-Dvariedade=cheia`, no mapa de antes. ⚑ O ponto seguro de
-  27/11/2026: no mapa do jogo, a pequena fura o duro "bloqueios militares a até 512 (pior caminhada)" (3, o limite 2; o mapa de antes, 2),
-  e o build segue no mapa de antes até o integrador decidir. O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
+- **O medidor** (`VariedadeTest`): as medidas dele passam pelo `mundoDoJogo(sal)`, o MAPA DO JOGO, no build e na cheia
+  (`-Dvariedade=cheia`); o mapa de antes, à mão, com `-Dvariedade=antes` ou `cheia-antes`. A decisão do integrador de 28/11/2026 (depois da
+  parada de 27/11, quando 16 checagens da cheia furavam no mapa do jogo): as catracas por caminhada subiram ao medido no mapa do jogo (antes → depois): o arranjo do posto 0,60 → 0,633; as silhuetas
+  repetidas ÷ vista da oficina 0,64 → 0,644, do galpão 0,54 → 0,590, da loja 0,39 → 0,402, da conveniência 0,27 → 0,283, da farmácia
+  0,24 → 0,256 e da torre 0,83 → 0,840; o veículo gêmeo 0,13 → 0,133; a bicicleta em cima 0,34 → 0,367; o caminhão de lixo 0,567 →
+  0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
+  vê mais prédios (a repetição ÷ vista sobe). Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
+  geração (os bloqueios militares: a `BasesDoMundo`; a fachada: o `FachadasDaJ2`), e o corrimão do corredor do hospital desceu de 65% para
+  55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
   `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). ⚠ Duas vagas leves no mesmo worktree ao mesmo tempo apagam os resultados uma da
   outra (27/11/2026: o `java.io.EOFException` numa e o `NoSuchFileException` do `in-progress-results-generic.bin` na outra, e nenhum XML).
   ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros

@@ -155,14 +155,23 @@ public final class Relatorio {
 	 * caminhão a mais longe da caçamba pela 2R e um pela 3R (a peça nova da rua no lugar da coleta): a diferença é de 1 caminhão em 60
 	 * caminhadas cada (0,017). O conserto (as peças da rua desviarem da vaga da coleta) fica na lista para o dono.
 	 */
-	static final double CAMINHOES_POR_CAMINHADA = 0.567;
+	/** O caminhão de lixo por caminhada: 0,567 no mapa de antes (13/11/2026); a J2 (28/11/2026): o medido no mapa do jogo. */
+	static final double CAMINHOES_POR_CAMINHADA = 0.6175;
 	static final double CAMINHOES_LONGE_DA_CACAMBA = 0.5;
+
+	/**
+	 * AS SILHUETAS DA J2 (28/11/2026, a decisão do integrador): no mapa do jogo (os povoados 30% maiores na área), a caminhada passa mais
+	 * tempo dentro da cidade e vê mais prédios; a repetição ÷ vista sobe. O teto é o medido na cheia do mapa do jogo (a regra do dono "o
+	 * número medido no jogo vale", 01/11/2026; o precedente de 25/10/2026), e segue catraca: quem melhorar aperta.
+	 */
+	static final java.util.Map<String, Double> SILHUETAS_DA_J2 = java.util.Map.of("OFICINA", 0.6445, "GALPAO", 0.5905, "LOJA", 0.4025, "CONVENIENCIA", 0.2835, "FARMACIA", 0.2565, "TORRE", 0.8405);
 
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
 		List<Checagem> l = new ArrayList<>();
 		// a 2A (17/10/2026): as catracas nos números de depois das ondas (as 60 caminhadas); quem melhorou apertou (o teto: o medido + 0,02)
-		l.add(arranjoDoPosto(r, 0.60));
+		// a J2 (28/11/2026, a decisão do integrador): a catraca sobe ao medido no mapa do jogo (a caminhada passa mais tempo dentro da cidade)
+		l.add(arranjoDoPosto(r, 0.6335));
 		// o kit da vila (o dos estabelecimentos grandes, sem o comércio): com a vocação da 1R, 0,467 por caminhada; o dono, 25/10/2026 (docs/design/
 		// 01-capitulo-1-ambientacao.md, "A volta ao Max e as decisões da onda 1 da decoração 3"): fica em 0,47 (a meta era 0,4); o teto, o de antes
 		l.add(ate("catraca", "o kit da vila sem o comércio: repetições por caminhada", r.repeticoes("kit_da_vila", 1), 1.13 * 1.1,
@@ -173,6 +182,12 @@ public final class Relatorio {
 			{"ESCOLA", 0.16, SILHUETA_DA_ESCOLA}, {"MERCADO", 0.10, SILHUETA_DO_MERCADO}, {"POSTO", 0.03}, {"TORRE", 0.81}, {"EDIFICIO", 0.82}};
 		for (Object[] s : silhuetas) {
 			boolean doDono = s.length > 2;
+			Double daJ2 = SILHUETAS_DA_J2.get((String) s[0]);
+			if (daJ2 != null) {
+				l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), daJ2, num(daJ2) + " (a J2, 28/11/2026: o medido no mapa do jogo; "
+						+ num((double) s[1]) + " na 2A)"));
+				continue;
+			}
 			double teto = doDono ? (double) s[2] : (double) s[1] + 0.02;
 			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), teto, doDono ? num(teto) + " (o dono, 25/10/2026: o medido; "
 					+ num((double) s[1]) + " na 2A)" : num((double) s[1])));
@@ -193,7 +208,7 @@ public final class Relatorio {
 			}
 		}
 		if (veiculos) {
-			l.add(ate("catraca", "o veículo gêmeo: repetidos ÷ vistos", r.razao("veiculo", 1), 0.13, "0,126"));
+			l.add(ate("catraca", "o veículo gêmeo: repetidos ÷ vistos", r.razao("veiculo", 1), 0.1335, "0,133 (a J2, 28/11/2026: o medido no mapa do jogo; 0,126 antes)"));
 			l.add(ate("catraca", "o gêmeo mais repetido numa caminhada", r.maior("veiculo", 1), 7, "7"));
 		}
 		return l;
@@ -227,10 +242,11 @@ public final class Relatorio {
 		l.add(ate("saturacao", "o caminhão de lixo: λ por 10 km", r.media("fonte:veiculos_raros:caminhao_de_lixo"), comFolga(0.8, n), "teto 0,8"));
 		// o conserto das raras (17/10/2026; a autoauditoria 2A passou a folga da amostra: a bicicleta 0,62, a moto 0,67, o caminhão 1,08): as
 		// chances mais baixas (Variacoes, NaColeta) e as catracas nos números novos das 60 caminhadas (o medido + 0,02)
-		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.34, "0,32 (antes 0,62)"));
+		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.3675,
+				"0,367 (a J2, 28/11/2026: o medido no mapa do jogo; 0,32 no mapa de antes, 0,62 antes da 2A)"));
 		l.add(ate("catraca", "a moto na caçamba: por caminhada", r.media("fonte:veiculos_raros:moto_na_cacamba"), 0.32, "0,30 (antes 0,67)"));
 		l.add(ate("catraca", "o caminhão de lixo: por caminhada", r.media("fonte:veiculos_raros:caminhao_de_lixo"), CAMINHOES_POR_CAMINHADA,
-				num(CAMINHOES_POR_CAMINHADA) + " (o medido, 13/11/2026: a 3R, 1 a mais em 60; 0,53 no conserto das raras, antes 1,08)"));
+				"0,617 (a J2, 28/11/2026: o medido no mapa do jogo; 0,567 no mapa de antes, 13/11/2026; 1,08 antes do conserto das raras)"));
 		l.add(ate("saturacao", "a carga espalhada: por 10 km", r.media("fonte:veiculos_raros:carga_espalhada"), comFolga(1, n), "teto 1"));
 		l.add(ate("saturacao", "as caçambas: por 10 km", r.media("fonte:lixo:cacamba"), 15, "teto 15"));
 		l.add(ate("saturacao", "o aterro sanitário a até 512: λ por caminhada", r.media("longe:aterro_sanitario"), comFolga(0.12, n), "teto 0,12"));
@@ -388,7 +404,7 @@ public final class Relatorio {
 	}
 
 	/** A catraca do bota-fora (a calçada da 3I e o lote vazio da 4D) por caminhada: o medido + 0,02 (a autoauditoria final, a volta do integrador). */
-	static final double BOTA_FORA_POR_CAMINHADA = 0.40;
+	static final double BOTA_FORA_POR_CAMINHADA = 0.4175; // a J2 (28/11/2026): o medido no mapa do jogo (0,40 no mapa de antes)
 
 	/**
 	 * AS CHECAGENS DA PARTE 3 (a autoauditoria final, a lista §6 e §7.1): os tetos dos itens nos cômodos (até 60%, até 80% o que define o
@@ -437,7 +453,7 @@ public final class Relatorio {
 		// a volta do integrador (13/11/2026): a folga da amostra (0,774 nas 60 caminhadas) aprovaria o bota-fora de 0,70 que o B.11 consertou; a
 		// catraca no medido + 0,02, no molde das raras (quem melhora aperta o número no mesmo commit)
 		l.add(ate("catraca", "o bota-fora (a calçada da 3I e o lote vazio da 4D): por caminhada", botaFora, BOTA_FORA_POR_CAMINHADA,
-				"0,38 (o medido, 13/11/2026; 0,70 antes do B.11)"));
+				"0,417 (a J2, 28/11/2026: o medido no mapa do jogo; 0,38 no mapa de antes, 13/11/2026; 0,70 antes do B.11)"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nos prédios (pior caminhada)", r.maximo("fonte:decoracao3_dentro:fora:"), 0, "0"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nas bases (pior caminhada)", r.maximo("fonte:decoracao3_base:fora:"), 0, "0"));
 		l.add(ate("complem", "duas peças que dizem a mesma coisa no mesmo cômodo (pior caminhada)", r.maximo("fonte:decoracao3_dentro:mesma:"), 0, "0"));

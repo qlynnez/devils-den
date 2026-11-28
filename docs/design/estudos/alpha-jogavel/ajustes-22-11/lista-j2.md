@@ -104,6 +104,24 @@ A cheia (60 caminhadas, os mundos 11 e 22, 27/11/2026): no MAPA DE ANTES, as 124
 | teto | o corrimão de parede no corredor do hospital (o item da parte 3 no ambiente dele, e o mais comum) | abaixo do teto | 0,707 | ≤ 0,672 |
 | catraca | o bota-fora: por caminhada | 0,383 | 0,417 | ≤ 0,400 |
 
+## 6. A decisão do integrador (28/11/2026) e o que ela fez
+
+- **As catracas por caminhada, a opção (a):** as catracas por caminhada subiram ao medido no mapa do jogo (antes → depois): o arranjo do posto 0,60 → 0,633; as silhuetas
+  repetidas ÷ vista da oficina 0,64 → 0,644, do galpão 0,54 → 0,590, da loja 0,39 → 0,402, da conveniência 0,27 → 0,283, da farmácia
+  0,24 → 0,256 e da torre 0,83 → 0,840; o veículo gêmeo 0,13 → 0,133; a bicicleta em cima 0,34 → 0,367; o caminhão de lixo 0,567 →
+  0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
+  vê mais prédios (a repetição ÷ vista sobe). Seguem catracas: quem melhorar aperta (o `Relatorio`: o `SILHUETAS_DA_J2`, o `CAMINHOES_POR_CAMINHADA`, o
+  `BOTA_FORA_POR_CAMINHADA` e os tetos do posto, do gêmeo e da bicicleta; a regra do dono "o número medido no jogo vale", 01/11/2026).
+- **Os dois duros, a opção (c), sem afrouxar** (a sub-frente J2-duros): os bloqueios militares (no mapa do jogo, em duas rodovias seguidas, no
+  máximo 2 a até 512; o que faria o 3º não nasce, e a base fica sem o do acesso) voltam a 2; a fachada igual não se repete à vista (o
+  `FachadasDaJ2`, no fim do `PlantaDaVila.de` e do `PlantaDaMetropole.de`), mas a cheia segue com 1: os dois esqueletos de duas vilas a ~4,5
+  km, que só a caminhada de 10 km junta (vai ao integrador).
+- **O corrimão do corredor do hospital** não define o cômodo (fora do `Relatorio.DEFINEM`): o teto é o de 60%, então era defeito. Desceu de
+  65% para 55% (`Saude4S`); a `RegraDaJ2` da decoração guarda as digitais de antes (o `Frente4DTest` e o `NadaDentroDeNadaTest`, que
+  mudavam na HOSPITAL, rodam nela e passam).
+- **A cheia final no mapa do jogo** (28/11/2026): fura só a fachada (1) e a correção dos bloqueios com acampamento (0,778; a faixa 0,8 a 1:
+  o acampamento cai no chão torto mais longe da cidade; a regra dos bloqueios não a alcança). As duas vão ao integrador.
+
 O porquê (a conta, não a medida): a caminhada de 10 km passa mais tempo dentro de cidade (o risco 2 do escopo G2), então o que se conta
 POR CAMINHADA sobe (o caminhão, a bicicleta, o bota-fora, o posto) e o que se conta como REPETIÇÃO ÷ VISTA sobe com mais prédios vistos
 (as silhuetas, o gêmeo, as fachadas). Os bloqueios militares: no mundo 11, as bases que acham lugar sobem de 17 para 20 (o
