@@ -22,6 +22,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.DeathScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -48,6 +49,11 @@ import org.joml.Vector4f;
  * </ul>
  * O F1 esconde o que o HUD desenha (a vinheta e o clarão); a câmera, a luz nela e o som ficam. Com o mod do dev (o jogo de teste), a linha
  * {@code [susto] ...} no log (a prova da rodada).
+ * <p>
+ * A revisão independente (28/11/2026): o FIM e o AVISO valem só para a criatura do recado (o FIM de outra não desfaz a cena nem cala a
+ * respiração desta; o AVISO de outra, com uma cena correndo, não toca por cima); o mouse não gira a câmera na cena (o
+ * {@code MouseDoSustoMixin}); a mira tem a guarda das gigantes ({@link ParametrosDoSusto#mira}); a tela de contêiner fecha pelo jogo (o
+ * pacote ao servidor); sair do mundo no meio devolve a câmera.
  */
 public final class SustoNaTela {
 	/** O jogo de teste (o mod do dev): o log da cena. */
@@ -69,9 +75,10 @@ public final class SustoNaTela {
 	/** A cena de agora (null: nenhuma). */
 	@Nullable
 	private static Cena cena;
-	/** A respiração do aviso (o FIM a para). */
+	/** A respiração do aviso (o FIM a para) e a criatura dela (só o FIM dela a para). */
 	@Nullable
 	private static SoundInstance respiracao;
+	private static int respiracaoDe = -1;
 	/** O relógio do cliente (os tiques desde o começo, contados no fim de cada tique). */
 	private static long tiques;
 	/** A luz do desenho dela neste quadro (−1: nenhuma) e a fração da cena (0 a 1: o emissivo da {@link CamadaDoSusto}). */
@@ -96,6 +103,12 @@ public final class SustoNaTela {
 		long desfazDesde = -1;
 		boolean naMorte;
 		boolean devolvida;
+		/** A medida da mira (o log da rodada): a cabeça à frente do olho, no rumo dela (de, até), os quadros e os com a guarda; a escala. */
+		double frenteMin = Double.MAX_VALUE;
+		double frenteMax = -Double.MAX_VALUE;
+		int quadros;
+		int guardados;
+		float escala;
 
 		Cena(int criatura, CenaDoSusto x, long comeco, float yaw0, float pitch0) {
 			this.criatura = criatura;
@@ -153,21 +166,34 @@ public final class SustoNaTela {
 		CenaDoSusto x = CenaDoSusto.de(r.semente(), c != null && c.genoma().escalador()).comLado(CenaDoSusto.Lado.de(r.lado()));
 		switch (r.tipo()) {
 			case RedeDoSusto.AVISO -> {
+				Cena s = cena;
+				if (s != null && s.desfazDesde < 0 && s.criatura != r.criatura()) {
+					// a cena de outra criatura correndo: o aviso desta não toca por cima
+					log("o aviso da criatura %d, ignorado: a cena da %d corre", r.criatura(), s.criatura);
+					return;
+				}
 				SonsDoSusto.parar(respiracao);
 				respiracao = c == null ? null : SonsDoSusto.respiracao(c, x);
+				respiracaoDe = respiracao == null ? -1 : r.criatura();
 				log("o aviso: %d tiques, a criatura %s", r.tiques(), c == null ? "fora do cliente" : "a " + String.format(Locale.ROOT, "%.1f blocos",
 						c.distanceTo(mc.player)));
 			}
 			case RedeDoSusto.CENA -> comecar(mc, c, r.criatura(), x);
 			case RedeDoSusto.FIM -> {
-				SonsDoSusto.parar(respiracao);
-				respiracao = null;
+				// o FIM vale só para a criatura do recado: o de outra não desfaz a cena nem cala a respiração desta
+				if (respiracaoDe == r.criatura()) {
+					SonsDoSusto.parar(respiracao);
+					respiracao = null;
+					respiracaoDe = -1;
+				}
 				Cena s = cena;
-				if (s != null && s.desfazDesde < 0) {
+				if (s != null && s.criatura == r.criatura() && s.desfazDesde < 0) {
 					s.desfazDesde = tiques;
 					devolver(mc, s);
+					log("o fim: ela não matou");
+				} else {
+					log("o fim da criatura %d: nenhuma cena dela", r.criatura());
 				}
-				log("o fim: ela não matou");
 			}
 			default -> {
 			}
@@ -181,12 +207,16 @@ public final class SustoNaTela {
 			devolver(mc, velha);
 		}
 		Cena s = new Cena(id, x, tiques, p.getYRot(), p.getXRot());
+		s.escala = c == null ? 0.0F : c.genoma().escala();
 		// a 1ª pessoa forçada (devolvida no fim), a tela aberta fechada, os passos parados
 		s.cameraAntes = mc.options.getCameraType();
 		if (!s.cameraAntes.isFirstPerson()) {
 			mc.options.setCameraType(CameraType.FIRST_PERSON);
 		}
-		if (mc.screen != null && !(mc.screen instanceof DeathScreen)) {
+		if (mc.screen instanceof AbstractContainerScreen<?>) {
+			// o contêiner (o móvel do loot, o inventário): fecha pelo jogo, com o pacote ao servidor (o LocalPlayer.closeContainer)
+			p.closeContainer();
+		} else if (mc.screen != null && !(mc.screen instanceof DeathScreen)) {
 			mc.setScreen(null);
 		}
 		s.entradaAntes = p.input;
@@ -216,12 +246,19 @@ public final class SustoNaTela {
 
 	static void tique(Minecraft mc) {
 		tiques++;
+		if (mc.level == null) {
+			// fora do mundo: o motor de som já parou tudo
+			respiracao = null;
+			respiracaoDe = -1;
+		}
 		Cena s = cena;
 		if (s == null) {
 			return;
 		}
 		if (mc.player == null || mc.level == null) {
-			// saiu do mundo
+			// saiu do mundo no meio da cena (o "salvar e sair", a conexão que cai): a câmera volta (o devolver trata o jogador nulo)
+			devolver(mc, s);
+			medida(s);
 			cena = null;
 			luzAgora = -1;
 			return;
@@ -253,9 +290,24 @@ public final class SustoNaTela {
 		long desfazendo = s.desfazDesde < 0 ? -1 : tiques - s.desfazDesde;
 		if (t > ParametrosDoSusto.CENA_TETO || desfazendo > (s.naMorte ? DESFAZ_NA_MORTE : DESFAZ)) {
 			devolver(mc, s);
+			medida(s);
 			cena = null;
 			luzAgora = -1;
 		}
+	}
+
+	/** A medida da mira no log da rodada (o mod do dev): a cabeça à frente do olho, no rumo dela, e os quadros com a guarda. */
+	private static void medida(Cena s) {
+		if (s.quadros > 0) {
+			log("a mira: a cabeça de %.2f a %.2f blocos à frente do olho (no rumo dela), a guarda em %d de %d quadros; a escala %.3f", s.frenteMin,
+					s.frenteMax, s.guardados, s.quadros, s.escala);
+		}
+	}
+
+	/** A cena segura a câmera (o mouse não gira: o {@code MouseDoSustoMixin}): do começo até o devolver. */
+	public static boolean prendeACamera() {
+		Cena s = cena;
+		return s != null && s.desfazDesde < 0 && !s.naMorte;
 	}
 
 	// ---------------------------------------------------------------- a câmera, a cada quadro
@@ -296,11 +348,20 @@ public final class SustoNaTela {
 			double frente = hd > 1.0E-4 ? c.genoma().largura() * 0.5 / hd : 0.0;
 			rosto = new Vec3(pes.x + hx * frente, pes.y + c.genoma().altura(false) * ALTURA_DO_ROSTO, pes.z + hz * frente);
 		}
-		double dx = rosto.x - olho.x;
-		double dy = rosto.y - olho.y;
-		double dz = rosto.z - olho.z;
-		float yawAlvo = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
-		float pitchAlvo = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG);
+		// a mira, com a guarda das gigantes (a cabeça debaixo do olho ou além dele: o giro no rumo dela, a inclinação até 75°)
+		Vec3 corpo = c.getPosition(parcial);
+		float[] mira = ParametrosDoSusto.mira(olho.x, olho.y, olho.z, rosto.x, rosto.y, rosto.z, corpo.x, corpo.z);
+		float yawAlvo = mira[0];
+		float pitchAlvo = mira[1];
+		double frente = ParametrosDoSusto.cabecaAFrente(olho.x, olho.z, rosto.x, rosto.z, corpo.x, corpo.z);
+		if (!Double.isNaN(frente)) {
+			s.frenteMin = Math.min(s.frenteMin, frente);
+			s.frenteMax = Math.max(s.frenteMax, frente);
+			s.quadros++;
+			if (frente < ParametrosDoSusto.MIRA_FRENTE) {
+				s.guardados++;
+			}
+		}
 		// o puxão: de onde ele olhava ao rosto dela, em 2 a 4 tiques (a saída suave); a inclinação do lado cai até o rosto
 		float k = Mth.clamp(t / Math.max(1, x.puxao()), 0.0F, 1.0F);
 		k = 1.0F - (1.0F - k) * (1.0F - k) * (1.0F - k);

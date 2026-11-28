@@ -74,6 +74,8 @@ public final class ModoDeMedida {
 		public float dano;
 		public int golpes;
 		public float danoTotal;
+		/** (a J3) Os sustos (o tipo {@code devilsden_criaturas:susto}): contados à parte dos golpes, sem somar no {@link #danoTotal}. */
+		public int sustos;
 		public int mortesVirtuais;
 		public int mortesCanceladas;
 		/** O tique do jogo da última morte virtual (-1: nenhuma). */
@@ -216,20 +218,34 @@ public final class ModoDeMedida {
 		golpe(j, c, dano, c == null ? j.damageSources().generic() : j.damageSources().source(DanoDaCriatura.CHAVE, c));
 	}
 
-	/** O golpe virtual com a fonte de verdade dele (a do {@code doHurtTarget} da criatura): a morte do jogo a recebe igual. */
+	/**
+	 * O golpe virtual com a fonte de verdade dele (a do {@code doHurtTarget} da criatura): a morte do jogo a recebe igual. O SUSTO (a J3; a
+	 * revisão independente, 28/11/2026) não é golpe: a linha {@code susto_virtual}, a conta {@link DoJogador#sustos} (a coluna {@code sustos}
+	 * do CSV das arenas) e a causa "o susto" na morte virtual; os golpes e o dano total ficam só dos golpes.
+	 */
 	static void golpe(ServerPlayer j, @Nullable CriaturaDoVirus c, float dano, DamageSource fonte) {
 		DoJogador d = JOGADORES.computeIfAbsent(j.getUUID(), u -> new DoJogador());
+		boolean susto = fonte.is(DanoDaCriatura.SUSTO);
 		d.dano += dano;
-		d.golpes++;
-		d.danoTotal += dano;
+		if (susto) {
+			d.sustos++;
+		} else {
+			d.golpes++;
+			d.danoTotal += dano;
+		}
 		ServerLevel level = j.serverLevel();
 		EstadoDaNoite.Jogador ej = EstadoDaNoite.de(level.getServer().overworld()).jogador(j.getUUID());
 		float vale = vida(j);
-		RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "golpe_virtual", c == null ? -1.0 : c.distanceTo(j), String.format(Locale.ROOT,
-				"%.1f de dano (já com a armadura); a vida que vale %.1f; golpe %d%s", dano, vale, d.golpes,
-				c == null ? "" : String.format(Locale.ROOT, "; a semente %d", c.getSemente())));
+		String semente = c == null ? "" : String.format(Locale.ROOT, "; a semente %d", c.getSemente());
+		if (susto) {
+			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "susto_virtual", c == null ? -1.0 : c.distanceTo(j), String.format(Locale.ROOT,
+					"o susto: %.1f de dano (a vida cheia: nada o segura); a vida que vale %.1f; susto %d%s", dano, vale, d.sustos, semente));
+		} else {
+			RegistroDaNoite.evento(level, j, ej.degrauDaNoite, 0F, "golpe_virtual", c == null ? -1.0 : c.distanceTo(j), String.format(Locale.ROOT,
+					"%.1f de dano (já com a armadura); a vida que vale %.1f; golpe %d%s", dano, vale, d.golpes, semente));
+		}
 		if (vale <= 0F) {
-			morteVirtual(j, d, fonte, c == null ? "o golpe virtual" : "o golpe virtual da criatura");
+			morteVirtual(j, d, fonte, susto ? "o susto" : c == null ? "o golpe virtual" : "o golpe virtual da criatura");
 		}
 	}
 

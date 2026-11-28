@@ -9,6 +9,7 @@ import com.devilsden.criaturas.entidade.EventosDaCriatura;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.caca.RedeDoSusto;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
@@ -37,6 +38,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * OS GAMETESTS DO SUSTO QUE MATA NO ESCURO (a J3 da jogabilidade, 26/11/2026; a família Dev-gt-susto; o pedido da J3, a seção 5 "As provas").
@@ -200,6 +202,36 @@ public class GameTestsSusto implements FabricGameTest {
 		desligar(l);
 	}
 
+	@BeforeBatch(batch = "j3_bote_falha")
+	public void antesBoteFalha(ServerLevel l) {
+		ligar(l);
+	}
+
+	@AfterBatch(batch = "j3_bote_falha")
+	public void depoisBoteFalha(ServerLevel l) {
+		desligar(l);
+	}
+
+	@BeforeBatch(batch = "j3_chegando")
+	public void antesChegando(ServerLevel l) {
+		ligar(l);
+	}
+
+	@AfterBatch(batch = "j3_chegando")
+	public void depoisChegando(ServerLevel l) {
+		desligar(l);
+	}
+
+	@BeforeBatch(batch = "j3_fogueira_reta")
+	public void antesFogueiraReta(ServerLevel l) {
+		ligar(l);
+	}
+
+	@AfterBatch(batch = "j3_fogueira_reta")
+	public void depoisFogueiraReta(ServerLevel l) {
+		desligar(l);
+	}
+
 	@BeforeBatch(batch = "j3_sem_regra")
 	public void antesSemRegra(ServerLevel l) {
 		desligar(l);
@@ -262,8 +294,11 @@ public class GameTestsSusto implements FabricGameTest {
 				"os recados à vítima: " + recados(j));
 	}
 
-	/** O jogador nunca leva o susto em {@code tiques} de caça (o teste falha no tique em que o recado ou o 108 sai). */
-	static void nuncaAssusta(GameTestHelper a, ServerPlayer j, CriaturaDoVirus c, int tiques, String onde, Runnable antesDeLigar) {
+	/**
+	 * O jogador nunca leva o susto em {@code tiques} de caça (o teste falha no tique em que o recado ou o 108 sai). Com o {@code controle}, no
+	 * fim, a investida tem de ter chegado ao bote (o susto teve onde abrir e não abriu; sem isso, o teste passaria com ela parada longe).
+	 */
+	static void nuncaAssusta(GameTestHelper a, ServerPlayer j, CriaturaDoVirus c, int tiques, String onde, boolean controle, Runnable antesDeLigar) {
 		AtomicBoolean ligada = new AtomicBoolean(false);
 		a.runAfterDelay(LIGA, () -> {
 			antesDeLigar.run();
@@ -278,6 +313,9 @@ public class GameTestsSusto implements FabricGameTest {
 			}
 		});
 		a.runAfterDelay(LIGA + tiques, () -> {
+			if (controle) {
+				a.assertTrue(c.caca().ultimoBote() >= 0L, "o controle: a investida não chegou ao bote " + onde + " (a fase " + c.fase() + ")");
+			}
 			GameTestsV4Abrigo.tirar(a, c, j);
 			a.succeed();
 		});
@@ -399,7 +437,10 @@ public class GameTestsSusto implements FabricGameTest {
 				.thenSucceed();
 	}
 
-	/** Com a luz 4 nos olhos (a tocha posta a 10 blocos), não é o escuro: nenhum susto em 200 tiques de caça. */
+	/**
+	 * Com a luz 4 nos olhos (a tocha posta a 10 blocos), não é o escuro: nenhum susto em 200 tiques de caça, e o controle: a investida chega ao
+	 * bote nesse tempo (ela chegou perto; foi a luz que segurou o susto).
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "j3_luz_4", timeoutTicks = 400)
 	public void naoAssustaComALuz4(GameTestHelper a) {
 		ServerPlayer j = jogador(a);
@@ -408,7 +449,7 @@ public class GameTestsSusto implements FabricGameTest {
 		a.setBlock(new BlockPos(4, 0, 14), Blocks.TORCH);
 		CriaturaDoVirus c = criatura(a, 4, 0, 0x6260L, 3);
 		GameTestsV4Abrigo.aoFim(a, 400, c, j);
-		nuncaAssusta(a, j, c, 200, "com a luz 4", () -> a.assertTrue(Percepcao.luzDeBlocoNosOlhos(j) == 4,
+		nuncaAssusta(a, j, c, 200, "com a luz 4", true, () -> a.assertTrue(Percepcao.luzDeBlocoNosOlhos(j) == 4,
 				"a luz de bloco nos olhos não é 4: " + Percepcao.luzDeBlocoNosOlhos(j)));
 	}
 
@@ -423,10 +464,72 @@ public class GameTestsSusto implements FabricGameTest {
 		a.runAfterDelay(1, () -> Fogueiras.definirLenha(a.getLevel(), a.absolutePos(fogueira), 2 * Fogueiras.MINUTO));
 		CriaturaDoVirus c = criatura(a, 4, 13, 0x6270L, 3);
 		GameTestsV4Abrigo.aoFim(a, 400, c, j);
-		nuncaAssusta(a, j, c, 200, "perto da fogueira", () -> a.assertFalse(Percepcao.semLuz(j),
+		nuncaAssusta(a, j, c, 200, "perto da fogueira", false, () -> a.assertFalse(Percepcao.semLuz(j),
 				"a fogueira acesa a 1 bloco não ilumina os olhos dele: " + Percepcao.luzDeBlocoNosOlhos(j)));
 		// a lista das fogueiras é da navegação dela (refeita a cada 10 tiques, com a IA ligada): no meio da caça, ela o segura
 		a.runAfterDelay(LIGA + 100, () -> a.assertTrue(c.caca().fogueiraSegura(j), "a fogueira acesa não o segura"));
+	}
+
+	/**
+	 * A FOGUEIRA SEGURA O SUSTO PELA RETA (a revisão independente, 28/11/2026): ele no escuro (a luz de bloco 2 nos olhos) e fora do raio, ela
+	 * a 7 blocos dele e fora do raio, com a reta dela até ele pelo raio da fogueira acesa: nenhum susto enquanto a fogueira queima. Ela fica no
+	 * lugar (o teste a devolve a cada tique), com a caça ligada. O controle: apagada a fogueira, no mesmo lugar, o susto abre. A fogueira é a
+	 * das almas (a luz 10): com a comum (15), o escuro nos olhos pede 12 blocos dela, e uma reta de até 7 blocos que passe pelo raio (4 a 6)
+	 * teria uma ponta dentro dele (a conta: a meia corda de um ponto a 12 blocos já passa de 10).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j3_fogueira_reta", timeoutTicks = 400)
+	public void aFogueiraSeguraOSustoPelaReta(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 5.5, 0, 12.5);
+		BlockPos fogueira = new BlockPos(2, 0, 8);
+		a.setBlock(fogueira, Blocks.SOUL_CAMPFIRE.defaultBlockState());
+		a.runAfterDelay(1, () -> Fogueiras.definirLenha(a.getLevel(), a.absolutePos(fogueira), 2 * Fogueiras.MINUTO));
+		// a semente que ataca com o raio 4: a reta x = 5,5 passa a 3 blocos do meio da fogueira; as pontas, a 4,5 (fora do raio)
+		CriaturaDoVirus c = GameTestsV4Abrigo.criatura(a, 5, 0, 5, GameTestsV4.sementeQueAtaca(0x6310L, 4, false), 3);
+		ContextoDaNoite.definirNoite(c, 3, false);
+		c.setNoAi(true);
+		Vec3 lugar = c.position();
+		GameTestsV4Abrigo.aoFim(a, 400, c, j);
+		UUID u = j.getUUID();
+		AtomicBoolean ligada = new AtomicBoolean(false);
+		AtomicBoolean apagada = new AtomicBoolean(false);
+		a.runAfterDelay(LIGA, () -> {
+			a.assertTrue(Percepcao.semLuz(j), "ele não está no escuro: a luz de bloco nos olhos " + Percepcao.luzDeBlocoNosOlhos(j));
+			cacar(c, j);
+			ligada.set(true);
+		});
+		a.onEachTick(() -> {
+			// ela fica no lugar (a geometria da reta), com a caça ligada
+			c.moveTo(lugar.x, lugar.y, lugar.z, c.getYRot(), c.getXRot());
+			c.setDeltaMovement(Vec3.ZERO);
+			if (ligada.get() && !apagada.get()) {
+				a.assertFalse(assustou(c), "o susto saiu com a fogueira acesa: " + recados(j));
+				a.assertTrue(RedeDoSusto.envios(u, RedeDoSusto.AVISO) == 0, "o aviso do susto com a fogueira acesa: " + recados(j));
+			}
+		});
+		a.runAfterDelay(LIGA + 60, () -> {
+			// tudo abre o susto, menos a fogueira pela reta
+			BlockPos f = a.absolutePos(fogueira);
+			BlockPos dele = j.blockPosition();
+			BlockPos dela = c.blockPosition();
+			int raio = c.caca().raioDaFogueira();
+			a.assertTrue(raio == 4, "o raio da semente: " + raio);
+			a.assertFalse(CustosDoCaminho.dentroDoRaio(dele.getX(), dele.getY(), dele.getZ(), f.getX(), f.getY(), f.getZ(), raio), "ele no raio");
+			a.assertFalse(CustosDoCaminho.dentroDoRaio(dela.getX(), dela.getY(), dela.getZ(), f.getX(), f.getY(), f.getZ(), raio), "ela no raio");
+			a.assertTrue(c.caca().fogueiraSegura(j), "a fogueira não o segura pela reta");
+			a.assertTrue(Percepcao.semLuz(j) && Percepcao.ve(c, j) && Percepcao.linhaDoGolpe(c, j), "o escuro, a vista ou a linha do golpe falta");
+			a.assertTrue(c.distanceTo(j) <= 7.0, "ela longe: " + c.distanceTo(j));
+		});
+		a.runAfterDelay(LIGA + 100, () -> {
+			apagada.set(true);
+			a.setBlock(fogueira, Blocks.AIR);
+		});
+		a.startSequence()
+				.thenWaitUntil(() -> a.assertTrue(apagada.get() && RedeDoSusto.envios(u, RedeDoSusto.AVISO) >= 1,
+						"o controle: apagada a fogueira, no mesmo lugar, o susto não abriu: " + recados(j)))
+				.thenExecute(() -> GameTestsV4Abrigo.tirar(a, c, j))
+				.thenSucceed();
 	}
 
 	/** Através do painel de vidro (ela o vê, mas não há a linha do golpe), nenhum susto. */
@@ -468,7 +571,7 @@ public class GameTestsSusto implements FabricGameTest {
 		GameTestsV4.por(a, j, new BlockPos(4, 0, 4), 0.0F);
 		CriaturaDoVirus c = criatura(a, 4, 6, base, 2);
 		GameTestsV4Abrigo.aoFim(a, 400, c, j);
-		nuncaAssusta(a, j, c, 200, painel ? "através do vidro" : "através da parede", () -> {
+		nuncaAssusta(a, j, c, 200, painel ? "através do vidro" : "através da parede", false, () -> {
 			a.assertTrue(Percepcao.semLuz(j), "a célula não está escura: " + Percepcao.luzDeBlocoNosOlhos(j));
 			a.assertTrue(Percepcao.ve(c, j), "ela não o percebe através " + (painel ? "do vidro" : "da parede"));
 			a.assertFalse(Percepcao.linhaDoGolpe(c, j), "a linha do golpe passa");
@@ -589,6 +692,94 @@ public class GameTestsSusto implements FabricGameTest {
 					a.assertFalse(vivo.isDeadOrDying(), "o outro morreu junto");
 					c.discard();
 					GameTestsV4Abrigo.tirar(a, c, j, outro);
+				})
+				.thenSucceed();
+	}
+
+	/**
+	 * O BOTE QUE NÃO CHEGA, NO ESCURO (a revisão independente, 28/11/2026): ele corre para longe a 5,6 blocos/s do 1º aviso ao FIM, o bote não
+	 * o alcança, e vem o RECOBRAR (ela só segue). Do começo até o susto voltar (o 2º aviso): nenhum giro (o 102), nenhum bote da investida (o
+	 * 100) e nenhum dano. Depois, o susto que voltou mata.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j3_bote_falha", timeoutTicks = 500)
+	public void oBoteQueNaoChegaRecobraSemGolpe(GameTestHelper a) {
+		GameTestsV4.limpar(a);
+		GameTestsV4Abrigo.arena(a);
+		ServerPlayer j = GameTestsV4Abrigo.jogador(a, 4.5, 0, 7.5);
+		CriaturaDoVirus c = criatura(a, 4, 2, 0x62F0L, 3);
+		GameTestsV4Abrigo.aoFim(a, 500, c, j);
+		float cheia = j.getMaxHealth();
+		double fimDoChao = a.absolutePos(BlockPos.ZERO).getZ() + 22.0;
+		UUID u = j.getUUID();
+		AtomicBoolean ligada = new AtomicBoolean(false);
+		a.runAfterDelay(LIGA, () -> {
+			a.assertTrue(Percepcao.semLuz(j), "ele não está no escuro");
+			cacar(c, j);
+			ligada.set(true);
+		});
+		a.onEachTick(() -> {
+			if (!ligada.get()) {
+				return;
+			}
+			int avisos = RedeDoSusto.envios(u, RedeDoSusto.AVISO);
+			int fins = RedeDoSusto.envios(u, RedeDoSusto.FIM);
+			if (avisos < 2) {
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.GIRO) < 0L, "o giro da investida (o 102) no escuro: " + recados(j));
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BOTE) < 0L, "o bote da investida (o 100) no escuro: " + recados(j));
+				a.assertTrue(j.getHealth() >= cheia && !j.isDeadOrDying(), "um golpe antes de o susto voltar: a vida " + j.getHealth() + ", "
+						+ recados(j));
+			}
+			if (avisos == 1 && fins == 0 && j.getZ() < fimDoChao) {
+				// ele corre para longe dela (+z), a 5,6 blocos/s, do 1º aviso até o FIM do bote que não chegou
+				j.moveTo(j.getX(), j.getY(), j.getZ() + 0.28, j.getYRot(), j.getXRot());
+			}
+		});
+		a.startSequence()
+				.thenWaitUntil(() -> a.assertTrue(RedeDoSusto.envios(u, RedeDoSusto.FIM) >= 1, "o bote chegou, ou o susto não abriu: " + recados(j)
+						+ ", a fase " + c.fase()))
+				.thenExecute(() -> a.assertFalse(assustou(c), "o susto saiu no bote que devia falhar: " + recados(j)))
+				.thenWaitUntil(() -> a.assertTrue(RedeDoSusto.envios(u, RedeDoSusto.AVISO) >= 2, "o susto não voltou depois do recobrar: " + recados(j)
+						+ ", a fase " + c.fase() + String.format(Locale.ROOT, ", a %.1f blocos", c.distanceTo(j))))
+				.thenWaitUntil(() -> a.assertTrue(j.isDeadOrDying(), "o susto que voltou não matou: " + recados(j)))
+				.thenExecute(() -> {
+					DamageSource f = j.getLastDamageSource();
+					a.assertTrue(f != null && f.is(DanoDaCriatura.SUSTO), "a morte não foi pelo susto: " + (f == null ? "nenhuma fonte" : f.getMsgId()));
+					a.assertTrue(RedeDoSusto.envios(u, RedeDoSusto.CENA) == 1, "as cenas: " + recados(j));
+					GameTestsV4Abrigo.tirar(a, c, j);
+				})
+				.thenSucceed();
+	}
+
+	/**
+	 * A CHEGADA NO ESCURO (a revisão independente, 28/11/2026): ela começa a 15,5 blocos (no escuro, a vista dela vai a 8), chega pela
+	 * investida e, perto, o susto abre antes de a investida avisar: nenhum giro (o 102) nem bote da investida (o 100) do começo à morte. A
+	 * folga do abrir e o "vendo-o" de agora cobrem o tique ímpar (a investida tica a cada tique; a troca de meta, nos pares).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j3_chegando", timeoutTicks = 600)
+	public void aChegadaNoEscuroNaoAvisaAntes(GameTestHelper a) {
+		ServerPlayer j = jogador(a);
+		CriaturaDoVirus c = criatura(a, 4, 21, 0x6300L, 3);
+		GameTestsV4Abrigo.aoFim(a, 600, c, j);
+		AtomicBoolean ligada = new AtomicBoolean(false);
+		a.runAfterDelay(LIGA, () -> {
+			a.assertTrue(Percepcao.semLuz(j), "ele não está no escuro");
+			a.assertFalse(Percepcao.ve(c, j), "ela já o vê de longe");
+			cacar(c, j);
+			ligada.set(true);
+		});
+		a.onEachTick(() -> {
+			if (ligada.get()) {
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.GIRO) < 0L, "a investida avisou (o 102) antes do susto: " + recados(j)
+						+ String.format(Locale.ROOT, ", a %.1f blocos", c.distanceTo(j)));
+				a.assertTrue(c.emitidoEm(EventosDaCriatura.BOTE) < 0L, "o bote da investida (o 100) no escuro: " + recados(j));
+			}
+		});
+		a.startSequence()
+				.thenWaitUntil(() -> a.assertTrue(j.isDeadOrDying(), "ainda vivo: " + recados(j) + ", a fase " + c.fase()
+						+ String.format(Locale.ROOT, ", a %.1f blocos", c.distanceTo(j))))
+				.thenExecute(() -> {
+					morreuDeSusto(a, j, c);
+					GameTestsV4Abrigo.tirar(a, c, j);
 				})
 				.thenSucceed();
 	}

@@ -3,9 +3,10 @@
 # 20261003, à meia-noite, num cômodo fechado de pedra (a luz de bloco 0: o escuro do susto), o diretor desligado (só a criatura posta aqui).
 # O jogador em sobrevivência, de mãos vazias, olhando para +z; a criatura COM a IA (a semente 20261142, a da vitrine da V3, que ataca)
 # posta a 6 blocos, na caça: ela o acha no escuro, faz o aviso (a respiração no ouvido), o bote ao rosto e o susto.
-# Com o modo de medida IMORTAL (a morte virtual: ele fica no lugar, e a cena se desfaz pelo FIM), em cada cena: os quadros a cada tique COM a
-# interface (a vinheta e o clarão são do HUD) e o WAV. A cena de frente nos 3 degraus; a de costas (o giro da câmera) no Mínimo. Por fim,
-# no Mínimo, a morte de verdade: a tela de morte e a mensagem "morreu de medo no escuro".
+# Com o modo de medida IMORTAL (a morte virtual: ele fica no lugar, a cena se desfaz pelo FIM, ela recobra e o susto volta), em cada cena:
+# os quadros a cada tique COM a interface (a vinheta e o clarão são do HUD) e o WAV. A cena de frente nos 3 degraus; a de costas (o giro
+# da câmera) e as duas gigantes (a guarda da mira, a revisão de 28/11/2026) no Mínimo. Por fim, no Mínimo, a morte de verdade: a tela de
+# morte e a mensagem "morreu de medo no escuro".
 # ⚑ SÓ COM A MÁQUINA SOZINHA E O ESCRITOR DO WAV, com o Iris (o Ultra com o shader):
 #   bash maquina_sozinha.sh J3 bash som_wav.sh <BD> bash rodada_em.sh <worktree> <BD> -Pdevilsden.render=iris j3-susto
 limite 30
@@ -57,6 +58,22 @@ esperar 20
 gravar 6 j3_minimo_costas 20 interface fundo
 gravar_som 6 j3_minimo_costas fundo
 comando summon devilsden_criaturas:criatura ~ ~ ~-6 {semente:20261141L,fase:"CACA",Rotation:[0f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== o Mínimo, as gigantes (a guarda da mira): a cabeça pendurada (20261284, a escala 1,344) e o tronco quebrado para a frente na
+# cintura (20262419, a escala 1,368, 101 graus); a linha [susto] a mira do log mede a cabeça à frente do olho (o SustoTest as confere)
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_gigante_pendurada 20 interface fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261284L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_gigante_quebrada 20 interface fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20262419L,fase:"CACA",Rotation:[180f,0f]}
 esperar 80
 comando kill @e[type=devilsden_criaturas:criatura]
 esperar 80

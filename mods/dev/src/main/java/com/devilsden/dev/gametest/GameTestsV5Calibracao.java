@@ -82,7 +82,7 @@ import net.minecraft.world.phys.Vec3;
 public class GameTestsV5Calibracao implements FabricGameTest {
 	static final String CHAVE = "DEVILSDEN_CALIBRACAO";
 	static final String CABECALHO = "rodada,politica,saber,arena,noite,semente,assinatura,temperamento,escala,velocidade,dist_nascer,desfecho,"
-			+ "t_morte_s,t_contato_s,dist_min,golpes,dano,curado,atordoamentos,fogos,espadadas,brecha_s,comida_fim,plano";
+			+ "t_morte_s,t_contato_s,dist_min,golpes,dano,curado,atordoamentos,fogos,espadadas,brecha_s,comida_fim,plano,sustos";
 	static final int X0 = 3_000;
 	static final int Z0 = 3_000;
 	static final int ENTRE = 256;
@@ -201,6 +201,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		BlockPos lugar;
 		boolean feita;
 		int golpesNoFim;
+		int sustosNoFim;
 		float danoNoFim;
 		float curadoNoFim;
 		Desfecho desfecho;
@@ -654,6 +655,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			a.feita = true;
 			if (d != null) {
 				a.golpesNoFim = d.golpes;
+				a.sustosNoFim = d.sustos;
 				a.danoNoFim = d.danoTotal;
 				a.curadoNoFim = d.curado;
 			}
@@ -762,14 +764,15 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				ModoDeMedida.DoJogador d = ModoDeMedida.doJogador(j.getUUID());
 				CriaturaDoVirus c = a.criatura;
 				String plano = TesteDoDiretor.plano(this.level, j.getUUID());
-				csv.append(String.format(Locale.ROOT, "%d,%s,%d,%d,%d,%d,%d,%s,%.3f,%.3f,%.1f,%s,%s,%s,%s,%d,%.1f,%.1f,%d,%d,%d,%s,%d,\"%s\"%n",
+				csv.append(String.format(Locale.ROOT, "%d,%s,%d,%d,%d,%d,%d,%s,%.3f,%.3f,%.1f,%s,%s,%s,%s,%d,%.1f,%.1f,%d,%d,%d,%s,%d,\"%s\",%d%n",
 						this.rodada, a.linha.nome().replace(' ', '_'), a.saber, a.indice, a.linha.noite(), c == null ? 0L : c.getSemente(),
 						c == null ? 0L : Assinaturas.de(c.genoma()), c == null ? "-" : c.jeito().name(), c == null ? 0.0 : c.genoma().escala(),
 						c == null ? 0.0 : c.genoma().velocidade(), a.distNascer, a.desfecho, segundos(a.morreu, a.nasceu), segundos(a.contato, a.nasceu),
 						a.distMin == Double.MAX_VALUE ? "" : String.format(Locale.ROOT, "%.1f", a.distMin), a.feita ? a.golpesNoFim : d == null ? 0 : d.golpes,
 						a.feita ? a.danoNoFim : d == null ? 0F : d.danoTotal, a.feita ? a.curadoNoFim : d == null ? 0F : d.curado, a.atordoamentos, a.fogos,
 						a.espadadas, segundos(a.brecha, a.nasceu),
-						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\'')));
+						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\''),
+						a.feita ? a.sustosNoFim : d == null ? 0 : d.sustos));
 				String k = a.linha.nome();
 				int[] conta = this.contas.computeIfAbsent(k, x -> new int[3]);
 				conta[a.desfecho.ordinal()]++;

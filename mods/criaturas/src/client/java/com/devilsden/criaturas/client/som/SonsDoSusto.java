@@ -10,18 +10,20 @@ import com.devilsden.criaturas.som.CatalogoDosSons.Som;
 import com.devilsden.criaturas.som.SonsDaCriatura;
 import com.devilsden.criaturas.som.VozDaCriatura;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.AbstractSoundInstance;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
 /**
- * OS SONS DA CENA DO SUSTO, só no ouvido da vítima (a J3, 26/11/2026; o pedido da J3, item 10): sem posição (o som "na cabeça", o
- * {@code relative} sem atenuação), pela semente da cena ({@link CenaDoSusto}). O {@code client/SustoNaTela} chama:
+ * OS SONS DA CENA DO SUSTO, só no ouvido da vítima (a J3, 26/11/2026; o pedido da J3, item 10): "na cabeça" (na posição de quem ouve, que o
+ * som segue a cada tique, sem atenuação), pela semente da cena ({@link CenaDoSusto}). O {@code client/SustoNaTela} chama:
  * <ul>
  * <li><b>a respiração</b> dela no aviso (o {@code voz.respiracao}, a camada perto: a voz do genoma dela, no tom dela e do subconjunto
  * dela);</li>
@@ -88,17 +90,32 @@ public final class SonsDoSusto {
 		return w == null ? 0 : w.getWeight();
 	}
 
-	/** Um som sem posição (na cabeça de quem ouve), com a entrada escolhida (o sorteio do {@link SomDaCriatura}). */
-	static final class NoOuvido extends AbstractSoundInstance {
+	/**
+	 * Um som na cabeça de quem ouve: na posição da câmera, seguida a cada tique, sem atenuação, com a entrada escolhida (o sorteio do
+	 * {@link SomDaCriatura}). Não o {@code relative} em (0, 0, 0): a legenda do jogo (o {@code SubtitleOverlay} do 1.20.1) usa o x, y, z cru e
+	 * apontava a seta para a origem do mundo (a revisão independente, 28/11/2026); na posição dele, a seta some.
+	 */
+	static final class NoOuvido extends AbstractTickableSoundInstance {
 		NoOuvido(SoundEvent evento, float volume, float tom, int entrada, long semente) {
 			super(evento, SoundSource.HOSTILE, new SomDaCriatura.Escolha(entrada, semente));
 			this.volume = volume;
 			this.pitch = tom;
-			this.relative = true;
+			this.relative = false;
 			this.attenuation = SoundInstance.Attenuation.NONE;
-			this.x = 0.0;
-			this.y = 0.0;
-			this.z = 0.0;
+			this.seguir();
+		}
+
+		private void seguir() {
+			Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+			Vec3 p = camera.getPosition();
+			this.x = p.x;
+			this.y = p.y;
+			this.z = p.z;
+		}
+
+		@Override
+		public void tick() {
+			this.seguir();
 		}
 	}
 }

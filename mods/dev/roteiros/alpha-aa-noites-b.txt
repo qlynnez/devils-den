@@ -20,6 +20,7 @@
 limite 35
 distancia 12
 mundo medida_alpha_aa_4 20261003
+comando gamerule sustoNoEscuro false
 brilho 0.5
 comando gamerule doWeatherCycle false
 comando weather clear

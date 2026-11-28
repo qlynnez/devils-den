@@ -13,6 +13,7 @@ import com.devilsden.criaturas.genoma.Marcas;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
+import com.devilsden.criaturas.noite.ModoDeMedida;
 import com.devilsden.criaturas.noite.ParametrosDoSusto;
 import com.devilsden.criaturas.noite.RegraDoSusto;
 import com.devilsden.criaturas.percepcao.Percepcao;
@@ -44,7 +45,9 @@ import org.jetbrains.annotations.Nullable;
  * blocos (encostada também: a investida golpearia), até 5 contra quem foge, com a linha do golpe (a parede, a porta fechada e o vidro a
  * cortam), fora da fogueira acesa; a que espreita, vista a mais de 6 blocos, e a paciente, vista a menos de 10, não abrem (o jeito delas,
  * como na investida, salvo a presença estourada). E só com o escuro, com a permissão do diretor ({@link ContextoDaNoite#podeAssustar}: as
- * encenadas nunca; o ensino sim) e com a regra de jogo {@code sustoNoEscuro} ligada.
+ * encenadas nunca; o ensino sim) e com a regra de jogo {@code sustoNoEscuro} ligada. A revisão (28/11/2026): o alcance tem a folga
+ * {@link ParametrosDoSusto#FOLGA_DO_ABRIR} (o susto abre antes de a investida, que tica a cada tique, chegar ao aviso num tique ímpar), e o
+ * "vendo-o" vale pela percepção guardada ou pela de agora.
  * <p>
  * <b>Os passos</b> (os números no {@link ParametrosDoSusto}; a cena pela semente no {@link CenaDoSusto}):
  * <ol>
@@ -53,11 +56,17 @@ import org.jetbrains.annotations.Nullable;
  * atordoa nesse tempo escapa, e a investida volta.</li>
  * <li><b>O BOTE AO ROSTO</b>: a 7,0 a 7,5 blocos/s (a do genoma) em linha reta, sem teleporte, até ~1,2 bloco dele (a FRENTE: o ponto
  * diante do rosto dele; os outros lados: direto a ele). PROPOSTA do agente: a luz ainda salva no bote. Sem chegar ao rosto nem ao alcance do
- * golpe no teto do bote, ela volta à investida (e não assusta de novo pelo recobrar).</li>
+ * golpe no teto do bote, o RECOBRAR.</li>
  * <li><b>O SUSTO</b> (8 a 14 tiques): o evento 108 e a marca {@code DE_PE} (só se cabe de pé ali; DE BAIXO, na metade), de frente, no rosto
- * dele; a cena vai só à vítima. Daqui só o fogo nela salva (o fogo a atordoa: a fase muda e a meta para).</li>
+ * dele; a cena vai só à vítima. Daqui só o fogo nela salva: o fogo a faz fugir (a fase muda e a meta para); a pancada fere e não a atordoa
+ * (o {@code Caca.noSusto}), o abrigo não a interrompe ({@link #isInterruptable}) e o alvo fica nele.</li>
  * <li><b>A MORTE</b>: o tipo de dano {@code devilsden_criaturas:susto} ({@link DanoDaCriatura#SUSTO}), com ela como a fonte (a graça, pelo
- * caminho de hoje: o {@code MorteNaNoite} e o {@code DiretorDaNoite.morteDeNoite}).</li>
+ * caminho de hoje: o {@code MorteNaNoite} e o {@code DiretorDaNoite.morteDeNoite}). Sem a morte (o totem; o modo de medida, que conta a
+ * morte virtual), o RECOBRAR.</li>
+ * <li><b>O RECOBRAR</b> (10 a 20 tiques; a revisão independente, 28/11/2026): depois do bote que não chegou e do susto que não matou, o FIM
+ * vai à vítima e ela só segue, na velocidade da caça, sem evento, sem aviso e sem golpe (a meta segura o andar e o olhar: a investida não
+ * entra). A luz, a linha cortada, a fogueira e a fase ainda param a meta (a investida volta); no fim dele, a meta acaba sem outro recobrar, e
+ * o susto reabre no mesmo tique do {@code GoalSelector} se as condições batem (ela vem antes da investida na lista).</li>
  * </ol>
  * Fica na prioridade 3 do {@link MetasDaCaca} (acima da investida, 4; abaixo do abrigo, 1 e 2): à parte da investida, que já passou por muitos
  * consertos. A trava da vida dos golpes do ensino (o {@code ContextoDaNoite.golpe}) não vale aqui: o susto não é golpe. O log: a linha
@@ -66,7 +75,7 @@ import org.jetbrains.annotations.Nullable;
 public final class MetaDoSusto extends Goal {
 	/** Os passos do susto. */
 	public enum Passo {
-		AVISO, BOTE, SUSTO
+		AVISO, BOTE, SUSTO, RECOBRAR
 	}
 
 	private final CriaturaDoVirus c;
@@ -84,7 +93,6 @@ public final class MetaDoSusto extends Goal {
 	private boolean avisoAndando;
 	private long trocaDePonto;
 	private boolean dePe;
-	private boolean cenaMandada;
 	private boolean acabou;
 	@Nullable
 	private String porqueParou;
@@ -129,11 +137,15 @@ public final class MetaDoSusto extends Goal {
 	 */
 	boolean abre(ServerPlayer j) {
 		Caca caca = this.c.caca();
-		if (!caca.alvoVisto() || !Percepcao.semLuz(j)) {
+		// vendo-o: o que a percepção guardou OU o que ela vê agora (a percepção roda a cada 4 tiques, depois das metas; a investida lê o
+		// guardado no tique seguinte, que pode ser ímpar, e avisaria antes de o susto abrir)
+		if (!Percepcao.semLuz(j) || !(caca.alvoVisto() || Percepcao.ve(this.c, j))) {
 			return false;
 		}
 		double dist = this.c.distanceTo(j);
-		if (dist > (caca.alvoFoge() ? MetaDaInvestida.BOTE_EM_QUEM_FOGE : MetaDaInvestida.BOTE_ATE)) {
+		double ate = caca.alvoFoge() ? MetaDaInvestida.BOTE_EM_QUEM_FOGE
+				: MetaDaInvestida.BOTE_ATE + (caca.presencaEstourou() ? ParametrosDoSusto.FORCADO_A_MAIS : 0.0);
+		if (dist > ate + ParametrosDoSusto.FOLGA_DO_ABRIR) {
 			return false;
 		}
 		if (!caca.presencaEstourou()) {
@@ -164,28 +176,48 @@ public final class MetaDoSusto extends Goal {
 		if (this.acabou) {
 			return "acabou";
 		}
-		if (j == null || this.c.getTarget() != j || !j.isAlive() || j.isRemoved() || j.level() != this.c.level() || !Percepcao.alvoValido(j)) {
+		if (j == null || !j.isAlive() || j.isRemoved() || j.level() != this.c.level() || !Percepcao.alvoValido(j)) {
 			return "o alvo saiu";
 		}
-		if (this.c.fase() != Fase.CACA) {
+		Fase f = this.c.fase();
+		if (this.passo == Passo.SUSTO) {
+			// daqui só o fogo nela salva (o pedido, 5.3): param a fuga do fogo, o enterrar (o sol, o diretor) e o sumir. A pancada não a
+			// atordoa (o Caca.noSusto), o abrigo não a interrompe (o isInterruptable) e o alvo fica nele (o tick); a regra desligada (o admin)
+			// também para
+			if (f == Fase.FUGINDO || f == Fase.ENTERRANDO || f == Fase.SUMIDA || f.parada()) {
+				return "ela saiu da caça (" + f + ")";
+			}
+			if (!(this.c.level() instanceof ServerLevel level) || !RegraDoSusto.ligado(level)) {
+				return "a regra desligada";
+			}
+			return null;
+		}
+		if (this.c.getTarget() != j) {
+			return "o alvo saiu";
+		}
+		if (f != Fase.CACA) {
 			// o atordoar, o fogo (a fraqueza: grita, foge e se enterra), o sol, o enterrar do diretor
-			return "ela saiu da caça (" + this.c.fase() + ")";
+			return "ela saiu da caça (" + f + ")";
 		}
 		if (!this.c.caca().livre() || !(this.c.level() instanceof ServerLevel level) || !RegraDoSusto.ligado(level)) {
 			return "a regra ou o diretor";
 		}
-		if (this.passo != Passo.SUSTO) {
-			if (!Percepcao.semLuz(j)) {
-				return "a luz";
-			}
-			if (!Percepcao.linhaDoGolpe(this.c, j)) {
-				return "a linha do golpe cortada";
-			}
-			if (this.c.caca().fogueiraSegura(j) || this.c.caca().noRaioDaFogueira(this.c.position())) {
-				return "a fogueira";
-			}
+		if (!Percepcao.semLuz(j)) {
+			return "a luz";
+		}
+		if (!Percepcao.linhaDoGolpe(this.c, j)) {
+			return "a linha do golpe cortada";
+		}
+		if (this.c.caca().fogueiraSegura(j) || this.c.caca().noRaioDaFogueira(this.c.position())) {
+			return "a fogueira";
 		}
 		return null;
+	}
+
+	/** No susto, nada a interrompe (nem o abrigo, nas prioridades 1 e 2): daqui só o fogo nela salva. Nos outros passos, como toda meta. */
+	@Override
+	public boolean isInterruptable() {
+		return this.passo != Passo.SUSTO;
 	}
 
 	@Override
@@ -199,7 +231,6 @@ public final class MetaDoSusto extends Goal {
 		this.vitima = j;
 		this.acabou = false;
 		this.porqueParou = null;
-		this.cenaMandada = false;
 		this.dePe = false;
 		if (j == null) {
 			this.acabou = true;
@@ -213,6 +244,7 @@ public final class MetaDoSusto extends Goal {
 		Caca caca = this.c.caca();
 		this.avisoAndando = caca.alvoFoge();
 		caca.setEmBote(false);
+		caca.setNoSusto(false);
 		caca.pararANavegacao();
 		this.passo = Passo.AVISO;
 		this.ate = t + this.cena.aviso();
@@ -229,20 +261,30 @@ public final class MetaDoSusto extends Goal {
 		ServerPlayer j = this.vitima;
 		Caca caca = this.c.caca();
 		caca.setEmBote(false);
+		caca.setNoSusto(false);
 		caca.pararANavegacao();
 		if (this.dePe) {
 			this.c.setDePe(false);
 			this.dePe = false;
 		}
-		long t = this.agora();
-		this.livreEm = t + ParametrosDoSusto.RECOBRAR_MIN + this.c.getRandom().nextInt(ParametrosDoSusto.RECOBRAR_MAX - ParametrosDoSusto.RECOBRAR_MIN + 1);
 		// sem o porquê, outra meta a interrompeu (o abrigo, nas prioridades 1 e 2): a cena também se desfaz
 		String porque = this.porqueParou == null ? "outra meta a interrompeu" : this.porqueParou;
-		if (j != null && this.cena != null && !"acabou".equals(porque)) {
-			// ela não matou: a cena (ou a respiração) se desfaz no cliente da vítima
-			RedeDoSusto.fim(j, this.c, this.cena);
-			DiretorDaNoite.doSusto(j, "susto_escapou", this.c.distanceTo(j), String.format(Locale.ROOT, "no %s: %s; a luz de bloco nos olhos %d, %s",
-					this.passo.name().toLowerCase(Locale.ROOT), porque, Percepcao.luzDeBlocoNosOlhos(j), maos(j)));
+		if (this.passo == Passo.RECOBRAR) {
+			// o recobrar já mandou o FIM e marcou o livreEm (o fim dele): no fim, nada de outro recobrar, e o susto reabre no mesmo tique se as
+			// condições batem; parado antes (a luz, a linha, a fogueira, a fase, o abrigo), a investida volta
+			if (j != null && !"acabou".equals(porque)) {
+				DiretorDaNoite.doSusto(j, "susto_escapou", this.c.distanceTo(j), String.format(Locale.ROOT,
+						"no recobrar: %s; a investida volta; a luz de bloco nos olhos %d, %s", porque, Percepcao.luzDeBlocoNosOlhos(j), maos(j)));
+			}
+		} else {
+			this.livreEm = this.agora() + ParametrosDoSusto.RECOBRAR_MIN
+					+ this.c.getRandom().nextInt(ParametrosDoSusto.RECOBRAR_MAX - ParametrosDoSusto.RECOBRAR_MIN + 1);
+			if (j != null && this.cena != null && !"acabou".equals(porque)) {
+				// ela não matou: a cena (ou a respiração) se desfaz no cliente da vítima
+				RedeDoSusto.fim(j, this.c, this.cena);
+				DiretorDaNoite.doSusto(j, "susto_escapou", this.c.distanceTo(j), String.format(Locale.ROOT, "no %s: %s; a luz de bloco nos olhos %d, %s",
+						this.passo.name().toLowerCase(Locale.ROOT), porque, Percepcao.luzDeBlocoNosOlhos(j), maos(j)));
+			}
 		}
 		this.vitima = null;
 		this.passo = Passo.AVISO;
@@ -292,10 +334,7 @@ public final class MetaDoSusto extends Goal {
 					if (this.c.distanceTo(j) <= ParametrosDoSusto.ALCANCE && Percepcao.linhaDoGolpe(this.c, j)) {
 						this.comecarSusto(j, x, t);
 					} else {
-						this.porqueParou = "o bote não chegou";
-						this.acabou = true;
-						RedeDoSusto.fim(j, this.c, x);
-						DiretorDaNoite.doSusto(j, "susto_escapou", this.c.distanceTo(j), "no bote: o bote não chegou ao rosto; ela volta à investida");
+						this.recobrar(j, x, t, "no bote: o bote não chegou ao rosto");
 					}
 					return;
 				}
@@ -303,6 +342,10 @@ public final class MetaDoSusto extends Goal {
 				this.c.getMoveControl().setWantedPosition(p.x, p.y, p.z, caca.modificador(caca.numeros().bote()));
 			}
 			case SUSTO -> {
+				if (this.c.getTarget() != j) {
+					// o alvo fica nele até o fim (a percepção do grupo não o troca no susto)
+					this.c.setTarget(j);
+				}
 				// de frente, no rosto dele; se ele andou, ela volta ao rosto na velocidade do bote
 				this.c.getLookControl().setLookAt(j.getX(), j.getEyeY(), j.getZ(), 90.0F, 90.0F);
 				float giro = (float) (Mth.atan2(j.getZ() - this.c.getZ(), j.getX() - this.c.getX()) * Mth.RAD_TO_DEG) - 90.0F;
@@ -320,10 +363,49 @@ public final class MetaDoSusto extends Goal {
 					this.ficarDePe();
 				}
 				if (t >= this.ate) {
-					this.matar(j, x);
+					this.matar(j, x, t);
+				}
+			}
+			case RECOBRAR -> {
+				// ela só segue, na velocidade da caça: sem evento, sem aviso e sem golpe (a meta segura o andar e o olhar: a investida não entra)
+				this.c.getLookControl().setLookAt(j, 30.0F, 30.0F);
+				if (this.horizontal(j) > ParametrosDoSusto.ROSTO_FOLGA) {
+					if (t >= this.trocaDePonto) {
+						this.c.getNavigation().moveTo(j, caca.modificadorDaCaca());
+						this.trocaDePonto = t + 4;
+					}
+				} else {
+					caca.pararANavegacao();
+				}
+				if (t >= this.ate) {
+					// o fim: a meta acaba (o stop não marca outro recobrar) e o susto reabre no mesmo tique do GoalSelector, se as condições batem
+					this.porqueParou = "acabou";
+					this.acabou = true;
 				}
 			}
 		}
+	}
+
+	/**
+	 * O RECOBRAR (o bote que não chegou, o susto que não matou): o FIM à vítima (a cena ou a respiração se desfaz) e, até o {@code livreEm},
+	 * ela só segue (o passo RECOBRAR do {@link #tick}).
+	 */
+	private void recobrar(ServerPlayer j, CenaDoSusto x, long t, String onde) {
+		Caca caca = this.c.caca();
+		caca.setNoSusto(false);
+		caca.pararANavegacao();
+		if (this.dePe) {
+			this.c.setDePe(false);
+			this.dePe = false;
+		}
+		int tiques = ParametrosDoSusto.RECOBRAR_MIN + this.c.getRandom().nextInt(ParametrosDoSusto.RECOBRAR_MAX - ParametrosDoSusto.RECOBRAR_MIN + 1);
+		this.passo = Passo.RECOBRAR;
+		this.ate = t + tiques;
+		this.livreEm = this.ate;
+		this.trocaDePonto = t;
+		RedeDoSusto.fim(j, this.c, x);
+		DiretorDaNoite.doSusto(j, "susto_escapou", this.c.distanceTo(j), String.format(Locale.ROOT,
+				"%s; o recobrar de %d tiques (ela só segue: sem aviso, sem bote, sem golpe) e o susto pode voltar", onde, tiques));
 	}
 
 	/** O começo do susto: o evento 108, a marca de pé (se cabe), a cena à vítima e o log. */
@@ -334,33 +416,40 @@ public final class MetaDoSusto extends Goal {
 		this.sustoDesde = t;
 		this.ate = t + x.susto();
 		this.c.caca().pararANavegacao();
+		this.c.caca().setNoSusto(true);
 		this.c.setDeltaMovement(this.c.getDeltaMovement().multiply(0.0, 1.0, 0.0));
 		if (x.dePeDesde() <= 0) {
 			this.ficarDePe();
 		}
 		this.c.emitir(EventosDaCriatura.SUSTO);
 		RedeDoSusto.cena(j, this.c, x);
-		this.cenaMandada = true;
 		DiretorDaNoite.doSusto(j, "susto", this.c.distanceTo(j), String.format(Locale.ROOT,
 				"o susto: o lado %s, %d tiques, de pé %s; a luz de bloco nos olhos %d, %s; a semente da criatura %d, a da cena %d",
 				x.lado(), x.susto(), this.dePe ? "já" : x.dePeDesde() > 0 ? "na metade" : "sem espaço", Percepcao.luzDeBlocoNosOlhos(j), maos(j),
 				this.c.getSemente(), x.semente()));
 	}
 
-	/** A morte: o tipo de dano do susto, com ela como a fonte (a graça). O dano é a vida cheia, a absorção e mais um pouco (finito). */
-	private void matar(ServerPlayer j, CenaDoSusto x) {
+	/**
+	 * A morte: o tipo de dano do susto, com ela como a fonte (a graça). O dano é a vida cheia, a absorção e mais um pouco (finito). Sem a morte
+	 * de verdade (o totem; o modo de medida, que conta a morte virtual como "o susto"), o RECOBRAR: o FIM desfaz a cena no cliente.
+	 */
+	private void matar(ServerPlayer j, CenaDoSusto x, long t) {
 		this.acabou = true;
 		this.porqueParou = "acabou";
+		this.c.caca().setNoSusto(false);
 		DamageSource fonte = this.c.damageSources().source(DanoDaCriatura.SUSTO, this.c);
 		float dano = j.getMaxHealth() + j.getAbsorptionAmount() + ParametrosDoSusto.DANO_A_MAIS;
 		double dist = this.c.distanceTo(j);
+		boolean medida = ModoDeMedida.ligado();
 		boolean feriu = j.hurt(fonte, dano);
 		boolean morto = j.isDeadOrDying();
 		DiretorDaNoite.doSusto(j, "susto_morte", dist, String.format(Locale.ROOT, "%s (o dano %.1f, %s)", morto ? "ele morreu de medo no escuro"
-				: "ele não morreu (o totem, o modo de medida, o criativo)", dano, feriu ? "feriu" : "não feriu"));
-		if (!morto && this.cenaMandada) {
-			// sem a morte de verdade (o modo de medida: a morte virtual; o totem): a cena se desfaz no cliente
-			RedeDoSusto.fim(j, this.c, x);
+				: medida ? "a morte virtual (o modo de medida): ele fica no lugar" : "ele não morreu (o totem, ou outra proteção)", dano,
+				feriu ? "feriu" : "não feriu"));
+		if (!morto && j.isAlive() && !j.isRemoved()) {
+			this.acabou = false;
+			this.porqueParou = null;
+			this.recobrar(j, x, t, medida ? "no susto: a morte virtual" : "no susto: ele não morreu");
 		}
 	}
 

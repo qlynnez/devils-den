@@ -365,6 +365,10 @@ public class CriaturaDoVirus extends Monster implements AtravessaPassagemAberta 
 		RandomSource r = this.random;
 		Caca c = this.caca();
 		MaquinaDaCriatura.Degrau degrau = c.degrauDe(causa);
+		if (degrau != MaquinaDaCriatura.Degrau.FOGO && c.noSusto()) {
+			// (a J3) no susto, ela de pé no rosto dele: daqui só o fogo nela salva (o pedido, 5.3); a pancada fere (a vida tem o piso), não atordoa
+			return false;
+		}
 		// o Fácil: o atordoado × 1,3 (a V5, o ContextoDaNoite; 1,0 sem o diretor)
 		double facil = ContextoDaNoite.atordoado(this);
 		// as queimas ANTES desta (o −25% conta as de antes; a marca do atordoar soma esta)

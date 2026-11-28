@@ -11,7 +11,9 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
+import com.devilsden.criaturas.genoma.Genoma;
 import com.devilsden.criaturas.genoma.Genomas;
+import com.devilsden.criaturas.goals.caca.JeitoDaCaca;
 import com.devilsden.criaturas.goals.caca.CenaDoSusto;
 import com.devilsden.criaturas.goals.caca.CenaDoSusto.Lado;
 import com.devilsden.criaturas.noite.ContextoDaNoite;
@@ -27,8 +29,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * O SUSTO QUE MATA NO ESCURO, sem o jogo (a J3, 26/11/2026; o pedido da J3, a seção 5 "As provas"): o escuro (a luz 0, 3, 4, 7 e 8; as mãos,
- * a tocha de redstone), a permissão do diretor (o ensino, as encenadas, a criatura sem diretor), a cena pela semente (os lados, as faixas, o
- * DO ALTO só na que escala, a mesma semente, a mesma cena) e o silêncio na conta da mente. O resto (a meta no mundo, a morte, a graça, a rede)
+ * a tocha de redstone), a permissão do diretor (o ensino, as encenadas, a criatura sem diretor), a cena pela semente (os lados: a FRENTE, as
+ * COSTAS e DE BAIXO; o DO ALTO nunca, nas duas, desde o peso 0 da 3ª rodada; as faixas; a mesma semente, a mesma cena), a cor do emissivo e o
+ * silêncio na conta da mente. O resto (a meta no mundo, a morte, a graça, a rede)
  * é dos GameTests ({@code GameTestsSusto}, no dev); a cena na tela, da rodada no cliente.
  */
 class SustoTest {
@@ -186,5 +189,82 @@ class SustoTest {
 		assertEquals(1.0F, m.medoNoCliente(r), 1e-6F, "o silêncio na conta do cliente");
 		assertEquals(1.0F, m.medoNoCliente(r + 80), 1e-6F, "segurado até o fim da cena");
 		assertEquals(0.5F, m.medoNoCliente(r + 80 + Medo.MEIA_VIDA_TIQUES), 1e-4F, "e cai pela meia-vida do cliente, como os outros");
+	}
+
+	/**
+	 * A GUARDA DA MIRA (a revisão independente, 28/11/2026): com a cabeça à frente do olho, a mira é a da cabeça; debaixo do olho ou além dele
+	 * (a gigante, a cabeça pendurada), o giro fica no rumo dela (nunca vira para a nuca nem roda) e a inclinação para em 75°.
+	 */
+	/** As gigantes do roteiro {@code j3-susto} (a cena da guarda da mira): a cabeça pendurada e o tronco quebrado para a frente na cintura. */
+	static final long GIGANTE_PENDURADA = 20_261_284L;
+	static final long GIGANTE_QUEBRADA = 20_262_419L;
+
+	@Test
+	void aMiraDaCamera() {
+		// ela a +z (o giro 0), o corpo a 1,2 bloco; o olho a 1,62
+		float[] m = ParametrosDoSusto.mira(0.0, 1.62, 0.0, 0.0, 0.9, 0.6, 0.0, 1.2);
+		assertEquals(0.0F, m[0], 1e-3F, "a cabeça à frente: o giro para ela");
+		assertEquals((float) Math.toDegrees(Math.atan2(0.72, 0.6)), m[1], 1e-3F, "a cabeça à frente: a mira de verdade");
+		assertEquals(0.6, ParametrosDoSusto.cabecaAFrente(0.0, 0.0, 0.0, 0.6, 0.0, 1.2), 1e-9);
+		// a cabeça debaixo do olho e além dele, com um desvio de lado pequeno: o giro fica perto de 0 (nunca 180), a inclinação até 75
+		for (double frente = 0.30; frente >= -0.80; frente -= 0.05) {
+			for (double lado : new double[] {-0.05, 0.0, 0.05}) {
+				for (double altura : new double[] {1.5, 0.9, 0.3, 0.0}) {
+					float[] g = ParametrosDoSusto.mira(0.0, 1.62, 0.0, lado, altura, frente, 0.0, 1.2);
+					float giro = ((g[0] % 360.0F) + 540.0F) % 360.0F - 180.0F;
+					assertTrue(Math.abs(giro) <= 10.0F, String.format(Locale.ROOT, "o giro rodou: %.1f (a cabeça %.2f à frente, %.2f de lado)", giro,
+							frente, lado));
+					assertTrue(g[1] <= ParametrosDoSusto.MIRA_INCLINA && g[1] >= -ParametrosDoSusto.MIRA_INCLINA, "a inclinação " + g[1]);
+				}
+			}
+		}
+		// ela a −x (o giro 90 do jogo), a cabeça além do olho: o giro segue o rumo dela
+		float[] w = ParametrosDoSusto.mira(5.0, 65.62, 5.0, 5.3, 64.4, 5.0, 3.8, 5.0);
+		assertEquals(90.0F, ((w[0] % 360.0F) + 360.0F) % 360.0F, 1e-3F, "o rumo dela a −x");
+		assertTrue(w[1] > 0.0F && w[1] <= ParametrosDoSusto.MIRA_INCLINA, "olhando para baixo, até 75: " + w[1]);
+		assertTrue(Double.isNaN(ParametrosDoSusto.cabecaAFrente(0.0, 0.0, 0.3, 0.3, 0.0, 0.0)), "o corpo em cima do olho: sem rumo");
+	}
+
+	/**
+	 * AS GIGANTES (a revisão independente, 28/11/2026): a escala de 1,30 a 1,40 sai em ~3% das sementes. As que atacam (sem a que espreita e a
+	 * paciente) e não escalam, com a cabeça pendurada ou o tronco quebrado para a frente, são as da cena da gigante no roteiro {@code j3-susto}
+	 * (a mira medida no cliente: a linha {@code [susto] a mira} no log): a {@link #GIGANTE_PENDURADA} e a {@link #GIGANTE_QUEBRADA}, conferidas
+	 * aqui.
+	 */
+	@Test
+	void asGigantes() {
+		Genoma pendurada = Genomas.sortear(GIGANTE_PENDURADA);
+		Genoma quebrada = Genomas.sortear(GIGANTE_QUEBRADA);
+		for (Genoma g : new Genoma[] {pendurada, quebrada}) {
+			JeitoDaCaca jeito = JeitoDaCaca.de(g);
+			assertTrue(g.escala() >= 1.30F && !g.escalador() && jeito != JeitoDaCaca.QUE_ESPREITA && jeito != JeitoDaCaca.PACIENTE,
+					"a gigante do roteiro: " + g.semente());
+		}
+		assertEquals(Genoma.Lugar.PENDURADA, pendurada.cabeca().lugar(), "a cabeça pendurada");
+		assertTrue(quebrada.quebra().onde() != Genoma.Onde.NENHUMA && quebrada.quebra().direcao() == Genoma.Direcao.FRENTE
+				&& quebrada.quebra().quanto() >= 90.0F, "o tronco quebrado para a frente");
+		int gigantes = 0;
+		int n = 20_000;
+		StringBuilder achadas = new StringBuilder();
+		int quantas = 0;
+		for (long semente = 20_261_100L; semente < 20_261_100L + n; semente++) {
+			Genoma g = Genomas.sortear(semente);
+			if (g.escala() < 1.30F) {
+				continue;
+			}
+			gigantes++;
+			JeitoDaCaca jeito = JeitoDaCaca.de(g);
+			boolean frente = g.quebra().onde() != Genoma.Onde.NENHUMA && g.quebra().direcao() == Genoma.Direcao.FRENTE;
+			if (quantas < 6 && !g.escalador() && jeito != JeitoDaCaca.QUE_ESPREITA && jeito != JeitoDaCaca.PACIENTE
+					&& (g.cabeca().lugar() == Genoma.Lugar.PENDURADA || frente)) {
+				quantas++;
+				achadas.append(String.format(Locale.ROOT, " %d (escala %.3f, %s, a cabeça %s, a quebra %s %s %.0f°, o pescoço %.1f px);", semente,
+						g.escala(), jeito, g.cabeca().lugar(), g.quebra().onde(), g.quebra().direcao(), g.quebra().quanto(), g.cabeca().pescocoPx()));
+			}
+		}
+		double fracao = gigantes / (double) n;
+		System.out.printf(Locale.ROOT, "[J3] as gigantes (escala >= 1,30) em %d sementes: %.1f%%; as da cena:%s%n", n, 100.0 * fracao, achadas);
+		assertTrue(fracao > 0.01 && fracao < 0.06, "a fração das gigantes: " + fracao);
+		assertTrue(quantas > 0, "nenhuma gigante da cena");
 	}
 }
