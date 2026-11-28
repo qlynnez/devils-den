@@ -49,3 +49,30 @@ cobre: a 1ª tarefa da frente F3 (o pedido em `pedidos/F3.md`; o pedido completo
 - **O baú de pé de cama:** o pedido diz "na 4a"; o desenho é do `decoracao3_saude.py` (`bau(g)`), e a 4A só troca o material da variante 1.
   Não muda nada: a mistura é do motor, que lê os JSON escritos, e nenhum `decoracao3_*.py` precisa mudar.
 - **O isopor:** o plano diz `gera_carros.py`; o código diz `gera_miudos_4c.py` (o pedido já anotou).
+
+## A situação (28/11/2026, ~05:10)
+
+- **Feitas: as linhas 1 a 14.** O motor (`lab/mistura_das_caixas.py`) e os ganchos nos seis geradores: 20 caixas, 2.604 chaves com lista,
+  800 modelos de desgaste (668 da decoração, 84 das Ruínas, 48 do Carros) e 285 texturas (244, 33 e 8). Rodar os geradores de novo só muda
+  os 20 blockstates das caixas (o resto sai igual, a menos do fim de linha do Git).
+- **A caixa real:** a tabela saiu IGUAL à da junção 34, byte a byte (o `git diff` vazio contra `8d30cd7c`; 1.209 geometrias, 12.344
+  caixas, 490 que passam da célula); o `--confere` diz "em dia".
+- **As provas na vaga leve** (28/11/2026, 04:43): o `MisturaDoClienteTest` (as 4 provas novas das caixas e as 5 da F1), o
+  `BlocosDaDecoracaoTest`, o `GiroDosModelosTest`, o `NadaDentroDeNadaTest` e o `PenduradosPresosTest` verdes; o `:dev:compileJava`
+  compila. Medido (20.000 posições): o papelão solto, inteiro 19,9%, desbotado 25,3%, úmido 24,5%, rasgado 15,2%, desmanchando 15,0%; o de
+  dentro, 19,7/29,8/25,2/25,3; a madeira, inteiro 30,3%, cinza 25,0%, podre 24,7%, lascado 20,0%; o plástico, inteiro 35,2%, desbotado
+  29,6%, rachado 20,1%, sem canto 15,0%; o isopor, inteiro 45,2%, rachado 29,7%, sem canto 25,1%; nenhum visual acima de 50%; 176 pares de
+  abrir sem nenhuma troca de desgaste; 800 modelos de desgaste dentro da caixa do de antes, com o mesmo topo.
+- **As fotos** (o `rota-f3`, o mundo novo `teste_rn_f3` nas duas): o ANTES de 04:46 a 04:55, com os 20 blockstates da junção postos só
+  durante a rodada (o `git checkout 8d30cd7c --` e a volta ao `HEAD` depois, como a F1); o DEPOIS de 04:56 a 05:05. Nenhum "Failed to load
+  model" nem "Invalid rotation" nas duas; nenhum cubo roxo. As pranchas: `f3-papelao.jpg`, `f3-madeira-plastico.jpg`,
+  `f3-dentro-de-moveis.jpg` e `f3-no-mundo.jpg`, nesta pasta.
+- **O tempo de abrir o jogo** (com as outras frentes na máquina, sem a máquina sozinha): o recarregar dos recursos, 11 s no ANTES e 12 s
+  no DEPOIS; do início do log ao som e ao atlas, 36 e 43 s (a diferença está antes do recarregar, na carga dos mods).
+- **Achados no caminho (o código vale):**
+  - o `/dd caixas perto ruinas:id` falhava calado no `rota-f3` (o Brigadier não aceita o ":" num argumento sem aspas): as 4 caixas das
+    Ruínas no mundo ficaram sem foto ali; o comando aceita agora o "ruinas.id", e o `rota-f3-b` refaz esses lugares (o ANTES e o DEPOIS);
+  - os engradados não nascem no mercado (o `Comercio3D`: a padaria, o açougue e o material de construção): a busca larga do `rota-f3-b`;
+  - o gerador do pallet põe o papelão no mapa de texturas de todo modelo, mesmo do pallet vazio: o motor só troca a textura que alguma
+    face usa (senão o pallet vazio ganharia um desgaste invisível);
+  - a pilha de arquivo desabada não tem caixa no canto de cima à direita: o sem canto usa o canto da caixa mais alta.

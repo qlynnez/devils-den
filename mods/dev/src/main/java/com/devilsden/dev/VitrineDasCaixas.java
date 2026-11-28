@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.Property;
  * <pre>
  * /dd caixas                       as grades (a 1ª fileira 8 blocos ao sul de quem chama)
  * /dd caixas ver G D               a câmera a D blocos ao norte da frente da grade G, o olho 2 blocos acima do chão, olhando o meio dela
- * /dd caixas perto BLOCO RAIO D    a câmera a D blocos da caixa BLOCO mais perto (o id da decoração, ou ruinas:id e carros:id), nos chunks
+ * /dd caixas perto BLOCO RAIO D    a câmera a D blocos da caixa BLOCO mais perto (o id da decoração, ou ruinas.id e carros.id), nos chunks
  *                                  carregados a até RAIO; do lado da frente dela, ou do 1º lado com o ar livre até ela
  * </pre>
  */
@@ -85,8 +85,12 @@ final class VitrineDasCaixas {
 								.then(Commands.argument("distancia", IntegerArgumentType.integer(1, 8)).executes(VitrineDasCaixas::perto)))))));
 	}
 
-	/** O bloco pelo id curto (o da decoração; ruinas:id e carros:id). */
+	/**
+	 * O bloco pelo id curto (o da decoração; ruinas:id e carros:id, ou ruinas.id e carros.id no comando: o Brigadier não aceita o ":" num
+	 * argumento sem aspas, e o comando falhava calado).
+	 */
 	static Block bloco(String id) {
+		id = id.replace('.', ':');
 		String ns = id.startsWith("ruinas:") ? "devilsden_ruinas" : id.startsWith("carros:") ? "devilsden_carros" : "devilsden_decoracao";
 		String nome = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
 		return BuiltInRegistries.BLOCK.get(new ResourceLocation(ns, nome));

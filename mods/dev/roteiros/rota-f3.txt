@@ -171,11 +171,11 @@ foto f3_deposito_1_caixa_de_papelao
 comando dd feira ir 0 quina 14 6
 sincronizar 6000
 esperar 400
-comando dd caixas perto ruinas:banca_da_feira 48 3
+comando dd caixas perto ruinas.banca_da_feira 48 3
 sincronizar 2000
 esperar 150
 foto f3_feira_0_banca
-comando dd caixas perto ruinas:pallet 96 4
+comando dd caixas perto ruinas.pallet 96 4
 sincronizar 2000
 esperar 150
 foto f3_feira_0_pallet
@@ -195,7 +195,7 @@ esperar 100
 comando dd base ir paiol 0 frente 12 6
 sincronizar 6000
 esperar 400
-comando dd caixas perto ruinas:caixa_militar 96 3
+comando dd caixas perto ruinas.caixa_militar 96 3
 sincronizar 2000
 esperar 150
 foto f3_base_caixa_militar
@@ -203,7 +203,7 @@ comando dd caixas perto bau_de_pe_de_cama 96 3
 sincronizar 2000
 esperar 150
 foto f3_base_bau_de_pe_de_cama
-comando dd caixas perto ruinas:dentes_soltos 128 3
+comando dd caixas perto ruinas.dentes_soltos 128 3
 sincronizar 2000
 esperar 150
 foto f3_base_dentes_soltos
