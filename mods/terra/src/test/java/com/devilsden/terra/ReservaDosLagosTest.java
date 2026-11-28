@@ -21,8 +21,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import net.minecraft.core.BlockPos;
-
 /**
  * A RESERVA DOS LAGOS DA ROTA NOVA (a B4, 28/11/2026): a lista TerrenoReservado.RESERVAS_DA_ROTA_NOVA, o filtro ForaDaReserva e os lugares
  * dos lagos que o lab/gera_terra.py escreve. A prova de que o mundo de hoje fica igual com a lista vazia é o ANTES e o DEPOIS da rodada da B4
@@ -50,13 +48,10 @@ class ReservaDosLagosTest {
 		TerrenoReservado.Reserva quadrado = (level, x0, z0, x1, z1) -> x1 >= 0 && x0 <= 99 && z1 >= 0 && z0 <= 99;
 		TerrenoReservado.RESERVAS_DA_ROTA_NOVA.add(quadrado);
 		try {
-			ForaDaReserva lago = new ForaDaReserva(0, 0, 15, 15);
-			// a caixa do lago na origem (-15, -15) encosta no canto (0, 0): o lago inteiro some, nunca meio
-			int[] c = lago.caixa(new BlockPos(-15, 40, -15));
-			assertArrayEquals(new int[] {-15, -15, 0, 0}, c);
-			assertTrue(TerrenoReservado.reservadoNaRotaNova(null, c[0], c[1], c[2], c[3]));
-			int[] fora = lago.caixa(new BlockPos(-16, 40, -16));
-			assertFalse(TerrenoReservado.reservadoNaRotaNova(null, fora[0], fora[1], fora[2], fora[3]));
+			// a caixa do lago na origem (-15, -15), de 0 a 15 (o ForaDaReserva do JSON; criar um aqui pede o Bootstrap do jogo), encosta no
+			// canto (0, 0): o lago inteiro some, nunca meio; na origem (-16, -16), não encosta
+			assertTrue(TerrenoReservado.reservadoNaRotaNova(null, -15, -15, -15 + 15, -15 + 15));
+			assertFalse(TerrenoReservado.reservadoNaRotaNova(null, -16, -16, -16 + 15, -16 + 15));
 			// as reservas de hoje (a cratera, o espinho) não leem a lista da rota nova
 			assertFalse(TerrenoReservado.reservado(null, 10, 10, 20, 20), "a lista de hoje não muda");
 		} finally {

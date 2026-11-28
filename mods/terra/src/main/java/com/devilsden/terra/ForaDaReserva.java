@@ -40,14 +40,14 @@ public final class ForaDaReserva extends PlacementFilter {
 		this.z1 = z1;
 	}
 
-	/** A caixa do lugar 'pos' em blocos: {x0, z0, x1, z1}, inclusive. */
-	public int[] caixa(BlockPos pos) {
-		return new int[] {pos.getX() + this.x0, pos.getZ() + this.z0, pos.getX() + this.x1, pos.getZ() + this.z1};
+	/** A caixa do lugar (x, z) em blocos: {x0, z0, x1, z1}, inclusive. */
+	public int[] caixa(int x, int z) {
+		return new int[] {x + this.x0, z + this.z0, x + this.x1, z + this.z1};
 	}
 
 	@Override
 	protected boolean shouldPlace(PlacementContext contexto, RandomSource sorte, BlockPos pos) {
-		int[] c = this.caixa(pos);
+		int[] c = this.caixa(pos.getX(), pos.getZ());
 		return !TerrenoReservado.reservadoNaRotaNova(contexto.getLevel(), c[0], c[1], c[2], c[3]);
 	}
 

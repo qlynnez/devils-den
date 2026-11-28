@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -168,6 +169,19 @@ class AguasNoMundoTest {
 			}
 		}
 		double area = (double) lado * lado;
+		// a máscara crua nos vales (para calibrar o CORTE: a fração do vale que vira rio)
+		double[] crua = new double[(int) varzea];
+		int q = 0;
+		for (int j = 0; j < lado; j++) {
+			for (int i = 0; i < lado; i++) {
+				if (pv[j * lado + i] < Rios.VARZEA) {
+					crua[q++] = rios.mascara(x0 + i * passo, z0 + j * passo);
+				}
+			}
+		}
+		Arrays.sort(crua);
+		System.out.printf(Locale.ROOT, "[medida] a máscara crua nos vales: o 30º percentil %.3f, o 50º %.3f, o 60º %.3f, o 70º %.3f, o 80º %.3f (o CORTE "
+				+ "%.2f)%n", quantil(crua, 0.3), quantil(crua, 0.5), quantil(crua, 0.6), quantil(crua, 0.7), quantil(crua, 0.8), Rios.CORTE);
 		System.out.printf(Locale.ROOT, "[medida] os vales em 6 × 6 km (a cada 4): o PV abaixo de −0,75 (a várzea, o vale do jogo) em %.1f%% da área; com "
 				+ "a máscara dos rios (o corredor), %.1f%% da área e %.0f%% do vale%n", 100 * varzea / area, 100 * corredor / area,
 				varzea == 0 ? 0 : 100.0 * corredor / varzea);

@@ -82,7 +82,8 @@ class AguasTest {
 				assertTrue(l.fundo() >= Lagoas.FUNDO_MINIMO && l.fundo() <= Lagoas.FUNDO_MAXIMO, "o fundo " + l.fundo());
 				assertTrue(l.x() - Lagoas.ALCANCE >= cx * Lagoas.CELULA && l.x() + Lagoas.ALCANCE < (cx + 1) * Lagoas.CELULA, "fora do quadrado: " + l);
 				assertTrue(l.z() - Lagoas.ALCANCE >= cz * Lagoas.CELULA && l.z() + Lagoas.ALCANCE < (cz + 1) * Lagoas.CELULA, "fora do quadrado: " + l);
-				assertTrue(Vulcoes.maisPerto(SAL, l.x(), l.z()).distancia(l.x(), l.z()) >= Lagoas.REGIAO_DO_VULCAO + Lagoas.ALCANCE, "perto do vulcão: " + l);
+				assertTrue(Vulcoes.maisPerto(SAL, l.x(), l.z()).distancia(l.x(), l.z()) >= Lagoas.REGIAO_DO_VULCAO + l.raio() * (1 + Lagoas.ONDAS),
+						"perto do vulcão: " + l);
 			}
 		}
 		double fracao = (double) n / quadrados;
