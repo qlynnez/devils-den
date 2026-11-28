@@ -4,7 +4,8 @@
 # ANTES com o RegraDaF6.DE_PARTIDA trocado para true (o mundo sai como o do main: o articulado só reto ou dobrado) e desfeito depois; o
 # DEPOIS, com tudo. A busca das variações sorteia a variação mesmo no ANTES, e a câmera vai à caixa da frente de antes: o mesmo lugar nas
 # duas. A vitrine nova (o de 2 e o de 3 partes montados) só vale no DEPOIS; o ANTES dela é a vitrine da 4C (as duas caixas soltas).
-# De perto: a 3 a 5 blocos, na altura dos olhos. As nuvens: o run/options.txt com renderClouds:"false".
+# De perto: a 3 a 5 blocos, na altura dos olhos. Depois de cada ir, a espera longa (o 1º DEPOIS, 28/11/2026 02:55: as variações
+# ficam a ~13.000 blocos da origem, e a foto saiu antes de a cidade carregar). As nuvens: o run/options.txt com renderClouds:"false".
 #   1. a vitrine da 4C (as duas caixas soltas, a sanfona);
 #   2. a vitrine dos articulados (os 14 montados), de longe e de perto na junta;
 #   3. no mundo, as 4 variações (a 1ª e a 2ª de cada), de longe e de perto, e o articulado de hoje.
@@ -131,8 +132,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_canivete 0 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_canivete 0 cima 2 22
 sincronizar 3000
 esperar 200
@@ -149,8 +150,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_canivete 1 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_canivete 1 cima 2 22
 sincronizar 3000
 esperar 200
@@ -163,8 +164,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_rasgado 0 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_rasgado 0 diagonal 14 6
 sincronizar 3000
 esperar 150
@@ -177,8 +178,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_desengatado 0 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_desengatado 0 diagonal 14 6
 sincronizar 3000
 esperar 150
@@ -191,8 +192,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_tombado 0 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_tombado 0 diagonal 14 6
 sincronizar 3000
 esperar 150
@@ -205,8 +206,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_tombado 1 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto articulado_tombado 1 diagonal 14 6
 sincronizar 3000
 esperar 150
@@ -215,8 +216,8 @@ comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir onibus_articulado 0 cima 0 40
-sincronizar 6000
-esperar 300
+sincronizar 30000
+esperar 1200
 comando dd veiculos4c perto onibus_articulado 0 diagonal 14 6
 sincronizar 3000
 esperar 150

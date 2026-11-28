@@ -52,7 +52,8 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
 
 - O `ValorDePartidaDasRegrasTest` (`mods/decoracao/src/test/...`): a regra 5 do plano manda a regra nova entrar nele. Uma linha; a trava
   `De-valor-partida`.
-- O `Busca4C2.java` (os nomes da busca) e o `DevilsDenDev.java` (o registro da vitrine): uma linha cada, sem família dona hoje.
+- O `Busca4C2.java` (os nomes da busca) e o `DevilsDenDev.java` (o registro da vitrine): uma linha cada, sem família dona hoje. O
+  `Busca4C2Test` confere cada nome da busca (o `default` lança "a coisa sem conferência"): os 4 nomes novos ganham o caso deles.
 
 ## O que fica de fora (com a razão)
 

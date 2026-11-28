@@ -142,9 +142,11 @@ public final class Articulados {
 	/**
 	 * A CORRENTE (o Par de antes, a F6: a conta de 2 para N caixas): as caixas da frente para trás, a pose de cada uma (a base 9 da sanfona; a da
 	 * frente sem: REPOUSO), o giro de cada pivô (graus: o rumo da de trás menos o da de antes), a cena ("reto", "dobrado" ou o nome da
-	 * variação), a chave do ônibus que saiu e a variação.
+	 * variação), a chave do ônibus que saiu, a variação e os CARROS TIRADOS (a F6: os carros soltos da Frota que ficariam dentro do canivete, da
+	 * desengatada ou da tombada e saem com ela: "o canivete que fecha a avenida não pode pôr outro carro dentro dele"; vazio no de antes).
 	 */
-	public record Corrente(List<Carro> caixas, List<Mecanismo> poses, List<Float> giros, String cena, long chave, Variacao variacao) {
+	public record Corrente(List<Carro> caixas, List<Mecanismo> poses, List<Float> giros, String cena, long chave, Variacao variacao,
+			List<Carro> tirados) {
 		/** A caixa da frente. */
 		public Carro frente() {
 			return this.caixas.get(0);
@@ -225,6 +227,14 @@ public final class Articulados {
 			saem.add(p.chave());
 		}
 		carros.removeIf(c -> c.tipo() == TipoDeCarro.ONIBUS && saem.contains(chave(c)));
+		// os carros soltos da Frota que ficariam dentro de uma variação saem com ela (a F6; a margem do perto cobre os chunks deles)
+		Set<Carro> tirados = new HashSet<>();
+		for (Corrente p : pares) {
+			tirados.addAll(p.tirados());
+		}
+		if (!tirados.isEmpty()) {
+			carros.removeIf(tirados::contains);
+		}
 		int a = TipoDeCarro.ALCANCE_DA_RUA;
 		for (Corrente p : pares) {
 			for (Carro c : p.caixas()) {
@@ -240,11 +250,13 @@ public final class Articulados {
 	}
 
 	/**
-	 * A margem do perto (blocos, do meio do ônibus): o meio de caixa mais longe do meio do ônibus, mais o alcance da rua (o do noChunk). A F6
-	 * (28/11/2026): o canivete, a desengatada e a tombada levam o meio da caixa até ~8 blocos do meio do ônibus, e o de 3 partes (a 8.18b), até
-	 * ~13; era o alcance mais 12 (as duas caixas de antes, ~5). Ela só decide quais ônibus o chunk confere: os pares saem os mesmos.
+	 * A margem do perto (blocos, do meio do ônibus): o chunk tem de conferir todo ônibus cuja variação mexe na lista dele. A F6 (28/11/2026): o
+	 * meio de uma caixa fica até ~8,5 blocos do meio do ônibus (a desengatada recuada; o de 3 partes da 8.18b, ~13), e um carro tirado por ela
+	 * encosta na caixa (o meio dele a até ~12,5 do meio dela: as duas meias diagonais e a coluna do encosto) e entra na lista de todo chunk a até
+	 * o alcance da rua do meio dele: 7 + 12,5 + 8,5 = 28. Era o alcance mais 12 (as duas caixas de antes, ~5). Ela só decide quais ônibus o
+	 * chunk confere: os pares saem os mesmos.
 	 */
-	static final int MARGEM_DO_PERTO = TipoDeCarro.ALCANCE_DA_RUA + 14;
+	static final int MARGEM_DO_PERTO = TipoDeCarro.ALCANCE_DA_RUA + 22;
 
 	/** Os articulados dos ônibus cujo meio fica perto do retângulo (a margem cobre as caixas de todas as variações: MARGEM_DO_PERTO). */
 	static List<Corrente> perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
@@ -490,7 +502,7 @@ public final class Articulados {
 		}
 		Mecanismo pose = Mecanismo.daBase9(new Mecanismo.Base9(-giroTotal / 2, 0, 0, 0, 0, 0, 0, 0));
 		return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, pose), List.of(giroTotal), Math.abs(giro) >= 4 ? "dobrado" : "reto", chave(bus),
-				Variacao.NENHUMA);
+				Variacao.NENHUMA, List.of());
 	}
 
 	// ============================================================================================== as variações (a F6)
@@ -554,7 +566,7 @@ public final class Articulados {
 	/** A SANFONA RASGADA: a pose de antes, a de trás com o acessório e a inteira escondida. */
 	private static Corrente rasgada(Corrente antes, int faltas) {
 		return new Corrente(List.of(antes.frente(), comARasgada(antes.tras())), List.of(Mecanismo.REPOUSO, poseDaSanfona(-antes.giro() / 2, faltas)),
-				antes.giros(), "rasgada", antes.chave(), Variacao.RASGADA);
+				antes.giros(), "rasgada", antes.chave(), Variacao.RASGADA, List.of());
 	}
 
 	/** Os ângulos que o canivete tenta: o sorteado e, de PASSO_DO_CANIVETE em PASSO_DO_CANIVETE, até o mínimo. */
@@ -617,11 +629,15 @@ public final class Articulados {
 				}
 				double[] jf = ponto(f, PIVO_NA_FRENTE);
 				double[] jt = ponto(tr, -PIVO_NA_TRAS);
-				if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA || !l.cabem(List.of(f, tr))) {
+				if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA) {
+					continue;
+				}
+				List<Carro> tirados = l.cabem(List.of(f, tr));
+				if (tirados == null) {
 					continue;
 				}
 				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
-						antes.chave(), Variacao.CANIVETE);
+						antes.chave(), Variacao.CANIVETE, tirados);
 			}
 		}
 		return null;
@@ -659,11 +675,15 @@ public final class Articulados {
 			}
 			double[] nariz = noMundo(tr, 0, SOLEIRA, -PONTA_DA_FRENTE);
 			double chao = Frota.apoioDaRoda(l.t, l.rodovias.greide(), l.rodovias.desgaste(), nariz[0], nariz[2]);
-			if (Double.isNaN(chao) || Math.abs(nariz[1] - chao) > NARIZ_NO_CHAO || !l.cabem(List.of(tr))) {
+			if (Double.isNaN(chao) || Math.abs(nariz[1] - chao) > NARIZ_NO_CHAO) {
+				return null;
+			}
+			List<Carro> tirados = l.cabem(List.of(tr));
+			if (tirados == null) {
 				return null;
 			}
 			return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
-					"desengatada", antes.chave(), Variacao.DESENGATADA);
+					"desengatada", antes.chave(), Variacao.DESENGATADA, tirados);
 		}
 		return null;
 	}
@@ -701,11 +721,12 @@ public final class Articulados {
 				if (!atras(f, tr)) {
 					continue;
 				}
-				if (!l.cabem(List.of(tr))) {
+				List<Carro> tirados = l.cabem(List.of(tr));
+				if (tirados == null) {
 					break;
 				}
 				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
-						"tombada", antes.chave(), Variacao.TOMBADA);
+						"tombada", antes.chave(), Variacao.TOMBADA, tirados);
 			}
 		}
 		return null;
@@ -815,16 +836,21 @@ public final class Articulados {
 			return a;
 		}
 
-		/** As caixas (assentadas) cabem: a pista de pé debaixo delas, nada do mobiliário, a queda, a coleta e nenhum veículo dos chunks delas. */
-		boolean cabem(List<Carro> caixas) {
+		/**
+		 * As caixas (assentadas) cabem: a pista de pé debaixo delas, nada do mobiliário, a queda, a coleta e nenhum veículo dos chunks delas que não
+		 * seja um carro solto da Frota (daFrota). Devolve os carros soltos da Frota que encostam nelas (saem com a variação: a colisão da Frota do
+		 * plano), ou null: não cabe.
+		 */
+		List<Carro> cabem(List<Carro> caixas) {
 			if (this.reservas == null) {
 				this.reservas = Articulados.reservas(this.rodovias, this.t, this.bus);
 			}
 			for (Carro c : caixas) {
 				if (destruida(c) || Frota.encosta(c, this.t, this.reservas)) {
-					return false;
+					return null;
 				}
 			}
+			List<Carro> tirados = new ArrayList<>();
 			Set<Long> chunks = new java.util.TreeSet<>();
 			for (Carro c : caixas) {
 				for (Pegada.Celula cel : Pegada.celulas(c)) {
@@ -841,7 +867,7 @@ public final class Articulados {
 					Set<Long> coleta = this.coletas.computeIfAbsent(k, x -> Estacionar.colunasDaColeta(this.rodovias, cx, cz));
 					for (Carro c : caixas) {
 						if (queda.engole(c) || !coleta.isEmpty() && Estacionar.encostaNaColeta(c, coleta)) {
-							return false;
+							return null;
 						}
 					}
 					List<Carro> os = this.outros.get(k);
@@ -857,16 +883,44 @@ public final class Articulados {
 						}
 						this.outros.put(k, os);
 					}
-					for (Carro c : caixas) {
-						if (NaFrente.encostaEmAlgum(c, os)) {
-							return false;
+					for (Carro o : os) {
+						if (tirados.contains(o)) {
+							continue;
+						}
+						List<Carro> um = List.of(o);
+						for (Carro c : caixas) {
+							if (NaFrente.encostaEmAlgum(c, um)) {
+								if (!daFrota(o)) {
+									return null;
+								}
+								tirados.add(o);
+								break;
+							}
 						}
 					}
 				}
 			} finally {
 				CALCULANDO.set(antes);
 			}
-			return true;
+			return List.copyOf(tirados);
+		}
+
+		/**
+		 * O carro SOLTO DA FROTA (o que a variação pode tirar): um veículo da rua (Categoria.daRua) da Frota de uma rua perto dele, igual ao que a
+		 * Frota sorteou (nenhuma conta depois dela o trocou: o carro da fita, a ambulância de caixa, a moto de trânsito ficam, e a variação que
+		 * encosta neles não cabe). O ônibus perto não é articulado (dois articulados ficam a VIZINHO um do outro).
+		 */
+		private boolean daFrota(Carro o) {
+			if (!o.tipo().categoria.daRua()) {
+				return false;
+			}
+			for (Trecho t2 : this.rodovias.trechosPerto((int) Math.floor(o.x()) - 2, (int) Math.floor(o.z()) - 2, (int) Math.floor(o.x()) + 2,
+					(int) Math.floor(o.z()) + 2)) {
+				if (t2.rua() && Frota.daEstrada(this.rodovias, t2).contains(o)) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/** Algum pedaço da pista debaixo da caixa (as estações das quinas dela, de bloco em bloco) está destruído? */

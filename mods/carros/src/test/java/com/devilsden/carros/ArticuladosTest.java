@@ -190,6 +190,14 @@ class ArticuladosTest {
 						assertEquals(antes.tras().extras(), tr.extras() & ~bitRasgada, doQue + ": os acessórios de antes da de trás mudaram");
 						assertEquals(antes.frente().semente(), f.semente(), doQue + ": a semente da frente");
 						assertEquals(antes.tras().semente(), tr.semente(), doQue + ": a semente de trás");
+						// os carros tirados: soltos da Frota (da rua), cada um encostado numa caixa da variação; só o canivete, a desengatada e a tombada
+						for (Carro x : hoje.tirados()) {
+							assertTrue(x.tipo().categoria.daRua(), doQue + ": tirou um " + x.tipo());
+							assertTrue(NaFrente.encostaEmAlgum(f, List.of(x)) || NaFrente.encostaEmAlgum(tr, List.of(x)), doQue + ": tirou um carro longe");
+						}
+						assertTrue(hoje.tirados().isEmpty() || hoje.variacao() == Articulados.Variacao.CANIVETE
+								|| hoje.variacao() == Articulados.Variacao.DESENGATADA || hoje.variacao() == Articulados.Variacao.TOMBADA, doQue + ": tirou carro");
+						n.merge("carros_tirados_" + hoje.variacao().name().toLowerCase(Locale.ROOT), hoje.tirados().size(), Integer::sum);
 						switch (hoje.variacao()) {
 							case NENHUMA -> {
 								assertEquals(antes.caixas(), hoje.caixas(), doQue + ": o de antes mudou");
@@ -312,10 +320,20 @@ class ArticuladosTest {
 			Estacionar.DeAntes da = RegraDaF6.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false));
 			Estacionar.DeAntes dh = Estacionar.veiculosDoChunk(r, cx, cz, q, false);
 			String onde = "o chunk (" + cx + ", " + cz + ")";
-			// fora do articulado, tudo igual e na mesma ordem: os veículos, as poses, as paleteiras, os pneus e os miúdos
+			// fora do articulado, tudo igual e na mesma ordem (os veículos, as poses, as paleteiras, os pneus e os miúdos), menos os carros soltos da
+			// Frota que uma variação perto tirou (cada um encosta numa caixa dela)
 			List<Carro> outrosAntes = semOArticulado(da.carros());
 			List<Carro> outrosHoje = semOArticulado(dh.carros());
-			assertEquals(outrosAntes, outrosHoje, onde + ": a F6 mudou um veículo que não é do articulado");
+			Set<Carro> tirados = new HashSet<>();
+			for (Articulados.Corrente p : Articulados.perto(r, cx, cz, cx + 15, cz + 15)) {
+				tirados.addAll(p.tirados());
+			}
+			List<Carro> esperado = new ArrayList<>(outrosAntes);
+			int saiu = esperado.size();
+			esperado.removeIf(tirados::contains);
+			saiu -= esperado.size();
+			assertEquals(esperado, outrosHoje, onde + ": a F6 mudou um veículo que não é do articulado nem um carro que ela tirou");
+			n.merge("carros_tirados", saiu, Integer::sum);
 			for (Carro c : outrosHoje) {
 				assertEquals(da.poses().get(c), dh.poses().get(c), onde + ": a F6 mudou a pose de " + c.tipo());
 			}
