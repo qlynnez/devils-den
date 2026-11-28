@@ -8,7 +8,7 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 
 - **Nome e origem:** o nosso código, `mods/` deste repositório; na CurseForge, o projeto de mod "Devils Den Core" (preparado em
   20/11/2026, ainda não enviado: [[../curseforge/03-o-projeto-de-mod]]). O id do jar é `devilsden`.
-- **Versão exata:** `devilsden-0.2.2+1.20.1.jar` (70,2 MB; o `mod_version=0.2.2` desde o 34º expresso, 28/11/2026: a versão de teste com a jogabilidade da Alpha (a J1, a J3 e a J4) e as frentes F1 e B4 da rota nova; a 0.2.1 veio do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
+- **Versão exata:** `devilsden-0.2.3+1.20.1.jar` (71,6 MB; o `mod_version=0.2.3` desde o 35º expresso, 28/11/2026: a versão de teste com a J2 da jogabilidade (os assentamentos 30% maiores na área) e as frentes F3 e F6 da rota nova, sem mixin novo; a 0.2.2 veio do 34º, 28/11/2026, com a J1, a J3, a J4, a F1 e a B4; a 0.2.1 do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
   ([[../curseforge/01-o-pacote]]); Fabric, Minecraft 1.20.1.
 - **O que tem dentro:** os 8 módulos, cada um com o próprio `fabric.mod.json`: o `devilsden_nucleo`, o `devilsden_terra`, o
   `devilsden_atmosfera`, o `devilsden_ruinas`, o `devilsden_carros`, o `devilsden_decoracao`, o `devilsden_criaturas` e o
