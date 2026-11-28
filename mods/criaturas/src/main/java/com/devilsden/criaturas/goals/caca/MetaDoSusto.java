@@ -54,7 +54,8 @@ import org.jetbrains.annotations.Nullable;
  * <li><b>O AVISO</b> (12 a 20 tiques): ela para (ou anda atrás de quem foge, na velocidade da caça), e a respiração dela soa no ouvido dele (o
  * pacote só à vítima); o vento morre de vez (o Medo 1,0, pelo diretor). Quem acende a luz, entra na luz, corta a linha (fecha a porta) ou a
  * atordoa nesse tempo escapa, e a investida volta.</li>
- * <li><b>O BOTE AO ROSTO</b>: a 7,0 a 7,5 blocos/s (a do genoma) em linha reta, sem teleporte, até ~1,2 bloco dele (a FRENTE: o ponto
+ * <li><b>O BOTE AO ROSTO</b>: a 7,0 a 7,5 blocos/s (a do genoma) em linha reta, sem teleporte, até ~1,2 bloco dele (× a escala dela acima de
+ * 1: a gigante para mais longe; a 6ª rodada) (a FRENTE: o ponto
  * diante do rosto dele; os outros lados: direto a ele). PROPOSTA do agente: a luz ainda salva no bote. Sem chegar ao rosto nem ao alcance do
  * golpe no teto do bote, o RECOBRAR.</li>
  * <li><b>O SUSTO</b> (8 a 14 tiques): o evento 108 e a marca {@code DE_PE} (só se cabe de pé ali; DE BAIXO, na metade), de frente, no rosto
@@ -326,7 +327,7 @@ public final class MetaDoSusto extends Goal {
 				// guarda o destino na navegação, e o tick dela reapontava o controle na velocidade da caça)
 				caca.pararANavegacao();
 				double h = this.horizontal(j);
-				if (h <= ParametrosDoSusto.ROSTO) {
+				if (h <= this.rosto()) {
 					this.comecarSusto(j, x, t);
 					return;
 				}
@@ -353,7 +354,7 @@ public final class MetaDoSusto extends Goal {
 				this.c.setYBodyRot(giro);
 				this.c.setYHeadRot(giro);
 				caca.pararANavegacao();
-				if (this.horizontal(j) > ParametrosDoSusto.ROSTO_FOLGA) {
+				if (this.horizontal(j) > this.folga()) {
 					Vec3 p = this.pontoDoRosto(j, x);
 					this.c.getMoveControl().setWantedPosition(p.x, p.y, p.z, caca.modificador(caca.numeros().bote()));
 				} else {
@@ -369,7 +370,7 @@ public final class MetaDoSusto extends Goal {
 			case RECOBRAR -> {
 				// ela só segue, na velocidade da caça: sem evento, sem aviso e sem golpe (a meta segura o andar e o olhar: a investida não entra)
 				this.c.getLookControl().setLookAt(j, 30.0F, 30.0F);
-				if (this.horizontal(j) > ParametrosDoSusto.ROSTO_FOLGA) {
+				if (this.horizontal(j) > this.folga()) {
 					if (t >= this.trocaDePonto) {
 						this.c.getNavigation().moveTo(j, caca.modificadorDaCaca());
 						this.trocaDePonto = t + 4;
@@ -473,7 +474,22 @@ public final class MetaDoSusto extends Goal {
 			return j.position();
 		}
 		double giro = Math.toRadians(j.getYHeadRot());
-		return j.position().add(-Math.sin(giro) * ParametrosDoSusto.ROSTO, 0.0, Math.cos(giro) * ParametrosDoSusto.ROSTO);
+		double rosto = this.rosto();
+		return j.position().add(-Math.sin(giro) * rosto, 0.0, Math.cos(giro) * rosto);
+	}
+
+	/**
+	 * O rosto: até onde o bote a leva (de centro a centro, no chão), × a escala dela acima de 1. A 6ª rodada (28/11/2026): a gigante de cabeça
+	 * pendurada (a escala 1,344), parada a 1,2 bloco, punha o olho dele dentro dela (a câmera via os planos de dentro); a de escala até 1 fica
+	 * onde a cena foi aprovada (a 5ª rodada).
+	 */
+	private double rosto() {
+		return ParametrosDoSusto.ROSTO * Math.max(1.0, this.c.genoma().escala());
+	}
+
+	/** A folga do rosto no susto e no recobrar, na mesma conta da escala. */
+	private double folga() {
+		return ParametrosDoSusto.ROSTO_FOLGA * Math.max(1.0, this.c.genoma().escala());
 	}
 
 	/** A distância no chão, de centro a centro. */

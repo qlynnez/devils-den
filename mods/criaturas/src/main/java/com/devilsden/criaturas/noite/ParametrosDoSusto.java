@@ -16,7 +16,10 @@ public final class ParametrosDoSusto {
 	/** O aviso do susto: de 12 a 20 tiques (0,6 a 1,0 s), o tempo do aviso da investida. Quem acende a luz ou a atordoa nele escapa. */
 	public static final int AVISO_MIN = 12;
 	public static final int AVISO_MAX = 20;
-	/** O bote ao rosto: até ~1,2 bloco dele (de centro a centro, no chão), na velocidade do bote dela (7,0 a 7,5 blocos/s, o genoma). */
+	/**
+	 * O bote ao rosto: até ~1,2 bloco dele (de centro a centro, no chão), na velocidade do bote dela (7,0 a 7,5 blocos/s, o genoma); × a escala
+	 * dela acima de 1 (a gigante para mais longe: a 6ª rodada, 28/11/2026, achou o olho dele dentro da de cabeça pendurada). A folga também.
+	 */
 	public static final double ROSTO = 1.2;
 	/** O teto do bote (o da investida): sem chegar ao rosto nem ao alcance do golpe nesse tempo, ela volta à investida. */
 	public static final int BOTE_TETO = 30;
