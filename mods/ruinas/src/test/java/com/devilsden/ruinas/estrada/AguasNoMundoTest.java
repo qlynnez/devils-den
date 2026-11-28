@@ -326,6 +326,10 @@ class AguasNoMundoTest {
 			StringBuilder sb = new StringBuilder();
 			conta.forEach((tipo, c) -> sb.append(String.format(Locale.ROOT, " %s: %d de %d com o centro no mar, %d com o disco no mar, %d no miolo de "
 					+ "uma lagoa, %d no corredor de um rio;", tipo, c[0], porTipo.get(tipo), c[1], c[2], c[3])));
+			Povoado daOrigem = povoados.metropolePerto(ORIGEM_PRINCIPAL[0], ORIGEM_PRINCIPAL[1]);
+			System.out.printf(Locale.ROOT, "[medida] a metrópole das rodadas (%d, %d), de raio %d: o centro %s, o disco %s no mar abaixo de %.2f%n",
+					daOrigem.x(), daOrigem.z(), daOrigem.raio(), a.mar().noMar(daOrigem.x(), daOrigem.z()) ? "NO MAR" : "em terra",
+					noDisco(daOrigem, a.mar()::noMar) ? "encosta" : "não encosta", limite);
 			System.out.printf(Locale.ROOT, "[medida] o mar abaixo de %.2f:%s as rodovias: %d de %d cruzam o mar (%.1f de %.1f km no mar), %d cruzam o "
 					+ "miolo de uma lagoa, um rio a cada %.1f km de rodovia%n", limite, sb, rodoviasNoMar, trechos.size(), metrosNoMar / 1000,
 					metros / 1000, rodoviasNoMiolo, metros / 1000 / Math.max(1, cruzamentosDeRio));

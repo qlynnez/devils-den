@@ -179,6 +179,9 @@ public final class MapaAguas {
 			}
 			List<Lagoas.Lagoa> lagoas = a.lagoas().perto(x0, z0, x1, z1);
 			boolean origemNoMar = a.mar().noMar(ORIGEM_DAS_RODADAS[0], ORIGEM_DAS_RODADAS[1]);
+			Povoado daOrigem = todos.stream().filter(p -> p.tipo() == Tipo.METROPOLE).min(java.util.Comparator.comparingDouble(
+					p -> Math.hypot(p.x() - ORIGEM_DAS_RODADAS[0], p.z() - ORIGEM_DAS_RODADAS[1]))).orElse(null);
+			boolean discoDaOrigemNoMar = daOrigem != null && discoNoMar(daOrigem, a.mar());
 			desenharPovoados(img, todos, trechos, a.mar(), x0, z0, passo, lado);
 			double area = (double) lado * lado;
 			List<String> legenda = new ArrayList<>();
@@ -188,8 +191,10 @@ public final class MapaAguas {
 			conta.forEach((t, n) -> legenda.add(String.format(Locale.ROOT, "%s: %d de %d no mar", t.toLowerCase(Locale.ROOT), n[0], porTipo.get(t))));
 			legenda.add(String.format(Locale.ROOT, "lagoas: %d", lagoas.size()));
 			legenda.add(String.format(Locale.ROOT, "rios: %.1f%% da área", 100 * corredor / area));
-			legenda.add("origem das rodadas: " + (origemNoMar ? "NO MAR" : "em terra"));
+			legenda.add("a metrópole das rodadas (+):");
+			legenda.add("   " + (origemNoMar ? "o centro NO MAR" : discoDaOrigemNoMar ? "o centro em terra, o disco no mar" : "em terra"));
 			desenharLegenda(img, lado, legenda);
+			desenharChave(img, lado, 24 + 22 * legenda.size() + 14);
 			String arquivo = String.format(Locale.ROOT, "aguas_%.2f.png", limite);
 			ImageIO.write(img, "png", pasta.resolve(arquivo).toFile());
 			Map<String, Object> l = new LinkedHashMap<>();
@@ -201,6 +206,7 @@ public final class MapaAguas {
 			l.put("lagoas", lagoas.size());
 			l.put("rios_pct", Math.round(1000 * corredor / area) / 10.0);
 			l.put("origem_das_rodadas_no_mar", origemNoMar);
+			l.put("disco_da_metropole_das_rodadas_no_mar", discoDaOrigemNoMar);
 			l.put("imagem", arquivo);
 			porLimite.add(l);
 			resumo.append(String.format(Locale.ROOT, " %.2f: mar %.1f%%, %s;", limite, 100 * mar / area, pov));
@@ -290,6 +296,30 @@ public final class MapaAguas {
 			for (String l : linhas) {
 				g.drawString(l, lado + 12, y);
 				y += 22;
+			}
+		} finally {
+			g.dispose();
+		}
+	}
+
+	/** A chave das cores, debaixo da legenda. */
+	private static void desenharChave(BufferedImage img, int lado, int y0) {
+		Object[][] chave = {
+				{FUNDO, "mar: o fundo do jogo (abaixo de −0,455)"}, {TONS_DO_MAR[0], "mar: −0,455 a −0,30"},
+				{TONS_DO_MAR[1], "mar: −0,30 a −0,19"}, {TONS_DO_MAR[2], "mar: −0,19 a −0,11"}, {MIOLO, "lagoa: o miolo"},
+				{LAGOA, "lagoa: a borda"}, {RIO, "rio: o corredor"}, {METROPOLE, "metrópole"}, {VILA, "vila"}, {RUINA, "ruína"},
+				{0x141414, "rodovia; X: o centro no mar"}};
+		Graphics2D g = img.createGraphics();
+		try {
+			g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+			g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
+			int y = y0;
+			for (Object[] c : chave) {
+				g.setColor(new Color((Integer) c[0]));
+				g.fillRect(lado + 12, y - 12, 16, 14);
+				g.setColor(Color.WHITE);
+				g.drawString((String) c[1], lado + 36, y);
+				y += 20;
 			}
 		} finally {
 			g.dispose();

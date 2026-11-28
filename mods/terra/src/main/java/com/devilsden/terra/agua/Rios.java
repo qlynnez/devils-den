@@ -30,11 +30,13 @@ public final class Rios {
 	public static final double MARGEM = -0.85;
 	public static final double CANAL = -0.93;
 	/**
-	 * A força pela máscara crua: (ruído − CORTE) / RAMPA, entre 0 e 1 (PROPOSTA, calibrada pela medida de 28/11/2026 na semente 20261003:
-	 * a fração do vale que vira rio e a distância entre os cruzamentos de uma reta; os números no doc 06).
+	 * A força pela máscara crua: (ruído − CORTE) / RAMPA, entre 0 e 1 (PROPOSTA, calibrada pela medida de 28/11/2026 na semente 20261003,
+	 * o AguasNoMundoTest; os números no doc 06). A máscara crua nos vales tem a mediana −0,03 e o 80º percentil 0,23: com o CORTE em 0, um
+	 * terço do vale virava rio, um a cada ~0,9 km de reta e de rodovia (rio demais). O CORTE em 0,20 deixa ~1 vale em 4 a 5 com rio; a RAMPA
+	 * de 0,15 dá o rio inteiro (a força 1) só no décimo de cima e o riacho (a força baixa) no resto.
 	 */
-	public static final double CORTE = 0.0;
-	public static final double RAMPA = 0.25;
+	public static final double CORTE = 0.20;
+	public static final double RAMPA = 0.15;
 
 	/** Onde (x, z) cai no vale do rio. */
 	public enum Faixa {

@@ -18,8 +18,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * <li>o MIOLO: até MIOLO × R(ângulo), o fundo chato; é o que a 8.1b põe no 'proibido' dos povoados do mundo novo;</li>
  * <li>a FUNDURA (para o relevo da 10.1): o fundo da lagoa, de FUNDO_MINIMO a FUNDO_MAXIMO blocos no miolo, subindo suave até 0 na borda.</li>
  * </ul>
- * NUNCA numa região vulcânica (o disco inteiro a mais de FOLGA_DO_VULCAO da maior região do vulcão mais perto) NEM NO MAR (o centro e 16
- * pontos fora da borda em terra, pelo Mar dado: com outro limite do mar, as lagoas da costa mudam junto). A bacia nunca sai do quadrado
+ * NUNCA numa região vulcânica (o disco inteiro a mais de FOLGA_DO_VULCAO da maior região do vulcão mais perto) NEM NO MAR (uma grade de
+ * PASSO_DO_MAR no disco até FOLGA_DO_MAR além da bacia, em terra, pelo Mar dado: com outro limite do mar, as lagoas da costa mudam junto). A bacia nunca sai do quadrado
  * dela, então duas lagoas nunca se tocam.
  * <p>
  * Tudo é conta pura, sem nada do Minecraft: o mesmo número decide o relevo (a 10.1), os planejadores (a 8.1b) e os testes. O sal sai do sal
@@ -52,8 +52,12 @@ public final class Lagoas {
 	/** A folga entre a bacia e a maior região do vulcão, e entre a bacia e o mar (PROPOSTA). */
 	static final double FOLGA_DO_VULCAO = 64;
 	static final double FOLGA_DO_MAR = 32;
-	/** Os pontos da borda de fora conferidos no mar (mais o centro). */
-	static final int PONTOS_DA_BORDA = 16;
+	/**
+	 * O passo da grade conferida no mar, no disco até FOLGA_DO_MAR além da bacia (a 1ª versão olhava 16 pontos de um anel e deixou passar um
+	 * dedo de mar entre dois deles: a costa do jogo tem ~50 blocos, o AguasNoMundoTest de 28/11/2026). A continentalidade é lisa nessa
+	 * escala (a oitava mais fina pesa 1/256).
+	 */
+	static final int PASSO_DO_MAR = 16;
 	/** O sal das lagoas (a faixa 0xA1FA_84NN da B4 da rota nova, livre no grep de 28/11/2026; o SaisTest). */
 	static final long SAL_DAS_LAGOAS = 0xA1FA_8401L;
 
@@ -169,11 +173,12 @@ public final class Lagoas {
 		if (this.mar.noMar(x, z)) {
 			return null;
 		}
-		double r = fora + FOLGA_DO_MAR;
-		for (int i = 0; i < PONTOS_DA_BORDA; i++) {
-			double a = 2 * Math.PI * i / PONTOS_DA_BORDA;
-			if (this.mar.noMar((int) Math.floor(x + r * Math.cos(a)), (int) Math.floor(z + r * Math.sin(a)))) {
-				return null;
+		int r = (int) Math.ceil(fora + FOLGA_DO_MAR);
+		for (int dx = -r; dx <= r; dx += PASSO_DO_MAR) {
+			for (int dz = -r; dz <= r; dz += PASSO_DO_MAR) {
+				if (dx * dx + dz * dz <= r * r && this.mar.noMar(x + dx, z + dz)) {
+					return null;
+				}
 			}
 		}
 		return l;

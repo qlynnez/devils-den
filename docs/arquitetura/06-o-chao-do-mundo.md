@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 23/11/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py
+atualizado: 28/11/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest)
 ---
 
 # O chão do mundo (mod Terra)
@@ -311,6 +311,8 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   (das Ruínas: a reserva é o chão aplainado inteiro; as duas perguntam antes de escrever, pelo
   fonte). ⚑ Proposta do agente: só a metrópole por enquanto (as vilas, as rodovias e os aeroportos,
   a medir).
+- **A reserva da rota nova** (`TerrenoReservado.RESERVAS_DA_ROTA_NOVA`, desde 28/11/2026, a B4): uma lista à parte, que só os LAGOS
+  leem (o filtro `fora_da_reserva`), vazia até a megalópole e os sítios do mundo novo; ver "As águas secas", abaixo.
 
 ### As árvores mortas e o "nenhum mob comum"
 - **ArvoreMorta:** tronco de 4 a 8 blocos, às vezes torto, com galhos secos e nenhuma folha; um
@@ -327,6 +329,61 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   do jogo foram conferidos no mesmo dia e não têm caminho natural aqui; o golem de ferro só sai por
   construção deliberada do jogador, como o `/summon`, e fica (a tabela 1.1 de
   `docs/design/estudos/alpha-jogavel/levantamento-entidades.md`).
+
+### As águas secas: as máscaras do mar, das lagoas e dos rios, e a reserva dos lagos (a B4 da rota nova, 28/11/2026)
+O pedido do dono (14/11/2026): "rios, riachos, lagos, mares e oceanos secos. Onde havia oceano fica o fundo do oceano"
+([[../design/01-capitulo-1-ambientacao]], "A rota nova", item 5). A B4 é a fundação: diz ONDE ficam o mar, as lagoas e os rios, e não
+muda nada no mundo de hoje (ninguém de hoje lê as contas novas). O relevo das águas (o fundo cavado, o bioma Fundo do Oceano) é da 10.1;
+o mar e o miolo das lagoas no `proibido` dos povoados do mundo novo, da 8.1b. Água nenhuma: o mar, as lagoas e os rios são secos, e
+nenhuma conta lê o nível do mar.
+
+**As três contas** (puras, no pacote `com.devilsden.terra.agua`; ⚑ PROPOSTA do agente: na Terra, e não nas Ruínas como dizia o plano,
+porque a 10.1 faz o relevo da lagoa e do rio por funções de densidade da Terra, e a Terra não lê as Ruínas; o molde é o `Vulcoes`):
+- **O `Mar`:** `noMar(x, z)` é a continentalidade do jogo abaixo do `Mar.LIMITE`, lida no canto do quarto (x & ~3), onde o jogo a lê
+  para o bioma e para o relevo. ⚑ P21: o limite é do dono, pelas fotos do mapa; o padrão do plano é −0,19, a borda do oceano do jogo
+  (a faixa da costa do jogo, de −0,19 a −0,11, fica em terra). O `AguasTest` trava o número.
+- **As `Lagoas`:** geometria pura, no molde do vulcão: quadrados de 3.072, uma lagoa em 40% deles (~1 a cada 24 km²), o raio de 60 a 260
+  com a borda ondulada (± 15%), o MIOLO até 60% do raio (o fundo chato; o que vai para o `proibido`) e a fundura de 6 a 15 blocos (para
+  a 10.1, subindo suave até a borda). Nunca numa região vulcânica (a bacia a mais de 64 da maior região do vulcão mais perto) nem no mar
+  (o centro e 16 pontos fora da borda em terra). A bacia nunca sai do quadrado dela. O sal é o dos vulcões com o `0xA1FA_8401`.
+PV = 1 − abs(3 abs(estranheza) − 2)- **Os `Rios`:** o corredor é o vale do jogo (os "picos e vales", o `ridges_folded`: PV = 1 − |3·|estranheza| − 2|) vezes a
+  MÁSCARA, o ruído novo e lento `devilsden_terra:rios` (as oitavas −10 e −9): a força vai de 0 (o vale fica como está) a 1. As faixas
+  para a 10.1: a várzea (PV de −0,85 a −0,75), a margem (de −0,93 a −0,85) e o canal (abaixo de −0,93). Zero no mar e nas regiões
+  vulcânicas.
+- **No jogo:** o `AguasDoMundo.de(level)`, uma por mundo: a continentalidade e a estranheza do amostrador do clima do `RandomState` (o
+  mesmo que o `Rodovias.de` já tem), a máscara do ruído do mundo e o sal dos vulcões. **Nos testes:** o `AguasDoJogo` (Ruínas) refaz os
+  ruídos do jogo pelo `PerlinNoise` (o molde do `salDoJogo`), com os parâmetros que o `lab/gera_terra.py` tira do jar para
+  `mods/terra/src/test/resources/ruidos-do-jogo.json` (e para se a forma das funções do jogo mudar).
+
+**A reserva dos lagos.** Os lagos da Terra não liam o `TerrenoReservado` (só a cratera e o espinho): num sítio novo de ~3.900 chunks no
+ermo cairiam ~20 lagos de lava e ~6 de magma. Agora todo lugar de lago termina no filtro `devilsden_terra:fora_da_reserva`
+(`ForaDaReserva`), que confere a caixa inteira do lago (de 0 a 15 em x e em z a partir do ponto: o `LakeFeature` do 1.20.1; a fonte de
+lava, ±8, PROPOSTA) na lista nova `TerrenoReservado.RESERVAS_DA_ROTA_NOVA`. Os lugares do jogo (`lake_lava_surface`,
+`lake_lava_underground`, `spring_lava`) viraram cópias nossas com o filtro, no MESMO lugar das listas dos 5 biomas (o índice da feature no
+passo dá a semente dela: trocar uma pela outra em todos os biomas mantém as sementes); os nossos (o magma, os contaminados, os do vulcão)
+ganharam o filtro no fim. A lista fica VAZIA até a 8.4a (a megalópole) e a 9.1 (os sítios), que se inscrevem só com a chave da rota nova;
+o filtro não gasta o sorteio e, vazia, diz sempre sim. O `ReservaDosLagosTest` confere as peças (a lista, as caixas no JSON, as cópias no
+lugar).
+
+**O mundo igual (a prova, o ANTES e o DEPOIS).** O roteiro `rota-b4-antes` (o código do main) e o `rota-b4` (o ramo, a lista vazia), no
+mundo novo `teste_rn_b4` da semente 20261003, fazem o `/dd mapa 384` nas mesmas 3 áreas (o Ermo de Pedra, a Floresta Morta e o vulcão mais
+perto de (0, 200, 0)): ⟨RESULTADO⟩.
+
+**As medidas do mundo de hoje (28/11/2026, a semente 20261003).**
+
+| faixa da continentalidade (o `/dd biomas 16384 64` do jogo, 32 × 32 km em volta da origem) | área abaixo |
+|---|---|
+| −0,455 (o oceano fundo do jogo) | 9,2% |
+| −0,36 | 14,5% |
+| −0,30 (o limite de menos mar das fotos) | 18,7% |
+| −0,19 (o padrão da P21: a borda do oceano do jogo) | 28,4% |
+| −0,11 (o limite de mais mar: a costa do jogo inteira) | 37,0% |
+| −0,046 (o `LIMITE_LEITO`: o Leito Seco de hoje, com os vulcões) | 44,2% |
+
+- **Os vales do jogo** (o `/dd biomas 2048 4`, 4 × 4 km a cada 4 blocos; a largura é o menor dos dois cortes, a linha e a coluna): o PV
+  abaixo de −0,75 em 17,8% da área (a largura, a mediana 52 blocos e o 90º percentil 124), abaixo de −0,85 em 10,9% (32 e 80) e abaixo de
+  −0,93 em 5,1% (16 e 40). Uma reta cruza um vale a cada ~320 blocos: sem a máscara, haveria rio demais.
+- ⟨AS MEDIDAS DO TESTE E DO DEPOIS⟩
 
 ## Onde quebra, e como se percebe
 
