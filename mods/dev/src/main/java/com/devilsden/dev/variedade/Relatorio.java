@@ -173,8 +173,11 @@ public final class Relatorio {
 	 * AS SILHUETAS DA J2 (28/11/2026, a decisão do integrador): no mapa do jogo (os povoados 30% maiores na área), a caminhada passa mais
 	 * tempo dentro da cidade e vê mais prédios; a repetição ÷ vista sobe. O teto é o medido na cheia do mapa do jogo (a regra do dono "o
 	 * número medido no jogo vale", 01/11/2026; o precedente de 25/10/2026), e segue catraca: quem melhorar aperta.
+	 * Depois da revisão da J2 (28/11/2026: o kit da vila e os quarteirões inteiros da metrópole a mais), a escola e o mercado (as do dono, 25/10/2026)
+	 * também sobem ao medido, e a oficina e o galpão sobem de novo.
 	 */
-	static final java.util.Map<String, Double> SILHUETAS_DA_J2 = java.util.Map.of("OFICINA", 0.6445, "GALPAO", 0.5905, "LOJA", 0.4025, "CONVENIENCIA", 0.2835, "FARMACIA", 0.2565, "TORRE", 0.8405);
+	static final java.util.Map<String, Double> SILHUETAS_DA_J2 = java.util.Map.of("OFICINA", 0.6485, "GALPAO", 0.6145, "LOJA", 0.4025,
+			"CONVENIENCIA", 0.2835, "FARMACIA", 0.2565, "TORRE", 0.8405, "ESCOLA", 0.1955, "MERCADO", 0.1325);
 
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
@@ -252,8 +255,8 @@ public final class Relatorio {
 		l.add(ate("saturacao", "o caminhão de lixo: λ por 10 km", r.media("fonte:veiculos_raros:caminhao_de_lixo"), comFolga(0.8, n), "teto 0,8"));
 		// o conserto das raras (17/10/2026; a autoauditoria 2A passou a folga da amostra: a bicicleta 0,62, a moto 0,67, o caminhão 1,08): as
 		// chances mais baixas (Variacoes, NaColeta) e as catracas nos números novos das 60 caminhadas (o medido + 0,02)
-		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.3675,
-				"0,367 (a J2, 28/11/2026: o medido no mapa do jogo; 0,32 no mapa de antes, 0,62 antes da 2A)"));
+		l.add(ate("catraca", "a bicicleta em cima: por caminhada", r.media("fonte:veiculos_raros:bicicleta_em_cima"), 0.3835,
+				"0,383 (a J2, 28/11/2026: o medido no mapa do jogo depois da revisão; 0,367 antes dela, 0,32 no mapa de antes, 0,62 antes da 2A)"));
 		l.add(ate("catraca", "a moto na caçamba: por caminhada", r.media("fonte:veiculos_raros:moto_na_cacamba"), 0.32, "0,30 (antes 0,67)"));
 		l.add(ate("catraca", "o caminhão de lixo: por caminhada", r.media("fonte:veiculos_raros:caminhao_de_lixo"), CAMINHOES_POR_CAMINHADA,
 				"0,617 (a J2, 28/11/2026: o medido no mapa do jogo; 0,567 no mapa de antes, 13/11/2026; 1,08 antes do conserto das raras)"));
@@ -414,7 +417,7 @@ public final class Relatorio {
 	}
 
 	/** A catraca do bota-fora (a calçada da 3I e o lote vazio da 4D) por caminhada: o medido + 0,02 (a autoauditoria final, a volta do integrador). */
-	static final double BOTA_FORA_POR_CAMINHADA = 0.4175; // a J2 (28/11/2026): o medido no mapa do jogo (0,40 no mapa de antes)
+	static final double BOTA_FORA_POR_CAMINHADA = 0.4675; // a J2 (28/11/2026): o medido no mapa do jogo depois da revisão (0,417 antes dela; 0,40 no mapa de antes)
 
 	/**
 	 * AS CHECAGENS DA PARTE 3 (a autoauditoria final, a lista §6 e §7.1): os tetos dos itens nos cômodos (até 60%, até 80% o que define o
@@ -463,7 +466,7 @@ public final class Relatorio {
 		// a volta do integrador (13/11/2026): a folga da amostra (0,774 nas 60 caminhadas) aprovaria o bota-fora de 0,70 que o B.11 consertou; a
 		// catraca no medido + 0,02, no molde das raras (quem melhora aperta o número no mesmo commit)
 		l.add(ate("catraca", "o bota-fora (a calçada da 3I e o lote vazio da 4D): por caminhada", botaFora, BOTA_FORA_POR_CAMINHADA,
-				"0,417 (a J2, 28/11/2026: o medido no mapa do jogo; 0,38 no mapa de antes, 13/11/2026; 0,70 antes do B.11)"));
+				"0,467 (a J2, 28/11/2026: o medido no mapa do jogo depois da revisão; 0,417 antes dela; 0,38 no mapa de antes, 13/11/2026; 0,70 antes do B.11)"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nos prédios (pior caminhada)", r.maximo("fonte:decoracao3_dentro:fora:"), 0, "0"));
 		l.add(ate("complem", "o bloco novo da parte 3 fora do ambiente dele, nas bases (pior caminhada)", r.maximo("fonte:decoracao3_base:fora:"), 0, "0"));
 		l.add(ate("complem", "duas peças que dizem a mesma coisa no mesmo cômodo (pior caminhada)", r.maximo("fonte:decoracao3_dentro:mesma:"), 0, "0"));
