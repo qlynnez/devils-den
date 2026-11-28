@@ -1,0 +1,142 @@
+# A F1 DA ROTA NOVA, a revisão (28/11/2026): o relógio das Ruínas no mundo (a torre da rotatória e a estação), à parte do rota-f1: as
+# torres e as estações perto da origem do ANTES não tinham o relógio (a torre com estrago 1 perde os quatro; a estação da vila, sem ele).
+# Aqui, mais candidatas: as torres 2 a 7 da metrópole das rodadas (a origem fixa antes de cada uma) e as estações 0 a 2 de lá; o
+# /dd decoracao4r perto acha o bloco do relógio nos chunks carregados e mira o mostrador a 3 e a 5 blocos. O ANTES (os recursos do main)
+# e o DEPOIS rodam este mesmo roteiro, num mundo novo (a semente 20261003).
+limite 60
+distancia 12
+mundo teste_rn_f1b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 2 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_2_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_2_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 3 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_3_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_3_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 4 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_4_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_4_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 5 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_5_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_5_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 6 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_6_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_6_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd metropole ir relogio 7 fora 12 6
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_torre_7_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_torre_7_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd ferrovia ir estacao 0 ao_longo 12 4
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_estacao_0_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_estacao_0_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd ferrovia ir estacao 1 ao_longo 12 4
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_estacao_1_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_estacao_1_5
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd ferrovia ir estacao 2 ao_longo 12 4
+sincronizar 6000
+esperar 400
+comando dd decoracao4r perto relogio 48 3
+sincronizar 2000
+esperar 150
+foto f1b_estacao_2_3
+comando dd decoracao4r perto relogio 48 5
+sincronizar 2000
+esperar 150
+foto f1b_estacao_2_5
