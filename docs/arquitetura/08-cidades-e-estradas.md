@@ -123,6 +123,28 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
     caminhada (3, o limite 2; no mapa de antes, 2; a média por caminhada 0,55 contra 0,50). O build mede o mapa de antes até a decisão
     do integrador ([[05-ferramentas-de-teste]]).
 
+### A regra da J2 da fachada (28/11/2026)
+Com os povoados 30% maiores na área, o medidor viu a mesma fachada em dois prédios do mesmo tipo fora da casa e do sobrado (o duro
+"fachadas iguais fora de casa e sobrado" aceita 0). A decisão do integrador (28/11/2026): "ela não se repete no alcance da vista. Quando
+ia repetir, sorteia de novo pela semente".
+
+- **A regra** (`cidade.FachadasDaJ2.naoRepetir`, na lista dos prédios de uma planta): dois prédios do mesmo tipo, fora a casa, o sobrado, a
+  praça e a rotatória, com as caixas a até `ALCANCE` (320: os dois a até os 160 do medidor de um mesmo ponto) não ficam com a mesma
+  fachada. Na ordem da lista, o de depois sorteia de novo a semente (o sal `0xA1FA_6120` e a tentativa, até `TENTATIVAS`, 24); só a
+  semente muda (o lote, os andares, o estilo, a frente e o estado ficam); sem saída, fica o de antes. O desenho só é feito para quem tem
+  com quem repetir (o mesmo tipo, estilo e largura de frente para o norte, à vista).
+- **A fachada** é a do medidor (`FachadasDaJ2.fachada`, a mesma conta do nível 1 das `Assinaturas` do dev): conferida em 34.250 prédios
+  das 60 caminhadas do mapa do jogo, nenhuma diferente.
+- **Só no mapa do jogo** (a escala da área do povoado maior que 1); no mapa de antes, nada muda.
+- **O gancho nas plantas** (a chamada no fim do `PlantaDaVila.de` e do `PlantaDaMetropole.de`, nesta só sem a queda de avião, como o
+  posto de saúde) é da frente J2 (os dois arquivos são da lista dela); até lá, a regra não roda no jogo.
+- **Medido** (28/11/2026): o `FachadasDaJ2Test` (a regra nas plantas do mapa do jogo dos mundos 11 e 22: as 428 cidades, todas as
+  metrópoles e as vilas de uma janela de 24 × 24 km, 262.310 prédios): 4 pares com a mesma fachada à vista antes, 0 depois; 4 prédios
+  sortearam de novo, nenhum sem saída. Na simulação nas 60 caminhadas da cheia (a sonda da J2-duros), o par de galpões da mesma metrópole
+  (mundo 11, caminhada 15, a ~73 blocos) some; o par de esqueletos de duas vilas a ~4,5 km (mundo 22, caminhada 23; as vilas a 2 saltos
+  de rodovia) fica: um está fora da vista do outro, e só a memória de 10 km da caminhada os junta. A cheia segue com 1 nesse duro: a
+  decisão é do integrador.
+
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
 - **O desenho:** a rodovia vai de centro a centro, numa curva suave (um arco de até 6% do
