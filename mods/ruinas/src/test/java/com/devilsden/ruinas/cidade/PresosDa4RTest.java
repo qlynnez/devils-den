@@ -59,6 +59,15 @@ class PresosDa4RTest {
 
 	/** Um elemento do modelo: o de e o até (px) e o giro (o eixo 0, 1, 2; o ângulo; a origem). */
 	record Elemento(double[] de, double[] ate, int eixo, double angulo, double[] origem) {
+		boolean fina() {
+			for (int i = 0; i < 3; i++) {
+				if (this.ate[i] - this.de[i] < R) {
+					return true;
+				}
+			}
+			return false;
+		}
+
 		boolean grosso() {
 			int g = 0;
 			for (int i = 0; i < 3; i++) {
@@ -190,7 +199,9 @@ class PresosDa4RTest {
 				for (int iy = ay; iy <= by; iy++) {
 					for (int iz = az; iz <= bz; iz++) {
 						double[] p = centro(ix, iy, iz);
-						if (e.contem(p[0], p[1], p[2], R * 0.55)) {
+						// sem a folga (a revisão da F1: com os 0,1375 px de antes, uma fresta de até ~0,46 px ligava dois pedaços); só a peça fina
+						// (menos de 1/4 de px numa medida) ganha meio voxel, para não sumir da conta
+						if (e.contem(p[0], p[1], p[2], e.fina() ? R / 2 : 0)) {
 							int i = (ix * NY + iy) * NZ + iz;
 							dono[i] = dono[i] < 0 || e.grosso() ? k : dono[i];
 							grosso[i] |= e.grosso();

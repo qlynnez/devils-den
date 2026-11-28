@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """O MODULO DO CALCADO (a decoracao parte 3, a lista secao 4: "o calcado, um modulo do lab, cada calcado no seu desenho"; a frente 2B,
 30/10/2026; proposta do agente). Quem desenha primeiro e' o dono da arte: os COTURNOS (2B). Depois usam: as botas do epi_de_prontidao (2A),
-as botinas dos epis_largados e os objetos_perdidos (3I), o tenis do preso_no_fio (4R). Cada calcado e' uma funcao que devolve os elementos
+as botinas dos epis_largados e os objetos_perdidos (3I); o tenis pendurado no poste da rua da vila (a 4R, refeito na F1 da rota nova:
+o tenis_pendurado). Cada calcado e' uma funcao que devolve os elementos
 do modelo (o JSON do Minecraft: from, to, faces) e uma que pinta as texturas 16 x 16 (por codigo, nenhuma copiada). Sem marca, sem letra.
 
     import calcado
@@ -120,7 +121,7 @@ def botina(x, z, de_pe=True, rachada=False, giro=0.0):
 
 
 def tenis(x, z, de_lado=False, sola_para_cima=False, giro=0.0):
-    """O TENIS perdido (a frente 3I: os objetos_perdidos; o tenis do preso_no_fio da 4R usa o mesmo desenho): a sola branca, o cabedal na
+    """O TENIS perdido (a frente 3I: os objetos_perdidos; o do poste da 4R, desde a F1 da rota nova, e' o tenis_pendurado): a sola branca, o cabedal na
     cor ("couro"), a faixa do lado ("detalhe") e a boca com o lado de dentro escuro ("dentro"); de lado (a sola para o leste) ou de sola
     para cima. O bico para o norte, o canto em (x, z)."""
     els = []

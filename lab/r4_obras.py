@@ -9,7 +9,7 @@ import numpy as np
 
 import calcado
 import gera_rua as g
-from r4_base import B, E, F, R, bloco, deitar_x, mover, opaca, rng, rodar, salvar, vazia
+from r4_base import B, E, F, R, bloco, deitar_x, modelo, mover, opaca, rng, rodar, salvar, vazia
 from r4_base import chapa as _chapa
 from r4_cidade import _recortar
 
@@ -71,15 +71,27 @@ def texturas():
             t[y, x] = (*g.desbotar(np.array([[c]], float), 0.25, "pipa%d" % (x + 16 * y))[0, 0], 255)
     salvar(t, "pipa_papel")
     salvar(chapa("vareta", (190, 166, 112), 10, 0.08, 0.0), "vareta")
-    salvar(chapa("linha", (226, 224, 214), 4, 0.05, 0.0), "linha")
+    # a linha da pipa: o barbante velho, bege-cinza de 200 anos (a revisão da F1: o branco limpo de antes parecia uma abraçadeira nova)
+    salvar(chapa("linha", (172, 164, 146), 6, 0.12, 0.06, poeira=(120, 110, 92)), "linha")
     t = chapa("sacola", (220, 218, 208), 10, 0.10, 0.0)
     for y in range(16):
         for x in range(16):
             if (x * 7 + y * 3) % 11 == 0:
                 t[y, x, :3] = t[y, x, :3] * 0.85
     salvar(t, "sacola")
-    # a sola: a borracha clara amarelada de 200 anos (a F1 da rota nova; antes o branco limpo (226, 224, 214) lia como uma placa branca)
-    salvar(chapa("tenis_sola", (206, 200, 182), 8, 0.12), "tenis_sola")
+    # a sola: a borracha clara amarelada de 200 anos, com o SOLADO desenhado onde a UV explícita do tênis pendurado lê (as linhas 0 a 4 e as
+    # colunas 5 a 10: a face da sola tem 2 x 4,5 px e passa do bloco; a revisão da F1: a chapa lisa lia como uma placa branca): o salto um
+    # tom mais escuro (a linha 0, junto da boca), duas ranhuras escuras de 1 px atravessadas (as linhas 1 e 3) e a borda escura (as colunas
+    # 5, 7, 8 e 10: as beiradas das 4 faces); o conjunto um pouco mais escuro, a sola ainda clara
+    t = chapa("tenis_sola", (188, 182, 164), 8, 0.10)
+    for x in range(16):
+        t[0, x, :3] = t[0, x, :3] * 0.86
+        for y in (1, 3):
+            t[y, x, :3] = t[y, x, :3] * 0.52
+    for x in (5, 7, 8, 10):
+        for y in range(5):
+            t[y, x, :3] = t[y, x, :3] * 0.82
+    salvar(t, "tenis_sola")
     salvar(chapa("tenis_couro", (52, 74, 120), 10, 0.10), "tenis_couro")
     salvar(chapa("tenis_detalhe", (210, 210, 206), 6, 0.06, 0.0), "tenis_detalhe")
     salvar(chapa("tenis_dentro", (40, 38, 36), 6, 0.06, 0.0), "tenis_dentro")
@@ -481,7 +493,7 @@ def pipa(e):
     if forma == 2:
         # o par de tenis pendurado pelos cadarcos: um pe' de cada lado do meio do braco, de bico para baixo, a boca a 4 e a 4,5 px abaixo dele;
         # cada cadarco (1 px, o cinza do cabo) sobe da lingua do pe' ate o lado do braco, girado 22,5 graus, da' a volta por cima e os dois se
-        # juntam no no' em cima do braco (y 26 a 27,6)
+        # juntam no no' em cima do braco (y 26,2 a 27,4, preso pelas travessas deitadas na face de cima)
         # cada pe' torcido 22,5 graus no cadarco (em volta do eixo de pe', pelo meio da boca), um para cada lado: de qualquer lado se ve um
         # pedaco da sola e um do cabedal (de chapado, a sola sozinha lia como uma placa branca)
         els = rodar(calcado.tenis_pendurado(5.5, 13.5, 5.0, sola_ao_norte=True), "y", 22.5, (6.5, 18.0, 6.0))
@@ -805,7 +817,10 @@ def modelos():
     bloco("cavalete_com_pisca", {"forma": range(3)}, cavalete)
     bloco("pilarete", {"forma": range(10)}, pilarete)
     bloco("manilha", {"forma": range(4)}, manilha)
-    bloco("pipa_presa", {"forma": range(5)}, pipa)
+    bloco("pipa_presa", {"forma": range(5)}, pipa, item_de="pipa_presa_item")
+    # o ICONE do item (a revisão da F1): a pipa inteira sem a linha esticada ate' o cano e sem a volta nele (o que passa do z 16 saia do slot)
+    nome, t, els, part = pipa({"forma": 0})
+    modelo("pipa_presa_item", t, [e for e in els if e["to"][2] <= 16.0001], part)
     bloco("obstaculo_de_treino", {"forma": range(8)}, obstaculo)
     bloco("maca_de_lona", {"forma": range(5)}, maca)
     bloco("cadeira_de_campanha", {"forma": range(5), "cor": range(2)}, cadeira)

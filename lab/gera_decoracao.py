@@ -22,6 +22,7 @@ e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas
     python lab/gera_decoracao.py
 """
 import json
+import math
 import os
 import sys
 
@@ -1264,13 +1265,17 @@ def relogio_de_parede(hora=0, desgaste="", forma="reto"):
     redonda de cantos, encostado na parede de trás, no bloco de cima do piso; quatro horas paradas, sorteadas pela posição.
     Desde a F1 da rota nova (27/11/2026; o dono: "todos aparecem perfeitos"), o vidro do mostrador ('desgaste': "" o inteiro, "rachado",
     "quebrado", "sem_ponteiro") e a FORMA, todas no mesmo volume e encostadas na parede (z 16), sorteadas pela posição com o peso:
-    "reto" (o de antes); "torto" (girado 22,5 graus no plano da parede, em volta do meio, 0,6 px mais baixo para caber no bloco, o prego
-    no alto da beira de cima); "sem_vidro" (a receita do relógio de ponto da 3I: a moldura de 1 px na frente e o mostrador 0,5 px fundo)."""
+    "reto" (o de antes); "torto" e "torto_espelho" (o quadrado de 7,6 px girado +22,5 e -22,5 graus no plano da parede, em volta do meio
+    do reto: cabe no envelope dele, de x 3 a 13 e de y 5 a 15, e a caixa real não cresce, a revisão da F1; o prego no meio da beira de
+    cima); "sem_vidro" (a receita do relógio de ponto da 3I: a moldura de 1 px na frente e o mostrador 0,5 px fundo)."""
     face = "mostrador_%d" % hora + ("_" + desgaste if desgaste else "")
-    if forma == "torto":
-        giro = {"origin": [8, 9.4, 15.5], "axis": "z", "angle": 22.5}
-        return [B((3, 4.4, 15), (13, 14.4, 16), "plastico_preto", {"north": face}, uvs={"north": [0, 0, 16, 16]}, rot=giro),
-                B((5.6, 14, 15.4), (6.6, 14.6, 16), "ferro_escuro")]
+    if forma in ("torto", "torto_espelho"):
+        a = 22.5 if forma == "torto" else -22.5
+        giro = {"origin": [8, 10, 15.5], "axis": "z", "angle": a}
+        px = 8 - 3.8 * math.sin(math.radians(a))
+        py = 10 + 3.8 * math.cos(math.radians(a))
+        return [B((4.2, 6.2, 15), (11.8, 13.8, 16), "plastico_preto", {"north": face}, uvs={"north": [0, 0, 16, 16]}, rot=giro),
+                B((round(px - 0.5, 3), round(py - 0.1, 3), 15.4), (round(px + 0.5, 3), round(py + 0.5, 3), 16), "ferro_escuro")]
     if forma == "sem_vidro":
         return [B((3, 5, 15.5), (13, 15, 16), "plastico_preto", {"north": face}, uvs={"north": [0, 0, 16, 16]}),
                 B((3, 14, 15), (13, 15, 15.5), "plastico_preto", sem=("south",)), B((3, 5, 15), (13, 6, 15.5), "plastico_preto", sem=("south",)),
@@ -1550,10 +1555,11 @@ EXTERNAS.update({"mostrador_%d_%s" % (h, d): "devilsden_ruinas:block/relogio_%d_
 # "weight" do jogo, no molde do var(m, y, peso) do lab/gera_mobiliario.py); o cliente sorteia pela posição (o MisturaDoClienteTest replica a
 # conta: o Mth.getSeed e o WeightedBakedModel). Os pesos são PROPOSTA do plano (o medido no jogo vale). Por estado da lista: a forma, o
 # desgaste e o peso em cada hora. O relógio de parede: INTEIRO, o inteiro 50%, o rachado 30%, o torto 10%, o quebrado 10%; GASTO, o inteiro
-# 15%, o rachado 35%, o quebrado 30%, o sem vidro 20%. O torto leva o vidro inteiro nas horas 0 e 2 e o rachado nas 1 e 3; o sem vidro, sem
-# os ponteiros nas horas 0 e 2.
+# 15%, o rachado 35%, o quebrado 30%, o sem vidro 20%. O torto pende para os dois lados (a revisão da F1: um só lado tinha cara de padrão),
+# 5% cada; o de +22,5 leva o vidro inteiro nas horas 0 e 2 e o rachado nas 1 e 3, o espelho ao contrário; o sem vidro, sem os ponteiros nas
+# horas 0 e 2.
 MISTURA_DO_RELOGIO = {
-    "inteiro": [("reto", "", 5), ("reto", "rachado", 3), ("torto", None, 1), ("reto", "quebrado", 1)],
+    "inteiro": [("reto", "", 10), ("reto", "rachado", 6), ("torto", None, 1), ("torto_espelho", None, 1), ("reto", "quebrado", 2)],
     "gasto": [("reto", "", 3), ("reto", "rachado", 7), ("reto", "quebrado", 6), ("sem_vidro", None, 4)],
 }
 # o ABERTO usa a lista do inteiro; o TOMBADO e o QUEBRADO, a do gasto (como antes: o relógio de parede não tomba)
@@ -1561,6 +1567,7 @@ LISTA_DO_ESTADO = {"inteiro": "inteiro", "aberto": "inteiro", "gasto": "gasto", 
 # o RELÓGIO DE PONTO (a ⚑ P4 do dono: as rachaduras também nos outros relógios): a mesma troca da face nas variantes de VIDRO (0 a 3 e as que
 # repetem a 0) e no relógio CAÍDO no chão (10 e 11, o mostrador para cima); o sem vidro (4 e 5), o arrancado e os cartões ficam. Os pesos
 # (PROPOSTA do agente): o de vidro como o de parede sem as formas (INTEIRO 50/30/20, GASTO 20/40/40); o caído, mais quebrado (15/40/45).
+# Desde a revisão da F1, a face sorteia também a HORA (as 4 do mostrador; antes, todo ponto de vidro tinha a da hora 0 e a mesma trinca).
 FACES_DO_PONTO = {"vidro": {"inteiro": [("", 5), ("rachado", 3), ("quebrado", 2)], "gasto": [("", 2), ("rachado", 4), ("quebrado", 4)]},
                   "caido": {"inteiro": [("", 3), ("rachado", 8), ("quebrado", 9)], "gasto": [("", 3), ("rachado", 8), ("quebrado", 9)]}}
 VIDRO_DO_PONTO = {0: "vidro", 1: "vidro", 2: "vidro", 3: "vidro", 10: "caido", 11: "caido"}
@@ -1669,6 +1676,16 @@ def com_peso(modelo, y, peso):
     return v
 
 
+def desgaste_da_forma(forma, h):
+    """O vidro das formas da lista (a revisão da F1): o torto, o inteiro nas horas pares e o rachado nas ímpares; o espelho, ao contrário; o
+    sem vidro, sem os ponteiros nas horas pares."""
+    if forma == "torto":
+        return "" if h % 2 == 0 else "rachado"
+    if forma == "torto_espelho":
+        return "rachado" if h % 2 == 0 else ""
+    return "sem_ponteiro" if h % 2 == 0 else ""
+
+
 def lista_do_relogio_de_parede(pasta, nome, tomba):
     """As listas do relógio de parede (a F1 da rota nova): por estado e facing, as quatro horas, cada uma com as formas e os desgastes da
     MISTURA_DO_RELOGIO e o peso; escreve os modelos novos (o inteiro e o gasto de cada desenho)."""
@@ -1678,7 +1695,7 @@ def lista_do_relogio_de_parede(pasta, nome, tomba):
         for lista in MISTURA_DO_RELOGIO.values():
             for forma, desgaste, _ in lista:
                 if desgaste is None:
-                    desgaste = ("" if h % 2 == 0 else "rachado") if forma == "torto" else ("sem_ponteiro" if h % 2 == 0 else "")
+                    desgaste = desgaste_da_forma(forma, h)
                 chave = (h, forma, desgaste)
                 if chave in feitos:
                     continue
@@ -1696,21 +1713,31 @@ def lista_do_relogio_de_parede(pasta, nome, tomba):
             for h in range(HORAS_DO_RELOGIO):
                 for forma, desgaste, peso in MISTURA_DO_RELOGIO[LISTA_DO_ESTADO[estado]]:
                     if desgaste is None:
-                        desgaste = ("" if h % 2 == 0 else "rachado") if forma == "torto" else ("sem_ponteiro" if h % 2 == 0 else "")
+                        desgaste = desgaste_da_forma(forma, h)
                     e = feitos[(h, forma, desgaste)]
                     lista.append(com_peso(NS + "block/" + e["inteiro" if LISTA_DO_ESTADO[estado] == "inteiro" else "gasto"], y, peso))
             variantes[f"estado={estado},facing={facing}"] = lista
     return variantes
 
 
-def _troca_a_face(caixas, desgaste):
-    """O mesmo desenho com o mostrador trocado pelo desgaste (a face "mostrador_N" vira "mostrador_N_desgaste")."""
+def _troca_a_face(caixas, desgaste, hora):
+    """O mesmo desenho com o mostrador trocado pela hora e pelo desgaste (a face "mostrador_N" vira "mostrador_H" ou "mostrador_H_desgaste")."""
+    face = "mostrador_%d" % hora + ("_" + desgaste if desgaste else "")
     novas = []
     for c in caixas:
         n = dict(c)
-        n["faces"] = {f: (m + "_" + desgaste if m in EXTERNAS and m.count("_") == 1 else m) for f, m in c["faces"].items()}
+        n["faces"] = {f: (face if m in EXTERNAS and m.count("_") == 1 else m) for f, m in c["faces"].items()}
         novas.append(n)
     return novas
+
+
+def _hora_da_face(caixas):
+    """A hora do mostrador do desenho (a face "mostrador_N")."""
+    for c in caixas:
+        for m in c["faces"].values():
+            if m in EXTERNAS and m.count("_") == 1:
+                return int(m.split("_")[1])
+    raise ValueError("o desenho sem mostrador")
 
 
 def faces_do_ponto(pasta, nome, tomba):
@@ -1721,10 +1748,17 @@ def faces_do_ponto(pasta, nome, tomba):
     for v, tipo in VIDRO_DO_PONTO.items():
         base = nome if v == 0 else f"{nome}_v{v}"
         caixas = desenhos[v]()
-        ests = {"": {"inteiro": base, "gasto": base + "_gasto"}}
-        for d in ("rachado", "quebrado"):
-            ests[d] = modelos_do_desenho(pasta, f"{base}_{NOME_DO_VIDRO.get(d, d)}", _troca_a_face(caixas, d), tomba)
-        saida[v] = {lista: [(ests[d], peso) for d, peso in pesos] for lista, pesos in FACES_DO_PONTO[tipo].items()}
+        h0 = _hora_da_face(caixas)
+        ests = {}
+        for h in range(HORAS_DO_RELOGIO):
+            for d in ("", "rachado", "quebrado"):
+                if h == h0 and not d:
+                    ests[(h, d)] = {"inteiro": base, "gasto": base + "_gasto"}
+                    continue
+                n = base + ("" if h == h0 else f"_h{h}") + ("_" + NOME_DO_VIDRO.get(d, d) if d else "")
+                ests[(h, d)] = modelos_do_desenho(pasta, n, _troca_a_face(caixas, d, h), tomba)
+        saida[v] = {lista: [(ests[(h, d)], peso) for h in range(HORAS_DO_RELOGIO) for d, peso in pesos]
+                    for lista, pesos in FACES_DO_PONTO[tipo].items()}
     return saida
 
 

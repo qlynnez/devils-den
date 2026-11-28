@@ -354,7 +354,8 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   notebook, os papéis empilhados com as pastas, a impressora de mesa, o telefone, a vazia), a cadeira giratória (cinza, azul, vinho: a cor do
   cômodo em 85% delas), o balcão (a estufa de salgados, o baleiro, os papéis e o telefone da recepção, pela cara do cômodo) e a mesa de bar
   (as garrafas e os copos, 35% delas). **CIMA**, o de parede no bloco de cima do piso, sem gastar a célula do chão (`Mobilia.naParede`): o
-  relógio parado (a mesma arte do mostrador do relógio da estação das Ruínas, quatro horas pela posição), o extintor (embaixo, perto da
+  relógio parado (a mesma arte do mostrador do relógio da estação das Ruínas, quatro horas pela posição; desde a F1 da rota nova, a lista
+  com o vidro rachado, o estilhaçado, o torto e o sem vidro, com o peso: a seção "A mistura pelo cliente"), o extintor (embaixo, perto da
   porta) e o espelho com o armarinho sobre a pia do banheiro (com a janela em cima da pia, na parede do lado dela); só onde a parede de verdade continua no bloco de cima (a janela começa nele
   em muitas paredes) e o móvel de baixo não passa do bloco (`Mobilia.passaDoBloco`). **TETO**, o bloco debaixo do teto (a altura do teto de
   cada célula, `Comodo.teto`): a luminária do metrô. **EMP**, o empréstimo de um bloco de outro mod, posto como ele é (um desenho por objeto
@@ -1405,7 +1406,9 @@ lição: [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]].
   orientada: o envelope dela seria maior que ela) e a máscara das 27 células (a dele e as 26 vizinhas) em que cada uma entra mais de 0,05 px.
   As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.344 caixas, 490 que passam da célula; 681 KB). O estado com
   mais de um modelo, que o jogo sorteia pela posição (o "_b" espelhado dos livros caídos, das garrafas de vidro, das latas amassadas e da
-  sacola rasgada), grava a UNIÃO das caixas de todos (o lado seguro; a revisão da junção 30). Na memória, a tabela guarda só o norte, em
+  sacola rasgada; desde a F1 da rota nova, as horas e os desgastes dos relógios), grava a UNIÃO das caixas de todos (o lado seguro; a
+  revisão da junção 30); desde a revisão da F1 (28/11/2026), a caixa de outro modelo que cabe inteira numa já posta não entra (as
+  alternativas são exclusivas: a contida não ocupa nada a mais, e somada só inflava o volume do desempate). Na memória, a tabela guarda só o norte, em
   dados planos, e cada caixa se vira na hora da conta: 2,6 MB (2.767.616 bytes, a conta dos vetores no `NadaDentroDeNadaTest.aTabelaCabeNoHeap`) (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
   `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` refaz a tabela em Java a partir dos JSON e reprova a velha: o modelo novo pede o lab.
 - **A conta** (`CaixasDaMobilia`, sem o jogo): a geometria virada pelo rumo; o bloco do mundo de cada móvel (a regra do
@@ -1478,21 +1481,28 @@ F3 seguem.
   `lista_do_relogio_de_parede`): a lista de cada estado tem as quatro horas, cada uma com as formas e os vidros, no mesmo volume e
   encostados na parede: o RETO (o de antes), o TORTO (girado 22,5 graus no plano da parede em volta do meio, 0,6 px mais baixo para caber no
   bloco, o prego na beira de cima; o vidro inteiro nas horas 0 e 2 e o rachado nas 1 e 3) e o SEM VIDRO (a receita do relógio de ponto da 3I:
-  a moldura de 1 px na frente e o mostrador 0,5 px fundo; sem os ponteiros nas horas 0 e 2). Os pesos (PROPOSTA do plano): o INTEIRO, o
-  inteiro 50%, o rachado 30%, o torto 10%, o quebrado 10%; o GASTO, o inteiro 15%, o rachado 35%, o quebrado 30%, o sem vidro 20%. O ABERTO
-  usa a lista do inteiro; o TOMBADO e o QUEBRADO, a do gasto (o relógio não tomba).
+  a moldura de 1 px na frente e o mostrador 0,5 px fundo; sem os ponteiros nas horas 0 e 2). Desde a revisão da F1 (28/11/2026), o torto é
+  o quadrado de 7,6 px girado (cabe no envelope do reto, de x 3 a 13 e de y 5 a 15: o de 10 px girado ia de x 1,47 a 14,53 e de y 2,87 a
+  15,93 e entrava 0,13 px na tampa do freezer horizontal do açougue) e pende para os dois lados (+22,5 e −22,5 graus, o espelho com o vidro
+  das horas trocado). Os pesos (PROPOSTA do plano): o INTEIRO, o inteiro 50%, o rachado 30%, o torto 10% (5% para cada lado), o quebrado
+  10%; o GASTO, o inteiro 15%, o rachado 35%, o quebrado 30%, o sem vidro 20%. O ABERTO usa a lista do inteiro; o TOMBADO e o QUEBRADO, a
+  do gasto (o relógio não tomba).
 - **O relógio de ponto** (a `faces_do_ponto`): a mesma troca da face nas variantes de vidro (0 a 3 e as que repetem a 0) e no relógio caído
   no chão (10 e 11); o sem vidro (4 e 5), o arrancado (6 e 7) e os cartões (8 e 9) ficam. Os pesos (PROPOSTA do agente): o de vidro, INTEIRO
-  50/30/20 e GASTO 20/40/40 (o inteiro, o rachado, o quebrado); o caído, 15/40/45.
+  50/30/20 e GASTO 20/40/40 (o inteiro, o rachado, o quebrado); o caído, 15/40/45. Desde a revisão da F1, a face sorteia também a HORA (as
+  4 do mostrador, o mesmo peso: antes, todo ponto de vidro tinha a hora 0 e a mesma trinca).
 - **O relógio das Ruínas** (a estação, a torre de 4 relógios e o centro da rotatória; `lab/gera_galpoes.py`, o `relogio()`): a lista de cada
   hora com o inteiro 30%, o rachado 40% e o quebrado 30% (PROPOSTA do agente: a céu aberto há 200 anos).
-- **A caixa real** (a B4): o `caixas_reais.json` grava a UNIÃO dos modelos da lista; o torto (a caixa orientada, o mesmo volume) e o sem vidro
-  ficam dentro da célula: a máscara do relógio segue só o bit 13 (antes 1 geometria de 2 caixas; agora a do inteiro com 4 e a do gasto com
-  7; as 1.209 geometrias da tabela viraram 1.210).
+- **A caixa real** (a B4): o `caixas_reais.json` grava a UNIÃO dos modelos da lista, sem a caixa contida numa já posta (a revisão da F1). O
+  torto de 7,6 px e o sem vidro cabem inteiros na caixa do reto e não entram: a tabela saiu IGUAL à do main, byte a byte (o `git diff`
+  vazio contra o a1cfbcca; 1.209 geometrias, 12.344 caixas, 490 que passam da célula), e o passe da B4 (as brigas e o desempate pelo
+  volume) faz no mundo o mesmo de antes. Na 1ª versão, com o torto de 10 px, a união do INTEIRO ia de 100,36 a 200,72 px³ (e o GASTO a
+  168,36), e o relógio sobre o freezer do açougue saía do mundo: a revisão independente achou.
 - **O medidor da mistura** (o `MisturaDoClienteTest`, o piloto da F2 e da F3): lê os blockstates de verdade e, em 20.000 posições sorteadas,
-  calcula o modelo que o cliente desenha (com as classes do próprio jogo: o `Mth`, os dois geradores, o `WeightedRandom`); confere a faixa do
-  inteiro em cada chave (± 4 pontos do peso), que cada desgaste e cada modelo da lista aparecem (um zero é defeito) e que nenhum visual passa
-  de 50% da família (o inteiro e o gasto juntos); e que o Sodium e o vanilla sorteiam igual. Medido (27/11/2026, 20.000 posições): o
+  calcula o modelo que o cliente desenha (com as classes do próprio jogo: o `Mth`, os dois geradores, o `WeightedRandom`), em TODAS as
+  chaves de cada blockstate (desde a revisão da F1); confere a faixa do inteiro em cada chave (± 4 pontos do peso), que cada desgaste e cada
+  modelo da lista aparecem (um zero é defeito), que nenhum visual passa de 50% da família (as chaves com lista) e que as 4 facings de cada
+  estado têm a mesma lista (o modelo, o peso e o giro); e que o Sodium e o vanilla sorteiam igual. Medido (27/11/2026, 20.000 posições): o
   relógio de parede INTEIRO, o inteiro 49,8%, o rachado 29,6%, o torto 10,2%, o estilhaçado 10,4%; o GASTO, o inteiro 14,8%, o rachado
   34,7%, o estilhaçado 30,2%, o sem vidro 20,3%; na família, o inteiro 32,3%; o de ponto de vidro, INTEIRO 49,8 / 29,6 / 20,6 e GASTO
   20,4 / 39,3 / 40,3 (o inteiro, o rachado, o estilhaçado); o caído, 14,8 / 39,8 / 45,4; o das Ruínas, 30,0 / 39,8 / 30,3. As quatro

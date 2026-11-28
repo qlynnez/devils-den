@@ -91,9 +91,10 @@ material, a fita zebrada; as pontas fora dos postes da rede; o enfeite no vão; 
 - **O enfeite no vão** (`FichaDosFios.comEnfeite`): a PIPA presa no fio com a linha até o chão, a ARMAÇÃO de pipa sem o papel, o TÊNIS
   pendurado pelos cadarços e a SACOLA, desenhados pelo `FiosRenderer` como quadros e varetas no ponto t do vão (a caixa de desenho desce
   1,3 para o enfeite não sumir). Desde a F1 da rota nova (27/11/2026), pela coerência com o tênis do poste da vila: cada pé do TÊNIS é uma
-  caixinha 3D de 4,5 × 2 × 2 px de bico para baixo (a lona de 1,5 px e a sola escura de 0,5 px do lado de fora, os 6 lados com o tom de cada
-  um, a `caixa`), e o cadarço tem 1 px, a grossura do cabo (a `grossa`, a fita em X); antes, um quadro chapado de 4 × 4 px (3 de lona e 1 de
-  sola, não "4 × 2" como dizia o comentário) que sumia de lado.
+  caixinha 3D de 4,5 × 2 × 2 px de bico para baixo (o cabedal de 1,5 px e a sola de 0,5 px do lado de fora, os 6 lados com o tom de cada
+  um, a `caixa`), e o cadarço tem 1 px, a grossura do cabo (a `grossa`, a fita em X), nas cores do tênis do poste (desde a revisão da F1: o
+  cabedal azul desbotado, a sola clara amarelada e o cadarço no cinza do cabo); antes, um quadro chapado de 4 × 4 px (3 de lona e 1 de sola,
+  não "4 × 2" como dizia o comentário) que sumia de lado.
 - **As quedas curtas** (`FichaDosFios.queda`: a ponta solta de 0,4 a 1 bloco até o chão; `FichaDosFios.noChao`: o cabo deitado por vários
   pontos no chão, o do gerador até a lona; o estai do mastro caído também deita).
 - **Os blocos que seguram** (`BlocosDaEnergia`): o NÓ DOS FIOS (`no_dos_fios`, invisível, sem colisão, substituível, sem item: guarda os

@@ -92,6 +92,74 @@ final class VitrineDosRelogios {
 		return 1;
 	}
 
+	/**
+	 * O RELÓGIO MAIS PERTO no mundo (a revisão da F1, 28/11/2026: as buscas da conta não mostravam o mostrador da estação, da torre nem do
+	 * escritório): varre os chunks carregados a até RAIO de quem chama (a altura, metade disso), acha o bloco mais perto e põe a câmera a D
+	 * blocos na frente do mostrador (o rumo do bloco), na altura dele, olhando para ele. O relógio de ponto do chão (o caído, as variantes 8 a 11)
+	 * fica de fora.
+	 */
+	static int perto(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		String qual = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "bloco");
+		net.minecraft.world.level.block.Block alvo = switch (qual) {
+			case "relogio" -> BlocosRuinas.RELOGIO;
+			case "relogio_de_parede" -> BlocosDaDecoracao.bloco(Mobilia.RELOGIO_DE_PAREDE);
+			case "relogio_de_ponto" -> BlocosDaDecoracao.bloco(Mobilia.RELOGIO_DE_PONTO);
+			default -> null;
+		};
+		if (alvo == null) {
+			ctx.getSource().sendFailure(Component.literal("[dd] decoracao4r perto: relogio, relogio_de_parede ou relogio_de_ponto"));
+			return 0;
+		}
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		int d = IntegerArgumentType.getInteger(ctx, "distancia");
+		BlockPos c = jogador.blockPosition();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		BlockPos melhor = null;
+		double d2 = Double.MAX_VALUE;
+		for (int dx = -raio; dx <= raio; dx++) {
+			for (int dz = -raio; dz <= raio; dz++) {
+				if (!level.hasChunkAt(pos.set(c.getX() + dx, c.getY(), c.getZ() + dz))) {
+					continue;
+				}
+				for (int dy = -raio / 2; dy <= raio / 2; dy++) {
+					BlockState s = level.getBlockState(pos.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz));
+					if (!s.is(alvo) || s.hasProperty(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE)
+							&& s.getValue(com.devilsden.decoracao.bloco.BlocoMovelComVariante.VARIANTE) >= 8) {
+						continue;
+					}
+					double q = (double) dx * dx + dy * dy + dz * dz;
+					if (q < d2) {
+						d2 = q;
+						melhor = pos.immutable();
+					}
+				}
+			}
+		}
+		if (melhor == null) {
+			String falha = "[dd] decoracao4r perto: só há 0 (" + qual + ") a até " + raio + " blocos";
+			DevilsDenDev.LOGGER.info(falha);
+			ctx.getSource().sendFailure(Component.literal(falha));
+			return 0;
+		}
+		Direction f = level.getBlockState(melhor).getValue(HorizontalDirectionalBlock.FACING);
+		// o mostrador: o de parede no meio da caixa (y 10/16), o das Ruínas no meio do cubo; o olho 1,62 acima do pé
+		double meio = qual.equals("relogio") ? 0.5 : 0.62;
+		double x = melhor.getX() + 0.5 + f.getStepX() * (d + 0.5);
+		double z = melhor.getZ() + 0.5 + f.getStepZ() * (d + 0.5);
+		double y = melhor.getY() + meio - 1.62;
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, x, y, z, f.getOpposite().toYRot(), 0);
+		BlockPos m = melhor;
+		String texto = String.format(Locale.ROOT, "[dd] decoracao4r perto %s: em (%d, %d, %d), virado para %s, a câmera a %d blocos", qual, m.getX(),
+				m.getY(), m.getZ(), f.getName(), d);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
 	static int ver(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		if (canto == null) {

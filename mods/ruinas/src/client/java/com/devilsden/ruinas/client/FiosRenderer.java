@@ -243,14 +243,15 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 			}
 			case TENIS -> {
 				// os cadarços (de 1 px, do ponto do fio até a boca de cada pé) e os dois pés, cada um uma caixinha de 4,5 × 2 × 2 px de bico para
-				// baixo, um de cada lado do ponto, ao longo do fio (a F1 da rota nova): a lona (1,5 px) e a sola escura (0,5 px) do lado de fora
-				float[] lona = {0.82F, 0.80F, 0.76F};
-				float[] sola = {0.20F, 0.20F, 0.21F};
+				// baixo, um de cada lado do ponto, ao longo do fio (a F1 da rota nova): o cabedal (1,5 px) e a sola (0,5 px) do lado de fora, nas
+				// cores do tênis do poste (a revisão da F1: o cabedal azul desbotado, a sola clara amarelada, o cadarço no cinza do cabo)
+				float[] lona = {0.24F, 0.31F, 0.46F};
+				float[] sola = {0.74F, 0.71F, 0.64F};
 				for (int lado : new int[] {-1, 1}) {
 					float cx = px + ux * lado * 1.6F * s;
 					float cz = pz + uz * lado * 1.6F * s;
 					float boca = py - (lado < 0 ? 3 : 3.8F) * s;
-					grossa(v, m, px, py, pz, cx, boca, cz, new float[] {0.75F, 0.74F, 0.70F}, luz);
+					grossa(v, m, px, py, pz, cx, boca, cz, new float[] {0.22F, 0.22F, 0.22F}, luz);
 					// a1 ao longo do fio (o lado de fora é o da sola), a2 de través dele
 					caixa(v, m, cx, cz, boca - 4.5F * s, boca, ux * lado, uz * lado, -s, 0.5F * s, -uz, ux, -s, s, lona, luz);
 					caixa(v, m, cx, cz, boca - 4.5F * s, boca, ux * lado, uz * lado, 0.5F * s, s, -uz, ux, -s, s, sola, luz);

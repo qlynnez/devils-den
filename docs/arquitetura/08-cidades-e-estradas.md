@@ -2476,9 +2476,11 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   língua e a boca escura; torcido 22,5 graus no cadarço; o par com ~5 × 5 px, a boca a 4 px do braço, menor que a cúpula da luminária), e
   os dois CADARÇOS de 1 px no cinza do cabo da fiação (`r4_cadarco`, RGB 56: a P1 do dono) sobem girados 22,5 graus, dão a volta no braço
   (os lados a 0,3 px das faces, deitados na de cima) e se amarram no nó em cima dele; a SACOLA sobe para 3 px do braço, com a alça na
-  mesma volta; a PIPA e a ARMAÇÃO mandam a linha esticada até o cano e dão a volta nele (o vão de x 5,7 a 10,3 e de z 21,7 a 26,3, a de
-  trás deitada na face dele, puxada pela pipa); na árvore da praça, o tronco é cheio e começa no z 16: o que passa fica dentro dele (um
-  modelo serve aos dois apoios). O `PresosDa4RTest` confere os modelos (os voxels de 1/4 de px: nada dentro do apoio, o abraço dos dois
+  mesma volta; a PIPA e a ARMAÇÃO mandam a linha esticada até o cano e dão a volta nele (o vão por dentro de x 5,7 a 10,3 e de z 21,7 a
+  26: os lados e a frente a 0,3 px das faces, a de trás deitada na face dele, puxada pela pipa; a linha no barbante velho de 200 anos);
+  na árvore da praça, o tronco é cheio e começa no z 16: o que passa fica dentro dele (um modelo serve aos dois apoios; o ícone do item
+  é a pipa sem a linha, o `pipa_presa_item`). Desde a revisão da F1 (28/11/2026), a sola do tênis tem o solado desenhado (o salto, duas
+  ranhuras e a borda escura, onde a UV lê) e a armação, os restos de papel presos nas varetas (soltos desde a 4R). O `PresosDa4RTest` confere os modelos (os voxels de 1/4 de px: nada dentro do apoio, o abraço dos dois
   lados, o encosto na face do peso e nenhum pedaço solto) e a amostra (cada preso no apoio que o modelo supõe). A conta não mudou (as
   mesmas digitais). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
   retângulo de cada uma das 8 tentativas da vala da rua sorteada, sem o plano da cidade (antes, a Frota pagava a 4R da cidade inteira e a

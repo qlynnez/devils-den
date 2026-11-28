@@ -128,6 +128,7 @@ class MisturaDoClienteTest {
 
 	static Medida medir(Map<String, List<Entrada>> listas, List<String> chaves, Function<String, String> visual) {
 		int[][] pos = posicoes();
+		int comLista = (int) chaves.stream().filter(c -> listas.get(c).size() > 1).count();
 		Map<String, Map<String, Double>> medido = new TreeMap<>();
 		Map<String, Map<String, Double>> prometido = new TreeMap<>();
 		Map<String, Integer> zeros = new TreeMap<>();
@@ -143,8 +144,12 @@ class MisturaDoClienteTest {
 			prometido.put(chave, p);
 			Map<String, Integer> porModelo = new TreeMap<>();
 			Map<String, Double> m = new TreeMap<>();
+			List<WeightedEntry.Wrapper<String>> pesados = new ArrayList<>();
+			for (Entrada e : l) {
+				pesados.add(WeightedEntry.wrap(e.modelo(), e.peso()));
+			}
 			for (int[] q : pos) {
-				String esc = escolhido(l, q[0], q[1], q[2]);
+				String esc = WeightedRandom.getWeightedItem(pesados, sorteio(SODIUM, q[0], q[1], q[2], total)).map(WeightedEntry.Wrapper::getData).orElseThrow();
 				porModelo.merge(esc, 1, Integer::sum);
 				m.merge(visual.apply(esc), 1.0 / pos.length, Double::sum);
 			}
@@ -154,7 +159,10 @@ class MisturaDoClienteTest {
 				}
 			}
 			medido.put(chave, m);
-			m.forEach((k, v) -> familia.merge(k, v / chaves.size(), Double::sum));
+			// a família: as chaves com lista (a de um modelo só, o sem vidro e o arrancado do ponto, não mistura nada)
+			if (l.size() > 1) {
+				m.forEach((k, v) -> familia.merge(k, v / comLista, Double::sum));
+			}
 		}
 		return new Medida(medido, prometido, zeros, familia);
 	}
@@ -199,12 +207,58 @@ class MisturaDoClienteTest {
 		assertEquals(AMOSTRA, iguais, "o Sodium e o vanilla sorteiam diferente");
 	}
 
+	/**
+	 * As 4 facings de cada estado têm a MESMA lista (a revisão da F1): o mesmo modelo, o mesmo peso, na mesma ordem, e o y do blockstate girando
+	 * 90 graus por facing. O caixas_reais.py confere o modelo e o giro, não o peso: um peso errado numa facing passaria em tudo.
+	 */
+	static void asFacingsIguais(String nome, Path arquivo) throws IOException {
+		JsonObject vs = JsonParser.parseString(Files.readString(arquivo, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("variants");
+		Map<String, Map<String, JsonElement>> porResto = new TreeMap<>();
+		for (Map.Entry<String, JsonElement> e : vs.entrySet()) {
+			List<String> props = new ArrayList<>(List.of(e.getKey().split(",")));
+			String facing = props.stream().filter(p -> p.startsWith("facing=")).findFirst().orElseThrow();
+			props.remove(facing);
+			porResto.computeIfAbsent(String.join(",", props), k -> new TreeMap<>()).put(facing.substring(7), e.getValue());
+		}
+		String[] facings = {"north", "east", "south", "west"};
+		for (Map.Entry<String, Map<String, JsonElement>> g : porResto.entrySet()) {
+			assertEquals(4, g.getValue().size(), nome + " " + g.getKey() + ": sem as 4 facings");
+			List<JsonElement> norte = lista(g.getValue().get("north"));
+			for (int q = 1; q < 4; q++) {
+				List<JsonElement> outra = lista(g.getValue().get(facings[q]));
+				assertEquals(norte.size(), outra.size(), nome + " " + g.getKey() + " " + facings[q] + ": outra lista");
+				for (int i = 0; i < norte.size(); i++) {
+					JsonObject a = norte.get(i).getAsJsonObject();
+					JsonObject b = outra.get(i).getAsJsonObject();
+					int ya = a.has("y") ? a.get("y").getAsInt() : 0;
+					int yb = b.has("y") ? b.get("y").getAsInt() : 0;
+					int pa = a.has("weight") ? a.get("weight").getAsInt() : 1;
+					int pb = b.has("weight") ? b.get("weight").getAsInt() : 1;
+					assertTrue(a.get("model").equals(b.get("model")) && pa == pb && Math.floorMod(yb - ya - 90 * q, 360) == 0,
+							nome + " " + g.getKey() + " " + facings[q] + ": a entrada " + i + " não é a do norte girada (o modelo, o peso, o giro)");
+				}
+			}
+		}
+	}
+
+	private static List<JsonElement> lista(JsonElement v) {
+		List<JsonElement> l = new ArrayList<>();
+		(v.isJsonArray() ? v.getAsJsonArray() : List.of(v)).forEach(l::add);
+		return l;
+	}
+
+	@Test
+	void asQuatroFacingsDeCadaEstadoTemAMesmaLista() throws IOException {
+		asFacingsIguais("o relógio de parede", DECORACAO.resolve("relogio_de_parede.json"));
+		asFacingsIguais("o relógio de ponto", DECORACAO.resolve("relogio_de_ponto.json"));
+		asFacingsIguais("o relógio das Ruínas", RUINAS.resolve("relogio.json"));
+	}
+
 	@Test
 	void oRelogioDeParedeMisturaAsFacesEAsFormas() throws IOException {
 		Map<String, List<Entrada>> l = listas(DECORACAO.resolve("relogio_de_parede.json"));
-		// as quatro facings sorteiam igual (a posição é a mesma; o y do blockstate só gira): a medida em duas
-		Medida m = medir(l, List.of("estado=inteiro,facing=north", "estado=gasto,facing=north", "estado=inteiro,facing=east",
-				"estado=gasto,facing=east"), MisturaDoClienteTest::visual);
+		// TODAS as chaves (a revisão da F1): os 5 estados nas 4 facings
+		Medida m = medir(l, new ArrayList<>(l.keySet()), MisturaDoClienteTest::visual);
 		conferir("o relógio de parede", m, 0.04);
 		for (String chave : List.of("estado=inteiro,facing=north", "estado=gasto,facing=north")) {
 			assertTrue(m.prometido().get(chave).size() == 4, "o relógio de parede " + chave + " sem os quatro visuais: " + m.prometido().get(chave));
@@ -218,12 +272,21 @@ class MisturaDoClienteTest {
 	@Test
 	void oRelogioDePontoMisturaAsFacesDoVidro() throws IOException {
 		Map<String, List<Entrada>> l = listas(DECORACAO.resolve("relogio_de_ponto.json"));
-		Medida vidro = medir(l, List.of("estado=inteiro,facing=north,variante=0", "estado=gasto,facing=north,variante=0",
-				"estado=inteiro,facing=north,variante=2", "estado=gasto,facing=north,variante=3"), MisturaDoClienteTest::visual);
-		conferir("o relógio de ponto (o de vidro)", vidro, 0.04);
-		Medida caido = medir(l, List.of("estado=inteiro,facing=north,variante=10", "estado=gasto,facing=north,variante=11"),
-				MisturaDoClienteTest::visual);
-		conferir("o relógio de ponto (o caído)", caido, 0.04);
+		// TODAS as chaves (a revisão da F1): o de vidro (0 a 3 e as que repetem a 0: 12 a 15), o caído (10 e 11) e as de um modelo só
+		List<String> vidro = new ArrayList<>();
+		List<String> caido = new ArrayList<>();
+		List<String> resto = new ArrayList<>();
+		for (String k : l.keySet()) {
+			int v = Integer.parseInt(k.substring(k.indexOf("variante=") + 9));
+			(v == 10 || v == 11 ? caido : v <= 3 || v >= 12 ? vidro : resto).add(k);
+		}
+		conferir("o relógio de ponto (o de vidro)", medir(l, vidro, MisturaDoClienteTest::visual), 0.04);
+		conferir("o relógio de ponto (o caído)", medir(l, caido, MisturaDoClienteTest::visual), 0.04);
+		// a face sorteia a hora também: as 4 horas na lista de cada chave de vidro
+		for (String k : vidro) {
+			assertEquals(4, l.get(k).stream().map(e -> e.modelo().replaceAll("_(rachado|estilhacado)", "")).distinct().count(),
+					"o relógio de ponto " + k + " sem as 4 horas na lista");
+		}
 		// o sem vidro (4 e 5) e o arrancado (6 e 7) ficam: uma entrada só
 		for (int v : new int[] {4, 5, 6, 7}) {
 			assertEquals(1, l.get("estado=gasto,facing=north,variante=" + v).size(), "a variante " + v + " do ponto ganhou lista");
@@ -233,8 +296,7 @@ class MisturaDoClienteTest {
 	@Test
 	void oRelogioDasRuinasMisturaAsFaces() throws IOException {
 		Map<String, List<Entrada>> l = listas(RUINAS.resolve("relogio.json"));
-		Medida m = medir(l, List.of("facing=north,hora=0", "facing=north,hora=1", "facing=east,hora=2", "facing=south,hora=3"),
-				MisturaDoClienteTest::visual);
+		Medida m = medir(l, new ArrayList<>(l.keySet()), MisturaDoClienteTest::visual);
 		conferir("o relógio das Ruínas", m, 0.04);
 	}
 }
