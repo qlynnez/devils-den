@@ -37,8 +37,8 @@ import net.minecraft.world.level.saveddata.SavedData;
  * modo, o alvo, o ponto, as recusas e o tempo da escolha (o "Time elapsed" do jogo mede só os 441 chunks de depois, fora dela).
  * <p>
  * O lugar é escolhido UMA VEZ, na criação: mudar a dificuldade depois não o move. O que a escolha decidiu fica salvo no mundo (o
- * Registro: o /dd nascer de outra sessão lê dali) e, na cidade, o 1º olhar vira para o centro (a PROPOSTA da frente, o pedido 3.7: na 1ª
- * entrada do jogador, sem tempo de jogo, parado no ponto).
+ * Registro: o /dd nascer de outra sessão lê dali) e, na cidade, o 1º olhar vira ao longo da rua, para o lado do centro (a PROPOSTA da
+ * frente, o pedido 3.7: na 1ª entrada do jogador, sem tempo de jogo, parado no ponto).
  * <p>
  * As rodadas antigas do integrador pedem o nascer do jogo pelo mod dev (pedirONascerDoJogo, no LOAD do mundo principal, como a chave da
  * queda): nenhum roteiro antigo muda de lugar.
@@ -135,7 +135,7 @@ public final class NascerPelaDificuldade {
 				LugarSeguro.Achado a = LugarSeguro.buscar(mundo, p[0], p[1], ESPIRAL, COLUNAS, (x, z) -> OndeONascer.pesDaConta(c, x, z), false,
 						busca.recusas);
 				if (a != null) {
-					return new Escolhido(a.x(), a.pes(), a.z(), OndeONascer.yawPara(a.x(), a.z(), cidade.x(), cidade.z()), cidade, n);
+					return new Escolhido(a.x(), a.pes(), a.z(), OndeONascer.yawNaCidade(c, a.x(), a.z()), cidade, n);
 				}
 			}
 		}
@@ -170,9 +170,9 @@ public final class NascerPelaDificuldade {
 			s.append(String.format(Locale.ROOT, "o ermo: os pés em (%d, %d, %d), a %.0f da origem", e.x(), e.pes(), e.z(), Math.hypot(e.x(), e.z())));
 		} else {
 			Povoado c = e.cidade();
-			s.append(String.format(Locale.ROOT, "%s%s (%d, %d), raio %d, a %.0f da origem: os pés em (%d, %d, %d), a %.0f do centro, olhando para ele",
+			s.append(String.format(Locale.ROOT, "%s%s (%d, %d), raio %d, a %.0f da origem: os pés em (%d, %d, %d), a %.0f do centro, olhando ao longo da rua para o lado dele (yaw %.0f)",
 					e.qualAlvo() == 0 ? "" : "o 2º alvo, ", nome(alvo), c.x(), c.z(), c.raio(), Math.hypot(c.x(), c.z()), e.x(), e.pes(), e.z(),
-					c.distancia(e.x(), e.z())));
+					c.distancia(e.x(), e.z()), e.angulo()));
 		}
 		if (!b.longe.isEmpty()) {
 			int n = b.longe.values().stream().mapToInt(Integer::intValue).sum();
@@ -258,8 +258,8 @@ public final class NascerPelaDificuldade {
 
 	/**
 	 * A PROPOSTA da frente (o pedido 3.7): na 1ª entrada do jogador no mundo que nasceu na cidade (sem nenhum tempo de jogo, parado no
-	 * ponto), o olhar vira para o centro (o ângulo gravado com o ponto). O jogo sempre põe o 1º olhar para o sul (o fudgeSpawnLocation),
-	 * que pode dar numa parede.
+	 * ponto), o olhar vira para o ângulo gravado com o ponto (ao longo da rua, para o lado do centro: o OndeONascer.yawNaCidade). O jogo
+	 * sempre põe o 1º olhar para o sul (o fudgeSpawnLocation), que pode dar numa parede.
 	 */
 	static void virarNaPrimeiraEntrada(ServerPlayer jogador) {
 		ServerLevel mundo = jogador.server.overworld();

@@ -239,6 +239,26 @@ public final class OndeONascer {
 		return topo == Math.floor(topo) ? (int) topo : NAO_E;
 	}
 
+	/**
+	 * O RUMO DO 1º OLHAR na cidade (a proposta da frente, o pedido 3.7): na calçada, AO LONGO DA RUA da coluna, para o lado do centro. Olhar
+	 * direto para o centro dava na parede do prédio da frente: na 1ª rodada (26/11/2026, a semente do dono, o Normal), o yaw 19 do centro
+	 * encostou a câmera na fachada a 2 blocos; ao longo da rua, o 1º olhar é a rua com os prédios dos dois lados. Na praça da vila (aberta),
+	 * para o centro: o monumento.
+	 */
+	public static float yawNaCidade(Cidade c, int x, int z) {
+		Povoado centro = c.centro();
+		int cheb = Math.max(Math.abs(x - centro.x()), Math.abs(z - centro.z()));
+		Leito l = c.vila() && cheb <= PlantaDaVila.PRACA ? null : Leito.em(c.ruas(), x, z);
+		if (l == null) {
+			return yawPara(x, z, centro.x(), centro.z());
+		}
+		double[] d = Povoados.direcaoNaEstacao(l.rua(), l.estacao());
+		double ax = centro.x() - x;
+		double az = centro.z() - z;
+		double sinal = d[0] * ax + d[1] * az < 0 ? -1 : 1;
+		return (float) Math.toDegrees(Math.atan2(-d[0] * sinal, d[1] * sinal));
+	}
+
 	/** O yaw (em graus, o do jogo: 0 olha para +z, 90 para -x) de quem está em (x, z) e olha para (alvoX, alvoZ). */
 	public static float yawPara(int x, int z, int alvoX, int alvoZ) {
 		double dx = alvoX + 0.5 - (x + 0.5);

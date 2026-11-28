@@ -271,6 +271,13 @@ class OndeONascerTest {
 							assertEquals(topo, pes, 0.0, "os pés no topo inteiro da calçada");
 							int chao = (int) Math.floor(c.greide().altura(l.rua(), l.estacao())) + 1;
 							assertTrue(Math.abs(pes - chao) <= 1, "os pés a ±1 do chão da rua");
+							// o 1º olhar: ao longo da rua (paralelo a ela) e para o lado do centro
+							double yaw = Math.toRadians(OndeONascer.yawNaCidade(c, col[0], col[1]));
+							double vx = -Math.sin(yaw);
+							double vz = Math.cos(yaw);
+							double[] d = Povoados.direcaoNaEstacao(l.rua(), l.estacao());
+							assertEquals(1.0, Math.abs(vx * d[0] + vz * d[1]), 1e-6, "o olhar fora da rua");
+							assertTrue(vx * (c.centro().x() - col[0]) + vz * (c.centro().z() - col[1]) >= 0, "o olhar de costas para o centro");
 						}
 					}
 					if (achou) {
