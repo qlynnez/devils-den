@@ -606,8 +606,10 @@ public class GameTestsTochas implements FabricGameTest {
 		BlockPos base = a.absolutePos(new BlockPos(1, 1, 1));
 		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
 		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
-		// longe do ponto de nascer do mundo (a encenação nunca a < 24 dele): perto dele (o servidor do trem), o meio sai 160 blocos para fora
-		double longe = fora.length() < 120.0 ? 160.0 : 0.0;
+		// longe do ponto de nascer do mundo (a encenação nunca a < 24 dele): perto dele (o servidor do trem), o meio sai 160 blocos para fora;
+		// e sempre fora da caixa que o /test limpa em volta da estrutura do teste (de 3 abaixo a 20 acima: no cliente ela abriu um buraco na
+		// laje, e o jogador caiu 178 blocos, longe das tochas)
+		double longe = fora.length() < 120.0 ? 160.0 : 12.0;
 		int cx = Mth.floor(base.getX() + dir.x * longe);
 		int cz = Mth.floor(base.getZ() + dir.z * longe);
 		List<long[]> forcados = new ArrayList<>();

@@ -1,9 +1,10 @@
 # A frente J4 dos ajustes da Alpha (a revisão, 28/11/2026): a MEDIDA da fração das encenações perto do fogo no cliente, num chão plano (o
 # GameTest aFracaoDasEncenacoesPertoDoFogo: 12 tochas em anel a 24-64 blocos e a regra do diretor; o [medida] no log). No terreno do Devils
 # Den as tochas do anel caem nos telhados e nos morros, fora da caixa do +2 (a 1ª tentativa, 28/11/2026 01:31: 0% de 36): aqui, uma laje de
-# grama de 141 x 141 no alto (o y 249, longe do chão do mundo), o mesmo chão do mundo plano do trem (a grama: o chão mole, +1). A 2ª
+# grama de 161 x 161 no alto (o y 249, longe do chão do mundo), o mesmo chão do mundo plano do trem (a grama: o chão mole, +1). A 2ª
 # tentativa (01:52) deu 0 de 8.803 sorteios perto do fogo: o fill encheu o motor de luz, e a luz das tochas não tinha chegado; o teste
-# passou a esperar a luz de cada tocha, e o roteiro espera 30 s depois do fill. O meio no
+# passou a esperar a luz de cada tocha, e o roteiro espera 30 s depois do fill. A 3ª (01:55) mostrou o jogador em y 71: o /test limpa
+# uma caixa em volta da estrutura do teste e abriu um buraco na laje no meio do anel; o meio agora sai 12 blocos dela. O meio no
 # x 3000, longe do ponto de nascer. Um mundo novo; a semente 20261003; as criaturas desligadas.
 limite 20
 mundo teste_ajuste_j4_medida 20261003
@@ -17,7 +18,7 @@ sincronizar 200
 comando tp @s 3000.5 250 0.5 0 10
 sincronizar 2000
 esperar 100
-comando fill 2930 249 -70 3070 249 70 minecraft:grass_block
+comando fill 2920 249 -80 3080 249 80 minecraft:grass_block
 sincronizar 600
 esperar 600
 comando tp @s 3000.5 250 0.5 0 10
