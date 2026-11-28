@@ -43,8 +43,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * O MEDIDOR DE REPETIÇÃO (a atualização de variação, frente 2P, 17/10/2026; o plano da variação, §6.3 e §11; o estudo, ER §5): nos mundos de
  * teste 11 e 22 (o Rodovias inteiro, 98 × 98 km, no relevo calibrado pelo jogo, o RelevoDeMentira das Ruínas, os estilos 25/25/25/25), as
  * caminhadas de 10 km pelas rodovias (as vistas de 160, 64 e 512), os círculos de 5 km do censo, as assinaturas, e as checagens do plano §11.
- * Desde a J2 (26/11/2026), o mundoDoJogo mede os dois mundos do JOGO (os povoados 30% maiores na área, nos mesmos centros) com a chave
- * -Dvariedade=jogo ou cheia-jogo; sem ela (o build), o mapa de antes, até o integrador decidir o limite dos bloqueios militares (o NO_JOGO).
+ * Desde a J2 (26/11/2026; a decisão do integrador de 28/11/2026), o mundoDoJogo mede os dois mundos do JOGO (os povoados 30% maiores na
+ * área, nos mesmos centros); o mapa de antes, à mão, com -Dvariedade=antes ou cheia-antes (o NO_JOGO).
  * <p>
  * Duas amostras. A PEQUENA (o build: 10 caminhadas por mundo, sem o censo) confere os limites duros de toda caminhada, os postos por 10 km e
  * o arranjo do posto com a folga da amostra (até 1,2 repetição por caminhada). A CHEIA (gradlew.bat :dev:test --tests
@@ -63,12 +63,12 @@ class VariedadeTest {
 	static final int MARGEM = 16_000;
 	static final boolean CHEIA = System.getProperty("variedade", "").startsWith("cheia");
 	/**
-	 * O MAPA QUE O MEDIDOR MEDE (a J2, 26/11/2026). ⚑ PONTO SEGURO de 27/11/2026, até a decisão do integrador: no mundo do jogo (os
-	 * povoados 30% maiores na área), a amostra pequena fura um limite duro (os bloqueios militares a até 512 na pior caminhada: 3, o limite
-	 * 2), e o build não pode cair por ele sem a decisão. Então o build (sem a chave) mede o MAPA DE ANTES, como antes da J2, e o mundo do
-	 * jogo é medido à mão: -Dvariedade=jogo (a pequena) ou -Dvariedade=cheia-jogo (a cheia); -Dvariedade=cheia é a cheia no mapa de antes.
+	 * O MAPA QUE O MEDIDOR MEDE (a J2): o MUNDO DO JOGO (os povoados 30% maiores na área), no build e na cheia (-Dvariedade=cheia). A
+	 * decisão do integrador de 28/11/2026 (depois da parada de 27/11: no mapa do jogo, 16 checagens da cheia furavam): as catracas por
+	 * caminhada sobem ao medido no mapa do jogo, e os dois duros (os bloqueios militares a até 512 e a fachada igual) ficam, com as regras
+	 * da J2 na geração. A comparação, à mão: -Dvariedade=antes (a pequena) ou -Dvariedade=cheia-antes (a cheia) medem o mapa de antes.
 	 */
-	static final boolean NO_JOGO = System.getProperty("variedade", "").endsWith("jogo");
+	static final boolean NO_JOGO = !System.getProperty("variedade", "").endsWith("antes");
 	static final int CAMINHADAS = CHEIA ? 30 : 10;
 	static final double RAIO_DO_CIRCULO = 5_000;
 
@@ -97,8 +97,8 @@ class VariedadeTest {
 
 	/**
 	 * O MUNDO DO JOGO do sal (a J2, 26/11/2026): o mesmo do mundo(sal), com os povoados 30% maiores na área (o Povoados.doJogo, o mapa
-	 * que o jogo usa pelo SalDosPovoados): os mesmos centros, só os discos maiores. Todas as medidas desta classe passam por aqui: com a
-	 * chave NO_JOGO, no mapa escalado; sem ela (o ponto seguro de 27/11/2026), no mapa de antes. Nenhuma outra classe do dev usa os sais 11
+	 * que o jogo usa pelo SalDosPovoados): os mesmos centros, só os discos maiores. Todas as medidas desta classe passam por aqui: no mapa
+	 * escalado, ou no de antes com a chave -Dvariedade=antes ou cheia-antes (o NO_JOGO). Nenhuma outra classe do dev usa os sais 11
 	 * e 22 no mapa escalado, e o Carros esquece os mapas estáticos dele depois de cada classe (o EsquecerDepoisDaClasse): as cidades dos dois
 	 * mapas têm as mesmas sementes e não se misturam.
 	 */

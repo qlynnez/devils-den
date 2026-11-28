@@ -98,7 +98,12 @@ public final class Saude4S {
 	static final double GELADEIRA_NO_LABORATORIO = 0.25;
 	static final double EXPOSITOR_NA_FARMACIA = 0.35;
 	static final double EXPOSITOR_NA_CONVENIENCIA = 0.25;
-	static final double CORRIMAO_NO_CORREDOR = 0.65;
+	/**
+	 * O corrimão de parede no corredor do hospital: 55% dos corredores (a J2, 28/11/2026: era 65%, acima do teto de 60% da regra do dono para
+	 * o item que não define o cômodo; o medidor cheio no mapa do jogo o viu em 0,707). Na regra de antes da J2 (as digitais de antes), 65%.
+	 */
+	static final double CORRIMAO_NO_CORREDOR = 0.55;
+	static final double CORRIMAO_NO_CORREDOR_DE_ANTES = 0.65;
 	static final double PRONTUARIOS_NO_CORREDOR = 0.4;
 	static final double PRONTUARIOS_NA_RECEPCAO = 0.3;
 	static final double PRONTUARIOS_NA_UTI = 0.35;
@@ -542,7 +547,7 @@ public final class Saude4S {
 					dobradas(s, q);
 				}
 				// o corrimão por último: as células da parede que sobraram
-				if (r.nextDouble() < CORRIMAO_NO_CORREDOR) {
+				if (r.nextDouble() < (RegraDaJ2.ativa() ? CORRIMAO_NO_CORREDOR : CORRIMAO_NO_CORREDOR_DE_ANTES)) {
 					corrimao(s, q);
 				}
 			}
