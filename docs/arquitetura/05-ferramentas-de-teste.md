@@ -2197,7 +2197,8 @@ A medida da oferta da Floresta Morta para as fazendas (o pedido em `docs/design/
 - **O lab junta os ladrilhos** (`python lab/analisa_biomas.py --oferta <pasta de build>/run/saida ar0b_20261003
   ar0b_-977011983113982915 --prancha X.jpg --json X.json`): o PNG vale (a resposta da fonte do jogo); o marcador branco de cada ladrilho
   sai do clima do CSV pela regra do lab, que no resto difere do PNG só nos pontos exatamente no limite de uma caixa de bioma (o empate:
-  ~0,01%). As provas: o `lab/test_analisa_biomas.py`.
+  ~0,01%). Ele mede onde cada porte cabe por dois critérios: o disco (o raio inscrito) e a cobertura da pegada quadrada (80, 90 e
+  100% de Floresta). As provas: o `lab/test_analisa_biomas.py`.
 
 ## Onde quebra, e como se percebe
 

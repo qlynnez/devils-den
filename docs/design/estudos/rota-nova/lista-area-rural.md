@@ -53,12 +53,12 @@ Os caminhos de código são relativos a `mods/<mod>/src/main/java/com/devilsden/
   sítio, da média e da grande), das manchas por 100 km² em cada faixa e de quantas grandes cabem num mundo de 98 × 98 km (a reserva da
   P40), no doc 06. Custo: 4-8.
   **Feito (28/11/2026, o ramo `rota-ar0b`):** os roteiros `rota-ar0b` e `rota-ar0b-dono` (32,8 × 32,8 km a cada 8 blocos, em 16
-  ladrilhos), o `--oferta` do `lab/analisa_biomas.py` e o `lab/test_analisa_biomas.py`; a tabela e a prancha
-  ([`ar0b-floresta-faixas.jpg`](ar0b-floresta-faixas.jpg)) no doc 06, "A oferta da Floresta Morta para as fazendas". O resultado: o
-  sítio cabe em ~55 manchas por 100 km² (~86% da área da Floresta); a média, em ~12 (39 a 47%); a grande, em 3 manchas em 2.147 km²,
-  todas na semente das rodadas (20,9 por mundo de 98 × 98 km pela densidade dela) e nenhuma na do dono (o maior raio, 243): ~10 por
-  mundo com as 2 juntas. Pelos padrões da P39 e da P40, as grandes achadas ficam abaixo de 1 por mundo: a consequência para a reserva da
-  P40 está no [[estudo-area-rural]] (§5.1) e vai ao dono com o padrão.
+  ladrilhos), o `--oferta` do `lab/analisa_biomas.py` e o `lab/test_analisa_biomas.py`; a tabela, os dois critérios e a prancha
+  ([`ar0b-floresta-faixas.jpg`](ar0b-floresta-faixas.jpg)) no doc 06, "A oferta da Floresta Morta para as fazendas". O resultado, em
+  manchas onde o porte cabe por 100 km² (o disco todo na Floresta / a pegada com 80%, a regra da P38): o sítio, ~55 / ~70; a média,
+  ~12 / ~27; a grande, 0,22 e 0 / 5,50 e 3,74, isto é, ~10 / ~440 manchas por mundo de 98 × 98 km (não fazendas). Pelo disco, nenhuma
+  nos 1.074 km² medidos da semente do dono (o maior raio, 243). A consequência (a P40 como a escolha do critério, com o padrão da P38:
+  a reserva não dispara) está no [[estudo-area-rural]] (§5.1).
 
 ## AR1 — O sítio e as plantações (as Ruínas)
 
@@ -81,8 +81,9 @@ Os caminhos de código são relativos a `mods/<mod>/src/main/java/com/devilsden/
 - [ ] **A** o porte que a mancha decide: o sítio, a média e a grande ⚑ · **AR1a** · [o dono: "fazendas", "grandes plantações"; estudo §5.1] ?dono (P40)
   Onde: o porte sorteado na proporção da P40 (o padrão: 60, 30 e 10%) pede o núcleo, o número de talhões e a chance de cada item (a
   tabela do estudo §5.1); se a mancha não tem lugar para o mínimo do porte, ele desce um (a grande vira média, a média vira sítio); se nem
-  o sítio cabe, a célula fica sem fazenda (o motivo "mancha pequena"). A reserva da P40: se a AR0b der menos de ~1 grande por mundo de 98 ×
-  98 km, o armazém de grãos e a colheitadeira entram também na média.
+  o sítio cabe, a célula fica sem fazenda (o motivo "mancha pequena"). O "cabe" é o critério da P40: o padrão é o da P38 (a pegada com 80%
+  ou mais de Floresta). A reserva da P40: a AR0b mediu ~440 manchas por mundo de 98 × 98 km onde a grande cabe por esse critério, e ~10
+  pelo disco todo na Floresta; com o padrão, ela não dispara, e o armazém de grãos e a colheitadeira ficam na grande.
   Prova: o censo dá a escada achada dos portes contra a sorteada, e o motivo de cada descida; nenhum porte em zero; cada item na faixa da
   chance dele. Custo: 4-6.
 - [ ] **A** os talhões das "grandes plantações" ⚑ · **AR1a** · [o dono, 14/11/2026; estudo §5.2] ?dono (P38)
@@ -205,9 +206,9 @@ e da AR2b, e as linhas desses tipos levam o ◆.
   Prova: as digitais da indústria exatas (o `IndustriasTest` e o `PlantaDaIndustriaTest`); a foto da bateria; o silo rachado, por chance.
   Custo: 5-8.
 - [ ] **A** o armazém de grãos ⚑ ◆ · **AR2b** · [o dono, 18/10/2026: "armazéns de grãos"] ?dono (P40)
-  Onde: na grande (e na média, pela reserva da P40), um tipo novo (PROPOSTA: ARMAZEM_DE_GRAOS): o galpão longo de chapa de ~15 × 40 e 8 de
-  altura, com a esteira por cima e a moega no fim (o `galpaoSimples`, público, e a `esteira`: `ruinas/industria/Desenhos.java:1324`,
-  :454); a categoria 'galpao'; a linha no `POR_NOME`.
+  Onde: na grande (e na média só pela reserva da P40, que o padrão não dispara), um tipo novo (PROPOSTA: ARMAZEM_DE_GRAOS): o galpão longo
+  de chapa de ~15 × 40 e 8 de altura, com a esteira por cima e a moega no fim (o `galpaoSimples`, público, e a `esteira`:
+  `ruinas/industria/Desenhos.java:1324`, :454); a categoria 'galpao'; a linha no `POR_NOME`.
   Prova: a foto de fora e a de dentro (vazio até a AR4). Custo: 6-10.
 - [ ] **A** a casa de ferramentas ⚑ ◆ · **AR2b** · [o dono, 18/10/2026: "casas de ferramentas"]
   Onde: em todo porte, pela chance, um tipo novo (PROPOSTA: CASA_DE_FERRAMENTAS): o galpãozinho de tábua de 6 × 8 a 8 × 12, no estilo
@@ -293,11 +294,11 @@ rural guarda: "qualquer tipo de veículo pode ter loot dentro dele" (o dono, 19/
 ### AR3b — As colheitadeiras e o pulverizador
 
 - [ ] **A** a colheitadeira ⚑ · **AR3b** · [o dono, 14/11/2026: "colheitadeiras"; estudo §4.3] ?dono (P40, P43)
-  Onde: na grande (e na média, pela reserva da P40), o tipo novo COLHEITADEIRA (MAQUINA): o corpo de ~11 × 3,5 × 4 (a ficha ~176 × 56 px;
-  a meia diagonal ~5,8 m, dentro do ALCANCE 11); a plataforma de corte de 12 a 14 de largura (o padrão da P43; a reduzida, de 7 a 9), com
-  o molinete, só desenho (o `.desenho(px)`, como o da escada: `carros/TipoDeCarro.java:767`); o tubo de descarga e a plataforma nas juntas
-  (`carros/Mecanismo.java:115`); em algumas, a plataforma solta no chão (uma PECA nova, e as peças soltas passam de 27 para 28 no teste);
-  no galpão, sem a plataforma; a cabine guarda; parada, tombada e desmontada.
+  Onde: na grande (e na média só pela reserva da P40, que o padrão não dispara), o tipo novo COLHEITADEIRA (MAQUINA): o corpo de
+  ~11 × 3,5 × 4 (a ficha ~176 × 56 px; a meia diagonal ~5,8 m, dentro do ALCANCE 11); a plataforma de corte de 12 a 14 de largura (o padrão da P43; a
+  reduzida, de 7 a 9), com o molinete, só desenho (o `.desenho(px)`, como o da escada: `carros/TipoDeCarro.java:767`); o tubo de descarga e
+  a plataforma nas juntas (`carros/Mecanismo.java:115`); em algumas, a plataforma solta no chão (uma PECA nova, e as peças soltas passam de
+  27 para 28 no teste); no galpão, sem a plataforma; a cabine guarda; parada, tombada e desmontada.
   Prova: a vitrine nas poses; os 3 testes do alcance; a foto na lavoura e no galpão; a plataforma não atravessa parede nem veículo (o
   teste do vão livre da `NaFazenda`). Custo: 14-20.
 - [ ] **B** a colheitadeira pequena · **AR3b** · [o dono, 14/11/2026: "colheitadeiras"; estudo §4.3 e §5.5]
