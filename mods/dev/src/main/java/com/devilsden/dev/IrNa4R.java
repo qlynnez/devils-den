@@ -54,7 +54,10 @@ import net.minecraft.server.level.ServerPlayer;
  * /dd decoracao4r ir COISA INDICE VISTA DIST ALT   a câmera a DIST da INDICE-ésima COISA mais perto da origem, ALT acima dela
  * /dd decoracao4r contar RAIO                      quantas de cada coisa a até RAIO (no log e no chat)
  * /dd decoracao4r vitrine | vitrine ver N          o tablado com uma fileira por bloco da 4R (VitrineDa4R); a câmera do oeste na fileira N
+ * /dd decoracao4r relogios | relogios ver G D     as grades dos relógios na parede (a F1 da rota nova: a mistura pelo cliente aparece
+ *                                                  numa grade do mesmo estado; VitrineDosRelogios); a câmera a D blocos da grade G
  * </pre>
+ * Desde 27/11/2026 (a F1 da rota nova), o tenis_poste acha só o tênis, e o sacola_poste, a sacola debaixo do braço.
  * As buscas alargam a 2.000, 6.000, 16.000 e 32.000 blocos (a do fio e a do terceiro trilho, mais caras, até 6.000); as mais perto primeiro.
  */
 final class IrNa4R {
@@ -63,7 +66,7 @@ final class IrNa4R {
 			"torre", "corda_da_torre", "heliponto", "tabela", "tabela_partida", "cabine", "skate", "frades_praca", "pipa_arvore");
 	/** As da rua (a Rua4R) e da beira da rodovia. */
 	static final List<String> DA_RUA = List.of("fita_de_pregos", "fita_partida", "pilha", "pisca", "cavalete_partido", "cone_esmagado", "pilarete",
-			"pilarete_arrancado", "frade_esquina", "vala_pista", "vala_calcada", "tapume_lote", "pipa_poste", "tenis_poste", "sinal_de_mastro", "sinal_caido",
+			"pilarete_arrancado", "frade_esquina", "vala_pista", "vala_calcada", "tapume_lote", "pipa_poste", "tenis_poste", "sacola_poste", "sinal_de_mastro", "sinal_caido",
 			"lixao", "lixao_queimado", "pipa_no_fio");
 	/** As das obras do mundo (as bases, a indústria, a mina, o aeroporto, o metrô). */
 	static final List<String> DAS_OBRAS = List.of("pista_de_obstaculos", "portico_caido", "macas", "extintor_no_heliponto", "extintor_nos_tanques",
@@ -100,7 +103,10 @@ final class IrNa4R {
 							c.getSource().sendSuccess(() -> Component.literal("[dd] decoracao4r: a origem em " + origem[0] + ", " + origem[1]), false);
 							return 1;
 						})))).then(Commands.literal("vitrine").executes(VitrineDa4R::vitrine).then(Commands.literal("ver").then(Commands.argument("n",
-								IntegerArgumentType.integer(0, 60)).executes(VitrineDa4R::ver))))));
+								IntegerArgumentType.integer(0, 60)).executes(VitrineDa4R::ver))))
+				.then(Commands.literal("relogios").executes(VitrineDosRelogios::montar).then(Commands.literal("ver").then(Commands.argument("grade",
+						IntegerArgumentType.integer(0, VitrineDosRelogios.GRADES - 1)).then(Commands.argument("distancia", IntegerArgumentType.integer(1, 12))
+								.executes(VitrineDosRelogios::ver)))))));
 	}
 
 	private static IrNaCampanha.Achado achado(double x, double y, double z, float rumo, String texto) {
@@ -257,7 +263,9 @@ final class IrNa4R {
 				case "pilarete_arrancado" -> p.coisa() == Rua4R.PILARETE && p.estado() == BlocosDa4R.PILARETE_ARRANCADO;
 				case "frade_esquina" -> p.coisa() == Rua4R.PILARETE && p.estado() >= BlocosDa4R.FRADE_CONE;
 				case "pipa_poste" -> p.coisa() == Rua4R.PIPA && p.estado() <= BlocosDa4R.PIPA_ARMACAO;
-				case "tenis_poste" -> p.coisa() == Rua4R.PIPA && p.estado() > BlocosDa4R.PIPA_ARMACAO;
+				// a F1 da rota nova (27/11/2026): o "> PIPA_ARMACAO" de antes achava também a sacola (~1 vez em 3); cada um o seu
+				case "tenis_poste" -> p.coisa() == Rua4R.PIPA && p.estado() == BlocosDa4R.TENIS_PENDURADO;
+				case "sacola_poste" -> p.coisa() == Rua4R.PIPA && p.estado() == BlocosDa4R.SACOLA_PRESA;
 				default -> false;
 			};
 			if (serve) {
