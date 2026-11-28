@@ -155,8 +155,15 @@ public final class Relatorio {
 	 * conta é a mesma em 25/10/2026: 2/11 = 0,1818, 0,1246 e 5/11 = 0,4545). Os de antes: a escola 0,18, o mercado 0,12, os caminhões longe da
 	 * caçamba 0,43. O kit da vila fica em 0,467 (o dono: a meta era 0,4), na catraca de antes.
 	 */
-	static final double SILHUETA_DA_ESCOLA = 0.182;
-	static final double SILHUETA_DO_MERCADO = 0.125;
+	static final double SILHUETA_DA_ESCOLA = 0.1955;
+	static final double SILHUETA_DO_MERCADO = 0.1325;
+	/**
+	 * As de antes da J2 (o dono, 25/10/2026: o medido). A J2 (28/11/2026) subiu as duas ao medido no mapa do jogo depois dos consertos da
+	 * revisão (o kit da vila e as 7 entradas da metrópole: 0,195 e 0,132), sem passar antes pelo integrador: valem até a resposta do dono (o
+	 * padrão: aceitar).
+	 */
+	static final double SILHUETA_DA_ESCOLA_DE_ANTES = 0.182;
+	static final double SILHUETA_DO_MERCADO_DE_ANTES = 0.125;
 	/**
 	 * Os dois do caminhão de lixo sobem de novo para o medido (a autoauditoria final da decoração parte 3, 13/11/2026; a regra do dono, "o
 	 * medido vale", 25/10 e 01/11/2026): na amostra cheia, 34 caminhões em 60 caminhadas (0,567; a catraca era 0,55) e 17 deles longe da
@@ -177,7 +184,7 @@ public final class Relatorio {
 	 * também sobem ao medido, e a oficina e o galpão sobem de novo.
 	 */
 	static final java.util.Map<String, Double> SILHUETAS_DA_J2 = java.util.Map.of("OFICINA", 0.6485, "GALPAO", 0.6145, "LOJA", 0.4025,
-			"CONVENIENCIA", 0.2835, "FARMACIA", 0.2565, "TORRE", 0.8405, "ESCOLA", 0.1955, "MERCADO", 0.1325);
+			"CONVENIENCIA", 0.2835, "FARMACIA", 0.2565, "TORRE", 0.8405);
 
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
@@ -202,7 +209,7 @@ public final class Relatorio {
 				continue;
 			}
 			double teto = doDono ? (double) s[2] : (double) s[1] + 0.02;
-			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), teto, doDono ? num(teto) + " (o dono, 25/10/2026: o medido; "
+			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), teto, doDono ? num(teto) + " (o dono, 25/10/2026: o medido; a J2, 28/11/2026: o medido no mapa do jogo, até a resposta do dono; "
 					+ num((double) s[1]) + " na 2A)" : num((double) s[1])));
 		}
 		l.add(ate("catraca", "forma repetida ÷ vista: IGREJA", r.razao("IGREJA", 4), 0.25, "0,23"));

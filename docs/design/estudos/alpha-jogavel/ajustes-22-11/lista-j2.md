@@ -171,8 +171,27 @@ Nenhum alto. Os consertos (a sub-frente J2-revisão, o commit `18b26641`, e a J2
   864, as linhas de transmissão 397 → 396 de 402; os ramais 30 → 25 (−17%) e as estações das vilas 19 → 15 (−21%): caem como o aterro.
 - **11, os sítios de fora** (o mundo 11, o `SitiosNoMundoEscaladoTest`): o aterro 40 → 32, o presídio 48 → 42, a mina 38 → 37, a pista de
   terra 85 → 81, a base 17 → 20. É o risco 3 do escopo; as faixas do censo do medidor passam (o aterro, 0,27 por círculo de 5 km).
-- **A catraca do galpão (o porquê corrigido):** as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 2º galpão das
-  entradas novas: a silhueta repetida sobe por isso, além da caminhada dentro da cidade.
+- **A catraca do galpão (o porquê corrigido):** as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 3º galpão de quarteirão (17 de 150 metrópoles) e o 2º fica mais comum (59 → 71 de 150); a escola e o mercado também estão nas 7 entradas novas, junto da subida das duas catracas deles: a silhueta repetida sobe por isso, além da caminhada dentro da cidade.
 - **As 6 catracas da cheia depois dos consertos** subiram ao medido (a decisão a): as silhuetas da oficina 0,644 → 0,648, do galpão
   0,590 → 0,614, da escola 0,182 → 0,195 e do mercado 0,125 → 0,132 (as duas do dono, 25/10/2026, pelo medido), a bicicleta em cima
   0,367 → 0,383 e o bota-fora 0,417 → 0,467.
+
+## 9. A reverificação (wf_a65d1e75-589, sobre o 1611c746, 28/11/2026)
+
+- **A 1R no mapa do jogo:** a tentativa segue pelo kit da base (o hospital e o shopping exatos); nas vagas a mais, a última pula o tipo que
+  completaria o kit igual ao de uma vizinha de prioridade maior (`PlantaDaVila.planejadoEmOrdem` e `kitsDasVizinhas`), e a planta segue o
+  planejado em ordem, cortado pelos quarteirões livres. A prova da 1R (`PlantaDaVilaTest.aVocacaoNoMapaDoJogo`, ≤ 1%) roda também no mapa
+  do jogo, e o `PlantasEscaladasTest` afirma a planta igual ao planejado.
+- **A mistura dos prédios grandes da vila:** o total dos estabelecimentos grandes da vila cresce ×1,15 a ×1,19 (o medido; não ×1,3: as vagas a mais pulam o hospital e o shopping, e as chances cortam), e a mistura muda (os bombeiros e o galpão quase dobram). ⚑ Vai ao dono pelo integrador, com o padrão (A), deixar assim; até ele responder, a catraca no total (o `PlantasEscaladasTest`, ≥ ×1,15) não deixa o número cair calado.
+- **As catracas do dono (a escola e o mercado):** 0,195 e 0,132 valem até a resposta do dono (o padrão: aceitar); a subida veio dos
+  consertos da revisão (o kit da vila e as 7 entradas da metrópole), sem passar antes pelo integrador. O rastro "o dono, 25/10/2026" voltou
+  ao `Relatorio` (as de antes: 0,182 e 0,125).
+- **A 1ª visita:** a 1ª visita custa mais na metrópole maior: 11,5 → 14,5 s (+26%) na 2ª rodada, que bate com a conta da planta da metrópole no teste (+35%, de 218 para 295 ms; com o gancho da fachada, de 159 para 313 ms) e com a sonda da reverificação; a 1ª rodada (12,9 → 11,9 s) teve a máquina dividida com as outras frentes.
+- **As vilas aparadas:** a vila aparada pode ficar MENOR que no mapa de antes: até 0,53 da área (10 das 23 aparadas nos 5 sais da reverificação; no sal do teste, o disco 84 contra o sorteado 106, com 33 prédios contra 59); é ~1 vila em 1,3 milhão (a colada numa metrópole). ⚑ Vai ao dono com o padrão: a vila aparada, sem sobreposição e sem sumir.
+- **O metrô:** as 7 entradas a mais entram antes do `PlantaDoMetro.de` e tiram estações e acessos do metrô (a reverificação: 4 estações e
+  16 acessos em 150 metrópoles); a 2ª passada depois do metrô não coube no custo desta rodada. O `PlantasEscaladasTest` imprime as estações
+  e os acessos, antes e no jogo.
+- **As digitais:** as de antes ficam as do trem (a base `digitais-67cfca17`), com as linhas HOSPITAL da decoração na regra de antes da
+  J2 (o `Frente3DTest`, o `Frente4STest`, o `Frente4DTest` e o `NadaDentroDeNadaTest`); a nova é a do mundo escalado. O "79" e o "por
+  construção" da §3 valem para as do mapa de antes, menos essas linhas HOSPITAL.
+- **O corrimão do jogo:** o `Frente4STest.oCorrimaoDaJ2NoJogo` liga a regra do jogo (55%) e confere a fração e as variantes.

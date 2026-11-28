@@ -28,7 +28,7 @@ sincronizar 200
 # ---------------------------------------------------------------- o mapa dos povoados: 16 x 16 km em volta do spawn, 16 blocos por pixel
 comando dd povoados 8192 16 j2_povoados
 sincronizar 2000
-# ---------------------------------------------------------------- a vila A: de cima, de sudoeste (a vila inteira)
+# ---------------------------------------------------------------- a vila A de cima, do sul (206 ao sul do centro, a 60 do chão)
 comando dd ir 359 520 60 180 20
 sincronizar 3000
 esperar 1500
@@ -56,7 +56,7 @@ comando dd ir -2866 -4504 60 180 20
 sincronizar 3000
 esperar 1000
 foto j2_metropole_franja
-# a borda de antes, da rua: o alvo na avenida norte-sul no raio 425, a câmera de frente para o centro
+# a borda de antes, da rua: a câmera NA avenida norte-sul no raio 425, de frente para o centro
 comando dd ir -2866 -4699 4 180 10
 sincronizar 2000
 esperar 300
