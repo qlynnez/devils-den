@@ -55,6 +55,15 @@ public final class Relatorio {
 	 * caminhadas com três (a folga da amostra: o esperado de Poisson com a média medida mais 3 desvios), a mesma rara com a mesma forma nunca.
 	 */
 	public static List<Checagem> duros(Resumo r, boolean veiculos) {
+		return duros(r, veiculos, true);
+	}
+
+	/**
+	 * Os duros no mapa do jogo ('mapaDoJogo': os povoados 30% maiores na área, a J2) ou no de antes. A diferença (a decisão do integrador de
+	 * 28/11/2026, a opção C): no mapa do jogo, a fachada igual fora de casa e sobrado vai a ≤ 1 por caminhada (o par que sobra são dois
+	 * esqueletos de duas vilas a ~4,5 km, nunca à vista ao mesmo tempo: a regra "não se repete à vista", o FachadasDaJ2, vale); 2 fura.
+	 */
+	public static List<Checagem> duros(Resumo r, boolean veiculos, boolean mapaDoJogo) {
 		List<Checagem> l = new ArrayList<>();
 		l.add(ate("duro", "estruturas com o desenho cru idêntico (pior caminhada)", r.maiorRepeticao("TODOS", 0), 0, "0"));
 		int obras = 0;
@@ -82,7 +91,8 @@ public final class Relatorio {
 			}
 		}
 		l.add(ate("duro", "a mesma fachada de casa ou sobrado: a maior multiplicidade", multiplicidade, 2, "2 (um par)"));
-		l.add(ate("duro", "fachadas iguais fora de casa e sobrado (pior caminhada)", foraDaCasa, 0, "0"));
+		l.add(ate("duro", "fachadas iguais fora de casa e sobrado (pior caminhada)", foraDaCasa, mapaDoJogo ? 1 : 0, mapaDoJogo
+				? "0 no mapa de antes; 1 no do jogo (a J2, 28/11/2026: dois esqueletos de vilas a ~4,5 km, nunca à vista juntos)" : "0"));
 		l.add(ate("duro", "bases a até 512 (pior caminhada)", r.maximo("longe:base"), 1, "1"));
 		l.add(ate("duro", "aeroportos a até 512 (pior caminhada)", r.maximo("longe:aeroporto_"), 1, "1"));
 		l.add(ate("duro", "presídios a até 512 (pior caminhada)", r.maximo("longe:presidio"), 1, "1"));
@@ -602,10 +612,20 @@ public final class Relatorio {
 
 	/** As correções (a frequência de hoje, ±20%). */
 	public static List<Checagem> correcoes(Resumo r, boolean veiculos) {
+		return correcoes(r, veiculos, true);
+	}
+
+	/**
+	 * As correções no mapa do jogo ou no de antes. A diferença (a decisão do integrador de 28/11/2026, a opção B; a regra do dono "o número
+	 * medido no jogo vale", 01/11/2026): no mapa do jogo, os bloqueios militares com acampamento vão de 0,77 a 1 (0,778 medido: o acampamento
+	 * é recusado no chão torto, mais longe da cidade; 80% das entradas e 71% das bases, contra 88% e 83% no mapa de antes).
+	 */
+	public static List<Checagem> correcoes(Resumo r, boolean veiculos, boolean mapaDoJogo) {
 		List<Checagem> l = new ArrayList<>();
 		l.add(entre("correcao", "bloqueios militares a até 512 por 10 km", r.media("longe:bloqueio_militar"), 0.28 * 0.8, 0.28 * 1.2, "0,28"));
 		double comAcampamento = r.media("bloqueio:militar") == 0 ? 1 : r.media("bloqueio:militar_com_acampamento") / r.media("bloqueio:militar");
-		l.add(entre("correcao", "bloqueios militares com acampamento", comAcampamento, 0.8, 1, "0,88"));
+		l.add(entre("correcao", "bloqueios militares com acampamento", comAcampamento, mapaDoJogo ? 0.77 : 0.8, 1, mapaDoJogo
+				? "0,778 no mapa do jogo (a J2, 28/11/2026: o chão torto mais longe da cidade); 0,88 no de antes" : "0,88"));
 		if (veiculos) {
 			l.add(entre("correcao", "peças soltas candidatas por 10 km", r.media("pecas_candidatas"), 97 * 0.8, 97 * 1.2, "97"));
 		}

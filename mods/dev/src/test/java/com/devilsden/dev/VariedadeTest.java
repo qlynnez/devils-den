@@ -157,14 +157,14 @@ class VariedadeTest {
 				custo.append(String.format(Locale.ROOT, " %.1f s no censo da parte 3;", (System.nanoTime() - t3) / 1e9));
 			}
 		}
-		List<Checagem> checagens = new ArrayList<>(Relatorio.duros(resumo, true));
+		List<Checagem> checagens = new ArrayList<>(Relatorio.duros(resumo, true, NO_JOGO));
 		if (CHEIA) {
 			Map<String, double[]> censo = Medicao.censo(circulos);
 			System.out.print(Relatorio.texto(censo, nCirculos, RAIO_DO_CIRCULO));
 			checagens.addAll(Relatorio.faixasDoCenso(censo));
 			checagens.addAll(Relatorio.faixasDaEstrada(resumo, true));
 			checagens.addAll(Relatorio.catracas(resumo, true, true));
-			checagens.addAll(Relatorio.correcoes(resumo, true));
+			checagens.addAll(Relatorio.correcoes(resumo, true, NO_JOGO));
 			// a autoauditoria (a 2A, 17/10/2026): o orçamento de saturação e a complementaridade, pelas fontes
 			checagens.addAll(Relatorio.saturacao(resumo));
 			checagens.addAll(Relatorio.complementaridade(resumo));

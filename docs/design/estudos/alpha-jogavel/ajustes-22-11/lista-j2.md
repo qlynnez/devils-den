@@ -120,7 +120,19 @@ A cheia (60 caminhadas, os mundos 11 e 22, 27/11/2026): no MAPA DE ANTES, as 124
   65% para 55% (`Saude4S`); a `RegraDaJ2` da decoração guarda as digitais de antes (o `Frente4DTest` e o `NadaDentroDeNadaTest`, que
   mudavam na HOSPITAL, rodam nela e passam).
 - **A cheia final no mapa do jogo** (28/11/2026): fura só a fachada (1) e a correção dos bloqueios com acampamento (0,778; a faixa 0,8 a 1:
-  o acampamento cai no chão torto mais longe da cidade; a regra dos bloqueios não a alcança). As duas vão ao integrador.
+  o acampamento cai no chão torto mais longe da cidade; a regra dos bloqueios não a alcança). As duas foram ao integrador.
+- **A fachada, a opção (C) do integrador (28/11/2026):** no mapa do jogo, o duro da fachada igual fora de casa e sobrado vai a ≤ 1 por
+  caminhada; no mapa de antes, segue ≤ 0 (o `Relatorio.duros(r, veiculos, mapaDoJogo)`). O porquê: o par que sobra são dois esqueletos
+  de duas vilas a ~4,5 km uma da outra (o mundo 22, a caminhada 23), que nunca estão à vista ao mesmo tempo; a regra "não se repete à
+  vista" (o `FachadasDaJ2`, a até 320) vale. O limite segue duro: uma caminhada com 2 fura. ⚑ A pergunta vai ao dono, sem travar nada; o
+  padrão é aceitar. Se ele quiser zero também entre vilas vizinhas, a saída é a (A): a regra para as cidades a até 2 saltos de rodovia.
+  A estimativa dela: ~6 a 10 M eq (~1 ponto da semanal: a regra com a vizinhança, os testes e duas cheias) e, no jogo, ~300 ms a mais na
+  1ª visita de uma vila vizinha de metrópole (a planta crua da metrópole; entre duas vilas, ~10 a 30 ms), guardados depois.
+- **Os bloqueios com acampamento, a opção (B) do integrador (28/11/2026; a regra do dono "o número medido no jogo vale", 01/11/2026):** no
+  mapa do jogo, a faixa da correção vai de 0,8 a 1 para 0,77 a 1 (o medido, 0,778: 14 de 18 bloqueios perto do caminho); no mapa de
+  antes, fica (0,8 a 1; 0,88 medido). O porquê: o acampamento é recusado no chão torto, e o chão é mais torto mais longe da cidade, onde
+  os bloqueios ficam com o disco maior: no mundo inteiro, ele sai em 80% das entradas e 71% das bases no mapa do jogo, contra 88% e 83%
+  no de antes. É anotação, não pergunta ao dono.
 
 O porquê (a conta, não a medida): a caminhada de 10 km passa mais tempo dentro de cidade (o risco 2 do escopo G2), então o que se conta
 POR CAMINHADA sobe (o caminhão, a bicicleta, o bota-fora, o posto) e o que se conta como REPETIÇÃO ÷ VISTA sobe com mais prédios vistos

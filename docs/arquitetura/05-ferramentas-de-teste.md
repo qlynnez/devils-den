@@ -2162,7 +2162,11 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
   vê mais prédios (a repetição ÷ vista sobe). Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
   geração (os bloqueios militares: a `BasesDoMundo`; a fachada: o `FachadasDaJ2`), e o corrimão do corredor do hospital desceu de 65% para
-  55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
+  55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). As duas que sobravam (a
+  decisão do integrador de 28/11/2026): no mapa do jogo, a fachada igual fora de casa e sobrado vai a ≤ 1 por caminhada (dois esqueletos
+  de vilas a ~4,5 km, nunca à vista ao mesmo tempo; a pergunta vai ao dono, o padrão é aceitar) e a correção dos bloqueios com
+  acampamento vai de 0,77 a 1 (0,778 medido: o chão torto mais longe da cidade; 80% das entradas e 71% das bases, contra 88% e 83%); no
+  mapa de antes, ficam ≤ 0 e de 0,8 a 1 (o `Relatorio.duros` e o `Relatorio.correcoes` com o `mapaDoJogo`). O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
   `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). ⚠ Duas vagas leves no mesmo worktree ao mesmo tempo apagam os resultados uma da
   outra (27/11/2026: o `java.io.EOFException` numa e o `NoSuchFileException` do `in-progress-results-generic.bin` na outra, e nenhum XML).
   ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros
