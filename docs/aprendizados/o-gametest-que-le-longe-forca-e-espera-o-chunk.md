@@ -20,4 +20,4 @@ responde: "passa no ramo sozinho e falha no trem" · "a nota mudou entre dois pa
 - **O trem da junção 34 (28/11/2026), a J4:** o `GameTestsV5.aEncenacaoNaLuzEPertoDoFogoServe` forçava os chunks só do jogador ao lugar.
   Passou no ramo `ajuste-j4` sozinho (196 casos) e caiu na junção (214): "a nota perto do fogo 4 (no escuro 0)". No t10 o fim da linha do
   céu caía num chunk que ainda não ticava (a nota sem o céu, 0); no t25, já ticava (o céu 3 + o fogo 1). Consertado forçando os chunks até
-  64 blocos do jogador e esperando todos ticarem ([[../design/estudos/alpha-jogavel/ajustes-22-11/lista-j4]], o andamento).
+  64 blocos do jogador e esperando todos ticarem (`docs/design/estudos/alpha-jogavel/ajustes-22-11/lista-j4.md`, o andamento).

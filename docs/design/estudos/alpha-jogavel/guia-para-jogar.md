@@ -7,20 +7,28 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.1 (instalada em 27/11/2026)
+## ⚑ A versão mais recente: a 0.2.2 (pronta em 28/11/2026)
 
-- **O perfil:** **Devils Den teste 20261126** no app da CurseForge (My Modpacks). A pasta dele é
-  `C:\Users\pedro\curseforge\minecraft\Instances\Devils Den teste 20261126\`.
-- **A importação:** feita pelo agente em 27/11/2026, às 23:04, com o `DevilsDen-teste-0.2.1.zip`. O perfil saiu com os 6 mods, o jar
-  `devilsden-0.2.1+1.20.1.jar` (MD5 `972832054e86299272de6d770731e075`) e 6.144 MB de memória.
-- **O que mudou desde a 0.2.0:** os 5 defeitos dos seus prints foram consertados:
-  - o solo que flutuava;
-  - a ruína no topo do morro;
-  - os guard rails que não se emendavam;
-  - o extintor dentro da cadeira;
-  - o porta-malas que levitava.
-- **Para ver os consertos, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava.
-- **O perfil de 22/11** (Devils Den teste 20261122, com a 0.2.0 e o seu "New World") ficou como estava.
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.2.zip`, com o jar `devilsden-0.2.2+1.20.1.jar`
+  (MD5 `7cbd42f14ed7230448bc1d51daf33f8b`), provado no servidor em 28/11/2026 (os 214 GameTests passaram).
+- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Para importar sozinho: no app da
+  CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create Custom Profile**), escolha o zip acima (se o app avisar do
+  arquivo de fora da CurseForge, escolha **All Files**: é o nosso jar) e, no perfil novo, **Profile Options → Memory: 6.144 MB**.
+- **O que mudou desde a 0.2.1:**
+  - **Onde se nasce (a J1):** a dificuldade escolhida na tela de criar o mundo decide. No **Easy**, no **Normal** e no **Peaceful**, numa
+    calçada do miolo da cidade grande mais perto; no **Hard**, na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do
+    nada, a 2 a 10 km da origem. A tela só mostra o tipo de mundo Devils Den. Os detalhes estão no item 6, abaixo.
+  - **O susto que mata no escuro (a J3):** se o senhor estiver no escuro (quase sem luz em volta e nada aceso nas mãos) com uma criatura
+    perto, ela não ataca: dá o susto, e o senhor morre de medo ("morreu de medo no escuro"). Vale desde a 1ª noite, em todas as
+    dificuldades. Para desligar num mundo: `/gamerule sustoNoEscuro false`.
+  - **As tochas apagam (a J4):** a tocha posta queima de 3 a 6 min, e a chuva apaga a que está a céu aberto. A lanterna e a abóbora acesa
+    duram de 10 a 15 min. A criatura também aparece na luz e perto do fogo nas cenas (a Q50 b). Os detalhes estão no item 6, abaixo.
+  - **Os relógios e os pendurados (a F1 da rota nova):** os relógios aparecem inteiros, rachados, tortos ou estilhaçados. O tênis
+    pendurado pelos cadarços, a pipa, a armação e a sacola ficam presos no poste ou no fio, sem nada solto no ar.
+  - **Por baixo (a B4 da rota nova):** a base das águas secas (o mar, as lagoas e os rios). Ainda não aparece no jogo.
+- **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, e as tochas postas antes não apagam.
+- **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261126** (a 0.2.1, importada pelo agente em 27/11/2026, às 23:04, com
+  os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a 0.2.0 e o seu "New World").
 - Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil.
 
 ## Onde estão os mods
@@ -49,13 +57,12 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 ## O mundo novo
 
 5. **Singleplayer → Create New World**: **Survival**, **Normal**. A semente é opcional. A `20261122` foi a da 2ª noite preparada, no
-   ermo perto da origem (o roteiro `alpha-aa1b-dono2`, com o nascer de antes): pela tela, na versão com a J1, ela começa na cidade grande
+   ermo perto da origem (o roteiro `alpha-aa1b-dono2`, com o nascer de antes): pela tela, desde a 0.2.2, ela começa na cidade grande
    dessa semente e não repete aquela noite. Clique em **Create**.
 6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta,
    pela dificuldade: a cidade grande no **Easy**, no **Normal** e no **Peaceful**, a vila no **Hard** e o ermo seco no **Hardcore**;
    nenhum mob do Minecraft em lugar nenhum.
-   - **Onde se nasce, na próxima versão de teste depois da 0.2.1** (a que trouxer a J1; o integrador põe o número no corte da versão; o
-     pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
+   - **Onde se nasce, desde a 0.2.2** (o pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
      No **Easy**, no **Normal** e no **Peaceful**, numa calçada do miolo da cidade grande mais perto, olhando ao longo da rua; no **Hard**,
      na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do nada, a 2 a 10 km da origem, longe de tudo. O lugar é
      escolhido uma vez, na criação: mudar a dificuldade depois não o move. A tela só mostra o tipo de mundo Devils Den (a Q49 b). Os
@@ -63,20 +70,20 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
    - **No servidor dedicado**, ponha `spawn-protection=0` no `server.properties`: com o padrão (16), quem não é operador não abre os
      móveis com loot num quadrado de 33 × 33 em volta do ponto de nascer, agora no meio da cidade. A dificuldade e o `hardcore` do
      `server.properties` valem na criação do mundo.
-   - ⚑ **Na próxima versão de teste depois da 0.2.1 (a que trouxer a J4, feita em 28/11/2026; o integrador põe o número no corte da
-     versão), as tochas apagam.** A 0.2.1 instalada não tem isso. Nessa versão, a tocha que o senhor põe queima de 3 a 6 min; nos últimos
+   - ⚑ **Desde a 0.2.2, as tochas apagam.** A 0.2.1 e as de antes não têm isso. A tocha que o senhor põe queima de 3 a 6 min; nos últimos
      20 a 40 s a chama baixa (menos luz, fumaça e estalo) e depois fica o toco queimado, que dá um graveto. Na chuva (na Floresta Morta e
      no Leito Seco), a tocha a céu aberto apaga em poucos segundos; debaixo de um teto, só o tempo. A tocha acesa arrancada vira graveto
      (nos primeiros 3 s depois de posta, ela volta inteira). A lanterna e a abóbora acesa duram de 10 a 15 min e não apagam na chuva. A
      tocha na mão não muda. **As tochas postas num mundo jogado na 0.2.1 ou antes ficam acesas para sempre e voltam inteiras**: só a tocha
-     posta depois de abrir o mundo na versão nova ganha o relógio (para ver as tochas apagarem, um mundo novo).
-     Na mesma versão, a criatura passa a aparecer também na luz e perto do fogo nas cenas (o vulto e a revelação: a Q50 (b)); a caçada
+     posta depois de abrir o mundo na 0.2.2 ganha o relógio (para ver as tochas apagarem, um mundo novo).
+     Desde a 0.2.2, a criatura passa a aparecer também na luz e perto do fogo nas cenas (o vulto e a revelação: a Q50 (b)); a caçada
      segue nascendo no escuro.
 
 ## As 3 noites (~1 h)
 
 7. A 1ª noite cai ~10 min depois de nascer. Use fones: o som conta muito.
-8. Jogue como jogador: esconda-se, corra, lute, construa, acenda fogo. A cama não deixa dormir ("You can't sleep. The night has to
+8. Jogue como jogador: esconda-se, corra, lute, construa, acenda fogo. Desde a 0.2.2, ficar no escuro com uma criatura perto mata de
+   susto (a J3, acima). A cama não deixa dormir ("You can't sleep. The night has to
    pass."). Não use comandos de tempo: a noite conta.
 9. Ao fim de cada noite, diga ao agente, por voz:
    - **o medo**, de 1 a 5 (1 nenhum, 5 muito);

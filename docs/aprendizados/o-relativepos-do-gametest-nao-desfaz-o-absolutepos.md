@@ -20,4 +20,4 @@ responde: "a criatura do GameTest nasceu longe do lugar" · "passa no cliente e 
   com `GameTestsV0.criatura(a, a.relativePos(pes), semente)`. No servidor de teste, ela nasceu a 32 blocos ATRÁS do jogador (o espelho dos
   pés pela origem), a 62 da fogueira: nunca no raio, nunca à vista, e o teste falhou pelo controle ("ela nunca esteve no raio da
   fogueira"). A depuração imprimiu os pés (343, -59, 1) e a criatura em (281,5, -59, -0,5), com a origem em (312, _, 0). Consertado pela
-  diferença da origem ([[../design/estudos/alpha-jogavel/ajustes-22-11/lista-j4]], o andamento).
+  diferença da origem (`docs/design/estudos/alpha-jogavel/ajustes-22-11/lista-j4.md`, o andamento).
