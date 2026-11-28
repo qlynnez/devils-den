@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/prateleira_porta_pallet_gasto",
+  "textures": {
+    "papelao": "devilsden_decoracao:block/papelao_gasto__umido1"
+  }
+}

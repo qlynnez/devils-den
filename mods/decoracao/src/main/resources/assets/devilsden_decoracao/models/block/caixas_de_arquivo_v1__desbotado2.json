@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/caixas_de_arquivo_v1",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_polionda_amarela__desbotado2",
+    "d4d_polionda_amarela": "devilsden_decoracao:block/d4d_polionda_amarela__desbotado2",
+    "d4d_arquivo_amarelo_frente": "devilsden_decoracao:block/d4d_arquivo_amarelo_frente__desbotado2"
+  }
+}

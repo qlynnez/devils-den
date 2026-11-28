@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/prateleira_de_parede_tombado",
+  "textures": {
+    "produtos": "devilsden_decoracao:block/produtos_gasto__desmanchando1"
+  }
+}

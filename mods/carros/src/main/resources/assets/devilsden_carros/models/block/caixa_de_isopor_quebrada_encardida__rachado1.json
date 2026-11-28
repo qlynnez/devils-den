@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
+  "textures": {
+    "caixa_de_isopor": "devilsden_carros:block/caixa_de_isopor_encardida__rachado1"
+  }
+}

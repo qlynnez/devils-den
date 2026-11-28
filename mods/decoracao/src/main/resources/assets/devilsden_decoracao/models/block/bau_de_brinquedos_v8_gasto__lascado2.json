@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/bau_de_brinquedos_v8_gasto",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bau_azul_gasto__lascado2",
+    "d33_bau_azul": "devilsden_decoracao:block/d33_bau_azul_gasto__lascado2",
+    "d33_bau_dentro": "devilsden_decoracao:block/d33_bau_dentro_gasto__lascado2"
+  }
+}

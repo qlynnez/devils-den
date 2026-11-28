@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/bau_de_brinquedos_v11",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bau_verde__lascado2",
+    "d33_bau_verde": "devilsden_decoracao:block/d33_bau_verde__lascado2",
+    "d33_bau_dentro": "devilsden_decoracao:block/d33_bau_dentro__lascado2"
+  }
+}

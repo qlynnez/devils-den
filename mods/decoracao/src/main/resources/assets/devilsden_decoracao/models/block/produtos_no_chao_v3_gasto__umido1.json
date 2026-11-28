@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+  "textures": {
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto__umido1",
+    "d3d_pacote": "devilsden_decoracao:block/d3d_pacote_gasto__umido1"
+  }
+}

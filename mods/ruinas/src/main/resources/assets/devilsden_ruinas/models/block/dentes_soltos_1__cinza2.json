@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/dentes_soltos_1",
+  "textures": {
+    "m": "devilsden_ruinas:block/r4_caixa_de_madeira__cinza2"
+  }
+}

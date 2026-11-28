@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/bau_de_pe_de_cama_quebrado",
+  "textures": {
+    "d3s_oliva": "devilsden_decoracao:block/d3s_oliva_gasto__lascado1"
+  }
+}

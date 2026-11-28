@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/esteira_de_roletes_v1",
+  "textures": {
+    "papelao": "devilsden_decoracao:block/papelao__umido1"
+  }
+}

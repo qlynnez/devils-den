@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/produtos_no_chao_v2",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_caixinha__desbotado1",
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha__desbotado1"
+  }
+}

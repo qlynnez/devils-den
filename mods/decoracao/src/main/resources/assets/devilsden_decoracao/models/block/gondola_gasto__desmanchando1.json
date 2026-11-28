@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/gondola_gasto",
+  "textures": {
+    "pacotes": "devilsden_decoracao:block/pacotes_gasto__desmanchando1"
+  }
+}

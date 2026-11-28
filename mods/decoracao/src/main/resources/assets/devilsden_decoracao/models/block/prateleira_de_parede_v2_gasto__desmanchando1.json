@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/prateleira_de_parede_v2_gasto",
+  "textures": {
+    "d3d_ultimos": "devilsden_decoracao:block/d3d_ultimos_gasto__desmanchando1"
+  }
+}

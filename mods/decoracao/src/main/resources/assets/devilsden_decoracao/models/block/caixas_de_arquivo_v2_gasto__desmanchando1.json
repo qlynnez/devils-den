@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/caixas_de_arquivo_v2_gasto",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d4d_papelao_mofado_gasto__desmanchando1",
+    "d4d_papelao_mofado": "devilsden_decoracao:block/d4d_papelao_mofado_gasto__desmanchando1",
+    "d4d_arquivo_pardo_frente": "devilsden_decoracao:block/d4d_arquivo_pardo_frente_gasto__desmanchando1"
+  }
+}

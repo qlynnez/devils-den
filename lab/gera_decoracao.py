@@ -33,6 +33,7 @@ except Exception:                                                      # noqa: B
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gera_texturas_decoracao as texturas                              # noqa: E402
+import mistura_das_caixas                                                  # noqa: E402 (a F3 da rota nova: a mistura das caixas)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECURSOS = os.path.join(RAIZ, "mods", "decoracao", "src", "main", "resources")
@@ -1576,6 +1577,34 @@ VIDRO_DO_PONTO = {0: "vidro", 1: "vidro", 2: "vidro", 3: "vidro", 10: "caido", 1
 NOME_DO_VIDRO = {"quebrado": "estilhacado"}
 # --sem-mistura (a PROPOSTA do plano): as listas de antes (só as quatro horas do relógio de parede, sem peso), para isolar um defeito
 SEM_MISTURA = "--sem-mistura" in sys.argv
+# A F3 DA ROTA NOVA (28/11/2026; o dono: "o mesmo princípio às caixas de papelão e a qualquer tipo de caixa"; a P3: só os desgastes do mesmo
+# volume): as caixas na MISTURA PELO CLIENTE e as texturas de cada uma que trocam pelas de desgaste (a troca é POR MODELO: o
+# plastico_vermelho só nos engradados). "solto" é a caixa ela mesma (o papelão com o rasgado; dois desenhos de cada desgaste), "dentro" a
+# caixa desenhada dentro de outro móvel (só a textura, um desenho). O motor, a tabela das famílias e os pesos: o lab/mistura_das_caixas.py.
+# Ficam de fora as caixas de metal (a P3: o quadro elétrico, a caixa de comando, o armário de armas com o cunhete de metal).
+CAIXAS_NA_MISTURA = {
+    # o papelão solto (a caixa de papelão: os desenhos 0 a 3 e 5; o 4, embrulhado no filme, não mostra o papelão)
+    "caixa_de_papelao": (("papelao",), "solto"),
+    "caixa_na_laje": (("papelao",), "solto"),
+    # a pilha de arquivo: a parda no papelão; a azul, a amarela e a mista no plástico (a polionda: o lado e a frente)
+    "caixas_de_arquivo": (("d4d_papelao_mofado", "d4d_arquivo_pardo_frente", "d4d_polionda_azul", "d4d_polionda_amarela",
+                           "d4d_arquivo_azul_frente", "d4d_arquivo_amarelo_frente"), "solto"),
+    # o papelão dentro de outro móvel: a caixa esquecida da porta-pallet, as da esteira, a pizza, os pacotes e as caixinhas dos produtos
+    "prateleira_porta_pallet": (("papelao",), "dentro"),
+    "esteira_de_roletes": (("papelao",), "dentro"),
+    "embalagem_de_comida": (("d3i_pizza", "d3i_pizza_dentro"), "dentro"),
+    "gondola": (("pacotes", "d3d_caixinha"), "dentro"),
+    "prateleira_de_parede": (("produtos", "d3d_ultimos"), "dentro"),
+    "prateleiras_caidas": (("d3d_caixinha",), "dentro"),
+    "produtos_no_chao": (("d3d_caixinha", "d3d_pacote"), "dentro"),
+    "carrinho_de_compras": (("pacotes", "d3d_caixinha"), "dentro"),
+    # a madeira: o caixote da banca, o baú de pé de cama (o oliva e a madeira crua da variante 1), o baú de brinquedos (as 4 cores e o dentro)
+    "banca_de_caixotes": (("caixote",), "solto"),
+    "bau_de_pe_de_cama": (("d3s_oliva", "d34_madeira_crua"), "solto"),
+    "bau_de_brinquedos": (("d33_bau_azul", "d33_bau_rosa", "d33_bau_amarelo", "d33_bau_verde", "d33_bau_dentro"), "solto"),
+    # o plástico: os engradados
+    "engradados": (("plastico_vermelho", "plastico_amarelo"), "solto"),
+}
 ASSETS_DAS_RUINAS = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas")
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)
@@ -1859,6 +1888,9 @@ def gerar():
             condicoes.append({"condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"parte": "cabeceira"}})
         escrever(pasta_loot, nome, {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": NS + nome}],
                                                                           "conditions": condicoes}]})
+    # a F3 da rota nova (28/11/2026): as caixas na mistura pelo cliente, sobre os blockstates e os modelos acabados de escrever (o
+    # --sem-mistura deixa as de antes)
+    mistura_das_caixas.misturar(MOD, ASSETS, CAIXAS_NA_MISTURA)
 
 
 # As MENSAGENS ao jogador (a revisão independente da Alpha, 21/11/2026: nenhuma fica fixa em português no código; o Java usa a chave, e o

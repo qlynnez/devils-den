@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_ruinas:block/caixa_militar_arrombada",
+  "textures": {
+    "caixa": "devilsden_ruinas:block/caixa_militar__cinza1",
+    "dentro": "devilsden_ruinas:block/caixa_dentro__cinza1",
+    "particle": "devilsden_ruinas:block/caixa_militar__cinza1"
+  }
+}

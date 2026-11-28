@@ -364,4 +364,7 @@ if __name__ == "__main__":
     relogio()
     pallet()
     nomes_e_tag()
+    # a F3 da rota nova (28/11/2026): a carga de papelão do pallet na mistura pelo cliente (os desgastes do mesmo volume; o lab/mistura_das_caixas.py); só a textura
+    import mistura_das_caixas
+    mistura_das_caixas.misturar("devilsden_ruinas", ASSETS, {"pallet": (("papelao",), "dentro")})
     raise SystemExit(1 if conferir() else 0)

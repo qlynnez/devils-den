@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/pallet_caixas_na_laje",
+  "textures": {
+    "papelao": "devilsden_ruinas:block/papelao__desmanchando1"
+  }
+}

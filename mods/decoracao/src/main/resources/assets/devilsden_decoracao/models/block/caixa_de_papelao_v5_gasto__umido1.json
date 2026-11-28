@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/caixa_de_papelao_v5_gasto",
+  "textures": {
+    "particle": "devilsden_decoracao:block/papelao_gasto__umido1",
+    "papelao": "devilsden_decoracao:block/papelao_gasto__umido1"
+  }
+}
