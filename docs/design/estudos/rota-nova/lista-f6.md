@@ -42,10 +42,10 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
 | 11 | **A margem do `Articulados.perto`** cresce para caber o canivete, a desengatada, a tombada, a caixa do meio e os chunks dos carros que as variações tiram (a conta: o meio da caixa mais longe do meio do ônibus, mais o carro encostado, mais o alcance). Ela só decide quais ônibus o chunk confere: os pares saem os mesmos | `Articulados.java:141-150` | o `AlcanceDoEnumTest` (a conta com as constantes e os escorregões: precisa de 27,0, a margem é 29) e o `ArticuladosTest` (sem passar pelo `perto`: o carro tirado fora de toda lista a até 48 blocos do ônibus e cada caixa na lista de todo chunk com uma célula dela). Cobre o de 2 partes; o de 3 partes com carro tirado (a 8.18b) pede a conta dele |
 | 12 | **O teste do alcance** (a regra 13 do plano, da R0): trava o `ALCANCE_DA_RUA` em 7 e o `ALCANCE` em 11, confere que a `Mistura` lê o peso de todo tipo sem estourar e que os tipos do articulado ficam fora das categorias da rua | `mods/carros/src/test/java/com/devilsden/carros/AlcanceDoEnumTest.java` (novo) | na vaga leve |
 | 13 | **O fim do enum** no `MilitaresTest` (a ordem dos tipos depois do CACA) e nas listas do dev que contam os tipos novos | `mods/carros/src/test/java/com/devilsden/carros/MilitaresTest.java:127-139`; `mods/dev/src/main/java/com/devilsden/dev/LootVeiculosPacote2.java:100-104` | o `MilitaresTest` e o `TrensTest` |
-| 14 | **A prova do limite** (o molde `Frente4C2Test.java:319-479`): nos chunks de uma metrópole e das vilas do mundo 11 e em volta de 40 variações, na regra de antes da F6 os veículos, as poses e os miúdos saem iguais aos de hoje; com a F6, só mudam as caixas e as poses do articulado e saem os carros soltos que as variações tiram | `mods/carros/src/test/java/com/devilsden/carros/ArticuladosTest.java` | na vaga leve |
+| 14 | **A prova do limite** (o molde `Frente4C2Test.java:319-479`): nos chunks de uma metrópole e das vilas do mundo 11 e em volta de 40 variações, a F6 ligada contra a regra de antes DELA (a prova contra o main é a digital do Par, a linha 2): fora do articulado, os veículos, as poses e os miúdos iguais; só mudam as caixas e as poses do articulado e saem os carros soltos que as variações tiram | `mods/carros/src/test/java/com/devilsden/carros/ArticuladosTest.java` | na vaga leve |
 | 15 | **A busca das variações** (a foto no mundo): `/dd veiculos4c ir articulado_canivete` (e `_rasgado`, `_desengatado`, `_tombado`), pela mesma conta do mundo | `Articulados.java:459-484` (o `achados` com a cena); `Busca4C2.java:53` e `:144` (os nomes) | o `Busca4C2Test` segue verde; as fotos |
 | 16 | **A vitrine dos articulados**: `/dd articulados vitrine` monta, num chão de pedra no ar, o articulado de 2 partes e o de 3 partes montados, em cada pose (o reto, o dobrado, o canivete, a sanfona rasgada, a desengatada, a tombada); `/dd articulados vitrine ver K VISTA DIST ALT`. A vitrine da 4C (`VitrineDa4C.java:250-253`) não anda | `mods/dev/src/main/java/com/devilsden/dev/VitrineDosArticulados.java` (nova); `DevilsDenDev.java:102` (o registro) | as fotos |
-| 17 | **As digitais.** Na regra de antes da F6, as 84 da 0.2.1 saem exatas. Com a F6, a decoração da rua desvia das caixas novas e ocupa o lugar dos carros tirados, pela lista do Estacionar (`decoracao/Mobiliar.java:964-985`): muda em volta das variações, e nenhuma das 84 digitais lê os veículos (a do `LixoNasRuasTest` é a conta pura dos trechos; o `VariacoesTest` roda sem a parte 3). A prova do articulado é a digital dele (linha 2) | nenhum arquivo, ou a constante com a prova | o trem |
+| 17 | **As digitais.** Na regra de antes da F6, as 84 da 0.2.1 saem exatas. Com a F6, a decoração da rua desvia das caixas novas e ocupa o lugar dos carros tirados, pela lista do Estacionar (`decoracao/Mobiliar.java:964-985`): muda em volta das variações, e nenhuma das 84 digitais lê as caixas nem os carros tirados da F6 (as do Carros rodam sem a parte 3 ou antes do `noChunk`; as da decoração são a conta pura dos trechos). A prova do articulado é a digital dele (linha 2) | nenhum arquivo, ou a constante com a prova | o trem |
 | 18 | **As fotos**, no mundo novo `teste_rn_f6` (a semente 20261003), o MESMO roteiro nas duas rodadas: no mundo, cada variação que a busca acha (a busca das variações sorteia a variação de cada ônibus mesmo sem a F6, e a câmera vai à caixa da frente de hoje: o mesmo lugar nas duas), a 3 blocos e de longe, com as nuvens desligadas; na vitrine, o de 2 e o de 3 partes em cada pose. O ANTES roda com o valor de partida da `RegraDaF6` trocado para a regra de antes (o mundo sai como o do main; a troca se desfaz depois, e o `ValorDePartidaDasRegrasTest` reprova se faltar); a vitrine nova só tem o DEPOIS, e o ANTES dela é a da 4C (as duas caixas soltas) | `mods/dev/roteiros/rota-f6.txt` (novo) | as pranchas ANTES e DEPOIS em `docs/design/estudos/rota-nova/f6-*.jpg`; nenhum "Invalid rotation" nem "Failed to load model" |
 | 19 | **Os docs**: o 09 (o articulado com as variações, a corrente e a caixa do meio, os números medidos) | `docs/arquitetura/09-os-carros.md:1510-1515`, `:1551-1554`, `:1851` | o `python lab/t_docs.py` (só as 2 falhas conhecidas do sparse) |
 
@@ -63,7 +63,8 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
 
 ## A situação no fim da frente (28/11/2026)
 
-- **Feitas: as 19 linhas.** As provas na vaga leve: o `ArticuladosTest` (6 testes: o de antes da F6 igual ao main; as variações só entre os
+- **Feitas: as 19 linhas.** As provas na vaga leve (no 1320a5c9; as da revisão e da reverificação, abaixo, dizem onde rodaram): o
+  `ArticuladosTest` (6 testes então, 9 desde a revisão: o de antes da F6 igual ao main; as variações só entre os
   que já cabem, cada uma com a prova dela e mais de 0; a prova do limite em 10.912 chunks; a busca; a junta das 3 caixas; a vitrine), o
   `AlcanceDoEnumTest`, o `CompartimentosDoVeiculoTest`, o `MilitaresTest`, o `TrensTest`, o `CarrosTest`, o `Busca4C2Test`, o
   `Frente4C2Test`, o `PatinetesEncostadosTest`, o `HelipontoEGaragem4C2Test`, o `OficinaECarrinho4C2Test` (os quatro da 4C2, agora com a F6 na
@@ -73,13 +74,16 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
   mesmos pontos, no mundo novo nas duas; nenhum "Invalid rotation" nem "Failed to load model". As pranchas: `f6-mundo-rasgada-desengatada.jpg`,
   `f6-mundo-tombada.jpg`, `f6-vitrine-2-partes.jpg` e `f6-vitrine-3-partes.jpg`, nesta pasta.
 - **O que não deu (com o porquê; vai ao dono):**
-  - **o canivete no mundo das fotos:** nenhum a até 24.000 blocos da origem da semente 20261003 (o articulado é raro ali: o mais perto é a
-    própria tombada, a ~3.300; um só canivete sorteado, numa pista estreita demais). A prova dele é a vitrine (25 e 35 graus) e o
+  - **o canivete no mundo das fotos:** nenhum a até 24.000 blocos do ponto de partida do roteiro, (-2720, -4573) (a busca é um quadrado em
+    volta do jogador, de 24.000 de meio lado; o articulado é raro ali: o mais perto é a própria tombada, a ~3.337 desse ponto e ~8.247 da
+    origem do mundo; um só canivete sorteado, numa pista estreita demais). A prova dele é a vitrine (25 e 35 graus) e o
     `ArticuladosTest` (34 nos mundos de teste, 15 na avenida). A regra das fotos aceita a vitrine quando o lugar não se acha a até 32.000
     blocos; a busca do `/dd` vai até 24.000;
-  - **os 40 a 60 graus do canivete:** a lista diz "as caixas a 20 a 60 graus"; a pista decide, e o medido vai de 20,0 a 32,9 (a rua tem 5
-    blocos de pista e a mão da avenida, 4). Os 40 a 60 pedem as caixas por cima da calçada ou do canteiro (meio bloco acima, com as árvores
-    mortas), o que o plano não deixa ("nada fora da pista"): a decisão é do dono;
+  - **o ângulo do canivete:** a lista diz "as caixas a 20 a 60 graus"; a rua deixa ~33 (a rua tem 5 blocos de pista e a mão da avenida,
+    4), e a junta fecha bem só até ~27 (a parede de fora da sanfona inteira sai do anel a 27,2 graus, as faixas da rasgada a 28,4). Até o
+    dono decidir, o canivete vai de 20 a 27 (`CANIVETE_ATE`; a reverificação de 28/11/2026; o medido, de 20,0 a 26,6). Os 40 a 60 pedem as
+    caixas por cima da calçada ou do canteiro (meio bloco acima, com as árvores mortas), o que o plano não deixa ("nada fora da pista"), e
+    a junta pede as peças da sanfona mais compridas acima de ~27: a decisão é do dono;
   - **as quinas de dentro do canivete:** com o pivô a 4 px da ponta de cada caixa, elas se encostam a 22,6 graus e entram uma na outra
     acima disso (~3,5 px a 32,9 graus, a conta da revisão): é a batida que se vê na vitrine. Na cunha delas os dois tetos ficariam no
     mesmo plano (até ~12 px² a 33 graus, visível só de cima): a de trás desce 1/4 de px no canivete. A proposta é deixar a batida assim; a
@@ -91,8 +95,8 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
     pode pôr outro carro dentro dele"): agora o carro SOLTO da Frota (igual ao que ela sorteou) que ficaria dentro da variação sai com ela
     (`Corrente.tirados`; o `noChunk` o tira); o veículo que outra conta pôs ou trocou ainda a recusa. A margem do `perto` foi a 29 (o chunk
     do carro tirado). O `Frota.java` segue sem mudança.
-  - **O escorregar de lado** (`desvioParaCaber`): o canivete e a tombada escorregam até caber na pista. Com ele, a tombada saiu a ~3.300
-    blocos da origem (a 3ª rodada, 05:05 a 05:27).
+  - **O escorregar de lado** (`desvioParaCaber`): o canivete e a tombada escorregam até caber na pista. Com ele, a tombada saiu a ~3.337
+    blocos do ponto de partida do roteiro (a 3ª rodada, 05:05 a 05:27).
   - **A de trás do canivete pendurada no anel giratório** (`penduradaNoPivo`): o assento separado de cada caixa separava o pivô nos degraus
     da rua.
   - **A parte justa do ângulo** (`FRACAO_JUSTA`, 0,45): na avenida, a pista de uma mão tem 4 blocos e o V de 20 graus pede ~4,2; com a parte
@@ -137,3 +141,33 @@ Os 4 achados médios e os baixos, consertados no mesmo ramo (o texto inteiro fic
   e posto no outro). Os outros cortes do fecho têm o mesmo efeito; quando a chave da rota nova existir (a 8.1a), o `RegraDaF6.ativa()`
   pode pedir a chave ligada. O integrador decide.
 - **Fica com o integrador:** a prova da F6 no mapa do jogo com a J2 (o `Povoados.doJogo`), na junção 35.
+
+## A reverificação (28/11/2026, o wf_57809755-87d, sobre o 5d3cf946)
+
+Resolvidos 11 (as rodas de trás, a prova forçada, a margem provada, o `soltoDaFrota`, a aba, o toco e a digital do main). Nesta rodada:
+
+- **A lataria de trás do canivete** (o balanço de trás no degrau de cima, até 7,7 px): conferida depois das rodas, a conta do
+  apoiarNasRodas (`Frota.latariaNoDegrau`, até os 3 px que não se veem; o motivo `canivete/lataria`). No caso forçado (o ônibus do mundo 11
+  em (14285,00; 41923,30)), 51 recusas; nos mundos de teste, a pior lataria fica a 2,4 px.
+- **A descida de 1/4 de px saiu** (punha o bloco do meio da de trás na laje do asfalto e a chapa do anel no plano do piso da frente).
+  No lugar, acima de 22,6 graus a caixa da FRENTE sobe 1/8 de px, só se as células dela ficam as mesmas (nenhum bloco do mundo muda; o
+  teste confere nos 10 canivetes acima de 22,6 graus); a vitrine faz o mesmo. Os 5 canivetes inclinados e as caixas de antes (o main) com
+  o bloco do meio na laje são de antes da F6: um achado para o integrador.
+- **A junta acima de ~27 graus:** o canivete vai até 27 até o dono decidir (a pergunta acima), e a de trás pendurada com outra arfagem
+  que a da frente leva a rasgada (a inteira só gira no giro e abria no alto da ponta da frente).
+- **A tombada nos degraus** (o padrão da regra do dono, "nada flutuando"): assentada como corpo rígido pelos dois apoios mais altos ao
+  longo dela; onde uma ponta fica sobre um degrau mais baixo (a caixa na quina), ela não sai ali (`tombada/ponta`) e tenta o recuo
+  seguinte. O teste confere a face de baixo inteira. Saem 13 tombadas (eram 15; 2 voltaram à pose de antes), 2 em rampa; a pior face tem o
+  vão de 7,9 px numa cunha de degrau, até 24% dela a 6 px ou mais.
+- **A aba abre para dentro** (para fora, ela passava do meio-fio até 0,37 bloco, sobre a calçada e o banco do ponto): 0% dentro das caixas
+  de -1,2 a 60 graus, dentro da largura da caixa.
+- **As fotos:** a rodada só da vitrine (o roteiro `rota-f6-aba`, 13:47 a 13:51, 27 fotos, nenhum "Invalid rotation" nem "Failed to load
+  model") refez as 3 pranchas da vitrine (`f6-vitrine-aba.jpg`, `f6-vitrine-2-partes.jpg`, `f6-vitrine-3-partes.jpg`) com a pose do mundo.
+- **Onde rodaram os testes:** na vaga leve (o Gradle), o `ArticuladosTest` (9), o `AlcanceDoEnumTest` (4), o `TrensTest` (10), o
+  `CarrosTest` (19), o `AutoauditoriaCarrosTest` (10) e o `Frente3CTest` (5); pelo lançador do JUnit sobre o javac, o `SaisTest` (1) e o
+  `ValorDePartidaDasRegrasTest` (1).
+- **A margem** pelo pior caso, parcela por parcela (a tombada na rampa e de lado com a arfagem, a de trás pendurada, o carro tirado em
+  qualquer pose da Frota): 27,33 com o alcance; a margem é 29.
+- **As digitais:** a do main segue `0xF20E6955D274C4CBL` (a regra de antes não mudou); a da F6 ligada passou para `0xB01AC63CC933D988L`.
+- **Para o integrador (achado, não desta frente):** os virados compridos da Frota (do main) ficam com parte da face no ar na rua em
+  rampa, o mesmo padrão da tombada, em 50 de 143 (a sonda da reverificação).

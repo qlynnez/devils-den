@@ -1568,38 +1568,54 @@ as medidas são proposta do agente.
   que vira articulado é o mesmo com e sem a F6.
 - **As variações**, entre os que cabem: o canivete 14%, a sanfona rasgada 16%, a desengatada 10% e a tombada 8%; o resto fica reto ou
   dobrado.
-  - O **CANIVETE**: o ângulo entre as caixas sorteado de 20 a 60 graus e tentado para baixo, de 5 em 5, até 20; as duas pontas para o meio
-    da rua, o pivô do lado do ônibus, a caixa da frente com 30 a 70% do ângulo e a junta inteira (o pivô das duas junto); o V escorrega de
-    lado até caber na pista (`desvioParaCaber`: o menor desvio). As 8 quinas de cada caixa na pista e, na avenida, fora do canteiro e do lado
+  - O **CANIVETE**: o ângulo entre as caixas sorteado de 20 a 27 graus ATÉ O DONO DECIDIR (`CANIVETE_ATE`; a lista pede de 20 a 60, a pista
+    deixa ~33, e a junta fecha bem só até ~27: a parede de fora da sanfona inteira sai do anel a 27,2 graus, as faixas da rasgada a 28,4; a
+    reverificação de 28/11/2026) e tentado para baixo, de 5 em 5, até 20; as duas pontas para o meio da rua, o pivô do lado do ônibus, a
+    caixa da frente com 30 a 70% do ângulo (e, se não couber, a parte justa, `FRACAO_JUSTA`, 45%) e a junta inteira (o pivô das duas junto);
+    o V escorrega de lado até caber na pista (`desvioParaCaber`: o menor desvio). As 8 quinas de cada caixa na pista e, na avenida, fora do canteiro e do lado
     do ônibus (`naPistaToda`); as rodas no asfalto (as da frente pelo assento; as duas de trás, uma a uma, pela folga de cada até 0,2 em
     valor absoluto, `rodasDeTrasNoChao`: a de trás é pendurada no pivô pelo meio do eixo, e girada em relação à rua pisa com cada roda numa
     estação; o degrau de meio bloco entre elas, na rua em rampa, recusa o ângulo, o motivo `canivete/rodas_de_tras`; a revisão de
-    28/11/2026); nada do mobiliário, a queda e a coleta (as contas do articulado de antes, na `Lugar`). A
+    28/11/2026) e a LATARIA dela fora do degrau (até os 3 px que não se veem, a conta do apoiarNasRodas, `Frota.latariaNoDegrau`, o motivo
+    `canivete/lataria`: com o degrau de cima logo atrás do eixo, o balanço de trás entrava nele até 7,7 px; a reverificação); nada do
+    mobiliário, a queda e a coleta (as contas do articulado de antes, na `Lugar`). A
     COLISÃO DA FROTA (o plano: "o canivete que fecha a avenida não pode pôr outro carro dentro dele"): o carro solto da Frota que ficaria
     dentro dele sai com ele (`Corrente.tirados`, o `noChunk` o tira da lista do chunk; a margem do `perto` cobre o chunk dele); o veículo que
     outra conta pôs ou trocou (o carro decorado, a viatura da 4C, o carro da frente do prédio, o carro da fita, a ambulância de caixa, o trem,
     a coleta) o recusa (`soltoDaFrota`). A pista decide o ângulo: o V cabe até ~37 graus na rua (5 blocos de pista) e
-    até ~22 na pista da avenida (4, entre o canteiro e o meio-fio). A sanfona rasgada em 65% deles (o limite dela é o `GIRO_MAXIMO`, 20).
+    até ~22 na pista da avenida (4, entre o canteiro e o meio-fio). A sanfona rasgada em 65% deles (o limite dela é o `GIRO_MAXIMO`, 20), e
+    sempre que a de trás fica com outra arfagem que a da frente (pendurada no degrau: a inteira só gira no giro e abria no alto da ponta da
+    frente, `ARFAGEM_DA_INTEIRA`).
     As quinas de dentro das caixas (o pivô a 4 px da ponta, 40 px de largura) se encostam a 22,6 graus e entram uma na outra acima disso
     (~3,5 px a 32,9 graus): a batida. Na cunha delas os dois tetos ficariam no mesmo plano na rua plana (até ~12 px² a 33 graus, visível só
-    de cima): a de trás desce 1/4 de px (`DESCIDA_DA_DE_TRAS`). Acima de ~28 graus, do lado de fora, as faixas da rasgada deixam de encostar
-    nas caixas (a de baixo fica presa pela tira daquele lado): acima de 27 graus as duas tiras ficam (`TIRAS_PRESAS`).
+    de cima): ali a caixa da FRENTE sobe 1/8 de px (`SEPARACAO_DOS_TETOS`, acima de `QUINAS_SE_CRUZAM`), só se as células dela ficam as
+    mesmas (nenhum bloco do mundo muda); com 1/8 de px, nenhuma face de cima ou de baixo das duas, a casa inclusa, fica no plano da outra.
+    A descida de 1/4 de px da de trás (o a1742a83) saiu: ela punha o bloco do meio na laje do asfalto e a chapa do anel giratório no plano
+    do piso da frente. Acima de ~28 graus, do lado de fora, as faixas da rasgada deixariam de encostar nas caixas: acima de 27 graus as duas
+    tiras ficam (`TIRAS_PRESAS`, uma guarda para quando o dono decidir o ângulo).
   - A **SANFONA RASGADA**: na pose de antes, a inteira some (o bit 0 das peças que faltam da base 9: o grupo `falta_0`, filho da `casa`) e
     entram os restos (o acessório novo `sanfona_rasgada` das caixas de trás e do meio: o grupo `extra_sanfona_rasgada__b9`, filho da
     `casa`): as faixas de cima e de baixo das paredes, a frente do teto e 5 pedaços que podem faltar (os bits 1 a 5, cada um em 40%: a tira
-    da frente da parede esquerda, a aba descolada da DIREITA aberta 22,5 graus para fora, a tira do meio da direita, o pedaço de trás do teto
+    da frente da parede esquerda, a aba descolada da DIREITA aberta 22,5 graus para DENTRO, a tira do meio da direita, o pedaço de trás do teto
     e o toco de uma dobra no alto da direita; o toco por um sorteio à parte, `SAL_DO_TOCO`, `0xA1FA_7601`, para o das variações seguir o
     mesmo). A aba fica no lado de fora das dobras do mundo (o giro do mundo é positivo; na esquerda, ela atravessava a caixa de trás a
-    partir de ~1 grau: 19% a 14 graus, 47% a 33): pela conta S·R·S do modelo, 0% dela dentro das caixas de -1,2 a 60 graus (1% a -2, 18% a
-    -14); ela falta com o giro abaixo de -1 grau e na tombada (`pedacosNaPose`, que a vitrine também usa). Os planos dela são de quarto de
+    partir de ~1 grau: 19% a 14 graus, 47% a 33) e abre para dentro (aberta para fora, ela passava do meio-fio até 0,37 bloco, sobre a
+    calçada e o banco do ponto; a reverificação): pela conta S·R·S do modelo, 0% dela dentro das caixas de -1,2 a 60 graus (1% a -2, 10% a
+    -14) e ela fica dentro da largura da caixa (x até ~19,1 px); ela falta com o giro abaixo de -1 grau e na tombada (`pedacosNaPose`, que a
+    vitrine também usa). Os planos dela são de quarto de
     px, fora dos da inteira e dos das caixas.
   - A **DESENGATADA**: a junta quebrou; a de trás recua no rumo dela (de 0,6 a 2,5 blocos, e mais, de 0,25 em 0,25, até sair da da frente:
-    `atras`) e gira até 12 graus em volta da ponta da frente; o nariz no chão (`narizNoChao`: a arfagem que leva a soleira, 3 px acima do
+    `atras`) e gira até 12 graus em volta da ponta da frente; escorrega de lado até 1 bloco até caber na pista; o nariz no chão (`narizNoChao`: a arfagem que leva a soleira, 3 px acima do
     chão de rodas, até o chão, com as rodas de trás no lugar; até 2 px do chão debaixo dele, senão volta à pose de antes); a sanfona
     rasgada.
   - A **TOMBADA**: a de trás de lado (a rolagem de 90 graus; o lado sorteado e, se não couber, o outro), recuada até sair da da frente,
     girada até 15 graus e deslocada ~1,2 bloco para o lado da queda (`deLado`; e de volta, até caber na pista); a sanfona rasgada; a da
-    frente de pé; no chão pelo assento de todo carro virado (a quina mais baixa no asfalto debaixo dela). O mobiliário confere as 8 quinas
+    frente de pé. NOS DEGRAUS como corpo rígido (`deLadoNosDegraus`; a reverificação de 28/11/2026: ela herdava a arfagem do ônibus e só
+    descia até o ponto mais alto encostar, e na rua em rampa até 76% da face de baixo ficava a meio bloco do asfalto): a arfagem pelos dois
+    apoios mais altos ao longo dela (a aresta do fecho de cima dos apoios que passa sobre o meio dela, até 10 graus: a tábua na escada, com
+    a cunha de cada degrau), e depois o assento de todo carro virado; onde ela fica equilibrada numa quina (uma das pontas sobre um degrau
+    mais baixo que o apoio mais perto dela), ela não sai ali (o motivo `tombada/ponta`) e tenta o recuo seguinte, e a que não cabe volta à
+    pose de antes (os 8,7% ficam). O mobiliário confere as 8 quinas
     de cada caixa (`encostaNoCorpo`: na de lado, as 4 de baixo caem numa borda só). A desengatada e a tombada tiram os carros soltos da Frota
     como o canivete. O salão abre nela e na
     desengatada como nas outras (a zona TODAS; o clique volta ao modelo pela pose inteira).
@@ -1612,10 +1628,11 @@ as medidas são proposta do agente.
   duplas em +45, 20 px antes da ponta; o anel de trás; o pivô de trás em +69, a 4 px da ponta); 143 px de ficha. O de 3 partes tem 426 px
   (~26,6 m; os reais, de 24 a 28 m). O salão no loot, como as outras. No mundo, só na megalópole (a 8.18b); até lá, só na vitrine.
 - **A margem do `perto`** (`MARGEM_DO_PERTO`) passou do alcance da rua + 12 para + 22 (29): o chunk tem de enxergar todo ônibus cuja
-  variação põe uma caixa na lista dele ou tira dela um carro. A conta, por eixo (a rua da metrópole segue os eixos; refeita na revisão de
-  28/11/2026 com os escorregões, e o `AlcanceDoEnumTest` a refaz com as constantes): a quina mais longe ao longo da rua, a da de trás
-  solta recuada e girada, 12,9 blocos; de lado, a pista, 5,2; o carro tirado divide uma coluna com a caixa e tem o meio a até a meia
-  diagonal do ônibus, mais 7,05: 20,0, e o alcance da rua dá 27,0. Cobre só o de 2 partes: o de 3 partes com carro tirado (a 8.18b) pede
+  variação põe uma caixa na lista dele ou tira dela um carro. A conta, por eixo, o pior caso parcela por parcela (a rua da metrópole segue
+  os eixos; o `AlcanceDoEnumTest` a refaz com as constantes): a quina mais longe ao longo da rua, a da de trás solta recuada e girada, de
+  lado com a arfagem dos degraus, ou pendurada no pivô, 13,26 blocos; de lado, a pista, 5,2; a coluna em comum, 1; e o carro tirado, do
+  meio à quina mais longe em qualquer pose da Frota (o ônibus batido na diagonal, virado, capotado), 6,07: 20,33, e o alcance da rua dá
+  27,33. Cobre só o de 2 partes: o de 3 partes com carro tirado (a 8.18b) pede
   a conta dele (~33 ou mais). Ela só decide quais ônibus o chunk confere.
 - **A busca das variações pula a região dos vulcões** (`noVulcao`): a metrópole nasce fora dela (o `proibido` do `Povoados` é o centro),
   mas o corpo dela pode encostar, e o mundo não tem a rua ali (a 1ª rodada de fotos achou o canivete e a desengatada em (-15473, -6881) e
@@ -1624,13 +1641,17 @@ as medidas são proposta do agente.
   sorteada com a F6 ligada, o alvo na caixa da frente de antes: a câmera vai ao mesmo lugar na rodada de ANTES e na de DEPOIS.
 - **A vitrine dos articulados** (`/dd articulados vitrine` e `ver K VISTA DIST ALT`; a `VitrineDosArticulados` do devilsden_dev, pela
   `Articulados.vitrineMontada`): o de 2 e o de 3 partes montados, 14 itens no y 150, 60 blocos ao sul da vitrine da 4C (o reto, o
-  dobrado, o canivete de 25 graus com a inteira e o de 33 com a rasgada, a rasgada reta e a dobrada de 14 graus, as duas com a aba à vista,
-  a desengatada e a tombada; no de 3 partes, o reto, o dobrado, o canivete na 2ª junta, a 1ª junta rasgada, a de trás desengatada da do
-  meio e a tombada). As peças da rasgada seguem a regra do mundo (`pedacosNaPose`).
+  dobrado, o canivete de 25 graus com a inteira e o de 27 com a rasgada, a rasgada reta e a dobrada de 14 graus, as duas com a aba à vista,
+  a desengatada e a tombada; no de 3 partes, o reto, o dobrado, o canivete de 27 graus na 2ª junta, a 1ª junta rasgada, a de trás
+  desengatada da do meio e a tombada). A pose é a do mundo: as peças da rasgada (`pedacosNaPose`) e a separação dos tetos acima de 22,6
+  graus.
 - **O save velho** (a regra 14 do plano, um efeito conhecido): a F6 vale em todo mundo. Num save da 0.2.x atualizado, um articulado com
-  caixas num chunk gerado antes e noutro gerado depois sai cortado na emenda (meia caixa reta e meia girada, ou o carro tirado de um chunk
-  e posto no outro). Os outros cortes do fecho têm o mesmo efeito; quando a chave da rota nova existir (a 8.1a), o `RegraDaF6.ativa()` pode
-  pedir a chave ligada (o integrador decide).
+  caixas num chunk gerado antes e noutro gerado depois sai errado na emenda. O veículo é desenhado inteiro pelo bloco mestre (o BlocoCarro);
+  as outras células são `ParteDoCarro` invisíveis. Na emenda sai uma destas: a caixa INTEIRA duas vezes (a reta do chunk velho atravessada
+  pela girada do novo), nenhuma caixa, ou uma só com paredes invisíveis onde estava a outra pose; o carro tirado aparece inteiro dentro do
+  canivete (o mestre no chunk velho) ou some e deixa a colisão invisível (o mestre no novo). Fere o "nada atravessando". A rasgada não
+  corta na emenda (só troca o modelo do mestre) e poderia valer nos saves velhos. Os outros cortes do fecho têm o mesmo efeito; quando a
+  chave da rota nova existir (a 8.1a), o `RegraDaF6.ativa()` pode pedir a chave ligada (o integrador decide).
 - **O teste do alcance** (`AlcanceDoEnumTest`, a regra 13 do plano da rota nova): o `ALCANCE_DA_RUA` em 7, o `ALCANCE` em 11, a `Mistura`
   sem estourar em nenhum tipo e os tipos do articulado fora das categorias da rua.
 
@@ -1942,31 +1963,42 @@ e o teto do raro:
   iguais; os novos só os da 2ª parte (as bicicletas da frota, a da praça, o carro do hidrante, a moto de resgate, o articulado, os
   patinetes da zona, as pilhas) e as trocas só as dela (a moto de trânsito, o ônibus pelo articulado).
 
-### Na conta (a F6 da rota nova, 28/11/2026: ArticuladosTest, AlcanceDoEnumTest, CompartimentosDoVeiculoTest, TrensTest, CarrosTest)
+### Na conta (a F6 da rota nova, 28/11/2026: ArticuladosTest, AlcanceDoEnumTest, CompartimentosDoVeiculoTest e TrensTest; o CarrosTest no fim)
 Nos mundos 11 e 22 do `ComposicoesTest.mundo`:
 - o articulado de antes da F6 (a regra de antes): 267 entre os 4.908 ônibus da Frota da metrópole (3.085 aptos, 2.127 na avenida e 958 na
   rua; 609 sorteados), 0,48 por 10 km de rua; o maior giro 18,5 graus; o maior desencontro do pivô 1,45 px. É o main número a número: a
   digital da projeção do `Par` (as duas caixas, o giro, a pose, a cena e a chave dos 267, na ordem) sai `0xF20E6955D274C4CBL` na regra de
   antes e no 9f36fc1f (a sonda compilada contra as fontes dele; a revisão de 28/11/2026). Com a F6, a digital das Correntes inteiras (as
-  variações e os carros tirados) é `0xA1CC591089F0A5CAL`;
-- AS VARIAÇÕES: dos 267 articulados, os mesmos de antes (os 8,7% ficam), nenhuma 167, o canivete 34 (de 20,0 a 32,9 graus; 15 na avenida e
-  19 na rua; 22 com a sanfona rasgada), a sanfona rasgada 36, a desengatada 15 (o pivô dela a 0,79 a 2,41 blocos do da frente; o nariz até
-  1,7 px do chão; a quina mais baixa da tombada de -0,25 a 8 px do asfalto debaixo dela, o meio bloco de um degrau), a tombada 15 (11 caídas
-  para a esquerda, 4 para a direita); as rodas de trás do canivete até 0,25 px do asfalto (a descida de 1/4 de px); das 88 rasgadas (36,
-  mais 22 canivetes, 15 desengatadas e 15 tombadas), 47 com a aba e 41 sem, 45 com o toco e 43 sem; 6 carros soltos da Frota tirados
-  (distintos: 4 por canivetes, 1 por uma desengatada, 1 por uma tombada). As tentativas que não couberam (`Articulados.MOTIVOS`): o canivete pela largura 264 (cada sorteado tenta
+  variações e os carros tirados) é `0xB01AC63CC933D988L` (era `0xA1CC591089F0A5CAL` antes da reverificação: o canivete até 27 graus, a
+  rasgada na de trás pendurada, a lataria, a separação dos tetos e a tombada nos degraus). COMO REFAZER A DO MAIN (só do main sem a F6,
+  nunca do ramo): `git archive <o main> mods/carros/src` numa pasta à parte; o `javac` 17 do carros dele (main e test) contra o classpath do
+  build (as classes das Ruínas, do núcleo, da terra e da decoração, os jars do Minecraft com os mapeamentos e os remapeados do Loom, e o
+  JUnit), com uma sonda no pacote `com.devilsden.carros` que roda o mesmo laço do `asVariacoesSaemSoEntreOsQueJaCabem` (os mundos 11 e 22, as
+  metrópoles, as ruas sem repetir, os ônibus) e soma, no FNV-1a de 64 bits do teste, a linha `p.frente() + "|" + p.tras() + "|" +
+  Float.floatToIntBits(p.giro()) + "|" + p.pose() + "|" + p.cena() + "|" + p.chave()` de cada `var p = Articulados.doOnibus(r, t, c)` que
+  não sai null (serve ao Par e à Corrente);
+- AS VARIAÇÕES (depois da reverificação de 28/11/2026): dos 267 articulados, os mesmos de antes (os 8,7% ficam), nenhuma 170, o canivete
+  33 (de 20,0 a 26,6 graus; 15 na avenida e 18 na rua; 25 com a sanfona rasgada; os 10 acima de 22,6 graus com os tetos separados), a
+  sanfona rasgada 36, a desengatada 15 (o pivô dela a 0,79 a 2,41 blocos do da frente; o nariz até 1,7 px do chão), a tombada 13 (10 caídas
+  para a esquerda, 3 para a direita; 2 em rua em rampa; a face de baixo com o maior vão de 7,9 px, a cunha de um degrau, e até 24% dela a
+  6 px ou mais); as rodas de trás do canivete a 0 px do asfalto e a lataria até 2,4 px dentro do degrau (até 3 não se vê); das 89 rasgadas,
+  49 com a aba e 40 sem, 46 com o toco e 43 sem; 5 carros soltos da Frota tirados (distintos: 3 por canivetes, 1 por uma desengatada, 1 por
+  uma tombada). As tentativas que não couberam (`Articulados.MOTIVOS`): o canivete pela largura 264 (cada sorteado tenta
   até 9 ângulos e 2 partes) e pelo mobiliário 2; a desengatada pela largura 9, pelo nariz 2 e pelas rodas 1; a tombada pela largura 26 e
-  pela pista 2;
-- a prova do limite: em 10.912 chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações), na regra de antes da F6 tudo igual;
-  com ela, 163 chunks com as caixas mudadas, 4 entradas de lista tiradas (2 carros, cada um em 2 listas: os tirados de todas as variações
-  do mundo 11, não os do `perto` do chunk), e as outras 6.322 entradas de veículos, as poses, as paleteiras, os pneus e os miúdos iguais;
-- o carro tirado fora de toda lista e a caixa em toda lista, sem passar pelo `perto`: nas 100 variações dos mundos 11 e 22, nenhum dos 6
-  carros tirados na lista de um chunk a até 48 blocos do ônibus, e cada caixa na lista de todo chunk com uma célula dela (379 pares em 541
+  pela pista 2 (antes da reverificação; depois dela: o canivete pela largura 60 e pela lataria 6; a tombada pela largura 28, pela pista 2 e
+  pela ponta 30, tentativas que andam para o recuo seguinte);
+- a prova do limite: em 10.912 chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações), a F6 ligada contra a regra de antes
+  dela (a prova contra o main é a digital do Par, acima): 163 chunks com as caixas mudadas, 2 entradas de lista tiradas (1 carro em 2
+  listas: os tirados de todas as variações do mundo 11, não os do `perto` do chunk), e as outras 6.314 entradas de veículos, as poses, as
+  paleteiras, os pneus e os miúdos iguais;
+- o carro tirado fora de toda lista e a caixa em toda lista, sem passar pelo `perto`: nas 97 variações dos mundos 11 e 22, nenhum dos 5
+  carros tirados na lista de um chunk a até 48 blocos do ônibus, e cada caixa na lista de todo chunk com uma célula dela (366 pares em 485
   chunks); o carro tirado mais longe a 11,4 blocos do ônibus por eixo (18,4 com o alcance). A trava é a conta das constantes no
-  `AlcanceDoEnumTest`: 12,9 ao longo da rua, 5,2 de lado, 7,05 do carro, 27,0 com o alcance; a margem é 29;
-- o canivete forçado (os 12 sorteios da sonda do revisor em 2 dos 4 ônibus em rampa em que ele deixava uma roda de trás 8 px fora do
-  asfalto, no 1320a5c9): nenhum canivete sai, 127 tentativas recusadas pelas rodas de trás (o motivo `canivete/rodas_de_tras`); nos
-  mundos de teste, nenhum dos 34 canivetes muda (os motivos seguem os mesmos);
+  `AlcanceDoEnumTest`, o pior caso parcela por parcela: 13,26 ao longo da rua, 5,2 de lado, 1 da coluna, 6,07 do carro, 27,33 com o
+  alcance; a margem é 29;
+- o canivete forçado (os 12 sorteios das sondas em 3 ônibus em rampa: 2 em que ele deixava uma roda de trás 8 px fora do asfalto no
+  1320a5c9, e 1 em que o balanço de trás entrava 7,7 px no degrau): nenhum canivete sai, 102 tentativas recusadas pelas rodas de trás e 51
+  pela lataria;
 - o "não" do `soltoDaFrota`: o carro da Frota sim; o decorado, o mudado de lugar, a viatura trocada pela 4C e o carro da frente do
   prédio, não; as provas da 2ª parte da 4C (o `Frente4C2Test`, o `PatinetesEncostadosTest`, o `HelipontoEGaragem4C2Test`, o
   `OficinaECarrinho4C2Test`) comparam o hoje com a F6 na regra de antes;
@@ -1981,16 +2013,20 @@ Nos mundos 11 e 22 do `ComposicoesTest.mundo`:
 ### No jogo (a F6 da rota nova: o roteiro rota-f6, o mundo teste_rn_f6, a semente 20261003, 28/11/2026)
 - a vitrine dos articulados (`/dd articulados vitrine`): os 14 montados sem erro de modelo (nenhum "Invalid rotation" nem "Failed to load
   model");
-- no mundo, as variações que a busca achou: a tombada a ~3.300 blocos da origem, em (-2388.7, -7893.2) (o articulado mais perto da origem:
+- no mundo, as variações que a busca achou (a busca é um quadrado em volta do jogador, no ponto de partida do roteiro, (-2720, -4573); os
+  24.000 blocos são o meio lado dele): a tombada a ~3.337 blocos desse ponto (~8.247 da origem do mundo), em (-2388.7, -7893.2) (o
+  articulado mais perto do ponto de partida:
   a busca de hoje acha o mesmo ônibus), a rasgada em (-15836.3, -7104.3) e a desengatada em (-19111.3, 3223.2); o canivete, nenhum a até
-  24.000 blocos (o articulado é raro perto da origem; os motivos do jogo, pelo `/dd articulados motivos`: `{canivete/largura=14,
+  24.000 blocos (o articulado é raro perto do ponto de partida; os motivos do jogo, pelo `/dd articulados motivos`: `{canivete/largura=14,
   tombada/largura=3}`, um só canivete sorteado, numa pista estreita demais): a prova dele fica na vitrine e no `ArticuladosTest`;
 - as pranchas ANTES e DEPOIS (`docs/design/estudos/rota-nova/f6-*.jpg`): a rasgada e a desengatada, a tombada, e a vitrine do de 2 e do de
   3 partes (o ANTES dela é a vitrine da 4C, com as duas caixas soltas).
 - a revisão (28/11/2026, 10:46 a 10:52; o roteiro rota-f6-aba, só a vitrine, num mundo novo): a aba na direita, à vista na rasgada dobrada
   de +14 graus, na reta, no canivete de 33 graus e na desengatada, e escondida na tombada; nenhum "Invalid rotation" nem "Failed to load
   model". As pranchas: `f6-vitrine-aba.jpg` (ANTES, o 1320a5c9 com a aba na esquerda, e DEPOIS) e as da vitrine refeitas
-  (`f6-vitrine-2-partes.jpg` e `f6-vitrine-3-partes.jpg`).
+  (`f6-vitrine-2-partes.jpg` e `f6-vitrine-3-partes.jpg`). Refeitas de novo na reverificação (13:47 a 13:51, o mesmo roteiro, 27 fotos,
+  nenhum "Invalid rotation" nem "Failed to load model"): a aba aberta para dentro, o canivete de 27 graus e a caixa da frente 1/8 de px
+  acima onde as quinas se cruzam (a pose do mundo).
 
 ### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _i, os mundos teste_d3_4c2_a a _i, a semente 20261003, 10 a 13/11/2026)
 A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
