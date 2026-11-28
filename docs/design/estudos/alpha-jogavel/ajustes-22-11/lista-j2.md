@@ -76,3 +76,35 @@ conta nova dá o número de hoje. Nasce uma digital nova, a do mundo escalado (a
 - o 10 (a ferrovia), o 11 (o metrô), o 12 (os aeroportos), o 15 a 20: só onde citam o raio;
 - o `05-ferramentas-de-teste.md` (costura com a J1): o `PovoadosEscaladosTest` e o medidor no mundo do jogo;
 - a rota nova guardada (`docs/design/estudos/rota-nova/levantamento-povoados-e-escala.md`): só a nota dos números que mudam.
+
+## 5. A parada de 27/11/2026: o medidor no mundo do jogo
+
+> ⚑ O pedido (5) e o pedido ao subagente: "a catraca que estourar volta ao integrador com o número, sem afrouxar calado". O ponto seguro
+> é o commit do ramo em que o build mede o MAPA DE ANTES (`VariedadeTest`, sem chave: os 4 testes passam, os bloqueios militares em 2); o
+> mapa do jogo vai à mão (`-Dvariedade=jogo` ou `cheia-jogo`). Nada foi afrouxado. Falta: a rodada no jogo, a prancha e o tempo da 1ª visita.
+
+A cheia (60 caminhadas, os mundos 11 e 22, 27/11/2026): no MAPA DE ANTES, as 124 checagens passam (o código de hoje); no MAPA DO JOGO,
+16 de 126 furam. A pequena (o build) no mapa do jogo fura só a 2ª linha.
+
+| tipo | a checagem | o mapa de antes | o mapa do jogo | o limite |
+|---|---|---|---|---|
+| duro | fachadas iguais fora de casa e sobrado (pior caminhada) | 0 | 1 | ≤ 0 |
+| duro | bloqueios militares a até 512 (pior caminhada) | 2 | 3 | ≤ 2 |
+| catraca | o arranjo do posto: repetições por caminhada | 0,583 | 0,633 | ≤ 0,600 |
+| catraca | a silhueta repetida ÷ vista: a oficina | 0,615 | 0,644 | ≤ 0,640 |
+| catraca | a silhueta repetida ÷ vista: o galpão | 0,518 | 0,590 | ≤ 0,540 |
+| catraca | a silhueta repetida ÷ vista: a loja | 0,371 | 0,402 | ≤ 0,390 |
+| catraca | a silhueta repetida ÷ vista: a conveniência | 0,247 | 0,283 | ≤ 0,270 |
+| catraca | a silhueta repetida ÷ vista: a farmácia | 0,222 | 0,256 | ≤ 0,240 |
+| catraca | a silhueta repetida ÷ vista: a torre | 0,814 | 0,840 | ≤ 0,830 |
+| catraca | o veículo gêmeo: repetidos ÷ vistos | 0,122 | 0,133 | ≤ 0,130 |
+| correção | os bloqueios militares com acampamento | 1 | 0,778 | 0,8 a 1 |
+| catraca | a bicicleta em cima: por caminhada | 0,333 | 0,367 | ≤ 0,340 |
+| catraca | o caminhão de lixo: por caminhada | 0,567 | 0,617 | ≤ 0,567 |
+| teto | o corrimão de parede no corredor do hospital (o item da parte 3 no ambiente dele, e o mais comum) | abaixo do teto | 0,707 | ≤ 0,672 |
+| catraca | o bota-fora: por caminhada | 0,383 | 0,417 | ≤ 0,400 |
+
+O porquê (a conta, não a medida): a caminhada de 10 km passa mais tempo dentro de cidade (o risco 2 do escopo G2), então o que se conta
+POR CAMINHADA sobe (o caminhão, a bicicleta, o bota-fora, o posto) e o que se conta como REPETIÇÃO ÷ VISTA sobe com mais prédios vistos
+(as silhuetas, o gêmeo, as fachadas). Os bloqueios militares: no mundo 11, as bases que acham lugar sobem de 17 para 20 (o
+`SitiosNoMundoEscaladoTest`), e cada base tem o bloqueio do acesso; os da entrada andam para fora com a borda.
