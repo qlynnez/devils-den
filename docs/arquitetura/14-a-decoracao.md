@@ -1492,9 +1492,14 @@ F3 seguem.
 - **O medidor da mistura** (o `MisturaDoClienteTest`, o piloto da F2 e da F3): lê os blockstates de verdade e, em 20.000 posições sorteadas,
   calcula o modelo que o cliente desenha (com as classes do próprio jogo: o `Mth`, os dois geradores, o `WeightedRandom`); confere a faixa do
   inteiro em cada chave (± 4 pontos do peso), que cada desgaste e cada modelo da lista aparecem (um zero é defeito) e que nenhum visual passa
-  de 50% da família (o inteiro e o gasto juntos); e que o Sodium e o vanilla sorteiam igual. MEDIDO
+  de 50% da família (o inteiro e o gasto juntos); e que o Sodium e o vanilla sorteiam igual. Medido (27/11/2026, 20.000 posições): o
+  relógio de parede INTEIRO, o inteiro 49,8%, o rachado 29,6%, o torto 10,2%, o estilhaçado 10,4%; o GASTO, o inteiro 14,8%, o rachado
+  34,7%, o estilhaçado 30,2%, o sem vidro 20,3%; na família, o inteiro 32,3%; o de ponto de vidro, INTEIRO 49,8 / 29,6 / 20,6 e GASTO
+  20,4 / 39,3 / 40,3 (o inteiro, o rachado, o estilhaçado); o caído, 14,8 / 39,8 / 45,4; o das Ruínas, 30,0 / 39,8 / 30,3. As quatro
+  facings sorteiam igual (a posição é a mesma; o y do blockstate só gira o desenho).
 - **O pendurado lê a lista.** O `PenduradosPresosTest` confere TODOS os modelos da lista de cada pendurado (antes, pelo nome da variante: não
-  veria o torto nem o sem vidro) e o relógio de parede na parede de trás: MEDIDO
+  veria o torto nem o sem vidro) e o relógio de parede na parede de trás: os 32 modelos (as 4 horas × os 4 da lista do inteiro e os 4 da
+  do gasto), todos presos.
 - **O `--sem-mistura`** (o `gera_decoracao.py` e o `gera_galpoes.py`; a PROPOSTA do plano): escreve as listas de antes (só as quatro horas,
   sem peso), para isolar um defeito.
 - **As fotos:** a vitrine dos relógios (`/dd decoracao4r relogios`, a `VitrineDosRelogios` do dev: as grades de 6 × 6 do mesmo estado, o de

@@ -1,6 +1,6 @@
 # A lista da frente F1 da rota nova: os presos do poste e os relógios
 
-atualizado: 27/11/2026
+atualizado: 28/11/2026
 cobre: a 1ª tarefa da frente F1 (o pedido em `pedidos/F1.md`; o pedido completo na seção "F1" do `plano.md`): o que muda, onde (o arquivo:linha do main `a1cfbcca`) e a prova de cada linha; o que fica de fora, com a razão; as divergências achadas
 
 > O dono, 14/11/2026: o tênis no poste da vila "parece flutuar", "lembra um balão", "o tamanho está grotesco"; os relógios de parede
@@ -46,3 +46,22 @@ cobre: a 1ª tarefa da frente F1 (o pedido em `pedidos/F1.md`; o pedido completo
 - **As linhas do código mudaram desde o plano** (14/11 → 27/11): o `pipasNosPostes` está em `Rua4R.java:938-967`, o registro do
   `pipa_presa` em `BlocosDa4R.java:228` e as formas em `:115-116`, o seletor do `/dd` em `IrNa4R.java:259-260`. O que o plano mediu
   continua certo (o braço é o `poste` deitado, `Estrada.java:653`; a barra de 6 a 10 px; a face de baixo em y 22).
+
+## A situação no fim da frente (28/11/2026)
+
+- **Feitas: as 19 linhas.** As provas na vaga leve (28/11/2026, 01:01): o `PresosDa4RTest` (as 4 formas abraçam o apoio, nada solto; na
+  amostra, os 90 presos no poste, a pipa 44, a armação 18, o tênis 20 e a sacola 8, e as 10 pipas na árvore, cada um no apoio que o modelo
+  supõe), o `MisturaDoClienteTest` (4 testes; os números no doc 14), o `PenduradosPresosTest` (os 32 modelos do relógio na parede), o
+  `BlocosDaDecoracaoTest`, o `GiroDosModelosTest`, o `NadaDentroDeNadaTest`, o `Presos3ITest` e o `DigitaisDa2STest` verdes; o
+  `:ruinas:compileClientJava` (o `FiosRenderer`) compila. As fotos: o ANTES (00:18 a 00:29) e o DEPOIS (01:02 a 01:16), o mesmo roteiro, o
+  mundo novo nas duas, nenhum "Invalid rotation" nem "Failed to load model"; as pranchas `f1-tenis.jpg`, `f1-presos.jpg`, `f1-relogios.jpg`,
+  `f1-fios.jpg` e `f1-depois-no-mundo.jpg`, nesta pasta.
+- **Achados no caminho (o código vale):** a armação (a forma 1) tinha os dois restos de papel soltos no ar desde a 4R (o `PresosDa4RTest`
+  os achou): agora presos nas varetas; o modelo do vidro quebrado da decoração se chama `_estilhacado` (o `_quebrado` no fim do nome é o do
+  estado QUEBRADO da parte 3, e o `BlocosDaDecoracaoTest` o barrava).
+- **O que não deu (com o porquê):** o escritório, a diretoria e a estação no ANTES: o `/dd decoracao ir escritorio 0 relogio_de_parede`
+  procura o foco no piso do cômodo, e o relógio de parede fica no bloco de cima (o `IrNaDecoracao`, fora das famílias da F1); a estação,
+  longe da origem. No DEPOIS, o relógio da indústria pelo ponto da rodada d3-4a_k, o de ponto da 3I, os escritórios sem o foco e a estação
+  pela origem da m4a1b: a prancha `f1-depois-no-mundo.jpg` só tem o DEPOIS. O tempo de abrir o jogo foi medido nas duas rodadas, mas com as
+  frentes J ao lado (sem a máquina sozinha): o mesmo nas duas (52 s até o som e o atlas; o recarregar dos recursos, 16 e 17 s).
+
