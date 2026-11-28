@@ -47,5 +47,5 @@ responde: "o painel está flutuando" · "o cabo não aparece" · "vou pendurar p
 
 ## De onde veio
 `lab/decoracao3_2a.py` · o `PenduradosPresosTest` · o `TampaPresaNaDobradicaTest` e [[../arquitetura/09-os-carros]] · o `PresosDa4RTest` e a
-[[../design/estudos/rota-nova/lista-f1]] · [[../arquitetura/14-a-decoracao]] · [[../arquitetura/12-os-aeroportos]] · as
+`docs/design/estudos/rota-nova/lista-f1.md` · [[../arquitetura/14-a-decoracao]] · [[../arquitetura/12-os-aeroportos]] · as
 respostas do dono: [[respostas-dos-75]]
