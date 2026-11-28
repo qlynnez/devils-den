@@ -1565,7 +1565,8 @@ def _caixas_de_arquivo(g, jeito="azul"):
         c += [B((9, 0, 2), (15, 4, 9), "d4d_polionda_azul", {"up": "d4d_caixa_aberta"}, rot=_giro(-22.5, 12, 5.5)),
               B((8, 0, 0.5), (13, 0.6, 5), "d4d_pastas", rot=_giro(45, 10.5, 2.75))]
         return c
-    for k, (x, y) in enumerate(((0.2, 0), (8.1, 0), (0.2, 4), (8.1, 4), (0.4, 8), (8.0, 8))):
+    # a F3 da rota nova (28/11/2026, a revisão): as duas de cima encostadas de costas em x 8,1, sem os 0,2 px sobrepostos (as frentes piscavam)
+    for k, (x, y) in enumerate(((0.2, 0), (8.1, 0), (0.2, 4), (8.1, 4), (0.3, 8), (8.1, 8))):
         cor = jeito if jeito != "mista" else ("azul" if k % 3 != 1 else "amarela")
         c += _caixa_de_arquivo(g, x, y, cor)
     return c

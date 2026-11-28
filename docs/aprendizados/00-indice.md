@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **94 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **95 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -28,7 +28,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[comando-do-roteiro-so-envia]] | no roteiro, "comando" só envia; depois de comando demorado, "sincronizar" antes da foto | ÚTIL | build |
 | [[foto-de-mudanca-so-em-mundo-novo]] | a foto que prova uma mudança na geração só vale num mundo NOVO: o save reaberto guarda os chunks do código antigo | FORTE | build |
 | [[a-janela-do-teste-recebe-o-teclado]] | a janela do teste pode roubar o foco do dono; o executor ignora teclado e mouse, e o log diz onde cada foto saiu | ÚTIL | build |
-| [[o-build-inteiro-divide-a-pasta-e-o-executor]] | parar o bash da vaga não para o gradle (o daemon segue na mesma pasta e quebra o build seguinte): pare os java da pasta e a vaga; e o mundo num campo estático de teste vive até o fim da suíte do módulo: solte-o no @AfterAll | ÚTIL | build |
+| [[o-build-inteiro-divide-a-pasta-e-o-executor]] | parar o bash da vaga não para o gradle (o daemon segue na mesma pasta e quebra o build seguinte): pare os java da pasta e a vaga; o daemon morto no meio deixa a trava do Loom "disowned" (apague a trava e o `loom-cache`); e o mundo num campo estático de teste vive até o fim da suíte do módulo: solte-o no @AfterAll | ÚTIL | build |
 | [[a-ficha-identica-derruba-o-medidor]] | dois veículos com a ficha idêntica (a cor e os acessórios; a pose não entra) numa caminhada de 10 km derrubam o medidor da variedade: tom da cor em todo veículo novo e o lado no sorteio do que nasce em par | ÚTIL | build |
 | [[a-variante-que-procura-o-lugar-muda-a-chance]] | a variante que procura o lugar com a própria pose muda a chance (a mais estreita cabe mais): o lugar se acha com a forma mais larga e a variante entra depois | FORTE | jogo |
 | [[semente-no-terreno-vem-de-um-ruido]] | função de densidade não recebe a semente: um ruído próprio vira o "sal", e terreno e features chegam ao mesmo ruído | FORTE | jogo |
@@ -110,6 +110,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[comportamento-novo-nasce-desligado-no-gametest]] | o comportamento novo que mudaria os GameTests de antes ganha uma regra de jogo que nasce desligada no servidor do GameTest (a propriedade fabric-api.gametest); os testes novos a ligam no @BeforeBatch e desligam no @AfterBatch, que roda também na falha | FORTE | build |
 | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] | no 1.20.1, o `relativePos` do GameTest gira 180° a mais: com a rotação NONE, ir e voltar dá o espelho pela origem; o lugar absoluto vira relativo pela diferença da origem (`absolutePos(BlockPos.ZERO)`), conferida na volta | ÚTIL | build |
 | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] | o que o jogo só lê em chunk que tica (o céu atrás, as fontes de calor) depende do arranjo do servidor no GameTest: force todos os chunks da conta, até o fim da linha mais longa, e espere que tiquem antes do 1º passo | ÚTIL | build |
+| [[crescer-o-mundo-separa-os-leitores-do-tamanho]] | crescer um tamanho do mundo separa quem o lê: a geometria lê o novo, a proporção (os limiares) lê o de antes e a densidade multiplica pela área; o mundo de antes fica num construtor próprio, com o texto dos records igual | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -133,7 +134,7 @@ render e a pós).
 | "a foto saiu antes de a câmera chegar" / "a foto saiu igual à anterior" | [[comando-do-roteiro-so-envia]] |
 | "a foto não mostra o conserto" / "o mundo foi regenerado?" | [[foto-de-mudanca-so-em-mundo-novo]] |
 | "a foto saiu em outro lugar" / "o jogador andou sozinho" / "posso usar o computador durante o teste?" | [[a-janela-do-teste-recebe-o-teclado]] |
-| "matei o build e o seguinte deu NoClassDefFoundError" / "o build caiu sem memória nas últimas classes" / "como paro um build da vaga?" | [[o-build-inteiro-divide-a-pasta-e-o-executor]] |
+| "matei o build e o seguinte deu NoClassDefFoundError" / "o build caiu sem memória nas últimas classes" / "como paro um build da vaga?" / "Failed to remap 55 mods" / "Failed to setup mappings" | [[o-build-inteiro-divide-a-pasta-e-o-executor]] |
 | "o medidor da variedade falhou e não diz qual carro" / "o VariedadeTest caiu depois do veículo novo" / "o mesmo sorteio nos dois lados" | [[a-ficha-identica-derruba-o-medidor]] |
 | "a variante saiu muito mais do que o sorteio" / "a variante nunca aparece" / "a chance medida não bate com a ficha" | [[a-variante-que-procura-o-lugar-muda-a-chance]] |
 | "sortear onde fica cada vulcão (cidade, cratera)" / "o terreno e a feature precisam concordar no lugar" | [[semente-no-terreno-vem-de-um-ruido]] |
@@ -216,5 +217,6 @@ render e a pós).
 | "o comportamento novo quebra os GameTests das outras frentes" / "ligo a regra no começo do meu teste e desligo no fim" | [[comportamento-novo-nasce-desligado-no-gametest]] |
 | "a criatura do GameTest nasceu longe do lugar" / "converti o lugar absoluto com o relativePos" | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] |
 | "passa no ramo sozinho e falha no trem" / "a nota mudou entre dois passos sem nada mudar" | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] |
+| "vamos fazer as cidades (a megalópole, a vila grande, o sítio) maiores" / "o metrô foi para quase toda metrópole" / "pus um campo num record e as digitais mudaram" | [[crescer-o-mundo-separa-os-leitores-do-tamanho]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

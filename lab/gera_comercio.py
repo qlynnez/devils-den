@@ -660,3 +660,6 @@ if __name__ == "__main__":
     lona()
     nomes_e_tags()
     conferir()
+    # a F3 da rota nova (28/11/2026): o caixote da banca da feira na mistura pelo cliente (os desgastes do mesmo volume; o lab/mistura_das_caixas.py) (depois do conferir: ele lê a chave de um modelo só)
+    import mistura_das_caixas
+    mistura_das_caixas.misturar("devilsden_ruinas", ASSETS, {"banca_da_feira": (("banca_caixote", "caixote_fundo"), "solto")})

@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/gondola_v4_tombado",
+  "textures": {
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto__desbotado1"
+  }
+}

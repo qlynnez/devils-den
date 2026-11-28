@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/prateleira_de_parede",
+  "textures": {
+    "produtos": "devilsden_decoracao:block/produtos__desbotado1"
+  }
+}

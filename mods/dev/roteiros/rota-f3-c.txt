@@ -1,0 +1,195 @@
+# A F3 DA ROTA NOVA, a revisão (28/11/2026): as fotos SÓ do que os consertos mudaram, num mundo novo (a semente 20261003). As caixas com o
+# DESGASTE pedido (o /dd caixas desgaste põe a caixa nas posições em que o sorteio do cliente dá aquele desgaste; a conta não lê os
+# recursos, então o ANTES acharia as mesmas posições): o lascado opaco da banca da feira (a podre, a seca e a vazia com o lascado2; a tombada
+# e a chao com o lascado1), o lascado que não se via (a banca de caixotes gasta, o baú de pé de cama tombado), o úmido (a linha da maré só
+# nos lados, a tampa escura por igual), o cinza do baú de brinquedos (o enfeite gasto), o rasgado da pilha de arquivo parda (fora da
+# etiqueta) e da caixa amarrada tombada (na face livre), a gôndola e a prateleira de parede (o fundo e a tábua iguais aos de antes). A
+# vitrine (as 4 grades novas e a da gôndola), o mercado (o mesmo caminho do rota-f3) e as Ruínas no mundo com o sorteio que não dá o inteiro.
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f3-c
+limite 50
+distancia 12
+mundo teste_rn_f3c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+# ------------------------------------------------------------------------------------------ 1. a vitrine (no ar): a gôndola e as 4 grades novas
+comando dd ir -1200 -4560 14 0 0
+sincronizar 4000
+esperar 100
+comando dd caixas
+sincronizar 3000
+esperar 100
+comando dd caixas ver 11 5
+sincronizar 1500
+esperar 80
+foto f3_vitrine_11_gondola_5
+comando dd caixas ver 20 3
+sincronizar 1500
+esperar 80
+foto f3c_vitrine_20_esteira_3
+comando dd caixas ver 21 3
+sincronizar 1500
+esperar 80
+foto f3c_vitrine_21_prateleira_de_parede_3
+comando dd caixas ver 22 3
+sincronizar 1500
+esperar 80
+foto f3c_vitrine_22_prateleiras_caidas_3
+comando dd caixas ver 23 3
+sincronizar 1500
+esperar 80
+foto f3c_vitrine_23_carrinho_3
+# ------------------------------------------------------------------------------------------ 2. as caixas com o desgaste pedido, de perto
+comando dd ir -1200 -4500 14 0 0
+sincronizar 3000
+esperar 80
+comando dd caixas desgaste ruinas.banca_da_feira "forma=podre" madeira lascado2
+sincronizar 1500
+esperar 80
+foto f3c_banca_podre_lascado2
+comando dd ir -1200 -4490 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste ruinas.banca_da_feira "forma=seca" madeira lascado2
+sincronizar 1500
+esperar 80
+foto f3c_banca_seca_lascado2
+comando dd ir -1200 -4480 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste ruinas.banca_da_feira "forma=vazia" madeira lascado2
+sincronizar 1500
+esperar 80
+foto f3c_banca_vazia_lascado2
+comando dd ir -1200 -4470 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste ruinas.banca_da_feira "forma=tombada" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3c_banca_tombada_lascado1
+comando dd ir -1200 -4460 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste ruinas.banca_da_feira "forma=chao" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3c_banca_chao_lascado1
+comando dd ir -1200 -4450 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste banca_de_caixotes "estado=gasto" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3c_banca_de_caixotes_gasta_lascado1
+comando dd ir -1200 -4440 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste bau_de_pe_de_cama "estado=tombado,variante=0" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3c_bau_de_pe_de_cama_tombado_lascado1
+comando dd ir -1200 -4430 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste caixa_de_papelao "estado=inteiro,variante=0" papelao_solto umido1
+sincronizar 1500
+esperar 80
+foto f3c_caixa_de_papelao_umido1
+comando dd ir -1200 -4420 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste embalagem_de_comida "estado=inteiro,variante=0" papelao_dentro umido1
+sincronizar 1500
+esperar 80
+foto f3c_pizza_umido1
+comando dd ir -1200 -4410 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste bau_de_brinquedos "estado=inteiro,variante=0" madeira cinza1
+sincronizar 1500
+esperar 80
+foto f3c_bau_de_brinquedos_cinza1
+comando dd ir -1200 -4400 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste caixas_de_arquivo "estado=inteiro,variante=2" papelao_solto rasgado1
+sincronizar 1500
+esperar 80
+foto f3c_arquivo_pardo_rasgado1
+comando dd ir -1200 -4390 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste caixa_de_papelao "estado=tombado,variante=1" papelao_solto rasgado1
+sincronizar 1500
+esperar 80
+foto f3c_caixa_amarrada_tombada_rasgado1
+comando dd ir -1200 -4380 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste gondola "estado=gasto,variante=0" papelao_dentro desbotado1
+sincronizar 1500
+esperar 80
+foto f3c_gondola_gasta_desbotado1
+comando dd ir -1200 -4370 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste gondola "estado=gasto,variante=0" papelao_dentro desmanchando1
+sincronizar 1500
+esperar 80
+foto f3c_gondola_gasta_desmanchando1
+comando dd ir -1200 -4360 14 0 0
+sincronizar 2000
+esperar 60
+comando dd caixas desgaste prateleira_de_parede "estado=inteiro,variante=0" papelao_dentro desbotado1
+sincronizar 1500
+esperar 80
+foto f3c_prateleira_de_parede_desbotado1
+# ------------------------------------------------------------------------------------------ 3. no mundo (a visão noturna para os de dentro)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+# o mercado: o mesmo caminho do rota-f3 (a gôndola gasta) e a prateleira de parede
+comando dd decoracao ir mercado 0 gondola
+sincronizar 6000
+esperar 400
+comando dd caixas perto gondola 24 3
+sincronizar 2000
+esperar 150
+foto f3_mercado_0_gondola
+comando dd caixas perto prateleira_de_parede 24 3
+sincronizar 2000
+esperar 150
+foto f3c_mercado_0_prateleira_de_parede
+# as Ruínas: o pallet com as caixas e a caixa militar com o sorteio que não dá o inteiro
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd caixas perto "ruinas.pallet[forma=caixas]" 160 4 papelao_dentro naointeiro
+sincronizar 2000
+esperar 150
+foto f3c_ruinas_pallet_com_caixas
+comando dd feira ir 0 quina 14 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.banca_da_feira 96 3 madeira naointeiro
+sincronizar 2000
+esperar 150
+foto f3c_ruinas_banca_da_feira
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd base ir paiol 0 frente 12 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.caixa_militar 160 3 madeira naointeiro
+sincronizar 2000
+esperar 150
+foto f3c_ruinas_caixa_militar
+comando effect clear @s minecraft:night_vision

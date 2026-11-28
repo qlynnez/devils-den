@@ -6,7 +6,8 @@ caixas). As medidas e a junta estão no lab/veiculos/_articulado.py; a caixa da 
 Na frente, o ANEL da junta (aberto no meio: a passagem); as DUAS PORTAS do lado direito, de duas folhas que dobram para dentro (porta_direita,
 logo depois do anel; porta_esquerda, entre o eixo e o motor: o articulado tem 4 portas); o EIXO de trás em z +13, de rodas duplas; atrás, a traseira do ônibus de hoje (lab/veiculos/onibus.py, traseira: as
 lanternas de pé, a tampa do motor presa no alto, o vidro de trás, o letreiro apagado) e o MOTOR debaixo do banco do fundo. As duas cores da
-cidade como na caixa da frente. O acessório: o ar-condicionado (o seu, no teto da de trás). Não amassa.
+cidade como na caixa da frente. Os acessórios: o ar-condicionado (o seu, no teto da de trás) e, desde a frente F6 da rota nova (28/11/2026), a
+SANFONA RASGADA (os restos dela; a inteira some pelo bit 0 das peças que faltam). Não amassa.
 """
 import os
 import sys
@@ -114,11 +115,13 @@ META = {
     "portasDobraveis": True,
     "amassa": False,
     "fundoSemRodas": 3,
-    "extras": {"ar": 0},
+    "extras": {"ar": 0, "sanfona_rasgada": 0},
     "notas": (
         "A CAIXA DE TRÁS do articulado, com a SANFONA no grupo 'casa' (a base 9: o giro da casa, -giro/2 em volta do pivô em z -69; o "
         "Articulados.java põe o pivô dela no da caixa da frente, z +79 lá). PORTAS: as duas à direita, de duas folhas que dobram para dentro: "
         "porta_direita = a da frente dela (logo depois do anel), porta_esquerda = a de trás (entre o eixo e o motor); portaAberta 2 = a tampa do "
-        "motor (presa no alto: xRot +1,3, como a do ônibus de hoje). O acessório: ar=0 (a chance 0: quem liga é o Articulados). Não amassa."
+        "motor (presa no alto: xRot +1,3, como a do ônibus de hoje). Os acessórios em ordem alfabética: ar=0, sanfona_rasgada=1 (a chance 0: "
+        "quem liga é o Articulados; a rasgada, a F6 da rota nova, 28/11/2026, vai junto com o bit 0 das peças que faltam, que esconde a "
+        "sanfona inteira, e os bits 1 a 4 tiram os pedaços dela: lab/veiculos/_articulado.py, sanfona_rasgada). Não amassa."
     ),
 }

@@ -101,6 +101,8 @@ public class DevilsDenDev implements ModInitializer {
 		// a frente 4C da decoração parte 3 (05/11/2026): a câmera e a contagem dos veículos novos e das trocas
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos4C.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa4C.registrar(dispatcher));
+		// a frente F6 da rota nova (28/11/2026): a vitrine do articulado de 2 e de 3 partes montados, em cada pose (/dd articulados vitrine)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosArticulados.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa3C.registrar(dispatcher));
 		// a frente 2S da decoração parte 3 (30/10/2026): /dd saude2s ir COISA INDICE VISTA DIST ALT e /dd saude2s contar RAIO (os setores do
 		// hospital, as peças novas da saúde, as cenas, o socorro e os interiores da base)
@@ -131,6 +133,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4D.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaCampanha.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosFios.registrar(dispatcher));
+		// a F3 da rota nova (28/11/2026): a vitrine das caixas (a mistura pelo cliente) e a câmera na caixa mais perto: /dd caixas
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDasCaixas.registrar(dispatcher));
 		// a Alpha jogável (a R-A1, 19/11/2026; o plano da Alpha, 4.1): as classes de comando das frentes, vazias e já ligadas (cada frente
 		// escreve só na sua; este arquivo é do integrador) e, por último, as raízes /dd criatura, /dd loot, /dd som e /dd graficos (o
 		// RaizesDaAlpha: cada raiz sozinha lista o que há debaixo dela)

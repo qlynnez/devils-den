@@ -1204,7 +1204,9 @@ public final class Sinalizacao {
 		 */
 		private void estacoesDeAluguel(List<Trecho> lista) {
 			long sm = this.centro.semente();
-			int alvo = Math.max(6, Math.min(9, this.centro.raio() / 60 + (int) (this.d2r(sm, 0, 2250) * 2)));
+			// pelo raio SORTEADO e pela área (a J2, 26/11/2026: no disco 30% maior, a densidade de antes; de ~8 a ~12)
+			int alvo = this.centro.pelaArea(Math.max(6, Math.min(9, this.centro.raioSorteado() / 60 + (int) (this.d2r(sm, 0, 2250) * 2))),
+					Povoados.Densidade.COMPARTILHADOS);
 			int cor = this.corDaFrota();
 			List<double[]> meios = new ArrayList<>();
 			int postas = 0;

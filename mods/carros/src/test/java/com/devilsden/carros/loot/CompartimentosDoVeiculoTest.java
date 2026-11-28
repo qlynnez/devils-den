@@ -15,6 +15,7 @@ import java.util.Set;
 import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.carros.Articulados;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
@@ -245,6 +246,9 @@ class CompartimentosDoVeiculoTest {
 		assertEquals("portamalas", tras(TipoDeCarro.HATCH_SEM_TETO, 0).nome());
 		assertEquals("portaluvas", frente(TipoDeCarro.SEDA_SEM_TETO, 0).nome());
 		assertEquals("salao", tras(TipoDeCarro.ONIBUS_ARTICULADO_TRAS, 0).nome());
+		// a caixa do meio do de 3 partes (a frente F6 da rota nova, 28/11/2026): o salão, por trás e pela frente
+		assertEquals("salao", tras(TipoDeCarro.ONIBUS_ARTICULADO_MEIO, 0).nome());
+		assertEquals("salao", frente(TipoDeCarro.ONIBUS_ARTICULADO_MEIO, 0).nome());
 		assertNull(tras(TipoDeCarro.AUTO_DE_LINHA_DO_METRO, 0), "sem as caixas, a plataforma é aberta");
 		assertEquals("caixas", tras(TipoDeCarro.AUTO_DE_LINHA_DO_METRO, TipoDeCarro.AUTO_DE_LINHA_DO_METRO.bit("caixas")).nome());
 		assertEquals("cabine", frente(TipoDeCarro.AUTO_DE_LINHA_DO_METRO, 0).nome());
@@ -344,6 +348,34 @@ class CompartimentosDoVeiculoTest {
 		Carro c = carro(t, 0, 0, extras);
 		double[] p = ponto(c, t.largura / 32.0 + 0.3, -t.comprimento / 32.0 + 0.4);
 		return CompartimentosDoVeiculo.doClique(c, p[0], p[1], p[2]);
+	}
+
+	/**
+	 * O COMPARTIMENTO COERENTE COM A POSE (a frente F6 da rota nova, 28/11/2026; a F0, cortes-final.md, seção 6: "a tombada e a desengatada
+	 * mantêm o compartimento coerente com a pose"): a caixa de trás do articulado deitada de lado (os dois lados, Articulados.deLado) e de nariz
+	 * no chão (Articulados.narizNoChao), em 4 rumos, abre o salão clicada por fora em cada ponta e no meio, a meia altura do que ficou de pé; a
+	 * de lado com a sanfona rasgada (o acessório) também. O clique volta ao modelo pela pose inteira (noModelo), e o modelo e o mundo são inversos.
+	 */
+	@Test
+	void aDeTrasTombadaEADesengatadaAbremOSalao() {
+		TipoDeCarro tt = TipoDeCarro.ONIBUS_ARTICULADO_TRAS;
+		for (float rumo : new float[] {0, 90, 180, 270}) {
+			for (int extras : new int[] {0, tt.bit("sanfona_rasgada")}) {
+				Carro base = carro(tt, rumo, 0, extras);
+				List<Carro> poses = List.of(Articulados.deLado(base, 1, 1.2), Articulados.deLado(base, -1, 1.2), Articulados.narizNoChao(base));
+				for (Carro c : poses) {
+					for (double z : new double[] {-3.5, 0, 3.5}) {
+						// por cima do que ficou de pé: o lado de cima da de lado e o teto da de nariz no chão
+						double[] p = CompartimentosDoVeiculo.noMundo(c, 0, 1.4, z);
+						Compartimento k = CompartimentosDoVeiculo.doClique(c, p[0], p[1], p[2]);
+						assertNotNull(k, tt.nome() + " no rumo " + rumo + ", a rolagem " + c.rolagem() + ", z " + z + ": sem compartimento");
+						assertEquals("salao", k.nome());
+						double[] m = CompartimentosDoVeiculo.noModelo(c, p[0], p[1], p[2]);
+						assertEquals(z, m[2], 1e-6, "o modelo e o mundo não são inversos na pose");
+					}
+				}
+			}
+		}
 	}
 
 	/** O clique na seção de avião 1 bloco abaixo do eixo da fuselagem (abaixo do piso), no meio do comprimento. */

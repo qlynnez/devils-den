@@ -1,6 +1,6 @@
 ---
 title: A mineradora — a pedreira de brita parada na franja das metrópoles, com o minério de ferro empobrecido do dono (a frente 1M da decoração parte 3)
-atualizado: 10/11/2026
+atualizado: 26/11/2026
 cobre: mod Ruínas (o pacote mineradora — Mineradoras, MineradorasDoMundo, PlantaDaMineradora, DesenhosDaMineradora, ObrasDaMineradora, TrechoDeCorreia, PedraDaMina, PoDePedra, RegraDoArranjo —, BlocosDaMineradora, o bloco da 1M do Material e da ObrasDaIndustria.estado, client/CamadasDaMineradora), dev (IrNaMineradora, a fonte variedade/fontes/Mineradora no Fontes.TODAS), lab/gera_mineradora.py, os testes MineradorasTest, PlantaDaMineradoraTest e PreviaDaMineradoraTest e o roteiro d3-mineradora; desde 25/10/2026, o ARRANJO que varia de uma mina para outra (o pedido do dono) com a digital da mina, e a busca do /dd mineradora ir a 32.000 (o roteiro d3-conserto)
 ---
 
@@ -14,6 +14,10 @@ gôndola, nunca solto no subsolo ([[sem-minerios-por-enquanto]]). As linhas exec
 têm a data.
 
 ## Como funciona
+
+> **Desde a J2 (26/11/2026):** o "raio" das folgas desta página é o do DISCO do povoado, 30% maior na área no jogo (a metrópole
+> de 433 a 593, a vila de 103 a 171, a ruína de 16 a 39; [[08-cidades-e-estradas]]): a mina sai mais longe do centro, o sorteio é o de antes e o lugar foi medido de novo
+> (o `SitiosNoMundoEscaladoTest`).
 
 ### O sítio (Ruínas: `Mineradoras`, no molde do aterro sanitário)
 - **Quem tem:** só a metrópole, pelo dado com o `SAL_MINERADORA` (o canal 2100) abaixo da `CHANCE` (72%); uma parte das sorteadas não

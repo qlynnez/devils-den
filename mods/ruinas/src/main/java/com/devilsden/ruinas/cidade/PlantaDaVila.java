@@ -33,6 +33,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *   e lotes vazios. O estilo sai dos pesos do bioma.
  * - **As explosões:** 2 + raio/40 esferas soltas pela vila, que arrancam pedaços dos prédios
  *   (Arquiteto) e espalham entulho.
+ * - **O disco maior (a J2, 26/11/2026):** a grade enche o disco (o raio); as contas que sobem com o tamanho (as explosões, os
+ *   estabelecimentos grandes) saem do raio SORTEADO vezes a escala da área (Povoado.pelaArea), e os limiares (o shopping, o
+ *   hospital) leem o raio sorteado: a densidade e as proporções de antes.
  * - **Os estabelecimentos (M3c2):** os grandes (igreja, mercado, escola, delegacia, hospital,
  *   shopping, bombeiros, galpão) ocupam um quarteirão inteiro, de frente para a rua mais perto do
  *   centro; as lojas de rua, as farmácias e as lojas de conveniência ficam nos lotes de casa, mais na
@@ -232,8 +235,13 @@ public final class PlantaDaVila implements Planta {
 		// prédios: os de antes ficam nos mesmos lugares); sem a 4R, o lote fica vazio
 		PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
 
-		// 5. as explosões
-		int quantas = 2 + raio / 40;
+		// 4e. a regra da J2 da fachada (28/11/2026; FachadasDaJ2): no mapa do jogo, o prédio que repetiria a fachada de outro do mesmo tipo
+		// à vista (fora a casa e o sobrado) sorteia de novo a semente; no fim da lista (o comércio e o posto de saúde já entraram); no mapa
+		// de antes, nada
+		FachadasDaJ2.naoRepetir(planta.predios, vila);
+
+		// 5. as explosões (pela área: a J2)
+		int quantas = vila.pelaArea(2 + vila.raioSorteado() / 40, Povoados.Densidade.EXPLOSOES_DA_VILA);
 		for (int e = 0; e < quantas; e++) {
 			double angulo = povoados.dado(sv, 5, e) * 2 * Math.PI;
 			double distancia = Math.sqrt(povoados.dado(sv, 6, e)) * raio * 0.9;
@@ -351,7 +359,10 @@ public final class PlantaDaVila implements Planta {
 			}
 		}
 		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
-		int quantos = Math.min(livres.size(), 1 + this.vila.raio() / 45);
+		int quantos = Math.min(livres.size(), quantosEstabelecimentos(this.vila));
+		// os da BASE (a revisão da J2, 28/11/2026): os n = 1 + raio sorteado/45 primeiros saem como antes, com o hospital e o shopping; as
+		// vagas a mais da área (pelaArea) seguem a ordem e pulam os dois (soNaBase: a fração de vilas com cada um fica a de antes, o pedido 3.4)
+		int daBase = Math.min(quantos, baseDosEstabelecimentos(this.vila));
 		Tipo[] ordem = {Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO};
 		double[] chance = {0.8, 0.9, 0.85, 0.6, 0.45, 0.25, 0.35, 0.4};
 		// a vocação da vila (a decoração parte 3, a frente 1R, 18/10/2026): a ordem e as chances de cada vila, com o sal próprio; na regra de
@@ -367,13 +378,20 @@ public final class PlantaDaVila implements Planta {
 		// perto do centro; o galpão e os bombeiros, os de fora): cada tipo fica no lugar de sempre, só o conjunto muda. Na regra de antes, os
 		// mesmos sorteios e a mesma ordem de antes
 		List<Tipo> escolhidos = new ArrayList<>();
-		for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
-			Tipo tipo = ordem[k];
-			double sorte = comVocacao ? dadoDaVocacao(this.vila, povoados, tentativa * 16L + k, C_SORTEIO) : povoados.dado(sv, 20 + k, 501);
-			if (tipo == Tipo.SHOPPING && this.vila.raio() < 120 || tipo == Tipo.HOSPITAL && this.vila.raio() < 100 || sorte >= chance[k]) {
-				continue;
+		if (comVocacao) {
+			// a revisão da J2 (28/11/2026): a planta é o planejado (com a regra da 1R nas vagas a mais), na ordem, cortado pelos quarteirões
+			// livres; no mapa de antes, o mesmo laço de antes (as vagas são as da base)
+			List<Tipo> planejados = planejadoEmOrdem(this.vila, povoados, tentativa, quantosEstabelecimentos(this.vila), kitsDasVizinhas(this.vila, povoados, 0));
+			escolhidos.addAll(planejados.subList(0, Math.min(quantos, planejados.size())));
+		} else {
+			for (int k = 0; k < ordem.length && escolhidos.size() < quantos; k++) {
+				Tipo tipo = ordem[k];
+				double sorte = povoados.dado(sv, 20 + k, 501);
+				if (!cabe(tipo, this.vila) || sorte >= chance[k] || escolhidos.size() >= daBase && soNaBase(tipo)) {
+					continue;
+				}
+				escolhidos.add(tipo);
 			}
-			escolhidos.add(tipo);
 		}
 		if (comVocacao) {
 			List<Tipo> deAntes = List.of(Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO);
@@ -476,18 +494,122 @@ public final class PlantaDaVila implements Planta {
 	 * bastando; quando faltam, a vila fica com os primeiros): o conjunto, ordenado pelo nome.
 	 */
 	public static java.util.SortedSet<String> kitPlanejado(Povoado vila, Povoados povoados, int t) {
-		Kit kit = kit(vila, povoados, t);
-		java.util.SortedSet<String> l = new java.util.TreeSet<>();
-		int quantos = 1 + vila.raio() / 45;
-		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
-			Tipo tipo = kit.ordem()[k];
-			if (tipo == Tipo.SHOPPING && vila.raio() < 120 || tipo == Tipo.HOSPITAL && vila.raio() < 100
-					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
-				continue;
+		return nomes(planejadoEmOrdem(vila, povoados, t, quantosEstabelecimentos(vila), kitsDasVizinhas(vila, povoados, 0)));
+	}
+
+	/** Os kits completos guardados, por mundo e pela semente da vila (a conta das vizinhas é recursiva: cada uma, uma vez). */
+	private static final java.util.Map<Povoados, java.util.Map<Long, java.util.SortedSet<String>>> KITS_COMPLETOS = new java.util.WeakHashMap<>();
+
+	/**
+	 * Os KITS COMPLETOS das vizinhas de prioridade maior (a regra da 1R no mapa do jogo, a reverificação da J2, 28/11/2026): a vaga a mais
+	 * que completaria o kit igual ao de uma delas é pulada. No mapa de antes não há vaga a mais, e a regra não entra.
+	 */
+	static java.util.Set<java.util.SortedSet<String>> kitsDasVizinhas(Povoado vila, Povoados povoados, int fundo) {
+		java.util.Set<java.util.SortedSet<String>> l = new java.util.HashSet<>();
+		if (quantosEstabelecimentos(vila) <= baseDosEstabelecimentos(vila) || fundo >= 40) {
+			return l;
+		}
+		long minha = prioridade(vila, povoados);
+		for (Povoado u : vizinhas(vila, povoados)) {
+			long dela = prioridade(u, povoados);
+			if (dela > minha || dela == minha && u.semente() > vila.semente()) {
+				l.add(kitCompleto(u, povoados, fundo + 1));
 			}
+		}
+		return l;
+	}
+
+	/** O kit completo da vila (o planejado na tentativa dela, com a regra da 1R), guardado. */
+	private static java.util.SortedSet<String> kitCompleto(Povoado vila, Povoados povoados, int fundo) {
+		synchronized (KITS_COMPLETOS) {
+			java.util.SortedSet<String> achado = KITS_COMPLETOS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).get(vila.semente());
+			if (achado != null) {
+				return achado;
+			}
+		}
+		java.util.SortedSet<String> kit = nomes(planejadoEmOrdem(vila, povoados, tentativa(vila, povoados), quantosEstabelecimentos(vila),
+				kitsDasVizinhas(vila, povoados, fundo)));
+		synchronized (KITS_COMPLETOS) {
+			KITS_COMPLETOS.computeIfAbsent(povoados, k -> new java.util.HashMap<>()).put(vila.semente(), kit);
+		}
+		return kit;
+	}
+
+	private static java.util.SortedSet<String> nomes(List<Tipo> tipos) {
+		java.util.SortedSet<String> l = new java.util.TreeSet<>();
+		for (Tipo tipo : tipos) {
 			l.add(tipo.name());
 		}
 		return l;
+	}
+
+	/**
+	 * O planejado EM ORDEM (a ordem da escolha) com até 'quantos': os da base (com o hospital e o shopping) e as vagas a mais, que pulam os
+	 * dois (soNaBase) e, na última vaga, o tipo que completaria o kit igual a um dos 'proibidos' (os kits completos das vizinhas de
+	 * prioridade maior: a regra da 1R). A planta pega o começo desta lista, cortado pelos quarteirões livres.
+	 */
+	static List<Tipo> planejadoEmOrdem(Povoado vila, Povoados povoados, int t, int quantos, java.util.Set<java.util.SortedSet<String>> proibidos) {
+		Kit kit = kit(vila, povoados, t);
+		List<Tipo> l = new ArrayList<>();
+		java.util.SortedSet<String> nomes = new java.util.TreeSet<>();
+		int daBase = Math.min(quantos, baseDosEstabelecimentos(vila));
+		for (int k = 0; k < kit.ordem().length && l.size() < quantos; k++) {
+			Tipo tipo = kit.ordem()[k];
+			if (!cabe(tipo, vila) || l.size() >= daBase && soNaBase(tipo)
+					|| dadoDaVocacao(vila, povoados, t * 16L + k, C_SORTEIO) >= kit.chance()[k]) {
+				continue;
+			}
+			if (l.size() >= daBase && l.size() == quantos - 1 && !proibidos.isEmpty()) {
+				java.util.SortedSet<String> completo = new java.util.TreeSet<>(nomes);
+				completo.add(tipo.name());
+				if (proibidos.contains(completo)) {
+					continue;
+				}
+			}
+			l.add(tipo);
+			nomes.add(tipo.name());
+		}
+		return l;
+	}
+
+	/**
+	 * O kit da BASE na tentativa t: os n = 1 + raio sorteado/45 primeiros do planejado (a revisão da J2, 28/11/2026: o número de antes da
+	 * área). A tentativa das vizinhas lê este: a vocação e a base de cada vila ficam as de antes no mapa do jogo. No mapa de antes, é o
+	 * planejado.
+	 */
+	public static java.util.SortedSet<String> kitDaBase(Povoado vila, Povoados povoados, int t) {
+		return planejado(vila, povoados, t, baseDosEstabelecimentos(vila));
+	}
+
+	/** O planejado com até 'quantos': os da base (com o hospital e o shopping) e as vagas a mais, que pulam os dois (soNaBase). */
+	private static java.util.SortedSet<String> planejado(Povoado vila, Povoados povoados, int t, int quantos) {
+		return nomes(planejadoEmOrdem(vila, povoados, t, quantos, java.util.Set.of()));
+	}
+
+	/**
+	 * Quantos estabelecimentos grandes a vila planeja: 1 + raio/45, pelo raio SORTEADO e pela área (a J2: no disco maior, a densidade de
+	 * antes; o planejado e o feito com o mesmo número).
+	 */
+	static int quantosEstabelecimentos(Povoado vila) {
+		return vila.pelaArea(baseDosEstabelecimentos(vila), Povoados.Densidade.ESTABELECIMENTOS_DA_VILA);
+	}
+
+	/** Os da BASE: 1 + raio/45, pelo raio SORTEADO (o número de antes da área; a revisão da J2, 28/11/2026). */
+	static int baseDosEstabelecimentos(Povoado vila) {
+		return 1 + vila.raioSorteado() / 45;
+	}
+
+	/**
+	 * Só nas vagas da BASE (a revisão da J2, 28/11/2026): o hospital e o shopping, os de limiar e um por vila. As vagas a mais da área
+	 * (pelaArea) os pulam: a fração de vilas com cada um fica a de antes (o pedido 3.4); os outros tipos crescem com a área.
+	 */
+	static boolean soNaBase(Tipo tipo) {
+		return tipo == Tipo.HOSPITAL || tipo == Tipo.SHOPPING;
+	}
+
+	/** O estabelecimento cabe no porte da vila? O shopping a partir do raio 120 e o hospital a partir do 100, o raio SORTEADO (a J2). */
+	static boolean cabe(Tipo tipo, Povoado vila) {
+		return !(tipo == Tipo.SHOPPING && vila.raioSorteado() < 120 || tipo == Tipo.HOSPITAL && vila.raioSorteado() < 100);
 	}
 
 	/** As vilas das 8 células de vila em volta (sem ela). */
@@ -506,7 +628,10 @@ public final class PlantaDaVila implements Planta {
 		return Povoados.mistura(vila.semente() ^ SAL_VOCACAO ^ C_PRIORIDADE);
 	}
 
-	/** A tentativa da vila: a primeira cujo kit planejado nenhuma vizinha de prioridade maior tem (a conta delas antes, recursiva, guardada). */
+	/**
+	 * A tentativa da vila: a primeira cujo kit da BASE (kitDaBase: o de antes da área, a revisão da J2, 28/11/2026) nenhuma vizinha de
+	 * prioridade maior tem (a conta delas antes, recursiva, guardada). No mapa de antes, o kit da base é o planejado.
+	 */
 	public static int tentativa(Povoado vila, Povoados povoados) {
 		return tentativa(vila, povoados, 0);
 	}
@@ -524,12 +649,12 @@ public final class PlantaDaVila implements Planta {
 			for (Povoado u : vizinhas(vila, povoados)) {
 				long dela = prioridade(u, povoados);
 				if (dela > minha || dela == minha && u.semente() > vila.semente()) {
-					proibidos.add(kitPlanejado(u, povoados, tentativa(u, povoados, fundo + 1)));
+					proibidos.add(kitDaBase(u, povoados, tentativa(u, povoados, fundo + 1)));
 				}
 			}
 		}
 		int t = 0;
-		while (t < TENTATIVAS - 1 && proibidos.contains(kitPlanejado(vila, povoados, t))) {
+		while (t < TENTATIVAS - 1 && proibidos.contains(kitDaBase(vila, povoados, t))) {
 			t++;
 		}
 		synchronized (TENTATIVAS_ACHADAS) {

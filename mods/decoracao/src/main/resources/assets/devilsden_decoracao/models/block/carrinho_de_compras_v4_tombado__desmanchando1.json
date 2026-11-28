@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
+  "textures": {
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto__desmanchando1_m56edef",
+    "pacotes": "devilsden_decoracao:block/pacotes_gasto__desmanchando1_m4d4b41"
+  }
+}

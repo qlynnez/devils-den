@@ -1,184 +1,1240 @@
 {
   "variants": {
-    "cor=0,facing=north,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca"
-    },
-    "cor=0,facing=east,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
-      "y": 90
-    },
-    "cor=0,facing=south,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
-      "y": 180
-    },
-    "cor=0,facing=west,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
-      "y": 270
-    },
-    "cor=1,facing=north,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida"
-    },
-    "cor=1,facing=east,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
-      "y": 90
-    },
-    "cor=1,facing=south,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
-      "y": 180
-    },
-    "cor=1,facing=west,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
-      "y": 270
-    },
-    "cor=2,facing=north,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada"
-    },
-    "cor=2,facing=east,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
-      "y": 90
-    },
-    "cor=2,facing=south,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
-      "y": 180
-    },
-    "cor=2,facing=west,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
-      "y": 270
-    },
-    "cor=3,facing=north,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza"
-    },
-    "cor=3,facing=east,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
-      "y": 90
-    },
-    "cor=3,facing=south,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
-      "y": 180
-    },
-    "cor=3,facing=west,forma=0": {
-      "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
-      "y": 270
-    },
-    "cor=0,facing=north,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca"
-    },
-    "cor=0,facing=east,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
-      "y": 90
-    },
-    "cor=0,facing=south,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
-      "y": 180
-    },
-    "cor=0,facing=west,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
-      "y": 270
-    },
-    "cor=1,facing=north,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida"
-    },
-    "cor=1,facing=east,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
-      "y": 90
-    },
-    "cor=1,facing=south,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
-      "y": 180
-    },
-    "cor=1,facing=west,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
-      "y": 270
-    },
-    "cor=2,facing=north,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada"
-    },
-    "cor=2,facing=east,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
-      "y": 90
-    },
-    "cor=2,facing=south,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
-      "y": 180
-    },
-    "cor=2,facing=west,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
-      "y": 270
-    },
-    "cor=3,facing=north,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza"
-    },
-    "cor=3,facing=east,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
-      "y": 90
-    },
-    "cor=3,facing=south,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
-      "y": 180
-    },
-    "cor=3,facing=west,forma=1": {
-      "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
-      "y": 270
-    },
-    "cor=0,facing=north,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca"
-    },
-    "cor=0,facing=east,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
-      "y": 90
-    },
-    "cor=0,facing=south,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
-      "y": 180
-    },
-    "cor=0,facing=west,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
-      "y": 270
-    },
-    "cor=1,facing=north,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida"
-    },
-    "cor=1,facing=east,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
-      "y": 90
-    },
-    "cor=1,facing=south,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
-      "y": 180
-    },
-    "cor=1,facing=west,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
-      "y": 270
-    },
-    "cor=2,facing=north,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada"
-    },
-    "cor=2,facing=east,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
-      "y": 90
-    },
-    "cor=2,facing=south,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
-      "y": 180
-    },
-    "cor=2,facing=west,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
-      "y": 270
-    },
-    "cor=3,facing=north,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza"
-    },
-    "cor=3,facing=east,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
-      "y": 90
-    },
-    "cor=3,facing=south,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
-      "y": 180
-    },
-    "cor=3,facing=west,forma=2": {
-      "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
-      "y": 270
-    }
+    "cor=0,facing=north,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=east,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=south,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=west,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_branca__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=north,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=east,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=south,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=west,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_encardida__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=north,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=east,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=south,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=west,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_amarelada__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=north,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=east,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=south,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=west,forma=0": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_fechada_cinza__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=north,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=east,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=south,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=west,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_branca__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=north,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=east,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=south,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=west,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_encardida__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=north,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=east,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=south,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=west,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=north,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=east,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=south,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=west,forma=1": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_aberta_cinza__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=north,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=east,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=south,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=0,facing=west,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_branca__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=north,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=east,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=south,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=1,facing=west,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_encardida__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=north,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=east,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=south,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=2,facing=west,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_amarelada__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=north,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto2",
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=east,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
+        "y": 90,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto2",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=south,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
+        "y": 180,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto2",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "cor=3,facing=west,forma=2": [
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza",
+        "y": 270,
+        "weight": 18
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__rachado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_carros:block/caixa_de_isopor_quebrada_cinza__sem_canto2",
+        "y": 270,
+        "weight": 5
+      }
+    ]
   }
 }

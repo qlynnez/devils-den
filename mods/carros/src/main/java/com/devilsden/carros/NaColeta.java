@@ -105,11 +105,15 @@ public final class NaColeta {
 		return novos;
 	}
 
-	/** Quantos caminhões a cidade tem (o sorteio de Poisson com o λ dela, no máximo MAXIMO). */
+	/**
+	 * Quantos caminhões a cidade tem (o sorteio de Poisson com o λ dela, no máximo MAXIMO). O λ é pela área: o da metrópole pelo raio do
+	 * disco ao quadrado; o da vila, desde a J2 (26/11/2026: os povoados 30% maiores na área), vezes a escala da área do disco maior (a conta
+	 * "metros de rua ÷ 50 km": a rua cresce com a área). No mundo de antes, a escala é 1 e o λ é o de antes.
+	 */
 	static int quantos(Povoado cidade, SplittableRandom r) {
 		boolean antes = Variacoes.deAntes();
 		double lambda = cidade.tipo() == Povoados.Tipo.METROPOLE ? (antes ? POR_METROPOLE_DE_ANTES : POR_METROPOLE) * Math.pow(cidade.raio() / RAIO_DE_REFERENCIA, 2)
-				: antes ? POR_VILA_DE_ANTES : POR_VILA;
+				: (antes ? POR_VILA_DE_ANTES : POR_VILA) * cidade.escalaDaArea();
 		double limite = Math.exp(-lambda);
 		double p = r.nextDouble();
 		int n = 0;

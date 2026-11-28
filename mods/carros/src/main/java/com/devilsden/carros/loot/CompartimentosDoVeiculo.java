@@ -211,7 +211,9 @@ public final class CompartimentosDoVeiculo {
 					: cacamba(0.20), cabine());
 			case HATCH_SEM_TETO -> List.of(portaMalas(9, 0.30), portaLuvas(0.20));
 			case SEDA_SEM_TETO -> List.of(portaMalas(9, 0.35), portaLuvas(0.20));
-			case ONIBUS_ARTICULADO, ONIBUS_ARTICULADO_TRAS -> List.of(
+			// a caixa do meio do de 3 partes (a frente F6 da rota nova, 28/11/2026) guarda como as outras duas; a de trás tombada e a desengatada
+			// também: o salão é de todo o lado (a zona TODAS) e o clique usa a pose inteira (noModelo: a rolagem e a arfagem)
+			case ONIBUS_ARTICULADO, ONIBUS_ARTICULADO_TRAS, ONIBUS_ARTICULADO_MEIO -> List.of(
 					new Compartimento("salao", "Salão", Zona.TODAS, TabelasDoLoot.Veiculo.BAGAGEIRO.tabela(), 18, 0.40, false));
 			case AUTO_DE_LINHA_DO_METRO -> tem(t, extras, "caixas")
 					? List.of(new Compartimento("caixas", "Caixas", Zona.TRAS, TabelasDoLoot.CARGA, 9, 0.25, false), cabine())

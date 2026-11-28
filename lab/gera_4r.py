@@ -136,4 +136,7 @@ if __name__ == "__main__":
         loot(nome)
     nomes_e_tags()
     conferir()
+    # a F3 da rota nova (28/11/2026): a caixa de madeira dos dentes soltos na mistura pelo cliente (os desgastes do mesmo volume; o lab/mistura_das_caixas.py) (depois do conferir: ele lê a chave de um modelo só)
+    import mistura_das_caixas
+    mistura_das_caixas.misturar("devilsden_ruinas", ASSETS, {"dentes_soltos": (("r4_caixa_de_madeira",), "solto")})
     previa()

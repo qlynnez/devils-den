@@ -13,6 +13,9 @@ import net.minecraft.server.level.ServerLevel;
  * semente-no-terreno-vem-de-um-ruido), misturada com um número próprio para os povoados não
  * seguirem os vulcões. Nada nasce dentro das regiões vulcânicas. Um objeto por mundo, guardado
  * (o Povoados guarda as vilas já calculadas).
+ *
+ * Desde a J2 (26/11/2026), o mapa do jogo é o Povoados.doJogo: os povoados 30% maiores na área, nos mesmos centros. Quem lê o mapa
+ * do jogo (o Rodovias.de, o nascer pela dificuldade da J1) passa por aqui.
  */
 public final class SalDosPovoados {
 	private static final Map<ServerLevel, Povoados> POR_MUNDO = new WeakHashMap<>();
@@ -23,8 +26,12 @@ public final class SalDosPovoados {
 	public static synchronized Povoados de(ServerLevel level) {
 		return POR_MUNDO.computeIfAbsent(level, mundo -> {
 			long salDosVulcoes = SalDosVulcoes.de(mundo);
-			return new Povoados(Povoados.mistura(salDosVulcoes ^ 0x50F0AD05_C1DADE5L),
-					(x, z) -> Vulcoes.naRegiao(salDosVulcoes, x, z));
+			return Povoados.doJogo(salDoMundo(salDosVulcoes), (x, z) -> Vulcoes.naRegiao(salDosVulcoes, x, z));
 		});
+	}
+
+	/** O sal dos povoados a partir do sal dos vulcões do mundo (o mesmo do jogo; os testes do mundo escalado o usam). */
+	public static long salDoMundo(long salDosVulcoes) {
+		return Povoados.mistura(salDosVulcoes ^ 0x50F0AD05_C1DADE5L);
 	}
 }

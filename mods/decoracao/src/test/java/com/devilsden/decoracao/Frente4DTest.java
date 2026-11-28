@@ -42,6 +42,20 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class Frente4DTest {
 	/**
+	 * A regra de antes da J2 (28/11/2026: o corrimão do corredor do hospital de 65% para 55%): as provas desta classe afirmam as digitais de
+	 * antes dela (a HOSPITAL mudava); a prova da J2 é o medidor (o teto do item que não define o cômodo).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * A regra de antes da B4 dos ajustes da Alpha (22/11/2026: o passe final, nada dentro de nada): as provas desta classe afirmam o mundo de
 	 * antes dela (as digitais, os limites, os mínimos); a prova da B4 é o NadaDentroDeNadaTest.
 	 */

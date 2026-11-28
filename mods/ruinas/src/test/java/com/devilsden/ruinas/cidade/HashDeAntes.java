@@ -27,7 +27,9 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * O hash é o FNV-1a de 64 bits do texto de cada coisa, feito por reflexão, sem toString de objeto (o toString de um array é o endereço, e o
  * hashCode de um enum muda de uma execução para outra): os records pelos componentes, as listas em ordem, os conjuntos e os mapas ordenados
  * pelo texto, os doubles pelos bits, os enums pelo nome; uma classe que não é record nem coleção entra pelo toString só se ela o declara (a
- * Queda das Ruínas), senão só pelo nome. Os componentes de tempo (ms, tempos) ficam de fora: mudam a cada execução.
+ * Queda das Ruínas), senão só pelo nome. Os componentes de tempo (ms, tempos) ficam de fora: mudam a cada execução. O raio sorteado do
+ * Povoado (a J2, 26/11/2026) fica de fora quando é o próprio raio (o mundo de antes): o texto das digitais é o de antes da J2, letra a
+ * letra; no mundo escalado (o raio sorteado menor que o disco), ele entra.
  * <p>
  * As 3 metrópoles saem do sorteio da queda com o sal e o canal que a parte a escolheu ANTES de escrever a queda (SAL e C_TEM, iguais aos da
  * QuedaNaMetropole: o QuedaNaMetropoleTest confere): a primeira sem a queda, na ordem das células, de raio 492 ou mais (com aeroporto), a
@@ -95,6 +97,10 @@ public final class HashDeAntes {
 			t.append(o.getClass().getSimpleName()).append('(');
 			for (RecordComponent c : o.getClass().getRecordComponents()) {
 				if (SEM.contains(c.getName())) {
+					continue;
+				}
+				// a J2: o componente novo do Povoado não muda o texto do mundo de antes (as digitais)
+				if (o instanceof com.devilsden.ruinas.povoado.Povoados.Povoado p && "raioSorteado".equals(c.getName()) && p.raioSorteado() == p.raio()) {
 					continue;
 				}
 				t.append(c.getName()).append('=');

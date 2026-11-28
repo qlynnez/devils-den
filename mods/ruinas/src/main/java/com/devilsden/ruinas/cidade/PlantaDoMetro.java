@@ -20,7 +20,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * (`docs/design/estudos/m4a1/`, o metrô), com a via da ferrovia (a bitola larga, D1). Conta pura, sem nada do Minecraft:
  * feita uma vez, dentro da planta da metrópole (PlantaDaMetropole), antes dos lotes, que desviam dos acessos.
  *
- * - QUEM TEM: a metrópole de raio RAIO_MINIMO (465) ou mais, ~37% delas.
+ * - QUEM TEM: a metrópole de raio RAIO_MINIMO (465) ou mais, ~37% delas. Desde a J2 (26/11/2026), o raio SORTEADO (o de antes da
+ *   escala dos 30% na área: o porteDoMetro), e a fração fica a aprovada; a rede e as pontas usam o disco.
  * - A REDE: de 1 a 3 linhas retas, sempre debaixo das AVENIDAS da grade (a do centro e cada terceira linha). A linha 1
  *   passa debaixo da praça em 75% das cidades; a 2ª é a perpendicular (a cruz das avenidas do centro em 60%); a 3ª é uma
  *   paralela que cruza alguma perpendicular. As linhas de um eixo são RASAS (a vala de teto reto, 10 blocos abaixo do
@@ -44,7 +45,10 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * CANAIS). ⚑ Todos os números são proposta do agente, para o dono ajustar pelas fotos.
  */
 public final class PlantaDoMetro {
-	/** O corte: só a metrópole deste raio para cima tem metrô (o raio vai de 380 a 520; ~37% das metrópoles). */
+	/**
+	 * O corte: só a metrópole deste raio SORTEADO para cima tem metrô (o raio sorteado vai de 380 a 520; ~37% das metrópoles). Pelo
+	 * sorteado, e não pelo disco (a J2): no disco de 433 a 593, quase toda metrópole passaria (a memória metro-e-aeroportos-aprovados).
+	 */
 	public static final int RAIO_MINIMO = 465;
 	/** O sal do metrô: a semente da metrópole misturada com ele (nunca a semente crua). */
 	static final long SAL = 0x6D65_7472_6F00_4D31L;
@@ -490,7 +494,7 @@ public final class PlantaDoMetro {
 	 */
 	static PlantaDoMetro de(PlantaDaMetropole planta, Povoados povoados, Predicate<int[]> cabeLote) {
 		Povoado m = planta.metropole();
-		if (m.raio() < RAIO_MINIMO) {
+		if (!porteDoMetro(m)) {
 			return null;
 		}
 		PlantaDoMetro metro = new PlantaDoMetro(povoados, m);
@@ -502,13 +506,20 @@ public final class PlantaDoMetro {
 		return metro.linhas.isEmpty() ? null : metro;
 	}
 
+	/** A metrópole tem o porte do metrô? (o raio SORTEADO a partir do RAIO_MINIMO; a planta ainda pode não caber nenhuma linha) */
+	public static boolean porteDoMetro(Povoado m) {
+		return m.raioSorteado() >= RAIO_MINIMO;
+	}
+
 	/** As linhas da rede (seção 2 do estudo): quantas, quais avenidas e as pontas. */
 	private List<Eixo> rede(PlantaDaMetropole planta) {
 		long sm = this.semente;
 		int raio = this.metropole.raio();
 		int q = planta.q();
-		double p2 = 0.3 + 0.7 * entre01((raio - 465) / 40.0);
-		double p3 = 0.5 * entre01((raio - 490) / 30.0);
+		// as chances de 2 e 3 linhas pelo raio SORTEADO (a J2: as proporções de antes); a 3ª linha cabe pelo disco (o 0,6 do raio)
+		int sorteado = this.metropole.raioSorteado();
+		double p2 = 0.3 + 0.7 * entre01((sorteado - 465) / 40.0);
+		double p3 = 0.5 * entre01((sorteado - 490) / 30.0);
 		int quantas = this.dado(sm, 0, C_LINHAS) < p2 ? (this.dado(sm, 0, C_TERCEIRA) < p3 ? 3 : 2) : 1;
 		boolean ns1 = this.dado(sm, 0, C_EIXO) < 0.5;
 		List<Eixo> eixos = new ArrayList<>();

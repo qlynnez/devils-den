@@ -1,79 +1,709 @@
 {
   "variants": {
-    "estado=inteiro,facing=north": {
-      "model": "devilsden_decoracao:block/engradados"
-    },
-    "estado=inteiro,facing=east": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 90
-    },
-    "estado=inteiro,facing=south": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 180
-    },
-    "estado=inteiro,facing=west": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 270
-    },
-    "estado=gasto,facing=north": {
-      "model": "devilsden_decoracao:block/engradados_gasto"
-    },
-    "estado=gasto,facing=east": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=south": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=west": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=north": {
-      "model": "devilsden_decoracao:block/engradados_tombado"
-    },
-    "estado=tombado,facing=east": {
-      "model": "devilsden_decoracao:block/engradados_tombado",
-      "y": 90
-    },
-    "estado=tombado,facing=south": {
-      "model": "devilsden_decoracao:block/engradados_tombado",
-      "y": 180
-    },
-    "estado=tombado,facing=west": {
-      "model": "devilsden_decoracao:block/engradados_tombado",
-      "y": 270
-    },
-    "estado=aberto,facing=north": {
-      "model": "devilsden_decoracao:block/engradados"
-    },
-    "estado=aberto,facing=east": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 90
-    },
-    "estado=aberto,facing=south": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 180
-    },
-    "estado=aberto,facing=west": {
-      "model": "devilsden_decoracao:block/engradados",
-      "y": 270
-    },
-    "estado=quebrado,facing=north": {
-      "model": "devilsden_decoracao:block/engradados_gasto"
-    },
-    "estado=quebrado,facing=east": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=south": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=west": {
-      "model": "devilsden_decoracao:block/engradados_gasto",
-      "y": 270
-    }
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 90,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 180,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 270,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 90,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 180,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 270,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado",
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto2",
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado",
+        "y": 90,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado",
+        "y": 180,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado",
+        "y": 270,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__desbotado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__rachado2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_tombado__sem_canto2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 90,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 180,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/engradados",
+        "y": 270,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__desbotado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__rachado2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados__sem_canto2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 90,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 180,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto",
+        "y": 270,
+        "weight": 14
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__desbotado2",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__rachado2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/engradados_gasto__sem_canto2",
+        "y": 270,
+        "weight": 3
+      }
+    ]
   }
 }

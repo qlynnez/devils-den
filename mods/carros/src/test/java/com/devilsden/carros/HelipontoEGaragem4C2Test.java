@@ -70,7 +70,8 @@ class HelipontoEGaragem4C2Test {
 		int k1 = Math.floorDiv(c.mestreZ(), 16) * 16;
 		QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, k0, k1, k0 + 15, k1 + 15);
 		Estacionar.DeAntes da = RegraDa4C2.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, k0, k1, q, false));
-		Estacionar.DeAntes dh = Estacionar.veiculosDoChunk(r, k0, k1, q, false);
+		// a F6 da rota nova (28/11/2026) fica de fora: as variações do articulado e os carros que elas tiram têm a prova delas (ArticuladosTest)
+		Estacionar.DeAntes dh = RegraDaF6.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, k0, k1, q, false));
 		assertFalse(da.carros().contains(c), doQue + " na regra de antes da 2ª parte");
 		assertTrue(dh.carros().contains(c) || !q.planos().isEmpty(), doQue + " fora da lista do chunk dele");
 	}

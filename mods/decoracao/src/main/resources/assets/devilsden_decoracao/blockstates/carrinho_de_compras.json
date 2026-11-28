@@ -12,9 +12,24 @@
     "estado=inteiro,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3"
     },
-    "estado=inteiro,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4"
-    },
+    "estado=inteiro,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5"
     },
@@ -64,10 +79,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 90
     },
-    "estado=inteiro,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 90
-    },
+    "estado=inteiro,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 90
@@ -128,10 +161,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 180
     },
-    "estado=inteiro,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 180
-    },
+    "estado=inteiro,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 180
@@ -192,10 +243,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 270
     },
-    "estado=inteiro,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 270
-    },
+    "estado=inteiro,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 270
@@ -252,9 +321,24 @@
     "estado=gasto,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto"
     },
-    "estado=gasto,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto"
-    },
+    "estado=gasto,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto"
     },
@@ -304,10 +388,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 90
     },
-    "estado=gasto,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 90
-    },
+    "estado=gasto,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 90
@@ -368,10 +470,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 180
     },
-    "estado=gasto,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 180
-    },
+    "estado=gasto,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 180
@@ -432,10 +552,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 270
     },
-    "estado=gasto,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 270
-    },
+    "estado=gasto,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 270
@@ -492,9 +630,24 @@
     "estado=tombado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_tombado"
     },
-    "estado=tombado,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado"
-    },
+    "estado=tombado,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_tombado"
     },
@@ -544,10 +697,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_tombado",
       "y": 90
     },
-    "estado=tombado,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
-      "y": 90
-    },
+    "estado=tombado,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_tombado",
       "y": 90
@@ -608,10 +779,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_tombado",
       "y": 180
     },
-    "estado=tombado,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
-      "y": 180
-    },
+    "estado=tombado,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_tombado",
       "y": 180
@@ -672,10 +861,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_tombado",
       "y": 270
     },
-    "estado=tombado,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
-      "y": 270
-    },
+    "estado=tombado,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_tombado__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_tombado",
       "y": 270
@@ -732,9 +939,24 @@
     "estado=aberto,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3"
     },
-    "estado=aberto,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4"
-    },
+    "estado=aberto,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5"
     },
@@ -784,10 +1006,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 90
     },
-    "estado=aberto,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 90
-    },
+    "estado=aberto,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 90
@@ -848,10 +1088,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 180
     },
-    "estado=aberto,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 180
-    },
+    "estado=aberto,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 180
@@ -912,10 +1170,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3",
       "y": 270
     },
-    "estado=aberto,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
-      "y": 270
-    },
+    "estado=aberto,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5",
       "y": 270
@@ -972,9 +1248,24 @@
     "estado=quebrado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto"
     },
-    "estado=quebrado,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto"
-    },
+    "estado=quebrado,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto"
     },
@@ -1024,10 +1315,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 90
     },
-    "estado=quebrado,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 90
-    },
+    "estado=quebrado,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 90
@@ -1088,10 +1397,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 180
     },
-    "estado=quebrado,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 180
-    },
+    "estado=quebrado,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 180
@@ -1152,10 +1479,28 @@
       "model": "devilsden_decoracao:block/carrinho_de_compras_v3_gasto",
       "y": 270
     },
-    "estado=quebrado,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
-      "y": 270
-    },
+    "estado=quebrado,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/carrinho_de_compras_v4_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/carrinho_de_compras_v5_gasto",
       "y": 270

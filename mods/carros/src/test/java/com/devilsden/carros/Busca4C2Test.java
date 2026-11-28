@@ -179,6 +179,10 @@ class Busca4C2Test {
 			}
 			// o ônibus articulado (Articulados, 12/11/2026): a caixa da frente, na lista do chunk do meio dela (abaixo)
 			case "onibus_articulado" -> assertEquals(TipoDeCarro.ONIBUS_ARTICULADO, c.tipo(), doQue);
+			// as variações do articulado (a F6 da rota nova, 28/11/2026; Articulados.NA_BUSCA): a caixa da frente da variação, na lista do chunk do
+			// meio dela (abaixo); o alvo é a caixa da frente de antes (o ArticuladosTest confere)
+			case "articulado_canivete", "articulado_rasgado", "articulado_desengatado", "articulado_tombado" ->
+				assertEquals(TipoDeCarro.ONIBUS_ARTICULADO, c.tipo(), doQue);
 			// a seção B (12/11/2026): o fora de estrada nos cavaletes da oficina da mina (OficinaDaMina4C2; na lista do chunk dele, abaixo) e o
 			// carrinho de bordo meio enterrado (CarrinhoEnterrado: o carrinho da chapa dos destroços da queda, nos miúdos do chunk dele)
 			case "fora_de_estrada_na_oficina" -> {

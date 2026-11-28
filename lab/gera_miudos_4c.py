@@ -196,6 +196,9 @@ def gerar():
                         v["y"] = y
                     variantes[f"cor={j},facing={facing},forma={i}"] = v
         escrever(pasta_bs, bloco, {"variants": variantes})
+    # a F3 da rota nova (28/11/2026): a caixa de isopor (as 4 cores: o rachado e o sem canto) na mistura pelo cliente (os desgastes do mesmo volume; o lab/mistura_das_caixas.py)
+    import mistura_das_caixas
+    mistura_das_caixas.misturar("devilsden_carros", ASSETS, {"caixa_de_isopor": (tuple(f"caixa_de_isopor_{c}" for c, _ in BLOCOS["caixa_de_isopor"][1]), "solto")})
 
 
 def nomes_e_tag():

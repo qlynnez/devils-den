@@ -2182,6 +2182,40 @@ repete as 3 áreas do DEPOIS com o mesmo código (o tamanho da variação da lav
 águas (`b4_aguas2`, com a chave das cores e a máscara dos rios calibrada). O mundo é o `teste_rn_b4`, a semente 20261003. A comparação
 do ANTES, do DEPOIS e do CONTROLE (o `contagem.json` e as imagens de cada área) e o resultado estão no doc 06.
 
+### A J2 dos ajustes da Alpha (26/11/2026): o mundo escalado nos testes, o medidor no mundo do jogo e o roteiro ajuste-j2-povoados
+Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% maiores, na área"). O jogo usa o `Povoados.doJogo`; o
+`new Povoados(sal, proibido)` de 2 argumentos é o mapa de antes, o de todos os testes de antes e das digitais.
+
+- **As provas do mundo escalado** (as Ruínas): o `PovoadosEscaladosTest` (64 × 64 km no sal do `PovoadosTest`: os mesmos centros, as
+  folgas, toda vila com estrada, as frações pelo raio sorteado, o `pelaArea`, o texto do povoado, o mundo da semente do dono perto do
+  spawn e a DIGITAL nova do mundo escalado, a linha `[medida]`), o `PlantasEscaladasTest` (o mundo 11 do `HashDeAntes` nos dois mapas:
+  os prédios por km², as explosões, os estabelecimentos, os bloqueios, o metrô, a borda e o tempo da planta) e o
+  `SitiosNoMundoEscaladoTest` (o mundo 11 inteiro: o aeroporto, a indústria, a base, o presídio, o aterro, a mina, a pista de terra, o
+  pátio da ferrovia e as quedas do ermo, sorteados e achados nos dois mapas).
+- **O medidor** (`VariedadeTest`): as medidas dele passam pelo `mundoDoJogo(sal)`, o MAPA DO JOGO, no build e na cheia
+  (`-Dvariedade=cheia`); o mapa de antes, à mão, com `-Dvariedade=antes` ou `cheia-antes`. A decisão do integrador de 28/11/2026 (depois da
+  parada de 27/11, quando 16 checagens da cheia furavam no mapa do jogo): as catracas por caminhada subiram ao medido no mapa do jogo (antes → depois): o arranjo do posto 0,60 → 0,633; as silhuetas
+  repetidas ÷ vista da oficina 0,64 → 0,644, do galpão 0,54 → 0,590, da loja 0,39 → 0,402, da conveniência 0,27 → 0,283, da farmácia
+  0,24 → 0,256 e da torre 0,83 → 0,840; o veículo gêmeo 0,13 → 0,133; a bicicleta em cima 0,34 → 0,367; o caminhão de lixo 0,567 →
+  0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
+  vê mais prédios (a repetição ÷ vista sobe); no galpão, também as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 3º galpão de quarteirão (17 de 150 metrópoles) e o 2º fica mais comum (59 → 71 de 150); a escola e o mercado também estão nas 7 entradas novas, junto da subida das duas catracas deles. Depois da revisão (28/11/2026), subiram de novo ao medido a oficina 0,648, o galpão 0,614, a escola 0,195 e o mercado 0,132
+  (as do dono, 25/10/2026), a bicicleta 0,383 e o bota-fora 0,467. Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
+  geração (os bloqueios militares: a `BasesDoMundo`; a fachada: o `FachadasDaJ2`), e o corrimão do corredor do hospital desceu de 65% para
+  55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). As duas que sobravam (a
+  decisão do integrador de 28/11/2026): no mapa do jogo, a fachada igual fora de casa e sobrado vai a ≤ 1 por caminhada (dois esqueletos
+  de vilas a ~4,5 km, nunca à vista ao mesmo tempo; a pergunta vai ao dono, o padrão é aceitar) e a correção dos bloqueios com
+  acampamento vai de 0,77 a 1 (0,778 medido: o chão torto mais longe da cidade; 80% das entradas e 71% das bases, contra 88% e 83%); no
+  mapa de antes, ficam ≤ 0 e de 0,8 a 1 (o `Relatorio.duros` e o `Relatorio.correcoes` com o `mapaDoJogo`). O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
+  `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). ⚠ Duas vagas leves no mesmo worktree ao mesmo tempo apagam os resultados uma da
+  outra (27/11/2026: o `java.io.EOFException` numa e o `NoSuchFileException` do `in-progress-results-generic.bin` na outra, e nenhum XML).
+  ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros
+  e a decoração guardam contas em mapas estáticos pela semente: os dois mapas do mesmo sal nunca na mesma classe de teste (o Carros
+  esquece os dele depois de cada classe, o `EsquecerDepoisDaClasse`; a decoração, não).
+- **O roteiro `ajuste-j2-povoados.txt`** (o mundo novo `teste_j2_povoados`, a semente do dono -977011983113982915): o `dd povoados` em
+  volta do spawn, a vila e a metrópole mais perto de cima e da rua (a câmera da vila no anel novo, r ≈ 156, e a da metrópole na borda de antes, r 425, de frente para o centro; o `dd ir` põe a câmera em X, Z, sem recuo), e a 1ª visita à
+  metrópole pelo `dd metropole ir rotatoria 0 cima 0 6` (o tempo: a linha "Can't keep up" do servidor). O ANTES roda no main
+  (`75f4226c`) no próprio worktree da J2 (o checkout do main, o roteiro fora do Git), o DEPOIS no ramo.
+
 ### A frente AR0b da rota nova (28/11/2026): os roteiros rota-ar0b, a área grande em ladrilhos
 A medida da oferta da Floresta Morta para as fazendas (o pedido em `docs/design/estudos/rota-nova/pedidos/AR0b.md`; o resultado no
 [[06-o-chao-do-mundo]], "A oferta da Floresta Morta para as fazendas"). Só o `/dd biomas`, no código do main, sem mudar os mods:

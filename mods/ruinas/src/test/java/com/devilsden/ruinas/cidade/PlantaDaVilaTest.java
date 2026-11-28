@@ -225,7 +225,21 @@ class PlantaDaVilaTest {
 	 */
 	@Test
 	void aVocacaoVariaOKitENaoRepeteOdaVizinha() {
-		Povoados p = HashDeAntes.povoados(HashDeAntes.MUNDO);
+		vocacao(HashDeAntes.povoados(HashDeAntes.MUNDO), "o mapa de antes");
+	}
+
+	/**
+	 * A 1R NO MAPA DO JOGO (a reverificação da J2, 28/11/2026): as vagas a mais da área completavam o kit igual ao de uma vizinha (3,47% dos
+	 * pares); com a regra da 1R nas vagas a mais (PlantaDaVila.planejadoEmOrdem), o mesmo ≤ 1% do mapa de antes.
+	 */
+	@Test
+	void aVocacaoNoMapaDoJogo() {
+		long sal = HashDeAntes.MUNDO;
+		vocacao(Povoados.doJogo(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> com.devilsden.terra.vulcao.Vulcoes.naRegiao(sal, x, z)),
+				"o mapa do jogo");
+	}
+
+	static void vocacao(Povoados p, String mapa) {
 		Map<Long, Povoado> vilas = vilasDoMundo(p);
 		Map<Long, SortedSet<String>> novo = new HashMap<>();
 		Map<Long, SortedSet<String>> velho = new HashMap<>();
@@ -306,7 +320,7 @@ class PlantaDaVilaTest {
 				aqui = proxima;
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a vocação em %d vilas do mundo 11: %s; vizinhas com o mesmo kit %d de %d pares (antes %d); a igreja %.0f%%, "
+		System.out.printf(Locale.ROOT, "[medida] a vocação (" + mapa + ") em %d vilas do mundo 11: %s; vizinhas com o mesmo kit %d de %d pares (antes %d); a igreja %.0f%%, "
 				+ "o mercado %.0f%%, a escola %.0f%% (antes %.0f, %.0f, %.0f%%); o mesmo kit por caminhada de 10 km pela rede %.2f (antes %.2f; %.1f vilas por caminhada)%n",
 				vilas.size(), vocacoes, iguaisNovo, pares, iguaisVelho, 100 * fracNovo[0], 100 * fracNovo[1], 100 * fracNovo[2], 100 * fracVelho[0],
 				100 * fracVelho[1], 100 * fracVelho[2], repNovo / (double) caminhadas, repVelho / (double) caminhadas, vistas / (double) caminhadas);

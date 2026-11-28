@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/banca_da_feira_seca",
+  "textures": {
+    "caixote": "devilsden_ruinas:block/banca_caixote__lascado1_m2af0ed"
+  }
+}

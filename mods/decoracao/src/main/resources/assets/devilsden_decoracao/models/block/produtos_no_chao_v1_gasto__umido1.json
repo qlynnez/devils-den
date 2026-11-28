@@ -1,0 +1,112 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3d_pacote_gasto",
+    "d3d_pacote": "devilsden_decoracao:block/d3d_pacote_gasto",
+    "d3d_grao": "devilsden_decoracao:block/d3d_grao_gasto",
+    "d3d_pacote__umido1_lado": "devilsden_decoracao:block/d3d_pacote_gasto__umido_lado1_m88d8f8",
+    "d3d_pacote__umido1_topo": "devilsden_decoracao:block/d3d_pacote_gasto__umido_topo1"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0,
+        4
+      ],
+      "to": [
+        10.5,
+        2.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            13.8,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3d_pacote__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            13.8,
+            10.5,
+            16.0
+          ],
+          "texture": "#d3d_pacote__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            4,
+            13.8,
+            12,
+            16.0
+          ],
+          "texture": "#d3d_pacote__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            4,
+            13.8,
+            12,
+            16.0
+          ],
+          "texture": "#d3d_pacote__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4,
+            10.5,
+            12
+          ],
+          "texture": "#d3d_pacote__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4,
+            10.5,
+            12
+          ],
+          "texture": "#d3d_pacote__umido1_topo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        0.12,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#d3d_grao"
+        }
+      }
+    }
+  ]
+}

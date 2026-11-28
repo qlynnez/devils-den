@@ -1,6 +1,6 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
-atualizado: 13/11/2026
+atualizado: 26/11/2026
 cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt; desde 05/11/2026, a indústria por dentro da 3I (o Industria3I da decoração: a prensa, o posto de solda, a esteira, os EPIs, a porta-pallet desabada, o relógio de ponto, a placa por dentro, o turno interrompido); desde 10/11/2026, a indústria por dentro da 4A (o Industria4A da decoração: o vestiário e o laboratório, o reator, a ensacadeira, o banco de baterias, o caldeirão, o carrinho de mão, os miúdos, o pé dos silos, o extintor e o relógio de parede); desde 13/11/2026, o abrigo de mangueira nos galpões (o Emergencia4S da decoração, a frente 4S)
 ---
 
@@ -35,6 +35,10 @@ Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétr
 (o laço do `Paleteiras`), e a usina nuclear, a mina e a siderúrgica com minério (fora de propósito: a lore e a regra "sem minérios").
 
 ## Onde fica (Industrias, a conta pura)
+
+> **Desde a J2 (26/11/2026):** o "raio" das folgas desta página é o do DISCO do povoado, 30% maior na área no jogo (a metrópole
+> de 433 a 593, a vila de 103 a 171, a ruína de 16 a 39; [[08-cidades-e-estradas]]): o distrito sai mais longe do centro, o sorteio é o de antes e o lugar foi medido de
+> novo (o `SitiosNoMundoEscaladoTest`).
 
 - QUEM TEM: a **metrópole**, pelo dado da semente dela com o sal próprio (`Industrias.CHANCE`, 60%); uma parte não acha lugar.
   **Medido (16/10/2026, `IndustriasTest`, os mundos de teste 11 e 22, 98 × 98 km cada, no chão de relevo):** 83 de 247 metrópoles com

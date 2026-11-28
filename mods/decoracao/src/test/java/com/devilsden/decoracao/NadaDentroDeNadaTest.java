@@ -21,6 +21,20 @@ import com.devilsden.ruinas.cidade.Volume;
  * o print 4 do dono).
  */
 class NadaDentroDeNadaTest {
+	/**
+	 * A regra de antes da J2 (28/11/2026: o corrimão do corredor do hospital de 65% para 55%): as provas desta classe afirmam as digitais de
+	 * antes dela (a HOSPITAL mudava); a prova da J2 é o medidor (o teto do item que não define o cômodo).
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(false);
+	}
+
 	@BeforeEach
 	void comARegra() {
 		RegraDaSobreposicao.naLinhaDoTeste(false);

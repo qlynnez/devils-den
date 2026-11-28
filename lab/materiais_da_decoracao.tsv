@@ -161,7 +161,7 @@ decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	4	SACO	conta	WOOD	Caixa de papelão	
 decoracao	caixa_de_papelao	CAIXA_DE_PAPELAO	5	PAPEL	conta	WOOD	Caixa de papelão	11	papel 0.95 · tecido 0.05		
 decoracao	gaveteiro	GAVETEIRO	0	MADEIRA	conta	WOOD	Gaveteiro	13.6	madeira 0.99 · metal 0.01		
 decoracao	armario_de_cozinha	ARMARIO_DE_COZINHA	0	MADEIRA	conta	WOOD	Armário de cozinha	17	madeira 0.66 · plastico 0.34		
-decoracao	armario_de_armas	ARMARIO_DE_ARMAS	0	ACO_PESADO	conta	METAL	Armário de armas (vazio)	26	metal 1.00 · indefinido 0.00		
+decoracao	armario_de_armas	ARMARIO_DE_ARMAS	0	ACO_PESADO	conta	METAL	Armário de armas	26	metal 1.00 · indefinido 0.00		
 decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	0	CHAPA	conta	METAL	Armário de bombeiro	26	metal 1.00 · indefinido 0.00		
 decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	1	CHAPA	conta	METAL	Armário de bombeiro	26	metal 1.00 · indefinido 0.00		
 decoracao	armario_de_bombeiro	ARMARIO_DE_BOMBEIRO	2	CHAPA	conta	METAL	Armário de bombeiro	26	metal 1.00 · indefinido 0.00		
@@ -240,7 +240,7 @@ decoracao	cadeira_de_diretor	CADEIRA_DE_DIRETOR	0	TECIDO	duvida	METAL	Cadeira de
 decoracao	cadeira_fixa	CADEIRA_FIXA	0	TECIDO	conta	METAL	Cadeira fixa	15	tecido 0.85 · metal 0.15		
 decoracao	arquivo_revirado	ARQUIVO_REVIRADO	0	CHAPA	conta	METAL	Arquivo revirado	15.8	metal 0.93 · papel 0.07		
 decoracao	papeis_espalhados	PAPEIS_ESPALHADOS	0	PAPEL	conta	WOOD	Papéis espalhados	0.25	papel 0.70 · indefinido 0.00		
-decoracao	relogio_de_parede	RELOGIO_DE_PAREDE	0	PLASTICO	conta	METAL	Relógio de parede (parado)	10.6	plastico 0.96 · metal 0.04		
+decoracao	relogio_de_parede	RELOGIO_DE_PAREDE	0	PLASTICO	conta	METAL	Relógio de parede (parado)	10.6	plastico 0.95 · metal 0.05		
 decoracao	extintor	EXTINTOR	0	CHAPA	conta	METAL	Extintor (vazio)	11	metal 0.83 · plastico 0.17		
 decoracao	espelho_de_banheiro	ESPELHO_DE_BANHEIRO	0	VIDRO	agente	METAL	Espelho de banheiro	14	plastico 0.74 · vidro 0.26		o espelho é a frente: quebrar soa vidro
 decoracao	botijao_de_gas	BOTIJAO_DE_GAS	0	CHAPA	conta	METAL	Botijão de gás (vazio)	9.5	metal 1.00 · indefinido 0.00		
