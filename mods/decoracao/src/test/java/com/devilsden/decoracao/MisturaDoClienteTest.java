@@ -14,9 +14,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -51,6 +54,7 @@ class MisturaDoClienteTest {
 	private static final int AMOSTRA = 20000;
 	private static final Path DECORACAO = Path.of("src/main/resources/assets/devilsden_decoracao/blockstates");
 	private static final Path RUINAS = Path.of("../ruinas/src/main/resources/assets/devilsden_ruinas/blockstates");
+	private static final Path CARROS = Path.of("../carros/src/main/resources/assets/devilsden_carros/blockstates");
 
 	/** Uma entrada da lista do blockstate: o modelo e o peso. */
 	record Entrada(String modelo, int peso) {
@@ -298,5 +302,246 @@ class MisturaDoClienteTest {
 		Map<String, List<Entrada>> l = listas(RUINAS.resolve("relogio.json"));
 		Medida m = medir(l, new ArrayList<>(l.keySet()), MisturaDoClienteTest::visual);
 		conferir("o relógio das Ruínas", m, 0.04);
+	}
+
+	// ======================================================================================================= as caixas (a F3 da rota nova)
+
+	/**
+	 * AS CAIXAS NA MISTURA (a F3 da rota nova, 28/11/2026; o dono: "o mesmo princípio às caixas de papelão e a qualquer tipo de caixa"; a P3:
+	 * só os desgastes do mesmo volume). O {@code lab/mistura_das_caixas.py} troca o modelo de cada chave pela lista com o peso: o de antes (o
+	 * inteiro) e os desgastes, cada um com o nome {@code <modelo>__<desgaste><n>}. As caixas dos três mods, na ordem da tabela do lab (o
+	 * {@code CAIXAS_NA_MISTURA} do {@code gera_decoracao.py} e os ganchos das Ruínas e do Carros).
+	 */
+	static final Map<String, Path> CAIXAS = new LinkedHashMap<>();
+	static {
+		for (String b : List.of("caixa_de_papelao", "caixa_na_laje", "caixas_de_arquivo", "prateleira_porta_pallet", "esteira_de_roletes",
+				"embalagem_de_comida", "gondola", "prateleira_de_parede", "prateleiras_caidas", "produtos_no_chao", "carrinho_de_compras",
+				"banca_de_caixotes", "bau_de_pe_de_cama", "bau_de_brinquedos", "engradados")) {
+			CAIXAS.put(b, DECORACAO.resolve(b + ".json"));
+		}
+		for (String b : List.of("pallet", "banca_da_feira", "caixa_militar", "dentes_soltos")) {
+			CAIXAS.put("ruinas:" + b, RUINAS.resolve(b + ".json"));
+		}
+		CAIXAS.put("carros:caixa_de_isopor", CARROS.resolve("caixa_de_isopor.json"));
+	}
+	private static final Pattern DESGASTE = Pattern.compile("__([a-z_]+?)\\d+$");
+	private static final Map<String, Path> MODELOS = Map.of("devilsden_decoracao", Path.of("src/main/resources/assets/devilsden_decoracao/models"),
+			"devilsden_ruinas", Path.of("../ruinas/src/main/resources/assets/devilsden_ruinas/models"), "devilsden_carros",
+			Path.of("../carros/src/main/resources/assets/devilsden_carros/models"));
+
+	/** O desgaste de um modelo da lista das caixas (o nome depois do "__"; o de antes é o inteiro). */
+	static String visualDaCaixa(String modelo) {
+		Matcher m = DESGASTE.matcher(modelo);
+		return m.find() ? m.group(1) : "inteiro";
+	}
+
+	/** O material da lista, pelos desgastes dela (o papelão rasga e desmancha; a madeira apodrece; o plástico desbota; o isopor só racha). */
+	static String materialDaLista(List<Entrada> l) {
+		java.util.Set<String> v = new java.util.TreeSet<>();
+		l.forEach(e -> v.add(visualDaCaixa(e.modelo())));
+		if (v.contains("umido") || v.contains("rasgado") || v.contains("desmanchando")) {
+			return "papelão";
+		}
+		if (v.contains("podre") || v.contains("cinza") || v.contains("lascado")) {
+			return "madeira";
+		}
+		return v.contains("desbotado") ? "plástico" : "isopor";
+	}
+
+	/** As chaves com lista (a caixa que não mostra o material, como a de papelão embrulhada no filme, fica com um modelo só). */
+	static List<String> comLista(Map<String, List<Entrada>> l) {
+		return l.keySet().stream().filter(k -> l.get(k).size() > 1).toList();
+	}
+
+	/**
+	 * Cada caixa está na mistura, e em cada chave com lista: a FAIXA DO INTEIRO (± 4 pontos do peso), nenhum desgaste nem modelo com zero nas
+	 * 20.000 posições, e nenhum visual acima de 50% da família (a média das chaves com lista). O número medido vai para o doc 14, por material.
+	 */
+	@Test
+	void asCaixasMisturamOsDesgastes() throws IOException {
+		Map<String, Map<String, Double>> porMaterial = new TreeMap<>();
+		Map<String, Integer> blocosPorMaterial = new TreeMap<>();
+		int chaves = 0;
+		for (Map.Entry<String, Path> c : CAIXAS.entrySet()) {
+			Map<String, List<Entrada>> l = listas(c.getValue());
+			List<String> com = comLista(l);
+			assertTrue(!com.isEmpty(), c.getKey() + ": a caixa não está na mistura (nenhuma chave com lista: rodar o gerador sem o --sem-mistura)");
+			chaves += com.size();
+			Map<String, List<String>> porMat = new TreeMap<>();
+			for (String k : com) {
+				porMat.computeIfAbsent(materialDaLista(l.get(k)), x -> new ArrayList<>()).add(k);
+			}
+			for (Map.Entry<String, List<String>> g : porMat.entrySet()) {
+				Medida m = medir(l, g.getValue(), MisturaDoClienteTest::visualDaCaixa);
+				String nome = c.getKey() + " (" + g.getKey() + ")";
+				assertTrue(m.zeros().isEmpty(), nome + ": modelos da lista que o cliente nunca escolheu (um zero é defeito): " + m.zeros());
+				double inteiroMin = 1;
+				double inteiroMax = 0;
+				for (Map.Entry<String, Map<String, Double>> e : m.prometido().entrySet()) {
+					Map<String, Double> medido = m.medido().get(e.getKey());
+					for (String v : e.getValue().keySet()) {
+						assertTrue(medido.getOrDefault(v, 0.0) > 0, nome + " " + e.getKey() + ": o desgaste " + v + " nunca aparece");
+					}
+					double inteiro = medido.getOrDefault("inteiro", 0.0);
+					double alvo = e.getValue().getOrDefault("inteiro", 0.0);
+					assertTrue(Math.abs(inteiro - alvo) <= 0.04, String.format(Locale.ROOT, "%s %s: o inteiro em %.3f, fora da faixa de %.3f ± 0.04",
+							nome, e.getKey(), inteiro, alvo));
+					inteiroMin = Math.min(inteiroMin, inteiro);
+					inteiroMax = Math.max(inteiroMax, inteiro);
+				}
+				for (Map.Entry<String, Double> v : m.familia().entrySet()) {
+					assertTrue(v.getValue() <= 0.5, nome + ": o visual " + v.getKey() + " passa de 50% da família: " + v.getValue());
+				}
+				System.out.printf(Locale.ROOT, "[medida] a mistura de %s: %d chaves com lista; o inteiro de %.3f a %.3f por chave; a família %s%n", nome,
+						g.getValue().size(), inteiroMin, inteiroMax, arredondar(Map.of("família", m.familia())));
+				Map<String, Double> soma = porMaterial.computeIfAbsent(g.getKey(), x -> new TreeMap<>());
+				m.familia().forEach((v, f) -> soma.merge(v, f, Double::sum));
+				blocosPorMaterial.merge(g.getKey(), 1, Integer::sum);
+			}
+		}
+		Map<String, Map<String, Double>> media = new TreeMap<>();
+		porMaterial.forEach((mat, s) -> {
+			Map<String, Double> mm = new TreeMap<>();
+			s.forEach((v, f) -> mm.put(v, f / blocosPorMaterial.get(mat)));
+			media.put(mat + " (" + blocosPorMaterial.get(mat) + " caixas)", mm);
+		});
+		System.out.printf(Locale.ROOT, "[medida] as caixas (%d blocos, %d chaves com lista, %d posições): a média por material %s%n", CAIXAS.size(),
+				chaves, AMOSTRA, arredondar(media));
+		assertEquals(4, porMaterial.size(), "as três famílias (o papelão, a madeira, o plástico) e o isopor na mistura: " + porMaterial.keySet());
+	}
+
+	/** As 4 facings de cada estado de cada caixa têm a mesma lista (o modelo, o peso, o giro). */
+	@Test
+	void asFacingsDasCaixasTemAMesmaLista() throws IOException {
+		for (Map.Entry<String, Path> c : CAIXAS.entrySet()) {
+			asFacingsIguais(c.getKey(), c.getValue());
+		}
+	}
+
+	/**
+	 * A CAIXA NÃO TROCA DE DESGASTE AO ABRIR (o pedido da F3). Em cada caixa, as listas do mesmo material têm a MESMA ORDEM, os MESMOS PESOS e o
+	 * MESMO DESGASTE em cada índice, em todos os estados e variantes: a mesma posição sorteia o mesmo índice. E nos pares de abrir: o
+	 * {@code abre()} (o INTEIRO e o GASTO viram o ABERTO: o baú de pé de cama), as formas abertas do {@link GuardaDaMobilia} (a caixa de
+	 * papelão 1 vira a 5, a pizza fechada vira a aberta) e as das Ruínas ({@code CandidatosDasRuinas}: a caixa militar 0 vira a 1, a banca
+	 * seca vira a vazia): nas 20.000 posições, o desgaste do fechado e o do aberto são o mesmo.
+	 */
+	@Test
+	void aCaixaNaoTrocaDeDesgasteAoAbrir() throws IOException {
+		for (Map.Entry<String, Path> c : CAIXAS.entrySet()) {
+			Map<String, List<Entrada>> l = listas(c.getValue());
+			Map<String, String> molde = new TreeMap<>();
+			Map<String, String> chaveDoMolde = new TreeMap<>();
+			for (String k : comLista(l)) {
+				List<Entrada> lista = l.get(k);
+				String mat = materialDaLista(lista);
+				StringBuilder sb = new StringBuilder();
+				lista.forEach(e -> sb.append(visualDaCaixa(e.modelo())).append(':').append(e.peso()).append(' '));
+				String antes = molde.putIfAbsent(mat, sb.toString());
+				chaveDoMolde.putIfAbsent(mat, k);
+				assertTrue(antes == null || antes.equals(sb.toString()), c.getKey() + " " + k + ": a lista (" + sb + ") não é a de " + chaveDoMolde.get(mat)
+						+ " (" + antes + "): a caixa trocaria de desgaste ao mudar de estado");
+			}
+		}
+		List<String[]> pares = new ArrayList<>();
+		for (Mobilia m : Mobilia.values()) {
+			if (!CAIXAS.containsKey(m.id())) {
+				continue;
+			}
+			for (String k : listas(CAIXAS.get(m.id())).keySet()) {
+				if (m.abre() && (k.contains("estado=inteiro,") || k.contains("estado=gasto,"))) {
+					pares.add(new String[] {m.id(), k, k.replaceFirst("estado=(inteiro|gasto),", "estado=aberto,")});
+				}
+				for (Map.Entry<Integer, Integer> a : GuardaDaMobilia.formasAbertas(m).entrySet()) {
+					if (k.endsWith(",variante=" + a.getKey())) {
+						pares.add(new String[] {m.id(), k, k.substring(0, k.lastIndexOf('=') + 1) + a.getValue()});
+					}
+				}
+			}
+		}
+		for (String f : List.of("north", "east", "south", "west")) {
+			pares.add(new String[] {"ruinas:caixa_militar", "facing=" + f + ",forma=0", "facing=" + f + ",forma=1"});
+			pares.add(new String[] {"ruinas:banca_da_feira", "facing=" + f + ",forma=seca", "facing=" + f + ",forma=vazia"});
+		}
+		int conferidos = 0;
+		int soUmLado = 0;
+		int[][] pos = posicoes();
+		for (String[] p : pares) {
+			Map<String, List<Entrada>> l = listas(CAIXAS.get(p[0]));
+			List<Entrada> fechado = l.get(p[1]);
+			List<Entrada> aberto = l.get(p[2]);
+			assertTrue(fechado != null && aberto != null, p[0] + ": o par de abrir sem a chave: " + p[1] + " -> " + p[2]);
+			if (fechado.size() == 1 || aberto.size() == 1) {
+				// a forma aberta sem a caixa desenhada (o carrinho de compras esvaziado: os pacotes saíram com o loot), ou o contrário
+				soUmLado++;
+				continue;
+			}
+			int trocas = 0;
+			for (int[] q : pos) {
+				trocas += visualDaCaixa(escolhido(fechado, q[0], q[1], q[2])).equals(visualDaCaixa(escolhido(aberto, q[0], q[1], q[2]))) ? 0 : 1;
+			}
+			assertEquals(0, trocas, p[0] + ": " + p[1] + " -> " + p[2] + ": a caixa troca de desgaste ao abrir em " + trocas + " posições");
+			conferidos++;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o abrir das caixas: %d pares conferidos em %d posições (nenhuma troca de desgaste); %d pares com a lista"
+				+ " só de um lado (a forma aberta sem a caixa desenhada)%n", conferidos, AMOSTRA, soUmLado);
+		assertTrue(conferidos >= 24, "poucos pares de abrir conferidos: " + conferidos);
+	}
+
+	/** Os elementos do modelo (o do mais perto na cadeia dos pais do nosso namespace). */
+	static JsonArray elementos(String ref) throws IOException {
+		String ns = ref.substring(0, ref.indexOf(':'));
+		Path p = MODELOS.get(ns).resolve(ref.substring(ref.indexOf(':') + 1) + ".json");
+		JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
+		if (o.has("elements")) {
+			return o.getAsJsonArray("elements");
+		}
+		String pai = o.has("parent") ? o.get("parent").getAsString() : "";
+		return pai.contains(":") && MODELOS.containsKey(pai.substring(0, pai.indexOf(':'))) ? elementos(pai) : new JsonArray();
+	}
+
+	/** A caixa que envolve os elementos do modelo (o "from" e o "to"; o giro do elemento não muda entre os desgastes). */
+	static double[] envelope(String ref) throws IOException {
+		double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+		for (JsonElement e : elementos(ref)) {
+			JsonArray de = e.getAsJsonObject().getAsJsonArray("from");
+			JsonArray ate = e.getAsJsonObject().getAsJsonArray("to");
+			for (int i = 0; i < 3; i++) {
+				c[i] = Math.min(c[i], de.get(i).getAsDouble());
+				c[i + 3] = Math.max(c[i + 3], ate.get(i).getAsDouble());
+			}
+		}
+		return c;
+	}
+
+	/**
+	 * A COLISÃO (a P3: o desgaste não baixa a peça). Nenhum modelo da lista passa da caixa do de antes (o 1º da lista, o reto) nem tem o topo
+	 * mais baixo que ele: a colisão do bloco é a do móvel (a Mobilia.altura), e a peça não pode flutuar nem afundar.
+	 */
+	@Test
+	void nenhumDesgasteMudaAColisao() throws IOException {
+		int modelos = 0;
+		for (Map.Entry<String, Path> c : CAIXAS.entrySet()) {
+			Map<String, List<Entrada>> l = listas(c.getValue());
+			Map<String, Boolean> vistos = new TreeMap<>();
+			for (String k : comLista(l)) {
+				List<Entrada> lista = l.get(k);
+				String base = lista.get(0).modelo();
+				assertEquals("inteiro", visualDaCaixa(base), c.getKey() + " " + k + ": o 1º da lista não é o de antes");
+				double[] b = envelope(base);
+				for (Entrada e : lista.subList(1, lista.size())) {
+					if (vistos.put(e.modelo(), true) != null) {
+						continue;
+					}
+					double[] d = envelope(e.modelo());
+					for (int i = 0; i < 3; i++) {
+						assertTrue(d[i] >= b[i] - 1e-3 && d[i + 3] <= b[i + 3] + 1e-3, c.getKey() + ": " + e.modelo() + " passa da caixa de " + base);
+					}
+					assertEquals(b[4], d[4], 1e-3, c.getKey() + ": " + e.modelo() + " tem o topo em " + d[4] + ", e o de antes em " + b[4]);
+					modelos++;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a colisão das caixas: %d modelos de desgaste dentro da caixa do de antes, com o mesmo topo%n", modelos);
+		assertTrue(modelos > 500, "poucos modelos de desgaste: " + modelos);
 	}
 }

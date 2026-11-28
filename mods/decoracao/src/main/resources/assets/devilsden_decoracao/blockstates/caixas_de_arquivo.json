@@ -124,7 +124,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "weight": 3
       }
     ],
@@ -641,7 +641,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 90,
         "weight": 3
       }
@@ -1243,7 +1243,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 180,
         "weight": 3
       }
@@ -1845,7 +1845,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 270,
         "weight": 3
       }
@@ -2418,7 +2418,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "weight": 3
       }
     ],
@@ -2935,7 +2935,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 90,
         "weight": 3
       }
@@ -3537,7 +3537,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 180,
         "weight": 3
       }
@@ -4139,7 +4139,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 270,
         "weight": 3
       }
@@ -4712,7 +4712,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "weight": 3
       }
     ],
@@ -5229,7 +5229,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 90,
         "weight": 3
       }
@@ -5831,7 +5831,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 180,
         "weight": 3
       }
@@ -6433,7 +6433,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 270,
         "weight": 3
       }
@@ -7006,7 +7006,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "weight": 3
       }
     ],
@@ -7523,7 +7523,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 90,
         "weight": 3
       }
@@ -8125,7 +8125,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 180,
         "weight": 3
       }
@@ -8727,7 +8727,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3__sem_canto2",
         "y": 270,
         "weight": 3
       }
@@ -9300,7 +9300,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "weight": 3
       }
     ],
@@ -9817,7 +9817,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 90,
         "weight": 3
       }
@@ -10419,7 +10419,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 180,
         "weight": 3
       }
@@ -11021,7 +11021,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__rachado2",
+        "model": "devilsden_decoracao:block/caixas_de_arquivo_v3_gasto__sem_canto2",
         "y": 270,
         "weight": 3
       }

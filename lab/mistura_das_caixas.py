@@ -603,20 +603,29 @@ def _sem_canto(mod, modelo, res, trocas, n):
         (mats if ks & chaves and livre else outros).append(i)
     if not mats:
         return None
-    lo = [min(res["elementos"][i]["from"][k] for i in mats) for k in range(3)]
-    hi = [max(res["elementos"][i]["to"][k] for i in mats) for k in range(3)]
-    w = min(4.0, max(1.5, (hi[0] - lo[0]) / 3))
-    dz = min(4.0, max(1.5, (hi[2] - lo[2]) / 3))
+    els = res["elementos"]
+    lo = [min(els[i]["from"][k] for i in mats) for k in range(3)]
+    hi = [max(els[i]["to"][k] for i in mats) for k in range(3)]
     h = min(4.0, max(1.5, (hi[1] - lo[1]) * 0.45))
-    R0 = [lo[0] if n == 1 else hi[0] - w, hi[1] - h, lo[2]]
-    R1 = [lo[0] + w if n == 1 else hi[0], hi[1], lo[2] + dz]
-    for i in outros:
-        e = res["elementos"][i]
-        if all(min(e["to"][k], R1[k]) - max(e["from"][k], R0[k]) > 0.05 for k in range(3)):
-            return None
+    # o canto da planta de todo o material; se ele não corta nada (a pilha desabada: nenhuma caixa no canto de cima à direita), o canto da
+    # caixa mais alta do material (e maior)
+    topo = max(mats, key=lambda i: (els[i]["to"][1], _volume(els[i]), -i))
+    R0 = R1 = None
+    for a, b in ((lo, hi), (els[topo]["from"], els[topo]["to"])):
+        w = min(4.0, max(1.5, (b[0] - a[0]) / 3))
+        dz = min(4.0, max(1.5, (b[2] - a[2]) / 3))
+        r0 = [a[0] if n == 1 else b[0] - w, b[1] - h, a[2]]
+        r1 = [a[0] + w if n == 1 else b[0], b[1], a[2] + dz]
+        if any(all(min(els[i]["to"][k], r1[k]) - max(els[i]["from"][k], r0[k]) > 0.05 for k in range(3)) for i in outros):
+            continue
+        if any(all(min(els[i]["to"][k], r1[k]) - max(els[i]["from"][k], r0[k]) > 0.05 for k in range(3)) for i in mats):
+            R0, R1 = r0, r1
+            break
+    if R0 is None:
+        return None
     elementos = []
     cortou = False
-    for i, e in enumerate(res["elementos"]):
+    for i, e in enumerate(els):
         if i not in mats:
             elementos.append(json.loads(json.dumps(e)))
             continue
@@ -673,7 +682,9 @@ def lista_do_modelo(mod, modelo, permitidas, jeito):
             else:
                 m = _sem_canto(mod, modelo, res, trocas, n)
                 if m is None:
-                    # o canto não se corta (nada do material sem giro no canto): o rachado no lugar, com o mesmo peso
+                    # o canto não se corta (nada do material sem giro no canto): o rachado no lugar, com o mesmo peso (e o aviso: a lista
+                    # deixa de ser a mesma das outras chaves, e o MisturaDoClienteTest reprova)
+                    print(f"[mistura] AVISO: {modelo}: o sem canto {n} não se corta; o rachado no lugar")
                     m = _filho_de_textura(mod, modelo, res, trocas, "rachado", n, familia)
             if m is None:
                 raise SystemExit(f"[mistura] {modelo}: o desgaste {desgaste} não se desenha")

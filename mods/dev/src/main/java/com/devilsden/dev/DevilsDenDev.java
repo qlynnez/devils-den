@@ -131,6 +131,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNa4D.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaCampanha.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosFios.registrar(dispatcher));
+		// a F3 da rota nova (28/11/2026): a vitrine das caixas (a mistura pelo cliente) e a câmera na caixa mais perto: /dd caixas
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDasCaixas.registrar(dispatcher));
 		// a Alpha jogável (a R-A1, 19/11/2026; o plano da Alpha, 4.1): as classes de comando das frentes, vazias e já ligadas (cada frente
 		// escreve só na sua; este arquivo é do integrador) e, por último, as raízes /dd criatura, /dd loot, /dd som e /dd graficos (o
 		// RaizesDaAlpha: cada raiz sozinha lista o que há debaixo dela)
