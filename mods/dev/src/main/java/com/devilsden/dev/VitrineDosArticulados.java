@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
  * <pre>
  * /dd articulados vitrine            monta a fileira (60 blocos ao sul da da 4C, no y 150; 14 itens)
  * /dd articulados vitrine ver K VISTA DIST ALT   a câmera na junta de trás do item K
+ * /dd articulados motivos            os motivos das variações que não couberam até aqui (Articulados.motivos), no log
  * </pre>
  */
 final class VitrineDosArticulados {
@@ -51,6 +52,13 @@ final class VitrineDosArticulados {
 		// o K da vitrine é o "indice" da câmera do /dd (IrNaColeta.camera: INDICE VISTA DIST ALT)
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("articulados").then(Commands.literal("vitrine")
 				.executes(VitrineDosArticulados::montar).then(Commands.literal("ver").then(IrNaColeta.camera(VitrineDosArticulados::ver))))));
+		// os motivos das variações que não couberam até aqui, no mundo do jogo (a medida do ArticuladosTest: Articulados.motivos)
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("articulados").then(Commands.literal("motivos").executes(c -> {
+			String texto = "[dd] articulados motivos: " + com.devilsden.carros.Articulados.motivos();
+			DevilsDenDev.LOGGER.info(texto);
+			c.getSource().sendSuccess(() -> Component.literal(texto), false);
+			return 1;
+		}))));
 	}
 
 	private static int montar(CommandContext<CommandSourceStack> ctx) {

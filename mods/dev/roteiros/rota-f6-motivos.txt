@@ -1,0 +1,28 @@
+# A FRENTE F6 DA ROTA NOVA (28/11/2026): a medida dos MOTIVOS das variações do articulado no mundo do jogo (a semente 20261003): a busca do
+# canivete e a da tombada a até 24.000 blocos, e o /dd articulados motivos no log (a mesma conta do ArticuladosTest, que no mundo de teste
+# acha o canivete em 13% dos articulados e no jogo não achava nenhum). Só texto, nenhuma foto de prova.
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f6-motivos
+limite 40
+distancia 6
+mundo teste_rn_f6_motivos 20261003
+comando gamerule doDaylightCycle false
+comando gamerule criaturasDaNoite false
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 200
+comando dd articulados motivos
+sincronizar 2000
+esperar 40
+comando dd veiculos4c ir articulado_canivete 0 cima 0 40
+sincronizar 6000
+esperar 100
+comando dd articulados motivos
+sincronizar 2000
+esperar 40
+comando dd veiculos4c ir articulado_tombado 0 cima 0 40
+sincronizar 6000
+esperar 100
+comando dd articulados motivos
+sincronizar 2000
+esperar 40
+foto f6_motivos_fim

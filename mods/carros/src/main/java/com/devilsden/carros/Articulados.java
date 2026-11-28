@@ -148,6 +148,13 @@ public final class Articulados {
 		MOTIVOS.computeIfAbsent(m, k -> new java.util.concurrent.atomic.AtomicLong()).incrementAndGet();
 	}
 
+	/** Os motivos contados até aqui (o /dd articulados motivos do devilsden_dev: a mesma medida no mundo do jogo). */
+	public static java.util.SortedMap<String, Long> motivos() {
+		java.util.SortedMap<String, Long> m = new java.util.TreeMap<>();
+		MOTIVOS.forEach((k, v) -> m.put(k, v.get()));
+		return m;
+	}
+
 	/** A variação do articulado (a F6): NENHUMA é o de antes (reto ou dobrado). */
 	public enum Variacao {
 		NENHUMA, CANIVETE, RASGADA, DESENGATADA, TOMBADA
