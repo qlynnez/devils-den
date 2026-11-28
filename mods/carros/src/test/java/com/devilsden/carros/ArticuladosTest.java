@@ -256,7 +256,8 @@ class ArticuladosTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) nos mundos 11 e 22: %s; o canivete de %.1f a %.1f graus; o pivô da "
-				+ "desengatada a %.2f a %.2f blocos; o nariz até %.1f px do chão%n", n, canivete[0], canivete[1], recuo[0], recuo[1], maiorNariz * 16);
+				+ "desengatada a %.2f a %.2f blocos; o nariz até %.1f px do chão; as tentativas que não couberam, por motivo: %s%n", n, canivete[0],
+				canivete[1], recuo[0], recuo[1], maiorNariz * 16, new TreeMap<>(Articulados.MOTIVOS));
 		// um zero na medida é defeito: cada variação e o de antes
 		for (String v : List.of("nenhuma", "canivete", "rasgada", "desengatada", "tombada")) {
 			assertTrue(n.getOrDefault(v, 0) > 0, "nenhum articulado " + v + ": " + n);

@@ -1569,10 +1569,12 @@ as medidas são proposta do agente.
 - **As variações**, entre os que cabem: o canivete 14%, a sanfona rasgada 16%, a desengatada 10% e a tombada 8%; o resto fica reto ou
   dobrado.
   - O **CANIVETE**: o ângulo entre as caixas sorteado de 20 a 60 graus e tentado para baixo, de 5 em 5, até 20; as duas pontas para o meio
-    da rua, o pivô do lado do ônibus (desviado até 1 bloco para ele), a caixa da frente com 30 a 70% do ângulo e a junta inteira (o pivô
-    das duas junto). As 8 quinas de cada caixa na pista e, na avenida, fora do canteiro e do lado do ônibus (`naPistaToda`); as rodas no
-    asfalto; nada do mobiliário, nenhum veículo dos chunks das caixas, a queda e a coleta (as contas do articulado de antes, na `Lugar`):
-    nenhum carro fica dentro do canivete, e a Frota não muda. A pista decide o ângulo: o V cabe até ~37 graus na rua (5 blocos de pista) e
+    da rua, o pivô do lado do ônibus, a caixa da frente com 30 a 70% do ângulo e a junta inteira (o pivô das duas junto); o V escorrega de
+    lado até caber na pista (`desvioParaCaber`: o menor desvio). As 8 quinas de cada caixa na pista e, na avenida, fora do canteiro e do lado
+    do ônibus (`naPistaToda`); as rodas no asfalto; nada do mobiliário, a queda e a coleta (as contas do articulado de antes, na `Lugar`). A
+    COLISÃO DA FROTA (o plano: "o canivete que fecha a avenida não pode pôr outro carro dentro dele"): o carro solto da Frota que ficaria
+    dentro dele sai com ele (`Corrente.tirados`, o `noChunk` o tira da lista do chunk; a margem do `perto` cobre o chunk dele); o veículo que
+    outra conta pôs ou trocou (o carro da fita, a ambulância de caixa, o trem, a coleta) o recusa. A pista decide o ângulo: o V cabe até ~37 graus na rua (5 blocos de pista) e
     até ~22 na pista da avenida (4, entre o canteiro e o meio-fio). A sanfona rasgada em 65% deles (o limite dela é o `GIRO_MAXIMO`, 20).
     As quinas de dentro das caixas (o pivô a 4 px da ponta, 40 px de largura) se encostam a 22,6 graus e entram uma na outra acima disso:
     a batida.
@@ -1586,7 +1588,8 @@ as medidas são proposta do agente.
     chão de rodas, até o chão, com as rodas de trás no lugar; até 2 px do chão debaixo dele, senão volta à pose de antes); a sanfona
     rasgada.
   - A **TOMBADA**: a de trás de lado (a rolagem de 90 graus; o lado sorteado e, se não couber, o outro), recuada até sair da da frente,
-    girada até 15 graus e deslocada ~1,2 bloco para o lado da queda (`deLado`); a sanfona rasgada; a da frente de pé. O salão abre nela e na
+    girada até 15 graus e deslocada ~1,2 bloco para o lado da queda (`deLado`; e de volta, até caber na pista); a sanfona rasgada; a da
+    frente de pé. A desengatada e a tombada tiram os carros soltos da Frota como o canivete. O salão abre nela e na
     desengatada como nas outras (a zona TODAS; o clique volta ao modelo pela pose inteira).
 - **A corrente** (`Articulados.Corrente`, o `Par` de antes: as caixas, a pose de cada uma, os giros, a cena, a chave e a variação) e a conta
   de 2 para N caixas (`montarCorrente`): cada caixa com o pivô da frente no pivô de trás da de antes. O `noChunk` põe a pose de cada caixa
@@ -1595,8 +1598,12 @@ as medidas são proposta do agente.
   trás (o anel, a sanfona na `casa`, o pivô da frente em -69, a porta logo depois do anel) e a traseira da da frente (o eixo de rodas
   duplas em +45, 20 px antes da ponta; o anel de trás; o pivô de trás em +69, a 4 px da ponta); 143 px de ficha. O de 3 partes tem 426 px
   (~26,6 m; os reais, de 24 a 28 m). O salão no loot, como as outras. No mundo, só na megalópole (a 8.18b); até lá, só na vitrine.
-- **A margem do `perto`** (`MARGEM_DO_PERTO`) passou do alcance da rua + 12 para + 14: cobre as caixas das variações e o de 3 partes. Ela
-  só decide quais ônibus o chunk confere.
+- **A margem do `perto`** (`MARGEM_DO_PERTO`) passou do alcance da rua + 12 para + 22: cobre as caixas das variações, o de 3 partes e os
+  chunks dos carros que elas tiram (o meio de uma caixa a até ~8,5 blocos do meio do ônibus, o carro tirado a até ~12,5 dela, a lista do
+  chunk a até 7 do meio do carro). Ela só decide quais ônibus o chunk confere.
+- **A busca das variações pula a região dos vulcões** (`noVulcao`): a metrópole nasce fora dela (o `proibido` do `Povoados` é o centro),
+  mas o corpo dela pode encostar, e o mundo não tem a rua ali (a 1ª rodada de fotos achou o canivete e a desengatada em (-15473, -6881) e
+  (-15387, -7127), no chão vulcânico). A busca `onibus_articulado` de antes não muda.
 - **A busca** (`/dd veiculos4c ir articulado_canivete`, `_rasgado`, `_desengatado`, `_tombado`; `Articulados.NA_BUSCA`): a variação
   sorteada com a F6 ligada, o alvo na caixa da frente de antes: a câmera vai ao mesmo lugar na rodada de ANTES e na de DEPOIS.
 - **A vitrine dos articulados** (`/dd articulados vitrine` e `ver K VISTA DIST ALT`; a `VitrineDosArticulados` do devilsden_dev, pela

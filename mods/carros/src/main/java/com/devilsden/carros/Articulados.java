@@ -49,18 +49,19 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * à pose de antes, e o ônibus que vira articulado é o mesmo com e sem ela. As quatro (proposta do agente nos pesos e nas medidas):
  * <ul>
  * <li>o CANIVETE: o ângulo entre as caixas de 20 a 60 graus, as duas pontas para o meio da rua e o pivô do lado do ônibus (a avenida
- * fechada), a caixa da frente com uma parte do ângulo; tenta o sorteado e desce de 5 em 5 até 20: a pista decide (as quinas das caixas na
- * pista e, na avenida, fora do canteiro; o V cabe até ~37 graus na rua e ~22 na pista da avenida). A sanfona rasgada em RASGADA_NO_CANIVETE
- * deles (o limite dela é o GIRO_MAXIMO);</li>
+ * fechada), a caixa da frente com uma parte do ângulo; o V escorrega de lado até caber na pista (desvioParaCaber); tenta o sorteado e desce
+ * de 5 em 5 até 20: a pista decide (as quinas das caixas na pista e, na avenida, fora do canteiro; o V cabe até ~37 graus na rua e ~22 na
+ * pista da avenida). A sanfona rasgada em RASGADA_NO_CANIVETE deles (o limite dela é o GIRO_MAXIMO);</li>
  * <li>a SANFONA RASGADA: na pose de antes, a inteira some (o bit 0 das peças que faltam, o "falta_0" da casa) e entram os restos (o acessório
  * "sanfona_rasgada"), com os pedaços que faltam sorteados (os bits 1 a 4);</li>
  * <li>a DESENGATADA: a junta quebrou; a de trás recua no rumo dela e gira em volta da ponta da frente, a ponta da frente no chão (a arfagem
  * que leva a soleira até o chão, as rodas de trás no lugar); a sanfona rasgada;</li>
  * <li>a TOMBADA: a junta quebrou e a de trás deitou de lado (a rolagem de 90 graus, o lado sorteado e, se não couber, o outro), recuada até
- * sair da da frente e deslocada para o lado da queda; a sanfona rasgada.</li>
+ * sair da da frente e deslocada para o lado da queda (e de volta, até caber na pista); a sanfona rasgada.</li>
  * </ul>
- * Todas passam pelas mesmas contas do articulado de antes (a pista de pé, o mobiliário, os veículos dos chunks das caixas, a queda e a coleta):
- * nenhum veículo fica dentro do canivete. A CORRENTE: as caixas, cada uma com o pivô da frente no pivô de trás da de antes (montarCorrente, a
+ * Todas passam pelas mesmas contas do articulado de antes (a pista de pé, o mobiliário, os veículos dos chunks das caixas, a queda e a coleta),
+ * menos uma: o carro SOLTO DA FROTA que ficaria dentro delas sai com elas (Corrente.tirados; a "colisão da Frota" do plano da rota nova: "o
+ * canivete que fecha a avenida não pode pôr outro carro dentro dele"); o veículo que outra conta pôs ou trocou as recusa. A CORRENTE: as caixas, cada uma com o pivô da frente no pivô de trás da de antes (montarCorrente, a
  * conta de 2 para N caixas: o de 3 partes da vitrine, com a CAIXA DO MEIO, e o da megalópole, na 8.18b).
  */
 public final class Articulados {
@@ -110,8 +111,6 @@ public final class Articulados {
 	static final double CANIVETE_MINIMO = 20;
 	static final double CANIVETE_MAXIMO = 60;
 	static final double PASSO_DO_CANIVETE = 5;
-	/** Os desvios do pivô do canivete para o lado do ônibus (blocos): o V precisa da pista inteira. */
-	static final double[] DESVIOS_DO_CANIVETE = {0, 0.5, 1.0};
 	/** A desengatada: o recuo da de trás (blocos) e o giro em volta da ponta da frente (graus). */
 	static final double RECUO_MINIMO = 0.6;
 	static final double RECUO_MAXIMO = 2.5;
@@ -133,6 +132,16 @@ public final class Articulados {
 	static final int PEDACOS_DA_RASGADA = 4;
 	/** A chance de cada pedaço da rasgada faltar (proposta do agente). */
 	static final double PEDACO_FALTA = 0.4;
+
+	/**
+	 * As tentativas das variações que não couberam, por motivo (a F6: a medida do ArticuladosTest, o porquê da raridade de cada uma; só conta,
+	 * nada decide).
+	 */
+	static final Map<String, java.util.concurrent.atomic.AtomicLong> MOTIVOS = new ConcurrentHashMap<>();
+
+	private static void motivo(String m) {
+		MOTIVOS.computeIfAbsent(m, k -> new java.util.concurrent.atomic.AtomicLong()).incrementAndGet();
+	}
 
 	/** A variação do articulado (a F6): NENHUMA é o de antes (reto ou dobrado). */
 	public enum Variacao {
@@ -611,29 +620,41 @@ public final class Articulados {
 			double hfz = Math.cos(Math.toRadians(rumoF));
 			double htx = -Math.sin(Math.toRadians(rumoT));
 			double htz = Math.cos(Math.toRadians(rumoT));
-			for (double desvio : DESVIOS_DO_CANIVETE) {
-				double px = pivo[0] - nx * desvio;
-				double pz = pivo[2] - nz * desvio;
+			{
+				double px = pivo[0];
+				double pz = pivo[2];
 				Carro f = f0.comGiro(rumoF, l.bus.inclinacao(), 0).comLugar(px + hfx * PIVO_NA_FRENTE, pz + hfz * PIVO_NA_FRENTE, l.bus.chao());
 				Carro tr = t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao());
 				if (rasga) {
 					tr = comARasgada(tr);
 				}
+				// o V escorrega de lado até caber na pista (o menor desvio): o ônibus que deu o canivete saiu da faixa dele
+				double d = desvioParaCaber(l.t, l.bus, List.of(f, tr));
+				if (Double.isNaN(d)) {
+					motivo("canivete/largura");
+					continue;
+				}
+				f = f.comLugar(f.x() + d * nx * -s, f.z() + d * nz * -s, f.chao());
+				tr = tr.comLugar(tr.x() + d * nx * -s, tr.z() + d * nz * -s, tr.chao());
 				if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
+					motivo("canivete/pista");
 					continue;
 				}
 				f = l.deRodas(f);
 				tr = l.deRodas(tr);
 				if (f == null || tr == null) {
+					motivo("canivete/rodas");
 					continue;
 				}
 				double[] jf = ponto(f, PIVO_NA_FRENTE);
 				double[] jt = ponto(tr, -PIVO_NA_TRAS);
 				if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA) {
+					motivo("canivete/junta");
 					continue;
 				}
 				List<Carro> tirados = l.cabem(List.of(f, tr));
 				if (tirados == null) {
+					motivo("canivete/" + l.porque);
 					continue;
 				}
 				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
@@ -663,10 +684,12 @@ public final class Articulados {
 			double pz = pivo[2] - hz * r;
 			Carro tr = comARasgada(t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao()));
 			if (!naPistaToda(l.t, tr, l.bus)) {
+				motivo("desengatada/pista");
 				return null;
 			}
 			tr = l.deRodas(tr);
 			if (tr == null) {
+				motivo("desengatada/rodas");
 				return null;
 			}
 			tr = narizNoChao(tr);
@@ -676,15 +699,18 @@ public final class Articulados {
 			double[] nariz = noMundo(tr, 0, SOLEIRA, -PONTA_DA_FRENTE);
 			double chao = Frota.apoioDaRoda(l.t, l.rodovias.greide(), l.rodovias.desgaste(), nariz[0], nariz[2]);
 			if (Double.isNaN(chao) || Math.abs(nariz[1] - chao) > NARIZ_NO_CHAO) {
+				motivo("desengatada/nariz");
 				return null;
 			}
 			List<Carro> tirados = l.cabem(List.of(tr));
 			if (tirados == null) {
+				motivo("desengatada/" + l.porque);
 				return null;
 			}
 			return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
 					"desengatada", antes.chave(), Variacao.DESENGATADA, tirados);
 		}
+		motivo("desengatada/longe");
 		return null;
 	}
 
@@ -711,11 +737,21 @@ public final class Articulados {
 				double pz = pivo[2] - hz * r;
 				Carro tr = deLado(comARasgada(t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS,
 						l.bus.chao())), s, queda);
+				// a de lado escorrega até caber na pista (o menor desvio, nunca mais que a queda: senão, o outro lado)
+				double d = desvioParaCaber(l.t, l.bus, List.of(tr));
+				if (Double.isNaN(d) || Math.abs(d) > queda) {
+					motivo("tombada/largura");
+					break;
+				}
+				double[] nt = normal(l.t, l.bus);
+				tr = tr.comLugar(tr.x() + d * nt[0], tr.z() + d * nt[1], tr.chao());
 				if (!naPistaToda(l.t, tr, l.bus)) {
+					motivo("tombada/pista");
 					break;
 				}
 				tr = Frota.assentarNaPista(tr, l.t, l.rodovias.greide(), l.rodovias.desgaste());
 				if (tr == null || !Pegada.temMeio(tr)) {
+					motivo("tombada/assento");
 					break;
 				}
 				if (!atras(f, tr)) {
@@ -723,6 +759,7 @@ public final class Articulados {
 				}
 				List<Carro> tirados = l.cabem(List.of(tr));
 				if (tirados == null) {
+					motivo("tombada/" + l.porque);
 					break;
 				}
 				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
@@ -784,6 +821,56 @@ public final class Articulados {
 		return true;
 	}
 
+	/** A normal do trecho na estação do ônibus (o sentido do lado + da Povoados.posicao: (-dirZ, dirX)). */
+	static double[] normal(Trecho t, Carro bus) {
+		Povoados.Posicao pb = Povoados.posicao(t, bus.x(), bus.z());
+		double[] dir = Povoados.direcaoNaEstacao(t, pb != null ? pb.estacao() : 0);
+		return new double[] {-dir[1], dir[0]};
+	}
+
+	/**
+	 * O DESVIO LATERAL (blocos, no sentido do lado + do trecho) que põe todas as quinas das caixas na pista do ônibus (a rua inteira; na avenida,
+	 * a pista do lado dele, entre o canteiro e o meio-fio), o menor possível (0 se já cabem); NaN se não cabem na largura (a F6: o canivete e a
+	 * tombada escorregam até caber).
+	 */
+	static double desvioParaCaber(Trecho t, Carro bus, List<Carro> caixas) {
+		Povoados.Posicao pb = Povoados.posicao(t, bus.x(), bus.z());
+		if (pb == null) {
+			return Double.NaN;
+		}
+		double lo = -t.via().meiaPista - 0.1;
+		double hi = t.via().meiaPista + 0.1;
+		if (t.via() == Via.AVENIDA) {
+			if (pb.lado() >= 0) {
+				lo = Estrada.CANTEIRO - 0.1;
+			} else {
+				hi = -(Estrada.CANTEIRO - 0.1);
+			}
+		}
+		double min = Double.MAX_VALUE;
+		double max = -Double.MAX_VALUE;
+		for (Carro c : caixas) {
+			Postura.Matriz m = Postura.matriz(c);
+			for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+				for (int i = 0; i < 8; i++) {
+					double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+					Povoados.Posicao p = Povoados.posicao(t, c.x() + w[0], c.z() + w[2]);
+					if (p == null) {
+						return Double.NaN;
+					}
+					min = Math.min(min, p.lado());
+					max = Math.max(max, p.lado());
+				}
+			}
+		}
+		double de = lo + 0.02 - min;
+		double ate = hi - 0.02 - max;
+		if (de > ate) {
+			return Double.NaN;
+		}
+		return Math.max(de, Math.min(ate, 0));
+	}
+
 	/**
 	 * Todas as quinas da caixa (as 8 de cada caixa da colisão: a de lado também) dentro da pista e entre as margens da rua e, na avenida, do
 	 * lado do canteiro em que o ônibus está, fora dele (a pista das variações: o canivete atravessa a pista inteira).
@@ -819,6 +906,8 @@ public final class Articulados {
 		private final Map<Long, List<Carro>> outros = new HashMap<>();
 		private final Map<Long, QuedasNaMetropole.NoChunk> quedas = new HashMap<>();
 		private final Map<Long, Set<Long>> coletas = new HashMap<>();
+		/** O porquê do último "não cabe" (a medida: MOTIVOS). */
+		String porque = "";
 
 		Lugar(Rodovias rodovias, Trecho t, Carro bus) {
 			this.rodovias = rodovias;
@@ -846,7 +935,12 @@ public final class Articulados {
 				this.reservas = Articulados.reservas(this.rodovias, this.t, this.bus);
 			}
 			for (Carro c : caixas) {
-				if (destruida(c) || Frota.encosta(c, this.t, this.reservas)) {
+				if (destruida(c)) {
+					this.porque = "destruida";
+					return null;
+				}
+				if (Frota.encosta(c, this.t, this.reservas)) {
+					this.porque = "mobiliario";
 					return null;
 				}
 			}
@@ -867,6 +961,7 @@ public final class Articulados {
 					Set<Long> coleta = this.coletas.computeIfAbsent(k, x -> Estacionar.colunasDaColeta(this.rodovias, cx, cz));
 					for (Carro c : caixas) {
 						if (queda.engole(c) || !coleta.isEmpty() && Estacionar.encostaNaColeta(c, coleta)) {
+							this.porque = "queda_ou_coleta";
 							return null;
 						}
 					}
@@ -891,6 +986,7 @@ public final class Articulados {
 						for (Carro c : caixas) {
 							if (NaFrente.encostaEmAlgum(c, um)) {
 								if (!daFrota(o)) {
+									this.porque = "veiculo_" + o.tipo().nome();
 									return null;
 								}
 								tirados.add(o);
@@ -1163,6 +1259,11 @@ public final class Articulados {
 					if (c.tipo() != TipoDeCarro.ONIBUS || c.x() < x0 - 6 || c.x() > x1 + 7 || c.z() < z0 - 6 || c.z() > z1 + 7) {
 						continue;
 					}
+					// a busca das variações pula o ônibus na região de um vulcão (a 1ª rodada de fotos da F6, 28/11/2026: o canivete e a desengatada
+					// achados em (-15473, -6881) e (-15387, -7127), a parte da metrópole que a região vulcânica cobre, e o mundo não tem a rua ali)
+					if (quer != null && noVulcao(r, c)) {
+						continue;
+					}
 					Corrente par = quer == null ? doOnibus(r, t, c) : RegraDaF6.naRegraDeHoje(() -> doOnibus(r, t, c));
 					if (par == null || quer != null && par.variacao() != quer) {
 						continue;
@@ -1177,6 +1278,20 @@ public final class Articulados {
 				}
 			}
 		}
+	}
+
+	/**
+	 * O ônibus fica na região de um vulcão (Vulcoes.RAIO_REGIAO com as ondas, do centro mais perto)? A metrópole nasce fora dela (o 'proibido'
+	 * do Povoados é o centro), mas o corpo dela pode encostar, e o mundo não tem a rua ali.
+	 */
+	static boolean noVulcao(Rodovias r, Carro c) {
+		double max = com.devilsden.terra.vulcao.Vulcoes.RAIO_REGIAO * 1.12;
+		for (double[] v : r.vulcoes().centros(c.x() - max, c.z() - max, c.x() + max, c.z() + max)) {
+			if (Math.hypot(v[0] - c.x(), v[1] - c.z()) < max) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Os articulados das ruas das metrópoles que passam perto do retângulo (o de antes do nome: a busca "onibus_articulado"). */
