@@ -59,11 +59,11 @@ public final class ParametrosDoSusto {
 	public static final int PUXAO_MIN = 2;
 	public static final int PUXAO_MAX = 4;
 	/**
-	 * A luz de bloco do desenho dela no auge da cena (só ela se acende; nada no mundo). Vale sem o shader; com ele, o emissivo da
-	 * {@code CamadaDoSusto} (o cliente) acende. A 1ª rodada (27/11/2026) com 11 e sem o emissivo: pálida demais no Mínimo, preta no Baixo e
-	 * no Ultra; agora 7 e o emissivo nos três.
+	 * A luz de bloco do desenho dela no auge da cena (vale só sem o shader). Desligada (0): a leitura nos 3 degraus é a do emissivo na cor da
+	 * pele ({@code CamadaDoSusto}, o cliente), a mesma com e sem o shader. As rodadas: com 11 e sem o emissivo, pálida no Mínimo e preta no
+	 * Baixo e no Ultra; com 7 e o emissivo cinza, cinza médio no Mínimo e marrom no Ultra. Fica o botão, para o dono.
 	 */
-	public static final int LUZ_NO_DESENHO = 7;
+	public static final int LUZ_NO_DESENHO = 0;
 	/** O tremor da câmera no fim do susto, em graus, × o {@code screenEffectScale} do jogo (0 desliga). */
 	public static final float TREMOR_MIN = 1.5F;
 	public static final float TREMOR_MAX = 3.0F;

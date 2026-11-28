@@ -129,8 +129,9 @@ class SustoTest {
 			}
 			for (Lado l : Lado.values()) {
 				int n = lados.getOrDefault(l, 0);
-				if (l == Lado.DO_ALTO && !escala) {
-					assertEquals(0, n, "o DO ALTO na que não escala");
+				if (l == Lado.DO_ALTO) {
+					// fora do sorteio desde a 3ª rodada (28/11/2026): a câmera para cima, sem ela lá em cima, olhava por cima dela
+					assertEquals(0, n, "o DO ALTO no sorteio" + (escala ? " (a que escala)" : ""));
 				} else {
 					assertTrue(n > SEMENTES / 10, l + " quase nunca: " + n + (escala ? " (a que escala)" : ""));
 				}

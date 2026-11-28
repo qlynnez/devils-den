@@ -3,12 +3,15 @@ package com.devilsden.criaturas.client;
 import java.util.Locale;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
+import com.devilsden.criaturas.corpo.Ossos;
 import com.devilsden.criaturas.client.som.SonsDoSusto;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.goals.caca.CenaDoSusto;
 import com.devilsden.criaturas.goals.caca.RedeDoSusto;
 import com.devilsden.criaturas.noite.ParametrosDoSusto;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -27,6 +30,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector4f;
 
 /**
  * A CENA DO SUSTO NA TELA DA VÍTIMA (a J3, 26/11/2026; a D5 (a) do escopo: o susto no mundo, sem imagem 2D; o pedido da J3, item 9). O
@@ -279,16 +283,19 @@ public final class SustoNaTela {
 		if (!(e instanceof CriaturaDoVirus c)) {
 			return;
 		}
-		// o rosto dela: a frente do corpo, na altura da cabeça de quem rasteja. A ação do 108 é o grito, sobre o rastejar, e ela dura mais que o
-		// susto: a caixa de pé (a marca DE_PE) fica acima do que se vê, e a câmera mirada nos olhos da caixa olhava por cima dela (a rodada
-		// j3-susto de 27/11/2026: nos quadros, a câmera passava por cima da cabeça e mostrava a parede)
+		// o rosto dela: a CABEÇA QUE SE VÊ, onde a ação a puser (o meio dos cubos da cabeça e da mandíbula no quadro desenhado por último). A
+		// caixa não serve: a ação do 108 é o grito, sobre o rastejar, e a caixa de pé (a marca DE_PE) fica acima do que se vê (a 1ª rodada
+		// j3-susto, 27/11/2026: a câmera passava por cima dela); nem a frente do corpo (a 3ª: o pico mostrava as costas e os espinhos)
 		Vec3 olho = p.getEyePosition(parcial);
-		Vec3 pes = c.getPosition(parcial);
-		double hx = olho.x - pes.x;
-		double hz = olho.z - pes.z;
-		double hd = Math.sqrt(hx * hx + hz * hz);
-		double frente = hd > 1.0E-4 ? c.genoma().largura() * 0.5 / hd : 0.0;
-		Vec3 rosto = new Vec3(pes.x + hx * frente, pes.y + c.genoma().altura(false) * ALTURA_DO_ROSTO, pes.z + hz * frente);
+		Vec3 rosto = cabeca(c, parcial);
+		if (rosto == null) {
+			Vec3 pes = c.getPosition(parcial);
+			double hx = olho.x - pes.x;
+			double hz = olho.z - pes.z;
+			double hd = Math.sqrt(hx * hx + hz * hz);
+			double frente = hd > 1.0E-4 ? c.genoma().largura() * 0.5 / hd : 0.0;
+			rosto = new Vec3(pes.x + hx * frente, pes.y + c.genoma().altura(false) * ALTURA_DO_ROSTO, pes.z + hz * frente);
+		}
 		double dx = rosto.x - olho.x;
 		double dy = rosto.y - olho.y;
 		double dz = rosto.z - olho.z;
@@ -314,6 +321,42 @@ public final class SustoNaTela {
 		p.setXRot(pitch);
 		p.yRotO = yaw;
 		p.xRotO = pitch;
+	}
+
+	/**
+	 * A CABEÇA QUE SE VÊ, no mundo: o meio dos cubos da cabeça e da mandíbula da árvore dela, pelas mesmas contas do desenho (o
+	 * {@code LivingEntityRenderer}: o giro do corpo, o {@code scale(-1, -1, 1)}, a escala do {@link DesenhistaDaCriatura} e o translate de
+	 * 1,501; e cada osso pelo {@code ModelPart.visit}), com a pose do quadro desenhado por último (a ação de agora: o grito). Null sem a árvore
+	 * ou sem a cabeça.
+	 */
+	@Nullable
+	static Vec3 cabeca(CriaturaDoVirus c, float parcial) {
+		ArvoreDaCriatura arvore = CacheDeArvores.de(c);
+		if (arvore == null || arvore.topo == null) {
+			return null;
+		}
+		PoseStack ps = new PoseStack();
+		ps.mulPose(Axis.YP.rotationDegrees(180.0F - Mth.rotLerp(parcial, c.yBodyRotO, c.yBodyRot)));
+		ps.scale(-1.0F, -1.0F, 1.0F);
+		float e = DesenhistaDaCriatura.ESCALA * c.genoma().escala();
+		ps.scale(e, e, e);
+		ps.translate(0.0F, -1.501F, 0.0F);
+		double[] soma = new double[4];
+		arvore.topo.visit(ps, (pose, caminho, i, cubo) -> {
+			String osso = caminho.substring(caminho.lastIndexOf('/') + 1);
+			if (osso.startsWith(Ossos.CABECA) || osso.startsWith(Ossos.MANDIBULA)) {
+				Vector4f v = new Vector4f((cubo.minX + cubo.maxX) / 32.0F, (cubo.minY + cubo.maxY) / 32.0F, (cubo.minZ + cubo.maxZ) / 32.0F, 1.0F);
+				v.mul(pose.pose());
+				soma[0] += v.x();
+				soma[1] += v.y();
+				soma[2] += v.z();
+				soma[3] += 1.0;
+			}
+		});
+		if (soma[3] < 1.0) {
+			return null;
+		}
+		return c.getPosition(parcial).add(soma[0] / soma[3], soma[1] / soma[3], soma[2] / soma[3]);
 	}
 
 	/**

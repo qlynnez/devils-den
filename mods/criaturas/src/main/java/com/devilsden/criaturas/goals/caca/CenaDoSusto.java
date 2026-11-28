@@ -40,8 +40,13 @@ public record CenaDoSusto(long semente, Lado lado, int aviso, int susto, int pux
 	public static final int VARIANTES = 4;
 	/** A FRENTE vale com ela até este ângulo do olhar dele (no chão); além, as COSTAS. */
 	public static final double FRENTE_ATE = 100.0;
-	/** Os pesos dos lados na que escala (a FRENTE, as COSTAS, DE BAIXO, DO ALTO) e na que não escala (sem o DO ALTO). PROPOSTA. */
-	static final double[] PESOS_QUE_ESCALA = {0.32, 0.28, 0.22, 0.18};
+	/**
+	 * Os pesos dos lados na que escala e na que não escala (a FRENTE, as COSTAS, DE BAIXO, DO ALTO). PROPOSTA. ⚑ O DO ALTO saiu do sorteio na
+	 * 3ª rodada j3-susto (28/11/2026): a câmera inclinada para cima, sem ela lá em cima (ela não escala até o teto no bote), olhava por cima
+	 * dela, e a cena do Baixo mostrou só a parede. Ela no teto, caindo no rosto dele, fica para depois (a lista do depois); o lado segue no
+	 * enum, com o peso 0.
+	 */
+	static final double[] PESOS_QUE_ESCALA = {0.40, 0.33, 0.27, 0.0};
 	static final double[] PESOS = {0.40, 0.33, 0.27, 0.0};
 
 	/** A semente da cena: a da criatura, o tique do mundo e a vítima (os bits altos e baixos do UUID). */

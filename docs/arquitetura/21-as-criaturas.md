@@ -2513,7 +2513,7 @@ PROPOSTA do agente, cada número uma constante do `ParametrosDoSusto`.
 | o tipo de dano e as tags | `main/.../noite/DanoDaCriatura.java` (`SUSTO`), `main/resources/data/devilsden_criaturas/damage_type/susto.json`, `main/resources/data/minecraft/tags/damage_type/bypasses_*.json` |
 | o evento 108 e a animação | `main/.../entidade/EventosDaCriatura.java` (`SUSTO`); o `acoes/grito.json` (o gatilho `evento:108`, também no `lab/criaturas/acoes.py`); a marca `DE_PE` |
 | a cena na tela (a câmera, a 1ª pessoa, a vinheta, o clarão, o tremor) | `client/.../client/SustoNaTela.java` (registrada no `DevilsDenCriaturasClient`) |
-| só ela se acende | `client/.../client/DesenhistaDaCriatura.java` (o `getBlockLightLevel`) |
+| só ela se acende (e fica preta) | `client/.../client/CamadaDoSusto.java` (a pele emissiva na cor dela, com e sem o shader); o botão desligado no `client/.../client/DesenhistaDaCriatura.java` (o `getBlockLightLevel`) |
 | o som: a respiração no ouvido, o impacto e o chiado (só a vítima); a voz dela no 108 (todos) | `client/.../client/som/SonsDoSusto.java`; o caso do 108 no `client/.../client/som/TocadorDaCriatura.java` |
 | o impacto grave e o chiado feitos por código (4 variantes de cada) | `lab/sons_da_criatura.py` (a origem `codigo`, o `gerar`); `lab/criaturas/sons_da_criatura.json` (as fontes `gi1` a `gc4`, os cortes `si1` a `sc4`, os eventos `susto.impacto` e `susto.chiado`) |
 | os testes sem o jogo | `test/.../SustoTest.java` |
@@ -2551,8 +2551,9 @@ PROPOSTA do agente, cada número uma constante do `ParametrosDoSusto`.
 | o SUSTO | 8 a 14 tiques (a cena) | o evento 108; a marca `DE_PE` (só se a caixa de pé cabe ali: no vão de 1 bloco ela segue rastejando; DE BAIXO, na metade); de frente, no rosto dele (se ele andou, ela volta ao rosto); o pacote CENA só a ele | só o fogo nela (a fase muda, a meta para, o FIM vai a ele) |
 | a MORTE | no fim do susto | o dano `devilsden_criaturas:susto` com ela como a fonte: a vida cheia, mais a absorção, mais 1 (PROPOSTA: finito) | o totem da imortalidade (o tipo não tem o `bypasses_invulnerability`); no modo de medida, a morte é virtual |
 
-O lado da cena sai da semente (a FRENTE, as COSTAS, DE BAIXO e, só na que escala, DO ALTO); a FRENTE pedida com ela atrás dele (a mais de
-100° do olhar) vira as COSTAS. A linha `[noite] susto_aviso`, `susto`, `susto_morte` ou `susto_escapou` (com o porquê) vai ao log a cada
+O lado da cena sai da semente (a FRENTE 40%, as COSTAS 33%, DE BAIXO 27%); a FRENTE pedida com ela atrás dele (a mais de 100° do olhar)
+vira as COSTAS. ⚑ O DO ALTO (a que escala) saiu do sorteio na 3ª rodada (28/11/2026): a câmera inclinada para cima, sem ela lá em cima,
+olhava por cima dela; ela no teto, caindo no rosto dele, fica para depois. A linha `[noite] susto_aviso`, `susto`, `susto_morte` ou `susto_escapou` (com o porquê) vai ao log a cada
 passo, com a luz de bloco nos olhos, o que está em cada mão e a emissão, a distância, o lado e os tempos. A meta interrompida por outra (o
 abrigo, nas prioridades 1 e 2) também manda o FIM.
 
@@ -2577,13 +2578,20 @@ entidade), a semente da cena, o lado no mundo e os tiques. Os outros jogadores v
 evento 108). No cliente da vítima, a `SustoNaTela`:
 
 - **a câmera** é puxada para o rosto dela em 2 a 4 tiques (~0,15 s, a saída suave), pelo giro e pela inclinação do jogador a cada quadro
-  (o `WorldRenderEvents.START`: vale do quadro seguinte). A mira é a CABEÇA QUE SE VÊ: a frente do corpo, a 0,7 da caixa de quem rasteja
-  (a ação do 108 é o grito, sobre o rastejar, e dura mais que o susto; a caixa de pé da marca `DE_PE` fica acima do que se vê: na 1ª rodada,
-  27/11/2026, a câmera mirada nos olhos da caixa passava por cima dela e mostrava a parede). DE BAIXO começa 10 a 20 graus mais para baixo,
-  DO ALTO 10 a 20 mais para cima, e as duas acabam no rosto; a 1ª pessoa é forçada (e devolvida no fim); a tela aberta (o inventário, o chat) fecha; os passos param (a entrada
+  (o `WorldRenderEvents.START`: vale do quadro seguinte). A mira é a CABEÇA QUE SE VÊ, onde a ação a puser: o meio dos cubos da cabeça e
+  da mandíbula da árvore dela, pelas mesmas contas do desenho (o giro do corpo, o `scale(-1, -1, 1)`, a escala, o translate de 1,501 e cada
+  osso pelo `ModelPart.visit`), com a pose do quadro desenhado por último (`SustoNaTela.cabeca`; sem a árvore, a frente do corpo a 0,7 da
+  caixa de quem rasteja). As rodadas: mirada nos olhos da caixa (a 1ª, 27/11/2026), a câmera passava por cima dela, porque a caixa de pé da
+  marca `DE_PE` fica acima do que se vê (a ação do 108 é o grito, sobre o rastejar); mirada na frente do corpo (a 3ª), o pico mostrava as
+  costas e os espinhos, e não a cara (a ressalva do integrador, 28/11/2026). DE BAIXO começa 10 a 20 graus mais para baixo e acaba no rosto; a 1ª pessoa é forçada (e devolvida no fim); a tela aberta (o inventário, o chat) fecha; os passos param (a entrada
   parada; a de antes volta no fim);
-- **só ela se acende** no desenho: a luz de bloco do desenho dela sobe a 11 (PROPOSTA) em 1 tique, ou em 8 com o "ocultar os clarões"
-  (`hideLightningFlash`); nada se acende no mundo, e os outros a veem como sempre;
+- **só ela se acende** no desenho, e fica PRETA: a `CamadaDoSusto` põe a pele dela de novo por cima, EMISSIVA (o `RenderType.eyes`, que o
+  Iris desenha como emissivo), NA COR DA PRÓPRIA PELE (a base cinza × a tinta quase preta × 1,5, PROPOSTA): a forma se lê no escuro e a pele
+  fica escura, a mesma leitura com e sem o shader. Sobe em 1 tique, ou em 8 com o "ocultar os clarões" (`hideLightningFlash`), e cai no fim.
+  A luz de bloco do desenho (`DesenhistaDaCriatura.getBlockLightLevel`, `ParametrosDoSusto.LUZ_NO_DESENHO`) fica como botão, desligada (0).
+  Nada se acende no mundo, e os outros a veem como sempre. ⚑ As rodadas de 27 e 28/11/2026: só a luz de bloco (11), ela lia pálida no
+  Mínimo e ficava uma silhueta preta no Baixo e no Ultra (o shader não acende a luz de bloco do desenho); o emissivo cinza neutro (0,32) e a
+  luz 7 a deixavam cinza médio no Mínimo e marrom avermelhado no Ultra, e a lore diz que elas são pretas (a ressalva do integrador);
 - **o tremor** da câmera (1,5 a 3 graus, crescendo no susto) × a escala dos efeitos de distorção do jogo (`screenEffectScale`: 0 desliga);
 - **o clarão** curto (3 tiques, 18% de um tom pálido), só sem o "ocultar os clarões";
 - **a vinheta** fecha no preto pelas bordas (12 faixas, do começo dela, uma fração do susto, ao fim do susto), pelo HUD
@@ -2647,8 +2655,12 @@ evento 108). No cliente da vítima, a `SustoNaTela`:
 
 ### 9.11 O que ainda não está aqui
 
-- **O "de baixo, saindo do chão" de verdade:** DE BAIXO é a câmera puxada para baixo, para ela rente aos pés dele, e ela se erguendo; ela não
-  cava nem sai da terra no meio do susto (o sair da terra leva 2,46 s). DO ALTO é a câmera para cima, na que escala; ela não cai do teto.
+- **O "de baixo, saindo do chão" e o "do alto" de verdade:** DE BAIXO é a câmera que começa mais para baixo, para ela rente ao chão; ela não
+  cava nem sai da terra no meio do susto (o sair da terra leva 2,46 s). O DO ALTO (a que escala, no teto, caindo no rosto dele) está fora do
+  sorteio: a câmera para cima sem ela lá em cima olhava por cima dela (a 3ª rodada).
+- **Ela não "se ergue" na tela:** a marca `DE_PE` vai no susto, mas a ação do 108 é o grito, sobre o rastejar, e dura 0,79 s, mais que o
+  susto (0,4 a 0,7 s): ela grita rastejando no rosto dele. As saídas, do dono: fica assim; o 108 toca o de pé; ou uma ação nova "susto",
+  assada no Blender.
 - **O totem salva** do susto; no Devils Den nenhum mob o deixa, e o loot não o traz (o dono decide se vier).
 - **Quem sai do jogo no meio da cena não morre** (o padrão do agente do escopo, o risco 7): o alvo sai do mundo e a meta para.
 - **As arenas da V5-p2** com o susto e as tochas da J4, depois da junção (o escopo prevê as linhas sem luz perto de 100% de mortes).
