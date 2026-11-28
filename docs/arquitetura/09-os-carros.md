@@ -1921,6 +1921,35 @@ e o teto do raro:
   iguais; os novos só os da 2ª parte (as bicicletas da frota, a da praça, o carro do hidrante, a moto de resgate, o articulado, os
   patinetes da zona, as pilhas) e as trocas só as dela (a moto de trânsito, o ônibus pelo articulado).
 
+### Na conta (a F6 da rota nova, 28/11/2026: ArticuladosTest, AlcanceDoEnumTest, CompartimentosDoVeiculoTest, TrensTest, CarrosTest)
+Nos mundos 11 e 22 do `ComposicoesTest.mundo`:
+- o articulado de antes da F6 (a regra de antes): 267 entre os 4.908 ônibus da Frota da metrópole (3.085 aptos, 2.127 na avenida e 958 na
+  rua; 609 sorteados), 0,48 por 10 km de rua; o maior giro 18,5 graus; o maior desencontro do pivô 1,45 px (o main de hoje);
+- AS VARIAÇÕES (medidas às 07:04, antes do escorregar da desengatada): dos 267 articulados, os mesmos de antes (os 8,7% ficam), nenhuma
+  172, o canivete 34 (de 20,0 a 32,9 graus; 15 na avenida e 19 na rua; 22 com a sanfona rasgada), a sanfona rasgada 36, a desengatada 10 (o
+  pivô dela a 0,79 a 2,32 blocos do da frente; o nariz até 1,7 px do chão), a tombada 15 (11 caídas para a esquerda, 4 para a direita); 5
+  carros soltos da Frota tirados (4 por canivetes, 1 por uma tombada). As tentativas que não couberam (`Articulados.MOTIVOS`): o canivete
+  pela largura 264 (cada sorteado tenta até 9 ângulos e 2 partes), pelo mobiliário 2; a desengatada pela pista 16 e pelo nariz 1; a tombada
+  pela largura 26 e pela pista 2;
+- a prova do limite: em 10.912 chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações), na regra de antes da F6 tudo igual;
+  com ela, 163 chunks com as caixas mudadas, 2 carros tirados, e os outros 6.318 veículos, as poses, as paleteiras, os pneus e os miúdos
+  iguais;
+- a busca das variações: o canivete, a desengatada e a tombada a até 12.000 blocos da metrópole do meio do mundo 11, a rasgada a até
+  24.000 (7); na rodada de ANTES, o mesmo alvo;
+- o `AlcanceDoEnumTest`: o `ALCANCE_DA_RUA` 7, o `ALCANCE` 11, a `Mistura` sem estourar; o `CompartimentosDoVeiculoTest`: 63 tipos sem um
+  dentro de 143 (as 5 máquinas de antes), o salão da caixa do meio e o clique na de trás de lado e de nariz no chão;
+- a decoração da rua não muda: o `LixoNasRuasTest` com a digital das colunas de antes (`0x3FC0B7DE6B481FB4L`, 8.142 montes).
+
+### No jogo (a F6 da rota nova: o roteiro rota-f6, o mundo teste_rn_f6, a semente 20261003, 28/11/2026)
+- a vitrine dos articulados (`/dd articulados vitrine`): os 14 montados sem erro de modelo (nenhum "Invalid rotation" nem "Failed to load
+  model");
+- no mundo, as variações que a busca achou: a tombada a ~3.300 blocos da origem, em (-2388.7, -7893.2) (o articulado mais perto da origem:
+  a busca de hoje acha o mesmo ônibus), a rasgada em (-15836.3, -7104.3) e a desengatada em (-19111.3, 3223.2); o canivete, nenhum a até
+  24.000 blocos (o articulado é raro perto da origem; os motivos do jogo, pelo `/dd articulados motivos`: `{canivete/largura=14,
+  tombada/largura=3}`, um só canivete sorteado, numa pista estreita demais): a prova dele fica na vitrine e no `ArticuladosTest`;
+- as pranchas ANTES e DEPOIS (`docs/design/estudos/rota-nova/f6-*.jpg`): a rasgada e a desengatada, a tombada, e a vitrine do de 2 e do de
+  3 partes (o ANTES dela é a vitrine da 4C, com as duas caixas soltas).
+
 ### No jogo (a 2ª parte da frente 4C: os roteiros d3-4c2_a a _i, os mundos teste_d3_4c2_a a _i, a semente 20261003, 10 a 13/11/2026)
 A `_a` (23:04 a 23:18 de Brasília): a vitrine dos modelos novos (os itens 39 a 51) e a passada do `onde` das 16 coisas, todas achadas no
 JOGO (de 17 a 37.298 blocos do ponto de partida). A `_b` (23:39 a 23:54): as 16 fotos do mundo nos pontos do `onde` e as refeitas da vitrine;
