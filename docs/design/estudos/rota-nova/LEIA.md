@@ -17,6 +17,13 @@ de tokens, para a gente já chegar o mais longe possível e começar a trabalhar
   `lista-do-fecho.md` desta pasta.
 - A régua nova é de ~9 M eq por ponto da semanal, no plano Ultra (medida em 22/11/2026). O plano conta ~5.
 - A jogabilidade da Alpha (as frentes J1 a J4 dos ajustes de 22/11/2026) roda ao mesmo tempo.
+- **A F0 fechou em 28/11/2026:**
+  - os 35 cortes seguem em aberto, e a Alpha não fez nenhum;
+  - há 6 achados novos confirmados;
+  - o fecho custa de ~578 a ~757 M eq (~64 a 84 pontos no Ultra);
+  - 5 decisões ficam com o dono, cada uma com o padrão.
+
+  Os arquivos são o [[cortes-final]] e a [[lista-do-fecho]]. Os pedidos das frentes que já saíram estão em `pedidos/`: a F1 (os presos do poste e os relógios) e a B4 (as máscaras do mar, das lagoas e dos rios).
 
 ⚑ **19/11/2026: EM ESPERA.** O dono passou para a Alpha jogável (`docs/design/03-alpha-jogavel.md`). Nada desta pasta roda até a
 Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada-para-depois]]), para voltar depois.
@@ -57,6 +64,8 @@ Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada
 | arquivo | o que é |
 |---|---|
 | [[semana-dupla]] | a engenharia da semana dupla (19 a 26/11/2026): o que se mediu, a fábrica para gastar duas cotas inteiras, a preparação, o calendário e as decisões do dono (proposta, 14/11/2026) |
+| [[cortes-final]] | a saída da F0 (28/11/2026): os 35 cortes conferidos no código de hoje, os achados novos, o custo do fecho por frente e as decisões do dono |
+| [[lista-do-fecho]] | a lista do fecho no formato da lista da decoração 3: os 35 cortes e os achados, por frente, com o "Onde" e a prova |
 | [[plano]] | o plano executável, em 9 seções: (0) em uma página; (1) as leituras e as divergências; (2) a ordem e o calendário; (3) as frentes, cada uma pronta para virar o pedido de um agente; (4) a rastreabilidade de cada item do pedido; (5) os riscos; (6) o que fica para depois; (7) as perguntas ao dono; (8) o que a crítica mudou |
 | [[levantamento-povoados-e-escala]] | as grades dos povoados, os portes e a escala da megalópole; a geração, o custo por chunk, a altura do mundo, as digitais |
 | [[levantamento-ruas-e-rodovias]] | as vias de hoje (as larguras, a pintura, a rotatória), as rodovias e quem lê as vias; a hierarquia de faixas e o overhaul |
