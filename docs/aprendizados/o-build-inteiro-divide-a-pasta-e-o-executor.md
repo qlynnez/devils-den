@@ -48,7 +48,7 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   - Os testes rodados sozinhos na mesma pasta de build apagaram os XML do Carros do build inteiro: as medidas saem do build inteiro.
 - **28/11/2026, a junção 35 (o executor do Carros a cada 20 classes):** com a J2 (as cidades 30% maiores na área) e a F6 provada no
   mapa do jogo (o `ArticuladosNoMapaDoJogoTest`), o executor dos testes do Carros, com 6.144 MB e o `forkEvery` de 40, caiu sem memória
-  no 35º expresso (o `OutOfMemoryError` em `Material.java:12`) depois de 136 min no `:carros:test`, com 3 classes sem rodar. Com o
+  no 35º expresso (o `OutOfMemoryError` na classe `Material` do próprio jogo) depois de 136 min no `:carros:test`, com 3 classes sem rodar. Com o
   `forkEvery` de 20 e a mesma memória, o 35b passou: 384 casos em 69 min. O que cada classe deixa vivo nos guardados das Ruínas cresce
   com o mundo; quando o mundo cresce, a renovação mais frequente do executor vem antes de mais memória, porque o build inteiro roda os
   executores dos módulos juntos.
