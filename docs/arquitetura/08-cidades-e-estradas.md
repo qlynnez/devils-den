@@ -71,7 +71,7 @@ amontoam, e nenhum pedaço do mapa fica longe demais de algo.
   (`com.devilsden.terra.agua`: o `Mar`, as `Lagoas` e os `Rios`; [[06-o-chao-do-mundo]], "As águas secas"), uma por mundo pelo
   `AguasDoMundo.de(level)` (o mesmo amostrador do clima que o `Rodovias.de` já tem). O `proibido` de hoje continua só o vulcão, e o mundo
   de hoje fica igual. O que vem: a 8.1b põe o mar (`Mar.noMar`) e o miolo das lagoas (`Lagoas.noMiolo`) no `proibido` dos povoados do
-  mundo NOVO (a chave da rota nova). Pelo `proibido` de hoje, isso apaga o povoado com o CENTRO no mar (Povoados.java:160) e a rodovia
+  mundo NOVO (a chave da rota nova). Pelo `proibido` de hoje, isso apaga o povoado com o CENTRO no mar (Povoados.java:273) e a rodovia
   que cruza o mar num ponto qualquer (Povoados.java:310), e não confere o disco: com o padrão −0,19, no censo da semente 20261003, 9 das
   12 metrópoles têm o disco encostando no mar e 179 das 220 rodovias o cruzam (o doc 06); os planejadores novos (a megalópole, os parques, a usina) leem as três desde o 1º dia; a megalópole
   (8.4a) e os sítios (9.1) se inscrevem na `TerrenoReservado.RESERVAS_DA_ROTA_NOVA` (vazia hoje), onde os lagos de lava e de magma não
