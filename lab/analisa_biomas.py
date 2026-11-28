@@ -210,11 +210,16 @@ def oferta(mascara, passo, margem=None):
     peso[inteira] = (h * w) / ((h - alt[inteira]) * (w - larg[inteira]))
     fx = faixa(rmax)
     por_100 = 100.0 / area_km2
+    # a parte da área da Floresta que fica nas manchas de cada faixa (todas, as da borda pela faixa vista): onde cai um ponto de Floresta
+    # sorteado, qual o maior porte que a mancha dele recebe
+    tamanho = np.asarray(ndimage.sum(m, rot, ids), dtype=float) if n else np.zeros(0)
+    total = tamanho.sum() or 1.0
     faixas = []
     for b in range(-1, len(FAIXAS)):
         sel = fx == b
         faixas.append({"faixa": NOMES_DAS_FAIXAS[b + 1], "inteiras": int((sel & inteira).sum()),
-                       "por_100_km2": float(peso[sel].sum() * por_100), "tocam_a_borda": int((sel & toca).sum())})
+                       "por_100_km2": float(peso[sel].sum() * por_100), "tocam_a_borda": int((sel & toca).sum()),
+                       "parte_da_floresta": float(tamanho[sel].sum() / total)})
     ou_mais = []
     for i, t in enumerate(FAIXAS):
         sel = fx >= i
@@ -226,7 +231,15 @@ def oferta(mascara, passo, margem=None):
             "area_interna_km2": dentro.size * passo * passo / 1e6, "floresta_interna": float(dentro.mean()) if dentro.size else 0.0,
             "fracao_com_raio": dict(zip(FAIXAS, fracao)), "manchas": n, "faixas": faixas, "ou_mais": ou_mais,
             "grandes_no_mundo": ou_mais[-1]["por_100_km2"] * MUNDO_KM * MUNDO_KM / 100.0,
-            "maior_raio": float(rmax.max()) if n else 0.0, "raio": r}
+            "maior_raio": float(rmax.max()) if n else 0.0,
+            "grandes": assentos(r, rot, ids[fx == len(FAIXAS) - 1], rmax[fx == len(FAIXAS) - 1], toca[fx == len(FAIXAS) - 1]),
+            "raio": r}
+
+
+def assentos(r, rot, ids, rmax, toca):
+    """O ponto de maior raio de cada mancha da lista (a linha, a coluna), com o raio e se ela toca a borda: onde o disco cabe."""
+    pos = ndimage.maximum_position(r, rot, ids) if len(ids) else []
+    return [{"linha": int(j), "coluna": int(i), "raio": float(q), "toca_a_borda": bool(t)} for (j, i), q, t in zip(pos, rmax, toca)]
 
 
 def br(v, casas=1):
@@ -244,9 +257,10 @@ def imprimir(nome, o, info):
           f"{o['margem_blocos']} blocos da borda; a Floresta {br(100 * o['floresta_interna'])}% dela):")
     print("        " + " · ".join(f"{t}: {br(100 * f)}%" for t, f in o["fracao_com_raio"].items()))
     print(f"     as manchas ({o['manchas']}; a faixa pelo maior raio dentro de cada uma; por 100 km² pelas inteiras, com a correção da borda):")
-    print(f"        {'faixa':24s} {'inteiras':>8s} {'por 100 km²':>12s} {'tocam a borda':>14s}")
+    print(f"        {'faixa':24s} {'inteiras':>8s} {'por 100 km²':>12s} {'tocam a borda':>14s} {'a parte da Floresta':>20s}")
     for f in o["faixas"]:
-        print(f"        {f['faixa']:24s} {f['inteiras']:8d} {br(f['por_100_km2'], 2):>12s} {f['tocam_a_borda']:14d}")
+        print(f"        {f['faixa']:24s} {f['inteiras']:8d} {br(f['por_100_km2'], 2):>12s} {f['tocam_a_borda']:14d} "
+              f"{br(100 * f['parte_da_floresta']) + '%':>20s}")
     print("        ou mais: " + " · ".join(f"{q['raio']}: {br(q['por_100_km2'], 2)} (sem a correção {br(q['sem_a_correcao'], 2)}; o maior "
                                           f"peso {br(q['maior_peso'], 2)}; {q['inteiras']} + {q['tocam_a_borda']} na borda)"
                                           for q in o["ou_mais"]))
@@ -259,6 +273,7 @@ def prancha(medidas, arquivo, reducao=4):
     maior raio deles (o nucleo grande nao some na reducao); fora da Floresta, o fundo claro; o retangulo e' a area interna."""
     from PIL import Image, ImageDraw, ImageFont
     cores = ["#efe0bf", "#e3bd7c", "#d3964c", "#b4692a", "#86421a", "#4a1f0a"]
+    AZUL = (31, 95, 191)
     fundo, papel, tinta = (238, 236, 231), (255, 255, 255), (40, 40, 40)
     try:
         fonte = ImageFont.truetype("arial.ttf", 22)
@@ -280,6 +295,9 @@ def prancha(medidas, arquivo, reducao=4):
         d = ImageDraw.Draw(img)
         mg = o["margem_blocos"] / o["passo"] / reducao
         d.rectangle([mg, mg, img.width - 1 - mg, img.height - 1 - mg], outline=(90, 90, 90), width=1)
+        for g in o["grandes"]:   # o disco da grande: o maior que cabe em cada mancha de 250 ou mais
+            cx, cy, rr_ = (g["coluna"] + 0.5) / reducao, (g["linha"] + 0.5) / reducao, g["raio"] / o["passo"] / reducao
+            d.ellipse([cx - rr_, cy - rr_, cx + rr_, cy + rr_], outline=AZUL, width=3)
         paineis.append((nome, o, img))
     pw, ph = paineis[0][2].size
     topo, base, gap = 70, 130, 30
@@ -302,8 +320,11 @@ def prancha(medidas, arquivo, reducao=4):
         d.rectangle([x, y, x + 22, y + 22], fill=c, outline=(120, 120, 120))
         d.text((x + 30, y), rot, fill=tinta, font=miuda)
         x += 34 + int(d.textlength(rot, font=miuda)) + 24
-    d.text((gap, y + 40), "o raio inscrito em blocos (o maior disco que cabe na Floresta com o centro ali); o retângulo: a área interna "
-                          "das frações; fora da Floresta, o fundo claro", fill=tinta, font=miuda)
+    d.ellipse([x, y, x + 22, y + 22], outline=AZUL, width=3)
+    d.text((x + 30, y), "o disco da grande", fill=tinta, font=miuda)
+    d.text((gap, y + 40), "a cor: o raio inscrito em blocos (o maior disco que cabe na Floresta com o centro ali); o círculo azul: o maior "
+                          "disco de cada mancha de 250 ou mais; o retângulo: a área interna das frações; fora da Floresta, o fundo claro",
+           fill=tinta, font=miuda)
     folha.save(arquivo, quality=85, optimize=True)
     return folha.size
 

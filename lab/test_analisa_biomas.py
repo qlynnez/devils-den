@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """As provas da oferta da Floresta do lab/analisa_biomas.py (a AR0b da rota nova, 28/11/2026; o pedido em
 docs/design/estudos/rota-nova/pedidos/AR0b.md): o raio inscrito de um disco sintético sai o raio dele (com a tolerância de 1 passo);
-dois discos separados são 2 manchas; a mancha cortada pela borda vai à parte (e o raio dela sai menor), e a Floresta que passa da borda
-não perde a faixa na área interna; os ladrilhos do /dd biomas se juntam no lugar, com o PNG valendo sobre o CSV e o marcador saindo do CSV.
+dois discos separados são 2 manchas; a grande tem o disco no ponto mais fundo da mancha; a mancha cortada pela borda vai à parte (e o
+raio dela sai menor), e a Floresta que passa da borda não perde a faixa na área interna; os ladrilhos do /dd biomas se juntam no lugar,
+com o PNG valendo sobre o CSV e o marcador saindo do CSV.
 
     python -m pytest lab/test_analisa_biomas.py -q -p no:cacheprovider
 """
@@ -49,6 +50,7 @@ def test_dois_discos_separados_sao_duas_manchas():
     caixa = 2 * (100 // passo) + 1
     esperado = 2 * (lado * lado) / ((lado - caixa) ** 2) * 100 / o["area_km2"]
     assert sitio["por_100_km2"] == pytest.approx(esperado)
+    assert sitio["parte_da_floresta"] == 1.0 and o["grandes"] == []
     # dois discos que se tocam viram uma mancha só
     junto = disco(lado, 88, 100, 100, passo) | disco(lado, 112, 100, 100, passo)
     assert ab.oferta(junto, passo)["manchas"] == 1
@@ -70,6 +72,17 @@ def test_a_mancha_cortada_pela_borda_vai_a_parte():
     assert visto["inteiras"] == 0 and visto["por_100_km2"] == 0.0   # a densidade sai só das inteiras
     # o "ou mais" separa as duas também
     assert [q["tocam_a_borda"] for q in o["ou_mais"]][0] == 1
+
+
+def test_a_grande_tem_o_disco_no_ponto_mais_fundo_da_mancha():
+    passo, lado = 8, 160
+    m = disco(lado, 70, 80, 300, passo) | disco(lado, 110, 80, 60, passo)   # a grande e um sítio encostado nela: uma mancha só
+    o = ab.oferta(m, passo)
+    assert o["manchas"] == 1
+    [g] = o["grandes"]
+    assert (g["linha"], g["coluna"]) == (80, 70) and abs(g["raio"] - 300) <= passo and not g["toca_a_borda"]
+    assert a_faixa(o, "250 ou mais (a grande)")["parte_da_floresta"] == 1.0
+    assert o["grandes_no_mundo"] == pytest.approx(o["ou_mais"][-1]["por_100_km2"] * 98 * 98 / 100)
 
 
 def test_a_floresta_que_passa_da_borda_nao_perde_a_faixa_na_area_interna():
