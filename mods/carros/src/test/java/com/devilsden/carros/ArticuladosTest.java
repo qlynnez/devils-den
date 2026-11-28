@@ -179,8 +179,25 @@ class ArticuladosTest {
 
 	static final long DIGITAL_VAZIA = 0xcbf29ce484222325L;
 
+	/** As digitais medidas pelo medirAsVariacoes (a de antes da F6 e a da F6 ligada) e as contas por variação. */
+	record Medida(Map<String, Integer> n, long digitalDeAntes, long digitalDaF6) {
+	}
+
 	@Test
 	void asVariacoesSaemSoEntreOsQueJaCabem() {
+		Medida m = medirAsVariacoes(List.of(ComposicoesTest.mundo(11), ComposicoesTest.mundo(22)), "nos mundos 11 e 22");
+		System.out.printf(Locale.ROOT, "[medida] as digitais do articulado nos mundos 11 e 22: o de antes da F6 0x%016XL (o main, 9f36fc1f: 0x%016XL); "
+				+ "com a F6 0x%016XL%n", m.digitalDeAntes(), DIGITAL_DO_MAIN, m.digitalDaF6());
+		// a regra de antes da F6 é o main número a número; a F6 ligada, a dela
+		assertEquals(DIGITAL_DO_MAIN, m.digitalDeAntes(), "a regra de antes da F6 não é o main de antes dela (o 9f36fc1f)");
+		assertEquals(DIGITAL_DA_F6, m.digitalDaF6(), "a F6 ligada mudou");
+	}
+
+	/**
+	 * AS VARIAÇÕES NUM MAPA (o de antes, aqui; o do jogo, no ArticuladosNoMapaDoJogoTest): em cada ônibus das ruas das metrópoles dos 'mundos',
+	 * o articulado de antes e o da F6, as provas de cada variação e o mínimo (um zero é defeito); devolve as contas e as digitais.
+	 */
+	static Medida medirAsVariacoes(List<Rodovias> mundos, String onde) {
 		Map<String, Integer> n = new TreeMap<>();
 		double[] canivete = {Double.MAX_VALUE, 0};
 		double[] recuo = {Double.MAX_VALUE, 0};
@@ -191,8 +208,7 @@ class ArticuladosTest {
 		long digitalDeAntes = DIGITAL_VAZIA;
 		long digitalDaF6 = DIGITAL_VAZIA;
 		double maiorNariz = 0;
-		for (long sal : new long[] {11, 22}) {
-			Rodovias r = ComposicoesTest.mundo(sal);
+		for (Rodovias r : mundos) {
 			Set<Long> vistas = new HashSet<>();
 			for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
 				for (Trecho t : r.plantaDaMetropole(m).ruas()) {
@@ -377,21 +393,17 @@ class ArticuladosTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) nos mundos 11 e 22: %s; o canivete de %.1f a %.1f graus; as rodas de "
+		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) %s: %s; o canivete de %.1f a %.1f graus; as rodas de "
 				+ "trás do canivete até %.2f px do asfalto, a lataria dela até %.2f px dentro do degrau; o pivô da desengatada a %.2f a %.2f blocos; o nariz "
 				+ "até %.1f px do chão; a face de baixo da tombada com o maior vão de %.2f px e até %.0f%% dela a 6 px ou mais; as tentativas que não "
-				+ "couberam, por motivo: %s%n", n, canivete[0], canivete[1], rodasDeTras[0] * 16, lataria[0] * 16, recuo[0], recuo[1], maiorNariz * 16,
-				faceDaTombada[0] * 16, faceDaTombada[1] * 100, new TreeMap<>(Articulados.MOTIVOS));
-		System.out.printf(Locale.ROOT, "[medida] as digitais do articulado nos mundos 11 e 22: o de antes da F6 0x%016XL (o main, 9f36fc1f: 0x%016XL); "
-				+ "com a F6 0x%016XL%n", digitalDeAntes, DIGITAL_DO_MAIN, digitalDaF6);
+				+ "couberam, por motivo: %s%n", onde, n, canivete[0], canivete[1], rodasDeTras[0] * 16, lataria[0] * 16, recuo[0], recuo[1],
+				maiorNariz * 16, faceDaTombada[0] * 16, faceDaTombada[1] * 100, new TreeMap<>(Articulados.MOTIVOS));
 		// um zero na medida é defeito: cada variação e o de antes
 		for (String v : List.of("nenhuma", "canivete", "rasgada", "desengatada", "tombada", "rasgada_com_a_aba", "rasgada_sem_a_aba", "rasgada_com_o_toco",
 				"rasgada_sem_o_toco")) {
-			assertTrue(n.getOrDefault(v, 0) > 0, "nenhum articulado " + v + ": " + n);
+			assertTrue(n.getOrDefault(v, 0) > 0, "nenhum articulado " + v + " " + onde + ": " + n);
 		}
-		// a regra de antes da F6 é o main número a número; a F6 ligada, a dela
-		assertEquals(DIGITAL_DO_MAIN, digitalDeAntes, "a regra de antes da F6 não é o main de antes dela (o 9f36fc1f)");
-		assertEquals(DIGITAL_DA_F6, digitalDaF6, "a F6 ligada mudou");
+		return new Medida(n, digitalDeAntes, digitalDaF6);
 	}
 
 	/** A quina mais baixa das caixas da colisão (no mundo: x, y, z). */
@@ -446,7 +458,11 @@ class ArticuladosTest {
 	 */
 	@Test
 	void aRegraDeAntesSaiExataEAF6SoMudaODela() {
-		Rodovias r = ComposicoesTest.mundo(11);
+		provaDoLimite(ComposicoesTest.mundo(11), "do mundo 11");
+	}
+
+	/** A prova do limite num mapa (o de antes, aqui; o do jogo, no ArticuladosNoMapaDoJogoTest): devolve as contas. */
+	static Map<String, Integer> provaDoLimite(Rodovias r, String mapa) {
 		Set<Long> chunks = new LinkedHashSet<>();
 		int metro = 0;
 		int vilas = 0;
@@ -538,9 +554,11 @@ class ArticuladosTest {
 			}
 		}
 		n.put("carros_tirados_distintos", sairam.size());
-		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações; "
-				+ "as entradas são das listas dos chunks, os carros distintos à parte): %s%n", chunks.size(), n);
+		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas %s, e em volta de 40 variações; "
+				+ "as entradas são das listas dos chunks, os carros distintos à parte): %s%n", chunks.size(), mapa, n);
 		assertTrue(n.getOrDefault("caixas_mudaram", 0) > 0, "a amostra não tem variação");
+
+		return n;
 	}
 
 	private static List<Carro> semOArticulado(List<Carro> l) {
@@ -775,10 +793,14 @@ class ArticuladosTest {
 	 */
 	@Test
 	void oCarroTiradoSaiDeTodaListaEACaixaEntraEmTodas() {
+		naLista(List.of(ComposicoesTest.mundo(11), ComposicoesTest.mundo(22)), "nos mundos 11 e 22");
+	}
+
+	/** O carro tirado fora de toda lista e a caixa em toda lista, nos 'mundos' (o mapa de antes, aqui; o do jogo, no ArticuladosNoMapaDoJogoTest). */
+	static Map<String, Integer> naLista(List<Rodovias> mundos, String onde) {
 		Map<String, Integer> n = new TreeMap<>();
 		double maiorPorEixo = 0;
-		for (long sal : new long[] {11, 22}) {
-			Rodovias r = ComposicoesTest.mundo(sal);
+		for (Rodovias r : mundos) {
 			List<Carro[]> comTirados = new ArrayList<>();
 			List<Articulados.Corrente> variacoes = new ArrayList<>();
 			Set<Carro> tirados = new HashSet<>();
@@ -833,11 +855,12 @@ class ArticuladosTest {
 			n.merge("carros_tirados", tirados.size(), Integer::sum);
 			n.merge("chunks_conferidos", listas.size(), Integer::sum);
 		}
-		System.out.printf(Locale.ROOT, "[medida] o carro tirado fora de toda lista a até 48 blocos e a caixa em toda lista das células dela, nos mundos 11 e "
-				+ "22: %s; a maior distância por eixo do ônibus ao carro tirado %.2f blocos (mais o alcance da rua: %.2f; a margem do perto: %d)%n", n,
+		System.out.printf(Locale.ROOT, "[medida] o carro tirado fora de toda lista a até 48 blocos e a caixa em toda lista das células dela, %s: %s; a "
+				+ "maior distância por eixo do ônibus ao carro tirado %.2f blocos (mais o alcance da rua: %.2f; a margem do perto: %d)%n", onde, n,
 				maiorPorEixo, maiorPorEixo + TipoDeCarro.ALCANCE_DA_RUA, Articulados.MARGEM_DO_PERTO);
 		assertTrue(n.getOrDefault("carros_tirados", 0) > 0, "nenhum carro tirado: a prova não prova nada");
 		assertTrue(Articulados.MARGEM_DO_PERTO >= Math.ceil(maiorPorEixo + TipoDeCarro.ALCANCE_DA_RUA), "a margem do perto não cobre o carro tirado mais longe");
+		return n;
 	}
 
 	private static List<Carro> lista(Rodovias r, Map<Long, List<Carro>> listas, int x0, int z0) {

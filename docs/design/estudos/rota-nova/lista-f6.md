@@ -170,3 +170,11 @@ Resolvidos 11 (as rodas de trás, a prova forçada, a margem provada, o `soltoDa
 - **As digitais:** a do main segue `0xF20E6955D274C4CBL` (a regra de antes não mudou); a da F6 ligada passou para `0xB01AC63CC933D988L`.
 - **Para o integrador (achado, não desta frente):** os virados compridos da Frota (do main) ficam com parte da face no ar na rua em
   rampa, o mesmo padrão da tombada, em 50 de 143 (a sonda da reverificação).
+
+## A prova no mapa do jogo (a junção 35, 28/11/2026)
+
+O rota-f6 avançou para a junção 35 (o `ajustes-int-35`, com a J2 e a F3). O `ArticuladosNoMapaDoJogoTest` roda as provas do
+`ArticuladosTest` (as variações só entre os que já cabem, a prova do limite e o carro tirado fora de toda lista) nos mesmos sais no
+`Povoados.doJogo`, numa classe só dele (os dois mapas do mesmo sal nunca na mesma classe: a armadilha do doc 05). Verdes na vaga leve: ele (3)
+e o `ArticuladosTest` (9). No mapa do jogo: 345 articulados (267 no de antes), o canivete 40, a rasgada 50, a desengatada 27, a tombada 18,
+6 carros tirados; a prova do limite em 13.400 chunks (10.912). Os números completos estão no doc 09.
