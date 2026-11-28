@@ -210,7 +210,8 @@ def sanfona_rasgada(m, pivo):
     m.grupo("extra_sanfona_rasgada", (0, 0, pivo))
     g = "extra_sanfona_rasgada__b9"
     m.grupo(g, (0, 0, pivo), pai="casa")
-    za, zb = pivo - SANFONA_MEIA, pivo + SANFONA_MEIA
+    # as pontas a um quarto de px para dentro das da inteira (o TrensTest: as faces de z no plano das dela)
+    za, zb = pivo - SANFONA_MEIA + 0.25, pivo + SANFONA_MEIA - 0.25
     for lado, s in (("e", -1), ("d", 1)):
         xa, xb = sorted((s * RASGADA_X0, s * RASGADA_X1))
         m.cubo(f"rasgada_cima_{lado}", (xa, RASGADA_CIMA, za), (xb, RASGADA_TETO[0], zb), "sanfona", grupo=g)

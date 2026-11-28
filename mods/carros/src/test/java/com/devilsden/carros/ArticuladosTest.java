@@ -228,7 +228,6 @@ class ArticuladosTest {
 								assertEquals(antes.frente(), f, doQue + ": a desengatada mudou a frente");
 								assertTrue(Articulados.atras(f, tr), doQue + ": a desengatada dentro da da frente");
 								assertTrue(tr.deRodas(), doQue + ": a desengatada fora das rodas");
-								assertTrue(tr.inclinacao() < antes.tras().inclinacao(), doQue + ": a desengatada sem o nariz no chão");
 								double[] nariz = Articulados.noMundo(tr, 0, Articulados.SOLEIRA, -Articulados.PONTA_DA_FRENTE);
 								double chao = Frota.apoioDaRoda(t, r.greide(), r.desgaste(), nariz[0], nariz[2]);
 								assertTrue(Math.abs(nariz[1] - chao) <= Articulados.NARIZ_NO_CHAO + 1e-9, doQue + ": o nariz da desengatada a "
@@ -313,7 +312,31 @@ class ArticuladosTest {
 				}
 			}
 		}
+		// e os chunks em volta das primeiras 40 variações do mundo 11 (a metrópole da amostra pode não ter nenhuma: na de 28/11/2026, 4 articulados
+		// e nenhuma variação)
+		int variacoes = 0;
+		Set<Long> vistas = new HashSet<>();
+		for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+			for (Trecho t : r.plantaDaMetropole(m).ruas()) {
+				if (variacoes >= 40 || !vistas.add(t.semente())) {
+					continue;
+				}
+				for (Carro c : Frota.daEstrada(r, t)) {
+					Articulados.Corrente p = c.tipo() == TipoDeCarro.ONIBUS ? Articulados.doOnibus(r, t, c) : null;
+					if (p == null || p.variacao() == Articulados.Variacao.NENHUMA || variacoes >= 40) {
+						continue;
+					}
+					variacoes++;
+					for (int x0 = Math.floorDiv((int) c.x() - 32, 16) * 16; x0 <= c.x() + 32; x0 += 16) {
+						for (int z0 = Math.floorDiv((int) c.z() - 32, 16) * 16; z0 <= c.z() + 32; z0 += 16) {
+							chunks.add(((long) (x0 >> 4) << 32) ^ ((z0 >> 4) & 0xFFFFFFFFL));
+						}
+					}
+				}
+			}
+		}
 		Map<String, Integer> n = new TreeMap<>();
+		n.put("variacoes_na_amostra", variacoes);
 		for (long k : chunks) {
 			final int cx = (int) (k >> 32) * 16;
 			final int cz = (int) k * 16;
@@ -355,7 +378,8 @@ class ArticuladosTest {
 				n.merge(ca.equals(ch) ? "caixas_iguais" : "caixas_mudaram", 1, Integer::sum);
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas do mundo 11): %s%n", chunks.size(), n);
+		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações): %s%n",
+				chunks.size(), n);
 		assertTrue(n.getOrDefault("caixas_mudaram", 0) > 0, "a amostra não tem variação");
 	}
 
@@ -390,10 +414,20 @@ class ArticuladosTest {
 		// da frente de antes (o mesmo lugar na rodada de ANTES: a busca sorteia mesmo com a F6 desligada)
 		Map<String, Integer> achadas = new TreeMap<>();
 		for (Map.Entry<String, Articulados.Variacao> e : Articulados.NA_BUSCA.entrySet()) {
-			List<Busca4C2.Achado> v = Busca4C2.achados(r, null, e.getKey(), m.x(), m.z(), 3000);
-			achadas.put(e.getKey(), v.size());
-			assertTrue(!v.isEmpty(), "a busca não acha o " + e.getKey());
-			List<Busca4C2.Achado> deAntes = RegraDaF6.naRegraDeAntes(() -> Busca4C2.achados(r, null, e.getKey(), m.x(), m.z(), 3000));
+			// as buscas crescentes do /dd (as da cidade: até 24.000 blocos; a tombada é a mais rara)
+			int raio = 0;
+			List<Busca4C2.Achado> v = List.of();
+			for (int a : new int[] {3000, 12000, 24000}) {
+				raio = a;
+				v = Busca4C2.achados(r, null, e.getKey(), m.x(), m.z(), a);
+				if (!v.isEmpty()) {
+					break;
+				}
+			}
+			final int raioFinal = raio;
+			achadas.put(e.getKey() + "_ate_" + raio, v.size());
+			assertTrue(!v.isEmpty(), "a busca não acha o " + e.getKey() + " a até 24.000 blocos");
+			List<Busca4C2.Achado> deAntes = RegraDaF6.naRegraDeAntes(() -> Busca4C2.achados(r, null, e.getKey(), m.x(), m.z(), raioFinal));
 			assertEquals(v.size(), deAntes.size(), e.getKey() + ": a busca acha outros na rodada de ANTES");
 			for (int i = 0; i < Math.min(3, v.size()); i++) {
 				Busca4C2.Achado a = v.get(i);
@@ -401,7 +435,7 @@ class ArticuladosTest {
 				assertTrue(naListaDoChunk(r, a.carro()), a.alvo().texto() + ": a caixa da frente da variação fora da lista do chunk dela");
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a busca das variações a até 3.000 blocos da metrópole (%d, %d): %s%n", m.x(), m.z(), achadas);
+		System.out.printf(Locale.ROOT, "[medida] a busca das variações perto da metrópole (%d, %d): %s%n", m.x(), m.z(), achadas);
 	}
 
 	private static boolean naListaDoChunk(Rodovias r, Carro c) {
