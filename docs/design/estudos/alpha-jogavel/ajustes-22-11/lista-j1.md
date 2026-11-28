@@ -82,3 +82,26 @@ no mundo já inicializado).
 - **O mundo de mentira:** o telhado (a altura e o oco), o buraco, a lava e o magma em volta, a lava no topo, a laje, o fio acima e o
   morro do lado no ermo são recusados; a coluna boa serve; a espiral cobre 17 × 17 sem repetir, e a busca pula o que a conta não
   aceita e para no máximo.
+
+**A rodada no jogo** (`rodada_em.sh`, mundos NOVOS; a 1ª leva em 26/11/2026, das 20:41 às 20:49, e a 2ª em 27/11, das 23:42 às
+00:04, depois do olhar ao longo da rua): os 12 mundos saíram (exit 0, "criando o mundo: 1" em cada), cada um com a linha `[nascer]`,
+o `/dd nascer` e as 2 fotos. Nenhum ERROR no log, nenhum erro de tag nem de mixin.
+
+| o mundo | onde nasceu (a linha `[nascer]`) | as recusas |
+|---|---|---|
+| a, hoje (o nascer do jogo) | o ermo perto da origem: o ponto (16, 192), o `spawnRadius` 10 | a linha "o nascer do jogo, pedido pelo roteiro" |
+| a, Normal, Fácil e Pacífico | a metrópole (-2720, -4573), raio 485, a 5,3 km: os pés em (-2771, 64, -4600), a 58 do centro, yaw 0 | 1 candidato, nenhuma coluna recusada, 1 chunk lido |
+| a, Difícil | a vila (-615, -887), raio 106, a 1,1 km: os pés em (-611, 68, -877), a 11 do centro (a calçada da cruz, de frente para a praça), yaw 180 | 1 candidato, nenhuma coluna recusada |
+| a, Hardcore | o ermo em (1115, 61, 5529), a 5,6 km (o teste, sem as reservas, deu o mesmo ponto do anel: (1113, 5526)) | 6 pontos do anel pela conta (a metrópole 4, a rodovia 1, a ruína 1); 38 colunas no mundo (o chão acidentado 34, o oco 4) |
+| b, hoje | o ermo perto da origem: o ponto (-48, 76, 144) (o do dono, na 0.2.0: (-48, 78, 144); o chão mudou com a B1) | — |
+| b, Normal, Fácil e Pacífico | a metrópole (-2866, -5124), raio 425, a 5,9 km: os pés em (-2834, 72, -5218), a 99 do centro, yaw 90 | 1 candidato, nenhuma coluna recusada, 4 chunks |
+| b, Difícil | a vila (359, 314), raio 140, a 0,5 km: os pés em (382, 70, 280), a 41 do centro, yaw 90 | 1 candidato, nenhuma coluna recusada, 2 chunks |
+| b, Hardcore | o ermo em (280, 75, -7483), a 7,5 km (o teste: (283, -7480)) | 10 pontos pela conta (a vila 7, a metrópole 2, um sítio 1); 25 colunas (o chão acidentado) |
+
+- Em todos, o jogador entrou no bloco do ponto (o `spawnRadius` 0 nos mundos da J1) e, na cidade, com o yaw do ponto (a virada da 1ª
+  entrada). O mesmo ponto para o Normal, o Fácil e o Pacífico de uma semente: o ponto sai da semente, não da dificuldade.
+- **O defeito que a rodada achou (e o conserto):** na 1ª leva, o 1º olhar ia direto para o centro e encostou na fachada do prédio da
+  frente, a 2 blocos (a semente do dono, o Normal, yaw 19). Agora ele vai ao longo da rua, para o lado do centro (a linha 12): a rua com
+  os prédios dos dois lados e, ao meio-dia, as torres da metrópole ao fundo.
+- **As pranchas:** `j1-nascer-semente-a.jpg` e `j1-nascer-semente-b.jpg`, nesta pasta: em cada semente, o 1º olhar de hoje (o ermo) e o
+  de cada modo, às 6h (a neblina da manhã, como o dono vê ao nascer) e ao meio-dia, do mesmo lugar e com o mesmo olhar.
