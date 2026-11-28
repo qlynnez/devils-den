@@ -11,7 +11,9 @@
 		"QuebraCaladaMixin",
 		"AlvoDaAranhaAcessor",
 		"EstadoDoCaminhoAcessor",
-		"PortaAbertaMixin"
+		"PortaAbertaMixin",
+		"RelogioDaLuzMixin",
+		"SemGolemDaAboboraMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

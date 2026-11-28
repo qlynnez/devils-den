@@ -41,7 +41,11 @@ public final class AvisosDoAbrigo {
 		/** ela saiu do raio da fogueira acesa */
 		FUGIU_DO_CALOR,
 		/** ela saiu da terra no destino */
-		SAIU_DA_TERRA
+		SAIU_DA_TERRA,
+		/** a luz posta pelo jogador apagou (a J4: o tempo ou a chuva; o detalhe diz qual luz e a causa; os tiques são a idade dela) */
+		TOCHA_APAGOU,
+		/** a chama da tocha posta baixou: os últimos 20 a 40 s (a J4; os tiques são o resto) */
+		CHAMA_BAIXOU
 	}
 
 	/** Quem ouve. */
@@ -61,9 +65,14 @@ public final class AvisosDoAbrigo {
 	}
 
 	public static void avisar(@Nullable CriaturaDoVirus criatura, Tipo tipo, BlockPos onde, int tiques) {
+		avisar(criatura, tipo, onde, tiques, null);
+	}
+
+	/** O mesmo, com o {@code detalhe} no fim da linha do log (a J4: qual luz e a causa). */
+	public static void avisar(@Nullable CriaturaDoVirus criatura, Tipo tipo, BlockPos onde, int tiques, @Nullable String detalhe) {
 		String quem = criatura == null ? "-" : Long.toHexString(criatura.getSemente());
-		String texto = String.format(Locale.ROOT, "[abrigo] %s em %d %d %d: %d tiques (%.1f s); a criatura %s", tipo.name().toLowerCase(Locale.ROOT),
-				onde.getX(), onde.getY(), onde.getZ(), tiques, tiques / 20.0, quem);
+		String texto = String.format(Locale.ROOT, "[abrigo] %s em %d %d %d: %d tiques (%.1f s); a criatura %s%s", tipo.name().toLowerCase(Locale.ROOT),
+				onde.getX(), onde.getY(), onde.getZ(), tiques, tiques / 20.0, quem, detalhe == null ? "" : "; " + detalhe);
 		if (tipo == Tipo.BATIDA) {
 			DevilsDenCriaturas.LOGGER.debug(texto);
 		} else {

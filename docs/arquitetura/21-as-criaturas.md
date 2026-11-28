@@ -906,6 +906,7 @@ textos, os sons provisórios). A seção 3 é a variedade (a V2); a 5, a caça (
 | as metas do abrigo e o estado | `goals/abrigo/MetasDoAbrigo`, `EstadoDoAbrigo`, `RoerOAbrigo`, `PlanoDaBrecha`, `TempoDeRoer`, `FugirDoCalor`, `SaidaDeEmergencia`, `TrapacasDoAbrigo`, `LugaresDeSair` | V-f |
 | a marca do posto | `goals/abrigo/MarcaDoPosto`, `MarcasDoChunk`; o mixin `mixin/BlocoPostoMixin` | V-f |
 | a fogueira que queima lenha | `goals/abrigo/Fogueiras`, `LenhaDaFogueira`; os mixins `mixin/FogueiraMixin` e `FogueiraDoBlocoMixin`; a tag `data/devilsden_criaturas/tags/items/lenha.json` | V-f |
+| as luzes do jogador que apagam (desde 26/11/2026, a J4; a 4.15) | `goals/abrigo/LuzesQueApagam`, `RelogiosDoChunk`, `LuzInteira` (a condição de loot), `TesteDasLuzes` (o gancho do GameTest); o mixin `mixin/RelogioDaLuzMixin` (o `ServerLevel.tickBlock`) e o gancho no `BlocoPostoMixin`; os blocos `blocos/BlocosDasLuzes`, `TochaBaixa`, `TochaBaixaNaParede`, `TochaQueimada`, `TochaQueimadaNaParede`; a camada `client/CamadaDasLuzes`; as tabelas de loot do jogo em `data/minecraft/loot_tables/blocks/` (torch, soul_torch, lantern, soul_lantern, jack_o_lantern) e as dos blocos novos; o gerador `lab/gera_tochas.py`; o JUnit `LuzesQueApagamTest`; os GameTests `GameTestsTochas` (`j4_*`); o roteiro `ajuste-j4-tochas` | V-f |
 | a folha encostada que não a segura (desde 22/11/2026, a 7ª e a 8ª onda) | o mixin `mixin/PortaAbertaMixin` (no `DoorBlock` e no `TrapDoorBlock`: a colisão vazia da folha ENCOSTADA, só para a `CriaturaDoVirus`, e o olhar pela forma do jogo) e o `navegacao/Folhas` (o lado da folha: encostada ou de través); a passagem aberta gerada das Ruínas pela marca `nucleo/AtravessaPassagemAberta`; a seção 4.5 | V-f e V-n |
 | os ganchos do som e os avisos | `goals/abrigo/SonsDoAbrigo` (a V6 troca), `AvisosDoAbrigo` (a V5 ouve) | V-f |
 | o som da silenciosa no abrigo (a V6, desde a 3ª onda da revisão) | `som/TocadorDoAbrigo`, `som/QuebraCalada`; o mixin `mixin/QuebraCaladaMixin` (o `@Inject` cancelável na cabeça do `ServerLevel.levelEvent`: só desvia o 2001 dentro da zona da silenciosa; o doc 23, V6.1 e V6.4) | V-som |
@@ -952,6 +953,7 @@ min (o teto de cada fogueira sai da posição; cheia, recusa sem gastar), acesa 
 novo sem lenha, apaga no tique seguinte. A lenha mora no NBT da fogueira. Ela nunca apaga a fogueira nem a tocha: na parede, a célula que
 segura a luz não se rói (a brecha sai pela coluna ao lado); no pilar que afunda, a base que segura a luz se rói, e a luz fica, presa no
 bloco que desce (a 2ª decisão do integrador, 21/11/2026); a fogueira acesa no topo da coluna desce acesa, com a mesma lenha (o §4.5).
+⚑ Desde 26/11/2026 (a J4), a tocha, a lanterna e a abóbora acesa postas pelo jogador também queimam e apagam (a 4.15).
 
 ### 4.4 A marca do posto
 
@@ -1105,13 +1107,14 @@ EMERGINDO no destino); o abrigo toca o som de terra no destino na hora do pedido
 | com | o quê |
 |---|---|
 | o pacote 1 (V-e) | lê `noite()` e `pesada()` (quem escreve é a V5) e chama `enterrarEVoltar(int, @Nullable BlockPos)` (feito no merge do `ccf842f4`); o `onClimbable` e a marca ESCALANDO são dele, a navegação da aranha é daqui, e a `NavegacaoDaCriatura.criar` religa o `setCanFloat(true)` (o `aplicarGenoma` troca a navegação); as prioridades: o abrigo 1 e 2, o boiar 3, a caça 4; os eventos de animação ROER (106) e BATER (107) do `EventosDaCriatura` (reservados pelo integrador em 20/11/2026; o 104 e o 105 são o recuo do facho e o golpe sem efeito, da caça), que o `RoerOAbrigo` manda desde 22/11/2026 (a 4.5) |
-| a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra; `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
+| a V5 | `AvisosDoAbrigo.ouvir(...)`: a brecha aberta em X tiques, a porta, o vidro, as batidas, a troca de parede, a coluna, o cavar, a saída de emergência, as flechas, a fogueira que apagou, o fugir do calor, o sair da terra, a luz posta que apagou e a chama que baixou (a J4, a 4.15); `MetasDoAbrigo.estado(c).tiquesPresa` (o tempo presa); `NavegacaoDaCriatura.avaliador(c).medida()` (o custo das buscas) |
 | a V6 | `SonsDoAbrigo.trocar(tocador)`: o roer, o arranhar, o bater, o rangido, a terra, o cavar, o apagar e a lenha; desde 20/11/2026 o tocador é o `TocadorDoAbrigo` da V6 (posto pelo `SonsDaCriatura`): o roer e o arranhar são os dela (as tomadas gravadas), e o que é do mundo (a batida e o rangido da porta, a terra, o cavar, o apagar e a lenha da fogueira) segue o som do jogo (o `SonsDoAbrigo.PROVISORIO`) |
 | a V3 | o roer, o bater e o arranhar como animação: as ações `roer` (o evento 106, o `EventosDaCriatura.ROER`) e `bater` (o 107, o `BATER`) da V3, pelos eventos que o `RoerOAbrigo` manda desde 22/11/2026 (o ROER no 1º estalo e a cada 20 tiques do roer; o BATER a cada batida na porta e a cada batida ou arranhão da N1); antes, o `swing` do jogo, que o nosso modelo não mostra (a 4.5) |
 | a L0 | a tora, a tábua e o carvão como lenha; a espada de fogo |
 
 ### 4.8 Como rodar
 
+- **As luzes que apagam (a J4):** a 4.15 ("Como rodar").
 - **Sem o jogo:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.AbrigoTest` (as faixas do roer, os tiques e a noite pesada, os
   custos, o raio por semente, o teto da lenha, a marca que grava com o chunk e volta igual) e `--tests
   com.devilsden.criaturas.LinguasDasCriaturasTest` (toda chave do código do mod no `en_us` e no `pt_br`).
@@ -1271,6 +1274,79 @@ ar, quando a caçada começa; a falha mostra cada olhada (o tique, o motivo, no 
   verde com o conserto (a rodada no cliente e o trem);
 - `aEscaladoraPresaNaoFicaPenduradaPeloTampao` (o mesmo abrigo com beiral, as paredes GERADAS e só o telhado posto, na N2): em 15 s ela
   cava ou sai (a 7ª onda, 22/11/2026).
+
+### 4.15 As luzes do jogador que apagam (a J4, 26/11/2026)
+
+O pedido: `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J4.md`; a lista: `ajustes-22-11/lista-j4.md`. O dono, 22/11/2026: "Uma
+lógica em que as tochas apagam na chuva e apagam depois de algum tempo, quando você deixa elas colocadas no chão (porque eu estava jogando
+aqui e percebi que, se você só colocar uma tocha, a criatura só foge, então não é tão interessante)". Os números são o padrão que o
+integrador adotou do escopo (26/11/2026), PROPOSTA até o dono mudar; o que a lista marca como PROPOSTA do agente também.
+
+- **O relógio** (`LuzesQueApagam`): só a luz que o JOGADOR põe pelo item (o `BlocoPostoMixin` chama o `LuzesQueApagam.aoPor`): a tocha e a
+  das almas (no chão e na parede), de 3 a 6 min (a faixa da fogueira sem lenha); a lanterna, a das almas e a abóbora acesa, de 10 a 15
+  min. O relógio (o resto, a janela do aviso de 20 a 40 s e o tique em que foi posta) mora no anexo do chunk `devilsden_criaturas:relogios`
+  (`RelogiosDoChunk`, o molde da marca do posto, a 4.4). A luz posta por `setBlock` (os GameTests, os comandos) e a posta num mundo de antes
+  desta versão não têm relógio: ficam acesas e voltam inteiras.
+- **O pulso:** o tique agendado do jogo a cada 2 s (o `scheduleTick`), entregue pelo `RelogioDaLuzMixin` na cabeça do `ServerLevel.tickBlock`.
+  O jogo salva o atraso relativo e só roda o tique em chunk que tica: o relógio para com o chunk parado, como a lenha da fogueira; e não
+  repete o tique do mesmo lugar e bloco. A escolha, contra o laço do servidor sobre um índice das tochas, está na lista (a lição
+  [[../aprendizados/o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]]).
+- **A chuva:** a cada pulso, com o `isRainingAt` (o céu à vista e o bioma com chuva: a Floresta Morta e o Leito Seco), 25% de apagar a
+  tocha: ~5 s na mediana, 95% em ~21 s. Debaixo de teto e nos biomas secos, só o tempo. A lanterna e a abóbora não apagam na chuva. As
+  tempestades de areia e de poeira não apagam, por ora.
+- **O aviso:** na janela, a tocha vira a TOCHA BAIXA (`blocos/TochaBaixa`, a luz 10; a das almas, 6), com a chama pequena, a fumaça e o
+  estalo no cliente: o círculo de luz ≥ 8 encolhe de ~6 para ~2 blocos. A lanterna e a abóbora soltam a fumaça e o estalo a cada pulso,
+  sem a luz cair.
+- **O apagar:** a tocha vira a TOCHA QUEIMADA (no chão e na parede, a luz 0), a lanterna, a LANTERNA APAGADA (a luz 0, pendurada ou no
+  chão), e a abóbora volta a ser a entalhada do jogo, com a face; o chiado da fogueira (o `SonsDoAbrigo.apagar`), a fumaça e o aviso
+  `[abrigo] tocha_apagou em X Y Z: N tiques (...); a criatura -; a tocha, pela chuva` (a idade e a causa; na janela, o `chama_baixou`). A
+  marca do posto passa ao bloco novo.
+- **A arrancada** (o loot com a condição `devilsden_criaturas:luz_inteira`, a `LuzInteira`): a tocha acesa (ou baixa) arrancada vira um
+  graveto; nos primeiros 3 s depois de posta, volta inteira (o clique errado), e sem relógio também. A queimada dá um graveto; a lanterna
+  apagada, as 8 pepitas de ferro e um graveto (com a picareta, como a do jogo); a lanterna acesa arrancada depois dos 3 s, o mesmo; a
+  abóbora acesa, a entalhada e um graveto. O relógio da luz que saiu sai no próximo pulso (o tique cai no lugar sem a luz), não no
+  `PlayerBlockBreakEvents.AFTER`: o da Fabric dispara no `Block.destroy`, antes do loot, e a condição ficaria sem o relógio.
+- **O pilar que afunda** leva o relógio (a 4.5): o `RoerOAbrigo.porDeVolta` (a luz presa que desce) e a coluna (a abóbora acesa posta nela)
+  chamam o `LuzesQueApagam.mover`, e o pulso se agenda no lugar novo. A queimada e a lanterna apagada não são luz: presas no topo da
+  coluna, caem com ele (o graveto).
+- **Os blocos novos** (`BlocosDasLuzes`, os primeiros do mod): nenhum tem item nem é gerado ("nada gerado aceso"). Cada um se
+  registra na hora em que nasce (o `dropsLike` da de parede pede a tabela da do chão já registrada: a lição
+  [[../aprendizados/o-dropslike-pede-o-bloco-ja-registrado]]). A textura é por código
+  (`lab/gera_tochas.py`, sem copiar a arte do jogo: só a UV dos modelos `template_torch` e `template_lantern` que eles usam de pai): a
+  ponta carbonizada com a fuligem subindo pelo cabo em linha, a brasa pequena, o vidro escurecido. A camada recortada no cliente
+  (`CamadaDasLuzes`) e, no shader, a chama baixa nos grupos da tocha acesa (o 10036) e da das almas (o 10043).
+- **Ela nunca apaga nada** (a Q12): quem apaga é o tempo e a chuva. Sem a luz, o caminho deixa de pagar, o freio da luz some, a célula que
+  segurava a luz se rói, e a encenação e a volta da terra passam a caber ali: o efeito é emergente, sem lógica nova de "avançar quando
+  apaga".
+- **A cena no fogo** (a Q50 (b)): na 6.4. A encenada perto do fogo ou no raio de uma fogueira acesa recua do calor antes de ir, e o
+  `FugirDoCalor` não age nela (o `livre()` da caça).
+- **Nenhum golem** (a revisão, 28/11/2026): a abóbora acesa que apaga volta a ser a entalhada, que chamaria o golem de neve ou de ferro
+  (o `CarvedPumpkinBlock.trySpawnGolem`); no mundo do Devils Den ele não nasce (o `mixin/SemGolemDaAboboraMixin`: "nenhum mob comum"),
+  nem pela abóbora posta pelo jogador.
+- **O perdão de 3 s vale na chuva** (a revisão): o pulso não sorteia a chuva nos primeiros 3 s; e o relógio só muda de lugar com uma luz
+  que queima (o que ficou num lugar sem ela sai no `mover`).
+
+**Como rodar:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.LuzesQueApagamTest` (as faixas, a chuva, o codec); os
+GameTests da `GameTestsTochas` (um lote por teste, `j4_*`; desde a revisão, os recuos no raio da fogueira fora da caixa, o loot da
+lanterna e da abóbora, a tocha nos pés e a medida `aFracaoDasEncenacoesPertoDoFogo`) e o `aEncenacaoNaLuzEPertoDoFogoServe` da
+`GameTestsV5` (com a B4: o mesmo lugar não serve à caçada na luz); no jogo, o
+`/dd criatura abrigo tocha` (as luzes com relógio a ≤ 8 blocos), `tocha SEGUNDOS`, `tocha relogio SEGUNDOS` (o relógio também à luz sem
+ele) e `encenacoes` / `encenacoes zerar` (a conta do mundo aberto); o roteiro `mods/dev/roteiros/ajuste-j4-tochas.txt`.
+
+**O que o medido mostrou** (26/11/2026, na vaga leve): o `LuzesQueApagamTest` 3 de 3: a tocha de 3,0 a 6,0 min, a lanterna de 10,0 a 15,0,
+a janela de 20 a 40 s; a conta do modelo da chuva com as constantes (não o código do pulso; a prova no jogo é o GameTest da chuva): 4,9 s
+na mediana, 95% em 20,8 s, 94,5% até 20 s (200.000 sorteios, a fase do pulso junto); o anexo com 3 relógios grava com o chunk e volta
+igual. O `AbrigoTest` (5 de 5) e o `LinguasDasCriaturasTest` (1 de 1) seguem
+verdes. Os GameTests no cliente (o roteiro `ajuste-j4-gametests`, no mundo Devils Den; 28/11/2026 00:11, com o shader): 9 de 9 (a tocha
+posta apaga no tempo com a chama baixa antes, no chão e na parede; a do `setBlock` não ganha relógio; a arrancada dá graveto e nos 3 s
+volta inteira, a queimada dá graveto; o pilar leva o relógio; a lanterna e a abóbora; os blocos sem item e com a tabela certa; nunca
+dentro do fogo; o da V5 invertido; a chuva, na Floresta Morta: a exposta apaga, a coberta e a lanterna não). As duas rodadas de antes
+acharam dois defeitos, consertados: o relógio saía no `PlayerBlockBreakEvents.AFTER`, que a Fabric dispara antes do loot, e o
+`dropsLike` antes do registro deixava a queimada sem loot (as lições ligadas acima). O `aEncenadaRecuaDoCalorENaoFoge` roda só no
+servidor do trem (no mundo Devils Den o diretor de verdade tica as encenações junto). No jogo, a sequência de uma tocha só pelo `/dd`:
+a chama baixa no 1º pulso e o apagar em 400 tiques (20,0 s), "pelo tempo". As pranchas (sem e com o shader) estão em
+`docs/design/estudos/alpha-jogavel/ajustes-22-11/j4-*.jpg` e `j4s-*.jpg`: com o shader, a brasa da chama baixa brilha e a poça de luz
+encolhe, e o toco queimado fica escuro.
 
 ## 5. A caça (a V4, pacote 1)
 
@@ -1623,11 +1699,17 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   escolhe a semente da vaga ali (o registro da noite, que o nascer reaproveita; o evento `escolha` no registro).
 - **O vulto e a revelação** (a `Encenacao`): a criatura da noite sai da terra À VISTA, a 24 a 64 (a revelação, 32 a 48), num lugar onde se
   lê (o céu atrás, o crepúsculo, a borda da luz de 1 a 6, o chão mole); olha o jogador e vai embora: se enterra no chão mole ou anda para
-  fora da vista e para o escuro, e sai do mundo só fora da TELA de todos; à vista por 10 s, se enterra ali. ⚑ Nunca na luz nem no fogo
-  (21/11/2026, o padrão em vigor do plano 1.2, as Q12 e Q19, até o dono responder): o lugar com a luz de bloco ≥ 8, no raio da fogueira
-  acesa (6, o `CustosDoCaminho.RAIO_MAX`, pela varredura do `FontesDeCalor` da V4) ou a ≤ 4 do fogo do chão (o do jogo e o radioativo da
-  Terra) não serve, e o "fogo perto" saiu da nota (antes, +2: ela saía da terra ao lado da fogueira dele ou do fogo verde do vulcão). A
-  "silhueta contra o fogo" só com o sim do dono. ⚑ A TELA é o cone de 80° para cada lado do olhar (21/11/2026, o `LugarDeNascer.naTela`):
+  fora da vista e para o escuro, e sai do mundo só fora da TELA de todos; à vista por 10 s, se enterra ali. ⚑ **A cena no fogo** (a Q50 (b) do dono, 22/11/2026: "a cena no fogo volta"; a J4, 26/11/2026; de 21/11 a 26/11 valia o "nunca na luz
+  nem no fogo" do plano 1.2): a luz de bloco e o fogo não impedem o lugar; a ≤ 4 blocos de um fogo cuja luz chega aos pés dela (a tag do
+  fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1); a abóbora acesa não), +1 na nota (a medida de 28/11/2026; era +2) e ", perto do
+  fogo" no porquê (o `ParametrosDaNoite.NOTA_PERTO_DO_FOGO`); nunca DENTRO do fogo (a caixa dela sem fogo, fogueira acesa, tocha, lanterna nem chama baixa: o
+  `LugarDeNascer.serve`, que vale também para a saída e a caçada); antes de ir, a encenada perto do fogo ou no raio de uma fogueira acesa
+  RECUA DO CALOR (o passo RECUANDO da `Encenacao`: o
+  `Caca.recuar`, a marca RECUANDO e o evento 104, de 1 a 2 s no lugar; o evento `vulto_recuou` no registro), e o `FugirDoCalor` não age
+  nela. A caçada segue nascendo só na luz 0. A medida: o GameTest `aFracaoDasEncenacoesPertoDoFogo` (12 tochas em anel a 24-64 blocos e a
+  regra do diretor: o melhor de 3 por tique, o "boa" 5) e, no jogo, o `/dd criatura abrigo encenacoes`; se passar de ~1 em 3, o +2 vira +1 (o vulto sempre nas tochas teria cara de padrão). ⚑ Medido em
+  28/11/2026 (no cliente, a laje de grama plana do roteiro `ajuste-j4-medida`): o vulto 33% perto do fogo com o +2 (40 de 120, na linha) e
+  29% com o +1; a revelação 23% e 20%; 7,6% e 9,3% dos sorteios caem perto do fogo: virou +1. ⚑ A TELA é o cone de 80° para cada lado do olhar (21/11/2026, o `LugarDeNascer.naTela`):
   o campo de visão do jogo é vertical, e a borda da tela 16:9 fica a 60,6° no FOV 90, a 68,6° no 110 e, correndo no 110, o canto a ~76°;
   com os 60° da `Visao`, ela podia sumir na borda, à vista. Vale para o RECOLHER do vulto que sai andando, o fim da saída, o encerrar, a nota
   da saída e o nascer fora da vista da caçada; a memória da V2 e os segundos à vista do registro seguem nos 60°. Os até 10 lugares da saída

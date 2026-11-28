@@ -18,6 +18,7 @@ import com.devilsden.criaturas.noite.KitDaPrimeiraNoite;
 import com.devilsden.criaturas.noite.MenteDaNoite.Vaga;
 import com.devilsden.criaturas.noite.MorteNaNoite;
 import com.devilsden.criaturas.noite.ParametrosDaNoite;
+import com.devilsden.criaturas.noite.TesteDaEncenacao;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
@@ -61,7 +62,8 @@ import net.minecraft.world.phys.Vec3;
  * <p>
  * Os dos consertos da revisão independente (21/11/2026), cada um no seu lote: quem sai do jogo de noite leva as dele; o relógio que volta
  * reabre a noite; a queda longe dela não dá a graça, e a morte fugindo dela dá; em grupo, a que o pegou se enterra; a mente sai no fim da
- * noite; a encenação nunca na luz nem no fogo; o vidro da S0 soa como os cacos.
+ * noite; a encenação na luz e perto do fogo serve (a Q50 b, desde 26/11/2026; antes, nunca na luz nem no fogo); o vidro da S0 soa como os
+ * cacos.
  */
 public class GameTestsV5 implements FabricGameTest {
 	static final List<String> CONQUISTAS = List.of("raiz", "primeira_noite", "noite_7", "noite_30", "no_escuro", "ela_voltou", "o_fogo", "a_luz");
@@ -525,12 +527,14 @@ public class GameTestsV5 implements FabricGameTest {
 	}
 
 	/**
-	 * A encenação nunca na luz nem no fogo (o padrão do plano 1.2 até o dono responder; o achado 1 de "metas-e-regras"): o mesmo lugar à
-	 * vista serve no escuro e volta nulo com a fogueira acesa no raio dela (a 5,7 blocos, na diagonal: a luz ali é 7) e com a luz de bloco ≥
-	 * 8 (a pedra luminosa a 2 blocos); de novo no escuro, serve.
+	 * A ENCENAÇÃO NA LUZ E PERTO DO FOGO SERVE (a Q50 (b) do dono, 22/11/2026: "a cena no fogo volta"; a J4, 26/11/2026; antes, de 21/11, o
+	 * {@code aEncenacaoNuncaNaLuzNemNoFogo}, invertido aqui): o mesmo lugar à vista serve no escuro; com a fogueira acesa no raio dela (a 5,7
+	 * blocos, na diagonal: a luz ali é 7) serve, "perto do fogo", e a nota sobe o NOTA_PERTO_DO_FOGO; com a luz de bloco ≥ 8 da pedra luminosa (a 2 blocos)
+	 * serve, sem o fogo; com a tocha acesa a 2 blocos (a D8 (1)), serve "perto do fogo"; de novo no escuro, a nota de antes. A B4: a caçada
+	 * segue só no escuro (o mesmo lugar serve a ela no escuro e não na luz da pedra luminosa nem da tocha).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_luz", timeoutTicks = 200)
-	public void aEncenacaoNuncaNaLuzNemNoFogo(GameTestHelper ajudante) {
+	public void aEncenacaoNaLuzEPertoDoFogoServe(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
 		BlockPos base = ajudante.absolutePos(new BlockPos(1, 1, 1));
 		// o lugar a 30 blocos, para longe do ponto de nascer do mundo (a encenação nunca a < 24 dele)
@@ -572,23 +576,40 @@ public class GameTestsV5 implements FabricGameTest {
 		j.setXRot(pitch);
 		BlockPos fogueira = pes.offset(4, 0, 4);
 		BlockPos luz = pes.offset(2, 0, 0);
+		int[] notaNoEscuro = new int[1];
 		ajudante.runAfterDelay(10, () -> {
 			String noEscuro = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(noEscuro != null, "o lugar no escuro, à vista, não serve (o controle do teste)");
+			ajudante.assertTrue(!noEscuro.contains("perto do fogo"), "no escuro, perto do fogo: " + noEscuro);
+			notaNoEscuro[0] = TesteDaEncenacao.nota(level, j, pes);
+			ajudante.assertTrue(TesteDaEncenacao.servePraCacada(level, pes), "no escuro, o lugar não serve à caçada (o controle da B4)");
 			level.setBlockAndUpdate(fogueira, Blocks.CAMPFIRE.defaultBlockState());
 		});
 		ajudante.runAfterDelay(25, () -> {
-			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) == null, "o lugar no raio da fogueira acesa serviu");
+			String noFogo = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
+			ajudante.assertTrue(noFogo != null && noFogo.contains(", perto do fogo"), "o lugar no raio da fogueira acesa: " + noFogo);
+			int nota = TesteDaEncenacao.nota(level, j, pes);
+			ajudante.assertTrue(nota == notaNoEscuro[0] + ParametrosDaNoite.NOTA_PERTO_DO_FOGO, "a nota perto do fogo " + nota + " (no escuro "
+					+ notaNoEscuro[0] + ")");
 			level.setBlockAndUpdate(fogueira, Blocks.AIR.defaultBlockState());
 			level.setBlockAndUpdate(luz, Blocks.GLOWSTONE.defaultBlockState());
 		});
 		ajudante.runAfterDelay(40, () -> {
-			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) == null, "o lugar na luz de bloco " + level.getBrightness(
-					net.minecraft.world.level.LightLayer.BLOCK, pes) + " serviu");
-			level.setBlockAndUpdate(luz, Blocks.AIR.defaultBlockState());
+			String naLuz = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
+			ajudante.assertTrue(naLuz != null && !naLuz.contains("perto do fogo"), "o lugar na luz de bloco " + level.getBrightness(
+					net.minecraft.world.level.LightLayer.BLOCK, pes) + ": " + naLuz);
+			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da pedra luminosa serviu à caçada (a B4: só no escuro)");
+			level.setBlockAndUpdate(luz, Blocks.TORCH.defaultBlockState());
 		});
 		ajudante.runAfterDelay(55, () -> {
+			String naTocha = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
+			ajudante.assertTrue(naTocha != null && naTocha.contains(", perto do fogo"), "o lugar perto da tocha acesa: " + naTocha);
+			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da tocha serviu à caçada (a B4: só no escuro)");
+			level.setBlockAndUpdate(luz, Blocks.AIR.defaultBlockState());
+		});
+		ajudante.runAfterDelay(70, () -> {
 			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) != null, "de novo no escuro, o lugar não serve");
+			ajudante.assertTrue(TesteDaEncenacao.nota(level, j, pes) == notaNoEscuro[0], "de novo no escuro, a nota mudou");
 			for (int cx = cx0; cx <= cx1; cx++) {
 				for (int cz = cz0; cz <= cz1; cz++) {
 					level.setChunkForced(cx, cz, false);

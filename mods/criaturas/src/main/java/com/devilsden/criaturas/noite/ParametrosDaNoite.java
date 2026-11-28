@@ -138,12 +138,21 @@ public final class ParametrosDaNoite {
 	public static final double CONE_DA_TELA_GRAUS = 80.0;
 	public static final double COS_DO_CONE_DA_TELA = Math.cos(Math.toRadians(CONE_DA_TELA_GRAUS));
 	/**
-	 * A encenação NUNCA na luz nem no fogo (o padrão em vigor do plano 1.2, as Q12 e Q19, até o dono responder: "a luz de bloco ≥ 8 impede o
-	 * nascer ali"; a fogueira acesa afasta num raio de 4 a 6, o {@code CustosDoCaminho.RAIO_MAX}; o fogo do chão a ≤ 4): a revisão
-	 * independente, 21/11/2026. A "silhueta contra o fogo" só com o sim do dono.
+	 * A CENA NO FOGO (a Q50 (b) do dono, 22/11/2026 ~18:25: "a cena no fogo volta"; a J4, 26/11/2026): a luz e o fogo não impedem mais a
+	 * encenação (o "nunca na luz nem no fogo" do plano 1.2, de 21/11/2026, saiu). O lugar a ≤ {@link #FOGO_PERTO} blocos de um fogo cuja luz
+	 * chega aos pés dela (a tag do fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1)) ganha
+	 * {@link #NOTA_PERTO_DO_FOGO} na nota: a silhueta preta contra o chão aceso. Se a medida (o GameTest {@code aFracaoDasEncenacoesPertoDoFogo}:
+	 * as tochas em anel a 24-64 blocos e a regra do diretor, o melhor de 3 por tique e o "boa" 5) passar de ~1 em 3 encenações perto do fogo,
+	 * a nota vira 1 (o vulto sempre nas tochas teria cara de padrão). ⚑ A medida de 28/11/2026 (no chão plano, as 12 tochas): o vulto 33%
+	 * perto do fogo com o +2 (40 de 120: na linha de ~1 em 3) e 29% com o +1; a revelação 23% e 20%. Virou +1, como o pedido manda, com a
+	 * margem para quem tem mais tochas que o modelo (a volta ao +2 é esta linha). Nunca DENTRO do fogo (o {@code LugarDeNascer.serve}), e
+	 * ela recua do calor antes de ir ({@link #RECUO_DA_ENCENACAO_MIN}).
 	 */
-	public static final int LUZ_QUE_IMPEDE_A_ENCENACAO = 8;
-	public static final int FOGO_DO_CHAO_PERTO = 4;
+	public static final int FOGO_PERTO = 4;
+	public static final int NOTA_PERTO_DO_FOGO = 1;
+	/** O recuo do calor da encenada perto do fogo, antes de ir (a D8 (2)): de 1 a 2 s (os do recuo do facho, a {@code MetaDaInvestida}). */
+	public static final int RECUO_DA_ENCENACAO_MIN = SEGUNDO;
+	public static final int RECUO_DA_ENCENACAO_MAX = 2 * SEGUNDO;
 
 	// ---------------------------------------------------------------- a caçada
 	/** O lugar de nascer: a 24 a 64 blocos, fora da vista; nunca a menos de 16 (a regra), e a ≥ 24 do ponto de nascer do mundo. */

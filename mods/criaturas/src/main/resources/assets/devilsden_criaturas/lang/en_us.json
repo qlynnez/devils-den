@@ -1,4 +1,8 @@
 {
+	"block.devilsden_criaturas.tocha_baixa": "Dying Torch",
+	"block.devilsden_criaturas.tocha_baixa_almas": "Dying Soul Torch",
+	"block.devilsden_criaturas.tocha_queimada": "Burnt Torch",
+	"block.devilsden_criaturas.lanterna_apagada": "Burnt-Out Lantern",
 	"entity.devilsden_criaturas.criatura": "Virus creature",
 	"death.attack.devilsden_criaturas.criatura": "%1$s was caught. It does not die: fire and light keep it away.",
 	"death.attack.devilsden_criaturas.criatura.player": "%1$s was caught. It does not die: fire and light keep it away.",

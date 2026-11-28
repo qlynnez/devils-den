@@ -63,6 +63,15 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
    - **No servidor dedicado**, ponha `spawn-protection=0` no `server.properties`: com o padrão (16), quem não é operador não abre os
      móveis com loot num quadrado de 33 × 33 em volta do ponto de nascer, agora no meio da cidade. A dificuldade e o `hardcore` do
      `server.properties` valem na criação do mundo.
+   - ⚑ **Na próxima versão de teste depois da 0.2.1 (a que trouxer a J4, feita em 28/11/2026; o integrador põe o número no corte da
+     versão), as tochas apagam.** A 0.2.1 instalada não tem isso. Nessa versão, a tocha que o senhor põe queima de 3 a 6 min; nos últimos
+     20 a 40 s a chama baixa (menos luz, fumaça e estalo) e depois fica o toco queimado, que dá um graveto. Na chuva (na Floresta Morta e
+     no Leito Seco), a tocha a céu aberto apaga em poucos segundos; debaixo de um teto, só o tempo. A tocha acesa arrancada vira graveto
+     (nos primeiros 3 s depois de posta, ela volta inteira). A lanterna e a abóbora acesa duram de 10 a 15 min e não apagam na chuva. A
+     tocha na mão não muda. **As tochas postas num mundo jogado na 0.2.1 ou antes ficam acesas para sempre e voltam inteiras**: só a tocha
+     posta depois de abrir o mundo na versão nova ganha o relógio (para ver as tochas apagarem, um mundo novo).
+     Na mesma versão, a criatura passa a aparecer também na luz e perto do fogo nas cenas (o vulto e a revelação: a Q50 (b)); a caçada
+     segue nascendo no escuro.
 
 ## As 3 noites (~1 h)
 
