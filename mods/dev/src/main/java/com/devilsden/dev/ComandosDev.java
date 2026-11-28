@@ -160,6 +160,8 @@ public final class ComandosDev {
 				.then(Commands.literal("ir_povoado")
 						.then(Commands.argument("tipo", StringArgumentType.word())
 								.then(camera(ComandosDev::irPovoado))))
+				// onde o jogador nasceu (a J1, 26/11/2026): o modo, o alvo, o ponto, as recusas e a conta de hoje
+				.then(Commands.literal("nascer").executes(ComandosDev::nascer))
 				.then(Commands.literal("ferrovia")
 						.then(Commands.literal("perfil")
 								.then(Commands.argument("raio", IntegerArgumentType.integer(64, 32768))
@@ -1006,6 +1008,30 @@ public final class ComandosDev {
 		}
 		ctx.getSource().sendFailure(Component.literal("[dd] nenhuma estrada (" + alvo + ") a até 6 km"));
 		return 0;
+	}
+
+	/**
+	 * Onde o jogador nasce (a frente J1, 26/11/2026): a linha "[nascer]" do mundo (o modo, o alvo, o ponto, as recusas e o tempo da escolha;
+	 * a desta sessão ou a salva no mundo), o ponto do level.dat com o ângulo e a regra spawnRadius, onde quem chamou está e a conta de hoje
+	 * (a dificuldade de agora: o ponto do mundo não muda com ela).
+	 */
+	private static int nascer(CommandContext<CommandSourceStack> ctx) {
+		ServerLevel level = ctx.getSource().getServer().overworld();
+		String r = com.devilsden.ruinas.nascer.NascerPelaDificuldade.resultadoSalvo(level);
+		net.minecraft.core.BlockPos p = level.getSharedSpawnPos();
+		StringBuilder s = new StringBuilder("[dd] nascer: ");
+		s.append(r == null ? "o mundo não nasceu pela escolha da J1 (o nascer do jogo, de antes)" : r);
+		s.append(String.format(java.util.Locale.ROOT, "; o ponto do mundo (%d, %d, %d), ângulo %.0f, spawnRadius %d", p.getX(), p.getY(),
+				p.getZ(), level.getSharedSpawnAngle(), level.getGameRules().getInt(net.minecraft.world.level.GameRules.RULE_SPAWN_RADIUS)));
+		net.minecraft.world.entity.Entity quem = ctx.getSource().getEntity();
+		if (quem != null) {
+			s.append("; quem chamou está em ").append(quem.blockPosition().toShortString()).append(", yaw ").append(Math.round(quem.getYRot()));
+		}
+		s.append("; ").append(com.devilsden.ruinas.nascer.NascerPelaDificuldade.contaDeHoje(level));
+		String texto = s.toString();
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	/** Voa até o centro do povoado mais perto do TIPO (vila, metropole ou ruina), com a câmera de sempre. */

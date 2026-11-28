@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 23/11/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py
+atualizado: 26/11/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas)
 ---
 
 # O chão do mundo (mod Terra)
@@ -46,6 +46,81 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
   aparece como "Devils Den".
 - O `MundoEstavelMixin` faz o jogo tratar esse mundo como estável. Sem ele, o jogo pede backup a
   cada abertura ([[../aprendizados/biomas-proprios-viram-experimental]]).
+- **A tela mostra só o Devils Den** (a Q49 b do dono, 22/11/2026: "a tela deve mostrar só o mundo do Devils Den"; a J1, 26/11/2026).
+  A tela de criar mundo monta a lista dos tipos pelas tags `data/minecraft/tags/worldgen/world_preset/normal.json` e `extended.json`
+  (a `extended` com o Alt). As duas, gravadas pelo `tags_da_tela()` do `lab/gera_terra.py`, têm `"replace": true` e só o
+  `minecraft:normal`: o botão do tipo de mundo fica com um só (o Devils Den) e o Personalizar fica inativo (o tipo normal não tem
+  editor). O preset flat CONTINUA existindo: o servidor de GameTest o pede pelo nome (o Superplano dele), e o `level-type` do
+  `server.properties` ainda pode pedir outro tipo no servidor dedicado. O Baú bônus segue sem efeito (o `bonus_chest.json` é `no_op`).
+
+### Onde o jogador nasce (a J1 dos ajustes da Alpha, 26/11/2026)
+O pedido do dono, depois de jogar a Alpha 0.2.0 (22/11/2026, `docs/design/04-ajustes-da-alpha.md`): "eu praticamente fiquei andando
+dois dias seguidos até conseguir encontrar uma cidade". O jogo escolhia o ponto perto de (0,0), pelo clima, e as grades das Ruínas não
+garantem cidade ali (a metrópole mais perto fica, na mediana, a 4,0 km; o escopo, G1). Agora:
+
+| a dificuldade na criação | onde nasce |
+|---|---|
+| Hardcore | o meio do nada: um ponto do anel de 2 a 10 km da origem, pela semente, longe de tudo |
+| Difícil | a vila mais perto da origem: a praça ou a calçada em volta |
+| Normal e Fácil | a metrópole mais perto da origem (a "cidade grande"): a calçada de uma rua do miolo |
+| Pacífico | como o Fácil (o padrão do integrador) |
+
+O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em espera): muda uma linha, o `OndeONascer.alvo`.
+
+![O 1º olhar na semente do dono: hoje (o ermo) e em cada modo, às 6h e ao meio-dia (a J1, 27/11/2026)](../design/estudos/alpha-jogavel/ajustes-22-11/j1-nascer-semente-b.jpg)
+
+- **O gancho** (a Terra): o `NascerPelaDificuldadeMixin` entra no HEAD do `MinecraftServer.setInitialSpawn`, que o jogo só chama no
+  mundo NOVO (um save existente nunca passa por ali), e só age no mundo do Devils Den (o `ehMundoDevilsDen`), fora do mundo de
+  depuração. Ele chama a escolha do `NascerDoMundo`, que as Ruínas inscrevem no `onInitialize` (a Terra não enxerga as Ruínas, como no
+  `TerrenoReservado`). A escolha nula, ausente ou com erro deixa o caminho do jogo. O ponto vai para o `level.dat` (o `setSpawn` com os
+  pés e o ângulo) e a regra `spawnRadius` vai a 0, só se estava no padrão (10): sem isso, o jogo espalha o jogador por 10 blocos e,
+  em cada coluna, o põe no bloco mais alto (o telhado, o topo do poste). Com 0, o 1º nascer e todo renascer sem cama caem no ponto.
+- **Os alvos, pela conta** (o `OndeONascer`, nas Ruínas): a metrópole e a vila mais perto de (0,0), pelas células em anéis (6.144 e
+  2.048), com a parada exata ([[../aprendizados/a-busca-larga-ve-so-o-meio]]: o `metropolePerto` de 3 × 3 células falha em ~1 de 300
+  mundos), e o 2º alvo de cada tipo. O mapa é lido pelo `Rodovias.de(level)` (o `SalDosPovoados`), a mesma entrada do jogo, e pelo
+  CENTRO, nunca pelo raio (os assentamentos maiores da J2 entram sozinhos).
+- **O ponto no miolo:** pela semente da cidade, um ponto sorteado de 30 (fora da rotatória) a 1/3 do raio do centro da metrópole, ou
+  de 3 (fora do monumento) a 1/3 do raio da vila, levado à calçada da rua mais perto. O centro exato fica fora ("nada com cara de
+  padrão"): cada mundo começa num lugar. Os pés que a conta espera em cada coluna saem da mesma conta da `Estrada` (o `Leito.em` e o
+  `Leito.topoDaCalcada`); na vila, também a praça (o piso dela + 1). A calçada com a LAJE de cima fica fora: a laje não tem a face de
+  cima cheia, e o jogo poria os pés dentro dela. Servem a calçada sem a laje e a de meio bloco (a calçada inteira).
+- **O Hardcore** (o `LongeDeTudo`): os pontos do anel são recusados no vulcão, a menos de 1.000 da borda de uma vila ou metrópole, a
+  menos de 200 da borda de uma ruína, a menos de 300 de rodovia, rua ou trilho, e a menos de 200 de outro sítio (as plantas de perto,
+  as quedas de avião e as reservas do `TerrenoReservado`). As cidades e as ruínas são varridas pelas 3 × 3 células em volta do ponto,
+  pelo centro e sem raio fixo: cobrem qualquer raio até 1.048 (a cidade) e 440 (a ruína).
+- **O ponto seguro, no mundo** (o `LugarSeguro`; [[../aprendizados/a-conta-nao-e-o-mundo]]): o chunk do candidato é gerado na hora e
+  a busca anda em espiral (até 8 blocos, até 48 colunas testadas). A coluna serve se:
+  - o bloco mais alto não-ar é o apoio, com a face de cima cheia e sem líquido (o céu à vista nos pés, pela altura do
+    `WORLD_SURFACE`, sem depender da luz do chunk recém-gerado);
+  - os 3 blocos embaixo são cubos cheios (tira a ponte, o telhado, a boca do metrô e o buraco);
+  - os pés batem com a conta; no ermo, o 7 × 7 em volta fica a ±2;
+  - no 5 × 5, de 3 abaixo do apoio até a cabeça, não há líquido, magma, fogo, fogueira, cacto nem bloco do vulcão (os 3 de baixo
+    pegam a beira do lago de lava, 2 abaixo numa coluna vizinha que o 7 × 7 aceita).
+
+  Sem coluna, vem o próximo candidato (até 6), depois o 2º alvo e, por fim, o caminho do jogo.
+- **A linha `[nascer]`** no log diz o modo, o alvo (o centro, o raio, a distância), o ponto, as recusas por motivo, os chunks lidos e
+  o tempo da escolha. O "Time elapsed" do jogo mede só os 441 chunks de DEPOIS dela. A linha fica salva no mundo
+  (`data/devilsden_nascer.dat`), e o `/dd nascer` a mostra ([[05-ferramentas-de-teste]]).
+- **O 1º olhar** (a proposta da frente, o pedido 3.7): na cidade, o ângulo gravado com o ponto olha AO LONGO DA RUA da coluna, para o
+  lado do centro (o `OndeONascer.yawNaCidade`; na praça da vila, para o monumento), e na 1ª entrada do jogador (sem tempo de jogo,
+  parado no ponto) o olhar vira para lá. O jogo sempre põe o 1º olhar para o sul. Olhar direto para o centro deu na parede do prédio
+  da frente, a 2 blocos, na 1ª rodada (26/11/2026, a semente do dono, o Normal): na cidade densa, só a rua tem vista.
+- **Medido** (28/11/2026, 00:30 a 00:37, a máquina sozinha, os roteiros `j1-*`): criar o mundo até o jogador entrar levou 34 s (a
+  semente 20261003) e 32 s (a do dono) no nascer de hoje, e 38 s e 40 s na metrópole: +4 a +8 s (o escopo estimava +8 a +25 s). A escolha
+  (16,3 s e 18,7 s: a planta da cidade, o nascimento do Rodovias e dos sítios do mundo e os chunks lidos; a divisão não foi medida) toma
+  o lugar do caminho do jogo, que levava 13 a 15 s (o clima e a geração dos chunks da espiral perto da origem, que também faz nascer o
+  Rodovias e os sítios: a vila, sem planta de metrópole, levou 11,7 e 14,4 s); os 441 chunks da cidade levam 15,4 a 15,7 s, contra 10,1 a
+  11,6 s no ermo. Com a máquina dividida com outras frentes (27/11/2026),
+  a escolha foi de 11,7 s (a vila) a 35 s (a metrópole). Nas duas sementes, o 1º candidato serviu, sem nenhuma coluna recusada na
+  cidade; no Hardcore, 25 colunas recusadas (o chão acidentado) e 38 (34 do chão acidentado e 4 do oco) antes da boa.
+- **Uma vez só:** o lugar é escolhido na criação. Mudar a dificuldade depois (o menu, o `/difficulty`, o `server.properties`) não o
+  move.
+- **As rodadas do integrador:** o passo `mundo NOME SEMENTE [dificuldade]` do roteiro cria o mundo na dificuldade pedida (o `hardcore`
+  é a Sobrevivência no Difícil com o hardcore). Sem a dificuldade, o mundo de antes (o Criativo no Normal) pede o nascer do jogo ao
+  mod dev (a `ChaveDoRoteiro`, no LOAD do mundo principal, antes do `setInitialSpawn`): nenhum roteiro antigo muda de lugar.
+- **O servidor dedicado:** a dificuldade e o hardcore do `server.properties` valem na criação do mundo. O `spawn-protection` (padrão
+  16) impede quem não é operador de abrir os móveis com loot num quadrado de 33 × 33 em volta do ponto, agora no meio da cidade: o
+  guia do servidor recomenda `spawn-protection=0`.
 
 ### Sem água comum
 - O terreno (`noise_settings/ermo.json`) tem o nível do mar em -64, o fluido padrão é o ar, e não
@@ -352,6 +427,12 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
 - **Pedaço solto rente ao chão** (a tampa fina de lama seca sobre a ravina, o degrau do espinho de rocha, o escombro da cratera): não
   é o relevo. Fica na lista do depois da B1 (os ajustes de 22/11/2026).
 
+- **Nasceu no ermo perto da origem num mundo novo que não é Hardcore:** a linha `[nascer]` do log diz por quê (o "nascer do jogo,
+  pedido pelo roteiro" das rodadas de antes, ou "NENHUM ponto seguro"). Sem a linha, o `NascerPelaDificuldadeMixin` não aplicou ou o
+  mundo não é o do Devils Den. O save antigo nunca muda de lugar.
+- **Nasceu dentro de uma laje, no telhado ou espalhado:** alguém pôs a regra `spawnRadius` de volta (o jogo espalha o jogador por ela
+  e o põe no bloco mais alto de cada coluna).
+
 ## O que conferir antes de mexer
 
 - **Mudar ou apagar um id** de bioma, bloco ou fluido quebra os mundos existentes ([[ids-em-portugues]]).
@@ -365,5 +446,8 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   RAIO_CONE). O VulcoesTest confere que a região não sai do quadrado e dá ~5% do mapa: ajuste o
   teste junto.
 - **Minério de volta:** só quando o dono explicar a lógica dele ([[sem-minerios-por-enquanto]]).
+- **Onde se nasce** (a tabela, as distâncias do Hardcore, o miolo): o `OndeONascer` e o `LongeDeTudo` das Ruínas, com o
+  `OndeONascerTest` (as sementes das rodadas e do dono, os 200 sais, o mundo de mentira). A prova no jogo é um mundo NOVO por modo (os
+  roteiros `j1-*`), porque o ponto só se escolhe na criação.
 
 Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[22-o-loot]] (as receitas do baú e o baú bônus fora da Terra, em "Nenhum baú do jogo")   Origem: [[agua-nao-gerada]] · [[sem-mobs-comuns]] · [[liquidos-do-ermo]] · [[sem-minerios-por-enquanto]] · [[ambientacao-e-a-base]]

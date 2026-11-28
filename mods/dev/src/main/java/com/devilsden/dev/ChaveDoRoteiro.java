@@ -59,6 +59,12 @@ public final class ChaveDoRoteiro {
 
 	private static volatile String pedida;
 	private static volatile Resultado resultado;
+	/**
+	 * O NASCER DO JOGO pedido pelo roteiro (a frente J1, 26/11/2026): o passo "mundo" sem a dificuldade (os roteiros de antes) pede o ponto
+	 * de nascer do jogo, perto da origem, e não o da dificuldade (a cidade grande, a vila, o ermo). Vale para o PRIMEIRO mundo principal que
+	 * carregar, como a chave: o LOAD o passa às Ruínas (o NascerPelaDificuldade, antes do setInitialSpawn) e ele sai daqui.
+	 */
+	private static volatile boolean nascerDoJogo;
 
 	private ChaveDoRoteiro() {
 	}
@@ -72,6 +78,11 @@ public final class ChaveDoRoteiro {
 		pedida = nome;
 	}
 
+	/** O executor do roteiro pede o nascer do jogo para o próximo mundo NOVO (o passo "mundo" sem a dificuldade). */
+	public static void pedirONascerDoJogo() {
+		nascerDoJogo = true;
+	}
+
 	/** O que aconteceu com a chave pedida (null: o mundo principal ainda não carregou). */
 	public static Resultado resultado() {
 		return resultado;
@@ -79,8 +90,17 @@ public final class ChaveDoRoteiro {
 
 	/** O ServerWorldEvents.LOAD (a thread do servidor): no mundo principal, liga a chave pedida, de uma vez. */
 	static void aoCarregar(MinecraftServer servidor, ServerLevel level) {
+		if (level.dimension() != Level.OVERWORLD) {
+			return;
+		}
+		if (nascerDoJogo) {
+			// o nascer do jogo (a J1): só vale no mundo novo (o setInitialSpawn roda logo depois deste LOAD); no mundo reaberto, nada muda
+			nascerDoJogo = false;
+			com.devilsden.ruinas.nascer.NascerPelaDificuldade.pedirONascerDoJogo(level);
+			DevilsDenDev.LOGGER.info("[dd] o nascer do jogo pedido pelo roteiro, no LOAD do mundo principal");
+		}
 		String nome = pedida;
-		if (nome == null || level.dimension() != Level.OVERWORLD) {
+		if (nome == null) {
 			return;
 		}
 		pedida = null;

@@ -460,6 +460,14 @@ def tipo_de_mundo():
     return escrever("data/minecraft/worldgen/world_preset/normal.json", d)
 
 
+def tags_da_tela():
+    """⚑ A Q49 (b) do dono (22/11/2026, a frente J1 de 26/11/2026): "a tela deve mostrar so o mundo do Devils Den". A tela de criar
+    mundo monta a lista dos tipos pelas tags normal e extended (a extended com o Alt); as duas passam a ter so o preset normal (o
+    Devils Den, acima). O JSON do preset flat FICA: o servidor de GameTest o pede pelo nome (o Superplano dele)."""
+    return [escrever(f"data/minecraft/tags/worldgen/world_preset/{nome}.json", {"replace": True, "values": ["minecraft:normal"]})
+            for nome in ("normal", "extended")]
+
+
 def calibrar(csv, alvo):
     """Acha os limites que dao a proporcao 'alvo' de biomas, a partir do clima medido no jogo
     (`/dd biomas ... ` salva clima_amplo.csv). Imprime as constantes para colar acima e confere o
@@ -498,7 +506,7 @@ if __name__ == "__main__":
     if not os.path.exists(JAR):
         print(f"  *** jar do Minecraft nao encontrado: {JAR} (rode um build do Loom antes)")
         sys.exit(1)
-    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_mundo()]
+    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_mundo()] + tags_da_tela()
     erros = conferir_relevo(PENDENTES)
     if erros:
         print("  *** o relevo do jogo voltou (sem o piso do factor ou sem o achatamento); NADA foi gravado:")
