@@ -76,3 +76,12 @@ cobre: a 1ª tarefa da frente F3 (o pedido em `pedidos/F3.md`; o pedido completo
   - o gerador do pallet põe o papelão no mapa de texturas de todo modelo, mesmo do pallet vazio: o motor só troca a textura que alguma
     face usa (senão o pallet vazio ganharia um desgaste invisível);
   - a pilha de arquivo desabada não tem caixa no canto de cima à direita: o sem canto usa o canto da caixa mais alta.
+- **O complemento `rota-f3-b`** (o mundo novo `teste_rn_f3b` nas duas; o ANTES de 05:27 a 05:33, com os blockstates da junção postos só
+  durante a rodada; o DEPOIS de 06:49 a 06:54, depois do trem 34, que reservou a pista às 05:33): os engradados (gastos, perto da
+  metrópole), o pallet com as caixas, a banca da feira caída no chão e a caixa militar (as formas 4 e 3, no paiol e no alojamento). Nenhum
+  "Failed to load model" nem "Invalid rotation". A prancha: `f3-ruinas-no-mundo.jpg`. Os dentes soltos não estão a até 160 blocos da
+  metrópole (ficam só na vitrine), e o pallet perto da feira é a pilha vazia (sem papelão: sem lista).
+- **As famílias:** soltas às ~05:45 (todas as 11; a `L-texturas-decoracao` sem mudança: as texturas de desgaste saem do motor).
+- **Um tropeço do processo, sem efeito:** o `git checkout 8d30cd7c --` do ANTES põe os blockstates da junção também no índice, e um commit
+  de docs feito durante a espera os levou junto; ele foi desfeito com `git reset --soft` antes de a rodada usar o `HEAD`, e o commit certo
+  (`d75beccb`) leva só os docs e o dev. Na próxima frente: o commit só depois da volta ao `HEAD`, ou o `git commit <caminhos>`.
