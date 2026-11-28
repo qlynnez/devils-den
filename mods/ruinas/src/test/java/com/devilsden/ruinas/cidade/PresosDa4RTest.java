@@ -224,7 +224,9 @@ class PresosDa4RTest {
 					// na faixa do apoio no eixo do peso (do plano ao peso), junto de um lado: a folga de 0,3 px
 					boolean naAltura = p[plano] > a.lo[plano] && p[plano] < a.hi[plano];
 					boolean noVaoDoLado = p[lados] > a.lo[lados] - R && p[lados] < a.lo[lados] || p[lados] > a.hi[lados] && p[lados] < a.hi[lados] + R;
-					if (naAltura && noVaoDoLado) {
+					// a camada junto da face do peso é do encosto (a peça deitada nela toca a quina): fica fora da folga dos lados
+					boolean naCamadaDoPeso = p[a.eixoDoPeso] > a.peso - R && p[a.eixoDoPeso] < a.peso + R;
+					if (naAltura && noVaoDoLado && !naCamadaDoPeso) {
 						return "encostado no lado do apoio (" + a + "), sem a folga de 0,3 px, em " + fmt(p);
 					}
 					// o encosto: a camada de peça grossa junto da face do peso, dentro da largura do apoio

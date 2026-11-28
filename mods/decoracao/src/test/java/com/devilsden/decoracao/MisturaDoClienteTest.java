@@ -112,7 +112,7 @@ class MisturaDoClienteTest {
 		if (n.contains("_sem_vidro")) {
 			return "sem vidro";
 		}
-		if (n.contains("_quebrado")) {
+		if (n.contains("_quebrado") || n.contains("_estilhacado")) {
 			return "quebrado";
 		}
 		if (n.contains("_rachado")) {

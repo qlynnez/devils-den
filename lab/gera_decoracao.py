@@ -1564,6 +1564,9 @@ LISTA_DO_ESTADO = {"inteiro": "inteiro", "aberto": "inteiro", "gasto": "gasto", 
 FACES_DO_PONTO = {"vidro": {"inteiro": [("", 5), ("rachado", 3), ("quebrado", 2)], "gasto": [("", 2), ("rachado", 4), ("quebrado", 4)]},
                   "caido": {"inteiro": [("", 3), ("rachado", 8), ("quebrado", 9)], "gasto": [("", 3), ("rachado", 8), ("quebrado", 9)]}}
 VIDRO_DO_PONTO = {0: "vidro", 1: "vidro", 2: "vidro", 3: "vidro", 10: "caido", 11: "caido"}
+# o nome do vidro no modelo (a face "mostrador_N_quebrado" é a textura relogio_N_quebrado das Ruínas; o modelo da decoração não pode terminar
+# em "_quebrado", que é o do estado QUEBRADO da parte 3)
+NOME_DO_VIDRO = {"quebrado": "estilhacado"}
 # --sem-mistura (a PROPOSTA do plano): as listas de antes (só as quatro horas do relógio de parede, sem peso), para isolar um defeito
 SEM_MISTURA = "--sem-mistura" in sys.argv
 ASSETS_DAS_RUINAS = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas")
@@ -1682,7 +1685,9 @@ def lista_do_relogio_de_parede(pasta, nome, tomba):
                 if forma == "reto" and not desgaste:
                     feitos[chave] = {"inteiro": base, "gasto": base + "_gasto"}
                     continue
-                sufixo = "_".join(x for x in (forma if forma != "reto" else "", desgaste) if x)
+                # o vidro quebrado se chama "estilhacado" no nome do modelo: o "_quebrado" no fim do nome é o do estado QUEBRADO da parte 3
+                # (o BlocosDaDecoracaoTest confere que só o móvel que quebra o tem)
+                sufixo = "_".join(x for x in (forma if forma != "reto" else "", NOME_DO_VIDRO.get(desgaste, desgaste)) if x)
                 feitos[chave] = modelos_do_desenho(pasta, f"{base}_{sufixo}", relogio_de_parede(h, desgaste, forma), tomba)
     variantes = {}
     for estado in ESTADOS:
@@ -1718,7 +1723,7 @@ def faces_do_ponto(pasta, nome, tomba):
         caixas = desenhos[v]()
         ests = {"": {"inteiro": base, "gasto": base + "_gasto"}}
         for d in ("rachado", "quebrado"):
-            ests[d] = modelos_do_desenho(pasta, f"{base}_{d}", _troca_a_face(caixas, d), tomba)
+            ests[d] = modelos_do_desenho(pasta, f"{base}_{NOME_DO_VIDRO.get(d, d)}", _troca_a_face(caixas, d), tomba)
         saida[v] = {lista: [(ests[d], peso) for d, peso in pesos] for lista, pesos in FACES_DO_PONTO[tipo].items()}
     return saida
 

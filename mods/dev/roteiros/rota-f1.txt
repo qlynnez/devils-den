@@ -141,17 +141,45 @@ comando dd decoracao4r ir pipa_arvore 0 lado 4 1
 sincronizar 3000
 esperar 200
 foto f1_pipa_arvore_lado
+# ------------------------------------------------------------------------------------------ 3b. o tênis mais de perto (só no DEPOIS)
+comando dd decoracao4r ir tenis_poste 0 diagonal 2 1
+sincronizar 3000
+esperar 200
+foto f1_tenis_0_perto
+comando dd decoracao4r ir tenis_poste 0 lado 2 0
+sincronizar 3000
+esperar 200
+foto f1_tenis_0_perto_lado
 # ------------------------------------------------------------------------------------------ 4. os relógios no mundo
+# (na 1ª rodada, a do ANTES, o "/dd decoracao ir escritorio 0 relogio_de_parede" e a estação não acharam nada: o IrNaDecoracao procura o
+# foco no piso do cômodo, e o relógio de parede fica no bloco de cima; a estação, longe da origem. Daqui em diante: o relógio da entrada
+# da indústria pelo ponto da rodada d3-4a_k, o de ponto da 3I, os escritórios sem o foco e a estação pela origem da m4a1b-estacoes.)
 comando effect give @s minecraft:night_vision 999999 0 true
-comando dd decoracao ir escritorio 0 relogio_de_parede
+comando tp @s -10068.5 64.0 4512.6 0 2
+sincronizar 6000
+esperar 400
+foto f1_industria_relogio_3
+comando tp @s -10068.5 64.0 4510.6 0 2
+sincronizar 2000
+esperar 100
+foto f1_industria_relogio_5
+comando dd decoracao3i ir relogio 0 frente 3 0
+sincronizar 6000
+esperar 400
+foto f1_ponto_3i
+comando dd decoracao3i ir relogio 1 frente 3 0
+sincronizar 6000
+esperar 400
+foto f1_ponto_3i_1
+comando dd decoracao ir escritorio 0
 sincronizar 6000
 esperar 500
 foto f1_escritorio_0
-comando dd decoracao ir escritorio 1 relogio_de_parede
+comando dd decoracao ir escritorio 1
 sincronizar 6000
 esperar 500
 foto f1_escritorio_1
-comando dd decoracao ir diretoria 0 relogio_de_parede
+comando dd decoracao ir diretoria 0
 sincronizar 6000
 esperar 500
 foto f1_diretoria_0
@@ -160,7 +188,18 @@ comando dd metropole ir relogio 0 fora 6 3
 sincronizar 6000
 esperar 500
 foto f1_rotatoria_relogio
-comando dd ferrovia ir estacao 0 diagonal 12 4
+comando dd metropole ir relogio 0 fora 14 8
+sincronizar 3000
+esperar 300
+foto f1_rotatoria_relogio_longe
+comando dd ir -20250 -6835 120 0 90
+sincronizar 6000
+esperar 300
+comando dd ferrovia ir estacao 0 ao_longo 12 4
 sincronizar 6000
 esperar 500
 foto f1_estacao
+comando dd ferrovia ir estacao 0 diagonal 16 6
+sincronizar 3000
+esperar 300
+foto f1_estacao_diagonal

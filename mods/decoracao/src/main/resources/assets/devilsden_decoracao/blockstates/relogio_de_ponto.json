@@ -10,7 +10,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -24,7 +24,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "weight": 2
       }
     ],
@@ -38,7 +38,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "weight": 2
       }
     ],
@@ -52,7 +52,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "weight": 2
       }
     ],
@@ -84,7 +84,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "weight": 9
       }
     ],
@@ -98,7 +98,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "weight": 9
       }
     ],
@@ -112,7 +112,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -126,7 +126,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -140,7 +140,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -154,7 +154,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -170,7 +170,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -187,7 +187,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -204,7 +204,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -221,7 +221,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -262,7 +262,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 90,
         "weight": 9
       }
@@ -279,7 +279,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 90,
         "weight": 9
       }
@@ -296,7 +296,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -313,7 +313,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -330,7 +330,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -347,7 +347,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -364,7 +364,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -381,7 +381,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -398,7 +398,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -415,7 +415,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -456,7 +456,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 180,
         "weight": 9
       }
@@ -473,7 +473,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 180,
         "weight": 9
       }
@@ -490,7 +490,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -507,7 +507,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -524,7 +524,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -541,7 +541,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -558,7 +558,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -575,7 +575,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -592,7 +592,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -609,7 +609,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -650,7 +650,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 270,
         "weight": 9
       }
@@ -667,7 +667,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 270,
         "weight": 9
       }
@@ -684,7 +684,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -701,7 +701,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -718,7 +718,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -735,7 +735,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -750,7 +750,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -764,7 +764,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -778,7 +778,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -792,7 +792,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -824,7 +824,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -838,7 +838,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -852,7 +852,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -866,7 +866,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -880,7 +880,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -894,7 +894,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -910,7 +910,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -927,7 +927,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -944,7 +944,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -961,7 +961,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1002,7 +1002,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -1019,7 +1019,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -1036,7 +1036,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1053,7 +1053,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1070,7 +1070,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1087,7 +1087,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1104,7 +1104,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1121,7 +1121,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1138,7 +1138,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1155,7 +1155,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1196,7 +1196,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -1213,7 +1213,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -1230,7 +1230,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1247,7 +1247,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1264,7 +1264,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1281,7 +1281,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1298,7 +1298,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1315,7 +1315,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1332,7 +1332,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1349,7 +1349,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1390,7 +1390,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -1407,7 +1407,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -1424,7 +1424,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1441,7 +1441,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1458,7 +1458,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1475,7 +1475,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -1490,7 +1490,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1504,7 +1504,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1518,7 +1518,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1532,7 +1532,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1564,7 +1564,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -1578,7 +1578,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -1592,7 +1592,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1606,7 +1606,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1620,7 +1620,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1634,7 +1634,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -1650,7 +1650,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1667,7 +1667,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1684,7 +1684,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1701,7 +1701,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1742,7 +1742,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -1759,7 +1759,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -1776,7 +1776,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1793,7 +1793,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1810,7 +1810,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1827,7 +1827,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -1844,7 +1844,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1861,7 +1861,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1878,7 +1878,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1895,7 +1895,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1936,7 +1936,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -1953,7 +1953,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -1970,7 +1970,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -1987,7 +1987,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -2004,7 +2004,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -2021,7 +2021,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -2038,7 +2038,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2055,7 +2055,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2072,7 +2072,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2089,7 +2089,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2130,7 +2130,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -2147,7 +2147,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -2164,7 +2164,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2181,7 +2181,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2198,7 +2198,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2215,7 +2215,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -2230,7 +2230,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -2244,7 +2244,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "weight": 2
       }
     ],
@@ -2258,7 +2258,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "weight": 2
       }
     ],
@@ -2272,7 +2272,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "weight": 2
       }
     ],
@@ -2304,7 +2304,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "weight": 9
       }
     ],
@@ -2318,7 +2318,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "weight": 9
       }
     ],
@@ -2332,7 +2332,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -2346,7 +2346,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -2360,7 +2360,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -2374,7 +2374,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "weight": 2
       }
     ],
@@ -2390,7 +2390,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2407,7 +2407,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2424,7 +2424,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2441,7 +2441,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2482,7 +2482,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 90,
         "weight": 9
       }
@@ -2499,7 +2499,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 90,
         "weight": 9
       }
@@ -2516,7 +2516,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2533,7 +2533,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2550,7 +2550,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2567,7 +2567,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 90,
         "weight": 2
       }
@@ -2584,7 +2584,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2601,7 +2601,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2618,7 +2618,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2635,7 +2635,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2676,7 +2676,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 180,
         "weight": 9
       }
@@ -2693,7 +2693,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 180,
         "weight": 9
       }
@@ -2710,7 +2710,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2727,7 +2727,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2744,7 +2744,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2761,7 +2761,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 180,
         "weight": 2
       }
@@ -2778,7 +2778,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2795,7 +2795,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2812,7 +2812,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2829,7 +2829,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2870,7 +2870,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado",
         "y": 270,
         "weight": 9
       }
@@ -2887,7 +2887,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado",
         "y": 270,
         "weight": 9
       }
@@ -2904,7 +2904,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2921,7 +2921,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2938,7 +2938,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2955,7 +2955,7 @@
         "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado",
         "y": 270,
         "weight": 2
       }
@@ -2970,7 +2970,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -2984,7 +2984,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -2998,7 +2998,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3012,7 +3012,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3044,7 +3044,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -3058,7 +3058,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "weight": 9
       }
     ],
@@ -3072,7 +3072,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3086,7 +3086,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3100,7 +3100,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3114,7 +3114,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "weight": 4
       }
     ],
@@ -3130,7 +3130,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3147,7 +3147,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3164,7 +3164,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3181,7 +3181,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3222,7 +3222,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -3239,7 +3239,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 90,
         "weight": 9
       }
@@ -3256,7 +3256,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3273,7 +3273,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3290,7 +3290,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3307,7 +3307,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 90,
         "weight": 4
       }
@@ -3324,7 +3324,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3341,7 +3341,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3358,7 +3358,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3375,7 +3375,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3416,7 +3416,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -3433,7 +3433,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 180,
         "weight": 9
       }
@@ -3450,7 +3450,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3467,7 +3467,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3484,7 +3484,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3501,7 +3501,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 180,
         "weight": 4
       }
@@ -3518,7 +3518,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3535,7 +3535,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3552,7 +3552,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3569,7 +3569,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3610,7 +3610,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -3627,7 +3627,7 @@
         "weight": 8
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_estilhacado_gasto",
         "y": 270,
         "weight": 9
       }
@@ -3644,7 +3644,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3661,7 +3661,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3678,7 +3678,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }
@@ -3695,7 +3695,7 @@
         "weight": 4
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "model": "devilsden_decoracao:block/relogio_de_ponto_estilhacado_gasto",
         "y": 270,
         "weight": 4
       }

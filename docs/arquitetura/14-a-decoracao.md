@@ -1471,7 +1471,8 @@ F3 seguem.
   dela ficam, e o resto da textura não muda); o RACHADO (`relogio_N_rachado`: uma trinca longa e clara de 1 pixel que entra pela beira e anda
   em zigue-zague até passar do meio sem passar nele, com um galho curto, e às vezes uma segunda curta; a sombra escura logo abaixo; os
   ponteiros e os traços por cima, para o relógio continuar se lendo); o QUEBRADO (`relogio_N_quebrado`: o ponto da pancada fora do meio, a
-  estrela curta de 5 a 7 trincas e 1 ou 2 cacos que faltam, com o mostrador mais escuro por baixo); o SEM PONTEIRO (`relogio_N_sem_ponteiro`,
+  estrela curta de 5 a 7 trincas e 1 ou 2 cacos que faltam, com o mostrador mais escuro por baixo; nos modelos da decoração ele se chama
+  `_estilhacado`, porque o `_quebrado` no fim do nome é o do estado QUEBRADO da parte 3 e o `BlocosDaDecoracaoTest` o confere); o SEM PONTEIRO (`relogio_N_sem_ponteiro`,
   o do relógio sem vidro: o pino do meio e o pó no mostrador).
 - **O relógio de parede** (`lab/gera_decoracao.py`: o `relogio_de_parede(hora, desgaste, forma)`, a `MISTURA_DO_RELOGIO` e a
   `lista_do_relogio_de_parede`): a lista de cada estado tem as quatro horas, cada uma com as formas e os vidros, no mesmo volume e

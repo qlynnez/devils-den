@@ -342,7 +342,8 @@ class PenduradosPresosTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] os de parede com a lista presos no modelo: %d modelos%n", daParede);
-		assertTrue(daParede >= 40, "poucos modelos do relógio de parede na lista: " + daParede);
+		// as 4 horas x (o inteiro: o reto, o rachado, o torto, o estilhaçado; o gasto: o reto, o rachado, o estilhaçado, o sem vidro)
+		assertTrue(daParede >= 32, "poucos modelos do relógio de parede na lista: " + daParede);
 		System.out.printf(Locale.ROOT, "[medida] os pendurados presos no modelo: %d modelos (as variantes de %d peças), soltos %s%n", modelos,
 				PENDURADOS.size(), soltos);
 		assertTrue(soltos.isEmpty(), "pendurados sem estar presos ao apoio: " + soltos);

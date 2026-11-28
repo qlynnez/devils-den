@@ -472,7 +472,8 @@ def pipa(e):
             els += [B((7.8, -1, 13.8), (8.2, 1, 14.2), "l"), B((7.2, -3, 13.6), (8.8, -1, 14.4), "p"), B((7.8, -5, 13.8), (8.2, -3, 14.2), "l"),
                     B((7.4, -7, 13.6), (8.6, -5, 14.4), "p")]
         else:
-            els += [B((9, 11, 13.9), (12, 13, 14.1), "p"), B((4, 4, 13.9), (6, 7, 14.1), "p")]
+            # os restos do papel rasgado presos nas varetas (a F1: antes, os dois pedaços boiavam longe delas, o PresosDa4RTest os achou soltos)
+            els += [B((9.5, 8.6, 13.9), (12.5, 10.8, 14.1), "p"), B((7.1, 3.2, 13.9), (9.0, 6.0, 14.1), "p")]
         els += [B((5.5, 14, 13.4), (10.5, 15, 16), "l"), B((6, 10, 14), (7, 15, 16), "l")]
         # a linha esticada da pipa ao cano (1 px) e a volta nele
         els += [B((7.5, 14, 16), (8.5, 15, CANO[2] - FOLGA_DO_APOIO - 1), "l")] + _volta_no_cano(14, "l")
