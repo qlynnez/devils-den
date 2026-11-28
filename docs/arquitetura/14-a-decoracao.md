@@ -1609,7 +1609,7 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   concreto; `/dd caixas ver G D`; `/dd caixas perto BLOCO RAIO D [FAMILIA DESGASTE]`, a câmera na caixa mais perto nos chunks carregados,
   com o estado entre aspas, `"ruinas.pallet[forma=caixas]"`, e o desgaste que o cliente sorteia ali; `/dd caixas desgaste BLOCO "ESTADO"
   FAMILIA DESGASTE` (o estado entre aspas: o "=" e a vírgula não passam sem elas), a caixa posta só onde o sorteio do cliente dá aquele desgaste, pela sequência da família, que a conta repete sem ler os
-  recursos) e os roteiros `rota-f3`, `rota-f3-b` e `rota-f3-c` (a revisão).
+  recursos) e os roteiros `rota-f3`, `rota-f3-b`, `rota-f3-c` e `rota-f3-d` (a revisão).
 
 ## Onde quebra, e como se percebe
 - **A caixa sempre inteira no jogo:** o gerador rodou com o `--sem-mistura-das-caixas`, ou outro gerador reescreveu o blockstate depois

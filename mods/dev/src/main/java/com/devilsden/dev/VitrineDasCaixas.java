@@ -384,7 +384,7 @@ final class VitrineDasCaixas {
 	 * A CAIXA COM O DESGASTE PEDIDO (a revisão da F3: as fotos de perto do lascado, do úmido, do rasgado e do cinza): procura, a leste de quem
 	 * chama (de x + 2 em diante, a 3 blocos ao sul), as 3 primeiras posições em que o cliente sorteia o DESGASTE pela sequência da FAMILIA,
 	 * com 2 blocos de vão entre elas; põe ali o chão de concreto, o ar em volta e a caixa no ESTADO dado (de frente para o norte, salvo o
-	 * facing do estado); e a câmera a 2 blocos ao norte da 1ª, o olho 1,3 acima do pé dela, olhando o meio dela.
+	 * facing do estado); e a câmera a 2,2 blocos ao norte da 1ª, o olho 1,75 acima do pé dela, olhando o meio dela.
 	 */
 	static int desgaste(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
@@ -431,7 +431,8 @@ final class VitrineDasCaixas {
 			level.setBlock(p, s, 2);
 		}
 		BlockPos a = achadas.get(0);
-		olhar(jogador, a.getX() + 0.5, y + 1.3, a.getZ() - 2.0, a.getX() + 0.5, y + 0.35, a.getZ() + 0.5);
+		// o olho a 1,75 do chão (o pé fica acima do concreto: com o olho a 1,3, o pé caía dentro do chão e o jogo empurrava a câmera para longe)
+		olhar(jogador, a.getX() + 0.5, y + 1.75, a.getZ() - 2.2, a.getX() + 0.5, y + 0.35, a.getZ() + 0.5);
 		String texto = String.format(Locale.ROOT, "[dd] caixas desgaste: %s [%s] com %s (%s) em %s; a câmera a 2 blocos ao norte da 1ª", qual, estado,
 				desgaste, familia, achadas);
 		DevilsDenDev.LOGGER.info(texto);

@@ -135,9 +135,17 @@ commit das fotos.
     caixas de cima da pilha em x 0,3 e 8,1, encostadas de costas (`decoracao3_4d.py:1568`). A tabela das caixas reais muda só nessas
     geometrias (3 linhas, 12.344 para 12.342 caixas), todas dentro da célula (a máscara 8192): o passe da B4 faz no mundo o mesmo. O
     `NadaDentroDeNadaTest` e o `BlocosDaDecoracaoTest` verdes na vaga leve.
-12. **As fotos:** o `rota-f3-c` (só o que mudou), com o `/dd caixas desgaste` (a caixa posta onde o sorteio do cliente dá o desgaste pedido)
-    e o `perto` com o estado e o desgaste; as 4 grades novas na vitrine (a esteira, a prateleira de parede, as prateleiras caídas e o
-    carrinho). O resultado está na situação abaixo.
+12. **As fotos** (só o que mudou), com o `/dd caixas desgaste` (a caixa posta onde o sorteio do cliente dá o desgaste pedido, pela sequência
+    da família, sem ler os recursos) e o `perto` com o estado (`"ruinas.pallet[forma=caixas]"`) e o desgaste (`naointeiro`), e o caminho
+    livre na altura da caixa; as 4 grades novas na vitrine. O `rota-f3-c` (o mundo novo `teste_rn_f3c`, 09:56 a 10:02): a vitrine (a gôndola
+    e as 4 grades novas), a gôndola e a prateleira de parede no mercado e as Ruínas no mundo com o sorteio que não dá o inteiro (o pallet com
+    as caixas, o úmido1; a banca caída, o cinza1, vista de cima porque nenhum lado tinha o caminho livre; a caixa militar aberta, o cinza1).
+    O `rota-f3-d` (`teste_rn_f3d`, 10:11 a 10:15): as 15 caixas com o desgaste pedido, de perto (no `rota-f3-c`, o olho da câmera ficou a 1,3
+    do chão, o pé caía dentro do concreto e o jogo empurrava a câmera para longe; o olho subiu para 1,75). Nenhum "Failed to load model" nem
+    "Invalid rotation" nas duas. As pranchas: `f3-revisao-desgastes.jpg` (com o ANTES do lascado tirado do traçador de raios do cético),
+    `f3-revisao-gondola.jpg` (a 1ª entrega contra a revisão) e `f3-revisao-mundo.jpg`, nesta pasta. O que não deu: a foto da gôndola do
+    mercado não repete o enquadramento da 1ª entrega (o `perto` agora pede o caminho livre também na altura da caixa e escolheu o lado sul);
+    o baú de brinquedos cinza ficou na sombra de um morro.
 13. **Os docs:** o gancho do `gera_galpoes.py` vem antes do `conferir()` (linha 5), a linha citada do `gera_decoracao.py` (linha 4); o sem
     canto desiste também da peça pousada no canto (a conta, `_no_canto`); o doc 14 e o 01 dizem a ordem dos geradores (o pintor da base
     mudou: rodar depois o gerador da caixa; o papelão do pallet vem do `gera_texturas.py`).
