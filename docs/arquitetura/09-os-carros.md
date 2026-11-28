@@ -1557,7 +1557,7 @@ pela F6 da rota nova, 28/11/2026: a seção abaixo); os amassados do fora de est
 
 O C5 da decoração 3 (a lista aprovada, a linha `onibus_articulado`: "o canivete (as caixas a 20 a 60 graus, a avenida fechada); a sanfona
 rasgada; a caixa de trás desengatada; tombado (só a de trás)") e o pedido 3.22 do dono ("ônibus de 3 partes (o articulado atual tem 2)").
-O pedido está no [[../design/estudos/rota-nova/plano]] (a F6) e a lista da frente em [[../design/estudos/rota-nova/lista-f6]]. Os pesos e
+O pedido está no `docs/design/estudos/rota-nova/plano.md` (a F6) e a lista da frente em `docs/design/estudos/rota-nova/lista-f6.md`. Os pesos e
 as medidas são proposta do agente.
 
 - **A regra** (`RegraDaF6`, no molde da `RegraDa4C2`): na regra de antes, o articulado sai como no main de antes (reto ou dobrado, a sanfona
