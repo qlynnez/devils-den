@@ -102,7 +102,7 @@ final class IrNoMetro {
 		for (int cx = Math.floorDiv(px - raio, Povoados.CELULA_METROPOLE); cx <= Math.floorDiv(px + raio, Povoados.CELULA_METROPOLE); cx++) {
 			for (int cz = Math.floorDiv(pz - raio, Povoados.CELULA_METROPOLE); cz <= Math.floorDiv(pz + raio, Povoados.CELULA_METROPOLE); cz++) {
 				Povoado m = povoados.metropoleDaCelula(cx, cz);
-				if (m == null || m.raio() < PlantaDoMetro.RAIO_MINIMO || m.distancia(px, pz) > raio + m.raio()) {
+				if (m == null || !PlantaDoMetro.porteDoMetro(m) || m.distancia(px, pz) > raio + m.raio()) {
 					continue;
 				}
 				PlantaDaMetropole p = rodovias.plantaDaMetropole(m);
@@ -342,7 +342,7 @@ final class IrNoMetro {
 				Povoado m = povoados.metropoleDaCelula(cx, cz);
 				if (m != null && m.distancia(px, pz) <= raio + m.raio()) {
 					metropoles++;
-					grandes += m.raio() >= PlantaDoMetro.RAIO_MINIMO ? 1 : 0;
+					grandes += PlantaDoMetro.porteDoMetro(m) ? 1 : 0;
 				}
 			}
 		}
@@ -365,6 +365,7 @@ final class IrNoMetro {
 			Map<String, Object> c = new LinkedHashMap<>();
 			c.put("centro", List.of(p.metropole().x(), p.metropole().z()));
 			c.put("raio", p.metropole().raio());
+			c.put("raio_sorteado", p.metropole().raioSorteado());
 			c.put("estado", Math.round(m.estado() * 100) / 100.0);
 			c.put("azulejo", m.azulejo());
 			c.put("cobertura_de_metal", m.coberturaDeMetal());

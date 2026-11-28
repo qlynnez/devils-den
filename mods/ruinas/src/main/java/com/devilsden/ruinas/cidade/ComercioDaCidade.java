@@ -124,14 +124,15 @@ public final class ComercioDaCidade {
 				predios.add(new Predio(Tipo.FEIRA, r[0], r[1], r[2], r[3], 0, q.piso(), Estilo.CONCRETO, q.frente(), estado, semente));
 			}
 		}
-		// 2. o banco (a vila média) e 3. a oficina
+		// 2. o banco (a vila média) e 3. a oficina; os limiares pelo raio SORTEADO (a J2, 26/11/2026: a fração de vilas com cada um fica a de
+		// antes no disco 30% maior)
 		int[] centro = {vila.x(), vila.z()};
-		if (vila.raio() >= RAIO_DO_BANCO && dado(povoados, sv, 2) < BANCO_NA_VILA) {
-			int quantos = vila.raio() >= RAIO_DO_SEGUNDO_BANCO && dado(povoados, sv, 7) < SEGUNDO_BANCO ? 2 : 1;
+		if (vila.raioSorteado() >= RAIO_DO_BANCO && dado(povoados, sv, 2) < BANCO_NA_VILA) {
+			int quantos = vila.raioSorteado() >= RAIO_DO_SEGUNDO_BANCO && dado(povoados, sv, 7) < SEGUNDO_BANCO ? 2 : 1;
 			trocarNaVila(predios, vila, povoados, Tipo.BANCO, quantos, 0, 0.7, 30, centro);
 		}
 		if (dado(povoados, sv, 3) < OFICINA_NA_VILA) {
-			int quantas = vila.raio() >= RAIO_DA_SEGUNDA_OFICINA && dado(povoados, sv, 8) < SEGUNDA_OFICINA ? 2 : 1;
+			int quantas = vila.raioSorteado() >= RAIO_DA_SEGUNDA_OFICINA && dado(povoados, sv, 8) < SEGUNDA_OFICINA ? 2 : 1;
 			trocarNaVila(predios, vila, povoados, Tipo.OFICINA, quantas, 0.3, 0.95, 40, centro);
 		}
 	}

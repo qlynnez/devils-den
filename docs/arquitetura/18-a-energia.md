@@ -26,6 +26,9 @@ combina com o furto de cabo. Tudo o que não está entre aspas é proposta do ag
 
 ## Como funciona
 
+> **Desde a J2 (26/11/2026):** o "raio" das folgas desta página é o do DISCO do povoado, 30% maior na área no jogo (a metrópole
+> de 433 a 593, a vila de 103 a 171, a ruína de 16 a 39; [[08-cidades-e-estradas]]): as zonas das linhas e as subestações partem da borda do disco maior; o resto é o de antes.
+
 ### A rede da rodovia (RedeDaRodovia, PostesDeLuz)
 
 - **Os pedaços** (`RedeDaRodovia.pedacos`, conta pura pelo trecho; o Desgaste.dado com a semente do trecho, os canais 2000 a 2013): a
@@ -279,3 +282,6 @@ A rodada de revisão do plano (§2.4) achou e consertou, no mesmo ramo:
   o morro (a flecha não lê o relevo entre as torres), o pé da torre no morro (a obra fica no chão cru do meio).
 
 Vizinhos: [[08-cidades-e-estradas]] · [[15-a-industria]] · [[09-os-carros]] · [[17-o-lixo-e-o-aterro]] · [[00-mapa]]
+
+> **A J2 (28/11/2026), a revisão:** no mundo 11, mapa de antes → do jogo: as subestações das metrópoles 95 → 96 (de 97 sorteadas), as das
+> vilas 859 → 859 (de 864), as linhas de transmissão 397 → 396 (de 402) (o `SitiosNoMundoEscaladoTest`).

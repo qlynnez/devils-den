@@ -63,10 +63,10 @@ import com.devilsden.ruinas.povoado.Roteador.Obstaculo;
  *   (Povoados.sortear), então duas metrópoles a mais de N quadrados uma da outra ficam a mais de N·6.144 + 2·764. Com
  *   BUSCA = 3: 3·6.144 + 1.528 = 19.960 > 16.384. As testemunhas do RNG ficam a menos de d de m, e a vizinha mais perto
  *   de o importa só se m for mais perto que ela: a busca de ±3 quadrados (49 sorteios) em volta de m e de o é exata;
- * - todo ponto da linha fica a até DESVIO_MAXIMO do segmento entre as pontas dela, que ficam no tronco, a até 520 + 48
- *   + 320 + TRONCO_MAXIMO dos centros, e o pátio com o tronco fica a até isso do centro: tudo de um par (a linha e os
- *   dois pátios) fica a até ALCANCE_DO_PAR = 3.368 do segmento entre os centros. Um ponto do retângulo perto dessa
- *   linha fica a até LIGACAO_MAXIMA/2 + ALCANCE_DO_PAR = 11.560 de uma das pontas: varrer os quadrados de metrópole do
+ * - todo ponto da linha fica a até DESVIO_MAXIMO do segmento entre as pontas dela, que ficam no tronco, a até 593 (o
+ *   Povoados.MAIOR_DISCO, o disco do mapa do jogo) + 48 + 320 + TRONCO_MAXIMO dos centros, e o pátio com o tronco fica a até isso
+ *   do centro: tudo de um par (a linha e os dois pátios) fica a até ALCANCE_DO_PAR = 3.441 do segmento entre os centros. Um ponto do
+ *   retângulo perto dessa linha fica a até LIGACAO_MAXIMA/2 + ALCANCE_DO_PAR = 11.633 de uma das pontas: varrer os quadrados de metrópole do
  *   retângulo alargado disso acha toda linha (na região de 256 com a folga de 64, ±2 quadrados em volta do da região);
  * - o pátio de m (o tronco aparado na última chave com linha) depende das linhas de m, e as linhas só leem os pátios
  *   PLANEJADOS (o rumo, o tronco inteiro e as chaves, que saem de ligadas(m), das rodovias e do chão): sem ciclo;
@@ -230,8 +230,12 @@ public final class Ferrovias {
 	// ------------------------------------------------------------------ as regiões
 	static final int REGIAO = 256;
 	static final double FOLGA_REGIAO = 64;
-	/** Tudo de um par (a linha e os dois pátios, com o tronco) fica a até isto do segmento entre os centros. */
-	static final double ALCANCE_DO_PAR = DESVIO_MAXIMO + 520 + PORTA + PATIO + TRONCO_MAXIMO + 32;
+	/**
+	 * Tudo de um par (a linha e os dois pátios, com o tronco) fica a até isto do segmento entre os centros. O raio da maior metrópole é o do
+	 * mapa do jogo (o Povoados.MAIOR_DISCO, 593; a revisão da J2, 28/11/2026: com os 520 de antes, a ponta da linha no tronco podia passar ~41
+	 * blocos do teto). É busca: a saída do mapa de antes não muda (o pedaço de cada trilho é conferido depois, no indicesPerto).
+	 */
+	static final double ALCANCE_DO_PAR = DESVIO_MAXIMO + Povoados.MAIOR_DISCO + PORTA + PATIO + TRONCO_MAXIMO + 32;
 	/** Um ponto perto de uma linha fica a até isto de uma das pontas. */
 	static final double ALCANCE_DA_LINHA = LIGACAO_MAXIMA / 2 + ALCANCE_DO_PAR;
 	/**

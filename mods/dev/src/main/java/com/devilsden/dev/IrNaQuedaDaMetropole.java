@@ -326,8 +326,9 @@ final class IrNaQuedaDaMetropole {
 			Map<String, Object> s = new LinkedHashMap<>();
 			s.put("centro", ponto(m.x(), m.z()));
 			s.put("raio", m.raio());
+			s.put("raio_sorteado", m.raioSorteado());
 			s.put("dado", Math.round(QuedaNaMetropole.dado(rodovias.povoados(), m) * 10000) / 10000.0);
-			s.put("metro", m.raio() >= PlantaDoMetro.RAIO_MINIMO);
+			s.put("metro", PlantaDoMetro.porteDoMetro(m));
 			s.put("aeroporto", Aeroportos.tem(m));
 			s.put("distancia", Math.round(Math.hypot(m.x() - centro.getX(), m.z() - centro.getZ())));
 			if (comCaminho) {
@@ -737,7 +738,8 @@ final class IrNaQuedaDaMetropole {
 			case "metro" -> {
 				PlantaDoMetro metro = planta.metro();
 				if (metro == null) {
-					throw new SemACena("a cidade não tem metrô (raio " + m.raio() + ", o metrô a partir de " + PlantaDoMetro.RAIO_MINIMO + ")");
+					throw new SemACena("a cidade não tem metrô (raio " + m.raio() + ", o sorteado " + m.raioSorteado() + "; o metrô a partir do sorteado "
+							+ PlantaDoMetro.RAIO_MINIMO + ")");
 				}
 				double[] s = q.parada();
 				double[] melhor = null;
@@ -1284,7 +1286,7 @@ final class IrNaQuedaDaMetropole {
 			tocados += co.classe().golpe() ? 1 : 0;
 		}
 		String daQueda = String.format(Locale.ROOT, "a cidade em (%d, %d) de raio %d%s%s, a %.0f blocos daqui; %s de %d tonéis%s, o jeito %s, S em (%.0f, %.0f) (%s); "
-				+ "%d prédios tocados %s", m.x(), m.z(), m.raio(), m.raio() >= PlantaDoMetro.RAIO_MINIMO ? ", com metrô" : "", Aeroportos.tem(m)
+				+ "%d prédios tocados %s", m.x(), m.z(), m.raio(), PlantaDoMetro.porteDoMetro(m) ? ", com metrô" : "", Aeroportos.tem(m)
 						? ", com aeroporto" : "", a.distancia(), q.familia(), q.variante().toneis(), q.doAeroporto() ? " (do aeroporto)" : "",
 				q.jeito().name().toLowerCase(Locale.ROOT), s[0], s[2], q.ondeParou().name().toLowerCase(Locale.ROOT), tocados, classes);
 		Lugar l;

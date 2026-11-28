@@ -23,7 +23,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * colocar metrópoles, cidades grandes", e o roteiro do M3 pôs nelas os "prédios altos e quebrados").
  * Conta pura, feita uma vez por metrópole e guardada (Rodovias). É a planta da vila em escala maior:
  *
- * - **As ruas em grade** dentro do círculo (raio de 380 a 520), com quarteirões de 46 a 57 blocos. A
+ * - **As ruas em grade** dentro do círculo (raio de 380 a 520; no jogo, desde a J2 de 26/11/2026, o disco de 433 a 593: a grade
+ *   enche o disco maior, e as contas que sobem com o tamanho saem do raio SORTEADO vezes a escala da área, Povoado.pelaArea),
+ *   com quarteirões de 46 a 57 blocos. A
  *   cruz do centro e cada terceira linha são AVENIDAS (15 blocos de uma calçada à outra, com o
  *   canteiro central); as outras, ruas como as da vila. A altura das esquinas é combinada como na
  *   vila, com a subida máxima mais suave (INCLINACAO), e o centro fica na altura da metrópole.
@@ -99,6 +101,16 @@ public final class PlantaDaMetropole implements Planta {
 	private Rotatoria rotatoria;
 	/** A queda de avião dentro da metrópole (M4A2h, o passo 6): o plano da sorteada (com o sem lugar), ou null (as outras 19 de cada 20). */
 	private QuedaNaMetropole.Plano queda;
+	/** Quantos QUARTEIRÕES INTEIROS a planta pôs (a revisão da J2, 28/11/2026: a torre e o galpão também saem de lote, e o tipo não basta). */
+	private int quarteiroesInteiros;
+	/**
+	 * Os QUARTEIRÕES INTEIROS a mais no MAPA DO JOGO (a revisão da J2, 28/11/2026), no fim da ordem: com a cota pela área, a ordem de 19
+	 * saturava (de 12,4 para 13,3 por metrópole, ×1,08, contra o alvo de ×1,3). Só os tipos que já se repetem na ordem (nenhum 2º do que é um
+	 * por cidade: o hospital, a igreja, a delegacia e os bombeiros), com as chances da revisão (a simulação dela: de 12,4 para 16,1, ×1,30).
+	 * ⚑ Proposta da revisão. No mapa de antes, a ordem de antes.
+	 */
+	static final Tipo[] A_MAIS_NO_JOGO = {Tipo.TORRE, Tipo.PARQUE, Tipo.ESTACIONAMENTO, Tipo.MERCADO, Tipo.GALPAO, Tipo.ESCOLA, Tipo.SHOPPING};
+	static final double[] CHANCE_A_MAIS_NO_JOGO = {0.7, 0.6, 0.6, 0.6, 0.6, 0.5, 0.4};
 
 	private PlantaDaMetropole(Povoado metropole) {
 		this.metropole = metropole;
@@ -308,8 +320,8 @@ public final class PlantaDaMetropole implements Planta {
 			planta.lotes(povoados, planta.ruas.get(k), q, altura, rodovias, perto, estadoDaCidade, pesos);
 		}
 
-		// 5. as explosões: mais e mais altas que as da vila
-		int quantas = 8 + raio / 25;
+		// 5. as explosões: mais e mais altas que as da vila; pela área (a J2: o raio sorteado vezes a escala da área do disco maior)
+		int quantas = metro.pelaArea(8 + metro.raioSorteado() / 25, Povoados.Densidade.EXPLOSOES_DA_METROPOLE);
 		for (int e = 0; e < quantas; e++) {
 			double angulo = povoados.dado(sm, 5, e) * 2 * Math.PI;
 			double distancia = Math.sqrt(povoados.dado(sm, 6, e)) * raio * 0.9;
@@ -321,11 +333,15 @@ public final class PlantaDaMetropole implements Planta {
 		// dele: sem a queda, nada aqui muda). O plano troca as fichas dos prédios do degradê e tira as explosões da faixa antes de a planta
 		// sair: todos os leitores seguem juntos (a crítica, 10)
 		if (QuedaNaMetropole.tem(povoados, metro, regras)) {
+			// a regra da J2 da fachada ANTES do plano (a revisão de 28/11/2026): o plano lê as fichas (as sementes) e fica com as finais; no
+			// mapa de antes, nada
+			FachadasDaJ2.naoRepetir(planta.predios, metro);
 			planta.queda = QuedaNaMetropole.planejar(planta, povoados, greide, rodovias, sitio, regras);
 		}
 
 		// 7. o comércio (16/10/2026: a ressalva 5 do dono): o banco e a oficina nos lotes trocados, pelo dado de cada lote, com o sal próprio;
 		// depois da queda (o plano dela não muda) e longe dela (o lote que ela toca fica como estava). Sem o comércio, nada aqui muda
+		List<Predio> antesDoComercio = planta.queda() != null ? new ArrayList<>(planta.predios) : null;
 		if (comComercio) {
 			ComercioDaCidade.naMetropole(planta.predios, metro, povoados, planta.queda());
 		}
@@ -333,6 +349,15 @@ public final class PlantaDaMetropole implements Planta {
 		// na metrópole com a queda de avião, nenhum (o plano dela leu os lotes de antes); sem a 4R, os lotes ficam vazios
 		if (planta.queda() == null) {
 			planta.predios.addAll(PostosDeSaude.naMetropole(metro, planta.lotesVazios()));
+		}
+		// 9. a regra da J2 da fachada (28/11/2026; FachadasDaJ2): no mapa do jogo, o prédio que repetiria a fachada de outro do mesmo tipo
+		// à vista (fora a casa e o sobrado) sorteia de novo a semente; no mapa de antes, nada. Na metrópole com a queda de avião (a revisão de
+		// 28/11/2026), a regra rodou antes do plano (o passo 6), que lê as fichas; o comércio veio depois, longe da queda, e só os prédios que
+		// ele trocou passam por ela, contra todos os outros à vista. A sorteada sem lugar fica como as outras
+		if (planta.queda() == null) {
+			FachadasDaJ2.naoRepetir(planta.predios, metro);
+		} else {
+			FachadasDaJ2.naoRepetirSo(planta.predios, metro, FachadasDaJ2.trocados(antesDoComercio, planta.predios));
 		}
 		return planta;
 	}
@@ -342,6 +367,11 @@ public final class PlantaDaMetropole implements Planta {
 	 * lugar em nenhum jeito (a segunda revisão da parte a, 10/10/2026: o plano sem lugar não tem linha, e a API dele não responde). É o
 	 * contrato das partes b, c e d: queda() != null é a cidade com o avião, e a planta da sem lugar é a de antes (nada trocado, nada tirado).
 	 */
+	/** Quantos QUARTEIRÕES INTEIROS a planta pôs (os estabelecimentos dos quarteirões livres; a revisão da J2, 28/11/2026). */
+	public int quarteiroesInteiros() {
+		return this.quarteiroesInteiros;
+	}
+
 	public QuedaNaMetropole.Plano queda() {
 		return this.queda == null || this.queda.semLugar() ? null : this.queda;
 	}
@@ -696,14 +726,24 @@ public final class PlantaDaMetropole implements Planta {
 			}
 		}
 		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
-		int quantos = Math.min(livres.size(), 6 + this.metropole.raio() / 60);
+		// pela área (a J2): o raio sorteado vezes a escala da área do disco maior, a densidade de antes
+		int quantos = Math.min(livres.size(), this.metropole.pelaArea(6 + this.metropole.raioSorteado() / 60, Povoados.Densidade.QUARTEIROES_INTEIROS));
 		Tipo[] ordem = {Tipo.TORRE, Tipo.TORRE, Tipo.TORRE, Tipo.SHOPPING, Tipo.HOSPITAL, Tipo.PARQUE, Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA,
 				Tipo.ESTACIONAMENTO, Tipo.DELEGACIA, Tipo.BOMBEIROS, Tipo.GALPAO, Tipo.GALPAO, Tipo.ESCOLA, Tipo.PARQUE, Tipo.SHOPPING,
 				Tipo.ESTACIONAMENTO, Tipo.MERCADO};
 		double[] chance = {1, 0.9, 0.8, 0.9, 0.85, 0.9, 0.8, 0.8, 0.8, 0.7, 0.7, 0.6, 0.7, 0.5, 0.5, 0.5, 0.4, 0.5, 0.5};
+		// no mapa do jogo (a revisão da J2, 28/11/2026), a ordem ganha no fim os A_MAIS_NO_JOGO, cada um no seu dado, num canal novo do mesmo sal
+		// (60 + j); no mapa de antes, a ordem e os dados de antes
+		int deAntes = ordem.length;
+		if (this.metropole.escalaDaArea() > 1) {
+			ordem = java.util.Arrays.copyOf(ordem, deAntes + A_MAIS_NO_JOGO.length);
+			chance = java.util.Arrays.copyOf(chance, deAntes + A_MAIS_NO_JOGO.length);
+			System.arraycopy(A_MAIS_NO_JOGO, 0, ordem, deAntes, A_MAIS_NO_JOGO.length);
+			System.arraycopy(CHANCE_A_MAIS_NO_JOGO, 0, chance, deAntes, A_MAIS_NO_JOGO.length);
+		}
 		for (int k = 0; k < ordem.length && !livres.isEmpty() && quantos > 0; k++) {
 			Tipo tipo = ordem[k];
-			if (povoados.dado(sm, 30 + k, 702) >= chance[k]) {
+			if ((k < deAntes ? povoados.dado(sm, 30 + k, 702) : povoados.dado(sm, 60 + k - deAntes, 702)) >= chance[k]) {
 				continue;
 			}
 			boolean deFora = tipo == Tipo.GALPAO || tipo == Tipo.BOMBEIROS;
@@ -732,6 +772,7 @@ public final class PlantaDaMetropole implements Planta {
 				estilo = Estabelecimentos.estilo(Tipo.SHOPPING, estilo, povoados.dado(semente, 11, 311));
 			}
 			this.predios.add(new Predio(tipo, qd.r()[0], qd.r()[1], qd.r()[2], qd.r()[3], andares, qd.piso(), estilo, qd.frente(), estado, semente));
+			this.quarteiroesInteiros++;
 		}
 	}
 

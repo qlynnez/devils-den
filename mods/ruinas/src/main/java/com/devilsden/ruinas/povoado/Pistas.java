@@ -142,6 +142,12 @@ public final class Pistas {
 	 * espaço do pátio (48), a faixa inteira (2 × hypot(248, 13,5): 497), o pátio (38), a mistura (16) e a trilha (260): 1.639.
 	 */
 	public static final int ALCANCE = 1700;
+	/**
+	 * A BUSCA dos sítios perto (o sitiosPerto): o ALCANCE com o raio da maior metrópole do mapa do jogo (o Povoados.MAIOR_DISCO, 593, no lugar
+	 * dos 520: 1.712 mais a mesma folga de 61; a revisão da J2, 28/11/2026). Só a busca: quem passa é o alcance de cada sítio, e a saída do
+	 * mapa de antes não muda.
+	 */
+	static final int ALCANCE_DA_BUSCA = ALCANCE - 520 + Povoados.MAIOR_DISCO;
 
 	// ------------------------------------------------------------------------------- os sorteios (canais 1400 a 1449)
 	public static final long SAL_PISTA = 0x9157ADE7E44AL;
@@ -619,7 +625,7 @@ public final class Pistas {
 	/** Os sítios cujo alcance (o núcleo, a mistura e as trilhas), alargado de 'folga', encosta no retângulo. */
 	public List<Sitio> sitiosPerto(int x0, int z0, int x1, int z1, double folga) {
 		List<Sitio> perto = new ArrayList<>();
-		double busca = ALCANCE + folga;
+		double busca = ALCANCE_DA_BUSCA + folga;
 		int alcance = (int) Math.ceil((Math.max(x1 - x0, z1 - z0) / 2.0 + busca) / Povoados.CELULA_VILA) + 1;
 		for (Povoado c : this.povoados.nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), alcance)) {
 			if (Aeroportos.distancia(new int[] {x0, z0, x1, z1}, c.x(), c.z()) > busca) {
