@@ -1701,13 +1701,15 @@ O diretor do mundo é só a cola. Quem decide é a `MenteDaNoite`, uma por jogad
   lê (o céu atrás, o crepúsculo, a borda da luz de 1 a 6, o chão mole); olha o jogador e vai embora: se enterra no chão mole ou anda para
   fora da vista e para o escuro, e sai do mundo só fora da TELA de todos; à vista por 10 s, se enterra ali. ⚑ **A cena no fogo** (a Q50 (b) do dono, 22/11/2026: "a cena no fogo volta"; a J4, 26/11/2026; de 21/11 a 26/11 valia o "nunca na luz
   nem no fogo" do plano 1.2): a luz de bloco e o fogo não impedem o lugar; a ≤ 4 blocos de um fogo cuja luz chega aos pés dela (a tag do
-  fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1); a abóbora acesa não), +2 na nota e ", perto do
+  fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1); a abóbora acesa não), +1 na nota (a medida de 28/11/2026; era +2) e ", perto do
   fogo" no porquê (o `ParametrosDaNoite.NOTA_PERTO_DO_FOGO`); nunca DENTRO do fogo (a caixa dela sem fogo, fogueira acesa, tocha, lanterna nem chama baixa: o
   `LugarDeNascer.serve`, que vale também para a saída e a caçada); antes de ir, a encenada perto do fogo ou no raio de uma fogueira acesa
   RECUA DO CALOR (o passo RECUANDO da `Encenacao`: o
   `Caca.recuar`, a marca RECUANDO e o evento 104, de 1 a 2 s no lugar; o evento `vulto_recuou` no registro), e o `FugirDoCalor` não age
   nela. A caçada segue nascendo só na luz 0. A medida: o GameTest `aFracaoDasEncenacoesPertoDoFogo` (12 tochas em anel a 24-64 blocos e a
-  regra do diretor: o melhor de 3 por tique, o "boa" 5) e, no jogo, o `/dd criatura abrigo encenacoes`; se passar de ~1 em 3, o +2 vira +1 (o vulto sempre nas tochas teria cara de padrão). ⚑ A TELA é o cone de 80° para cada lado do olhar (21/11/2026, o `LugarDeNascer.naTela`):
+  regra do diretor: o melhor de 3 por tique, o "boa" 5) e, no jogo, o `/dd criatura abrigo encenacoes`; se passar de ~1 em 3, o +2 vira +1 (o vulto sempre nas tochas teria cara de padrão). ⚑ Medido em
+  28/11/2026 (no cliente, a laje de grama plana do roteiro `ajuste-j4-medida`): o vulto 33% perto do fogo com o +2 (40 de 120, na linha) e
+  29% com o +1; a revelação 23% e 20%; 7,6% e 9,3% dos sorteios caem perto do fogo: virou +1. ⚑ A TELA é o cone de 80° para cada lado do olhar (21/11/2026, o `LugarDeNascer.naTela`):
   o campo de visão do jogo é vertical, e a borda da tela 16:9 fica a 60,6° no FOV 90, a 68,6° no 110 e, correndo no 110, o canto a ~76°;
   com os 60° da `Visao`, ela podia sumir na borda, à vista. Vale para o RECOLHER do vulto que sai andando, o fim da saída, o encerrar, a nota
   da saída e o nascer fora da vista da caçada; a memória da V2 e os segundos à vista do registro seguem nos 60°. Os até 10 lugares da saída

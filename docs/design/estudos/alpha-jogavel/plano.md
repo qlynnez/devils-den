@@ -426,7 +426,7 @@ só serve de semente padrão do `/summon`. Nunca em `double`. Os genes são cont
     responder (a Q50 do `perguntas-ao-dono.md`), vale a 1.2: a encenação não sai da terra na luz ≥ 8, nem no raio de uma fogueira acesa,
     nem a até 4 blocos do fogo do chão. A silhueta contra o fogo, de longe, só entra com o sim dele.
     ⚑ **O dono, 22/11/2026: a Q50 (b), "a cena no fogo volta"** (feita na J4, 26/11/2026, junto das tochas que apagam): a luz e o fogo
-    não impedem mais a encenação; perto do fogo, +2 na nota; nunca dentro do fogo; ela recua do calor antes de ir (o doc 21, 6.4).
+    não impedem mais a encenação; perto do fogo, +1 na nota (a medida de 28/11/2026); nunca dentro do fogo; ela recua do calor antes de ir (o doc 21, 6.4).
 11. **Os temperamentos** (genes): a que espreita, a corredora, a paciente, a barulhenta e a silenciosa (5 a 10%, nunca na N1 e N2); cada
     um entre 5 e 35% [crit-ter A9].
 12. **A pegada nos interiores:** o diretor filtra as candidatas cuja pegada passa de 1,5 × a largura do corredor do lugar; as gigantes, só ao ar

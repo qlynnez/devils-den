@@ -143,11 +143,13 @@ public final class ParametrosDaNoite {
 	 * chega aos pés dela (a tag do fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1)) ganha
 	 * {@link #NOTA_PERTO_DO_FOGO} na nota: a silhueta preta contra o chão aceso. Se a medida (o GameTest {@code aFracaoDasEncenacoesPertoDoFogo}:
 	 * as tochas em anel a 24-64 blocos e a regra do diretor, o melhor de 3 por tique e o "boa" 5) passar de ~1 em 3 encenações perto do fogo,
-	 * a nota vira 1 (o vulto sempre nas tochas teria cara de padrão). Nunca DENTRO do fogo (o {@code LugarDeNascer.serve}), e ela
-	 * recua do calor antes de ir ({@link #RECUO_DA_ENCENACAO_MIN}).
+	 * a nota vira 1 (o vulto sempre nas tochas teria cara de padrão). ⚑ A medida de 28/11/2026 (no chão plano, as 12 tochas): o vulto 33%
+	 * perto do fogo com o +2 (40 de 120: na linha de ~1 em 3) e 29% com o +1; a revelação 23% e 20%. Virou +1, como o pedido manda, com a
+	 * margem para quem tem mais tochas que o modelo (a volta ao +2 é esta linha). Nunca DENTRO do fogo (o {@code LugarDeNascer.serve}), e
+	 * ela recua do calor antes de ir ({@link #RECUO_DA_ENCENACAO_MIN}).
 	 */
 	public static final int FOGO_PERTO = 4;
-	public static final int NOTA_PERTO_DO_FOGO = 2;
+	public static final int NOTA_PERTO_DO_FOGO = 1;
 	/** O recuo do calor da encenada perto do fogo, antes de ir (a D8 (2)): de 1 a 2 s (os do recuo do facho, a {@code MetaDaInvestida}). */
 	public static final int RECUO_DA_ENCENACAO_MIN = SEGUNDO;
 	public static final int RECUO_DA_ENCENACAO_MAX = 2 * SEGUNDO;

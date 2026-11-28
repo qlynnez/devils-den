@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>
  * <b>A cena no fogo</b> (a Q50 (b) do dono, a J4, 26/11/2026): o lugar perto do fogo serve e ganha nota. Antes de ir embora (andando ou se
  * enterrando), a encenada perto do fogo ou no raio de uma fogueira acesa (o {@code FugirDoCalor.calorAqui}: o anel do raio de 4 a 6 fora da
- * caixa do +2, a revisão da J4) RECUA DO CALOR (a D8 (2)): o recuo da caça ({@code Caca.recuar}: a marca RECUANDO e o evento 104, a
+ * caixa do bônus perto do fogo, a revisão da J4) RECUA DO CALOR (a D8 (2)): o recuo da caça ({@code Caca.recuar}: a marca RECUANDO e o evento 104, a
  * ação "recuo" que já existe) de 1 a 2 s no lugar, olhando o jogador; o {@code FugirDoCalor} não age nela (o {@code livre()}). Cada
  * encenação conta para a medida do fogo ({@link LugarDeNascer#encenacoesNoFogo}).
  */

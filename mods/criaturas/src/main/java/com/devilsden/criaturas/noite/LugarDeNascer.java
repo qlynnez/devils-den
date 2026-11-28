@@ -40,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
  * Nunca a menos de 16;</li>
  * <li><b>a encenação</b> ({@link #daEncenacao}: o vulto e a revelação): no cone do jogador e À VISTA dele (a cabeça dela), a 24 a 64 (a
  * revelação, 32 a 48), a ≥ 24 de todos; a nota pelo lugar onde se lê: o céu atrás (ela acima da linha do olho, com nada atrás), o
- * crepúsculo, PERTO DO FOGO (+2: a Q50 (b) do dono, a J4, 26/11/2026; de 21/11 a 26/11, a luz ≥ 8 e o fogo a impediam), a borda da luz (1
+ * crepúsculo, PERTO DO FOGO (o {@code NOTA_PERTO_DO_FOGO}, +1 desde a medida de 28/11/2026: a Q50 (b) do dono, a J4, 26/11/2026; de 21/11 a 26/11, a luz ≥ 8 e o fogo a impediam), a borda da luz (1
  * a 6), o chão mole. Nunca DENTRO do fogo ({@link #serve});</li>
  * <li><b>a saída</b> ({@link #saida}): para longe do jogador, fora da TELA dele e para o escuro, com caminho;</li>
  * <li><b>o contexto do jogador</b> ({@link #contexto}): o interior e a largura do corredor, o alto, o buraco fechado.</li>
@@ -56,7 +56,7 @@ public final class LugarDeNascer {
 	/** Perto da altura do jogador primeiro: de +8 a −8 (o metrô, o prédio, a caverna); depois o chão de cima. */
 	static final int FAIXA_DA_ALTURA = 8;
 
-	/** Um lugar achado: os pés, a nota e o porquê; {@code fogo}, perto do fogo (o +2 da Q50 b; a medida da fração). */
+	/** Um lugar achado: os pés, a nota e o porquê; {@code fogo}, perto do fogo (o bônus da Q50 b; a medida da fração). */
 	public record Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque, boolean fogo) {
 		/** O de antes da medida do fogo (o {@code TesteDoDiretor} e quem mais o cria com os 6 campos): longe do fogo. */
 		public Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque) {

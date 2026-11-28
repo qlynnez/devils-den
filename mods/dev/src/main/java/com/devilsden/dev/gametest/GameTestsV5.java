@@ -529,7 +529,7 @@ public class GameTestsV5 implements FabricGameTest {
 	/**
 	 * A ENCENAÇÃO NA LUZ E PERTO DO FOGO SERVE (a Q50 (b) do dono, 22/11/2026: "a cena no fogo volta"; a J4, 26/11/2026; antes, de 21/11, o
 	 * {@code aEncenacaoNuncaNaLuzNemNoFogo}, invertido aqui): o mesmo lugar à vista serve no escuro; com a fogueira acesa no raio dela (a 5,7
-	 * blocos, na diagonal: a luz ali é 7) serve, "perto do fogo", e a nota sobe 2; com a luz de bloco ≥ 8 da pedra luminosa (a 2 blocos)
+	 * blocos, na diagonal: a luz ali é 7) serve, "perto do fogo", e a nota sobe o NOTA_PERTO_DO_FOGO; com a luz de bloco ≥ 8 da pedra luminosa (a 2 blocos)
 	 * serve, sem o fogo; com a tocha acesa a 2 blocos (a D8 (1)), serve "perto do fogo"; de novo no escuro, a nota de antes. A B4: a caçada
 	 * segue só no escuro (o mesmo lugar serve a ela no escuro e não na luz da pedra luminosa nem da tocha).
 	 */
