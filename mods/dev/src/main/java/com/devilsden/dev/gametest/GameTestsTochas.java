@@ -594,8 +594,10 @@ public class GameTestsTochas implements FabricGameTest {
 	 * vaga principal e o único fogo fica aos pés dela). O jogador em sobrevivência no meio de um anel de 12 tochas postas a 24-64 blocos (a
 	 * trilha que ele deixa para trás; o dono pôs 19 na sessão de 22/11), longe do ponto de nascer do mundo, olhando para um lado sorteado a
 	 * cada encenação. Cada encenação sorteia os lugares como o diretor ({@code TesteDaEncenacao.sorteio}) e escolhe pela regra dele (o melhor
-	 * de 3 por tique, o "boa" 5, o preferir), com o +2, o +1 e o +0 perto do fogo nos MESMOS sorteios. Não reprova: imprime a fração no
-	 * {@code [medida]}; acima de ~1 em 3, o pedido manda o {@code NOTA_PERTO_DO_FOGO} virar 1.
+	 * de 3 por tique, o "boa" 5, o preferir), com o +2, o +1 e o +0 perto do fogo nos MESMOS sorteios. Não reprova pela fração: imprime-a
+	 * uma vez no {@code [medida]} (acima de ~1 em 3, o pedido manda o {@code NOTA_PERTO_DO_FOGO} virar 1) e só pede uma amostra mínima. Vale
+	 * no chão plano (o mundo do trem; no cliente, a laje de grama do roteiro {@code ajuste-j4-medida}): no terreno do Devils Den, as tochas
+	 * caem nos telhados, fora da caixa do +2.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_medida_fogo", timeoutTicks = 2400)
 	public void aFracaoDasEncenacoesPertoDoFogo(GameTestHelper a) {
@@ -687,9 +689,15 @@ public class GameTestsTochas implements FabricGameTest {
 				feitas[tipo]++;
 			}
 		});
+		boolean[] impresso = new boolean[1];
 		a.succeedWhen(() -> {
 			a.assertTrue(feitas[0] >= encenacoes && feitas[1] >= revelacoes, "a medida ainda corre: " + feitas[0] + " vultos, " + feitas[1]
 					+ " revelações");
+			if (impresso[0]) {
+				a.assertTrue(total[0][2] >= 10, "o vulto achou lugar em só " + total[0][2] + " de " + encenacoes + " encenações (o chão não é plano?)");
+				return;
+			}
+			impresso[0] = true;
 			String[] nomes = {"o vulto (24 a 64 blocos, de noite)", "a revelação (32 a 48, o crepúsculo)"};
 			for (int t = 0; t < 2; t++) {
 				GameTestsV4Abrigo.medida(String.format(Locale.ROOT,
@@ -699,7 +707,6 @@ public class GameTestsTochas implements FabricGameTest {
 						pct(fogo[t][1], total[t][1]), fogo[t][0], total[t][0], pct(fogo[t][0], total[t][0]), pct(noFogo[t], sorteios[t]), noFogo[t],
 						sorteios[t], ParametrosDaNoite.NOTA_PERTO_DO_FOGO));
 			}
-			a.assertTrue(total[0][2] >= encenacoes * 0.8, "o vulto achou lugar em só " + total[0][2] + " de " + encenacoes + " encenações");
 			for (BlockPos t : tochas) {
 				level.setBlockAndUpdate(t, Blocks.AIR.defaultBlockState());
 			}
@@ -707,6 +714,8 @@ public class GameTestsTochas implements FabricGameTest {
 				level.setChunkForced((int) f[0], (int) f[1], false);
 			}
 			GameTestsV0.remover(a, j[0]);
+			// uma amostra mínima, para a fração valer (no chão plano do trem, quase toda encenação acha lugar)
+			a.assertTrue(total[0][2] >= 10, "o vulto achou lugar em só " + total[0][2] + " de " + encenacoes + " encenações (o chão não é plano?)");
 		});
 	}
 

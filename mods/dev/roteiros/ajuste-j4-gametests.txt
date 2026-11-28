@@ -43,12 +43,7 @@ sincronizar 600
 esperar 200
 comando test run gametestsv5.aencenacaonaluzepertodofogoserve
 esperar 300
-# a medida da fração das encenações perto do fogo (a B5; a revisão da J4, 28/11/2026): o [medida] no log
-comando spreadplayers 2600 0 0 1 false @s
-sincronizar 600
-esperar 200
-comando test run gameteststochas.afracaodasencenacoespertodofogo
-esperar 1500
+# a medida da fração perto do fogo vai no roteiro ajuste-j4-medida (o chão plano): no terreno do Devils Den, as tochas caem nos telhados
 comando dd criatura chuva
 sincronizar 1200
 esperar 200
