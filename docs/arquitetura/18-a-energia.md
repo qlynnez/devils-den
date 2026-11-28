@@ -278,3 +278,6 @@ A rodada de revisão do plano (§2.4) achou e consertou, no mesmo ramo:
   o morro (a flecha não lê o relevo entre as torres), o pé da torre no morro (a obra fica no chão cru do meio).
 
 Vizinhos: [[08-cidades-e-estradas]] · [[15-a-industria]] · [[09-os-carros]] · [[17-o-lixo-e-o-aterro]] · [[00-mapa]]
+
+> **A J2 (28/11/2026), a revisão:** no mundo 11, mapa de antes → do jogo: as subestações das metrópoles 95 → 96 (de 97 sorteadas), as das
+> vilas 859 → 859 (de 864), as linhas de transmissão 397 → 396 (de 402) (o `SitiosNoMundoEscaladoTest`).

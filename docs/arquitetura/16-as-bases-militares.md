@@ -600,3 +600,8 @@ lixo não têm colisão.
   cabeceira das pontes e o muro de concreto do batalhão (todos com a cerca dupla de alambrado).
 
 Vizinhos: [[08-cidades-e-estradas]] · [[09-os-carros]] · [[15-a-industria]] · [[00-mapa]]
+
+> **A J2 (28/11/2026), a revisão:** a regra dos bloqueios cobre DUAS RODOVIAS SEGUIDAS (a passagem de uma caminhada por um nó), não a
+> caminhada inteira de 10 km. A vista é filtrada pela polilinha antes de montar (o mesmo resultado: os 207 bloqueios à vista das 3.663
+> consultas); os bloqueios crus montados caem de 623 para 559 (metrópoles) e de 70 para 53 (bases). O custo cai na geração do mundo, não no
+> tique. No save velho, as bases e os bloqueios também andam com o disco, e os que a regra tira somem só nos chunks novos.

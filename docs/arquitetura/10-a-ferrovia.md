@@ -2335,3 +2335,7 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   textura e o modelo de cada grau).
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[24-os-graficos]] (a guarda do quadro com a sombra do Iris, a G0)   Origem: [[transportes-m4a1]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[respostas-do-ajuste-m4a]]
+
+> **A J2 (28/11/2026), a revisão:** o `Ferrovias.ALCANCE_DO_PAR` vai de 3.368 para 3.441 (o alcance da linha, de 11.560 para 11.633), pela
+> constante do maior disco (`Povoados.MAIOR_DISCO`, 593), só nas buscas: o mapa de antes e as digitais ficam iguais. No mundo 11, o mapa do
+> jogo tem os ramais 30 → 25 (−17%) e as estações das vilas 19 → 15 (−21%), contra o mapa de antes: o disco maior tira lugar, como no aterro.

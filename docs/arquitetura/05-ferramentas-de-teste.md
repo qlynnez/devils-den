@@ -2160,7 +2160,9 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   repetidas ÷ vista da oficina 0,64 → 0,644, do galpão 0,54 → 0,590, da loja 0,39 → 0,402, da conveniência 0,27 → 0,283, da farmácia
   0,24 → 0,256 e da torre 0,83 → 0,840; o veículo gêmeo 0,13 → 0,133; a bicicleta em cima 0,34 → 0,367; o caminhão de lixo 0,567 →
   0,617; o bota-fora 0,40 → 0,417. O porquê: a caminhada de 10 km passa mais tempo dentro da cidade (o que se conta por caminhada sobe) e
-  vê mais prédios (a repetição ÷ vista sobe). Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
+  vê mais prédios (a repetição ÷ vista sobe); no galpão, também as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 2º
+  galpão. Depois da revisão (28/11/2026), subiram de novo ao medido a oficina 0,648, o galpão 0,614, a escola 0,195 e o mercado 0,132
+  (as do dono, 25/10/2026), a bicicleta 0,383 e o bota-fora 0,467. Seguem catracas: quem melhorar aperta. Os dois duros ficam, com as regras da J2 na
   geração (os bloqueios militares: a `BasesDoMundo`; a fachada: o `FachadasDaJ2`), e o corrimão do corredor do hospital desceu de 65% para
   55% (o teto de 60% do item que não define o cômodo; a `RegraDaJ2` da decoração guarda as digitais de antes). As duas que sobravam (a
   decisão do integrador de 28/11/2026): no mapa do jogo, a fachada igual fora de casa e sobrado vai a ≤ 1 por caminhada (dois esqueletos

@@ -99,9 +99,13 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
   vila some); os sítios de fora (o tamanho e o sorteio; o lugar fica a raio + folga do disco maior); o estabelecimento solto; o bloqueio
   da vila (25%, um por vila); a regra B2 da ruína.
 - **A ruína da beira:** ela fica a 60 de folga dos DISCOS, os maiores; a que encostaria neles some.
-- **O save velho:** não há chave do mundo. Um mundo de antes aberto com esta versão ganha as cidades maiores só nos chunks novos: a
-  cidade que já foi gerada fica como estava, e a borda dela ganha uma emenda com o anel novo, que só nasce nos chunks ainda não gerados
-  ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]). O dono joga num mundo novo.
+- **O save velho:** A emenda fica na divisa dos chunks já gerados, onde ela passar, também no miolo: a cidade gerada pela metade sai com a outra metade de outra planta, com prédios e crateras cortados (o tipo dos lotes pela distância ÷ o disco, os estabelecimentos e as explosões pela área, as fachadas); os sítios de fora (o aeroporto, a base, o presídio, o aterro, a mina) também andam com o disco, e os bloqueios militares que a regra da J2 tira somem só nos chunks novos. Nada de chave do mundo: use um mundo novo ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]).
+- **A revisão (28/11/2026):** a vila escolhe os n = 1 + sorteado/45 primeiros como antes e as vagas a mais pulam o hospital e o shopping
+  (as frações deles no `kitPlanejado` ficam as de antes: 14,4% e 8,7%); os outros tipos crescem com a área (o kit 3,09 → 3,56). A
+  metrópole do jogo ganha 7 entradas no fim da ordem dos quarteirões inteiros (12,58 → 16,17, ×1,285); as estações dos compartilhados
+  6,83 → 8,67. A vila que encostaria numa metrópole é aparada a 16 do disco dela (`Povoados.aparada`: 5 em 2.000 × 2.000 células). As
+  buscas da ferrovia e das pistas usam o `Povoados.MAIOR_DISCO` (593). O gancho da fachada (o `FachadasDaJ2`) já entrou nas plantas, antes
+  da queda; a planta da metrópole no teste, com ele, de 159 para 313 ms (a maior, de 374 para 762 ms), só impressa.
 - **A lição:** [[../aprendizados/crescer-o-mundo-separa-os-leitores-do-tamanho]].
 - **Medido em 26/11/2026** (os testes `PovoadosEscaladosTest`, `PlantasEscaladasTest` e `SitiosNoMundoEscaladoTest`; [[05-ferramentas-de-teste]]):
   - 64 × 64 km no sal do `PovoadosTest`: os 723 nós (665 vilas e 58 metrópoles) e as 926 rodovias iguais às de antes, todos com estrada;

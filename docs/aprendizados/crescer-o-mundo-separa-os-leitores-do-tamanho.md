@@ -44,5 +44,6 @@ sementes e as estradas não andam.
 ## Os limites
 - A regra não decide QUAL leitura o dono quer para a proporção: a J2 usou o raio de antes por padrão do integrador (o pedido, item 3); a
   megalópole da rota nova pode pedir outra (a decisão 7 do escopo G2).
-- A densidade pela área vale para o que se espalha pelo disco. O que é UM por cidade (o hospital, a feira, o bloqueio da vila) fica na
-  proporção, não na densidade.
+- A densidade pela área vale para o que se espalha pelo disco. O que é UM por cidade E TEM LIMIAR (o hospital, o shopping, o banco)
+  fica na proporção: a J2 escolhe os n de antes e as vagas a mais pulam esses tipos (a revisão de 28/11/2026). Os tipos sem limiar
+  (os bombeiros, o galpão, a delegacia) crescem com a área, por decisão do integrador.

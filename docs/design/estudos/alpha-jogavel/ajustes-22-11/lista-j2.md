@@ -35,18 +35,18 @@ No mundo de antes, o raio sorteado É o raio e a escala é 1: toda conta nova d�
 | 7 | **O jogo usa o mundo escalado:** o `SalDosPovoados` chama o `Povoados.doJogo`. A J1 lê por ele | `SalDosPovoados.java:26` | o teste lê a mesma fábrica; a rodada no jogo (`/dd povoados`) |
 | 8 | **O metrô pelo raio sorteado:** o corte de 465 e as chances de 2 e 3 linhas; o `0,6 × raio` da 3ª linha e as pontas ficam no disco (a geometria). O `porteDoMetro(m)` novo, público, para as buscas do dev | `PlantaDoMetro.java:48, 493, 508-511` | o teste: a fração das metrópoles com o porte do metrô igual à de antes (~37%); as plantas de uma amostra com o metrô (as linhas cabem mais, nunca menos) |
 | 9 | **O aeroporto pelo raio sorteado:** o 492 e o internacional a partir de 506 | `Aeroportos.java:340, 345` | o teste: a fração com aeroporto (~20%) e a de internacionais iguais às de antes; os sítios que acharam lugar (o risco 3 do escopo: a cerca a raio + 148 de cada vila maior) |
-| 10 | **Os limiares da vila pelo raio sorteado:** o shopping a partir de 120 e o hospital a partir de 100 (no `estabelecimentos` e no `kitPlanejado`) | `PlantaDaVila.java:373, 484` | o teste: a fração de vilas com cada um no planejado, igual à de antes |
-| 11 | **Os estabelecimentos grandes da vila pela área:** `pelaArea(1 + sorteado / 45)`, o mesmo número no `estabelecimentos` e no `kitPlanejado` (a vocação das vizinhas lê o planejado) | `PlantaDaVila.java:354, 481` | o teste: o planejado e o feito com o mesmo teto; a média por vila ~1,3 vez a de antes (limitada pelos quarteirões livres e pelas chances) |
-| 12 | **As explosões da vila pela área:** `pelaArea(2 + sorteado / 40)`; cada explosão com os dados de hoje (as de antes ficam onde estavam, espalhadas pelo disco maior) | `PlantaDaVila.java:236` | o teste: a média por vila ~1,3 vez a de antes |
-| 13 | **Os quarteirões inteiros da metrópole pela área:** `pelaArea(6 + sorteado / 60)` | `PlantaDaMetropole.java:699` | o teste: os quarteirões inteiros por metrópole contra os de antes |
+| 10 | **Os limiares da vila pelo raio sorteado:** o shopping a partir de 120 e o hospital a partir de 100 (no `estabelecimentos` e no `kitPlanejado`) | `PlantaDaVila.java:373, 484` | o teste: a fração de vilas com cada um no `kitPlanejado` igual nos dois mapas (desde a revisão de 28/11/2026: HOSPITAL 14,4% e SHOPPING 8,7%, afirmados; a contagem do raio sorteado ≥ o limiar chama-se elegibilidade) e as provas dirigidas por faixa de raio sorteado (o `osLimiaresDaVilaPeloRaioSorteado`) |
+| 11 | **Os estabelecimentos grandes da vila pela área:** `pelaArea(1 + sorteado / 45)`, o mesmo número no `estabelecimentos` e no `kitPlanejado` (a vocação das vizinhas lê o planejado) | `PlantaDaVila.java:354, 481` | o teste: o planejado e o feito com o mesmo teto. Desde a revisão (28/11/2026): os n = 1 + sorteado/45 primeiros como antes; as vagas a mais pulam o HOSPITAL e o SHOPPING; a tentativa das vizinhas pelo kit da base. O kit médio 3,09 → 3,56 (a planta, 3,00 → 3,50) |
+| 12 | **As explosões da vila pela área:** `pelaArea(2 + sorteado / 40)`; cada explosão com os dados de hoje e o raio do disco (fica ~14% mais longe do centro) | `PlantaDaVila.java:236` | o teste: a média por vila ~1,3 vez a de antes |
+| 13 | **Os quarteirões inteiros da metrópole pela área:** `pelaArea(6 + sorteado / 60)` | `PlantaDaMetropole.java:699` | o teste: os quarteirões inteiros por metrópole (o contador `quarteiroesInteiros()`) de 12,58 para 16,17 (×1,285; o assert de 1,2 a 1,4): desde a revisão, só no mapa do jogo, 7 entradas no fim da ordem (a TORRE, o PARQUE, o ESTACIONAMENTO, o MERCADO, o GALPAO, a ESCOLA e o SHOPPING, que já se repetiam; o canal `dado(sm, 60 + j, 702)`); sem elas, a ordem de 19 saturava em ×1,08 |
 | 14 | **As explosões da metrópole pela área:** `pelaArea(8 + sorteado / 25)` | `PlantaDaMetropole.java:312` | o teste: a média por metrópole ~1,3 vez a de antes |
 | 15 | **A ruína pela área:** os prédios (`1 + dado × 3`, de 1 a 3) e as explosões (1 ou 2) com `pelaArea`. **PROPOSTA do agente:** as explosões da ruína entram junto (o pedido diz "as explosões"; sem elas, a ruína maior fica com o mesmo estrago espalhado). O prédio solto (`SOLTO`) fica um | `PlantaDaRuina.java:122, 161` | o teste: os prédios por ruína ~1,3 vez os de antes; a regra B2 (o declive) segue valendo (o teste da B2 roda) |
-| 16 | **O banco e a 2ª oficina da vila pelo raio sorteado:** 115, 135 e 120 | `ComercioDaCidade.java:129-134` | o teste: a fração de vilas com banco, 2 bancos e 2 oficinas igual à de antes |
+| 16 | **O banco e a 2ª oficina da vila pelo raio sorteado:** 115, 135 e 120 | `ComercioDaCidade.java:129-134` | o teste: as provas dirigidas (nenhum BANCO abaixo de 115, nenhum 2º banco abaixo de 135, nenhuma 2ª oficina abaixo de 120, na planta com o comércio das faixas; o `osLimiaresDaVilaPeloRaioSorteado`); a elegibilidade igual nos dois mapas |
 | 17 | **Os bloqueios da metrópole pela área:** `pelaArea(1 + sorteado / 150)`. **PROPOSTA do agente:** o bloqueio da vila fica nos 25% de hoje (é um por vila, como a feira, o banco e a oficina; subir a chance tiraria barricadas, que só nascem na vila sem bloqueio) | `Bloqueios.java:172` (a vila, `:182`, não muda) | o teste: os bloqueios por metrópole contra os de antes |
-| 18 | **As estações dos compartilhados pela área:** o alvo de hoje (de 6 a 9, o raio/60) vezes a escala (de ~8 a ~12) | `Sinalizacao.java:1207` | o teste: as postas por metrópole contra as de antes |
+| 18 | **As estações dos compartilhados pela área:** o alvo de hoje (de 6 a 9, o raio/60) vezes a escala (de ~8 a ~12) | `Sinalizacao.java:1207` | o teste: as postas por metrópole de 6,83 para 8,67 (×1,268, limitadas pelo espaço; o `PlantasEscaladasTest`) |
 | 19 | **O caminhão de lixo da vila pela área:** o λ da vila (0,10, a conta "metros de rua ÷ 50 km") vezes a escala. O da metrópole já é pela área (o raio² ÷ 460²): nada muda nele | `NaColeta.java:111-112` | o medidor (o caminhão por 10 km, a catraca de 0,8) |
 | 20 | **As buscas do dev pelo raio sorteado:** o metrô (`IrNoMetro`), a queda na metrópole (`IrNaQuedaDaMetropole`: o "metro" do JSON e as mensagens) e o `metropolesNoRaio` (`IrNaCidade`, também usado pelo `IrNaDecoracaoDeFora`), pelo `porteDoMetro` | `IrNoMetro.java:105, 345`; `IrNaQuedaDaMetropole.java:330, 740, 1287`; `IrNaCidade.java:166` | o build do dev (a vaga leve) |
-| 21 | **O medidor no mundo do jogo:** o `VariedadeTest` mede as caminhadas pelo `mundoDoJogo`: o mapa do jogo com a chave `-Dvariedade=jogo` ou `cheia-jogo`. ⚑ O ponto seguro de 27/11/2026: no mapa do jogo, a pequena fura o duro dos bloqueios militares a até 512 (3, o limite 2), e o build mede o mapa de antes até a decisão do integrador. O `mundo(sal)` de hoje fica para as buscas (os `*NasBuscasTest`). Os dois mapas do mesmo sal nunca na mesma classe de teste (as mesmas sementes nos mapas estáticos do Carros e da decoração) | `VariedadeTest.java:80-83, 101-110` | a pequena na vaga leve; a cheia (`-Dvariedade=cheia`); a catraca que estourar vai ao integrador com o número, sem afrouxar |
+| 21 | **O medidor no mundo do jogo:** o `VariedadeTest` mede as caminhadas pelo `mundoDoJogo`: o mapa do jogo com a chave `-Dvariedade=jogo` ou `cheia-jogo`. O build mede o mapa do jogo por padrão (a decisão do integrador de 28/11/2026, depois do ponto seguro de 27/11, quando o build mediu o mapa de antes); o mapa de antes, à mão, com `-Dvariedade=antes` ou `cheia-antes`. O `mundo(sal)` de hoje fica para as buscas (os `*NasBuscasTest`). Os dois mapas do mesmo sal nunca na mesma classe de teste (as mesmas sementes nos mapas estáticos do Carros e da decoração) | `VariedadeTest.java:80-83, 101-110` | a pequena na vaga leve; a cheia (`-Dvariedade=cheia`); a catraca que estourar vai ao integrador com o número, sem afrouxar |
 
 Não mudam (o pedido, 3.6): as células e as chances (`Povoados.java:96-101`); as rodovias de centro a centro; os vulcões; as faixas do
 `sortear`; os sítios de fora e o estabelecimento solto; a regra B2; a `Construcao`, o `Rodovias` (o teto de 4.000 desenhos fica acima dos
@@ -72,7 +72,7 @@ conta nova dá o número de hoje. Nasce uma digital nova, a do mundo escalado (a
 ## 4. Os docs
 
 - `docs/arquitetura/08-cidades-e-estradas.md` (costura com a J1): os números dos povoados, a regra dos três leitores, o medido no mundo
-  escalado e o save velho (as cidades maiores só nos chunks novos, com emenda na borda);
+  escalado e o save velho (a emenda fica na divisa dos chunks já gerados, onde ela passar, também no miolo: a cidade gerada pela metade sai com a outra metade de outra planta, com prédios e crateras cortados (o tipo dos lotes pela distância ÷ o disco, os estabelecimentos e as explosões pela área, as fachadas); os sítios de fora (o aeroporto, a base, o presídio, o aterro, a mina) também andam com o disco, e os bloqueios militares que a regra da J2 tira somem só nos chunks novos. Nada de chave do mundo: use um mundo novo);
 - o 10 (a ferrovia), o 11 (o metrô), o 12 (os aeroportos), o 15 a 20: só onde citam o raio;
 - o `05-ferramentas-de-teste.md` (costura com a J1): o `PovoadosEscaladosTest` e o medidor no mundo do jogo;
 - a rota nova guardada (`docs/design/estudos/rota-nova/levantamento-povoados-e-escala.md`): só a nota dos números que mudam.
@@ -143,3 +143,37 @@ POR CAMINHADA sobe (o caminhão, a bicicleta, o bota-fora, o posto) e o que se c
 
 - a rodada no jogo (28/11/2026; o roteiro `ajuste-j2-povoados`, a semente do dono, mundo novo; ANTES o main `75f4226c`, DEPOIS o ramo): o `dd povoados` de 16 × 16 km em volta do spawn, antes → depois: 4 → 4 metrópoles, 39 → 39 vilas, 269 → 266 ruínas, 115,0 → 115,0 km de rodovia, o maior vazio 1421 → 1411 blocos; a 1ª visita à metrópole M1 (o `dd metropole ir rotatoria 0 cima 0 6`) parou o servidor 12,9 s antes e 11,9 s depois (a linha "Can't keep up"; o de 06/10/2026 era 5,4 s, e as rodadas da Alpha, 11 a 15 s); a prancha `docs/design/estudos/alpha-jogavel/ajustes-22-11/j2-povoados-antes-depois.jpg`.
 - A prancha mostra o anel novo na borda de antes: na metrópole M1 (a franja a 450 e a avenida no raio 425), o chão vazio de antes vira quarteirão com prédio; na vila A, a rua no raio 140 ganha as casas dos dois lados. A vista de cima da vila (a 120 do chão) saiu lavada pela névoa nas duas rodadas (a mesma falha da B2 a 230); a 1ª visita caiu de 12,9 para 11,9 s, uma medida de cada lado com a máquina dividida com as outras frentes: o ganho de +35% da planta da metrópole no teste (218 → 295 ms) não aparece na parada.
+
+## 8. A revisão independente (wf_8c44b2d5-ccd, sobre o c7702b8c, 28/11/2026)
+
+Nenhum alto. Os consertos (a sub-frente J2-revisão, o commit `18b26641`, e a J2), na ordem do integrador:
+
+- **1, a vila:** a proporção de vilas com HOSPITAL (14,4%) e SHOPPING (8,7%) no `kitPlanejado` das 4.089 vilas fica a de antes nos dois
+  mapas. ⚑ Decisão do integrador: os tipos sem limiar crescem com a área (o pedido 3.4 só fixa os tipos com limiar): a igreja
+  66,4 → 74,3%, a escola 68,9 → 75,7%, a delegacia 36,7 → 46,5%, os bombeiros 11,5 → 23,6%, o galpão 13,2 → 23,7%, o mercado 89,2 → 89,2%.
+- **2, a metrópole:** os quarteirões inteiros ×1,285 (a linha 13); as estações dos compartilhados ×1,268 (a linha 18).
+- **3, as digitais da decoração:** a regra de antes da J2 também no `Frente3DTest` e no `Frente4STest` (as linhas "com a 3D/4S: HOSPITAL"
+  seguem em 0x5A0162E980ACF380L).
+- **4, as provas dirigidas** (o `PlantasEscaladasTest.osLimiaresDaVilaPeloRaioSorteado`): 1.446 vilas no kit e 160 plantas nas faixas (o
+  hospital de 90 a 99: 224 e 38; o banco de 101 a 114: 325 e 51; o shopping e a 2ª oficina de 106 a 119: 361 e 56; o 2º banco de 119 a
+  134: 426 e 57); nenhum abaixo do limiar.
+- **6, a vila sobre a metrópole:** num mapa de 2.000 × 2.000 células de vila (5,6 s), o mapa do jogo tinha 2 pares sobrepostos (o pior
+  −20,1); a vila agora é aparada a 16 do disco da metrópole (`Povoados.aparada`): 5 vilas aparadas, o menor disco 84, a menor folga 16,1;
+  nenhuma vila some.
+- **7, as buscas:** `Povoados.MAIOR_DISCO` = 593; o `Ferrovias.ALCANCE_DO_PAR` 3.368 → 3.441 (o alcance da linha 11.560 → 11.633) e o
+  `Pistas.ALCANCE_DA_BUSCA` 1.773; o mapa de antes e as digitais iguais.
+- **8, a fachada nas metrópoles com queda:** a regra roda antes do plano da queda (e, depois do comércio, só nos prédios trocados): 15
+  metrópoles com queda, 0 pares.
+- **9, a vista pela polilinha:** os mesmos 207 bloqueios à vista nas 3.663 consultas; os montados, das metrópoles 623 → 559 e das bases
+  70 → 53. O custo cai na geração do mundo, não no tique.
+- **14, a vila no morro (o risco 4):** a fração de prédios com corte ou aterro acima de 4 (a régua da B2) no relevo: 17,9% antes, 18,7% no
+  miolo e 23,0% no anel novo; no morro, 37,5%, 38,1% e 40,8%. O anel novo sobe ~5 pontos no relevo: vai ao integrador.
+- **15, a energia e a ferrovia** (o mundo 11, antes → no jogo): as subestações das metrópoles 95 → 96 de 97, as das vilas 859 → 859 de
+  864, as linhas de transmissão 397 → 396 de 402; os ramais 30 → 25 (−17%) e as estações das vilas 19 → 15 (−21%): caem como o aterro.
+- **11, os sítios de fora** (o mundo 11, o `SitiosNoMundoEscaladoTest`): o aterro 40 → 32, o presídio 48 → 42, a mina 38 → 37, a pista de
+  terra 85 → 81, a base 17 → 20. É o risco 3 do escopo; as faixas do censo do medidor passam (o aterro, 0,27 por círculo de 5 km).
+- **A catraca do galpão (o porquê corrigido):** as vilas com galpão crescem ×1,8 (13,2 → 23,7%) e a metrópole ganha o 2º galpão das
+  entradas novas: a silhueta repetida sobe por isso, além da caminhada dentro da cidade.
+- **As 6 catracas da cheia depois dos consertos** subiram ao medido (a decisão a): as silhuetas da oficina 0,644 → 0,648, do galpão
+  0,590 → 0,614, da escola 0,182 → 0,195 e do mercado 0,125 → 0,132 (as duas do dono, 25/10/2026, pelo medido), a bicicleta em cima
+  0,367 → 0,383 e o bota-fora 0,417 → 0,467.
