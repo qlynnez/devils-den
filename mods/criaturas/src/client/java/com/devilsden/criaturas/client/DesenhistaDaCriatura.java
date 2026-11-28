@@ -8,6 +8,7 @@ import com.devilsden.criaturas.genoma.Genoma;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -48,6 +49,8 @@ public class DesenhistaDaCriatura extends MobRenderer<CriaturaDoVirus, ModeloDaC
 	public DesenhistaDaCriatura(EntityRendererProvider.Context contexto) {
 		super(contexto, new ModeloDaCriatura(), SOMBRA);
 		this.addLayer(new CamadaUmida(this));
+		// a J3: a pele emissiva na cena do susto (só ela se acende, também com o shader)
+		this.addLayer(new CamadaDoSusto(this));
 	}
 
 	/** A base da pele do quadro (o modelo a pegou da árvore no {@code setupAnim}, que o jogo chama antes de pedir a textura). */
@@ -75,5 +78,17 @@ public class DesenhistaDaCriatura extends MobRenderer<CriaturaDoVirus, ModeloDaC
 	protected void scale(CriaturaDoVirus criatura, PoseStack pose, float parcial) {
 		float e = ESCALA * criatura.genoma().escala();
 		pose.scale(e, e, e);
+	}
+
+	/**
+	 * A luz de bloco do desenho (o {@code EntityRenderer.getBlockLightLevel}, :42 do 1.20.1: o fogo nela dá 15, senão a do mundo). Na cena do
+	 * susto (a J3, 26/11/2026; a D5 (a)), só ela se acende na tela da vítima: a luz do desenho sobe até a da cena ({@link SustoNaTela}); nada se
+	 * acende no mundo, e os outros jogadores a veem como sempre.
+	 */
+	@Override
+	protected int getBlockLightLevel(CriaturaDoVirus criatura, BlockPos pos) {
+		int doJogo = super.getBlockLightLevel(criatura, pos);
+		int daCena = SustoNaTela.luzNoDesenho(criatura);
+		return Math.max(doJogo, daCena);
 	}
 }

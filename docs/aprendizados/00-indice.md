@@ -107,6 +107,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] | o bloco do jogo que muda com o tempo (a tocha que apaga) vai no tique agendado do jogo (um `@Inject` no `ServerLevel.tickBlock`), com o dado num anexo do chunk: o tempo para com o chunk parado de graça; o que o jogador pega de volta se decide na tabela de loot com uma condição | ÚTIL | jogo |
 | [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
 | [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela no passo, recortado de UMA ordem para todos os passos e todos os biomas: só a cópia no mesmo lugar de todas as listas é segura; pôr, tirar ou trocar uma feature (até no fim do passo) pode mudar a semente de outros passos (o `OrdemDasFeaturesTest`) | FORTE | jogo |
+| [[comportamento-novo-nasce-desligado-no-gametest]] | o comportamento novo que mudaria os GameTests de antes ganha uma regra de jogo que nasce desligada no servidor do GameTest (a propriedade fabric-api.gametest); os testes novos a ligam no @BeforeBatch e desligam no @AfterBatch, que roda também na falha | FORTE | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -210,5 +211,6 @@ render e a pós).
 | "vamos mudar onde o jogador nasce" / "nasceu dentro da laje" / "nasceu no telhado" / "nasce olhando a parede" / "quanto custa criar o mundo?" | [[o-ponto-de-nascer-e-a-coluna]] |
 | "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |
 | "a variante de parede solta como a do chão" / "o bloco quebrado não solta nada" / "a tabela de loot existe e não é usada" | [[o-dropslike-pede-o-bloco-ja-registrado]] |
+| "o comportamento novo quebra os GameTests das outras frentes" / "ligo a regra no começo do meu teste e desligo no fim" | [[comportamento-novo-nasce-desligado-no-gametest]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

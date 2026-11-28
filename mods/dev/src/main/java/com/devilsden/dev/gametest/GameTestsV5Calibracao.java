@@ -21,6 +21,7 @@ import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.ModoDeMedida;
+import com.devilsden.criaturas.noite.RegraDoSusto;
 import com.devilsden.criaturas.noite.RegistroDaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.dev.DevilsDenDev;
@@ -70,13 +71,18 @@ import net.minecraft.world.phys.Vec3;
  * atordoada ela, corre para longe até ela voltar); TOCHA (a tocha na mão, sempre de frente para ela, e o fogo aos pés dela a ≤ 3,5 blocos na
  * frente dele, o isqueiro a cada 3 s); ENCAIXOTADO (na N5, dentro de uma caixa de pedregulho posto, 3 × 3 × 3, sem luz).
  * <p>
+ * <b>O susto</b> (a J3, 26/11/2026): a chave {@code susto=1} (o padrão: o jogo de hoje, com o susto que mata no escuro) ou {@code susto=0}
+ * (a caçada de antes) põe a regra {@code sustoNoEscuro} no lote da calibração (no servidor do GameTest ela nasce desligada:
+ * {@code RegraDoSusto}); no fim, ela volta a desligada. As linhas sem luz (o PARADO, o CORREDOR, o LUTADOR, o ENCAIXOTADO) medem o susto;
+ * a morte por ele é a do jogo, virtual ({@code [noite] susto_morte} no {@code noite.csv}).
+ * <p>
  * A saída: {@code saida/sintetico/cacadas.csv} (uma linha por caçada) e {@code saida/sintetico/noite.csv} (o registro do diretor), na pasta
  * do servidor do GameTest; o {@code lab/calibra_noite.py sintetico} lê e compara com as metas.
  */
 public class GameTestsV5Calibracao implements FabricGameTest {
 	static final String CHAVE = "DEVILSDEN_CALIBRACAO";
 	static final String CABECALHO = "rodada,politica,saber,arena,noite,semente,assinatura,temperamento,escala,velocidade,dist_nascer,desfecho,"
-			+ "t_morte_s,t_contato_s,dist_min,golpes,dano,curado,atordoamentos,fogos,espadadas,brecha_s,comida_fim,plano";
+			+ "t_morte_s,t_contato_s,dist_min,golpes,dano,curado,atordoamentos,fogos,espadadas,brecha_s,comida_fim,plano,sustos";
 	static final int X0 = 3_000;
 	static final int Z0 = 3_000;
 	static final int ENTRE = 256;
@@ -132,7 +138,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 	 * {@code politicas=PARADO+CORREDOR} com {@code saber=0+24} (a tocha e o lutador só no 1º saber), ou uma a uma por
 	 * {@code linhas=PARADO:saber=40;CORREDOR:alerta=16;ENCAIXOTADO:saber=12:noite=5}.
 	 */
-	record Config(int arenas, int rodadas, int janelaS, List<Linha> linhas) {
+	record Config(int arenas, int rodadas, int janelaS, List<Linha> linhas, boolean susto) {
 		static Config de(String texto) {
 			Map<String, String> k = new LinkedHashMap<>();
 			for (String par : texto.split(",")) {
@@ -176,7 +182,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				}
 			}
 			return new Config(Integer.parseInt(k.getOrDefault("arenas", "8")), Integer.parseInt(k.getOrDefault("rodadas", "13")),
-					Integer.parseInt(k.getOrDefault("janela", "240")), linhas);
+					Integer.parseInt(k.getOrDefault("janela", "240")), linhas, !"0".equals(k.getOrDefault("susto", "1")));
 		}
 	}
 
@@ -195,6 +201,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 		BlockPos lugar;
 		boolean feita;
 		int golpesNoFim;
+		int sustosNoFim;
 		float danoNoFim;
 		float curadoNoFim;
 		Desfecho desfecho;
@@ -380,9 +387,11 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				throw new IllegalStateException("a pasta da calibração não abriu: " + e, e);
 			}
 			ModoDeMedida.ligar(true, true);
-			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; a saída em {}",
-					this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(), config.linhas().stream().map(Linha::nome).toList(), "-",
-					this.pasta);
+			// a J3: o susto que mata no escuro na calibração pela chave (o padrão: ligado, o jogo de hoje)
+			RegraDoSusto.definir(this.level, config.susto());
+			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; o susto {}; "
+					+ "a saída em {}", this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(),
+					config.linhas().stream().map(Linha::nome).toList(), "-", config.susto() ? "ligado" : "desligado", this.pasta);
 		}
 
 		void tique() {
@@ -402,6 +411,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 
 		void desligarTudo() {
 			ModoDeMedida.ligar(false);
+			RegraDoSusto.definir(this.level, false);
 			RegistroDaNoite.desligar();
 			for (long[] c : this.forcados) {
 				this.level.setChunkForced((int) c[0], (int) c[1], false);
@@ -645,6 +655,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			a.feita = true;
 			if (d != null) {
 				a.golpesNoFim = d.golpes;
+				a.sustosNoFim = d.sustos;
 				a.danoNoFim = d.danoTotal;
 				a.curadoNoFim = d.curado;
 			}
@@ -753,14 +764,15 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 				ModoDeMedida.DoJogador d = ModoDeMedida.doJogador(j.getUUID());
 				CriaturaDoVirus c = a.criatura;
 				String plano = TesteDoDiretor.plano(this.level, j.getUUID());
-				csv.append(String.format(Locale.ROOT, "%d,%s,%d,%d,%d,%d,%d,%s,%.3f,%.3f,%.1f,%s,%s,%s,%s,%d,%.1f,%.1f,%d,%d,%d,%s,%d,\"%s\"%n",
+				csv.append(String.format(Locale.ROOT, "%d,%s,%d,%d,%d,%d,%d,%s,%.3f,%.3f,%.1f,%s,%s,%s,%s,%d,%.1f,%.1f,%d,%d,%d,%s,%d,\"%s\",%d%n",
 						this.rodada, a.linha.nome().replace(' ', '_'), a.saber, a.indice, a.linha.noite(), c == null ? 0L : c.getSemente(),
 						c == null ? 0L : Assinaturas.de(c.genoma()), c == null ? "-" : c.jeito().name(), c == null ? 0.0 : c.genoma().escala(),
 						c == null ? 0.0 : c.genoma().velocidade(), a.distNascer, a.desfecho, segundos(a.morreu, a.nasceu), segundos(a.contato, a.nasceu),
 						a.distMin == Double.MAX_VALUE ? "" : String.format(Locale.ROOT, "%.1f", a.distMin), a.feita ? a.golpesNoFim : d == null ? 0 : d.golpes,
 						a.feita ? a.danoNoFim : d == null ? 0F : d.danoTotal, a.feita ? a.curadoNoFim : d == null ? 0F : d.curado, a.atordoamentos, a.fogos,
 						a.espadadas, segundos(a.brecha, a.nasceu),
-						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\'')));
+						j.getFoodData().getFoodLevel(), plano == null ? "" : plano.replace('"', '\''),
+						a.feita ? a.sustosNoFim : d == null ? 0 : d.sustos));
 				String k = a.linha.nome();
 				int[] conta = this.contas.computeIfAbsent(k, x -> new int[3]);
 				conta[a.desfecho.ordinal()]++;

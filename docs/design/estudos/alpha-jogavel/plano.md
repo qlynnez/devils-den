@@ -233,7 +233,7 @@ ou o 1 e o 2) e o resto na Alpha 1.2.
 | "aparece apenas à noite" (`:34`) | o diretor decide pelo relógio (`dayTime % 24000`), por faixa, nunca pelo `isNight()`: a trovoada é "noite" o dia todo no jogo (`Level.java:582-587`) | V0, V5 |
 | "A gente desabilita o recurso do jogador dormir, até porque, mesmo que existam camas dentro do jogo, eu quero que ele não seja capaz de dormir" (`:34-36`) | nenhuma cama deixa dormir; as camas da decoração marcam onde o jogador renasce (a do jogo não se fabrica sem lã; Q22) | V0, L1 |
 | "uma frequência não tão rara, mas não tão comum. A gente sabe medir isso" (`:36-37`) | um orçamento por noite (os sinais, os vultos, as caçadas), a escalada entre as noites, calibrado pelas noites medidas, pelo jogador sintético e pela noite do dono | V5 |
-| "o jogador, ele tem que ter medo da noite" (`:39`) | a noite como jogo: o aviso antes do golpe, a percepção (o escuro esconde, a luz entrega), o abrigo que custa, a 1ª noite que mostra, a contagem na tela; nenhum susto de tela | V4, V5, V6, S2, G1 |
+| "o jogador, ele tem que ter medo da noite" (`:39`) | a noite como jogo: o aviso antes do golpe, a percepção (o escuro esconde, a luz entrega), o abrigo que custa, a 1ª noite que mostra, a contagem na tela; nenhum susto de tela (⚑ trocado pelo susto que mata no escuro, o pedido de 22/11/2026: a J3) | V4, V5, V6, S2, G1 |
 | "não pode ser facilmente eliminada. Não tem um jeito definitivo de matá-la. Tudo o que você pode fazer é só deixá-la meio atordoada ali por algum tempo, mas depois, logo em seguida, ela volta a te perseguir" (`:39-41`) | a vida nunca zera (o piso no `setHealth`); o atordoado em degraus; ela volta a mesma na mesma noite, MUDADA (a marca do atordoamento); a caçada não acaba por si: só pelo atordoamento, pelo amanhecer ou quando ela pega o jogador (Q11) | V0, V4, V5 |
 | "A fraqueza dela vai ser o fogo, calor e a luz do sol, tanto que é por isso que essas criaturas não aparecem durante o dia" (`:41-42`) | o fogo e o calor atordoam no contato e afastam enquanto queimam; o sol a enterra e a tira do mundo; a luz (a lore) afasta no facho e impede o nascer, sem zona eterna (Q12) | V4, V5 |
 | "nunca se sinta no mesmo lugar duas vezes [...] para os inimigos, isso também se aplique" (`:44-47`) | o genoma por criatura, os temperamentos, a memória por jogador | V2, V5 |
@@ -1291,7 +1291,10 @@ criaturas, 2º o loot, 3º o som, 4º os gráficos.
 
 ### 5.4 Os padrões que seguem sem pergunta (o senhor só fala se quiser mudar)
 
-- Nenhum susto de tela: o susto vem do mundo (era Q21). A mão de 7 dedos do trailer: depois (era Q23).
+- ~~Nenhum susto de tela: o susto vem do mundo (era Q21).~~ ⚑ Trocado em 22/11/2026 pelo pedido do dono, o susto que mata no escuro
+  (`docs/design/04-ajustes-da-alpha.md`, a frente J3 de 26/11/2026): era padrão do agente, não regra do dono. No escuro, sem luz nenhuma,
+  a criatura que caça chega perto e dá o susto, no mundo (sem imagem 2D), e ele morre; desde a 1ª noite (o doc 21, a seção 9). A mão de 7
+  dedos do trailer: depois (era Q23).
 - Quantas ao mesmo tempo: 1 caçando; +1 espreitando da 5ª noite; 2 da 8ª; +1 por 2 jogadores juntos, até 3 (era Q16).
 - No Pacífico nada nasce; trocar para o Pacífico no meio da caçada a faz se enterrar, e a noite não conta (era Q18).
 - A noite seguinte a uma morte vem um nível abaixo (era Q20).

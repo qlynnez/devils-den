@@ -132,6 +132,8 @@ public final class Caca {
 	private long recuoAte = -1;
 	private long recuoLivreEm = -1;
 	private boolean emBote;
+	/** (a J3) No passo do susto da {@link MetaDoSusto} (ela de pé no rosto dele): daqui só o fogo nela salva (o {@code pedirAtordoado}). */
+	private boolean noSusto;
 	private long ultimoAviso = -1;
 	private long ultimoBote = -1;
 	// a imunidade e o dano recente
@@ -488,6 +490,15 @@ public final class Caca {
 	/** No bote (o {@code canDisableShield}: o golpe do bote desarma o escudo). */
 	public boolean emBote() {
 		return this.emBote;
+	}
+
+	/** (a J3) No passo do susto (a {@link MetaDoSusto} escreve): só o fogo a atordoa ({@code CriaturaDoVirus.pedirAtordoado}). */
+	public boolean noSusto() {
+		return this.noSusto;
+	}
+
+	void setNoSusto(boolean noSusto) {
+		this.noSusto = noSusto;
 	}
 
 	public void setEmBote(boolean emBote) {

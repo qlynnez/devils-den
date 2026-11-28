@@ -21,5 +21,7 @@ public class DevilsDenCriaturasClient implements ClientModInitializer {
 		EntityRendererRegistry.register(CriaturaDoVirus.TIPO, DesenhistaDaCriatura::new);
 		// as luzes que apagam (a J4, 26/11/2026): a camada recortada dos blocos novos
 		CamadaDasLuzes.registrar();
+		// a J3 (26/11/2026): a cena do susto que mata no escuro, só na tela da vítima (o pacote devilsden_criaturas:susto)
+		SustoNaTela.iniciar();
 	}
 }

@@ -19,7 +19,11 @@
 		]
 	},
 	"mixins": [
-		"devilsden_criaturas.mixins.json"
+		"devilsden_criaturas.mixins.json",
+		{
+			"config": "devilsden_criaturas.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",

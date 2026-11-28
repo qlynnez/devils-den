@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -105,6 +106,27 @@ public final class Percepcao {
 	/** Tem luz na mão que conta (≥ {@link #LUZ_NA_MAO_MIN})? */
 	public static boolean temLuzNaMao(LivingEntity jogador) {
 		return luzNaMao(jogador) >= LUZ_NA_MAO_MIN;
+	}
+
+	/**
+	 * O ESCURO DO SUSTO (a J3, 26/11/2026; o pedido do dono de 22/11/2026: "no escuro ou andando durante a noite sem iluminação nenhuma"; a D1
+	 * (a) do escopo): a luz de BLOCO nos olhos até {@link #ESCURO_ATE} (3) e nada que acende nas duas mãos (a regra do facho, a emissão ≥
+	 * {@link #LUZ_NA_MAO_MIN}: a tocha 14, a lanterna 15, a tocha das almas 10; a tocha de redstone, 7, não conta). O céu da noite e a lua não
+	 * contam: a céu aberto à meia-noite, sem tocha, é o escuro (a luz do céu menos o escurecer dá 4, a penumbra da VISÃO dela, mas a de bloco
+	 * é 0). A tocha posta a até 10 blocos protege (a luz 14 cai 1 por bloco: a 10, 4); a que a J4 apaga tem luz 0. Conta pura.
+	 */
+	public static boolean semLuz(int luzDeBlocoNosOlhos, int luzNaMao) {
+		return luzDeBlocoNosOlhos <= ESCURO_ATE && luzNaMao < LUZ_NA_MAO_MIN;
+	}
+
+	/** A luz de BLOCO nos olhos do jogador (só a das fontes: a tocha, a fogueira, o fogo, a lava; o céu não entra). */
+	public static int luzDeBlocoNosOlhos(Entity jogador) {
+		return jogador.level().getBrightness(LightLayer.BLOCK, BlockPos.containing(jogador.getEyePosition()));
+	}
+
+	/** O jogador está sem iluminação nenhuma agora (o {@link #semLuz(int, int)} com a luz dele)? */
+	public static boolean semLuz(LivingEntity jogador) {
+		return semLuz(luzDeBlocoNosOlhos(jogador), luzNaMao(jogador));
 	}
 
 	/** O jogador é alvo: vivo, nem espectador nem criativo. */

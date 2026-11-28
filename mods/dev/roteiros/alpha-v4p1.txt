@@ -5,6 +5,7 @@
 # A captura em vídeo (a perseguição, a tocha, o fogo) espera o "gravar" da E1 no main.
 distancia 8
 mundo teste_alpha_v4p1 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando weather clear

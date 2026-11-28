@@ -5,6 +5,7 @@
 # falham pelo motivo certo) e no de depois (os três passam). Um mundo novo, o diretor desligado (só as criaturas dos testes).
 distancia 8
 mundo teste_alpha_aa_v6d 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando gamerule criaturasDaNoite false
