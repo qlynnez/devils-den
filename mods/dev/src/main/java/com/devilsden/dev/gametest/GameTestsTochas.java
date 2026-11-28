@@ -43,6 +43,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -651,9 +652,28 @@ public class GameTestsTochas implements FabricGameTest {
 				pronto[0] = level.getGameTime();
 				return;
 			}
-			// a luz das tochas se espalha nos tiques seguintes
+			// a luz das tochas se espalha nos tiques seguintes: o +2 pede a luz de bloco nos pés > 0, e o motor de luz pode estar atrasado (no
+			// cliente, o fill da laje enche a fila dele); espera a luz do lado de cada tocha, até 30 s
 			if (level.getGameTime() - pronto[0] < 10) {
 				return;
+			}
+			if (feitas[0] == 0 && feitas[1] == 0 && level.getGameTime() - pronto[0] < 600) {
+				for (BlockPos t : tochas) {
+					if (level.getBrightness(LightLayer.BLOCK, t.east(2)) <= 0) {
+						return;
+					}
+				}
+			}
+			if (feitas[0] == 0 && feitas[1] == 0) {
+				int acesas = 0;
+				int postas = 0;
+				for (BlockPos t : tochas) {
+					acesas += level.getBrightness(LightLayer.BLOCK, t.east(2)) > 0 ? 1 : 0;
+					postas += level.getBlockState(t).is(Blocks.TORCH) ? 1 : 0;
+				}
+				GameTestsV4Abrigo.medida(String.format(Locale.ROOT, "a medida do fogo: %d de %d tochas no lugar, %d com a luz espalhada, %d tiques depois "
+						+ "de postas; o jogador em (%.1f, %.1f, %.1f)", postas, tochas.size(), acesas, level.getGameTime() - pronto[0], j[0].getX(), j[0].getY(),
+						j[0].getZ()));
 			}
 			for (int n = 0; n < 4; n++) {
 				int tipo = feitas[0] < encenacoes ? 0 : feitas[1] < revelacoes ? 1 : -1;
