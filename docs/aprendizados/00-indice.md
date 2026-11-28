@@ -28,7 +28,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[comando-do-roteiro-so-envia]] | no roteiro, "comando" só envia; depois de comando demorado, "sincronizar" antes da foto | ÚTIL | build |
 | [[foto-de-mudanca-so-em-mundo-novo]] | a foto que prova uma mudança na geração só vale num mundo NOVO: o save reaberto guarda os chunks do código antigo | FORTE | build |
 | [[a-janela-do-teste-recebe-o-teclado]] | a janela do teste pode roubar o foco do dono; o executor ignora teclado e mouse, e o log diz onde cada foto saiu | ÚTIL | build |
-| [[o-build-inteiro-divide-a-pasta-e-o-executor]] | parar o bash da vaga não para o gradle (o daemon segue na mesma pasta e quebra o build seguinte): pare os java da pasta e a vaga; e o mundo num campo estático de teste vive até o fim da suíte do módulo: solte-o no @AfterAll | ÚTIL | build |
+| [[o-build-inteiro-divide-a-pasta-e-o-executor]] | parar o bash da vaga não para o gradle (o daemon segue na mesma pasta e quebra o build seguinte): pare os java da pasta e a vaga; o daemon morto no meio deixa a trava do Loom "disowned" (apague a trava e o `loom-cache`); e o mundo num campo estático de teste vive até o fim da suíte do módulo: solte-o no @AfterAll | ÚTIL | build |
 | [[a-ficha-identica-derruba-o-medidor]] | dois veículos com a ficha idêntica (a cor e os acessórios; a pose não entra) numa caminhada de 10 km derrubam o medidor da variedade: tom da cor em todo veículo novo e o lado no sorteio do que nasce em par | ÚTIL | build |
 | [[a-variante-que-procura-o-lugar-muda-a-chance]] | a variante que procura o lugar com a própria pose muda a chance (a mais estreita cabe mais): o lugar se acha com a forma mais larga e a variante entra depois | FORTE | jogo |
 | [[semente-no-terreno-vem-de-um-ruido]] | função de densidade não recebe a semente: um ruído próprio vira o "sal", e terreno e features chegam ao mesmo ruído | FORTE | jogo |
@@ -134,7 +134,7 @@ render e a pós).
 | "a foto saiu antes de a câmera chegar" / "a foto saiu igual à anterior" | [[comando-do-roteiro-so-envia]] |
 | "a foto não mostra o conserto" / "o mundo foi regenerado?" | [[foto-de-mudanca-so-em-mundo-novo]] |
 | "a foto saiu em outro lugar" / "o jogador andou sozinho" / "posso usar o computador durante o teste?" | [[a-janela-do-teste-recebe-o-teclado]] |
-| "matei o build e o seguinte deu NoClassDefFoundError" / "o build caiu sem memória nas últimas classes" / "como paro um build da vaga?" | [[o-build-inteiro-divide-a-pasta-e-o-executor]] |
+| "matei o build e o seguinte deu NoClassDefFoundError" / "o build caiu sem memória nas últimas classes" / "como paro um build da vaga?" / "Failed to remap 55 mods" / "Failed to setup mappings" | [[o-build-inteiro-divide-a-pasta-e-o-executor]] |
 | "o medidor da variedade falhou e não diz qual carro" / "o VariedadeTest caiu depois do veículo novo" / "o mesmo sorteio nos dois lados" | [[a-ficha-identica-derruba-o-medidor]] |
 | "a variante saiu muito mais do que o sorteio" / "a variante nunca aparece" / "a chance medida não bate com a ficha" | [[a-variante-que-procura-o-lugar-muda-a-chance]] |
 | "sortear onde fica cada vulcão (cidade, cratera)" / "o terreno e a feature precisam concordar no lugar" | [[semente-no-terreno-vem-de-um-ruido]] |
