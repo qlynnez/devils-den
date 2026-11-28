@@ -1302,7 +1302,8 @@ integrador adotou do escopo (26/11/2026), PROPOSTA até o dono mudar; o que a li
 - **A arrancada** (o loot com a condição `devilsden_criaturas:luz_inteira`, a `LuzInteira`): a tocha acesa (ou baixa) arrancada vira um
   graveto; nos primeiros 3 s depois de posta, volta inteira (o clique errado), e sem relógio também. A queimada dá um graveto; a lanterna
   apagada, as 8 pepitas de ferro e um graveto (com a picareta, como a do jogo); a lanterna acesa arrancada depois dos 3 s, o mesmo; a
-  abóbora acesa, a entalhada e um graveto. O loot roda antes do `PlayerBlockBreakEvents.AFTER`, que tira o relógio.
+  abóbora acesa, a entalhada e um graveto. O relógio da luz que saiu sai no próximo pulso (o tique cai no lugar sem a luz), não no
+  `PlayerBlockBreakEvents.AFTER`: o da Fabric dispara no `Block.destroy`, antes do loot, e a condição ficaria sem o relógio.
 - **O pilar que afunda** leva o relógio (a 4.5): o `RoerOAbrigo.porDeVolta` (a luz presa que desce) e a coluna (a abóbora acesa posta nela)
   chamam o `LuzesQueApagam.mover`, e o pulso se agenda no lugar novo. A queimada e a lanterna apagada não são luz: presas no topo da
   coluna, caem com ele (o graveto).

@@ -63,7 +63,7 @@ public final class MetasDoAbrigo {
 	 */
 	public static void iniciar() {
 		MarcaDoPosto.iniciar();
-		// as luzes que apagam (a J4, 26/11/2026): os blocos novos, a condição do loot, o anexo do relógio e o tirar ao quebrar
+		// as luzes que apagam (a J4, 26/11/2026): os blocos novos, a condição do loot e o anexo do relógio
 		LuzesQueApagam.iniciar();
 		if (EstadoDoAbrigo.TIPO == null || Fogueiras.Etiquetas.LENHA == null || LuzesQueApagam.TIPO == null) {
 			throw new IllegalStateException("o abrigo não carregou");

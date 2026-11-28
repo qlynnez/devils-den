@@ -10,7 +10,6 @@ import com.devilsden.criaturas.blocos.BlocosDasLuzes;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -51,7 +50,10 @@ import net.minecraft.world.phys.Vec3;
  * <li><b>o apagar</b> (a D3): a tocha vira a TOCHA QUEIMADA (no chão ou na parede, com a face), a lanterna vira a LANTERNA APAGADA, a
  * abóbora volta a ser a abóbora entalhada; o chiado da fogueira, a fumaça e o aviso {@code TOCHA_APAGOU};</li>
  * <li><b>a arrancada</b> (a D4): a acesa arrancada não volta inteira (a tabela de loot com a {@link LuzInteira}): só nos primeiros
- * {@link #PERDAO} tiques depois de posta (o clique errado) e na luz sem relógio;</li>
+ * {@link #PERDAO} tiques depois de posta (o clique errado) e na luz sem relógio. O relógio da luz que saiu (o jogador a quebrou, a água,
+ * o pistão, o apoio que caiu) sai no PRÓXIMO PULSO, quando o tique agendado cai no lugar sem a luz: o {@code PlayerBlockBreakEvents.AFTER}
+ * da Fabric dispara no {@code Block.destroy}, ANTES do loot (o {@code playerDestroy}), e tirar ali apagava o relógio que a condição lê (o
+ * GameTest do graveto pegou, 27/11/2026);</li>
  * <li><b>o pilar que afunda</b> leva o relógio junto ({@link #mover}, no {@code RoerOAbrigo}).</li>
  * </ul>
  * Ela nunca apaga nada (a Q12): quem apaga é o tempo e a chuva. Os números são PROPOSTA (o padrão do integrador, 26/11/2026).
@@ -103,7 +105,7 @@ public final class LuzesQueApagam {
 	private LuzesQueApagam() {
 	}
 
-	/** Os blocos novos, a condição do loot e o apagar ao quebrar. Chamado pelo {@code MetasDoAbrigo.iniciar()} (o onInitialize). */
+	/** Os blocos novos e a condição do loot. Chamado pelo {@code MetasDoAbrigo.iniciar()} (o onInitialize). */
 	public static void iniciar() {
 		if (iniciada) {
 			return;
@@ -111,7 +113,6 @@ public final class LuzesQueApagam {
 		iniciada = true;
 		BlocosDasLuzes.registrar();
 		Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, LuzInteira.ID, LuzInteira.TIPO);
-		PlayerBlockBreakEvents.AFTER.register((level, jogador, pos, estado, be) -> tirar(level, pos));
 	}
 
 	/** O tipo da luz que queima, ou null (as outras luzes e todo o resto: a tocha de redstone, a vela, a fogueira, que já tem lenha). */
@@ -205,7 +206,7 @@ public final class LuzesQueApagam {
 		return true;
 	}
 
-	/** Tira o relógio da posição (o jogador quebrou; a luz saiu). */
+	/** Tira o relógio da posição (a luz apagou; a luz saiu, no pulso que cai no lugar sem ela). */
 	public static void tirar(Level level, BlockPos pos) {
 		LevelChunk chunk = MarcaDoPosto.chunk(level, pos);
 		RelogiosDoChunk m = chunk == null ? null : chunk.getAttached(TIPO);

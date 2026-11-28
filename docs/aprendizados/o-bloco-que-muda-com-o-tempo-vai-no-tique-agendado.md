@@ -18,8 +18,9 @@ responde: "vamos fazer X apagar (queimar, apodrecer, enferrujar) com o tempo" ·
 - O tique guarda a posição que recebe: nunca passe a `MutableBlockPos` do `betweenClosed` (use o `immutable()`).
 - Quem MOVE o bloco (o pilar que afunda, o comando) move o dado e agenda o tique no lugar novo; o tique velho cai no ar e se ignora.
 - O "pega e põe" recomeça qualquer relógio: o que o jogador pega de volta se decide na **tabela de loot** do bloco, com uma condição
-  própria que lê o dado (o loot roda antes do `PlayerBlockBreakEvents.AFTER`, que o apaga); assim vale também para a água, o pistão e o
-  apoio que cai.
+  própria que lê o dado; assim vale também para a água, o pistão e o apoio que cai.
+- **O dado não sai no `PlayerBlockBreakEvents.AFTER`**: o da Fabric dispara no `Block.destroy`, ANTES do loot (o `playerDestroy`), e
+  apagaria o que a condição lê. O dado da luz que saiu sai no próximo tique agendado, que cai no lugar sem ela.
 
 ## O que foi medido
 - **A J4 dos ajustes da Alpha (26/11/2026, as tochas que apagam):** o `LuzesQueApagam` com o `RelogioDaLuzMixin` e o anexo
@@ -27,4 +28,7 @@ responde: "vamos fazer X apagar (queimar, apodrecer, enferrujar) com o tempo" ·
   provas: o `LuzesQueApagamTest` (o anexo que grava com o chunk e volta igual) e os GameTests da `GameTestsTochas` (a posta pelo item
   apaga no tempo, a do `setBlock` não ganha relógio, o pilar leva o relógio e o pulso no lugar novo, a arrancada dá graveto e nos 3 s volta
   inteira) ([[../arquitetura/21-as-criaturas]], 4.15; a `lista-j4.md`).
+- **27/11/2026, o AFTER antes do loot:** a 1ª versão tirava o relógio no `PlayerBlockBreakEvents.AFTER`, e o GameTest do graveto, no
+  cliente, falhou: "a acesa arrancada depois dos 3 s: 1 tocha(s), 0 graveto(s)". O código da Fabric API
+  (`ServerPlayerInteractionManagerMixin.java:116-118`, pelo `lab/fonte_mc.py`) dispara o AFTER no `onBroken`, antes do drop.
 - A escolha contra o laço do servidor está na `lista-j4.md` (a seção "A escolha do tique").

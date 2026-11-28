@@ -241,10 +241,15 @@ public class GameTestsTochas implements FabricGameTest {
 					+ itens(level, velha, Items.TORCH) + " tocha(s), " + itens(level, velha, Items.STICK) + " graveto(s)");
 			a.assertTrue(itens(level, queimada, Items.STICK) == 1, "a queimada não deu o graveto: " + itens(level, queimada, Items.STICK));
 			a.assertTrue(itens(level, doSetBlock, Items.TORCH) == 1, "a tocha sem relógio não voltou inteira: " + itens(level, doSetBlock, Items.TORCH));
-			a.assertTrue(LuzesQueApagam.relogio(level, velha) == null, "o relógio ficou depois de arrancada");
 			for (BlockPos q : List.of(velha, queimada, doSetBlock, nova)) {
 				limparItens(level, q);
 			}
+		});
+		// o relógio da arrancada sai no pulso seguinte (o tique dos 120 cai no lugar sem a luz), não ao quebrar: o AFTER da Fabric dispara
+		// antes do loot
+		a.runAfterDelay(130, () -> {
+			a.assertTrue(LuzesQueApagam.relogio(level, velha) == null, "o relógio ficou depois do pulso no lugar sem a luz");
+			a.assertTrue(LuzesQueApagam.relogio(level, nova) == null, "o relógio da arrancada nos 3 s ficou");
 			GameTestsV0.remover(a, p);
 			a.succeed();
 		});

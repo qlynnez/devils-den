@@ -24,7 +24,8 @@ import net.minecraft.world.phys.Vec3;
  * o graveto (e o resto: as pepitas da lanterna, a abóbora entalhada) sem ela. Sem isso, o "pega e põe" recomeça o relógio, e a luz nunca
  * acaba (na sessão do dono, 19 postas e 15 pegas de volta).
  * <p>
- * O loot roda depois de o bloco sair e antes do {@code PlayerBlockBreakEvents.AFTER}, que tira o relógio: a condição ainda o lê.
+ * O loot roda depois de o bloco sair e DEPOIS do {@code PlayerBlockBreakEvents.AFTER} da Fabric (que dispara no {@code Block.destroy},
+ * antes do {@code playerDestroy}): por isso nada tira o relógio ao quebrar; ele sai no próximo pulso, e a condição ainda o lê.
  */
 public final class LuzInteira implements LootItemCondition {
 	public static final ResourceLocation ID = DevilsDenCriaturas.id("luz_inteira");
