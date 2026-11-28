@@ -113,9 +113,9 @@ class SustoTest {
 				sustos.add(x.susto());
 				// a inclinação pelo lado: de baixo, para baixo; do alto, para cima; e a câmera acaba no rosto dela
 				switch (x.lado()) {
-					case DE_BAIXO -> assertTrue(x.inclinacao() >= 35.0F && x.inclinacao() <= 55.0F, "de baixo " + x.inclinacao());
-					case DO_ALTO -> assertTrue(x.inclinacao() <= -20.0F && x.inclinacao() >= -35.0F, "do alto " + x.inclinacao());
-					default -> assertTrue(Math.abs(x.inclinacao()) <= 6.0F, x.lado() + " " + x.inclinacao());
+					case DE_BAIXO -> assertTrue(x.inclinacao() >= 10.0F && x.inclinacao() <= 20.0F, "de baixo " + x.inclinacao());
+					case DO_ALTO -> assertTrue(x.inclinacao() <= -10.0F && x.inclinacao() >= -20.0F, "do alto " + x.inclinacao());
+					default -> assertTrue(Math.abs(x.inclinacao()) <= 4.0F, x.lado() + " " + x.inclinacao());
 				}
 				assertEquals(x.lado() == Lado.DE_BAIXO ? x.susto() / 2 : 0, x.dePeDesde());
 				// o lado no mundo: a FRENTE com ela atrás dele vira as COSTAS; o resto da cena não muda

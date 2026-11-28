@@ -81,14 +81,15 @@ public record CenaDoSusto(long semente, Lado lado, int aviso, int susto, int pux
 
 	/**
 	 * A inclinação a mais da câmera no começo do puxão, em graus (+ é para baixo, como o {@code xRot} do jogo), pelo lado do mundo: DE BAIXO,
-	 * de 35 a 55 para baixo; DO ALTO, de 20 a 35 para cima; nos outros, de −6 a 6. Ela cai a zero no puxão: a câmera acaba no rosto dela.
+	 * de 10 a 20 para baixo; DO ALTO, de 10 a 20 para cima; nos outros, de −4 a 4. Ela cai a zero na 1ª metade do susto: a câmera acaba no
+	 * rosto dela (a mira já desce à cabeça de quem rasteja; a rodada de 27/11/2026: com 35 a 55, DE BAIXO passava da vertical).
 	 */
 	public float inclinacao() {
 		float f = this.fracaoDaInclinacao;
 		return switch (this.lado) {
-			case DE_BAIXO -> 35.0F + 20.0F * f;
-			case DO_ALTO -> -(20.0F + 15.0F * f);
-			default -> -6.0F + 12.0F * f;
+			case DE_BAIXO -> 10.0F + 10.0F * f;
+			case DO_ALTO -> -(10.0F + 10.0F * f);
+			default -> -4.0F + 8.0F * f;
 		};
 	}
 

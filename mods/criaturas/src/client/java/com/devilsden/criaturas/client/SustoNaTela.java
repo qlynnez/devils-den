@@ -59,6 +59,8 @@ public final class SustoNaTela {
 	static final int DESFAZ_NA_MORTE = 20;
 	/** As faixas da vinheta (do mais escuro, na borda, ao mais claro, por dentro). */
 	static final int FAIXAS = 12;
+	/** A altura da cabeça dela, em frações da caixa de quem rasteja (a mira da câmera). PROPOSTA. */
+	static final double ALTURA_DO_ROSTO = 0.7;
 
 	/** A cena de agora (null: nenhuma). */
 	@Nullable
@@ -275,9 +277,16 @@ public final class SustoNaTela {
 		if (!(e instanceof CriaturaDoVirus c)) {
 			return;
 		}
-		// o rosto dela: os olhos da caixa (de pé, a caixa de 2,2; rastejando, a baixa: DE BAIXO começa lá e sobe com ela)
+		// o rosto dela: a frente do corpo, na altura da cabeça de quem rasteja. A ação do 108 é o grito, sobre o rastejar, e ela dura mais que o
+		// susto: a caixa de pé (a marca DE_PE) fica acima do que se vê, e a câmera mirada nos olhos da caixa olhava por cima dela (a rodada
+		// j3-susto de 27/11/2026: nos quadros, a câmera passava por cima da cabeça e mostrava a parede)
 		Vec3 olho = p.getEyePosition(parcial);
-		Vec3 rosto = c.getEyePosition(parcial);
+		Vec3 pes = c.getPosition(parcial);
+		double hx = olho.x - pes.x;
+		double hz = olho.z - pes.z;
+		double hd = Math.sqrt(hx * hx + hz * hz);
+		double frente = hd > 1.0E-4 ? c.genoma().largura() * 0.5 / hd : 0.0;
+		Vec3 rosto = new Vec3(pes.x + hx * frente, pes.y + c.genoma().altura(false) * ALTURA_DO_ROSTO, pes.z + hz * frente);
 		double dx = rosto.x - olho.x;
 		double dy = rosto.y - olho.y;
 		double dz = rosto.z - olho.z;

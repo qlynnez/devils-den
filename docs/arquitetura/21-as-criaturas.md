@@ -2576,9 +2576,11 @@ O pacote `devilsden_criaturas:susto` vai SÓ à vítima (o molde do `Medo` do n�
 entidade), a semente da cena, o lado no mundo e os tiques. Os outros jogadores veem a criatura de pé no rosto dele e ouvem a voz dela (o
 evento 108). No cliente da vítima, a `SustoNaTela`:
 
-- **a câmera** é puxada para o rosto dela (os olhos da caixa) em 2 a 4 tiques (~0,15 s, a saída suave), pelo giro e pela inclinação do
-  jogador a cada quadro (o `WorldRenderEvents.START`: vale do quadro seguinte); DE BAIXO começa olhando para baixo, DO ALTO para cima, e as
-  duas acabam no rosto; a 1ª pessoa é forçada (e devolvida no fim); a tela aberta (o inventário, o chat) fecha; os passos param (a entrada
+- **a câmera** é puxada para o rosto dela em 2 a 4 tiques (~0,15 s, a saída suave), pelo giro e pela inclinação do jogador a cada quadro
+  (o `WorldRenderEvents.START`: vale do quadro seguinte). A mira é a CABEÇA QUE SE VÊ: a frente do corpo, a 0,7 da caixa de quem rasteja
+  (a ação do 108 é o grito, sobre o rastejar, e dura mais que o susto; a caixa de pé da marca `DE_PE` fica acima do que se vê: na 1ª rodada,
+  27/11/2026, a câmera mirada nos olhos da caixa passava por cima dela e mostrava a parede). DE BAIXO começa 10 a 20 graus mais para baixo,
+  DO ALTO 10 a 20 mais para cima, e as duas acabam no rosto; a 1ª pessoa é forçada (e devolvida no fim); a tela aberta (o inventário, o chat) fecha; os passos param (a entrada
   parada; a de antes volta no fim);
 - **só ela se acende** no desenho: a luz de bloco do desenho dela sobe a 11 (PROPOSTA) em 1 tique, ou em 8 com o "ocultar os clarões"
   (`hideLightningFlash`); nada se acende no mundo, e os outros a veem como sempre;
@@ -2635,7 +2637,13 @@ evento 108). No cliente da vítima, a `SustoNaTela`:
 
 ### 9.10 O que o medido mostrou
 
-(a preencher com a vaga leve, o trem e a rodada)
+| a prova | o medido |
+|---|---|
+| os testes sem o jogo (a vaga leve, 26/11/2026 20:41 a 20:44, o ramo `ajuste-j3`) | o `:criaturas:compileClientJava` e **54 de 54** nas 8 classes das peças mudadas: o `SustoTest` 4 (o escuro na grade de 0 a 15 da luz por 0 a 15 da mão; a permissão nos 5 papéis e nas 9 noites, com a trava do golpe do ensino; a cena; o silêncio), o `PercepcaoEEscutaTest` 6, o `SonsDaCriaturaTest` 6 (o catálogo e o `sounds.json`, os .ogg mono de 44,1 kHz com o crédito), o `RevisaoDosSonsTest` 5, o `AcoesDaCriaturaTest` 5 (o 108 tem ação), o `LinguasDasCriaturasTest` 1, o `MorteDoModoTest` 2 e o `MenteDaNoiteTest` 25 |
+| a cena em 10.000 sementes (o `SustoTest`) | na que não escala: a FRENTE 4.033, as COSTAS 3.224, DE BAIXO 2.743, DO ALTO 0; na que escala: 3.173, 2.787, 2.221 e 1.819; o aviso nos 9 valores de 12 a 20, o susto nos 7 de 8 a 14, as 4 variantes de cada som acima de 1/6 |
+| o dev (a vaga leve, 27/11/2026 23:06 a 23:09) | o `:dev:compileJava` com os `GameTestsSusto` e a chave da calibração; o `SaisTest` verde (os sais `0xA1FA_6201L` e `6202L` sem dono repetido) |
+| os GameTests (o trem) | a rodar no trem do integrador (os 14 lotes `j3_*`) |
+| a rodada no cliente (`j3-susto`) | a rodar |
 
 ### 9.11 O que ainda não está aqui
 
