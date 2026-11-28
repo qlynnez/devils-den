@@ -119,9 +119,12 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
   - os sítios de fora no mundo 11 (115 metrópoles; o sorteio é o mesmo, o lugar achado antes → no jogo): o aeroporto 24 → 24, a
     indústria 39 → 39, a base 17 → 20, o presídio 48 → 42, o aterro 40 → 32, a mina 38 → 37, a pista de terra 85 → 81, o pátio da
     ferrovia 29 → 29, as quedas do ermo (98 × 98 km) 53 → 53. O aterro e o presídio perdem lugar na franja (o risco 3 do escopo G2);
-  - o medidor (o `VariedadeTest`, a pequena, os mundos 11 e 22): no mapa do jogo, um duro fura, os bloqueios militares a até 512 na pior
-    caminhada (3, o limite 2; no mapa de antes, 2; a média por caminhada 0,55 contra 0,50). O build mede o mapa de antes até a decisão
-    do integrador ([[05-ferramentas-de-teste]]).
+  - o medidor (o `VariedadeTest`) mede o mapa do jogo. Na parada de 27/11/2026, 16 checagens da cheia furavam nele; a decisão do
+    integrador (28/11/2026): as 11 catracas por caminhada subiram ao medido, os bloqueios militares voltaram a 2 (a regra da J2 na
+    `BasesDoMundo`), a fachada igual não se repete à vista (o `FachadasDaJ2`) e o corrimão do hospital desceu a 55%. Na cheia final,
+    furam só a fachada (1: dois esqueletos de vilas a ~4,5 km) e os bloqueios com acampamento (0,778): vão ao integrador
+    ([[05-ferramentas-de-teste]]);
+  - a rodada no jogo (28/11/2026; o roteiro `ajuste-j2-povoados`, a semente do dono, mundo novo; ANTES o main `75f4226c`, DEPOIS o ramo): o `dd povoados` de 16 × 16 km em volta do spawn, antes → depois: 4 → 4 metrópoles, 39 → 39 vilas, 269 → 266 ruínas, 115,0 → 115,0 km de rodovia, o maior vazio 1421 → 1411 blocos; a 1ª visita à metrópole M1 (o `dd metropole ir rotatoria 0 cima 0 6`) parou o servidor 12,9 s antes e 11,9 s depois (a linha "Can't keep up"; o de 06/10/2026 era 5,4 s, e as rodadas da Alpha, 11 a 15 s); a prancha `docs/design/estudos/alpha-jogavel/ajustes-22-11/j2-povoados-antes-depois.jpg`.
 
 ### A regra da J2 da fachada (28/11/2026)
 Com os povoados 30% maiores na área, o medidor viu a mesma fachada em dois prédios do mesmo tipo fora da casa e do sobrado (o duro

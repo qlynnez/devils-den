@@ -126,3 +126,8 @@ O porquê (a conta, não a medida): a caminhada de 10 km passa mais tempo dentro
 POR CAMINHADA sobe (o caminhão, a bicicleta, o bota-fora, o posto) e o que se conta como REPETIÇÃO ÷ VISTA sobe com mais prédios vistos
 (as silhuetas, o gêmeo, as fachadas). Os bloqueios militares: no mundo 11, as bases que acham lugar sobem de 17 para 20 (o
 `SitiosNoMundoEscaladoTest`), e cada base tem o bloqueio do acesso; os da entrada andam para fora com a borda.
+
+## 7. A rodada no jogo
+
+- a rodada no jogo (28/11/2026; o roteiro `ajuste-j2-povoados`, a semente do dono, mundo novo; ANTES o main `75f4226c`, DEPOIS o ramo): o `dd povoados` de 16 × 16 km em volta do spawn, antes → depois: 4 → 4 metrópoles, 39 → 39 vilas, 269 → 266 ruínas, 115,0 → 115,0 km de rodovia, o maior vazio 1421 → 1411 blocos; a 1ª visita à metrópole M1 (o `dd metropole ir rotatoria 0 cima 0 6`) parou o servidor 12,9 s antes e 11,9 s depois (a linha "Can't keep up"; o de 06/10/2026 era 5,4 s, e as rodadas da Alpha, 11 a 15 s); a prancha `docs/design/estudos/alpha-jogavel/ajustes-22-11/j2-povoados-antes-depois.jpg`.
+- A prancha mostra o anel novo na borda de antes: na metrópole M1 (a franja a 450 e a avenida no raio 425), o chão vazio de antes vira quarteirão com prédio; na vila A, a rua no raio 140 ganha as casas dos dois lados. A vista de cima da vila (a 120 do chão) saiu lavada pela névoa nas duas rodadas (a mesma falha da B2 a 230); a 1ª visita caiu de 12,9 para 11,9 s, uma medida de cada lado com a máquina dividida com as outras frentes: o ganho de +35% da planta da metrópole no teste (218 → 295 ms) não aparece na parada.
