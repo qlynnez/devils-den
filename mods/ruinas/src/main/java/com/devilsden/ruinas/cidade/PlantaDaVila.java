@@ -235,6 +235,11 @@ public final class PlantaDaVila implements Planta {
 		// prédios: os de antes ficam nos mesmos lugares); sem a 4R, o lote fica vazio
 		PostosDeSaude.naVila(vila, planta.predios, planta.lotesVazios());
 
+		// 4e. a regra da J2 da fachada (28/11/2026; FachadasDaJ2): no mapa do jogo, o prédio que repetiria a fachada de outro do mesmo tipo
+		// à vista (fora a casa e o sobrado) sorteia de novo a semente; no fim da lista (o comércio e o posto de saúde já entraram); no mapa
+		// de antes, nada
+		FachadasDaJ2.naoRepetir(planta.predios, vila);
+
 		// 5. as explosões (pela área: a J2)
 		int quantas = vila.pelaArea(2 + vila.raioSorteado() / 40, Povoados.Densidade.EXPLOSOES_DA_VILA);
 		for (int e = 0; e < quantas; e++) {

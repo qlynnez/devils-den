@@ -336,6 +336,12 @@ public final class PlantaDaMetropole implements Planta {
 		if (planta.queda() == null) {
 			planta.predios.addAll(PostosDeSaude.naMetropole(metro, planta.lotesVazios()));
 		}
+		// 9. a regra da J2 da fachada (28/11/2026; FachadasDaJ2): no mapa do jogo, o prédio que repetiria a fachada de outro do mesmo tipo
+		// à vista (fora a casa e o sobrado) sorteia de novo a semente; na metrópole com a queda de avião, nada (o plano dela lê as fichas, como
+		// o posto de saúde); no mapa de antes, nada
+		if (planta.queda() == null) {
+			FachadasDaJ2.naoRepetir(planta.predios, metro);
+		}
 		return planta;
 	}
 
