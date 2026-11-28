@@ -192,3 +192,13 @@ O integrador mandou mais uma rodada sobre o `da566740` (12 resolvidos, 7 parciai
     se a câmera não ficou onde foi posta. A grade 13 passou ao saco de arroz (a variante 1).
 12. **Os textos:** a linha 1 (o rasgo), as 3 e 4 (o pacote de arroz), a 8 e a 13 (a tabela das caixas e as digitais), o item 5 da revisão (o
     `.tsv`) e os dois comentários do `gera_decoracao.py`.
+
+**As provas e as fotos da 2ª revisão.** A conferência do motor passou nos seis geradores; na vaga leve (28/11/2026, 12:34), o
+`MisturaDoClienteTest` (11 provas: 192 pares de abrir, 40 de um lado só, 2.256 chaves com lista, 760 modelos dentro da caixa do de antes),
+o `BlocosDaDecoracaoTest`, o `GiroDosModelosTest`, o `NadaDentroDeNadaTest` e o `PenduradosPresosTest` verdes; o `:dev:compileJava`
+compila; o pytest do lab, 33 de 33; a tabela das caixas reais em dia (sem mudança desde a revisão). As fotos: o `rota-f3-e` (o mundo novo
+`teste_rn_f3e`, 12:35 a 12:40) e o `rota-f3-f` (`teste_rn_f3f`, 12:41 a 12:45: a caixa militar de novo, porque no `rota-f3-e` a posição
+caiu dentro de um morro e a foto saiu no escuro), nenhum "Failed to load model" nem "Invalid rotation". As pranchas: `f3-revisao2.jpg` e
+`f3-revisao2-umido.jpg` (a 1ª revisão contra a 2ª), nesta pasta. O que não deu: a prateleira de parede do mercado que o `perto` achou é a
+gasta, sem lista desde esta revisão (o filtro do `perto` usa a sequência da família, não o blockstate: ele não sabe que a chave ficou sem
+lista); a frente dela não tinha o caminho livre, e a câmera ficou a leste.

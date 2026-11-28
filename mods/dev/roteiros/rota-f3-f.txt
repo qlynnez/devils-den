@@ -1,0 +1,36 @@
+# A F3 DA ROTA NOVA, a 2ª revisão (28/11/2026): a caixa militar com a tampa no chão e o lascado de novo (no rota-f3-e, a posição caiu
+# dentro de um morro e a foto saiu no escuro), com a visão noturna e noutro lugar; e o baú de pé de cama tombado com o lascado1.
+limite 20
+distancia 12
+mundo teste_rn_f3f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd ir -1000 -4500 14 0 0
+sincronizar 2500
+esperar 60
+comando dd caixas desgaste ruinas.caixa_militar "forma=2" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3f_caixa_militar_tampa_no_chao_lascado1
+comando dd ir -1000 -4490 14 0 0
+sincronizar 2500
+esperar 60
+comando dd caixas desgaste ruinas.caixa_militar "forma=2" madeira lascado2
+sincronizar 1500
+esperar 80
+foto f3f_caixa_militar_tampa_no_chao_lascado2
+comando dd ir -1000 -4480 14 0 0
+sincronizar 2500
+esperar 60
+comando dd caixas desgaste bau_de_pe_de_cama "estado=tombado,variante=0" madeira lascado1
+sincronizar 1500
+esperar 80
+foto f3f_bau_de_pe_de_cama_tombado_lascado1
+comando effect clear @s minecraft:night_vision
