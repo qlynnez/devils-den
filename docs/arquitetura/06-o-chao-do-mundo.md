@@ -324,7 +324,7 @@ que faltava era o tamanho das manchas (a tabela de cima só tem a travessia medi
 - **A média cabe em ~12 manchas por 100 km²,** com ~39 a 47% da área da Floresta.
 - **A grande é o limite do que a Floresta oferece.** São 3 manchas em 2.147 km² (2 inteiras e 1 na borda), todas na semente das rodadas,
   e nenhuma na do dono, cujo maior raio é 243. Juntas, as 2 sementes dão ~0,11 por 100 km²: **~10 grandes por mundo de 98 × 98 km** (de
-  ~1 a ~32, pela contagem pequena). Os pontos dela na semente das rodadas, para as fotos de depois: (−400, −11.160), com o raio 275;
+  ~1 a ~32, pela contagem pequena). Os pontos das grandes na semente das rodadas, para as fotos de depois: (−400, −11.160), com o raio 275;
   (−13.688, −2.936), com 369; e (15.672, 14.960), na borda, com 268 (o mínimo). Cada mancha delas tem de 0,7 a 2,4 km².
 - **Com os padrões das perguntas** (a conta do agente, PROPOSTA): a P39 dá ~29 fazendas por mundo, e a P40 sorteia 10% delas grandes, ~2,9.
   A grande só cabe na mancha que tem o disco de 250, e essas guardam de 0 a 3% da área da Floresta. Se o ponto da fazenda cai na Floresta
