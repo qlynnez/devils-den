@@ -1,0 +1,114 @@
+# A J3 da jogabilidade (26/11/2026): o SUSTO QUE MATA NO ESCURO na tela da vítima e no ouvido (o pedido da J3, a seção 5: a rodada no
+# cliente com as fotos e o WAV da E1, nos degraus Mínimo, Baixo e Ultra; o dono vê e ouve a cena antes do main). Um mundo novo, a semente
+# 20261003, à meia-noite, num cômodo fechado de pedra (a luz de bloco 0: o escuro do susto), o diretor desligado (só a criatura posta aqui).
+# O jogador em sobrevivência, de mãos vazias, olhando para +z; a criatura COM a IA (a semente 20261142, a da vitrine da V3, que ataca)
+# posta a 6 blocos, na caça: ela o acha no escuro, faz o aviso (a respiração no ouvido), o bote ao rosto e o susto.
+# Com o modo de medida IMORTAL (a morte virtual: ele fica no lugar, a cena se desfaz pelo FIM, ela recobra e o susto volta), em cada cena:
+# os quadros a cada tique COM a interface (a vinheta e o clarão são do HUD) e o WAV. A cena de frente nos 3 degraus; a de costas (o giro
+# da câmera) e as duas gigantes (a guarda da mira, a revisão de 28/11/2026) no Mínimo. Por fim, no Mínimo, a morte de verdade: a tela de
+# morte e a mensagem "morreu de medo no escuro".
+# ⚑ SÓ COM A MÁQUINA SOZINHA E O ESCRITOR DO WAV, com o Iris (o Ultra com o shader):
+#   bash maquina_sozinha.sh J3 bash som_wav.sh <BD> bash rodada_em.sh <worktree> <BD> -Pdevilsden.render=iris j3-susto
+limite 30
+mundo teste_j3_susto 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando gamerule sustoNoEscuro true
+comando difficulty normal
+comando weather clear
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 8
+brilho 0.5
+volume music 0
+volume record 0
+volume weather 0
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+# o cômodo fechado de pedra (o vão de 11 × 17 × 5, o teto e o chão), o jogador no meio, a 7 blocos da parede de trás
+comando fill ~-6 ~-1 ~-8 ~6 ~5 ~10 minecraft:stone
+comando fill ~-5 ~ ~-7 ~5 ~4 ~9 minecraft:air
+comando kill @e[type=item,distance=..30]
+comando time set midnight
+sobrevivencia
+# as mãos vazias: o kit da 1ª noite (as 4 tochas) iria à mão, e a tocha na mão não é o escuro
+comando clear @s
+comando effect give @s minecraft:saturation 1000000 0 true
+comando dd criatura medida imortal
+comando tp @s ~ ~ ~ 0 0
+esperar 60
+# ===== o Mínimo, de frente: ela a 6 blocos na frente dele
+comando ddc graficos degrau minimo
+esperar 200
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_minimo_frente 20 interface fundo
+gravar_som 6 j3_minimo_frente fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261142L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== o Mínimo, de costas: ela a 6 blocos atrás dele (a câmera gira até ela)
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_minimo_costas 20 interface fundo
+gravar_som 6 j3_minimo_costas fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~-6 {semente:20261141L,fase:"CACA",Rotation:[0f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== o Mínimo, as gigantes (a guarda da mira): a cabeça pendurada (20261284, a escala 1,344) e o tronco quebrado para a frente na
+# cintura (20262419, a escala 1,368, 101 graus); a linha [susto] a mira do log mede a cabeça à frente do olho (o SustoTest as confere)
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_gigante_pendurada 20 interface fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261284L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_gigante_quebrada 20 interface fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20262419L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== o Baixo, de frente
+comando ddc graficos degrau baixo
+esperar 200
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_baixo_frente 20 interface fundo
+gravar_som 6 j3_baixo_frente fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261140L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== o Ultra (com o Iris, o shader), de frente
+comando ddc graficos degrau ultra
+esperar 400
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_ultra_frente 20 interface fundo
+gravar_som 6 j3_ultra_frente fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261142L,fase:"CACA",Rotation:[180f,0f]}
+esperar 80
+comando kill @e[type=devilsden_criaturas:criatura]
+esperar 80
+# ===== a morte de verdade, no Mínimo: a tela de morte e a mensagem
+comando ddc graficos degrau minimo
+esperar 200
+comando dd criatura medida desligar
+comando tp @s ~ ~ ~ 0 0
+esperar 20
+gravar 6 j3_morte 20 interface fundo
+gravar_som 6 j3_morte fundo
+comando summon devilsden_criaturas:criatura ~ ~ ~6 {semente:20261142L,fase:"CACA",Rotation:[180f,0f]}
+esperar 140
+foto j3_tela_de_morte
+esperar 20
+sair

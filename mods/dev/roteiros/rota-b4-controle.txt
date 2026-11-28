@@ -1,0 +1,47 @@
+# A FRENTE B4 DA ROTA NOVA (28/11/2026): o CONTROLE do mundo igual. O DEPOIS (rota-b4.txt) saiu com as fontes de lava, o magma e as
+# alturas iguais às do ANTES (rota-b4-antes.txt) nas 3 áreas, e com a lava que ESCORRE (minecraft:flowing_lava) diferente, e junto dela
+# o fogo, o arbusto morto, o líquen e o tronco que ela queima ou cobre. A lava escorre com os ticks DEPOIS da geração, e o /dd mapa conta
+# num instante que muda de uma rodada para outra. O controle repete só as 3 áreas, com o MESMO código do DEPOIS (o ramo): se a lava que
+# escorre também muda entre o DEPOIS e o CONTROLE, a diferença é do tempo, e não da B4. Depois, o mapa das águas de novo (b4_aguas2),
+# com a chave das cores e a máscara dos rios calibrada (o CORTE 0,20; nenhuma das duas mexe na geração). A chamada:
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-b4-controle
+limite 80
+distancia 8
+mundo teste_rn_b4 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando gamemode spectator
+comando tp @s 0 200 0
+sincronizar 4000
+# ---------------------------------------------------------------- 1. as 3 áreas dos lagos (as mesmas do ANTES)
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 120 0 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_controle_ermo
+aguardar_arquivo saida/b4_controle_ermo/PRONTO 18000
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd ir_bioma devilsden_terra:floresta_morta 120 0 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_controle_floresta
+aguardar_arquivo saida/b4_controle_floresta/PRONTO 18000
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd ir_vulcao 0 120 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_controle_vulcao
+aguardar_arquivo saida/b4_controle_vulcao/PRONTO 18000
+# ---------------------------------------------------------------- o mapa das águas de novo
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas mapa 16384 32 b4_aguas2
+aguardar_arquivo saida/b4_aguas2/PRONTO 6000
+sair

@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 23/11/2026
+atualizado: 28/11/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), a frente 3R da decoração parte 3 (RegraDa3R, Obras3R, Borracharias, estrada/Rua3R, estrada/Defensas, BlocosDaRua3R, lab/gera_rua_3r.py), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 16/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 16/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev); a decoração parte 3 (a frente 1R, 18/10/2026): a rua da parte 3 (o hidrante e o orelhão na lista à parte da Sinalizacao, o hidrantesPerto, o BlocosDaRua e o bloco/PecaDaRua3, o lab/gera_rua.py, o HidrantesTest), a vocação da vila (PlantaDaVila, a RegraDaParte3 e o semParte3 do Rodovias, as provas no PlantaDaVilaTest) e o /dd cidade (IrNaCidade, o roteiro d3-cidade.txt); a frente 3D (05/11/2026): a varanda larga da casa (cidade/Varandas3D, o gancho no Arquiteto.projetar, o Varandas3DTest); a frente 4R (10/11/2026): cidade/RegraDa4R, cidade/Obras4R, cidade/PostosDeSaude, BlocosDa4R, estrada/Rua4R, estrada/Lixao4R, o enfeite da FichaDosFios, lab/gera_4r.py e os r4_*.py, o Frente4RTest e o /dd decoracao4r (IrNa4R, VitrineDa4R); desde 13/11/2026, o posto de saúde por dentro (o Saude4S da decoração, a frente 4S); desde 20/11/2026, os blocos que guardam (o pacote guardam: CandidatosDasRuinas e RuinasQueGuardam, a frente L3 da Alpha) e a CacheDeFormas do bloco (o cache das formas da PecaDaRua3, 21/11/2026)
 ---
 
@@ -63,6 +63,20 @@ amontoam, e nenhum pedaço do mapa fica longe demais de algo.
 - **O sal** é o mesmo número dos vulcões (SalDosVulcoes), misturado com um número nosso. Os
   povoados não seguem os vulcões ([[../aprendizados/semente-no-terreno-vem-de-um-ruido]]).
 - ⚑ **Os números são proposta do agente**, para o dono ajustar pelo mapa e pelas fotos.
+- **Onde o jogador nasce lê este mapa** (a J1 dos ajustes da Alpha, 26/11/2026; o pacote `nascer`): a metrópole e a vila mais perto da
+  origem pelas células em anéis, o ponto sorteado na calçada do miolo (a conta da `Estrada`: o `Leito`) e o meio do nada do Hardcore
+  (longe das cidades, das ruínas, das rodovias, dos trilhos e dos sítios). Ele só LÊ, pelo `Rodovias.de(level)`: nenhuma planta nem
+  digital muda. Como funciona: [[06-o-chao-do-mundo]], "Onde o jogador nasce".
+- **O mar, as lagoas e os rios secos (a B4 da rota nova, 28/11/2026): ninguém de hoje os lê.** As máscaras são contas puras da Terra
+  (`com.devilsden.terra.agua`: o `Mar`, as `Lagoas` e os `Rios`; [[06-o-chao-do-mundo]], "As águas secas"), uma por mundo pelo
+  `AguasDoMundo.de(level)` (o mesmo amostrador do clima que o `Rodovias.de` já tem). O `proibido` de hoje continua só o vulcão, e o mundo
+  de hoje fica igual. O que vem: a 8.1b põe o mar (`Mar.noMar`) e o miolo das lagoas (`Lagoas.noMiolo`) no `proibido` dos povoados do
+  mundo NOVO (a chave da rota nova). Pelo `proibido` de hoje, isso apaga o povoado com o CENTRO no mar (Povoados.java:160) e a rodovia
+  que cruza o mar num ponto qualquer (Povoados.java:310), e não confere o disco: com o padrão −0,19, no censo da semente 20261003, 9 das
+  12 metrópoles têm o disco encostando no mar e 179 das 220 rodovias o cruzam (o doc 06); os planejadores novos (a megalópole, os parques, a usina) leem as três desde o 1º dia; a megalópole
+  (8.4a) e os sítios (9.1) se inscrevem na `TerrenoReservado.RESERVAS_DA_ROTA_NOVA` (vazia hoje), onde os lagos de lava e de magma não
+  nascem. Quantos povoados de hoje cairiam no mar em cada limite da P21, e as origens dos roteiros: o `AguasNoMundoTest` (o mundo da
+  semente 20261003, com os ruídos do jogo refeitos pelo `AguasDoJogo`; os números no doc 06).
 
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
@@ -2468,7 +2482,21 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   das avenidas (os frades em 35% delas); listrado, cinza, torto, arrancado, caído, os frades de cone, de bola, de cilindro, rachado, rolado. A
   obra parada: 140 valas em 806 km de rua (1,74 por 10 km: na calçada 87, na pista 53; de fundo 1 104 e 2 36), o tapume em 35 dos 290 lotes
   vazios do meio da metrópole (12%). A pipa no alto de 90 dos 3.347 postes das ruas das vilas (2,7%: a pipa 44, a armação 18, o tênis 20, a
-  sacola 8). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
+  sacola 8). **Os presos do poste presos de verdade (a F1 da rota nova, 27/11/2026; o dono, 14/11/2026: o tênis "parece flutuar", "lembra um
+  balão", "o tamanho está grotesco"):** o apoio fino fica no MEIO do bloco vizinho, não na divisa: o braço deitado é a barra de y 22 a 26 e
+  z 6 a 10 no bloco do tênis e da sacola (de través dele), e o cano em pé, a de x 6 a 10 e z 22 a 26 no da pipa e da armação; a 4R supunha
+  o y 16 e o z 16, e as quatro formas ficavam a 6 px dele, no ar. O modelo (`lab/r4_obras.py`, a `pipa`) abraça o apoio: o TÊNIS é um par
+  de `calcado.tenis_pendurado` (cada pé com 4,5 × 2 × 2 px, de bico para baixo, a sola clara de 0,75 px do lado de fora, a biqueira, a
+  língua e a boca escura; torcido 22,5 graus no cadarço; o par com ~5 × 5 px, a boca a 4 px do braço, menor que a cúpula da luminária), e
+  os dois CADARÇOS de 1 px no cinza do cabo da fiação (`r4_cadarco`, RGB 56: a P1 do dono) sobem girados 22,5 graus, dão a volta no braço
+  (os lados a 0,3 px das faces, deitados na de cima) e se amarram no nó em cima dele; a SACOLA sobe para 3 px do braço, com a alça na
+  mesma volta; a PIPA e a ARMAÇÃO mandam a linha esticada até o cano e dão a volta nele (o vão por dentro de x 5,7 a 10,3 e de z 21,7 a
+  26: os lados e a frente a 0,3 px das faces, a de trás deitada na face dele, puxada pela pipa; a linha no barbante velho de 200 anos);
+  na árvore da praça, o tronco é cheio e começa no z 16: o que passa fica dentro dele (um modelo serve aos dois apoios; o ícone do item
+  é a pipa sem a linha, o `pipa_presa_item`). Desde a revisão da F1 (28/11/2026), a sola do tênis tem o solado desenhado (o salto, duas
+  ranhuras e a borda escura, onde a UV lê) e a armação, os restos de papel presos nas varetas (soltos desde a 4R). O `PresosDa4RTest` confere os modelos (os voxels de 1/4 de px: nada dentro do apoio, o abraço dos dois
+  lados, o encosto na face do peso e nenhum pedaço solto) e a amostra (cada preso no apoio que o modelo supõe). A conta não mudou (as
+  mesmas digitais). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
   retângulo de cada uma das 8 tentativas da vala da rua sorteada, sem o plano da cidade (antes, a Frota pagava a 4R da cidade inteira e a
   1ª conta da queda foi a 421,9 ms contra a trava de 300); a vala feita é uma delas (o Frente4RTest confere cada uma).
 - **A rodovia e a ferrovia:** o enfeite no vão da rede de madeira perto das vilas, um a cada ~1.600 a 2.000 blocos de rede (a pipa, a armação,

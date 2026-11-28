@@ -1,6 +1,6 @@
 # O pedido comum das frentes da jogabilidade (26/11/2026)
 
-atualizado: 26/11/2026
+atualizado: 28/11/2026
 cobre: as regras que valem para as 4 frentes da jogabilidade pedida pelo dono depois de jogar a Alpha (J1 a J4): o que muda em relação ao `comum.md` dos 5 defeitos, os nomes, os sais, os arquivos de costura, a ordem entre as frentes e o que vai ao dono
 
 > O dono, em 26/11/2026 ~19:15: "Comece a jogabilidade e a versão 0.2.1". As 4 frentes saem do main de agora. O escopo de cada uma é a
@@ -55,6 +55,8 @@ cobre: as regras que valem para as 4 frentes da jogabilidade pedida pelo dono de
    - **A J3 e a J4.** As duas mexem nas criaturas e usam a mesma luz: o susto lê a luz do momento, e a tocha que a J4 apaga deixa o
      lugar escuro. A J4 é dona do `ParametrosDaNoite`, do `LugarDeNascer` e da pasta `goals/abrigo/`; a J3 é dona da pasta
      `goals/caca/`, do diretor e da `Percepcao`. As duas se medem juntas nas arenas da V5-p2 depois da junção.
+     A fração das encenações perto do fogo, da J4, não sai nas arenas: a caçadora ocupa a vaga principal, e o único fogo fica aos
+     pés dela (a revisão da J4, 28/11/2026). Ela virou o GameTest `aFracaoDasEncenacoesPertoDoFogo`, no `GameTestsTochas`.
 7. **O build e o trem.** As vagas leves de sempre. O build inteiro, os GameTests de todos e as digitais vão no expresso do integrador,
    na junção das frentes prontas. Em 26/11/2026 ~19:20 roda o 33º expresso (a versão 0.2.1): a vaga leve espera sozinha.
 8. **O perfil da CurseForge é do dono.** Nenhuma frente mexe em `C:\Users\pedro\curseforge\`; ler o `latest.log` do perfil é permitido.

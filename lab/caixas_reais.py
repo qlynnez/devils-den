@@ -220,14 +220,20 @@ def tabela():
                     raise SystemExit("a facing %s de %s %s não é o norte girado" % (fc, bloco, ch))
         dele = {}
         for ch in sorted(norte):
-            # a UNIÃO dos modelos sorteados (o lado seguro): as caixas do 1º e, dos outros, as que ele ainda não tem
+            # a UNIÃO dos modelos sorteados (o lado seguro): as caixas do 1º e, dos outros, as que ele ainda não tem. Desde a revisão da F1
+            # (28/11/2026), a caixa de outro modelo que cabe inteira numa caixa já posta também não entra: as alternativas da lista são
+            # exclusivas (o cliente desenha uma só), e a contida não ocupa nada a mais; somada, só inflava o volume do desempate (o relógio de
+            # parede torto, o sem vidro). A tabela dos outros blocos saiu igual, byte a byte.
             caixas = []
+            postas = []
             for k, v in enumerate(norte[ch]):
                 gx, gy = v.get("x", 0), v.get("y", 0)
                 for e in mods.elementos(v["model"]):
-                    l = tuple(linha(caixa(e, gx, gy)))
-                    if k == 0 or l not in caixas:
+                    cx = caixa(e, gx, gy)
+                    l = tuple(linha(cx))
+                    if k == 0 or l not in caixas and not any(contida(cx, o) for o in postas):
                         caixas.append(l)
+                        postas.append(cx)
             geo = tuple(caixas)
             if geo not in indice:
                 indice[geo] = len(geometrias)
@@ -235,6 +241,27 @@ def tabela():
             dele[ch] = indice[geo]
         blocos[bloco] = dele
     return {"tolerancia": TOLERANCIA, "geometrias": geometrias, "blocos": blocos}
+
+
+def cantos(cx):
+    """Os 8 cantos da caixa (a alinhada ou a orientada)."""
+    if cx[0] == "a":
+        lo, hi = cx[1], cx[2]
+        return [[(hi if (i >> q) & 1 else lo)[q] for q in range(3)] for i in range(8)]
+    _, c, eixos, meias = cx
+    return [[c[q] + sum((1 if (i >> k) & 1 else -1) * meias[k] * eixos[k][q] for k in range(3)) for q in range(3)] for i in range(8)]
+
+
+def dentro(p, cx, tol=1e-6):
+    if cx[0] == "a":
+        return all(cx[1][q] - tol <= p[q] <= cx[2][q] + tol for q in range(3))
+    _, c, eixos, meias = cx
+    return all(abs(sum((p[q] - c[q]) * eixos[k][q] for q in range(3))) <= meias[k] + tol for k in range(3))
+
+
+def contida(a, b):
+    """A caixa a cabe inteira na b (os 8 cantos dela dentro da b: as duas são convexas)."""
+    return all(dentro(p, b) for p in cantos(a))
 
 
 def texto(t):

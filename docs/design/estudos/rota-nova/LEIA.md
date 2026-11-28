@@ -74,6 +74,7 @@ Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada
 | [[semana-dupla]] | a engenharia da semana dupla (19 a 26/11/2026): o que se mediu, a fábrica para gastar duas cotas inteiras, a preparação, o calendário e as decisões do dono (proposta, 14/11/2026) |
 | [[cortes-final]] | a saída da F0 (28/11/2026): os 35 cortes conferidos no código de hoje, os achados novos, o custo do fecho por frente e as decisões do dono |
 | [[lista-do-fecho]] | a lista do fecho no formato da lista da decoração 3: os 35 cortes e os achados, por frente, com o "Onde" e a prova |
+| [[lista-b4]] | a lista da B4 (28/11/2026): as máscaras do mar, das lagoas e dos rios e a reserva dos lagos, com o "onde" e a prova de cada linha, e o estado no fim |
 | [[estudo-area-rural]] | a saída da AR0 (28/11/2026): a área rural item a item, o que o código já tem, a pesquisa das fazendas e das máquinas do Brasil, a proposta, os riscos, as perguntas P38 a P47 e o custo firme das 8 frentes |
 | [[lista-area-rural]] | a lista da área rural no formato da lista do fecho: a AR0b e as frentes AR1a a AR4, com o "Onde", a prova e o custo |
 | [[plano]] | o plano executável, em 9 seções: (0) em uma página; (1) as leituras e as divergências; (2) a ordem e o calendário; (3) as frentes, cada uma pronta para virar o pedido de um agente; (4) a rastreabilidade de cada item do pedido; (5) os riscos; (6) o que fica para depois; (7) as perguntas ao dono; (8) o que a crítica mudou |

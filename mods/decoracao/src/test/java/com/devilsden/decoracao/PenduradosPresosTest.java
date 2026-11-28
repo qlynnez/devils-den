@@ -59,6 +59,33 @@ class PenduradosPresosTest {
 		return m.id() + (variante == 0 ? "" : "_v" + variante);
 	}
 
+	/** Os de parede com a LISTA do blockstate (a F1 da rota nova, 27/11/2026): o relógio de parede, encostado na parede de trás (z 16). */
+	static final List<Mobilia> DA_PAREDE_COM_LISTA = List.of(Mobilia.RELOGIO_DE_PAREDE);
+	private static final Path BLOCKSTATES = Path.of("src/main/resources/assets/devilsden_decoracao/blockstates");
+
+	/**
+	 * TODOS os modelos que o jogo pode desenhar no pendurado da variante, o inteiro e o gasto (a F1 da rota nova, 27/11/2026): o cliente sorteia a
+	 * lista do blockstate pela posição, e o desenho pelo nome da variante (o {@code modelo}) não via o relógio torto nem o sem vidro. Lê as
+	 * chaves do norte (as outras facings são o mesmo modelo girado: o {@code caixas_reais.py} confere) dos estados inteiro e gasto.
+	 */
+	static List<String> modelosDaLista(Mobilia m, int variante) throws IOException {
+		JsonObject vs = JsonParser.parseString(Files.readString(BLOCKSTATES.resolve(m.id() + ".json"), StandardCharsets.UTF_8)).getAsJsonObject()
+				.getAsJsonObject("variants");
+		java.util.Set<String> nomes = new java.util.TreeSet<>();
+		for (Map.Entry<String, JsonElement> e : vs.entrySet()) {
+			List<String> props = List.of(e.getKey().split(","));
+			boolean daVariante = props.stream().noneMatch(p -> p.startsWith("variante=")) || props.contains("variante=" + variante);
+			if (!props.contains("facing=north") || !daVariante || !(props.contains("estado=inteiro") || props.contains("estado=gasto"))) {
+				continue;
+			}
+			for (JsonElement v : e.getValue().isJsonArray() ? e.getValue().getAsJsonArray() : List.of(e.getValue())) {
+				String modelo = v.getAsJsonObject().get("model").getAsString();
+				nomes.add(modelo.substring(modelo.indexOf("block/") + 6));
+			}
+		}
+		return List.copyOf(nomes);
+	}
+
 	/** Um elemento do modelo: o de e o até (px) e o giro (o eixo 0, 1, 2; o ângulo em graus; a origem). */
 	record Elemento(double[] de, double[] ate, int eixo, double angulo, double[] origem) {
 		boolean grosso() {
@@ -293,21 +320,30 @@ class PenduradosPresosTest {
 		int modelos = 0;
 		for (Mobilia m : PENDURADOS) {
 			for (int v = 0; v < m.variantes(); v++) {
-				String nome = modelo(m, v);
-				String r = preso(elementos(nome), apoio(m, v));
-				modelos++;
-				if (!r.isEmpty()) {
-					soltos.put(nome, r);
-				}
-				// o gasto: o mesmo desenho (o pai) ou o dele, preso do mesmo jeito
-				if (Files.exists(MODELOS.resolve(nome + "_gasto.json"))) {
-					String g = preso(elementos(nome + "_gasto"), apoio(m, v));
-					if (!g.isEmpty()) {
-						soltos.put(nome + "_gasto", g);
+				// todos os modelos da lista do blockstate (o inteiro e o gasto de cada um: o gasto é o mesmo desenho, o pai, ou o dele)
+				for (String nome : modelosDaLista(m, v)) {
+					String r = preso(elementos(nome), apoio(m, v));
+					modelos++;
+					if (!r.isEmpty()) {
+						soltos.put(nome, r);
 					}
 				}
 			}
 		}
+		// os de parede com a lista (o relógio de parede: o reto, o torto e o sem vidro, em cada hora e vidro), na parede de trás
+		int daParede = 0;
+		for (Mobilia m : DA_PAREDE_COM_LISTA) {
+			for (String nome : modelosDaLista(m, 0)) {
+				String r = preso(elementos(nome), Apoio.PAREDE);
+				daParede++;
+				if (!r.isEmpty()) {
+					soltos.put(nome, r);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os de parede com a lista presos no modelo: %d modelos%n", daParede);
+		// as 4 horas x (o inteiro: o reto, o rachado, o torto, o estilhaçado; o gasto: o reto, o rachado, o estilhaçado, o sem vidro)
+		assertTrue(daParede >= 32, "poucos modelos do relógio de parede na lista: " + daParede);
 		System.out.printf(Locale.ROOT, "[medida] os pendurados presos no modelo: %d modelos (as variantes de %d peças), soltos %s%n", modelos,
 				PENDURADOS.size(), soltos);
 		assertTrue(soltos.isEmpty(), "pendurados sem estar presos ao apoio: " + soltos);

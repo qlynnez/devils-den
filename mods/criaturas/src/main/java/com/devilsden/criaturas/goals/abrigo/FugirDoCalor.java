@@ -42,7 +42,8 @@ public class FugirDoCalor extends Goal {
 	@Override
 	public boolean canUse() {
 		long agora = this.c.level().getGameTime();
-		if (agora < this.proximaOlhada || PonteDaEntidade.enterrando(this.c) || this.c.fase().parada()) {
+		// a encenada (o vulto, a revelação: a Q50 b, a J4) não foge no meio do olhar: o diretor a move, e ela recua do calor antes de ir
+		if (agora < this.proximaOlhada || PonteDaEntidade.enterrando(this.c) || this.c.fase().parada() || !this.c.caca().livre()) {
 			return false;
 		}
 		this.proximaOlhada = agora + 10;
@@ -77,7 +78,7 @@ public class FugirDoCalor extends Goal {
 
 	@Override
 	public boolean canContinueToUse() {
-		return !this.c.getNavigation().isDone() && calorAqui(this.c) != null;
+		return !this.c.getNavigation().isDone() && calorAqui(this.c) != null && this.c.caca().livre();
 	}
 
 	@Override

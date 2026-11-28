@@ -18,6 +18,7 @@
 # porta forçada de 0,80 em 3000.
 distancia 8
 mundo teste_alpha_aa_v4p2i 20261003
+comando gamerule sustoNoEscuro false
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando gamerule criaturasDaNoite false

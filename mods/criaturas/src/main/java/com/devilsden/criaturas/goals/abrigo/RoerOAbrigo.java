@@ -593,6 +593,8 @@ public class RoerOAbrigo extends Goal {
 				BlockState s = level.getBlockState(de);
 				level.setBlock(de.below(), s, Block.UPDATE_ALL);
 				MarcaDoPosto.marcar(level, de.below(), s.getBlock());
+				// o relógio da luz posta na coluna desce junto (a abóbora acesa; a J4, 26/11/2026)
+				LuzesQueApagam.mover(level, de, de.below(), s);
 			}
 			BlockPos topo = coluna.get(coluna.size() - 1);
 			level.removeBlock(topo, false);
@@ -644,6 +646,8 @@ public class RoerOAbrigo extends Goal {
 			MarcaDoPosto.desmarcar(level, l.onde());
 			MarcaDoPosto.marcar(level, onde, l.estado().getBlock());
 		}
+		// o relógio da luz que queima vai junto, e o pulso se agenda no lugar novo (a J4, 26/11/2026: senão a luz que desceu ficava eterna)
+		LuzesQueApagam.mover(level, l.onde(), onde, l.estado());
 	}
 
 	/**

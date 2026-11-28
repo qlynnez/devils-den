@@ -1,0 +1,53 @@
+# A frente J4 dos ajustes da Alpha (26/11/2026; a revisão, 28/11/2026): os GameTests da GameTestsTochas e o da V5 invertido no cliente, antes do trem (o
+# resultado no log: o /test run de cada um). Sem os três do recuo (o aEncenadaRecuaDoCalorENaoFoge e os dois do raio, da revisão): encenam pelo diretor, e no mundo Devils Den o
+# diretor de verdade tica as encenações junto (e as recolhe com a regra desligada); esses vão só no servidor de teste do trem, que não tem o
+# diretor. O da chuva roda no bioma com chuva mais perto (o /dd criatura chuva: a Floresta Morta ou o Leito Seco). Cada teste longe do
+# outro (o spreadplayers). Um mundo novo; a semente 20261003; as criaturas desligadas.
+limite 40
+mundo teste_ajuste_j4_gt 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+distancia 8
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gameteststochas.atochapostaapaganotempocomachamabaixaantes
+esperar 400
+comando test run gameteststochas.atochadosetblocknaoganharelogio
+esperar 300
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gameteststochas.aarrancadaeaqueimadadaogravetoenostressegundosvoltainteira
+esperar 400
+comando test run gameteststochas.opilarlevaorelogio
+esperar 300
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gameteststochas.alanternaeaaboboraqueimamnotempodelas
+esperar 400
+comando test run gameteststochas.osblocosnovosnaotemitem
+esperar 100
+comando spreadplayers 1900 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gameteststochas.aencenacaonuncadentrodofogo
+esperar 300
+comando spreadplayers 2200 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestsv5.aencenacaonaluzepertodofogoserve
+esperar 300
+# a medida da fração perto do fogo vai no roteiro ajuste-j4-medida (o chão plano): no terreno do Devils Den, as tochas caem nos telhados
+comando dd criatura chuva
+sincronizar 1200
+esperar 200
+comando test run gameteststochas.nachuvaaexpostaapagaeacobertanao
+esperar 1700
+comando weather clear
+esperar 40

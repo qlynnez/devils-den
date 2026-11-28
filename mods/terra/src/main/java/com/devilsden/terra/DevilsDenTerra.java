@@ -56,6 +56,8 @@ public class DevilsDenTerra implements ModInitializer {
 		Registry.register(BuiltInRegistries.FEATURE, id("foco_radioativo"), FOCO_RADIOATIVO);
 		// O tipo de função de densidade dos vulcões, usado pelo terreno (data/.../density_function/vulcao/).
 		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("vulcao"), DensidadeVulcao.CODEC.codec());
+		// O filtro dos lugares dos lagos na reserva da rota nova (a B4, 28/11/2026): TerrenoReservado.RESERVAS_DA_ROTA_NOVA, vazia hoje.
+		Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id("fora_da_reserva"), ForaDaReserva.TIPO);
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

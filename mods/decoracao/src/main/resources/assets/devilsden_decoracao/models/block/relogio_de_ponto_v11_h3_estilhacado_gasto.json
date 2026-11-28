@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/relogio_de_ponto_v11_h3_estilhacado",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_ponto_cinza_gasto",
+    "d3i_ponto_cinza": "devilsden_decoracao:block/d3i_ponto_cinza_gasto",
+    "mostrador_3_quebrado": "devilsden_ruinas:block/relogio_3_quebrado",
+    "d3i_cartao": "devilsden_decoracao:block/d3i_cartao_gasto"
+  }
+}

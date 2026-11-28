@@ -1,64 +1,264 @@
 {
   "variants": {
-    "facing=north,hora=0": {
-      "model": "devilsden_ruinas:block/relogio_0"
-    },
-    "facing=east,hora=0": {
-      "model": "devilsden_ruinas:block/relogio_0",
-      "y": 90
-    },
-    "facing=south,hora=0": {
-      "model": "devilsden_ruinas:block/relogio_0",
-      "y": 180
-    },
-    "facing=west,hora=0": {
-      "model": "devilsden_ruinas:block/relogio_0",
-      "y": 270
-    },
-    "facing=north,hora=1": {
-      "model": "devilsden_ruinas:block/relogio_1"
-    },
-    "facing=east,hora=1": {
-      "model": "devilsden_ruinas:block/relogio_1",
-      "y": 90
-    },
-    "facing=south,hora=1": {
-      "model": "devilsden_ruinas:block/relogio_1",
-      "y": 180
-    },
-    "facing=west,hora=1": {
-      "model": "devilsden_ruinas:block/relogio_1",
-      "y": 270
-    },
-    "facing=north,hora=2": {
-      "model": "devilsden_ruinas:block/relogio_2"
-    },
-    "facing=east,hora=2": {
-      "model": "devilsden_ruinas:block/relogio_2",
-      "y": 90
-    },
-    "facing=south,hora=2": {
-      "model": "devilsden_ruinas:block/relogio_2",
-      "y": 180
-    },
-    "facing=west,hora=2": {
-      "model": "devilsden_ruinas:block/relogio_2",
-      "y": 270
-    },
-    "facing=north,hora=3": {
-      "model": "devilsden_ruinas:block/relogio_3"
-    },
-    "facing=east,hora=3": {
-      "model": "devilsden_ruinas:block/relogio_3",
-      "y": 90
-    },
-    "facing=south,hora=3": {
-      "model": "devilsden_ruinas:block/relogio_3",
-      "y": 180
-    },
-    "facing=west,hora=3": {
-      "model": "devilsden_ruinas:block/relogio_3",
-      "y": 270
-    }
+    "facing=north,hora=0": [
+      {
+        "model": "devilsden_ruinas:block/relogio_0",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_rachado",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_quebrado",
+        "weight": 3
+      }
+    ],
+    "facing=east,hora=0": [
+      {
+        "model": "devilsden_ruinas:block/relogio_0",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_rachado",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_quebrado",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "facing=south,hora=0": [
+      {
+        "model": "devilsden_ruinas:block/relogio_0",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_rachado",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_quebrado",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "facing=west,hora=0": [
+      {
+        "model": "devilsden_ruinas:block/relogio_0",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_rachado",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_0_quebrado",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "facing=north,hora=1": [
+      {
+        "model": "devilsden_ruinas:block/relogio_1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_rachado",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_quebrado",
+        "weight": 3
+      }
+    ],
+    "facing=east,hora=1": [
+      {
+        "model": "devilsden_ruinas:block/relogio_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_rachado",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_quebrado",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "facing=south,hora=1": [
+      {
+        "model": "devilsden_ruinas:block/relogio_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_rachado",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_quebrado",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "facing=west,hora=1": [
+      {
+        "model": "devilsden_ruinas:block/relogio_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_rachado",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_1_quebrado",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "facing=north,hora=2": [
+      {
+        "model": "devilsden_ruinas:block/relogio_2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_rachado",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_quebrado",
+        "weight": 3
+      }
+    ],
+    "facing=east,hora=2": [
+      {
+        "model": "devilsden_ruinas:block/relogio_2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_rachado",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_quebrado",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "facing=south,hora=2": [
+      {
+        "model": "devilsden_ruinas:block/relogio_2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_rachado",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_quebrado",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "facing=west,hora=2": [
+      {
+        "model": "devilsden_ruinas:block/relogio_2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_rachado",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_2_quebrado",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "facing=north,hora=3": [
+      {
+        "model": "devilsden_ruinas:block/relogio_3",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_rachado",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_quebrado",
+        "weight": 3
+      }
+    ],
+    "facing=east,hora=3": [
+      {
+        "model": "devilsden_ruinas:block/relogio_3",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_rachado",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_quebrado",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "facing=south,hora=3": [
+      {
+        "model": "devilsden_ruinas:block/relogio_3",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_rachado",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_quebrado",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "facing=west,hora=3": [
+      {
+        "model": "devilsden_ruinas:block/relogio_3",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_rachado",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/relogio_3_quebrado",
+        "y": 270,
+        "weight": 3
+      }
+    ]
   }
 }

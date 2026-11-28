@@ -1,0 +1,91 @@
+# A FRENTE B4 DA ROTA NOVA (28/11/2026): o DEPOIS (o pedido em docs/design/estudos/rota-nova/pedidos/B4.md; a lista, lista-b4.md, na pasta
+# de cima). Roda no ramo rota-b4, com o código da B4 e a lista TerrenoReservado.RESERVAS_DA_ROTA_NOVA vazia, num mundo NOVO (o rodada_em.sh
+# apaga o teste_rn_b4 antes) da semente das rodadas, 20261003:
+#   1. as 3 áreas dos lagos do ANTES (rota-b4-antes.txt), dos mesmos lugares (a partir de (0, 200, 0)): o contagem.json e o mapa_altura.png
+#      saem iguais aos do ANTES (o mundo de hoje igual com a lista vazia: a prova do B4.14);
+#   2. o mapa das águas de 32 x 32 km a cada 32 blocos (o /dd aguas mapa: o mar nos 3 limites da P21, as lagoas, os rios, os povoados) e os
+#      cortes do chão de hoje na costa e nos vales (o /dd aguas perfis);
+#   3. as fotos de cima da costa em cada limite (o /dd aguas ir: a costa que o JOGO achou, a câmera em terra a 200 blocos dela, 120 acima do
+#      chão, olhando o mar), para o sul (yaw 0) e para o norte (yaw 180) da origem. As nuvens: o run/options.txt com renderClouds:"false".
+# A chamada:
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-b4
+limite 80
+distancia 8
+mundo teste_rn_b4 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando gamemode spectator
+comando tp @s 0 200 0
+sincronizar 4000
+# ---------------------------------------------------------------- 1. as 3 áreas dos lagos (as mesmas do ANTES)
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 120 0 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_depois_ermo
+aguardar_arquivo saida/b4_depois_ermo/PRONTO 18000
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd ir_bioma devilsden_terra:floresta_morta 120 0 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_depois_floresta
+aguardar_arquivo saida/b4_depois_floresta/PRONTO 18000
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd ir_vulcao 0 120 90
+sincronizar 6000
+esperar 100
+comando dd mapa 384 b4_depois_vulcao
+aguardar_arquivo saida/b4_depois_vulcao/PRONTO 18000
+# ---------------------------------------------------------------- 2. o mapa das águas e os cortes do chão
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas mapa 16384 32 b4_aguas
+aguardar_arquivo saida/b4_aguas/PRONTO 6000
+comando dd aguas perfis b4_perfis
+aguardar_arquivo saida/b4_perfis/PRONTO 6000
+# ---------------------------------------------------------------- 3. as fotos da costa, de longe
+distancia 16
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.11 0 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_011_sul
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.19 0 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_019_sul
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.30 0 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_030_sul
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.11 180 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_011_norte
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.19 180 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_019_norte
+comando tp @s 0 200 0
+sincronizar 2000
+comando dd aguas ir -0.30 180 200 120 35
+sincronizar 6000
+esperar 600
+foto b4_costa_030_norte
+sair

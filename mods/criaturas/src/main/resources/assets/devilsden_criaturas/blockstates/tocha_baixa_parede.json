@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "devilsden_criaturas:block/tocha_baixa_parede"
+    },
+    "facing=north": {
+      "model": "devilsden_criaturas:block/tocha_baixa_parede",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "devilsden_criaturas:block/tocha_baixa_parede",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "devilsden_criaturas:block/tocha_baixa_parede",
+      "y": 180
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package com.devilsden.criaturas.mixin;
 
+import com.devilsden.criaturas.goals.abrigo.LuzesQueApagam;
 import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -16,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.At;
  * {@code BlockItem.java:55}) fica marcado no anexo do chunk ({@link MarcaDoPosto}). O {@code @WrapOperation} no {@code placeBlock} pega o
  * lugar e o estado exatos (as subclasses que trocam o {@code placeBlock}, a porta e a planta alta, passam por aqui) e só marca se o bloco
  * entrou. Sem jogador (o dispensador), nada se marca: o erro a favor do jogador.
+ * <p>
+ * Desde a J4 (26/11/2026), a luz que queima (a tocha, a lanterna, a abóbora acesa) posta pelo jogador ganha aqui o relógio
+ * ({@link LuzesQueApagam#aoPor}).
  */
 @Mixin(BlockItem.class)
 public abstract class BlocoPostoMixin {
@@ -25,6 +29,7 @@ public abstract class BlocoPostoMixin {
 		boolean pos = original.call(item, contexto, estado);
 		if (pos) {
 			MarcaDoPosto.aoPor(contexto.getLevel(), contexto.getPlayer(), contexto.getClickedPos(), estado);
+			LuzesQueApagam.aoPor(contexto.getLevel(), contexto.getPlayer(), contexto.getClickedPos(), estado);
 		}
 		return pos;
 	}

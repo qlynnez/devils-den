@@ -341,8 +341,22 @@ public final class ExecutorRoteiro {
 				this.registrar("abrindo o mundo existente '" + nome + "'");
 				mc.createWorldOpenFlows().loadLevel(new TitleScreen(), nome);
 			} else {
-				this.registrar("criando o mundo '" + nome + "' com a semente " + passo.longo(1));
-				LevelSettings ajustes = new LevelSettings(nome, GameType.CREATIVE, false, Difficulty.NORMAL, true,
+				// a dificuldade do passo (a J1, 26/11/2026) escolhe onde se nasce; o hardcore é a Sobrevivência no Difícil com o hardcore. Sem ela,
+				// o mundo de sempre (o Criativo no Normal) com o nascer do jogo, perto da origem: os roteiros de antes não mudam de lugar
+				String dificuldade = Roteiro.dificuldade(passo);
+				boolean hardcore = "hardcore".equals(dificuldade);
+				Difficulty d = dificuldade == null ? Difficulty.NORMAL : switch (dificuldade) {
+					case "pacifico" -> Difficulty.PEACEFUL;
+					case "facil" -> Difficulty.EASY;
+					case "dificil", "hardcore" -> Difficulty.HARD;
+					default -> Difficulty.NORMAL;
+				};
+				if (dificuldade == null) {
+					ChaveDoRoteiro.pedirONascerDoJogo();
+				}
+				this.registrar("criando o mundo '" + nome + "' com a semente " + passo.longo(1)
+						+ (dificuldade == null ? " (o nascer do jogo)" : " no modo " + dificuldade));
+				LevelSettings ajustes = new LevelSettings(nome, hardcore ? GameType.SURVIVAL : GameType.CREATIVE, hardcore, d, true,
 						new GameRules(), ModResourcePackUtil.createDefaultDataConfiguration());
 				mc.createWorldOpenFlows().createFreshLevel(nome, ajustes, new WorldOptions(passo.longo(1), true, false),
 						WorldPresets::createNormalWorldDimensions);
@@ -353,9 +367,20 @@ public final class ExecutorRoteiro {
 			if (this.chavePedida != null && !this.conferirChave(mc)) {
 				return;
 			}
+			this.registrarONascer(mc);
 			this.espera = 40;
 			this.avancar(passo);
 		}
+	}
+
+	/** A linha "[nascer]" do mundo criado nesta sessão (a J1), no log do roteiro, e o bloco onde o jogador entrou. */
+	private void registrarONascer(Minecraft mc) {
+		var servidor = mc.getSingleplayerServer();
+		String r = servidor == null ? null : com.devilsden.ruinas.nascer.NascerPelaDificuldade.resultado(servidor.overworld());
+		if (r != null) {
+			this.registrar(r);
+		}
+		this.registrar("o jogador entrou em " + mc.player.blockPosition().toShortString() + ", yaw " + Math.round(mc.player.getYRot()));
 	}
 
 	/**

@@ -41,8 +41,8 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface",
+      "devilsden_terra:lago_de_lava_subterraneo",
+      "devilsden_terra:lago_de_lava_da_superficie",
       "devilsden_terra:lago_magma_radioativo_ermo"
     ],
     [],
@@ -52,7 +52,7 @@
     [],
     [],
     [
-      "minecraft:spring_lava"
+      "devilsden_terra:fonte_de_lava"
     ],
     [
       "minecraft:glow_lichen",
