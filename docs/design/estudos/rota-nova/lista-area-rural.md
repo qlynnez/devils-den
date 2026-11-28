@@ -45,13 +45,20 @@ Os caminhos de código são relativos a `mods/<mod>/src/main/java/com/devilsden/
 
 ## AR0b — A medida da oferta (antes das perguntas)
 
-- [ ] **A** a medida da oferta da Floresta (o passo 0), antes das P38 a P40 · **AR0b** · [estudo §3.1 e §5.1]
+- [x] **A** a medida da oferta da Floresta (o passo 0), antes das P38 a P40 · **AR0b** · [estudo §3.1 e §5.1]
   Onde: o `/dd biomas` em 2 sementes, numa área de ~33 × 33 km (`dev/mapa/AmostraBiomas.java`); o `lab/analisa_biomas.py` ganha a
   transformada de distância sobre a máscara da Floresta. Só lê o mundo do main e o lab: não depende da B4 nem da 9.1, e roda quando a
   cota deixar.
   Prova: a tabela da fração da Floresta com o raio inscrito de 25, 50, 80, 150 e 250 ou mais (80, 150 e 250 são as meias pegadas do
   sítio, da média e da grande), das manchas por 100 km² em cada faixa e de quantas grandes cabem num mundo de 98 × 98 km (a reserva da
   P40), no doc 06. Custo: 4-8.
+  **Feito (28/11/2026, o ramo `rota-ar0b`):** os roteiros `rota-ar0b` e `rota-ar0b-dono` (32,8 × 32,8 km a cada 8 blocos, em 16
+  ladrilhos), o `--oferta` do `lab/analisa_biomas.py` e o `lab/test_analisa_biomas.py`; a tabela e a prancha
+  ([`ar0b-floresta-faixas.jpg`](ar0b-floresta-faixas.jpg)) no doc 06, "A oferta da Floresta Morta para as fazendas". O resultado: o
+  sítio cabe em ~55 manchas por 100 km² (~86% da área da Floresta); a média, em ~12 (39 a 47%); a grande, em 3 manchas em 2.147 km²,
+  todas na semente das rodadas (20,9 por mundo de 98 × 98 km pela densidade dela) e nenhuma na do dono (o maior raio, 243): ~10 por
+  mundo com as 2 juntas. Pelos padrões da P39 e da P40, as grandes achadas ficam abaixo de 1 por mundo: a consequência para a reserva da
+  P40 está no [[estudo-area-rural]] (§5.1) e vai ao dono com o padrão.
 
 ## AR1 — O sítio e as plantações (as Ruínas)
 

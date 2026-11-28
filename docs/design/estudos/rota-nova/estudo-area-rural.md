@@ -96,7 +96,7 @@ nas instâncias que o agente propõe. A infraestrutura sem a qual um item A não
   `FATOR_BIOMAS`, :82).
 - **Quanto e de que tamanho.** 14,3% do mapa medido, com o alvo de 15% (doc 06:155). É a mancha MENOR do mapa: atravessá-la leva 160
   blocos na mediana (doc 06:204), contra 224 da troca de bioma (doc 06:195). Não há a medida do tamanho das manchas, só a mediana por
-  linha reta.
+  linha reta (a AR0b a mediu depois, em 28/11/2026: a seção 5.1).
 - **O que a cobre.** A terra grossa, a terra com raízes e o cascalho; as árvores mortas, de 2 a 6 por chunk (`lab/gera_terra.py:370`), um
   quarto delas um toco de 1 a 2 (`terra/ArvoreMorta.java:33-34`); os lagos contaminado (1 em 100 chunks) e radioativo (1 em 200)
   (`lab/gera_terra.py:380-381`); nenhum mob.
@@ -281,13 +281,30 @@ marcado.
   km e ~3 num de 33 × 33. Fica no degrau do aeroporto (0,29), abaixo da mina e do aterro (0,40) e da queda do ermo (~0,59). Sobre a
   Floresta, dá uma fazenda a cada ~48 km² de Floresta. A conta é a da queda H2: as achadas = (uma por célula) × a chance × a fração das
   sorteadas que acham lugar. A chance sai DEPOIS da medida da oferta.
-- **A medida da oferta (a AR0b, antes das P38 a P40).** O `/dd biomas` em 2 sementes e o `lab/analisa_biomas.py` com a transformada de
-  distância sobre a máscara da Floresta: a fração da Floresta com o raio inscrito de 25, 50, 80, 150 e 250 ou mais (80, 150 e 250 são as
-  meias pegadas do sítio, da média e da grande), as manchas por 100 km² em cada faixa e quantas grandes cabem num mundo de 98 × 98 km. Ela
-  só lê o mundo e o lab, não depende da B4 nem da 9.1, e roda antes de as perguntas irem ao dono. A medida vai ao doc 06.
+- **A medida da oferta (a AR0b, antes das P38 a P40; MEDIDA em 28/11/2026).** O `/dd biomas` em 2 sementes e o `lab/analisa_biomas.py` com
+  a transformada de distância sobre a máscara da Floresta: a fração da Floresta com o raio inscrito de 25, 50, 80, 150 e 250 ou mais (80,
+  150 e 250 são as meias pegadas do sítio, da média e da grande), as manchas por 100 km² em cada faixa e quantas grandes cabem num mundo
+  de 98 × 98 km. Ela só lê o mundo e o lab, não depende da B4 nem da 9.1, e roda antes de as perguntas irem ao dono. A tabela e a prancha
+  estão no doc 06 ("A oferta da Floresta Morta para as fazendas"): 32,8 × 32,8 km a cada 8 blocos, na semente das rodadas (20261003) e
+  na do dono (−977011983113982915). O que ela achou:
+  - **o sítio** (o raio 80) cabe em ~55 manchas por 100 km², que guardam ~86% da área da Floresta: o lugar não falta para a P39;
+  - **a média** (150) cabe em ~12 manchas por 100 km², com 39 a 47% da área da Floresta;
+  - **a grande** (250) é o limite do que a Floresta oferece: 3 manchas em 2.147 km², de 0,7 a 2,4 km² cada, todas na semente das rodadas
+    (20,9 por mundo pela densidade dela) e nenhuma na do dono (o maior raio, 243). Juntas, as 2 sementes dão ~10 grandes por mundo de 98 ×
+    98 km (de ~1 a ~32, pela contagem pequena). Elas guardam de 0 a 3% da área da Floresta.
 - **A grande é rara por projeto.** Ela fica mais rara pelo tamanho que esta proposta lhe dá e pela regra dos 80% (a P38, a P40, a P43), não
   por um fato do chão, e com ela ficam raros o armazém de grãos e a colheitadeira grande, que o dono nomeou. Por isso a AR0b mede antes, e
   a P40 traz a reserva: se a medida der menos de ~1 grande por mundo de 98 × 98 km, os dois descem também para a média.
+- **A consequência da medida (a reserva da P40; vai ao dono com o padrão).** Pela letra da reserva (as grandes que CABEM, pela densidade),
+  as 2 sementes juntas dão ~10 por mundo de 98 × 98 km, e ela não dispararia. Mas:
+  - na semente do dono, a do mundo da J2, não há nenhuma em 1.074 km² (a medida dela sozinha dá 0);
+  - com os padrões da P39 (~29 fazendas por mundo) e da P40 (10% grandes, sorteada e conferida na mancha), as grandes ACHADAS ficam
+    abaixo de 1 por mundo: de 0 a ~0,1, se o ponto da fazenda cai na Floresta ao acaso; até ~0,3 (as 2 sementes) ou ~0,6 (a das rodadas),
+    se a AR1a procurar o disco de 250 na célula de 10 km inteira (a conta do agente, no doc 06).
+  O armazém de grãos e a colheitadeira grande, que o dono nomeou, quase não apareceriam no mundo. A leitura do agente (PROPOSTA): a
+  reserva vale, e o armazém e a colheitadeira descem também para a média. A escolha é do dono, na P40, com as outras saídas dela (a grande
+  com os talhões passando da borda da mancha, a P38). Para comparar: com o raio 200 (uma pegada de ~400 × 400), as manchas seriam de ~1,1
+  a ~1,8 por 100 km², com 7 a 11% da área da Floresta.
 - **O porte (a P40),** sorteado e depois conferido na mancha:
 
 | o porte | a parte (o padrão) | o núcleo | os talhões | a pegada |
@@ -513,7 +530,8 @@ Cada uma com o padrão, que vale até ele responder. As P1 a P37 estão no [[pla
 - **P40. O porte e o molde.** Três portes, o sítio (~60%), a média (~30%) e a grande (~10%), com as máquinas grandes, o armazém, os silos e o
   pivô só nas de cima; e um molde só, que mistura a fazenda antiga do café (o terreiro, a tulha, a colônia, o casarão) e a de grãos (os
   silos, o armazém, o galpão de máquinas, o pivô)? A grande fica mais rara pelo tamanho que esta proposta lhe dá e pela regra dos 80% (a
-  P38), e com ela o armazém de grãos e a colheitadeira grande, que o dono nomeou; a AR0b mede antes quanto lugar a Floresta tem. As saídas,
+  P38), e com ela o armazém de grãos e a colheitadeira grande, que o dono nomeou; a AR0b mede antes quanto lugar a Floresta tem (medido em
+  28/11/2026: cabem ~10 grandes por mundo, nenhuma na semente do dono, e as achadas pelos padrões ficam abaixo de 1: a seção 5.1). As saídas,
   se a medida der pouco: o armazém e a colheitadeira também na média, ou a grande com os talhões passando da borda da mancha (a P38).
   *Padrão: sim e sim; e, se a AR0b der menos de ~1 grande por mundo de 98 × 98 km, o armazém de grãos e a colheitadeira descem também para
   a média.*
@@ -637,7 +655,7 @@ Nada foi corrigido; cada caso cita as duas versões.
 
 - Nada foi medido no jogo nem no build. O bruto e a régua medida são estimativas do escritor (a régua, pelas frentes feitas); o custo real
   da AR0 é do integrador.
-- A oferta da Floresta não foi medida (o repositório não tem o CSV do `/dd biomas`): é a AR0b.
+- A oferta da Floresta não foi medida (o repositório não tem o CSV do `/dd biomas`): a AR0b a mediu depois, em 28/11/2026 (a seção 5.1).
 - A pesquisa não abriu os PDFs nem as fotos; as distâncias da planta e as chances de cada item são de projeto.
 - O `FarmBlock` foi lido pelo `lab/fonte_mc.py`, no código do jogo, e não num arquivo do repositório.
 - A porta da pasta não foi tocada: este estudo e a [[lista-area-rural]] entram na tabela do [[LEIA]] pelo integrador.

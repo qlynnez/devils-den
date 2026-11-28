@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
 atualizado: 28/11/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas); desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest)
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas); desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest); desde 28/11/2026, a oferta da Floresta Morta para as fazendas (a AR0b da rota nova: o --oferta do lab/analisa_biomas.py, o lab/test_analisa_biomas.py e a prancha ar0b-floresta-faixas.jpg)
 ---
 
 # O chão do mundo (mod Terra)
@@ -281,6 +281,59 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
 - **A resposta do dono à briga dos dois desejos** (~15 manchas da torre contra trocas de pelo menos
   15 s) foi a escala de raridade: o leito seco é a base, e o vulcânico é raro e grande.
 
+### A oferta da Floresta Morta para as fazendas (a AR0b da rota nova, 28/11/2026)
+O dono pediu as fazendas só na Floresta Morta, "ainda mais rara" (18/10/2026, [[../design/01-capitulo-1-ambientacao]]). O estudo da área
+rural (`docs/design/estudos/rota-nova/estudo-area-rural.md`, seção 5.1) dá à fazenda três portes, e a mancha decide o porte: a medida
+que faltava era o tamanho das manchas (a tabela de cima só tem a travessia mediana, 160 blocos). O pedido:
+`docs/design/estudos/rota-nova/pedidos/AR0b.md`.
+
+**Como se mede** (o `python lab/analisa_biomas.py --oferta`; as provas no `lab/test_analisa_biomas.py`):
+- o `/dd biomas` a cada 8 blocos em 32,8 × 32,8 km em volta da origem, em 16 ladrilhos (os roteiros `rota-ar0b`,
+  [[05-ferramentas-de-teste]]), nas 2 sementes: a das rodadas (20261003) e a do dono (−977011983113982915, a do mundo da J2). O PNG é
+  a resposta da fonte de biomas do jogo; a regra do lab (o clima do CSV) difere dele em 0,011% dos pontos, todos exatamente no limite
+  de uma caixa (o empate);
+- o **raio inscrito** de cada ponto da Floresta: o raio do maior disco centrado nele que fica todo na Floresta (a transformada de
+  distância euclidiana, em blocos, com o erro de meio passo). As faixas: 25, 50, 80, 150 e 250 ou mais; 80, 150 e 250 são as meias
+  pegadas do sítio (~160 × 160), da média (~300 × 300) e da grande (~500 × 500);
+- a **fração** da Floresta onde cabe o centro de cada pegada, na área interna (sem os 256 blocos da borda), onde a faixa é exata;
+- as **manchas**: os componentes conexos da Floresta (pelos 4 vizinhos; pelos 8, as de 250 saem as mesmas e as de 150, uma a
+  menos), cada uma na faixa do maior raio dentro dela. As que tocam a borda da área contam à parte, pela faixa do raio visto (o
+  mínimo). A densidade sai das inteiras, cada uma com o peso da correção da borda de Miles e Lantuéjoul (a área dividida pela área
+  onde a caixa dela caberia inteira; o maior peso foi 1,20, e sem ela as densidades caem até ~8%);
+- as grandes num mundo de 98 × 98 km: a densidade das manchas de 250 ou mais vezes 96,04 (os 9.604 km² do mundo, por 100).
+
+| | a semente 20261003 (a das rodadas) | a semente −977011983113982915 (a do dono) |
+|---|---|---|
+| a área e o passo | 32,8 × 32,8 km (1.073,7 km²) a cada 8 blocos: 16,8 milhões de pontos | o mesmo |
+| o tempo do `/dd biomas` | 376 s nos 16 ladrilhos (de 20 a 27 s cada); o raio pequeno antes (65.536 pontos), 2,0 s | 420 s (de 22 a 33 s cada); o raio pequeno, 1,7 s |
+| a rodada inteira (o relógio do `rodada_em.sh`) | 11 min (11:22 a 11:33, com a compilação do dev e o mundo novo) | 10 min (11:33 a 11:43) |
+| a Floresta | 14,3% da área | 13,8% |
+| a fração da Floresta com o raio de 25 / 50 / 80 / 150 / 250 ou mais | 60,7% / 35,8% / 16,4% / 1,4% / 0,1% | 58,6% / 32,8% / 13,6% / 0,7% / 0,0% |
+| as manchas (todas) | 2.979 | 3.087 |
+| por 100 km², pela faixa: menos de 25 / 25 a 50 / 50 a 80 / 80 a 150 / 150 a 250 / 250 ou mais | 147,1 / 38,1 / 33,2 / 40,8 / 13,3 / 0,22 | 150,2 / 40,0 / 35,1 / 45,1 / 11,4 / 0,00 |
+| as inteiras dessas faixas (à parte, as que tocam a borda) | 1.576, 405, 351, 424, 133 e 2 (22, 11, 24, 21, 9 e 1) | 1.610, 426, 370, 468, 114 e 0 (34, 18, 14, 26, 7 e 0) |
+| por 100 km², com o raio de 80 / 150 / 250 ou mais (o sítio, a média, a grande cabem) | 54,3 / 13,5 / 0,22 | 56,5 / 11,4 / 0,00 |
+| a parte da área da Floresta nas manchas de cada faixa (de menos de 25 a 250 ou mais) | 1,2% / 3,3% / 8,8% / 39,8% / 43,7% / 3,1% | 1,1% / 3,6% / 9,7% / 46,7% / 38,8% / 0,0% |
+| o maior raio | 369 blocos | 243 blocos |
+| **as grandes num mundo de 98 × 98 km**, pela densidade | **20,9** | **0** (nenhuma mancha de 250 em 1.074 km²) |
+
+![A Floresta Morta pintada pelo raio inscrito, as 2 sementes lado a lado (a AR0b, 28/11/2026)](../design/estudos/rota-nova/ar0b-floresta-faixas.jpg)
+
+**O que a medida diz:**
+- **O sítio cabe quase sempre:** ~55 manchas por 100 km² o recebem, e elas guardam ~86% da área da Floresta.
+- **A média cabe em ~12 manchas por 100 km²,** com ~39 a 47% da área da Floresta.
+- **A grande é o limite do que a Floresta oferece.** São 3 manchas em 2.147 km² (2 inteiras e 1 na borda), todas na semente das rodadas,
+  e nenhuma na do dono, cujo maior raio é 243. Juntas, as 2 sementes dão ~0,11 por 100 km²: **~10 grandes por mundo de 98 × 98 km** (de
+  ~1 a ~32, pela contagem pequena). Os pontos dela na semente das rodadas, para as fotos de depois: (−400, −11.160), com o raio 275;
+  (−13.688, −2.936), com 369; e (15.672, 14.960), na borda, com 268 (o mínimo). Cada mancha delas tem de 0,7 a 2,4 km².
+- **Com os padrões das perguntas** (a conta do agente, PROPOSTA): a P39 dá ~29 fazendas por mundo, e a P40 sorteia 10% delas grandes, ~2,9.
+  A grande só cabe na mancha que tem o disco de 250, e essas guardam de 0 a 3% da área da Floresta. Se o ponto da fazenda cai na Floresta
+  ao acaso, as grandes achadas ficam de 0 a ~0,1 por mundo; se a conta da AR1a procurar o disco na célula de 10 km inteira, em até ~0,3
+  (as 2 sementes juntas) ou ~0,6 (a das rodadas): a chance de a célula ter uma é 1 − e^(−densidade). Nos dois casos, menos de 1 por mundo.
+- **Para comparar:** com o raio 200 (uma pegada de ~400 × 400), as manchas inteiras seriam de ~1,1 a ~1,8 por 100 km², com 7 a 11% da área
+  da Floresta.
+- A consequência para as perguntas P38 a P40 está no estudo (a seção 5.1).
+
 ### O vulcão (pedido do dono, 03/10/2026)
 O bioma vulcânico é o mais raro (5%), e cada um tem um vulcão de ~100 blocos no centro: a
 "assinatura" que o jogador vê ao achar o bioma. O código está em `mods/terra/.../vulcao/`.
@@ -555,6 +608,9 @@ mora no `TerrenoReservado.lagoForaDaReserva`, pura.
   semente do dono (o roteiro `ajuste-b1-flutuantes`) e a trava da varredura (os ALTOS e as ILHAS, o `--zero`).
 - **Bioma novo:** precisa de entrada em `fonte_de_biomas()`, `calibrar()`, `analisa_biomas.py`, na
   regra de superfície e nas cores do mapa (Cores.java).
+- **O clima dos biomas** (os limites de `fonte_de_biomas()`, o `FATOR_BIOMAS`) muda também o tamanho das manchas da Floresta, e com ele a
+  oferta das fazendas da área rural: refaça a medida da AR0b (os roteiros `rota-ar0b` e o `--oferta` do `lab/analisa_biomas.py`,
+  na seção "A oferta da Floresta Morta para as fazendas").
 - **O tamanho e a raridade do vulcão** ficam em Vulcoes.java (CELULA, RAIO_REGIAO, ALTURA,
   RAIO_CONE). O VulcoesTest confere que a região não sai do quadrado e dá ~5% do mapa: ajuste o
   teste junto.

@@ -307,8 +307,8 @@ def prancha(medidas, arquivo, reducao=4):
         x = gap + k * (pw + gap)
         folha.paste(img, (x, topo))
         d.text((x, 12), nome, fill=tinta, font=fonte)
-        d.text((x, 40), f"a Floresta {br(100 * o['floresta'])}% da área; as grandes num mundo de 98 x 98 km: "
-                        f"{br(o['grandes_no_mundo'])}", fill=tinta, font=miuda)
+        d.text((x, 40), f"a Floresta {br(100 * o['floresta'])}% da área; o maior raio {br(o['maior_raio'], 0)} blocos; as grandes num "
+                        f"mundo de 98 x 98 km, pela densidade: {br(o['grandes_no_mundo'])}", fill=tinta, font=miuda)
         km5 = 5000 / o["passo"] / reducao
         y = topo + ph + 14
         d.rectangle([x, y, x + km5, y + 8], fill=tinta)
