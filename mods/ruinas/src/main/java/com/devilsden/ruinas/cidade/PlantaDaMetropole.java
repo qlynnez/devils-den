@@ -362,16 +362,16 @@ public final class PlantaDaMetropole implements Planta {
 		return planta;
 	}
 
-	/**
-	 * A queda de avião dentro da metrópole (M4A2h): o plano dela, ou null: as outras 19 de cada 20 metrópoles E a sorteada que não achou
-	 * lugar em nenhum jeito (a segunda revisão da parte a, 10/10/2026: o plano sem lugar não tem linha, e a API dele não responde). É o
-	 * contrato das partes b, c e d: queda() != null é a cidade com o avião, e a planta da sem lugar é a de antes (nada trocado, nada tirado).
-	 */
 	/** Quantos QUARTEIRÕES INTEIROS a planta pôs (os estabelecimentos dos quarteirões livres; a revisão da J2, 28/11/2026). */
 	public int quarteiroesInteiros() {
 		return this.quarteiroesInteiros;
 	}
 
+	/**
+	 * A queda de avião dentro da metrópole (M4A2h): o plano dela, ou null: as outras 19 de cada 20 metrópoles E a sorteada que não achou
+	 * lugar em nenhum jeito (a segunda revisão da parte a, 10/10/2026: o plano sem lugar não tem linha, e a API dele não responde). É o
+	 * contrato das partes b, c e d: queda() != null é a cidade com o avião, e a planta da sem lugar é a de antes (nada trocado, nada tirado).
+	 */
 	public QuedaNaMetropole.Plano queda() {
 		return this.queda == null || this.queda.semLugar() ? null : this.queda;
 	}
