@@ -1,49 +1,175 @@
 {
- "variants": {
-  "facing=north,forma=0": {
-   "model": "devilsden_ruinas:block/dentes_soltos_0"
-  },
-  "facing=east,forma=0": {
-   "model": "devilsden_ruinas:block/dentes_soltos_0",
-   "y": 90
-  },
-  "facing=south,forma=0": {
-   "model": "devilsden_ruinas:block/dentes_soltos_0",
-   "y": 180
-  },
-  "facing=west,forma=0": {
-   "model": "devilsden_ruinas:block/dentes_soltos_0",
-   "y": 270
-  },
-  "facing=north,forma=1": {
-   "model": "devilsden_ruinas:block/dentes_soltos_1"
-  },
-  "facing=east,forma=1": {
-   "model": "devilsden_ruinas:block/dentes_soltos_1",
-   "y": 90
-  },
-  "facing=south,forma=1": {
-   "model": "devilsden_ruinas:block/dentes_soltos_1",
-   "y": 180
-  },
-  "facing=west,forma=1": {
-   "model": "devilsden_ruinas:block/dentes_soltos_1",
-   "y": 270
-  },
-  "facing=north,forma=2": {
-   "model": "devilsden_ruinas:block/dentes_soltos_2"
-  },
-  "facing=east,forma=2": {
-   "model": "devilsden_ruinas:block/dentes_soltos_2",
-   "y": 90
-  },
-  "facing=south,forma=2": {
-   "model": "devilsden_ruinas:block/dentes_soltos_2",
-   "y": 180
-  },
-  "facing=west,forma=2": {
-   "model": "devilsden_ruinas:block/dentes_soltos_2",
-   "y": 270
+  "variants": {
+    "facing=north,forma=0": {
+      "model": "devilsden_ruinas:block/dentes_soltos_0"
+    },
+    "facing=east,forma=0": {
+      "model": "devilsden_ruinas:block/dentes_soltos_0",
+      "y": 90
+    },
+    "facing=south,forma=0": {
+      "model": "devilsden_ruinas:block/dentes_soltos_0",
+      "y": 180
+    },
+    "facing=west,forma=0": {
+      "model": "devilsden_ruinas:block/dentes_soltos_0",
+      "y": 270
+    },
+    "facing=north,forma=1": [
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1",
+        "weight": 12
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado2",
+        "weight": 4
+      }
+    ],
+    "facing=east,forma=1": [
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1",
+        "y": 90,
+        "weight": 12
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado2",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "facing=south,forma=1": [
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1",
+        "y": 180,
+        "weight": 12
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado2",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "facing=west,forma=1": [
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1",
+        "y": 270,
+        "weight": 12
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__cinza2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__podre2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_ruinas:block/dentes_soltos_1__lascado2",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "facing=north,forma=2": {
+      "model": "devilsden_ruinas:block/dentes_soltos_2"
+    },
+    "facing=east,forma=2": {
+      "model": "devilsden_ruinas:block/dentes_soltos_2",
+      "y": 90
+    },
+    "facing=south,forma=2": {
+      "model": "devilsden_ruinas:block/dentes_soltos_2",
+      "y": 180
+    },
+    "facing=west,forma=2": {
+      "model": "devilsden_ruinas:block/dentes_soltos_2",
+      "y": 270
+    }
   }
- }
 }

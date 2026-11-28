@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_carros:block/caixa_de_isopor_aberta_cinza",
+  "textures": {
+    "caixa_de_isopor": "devilsden_carros:block/caixa_de_isopor_cinza__rachado1_mc20cc9"
+  }
+}

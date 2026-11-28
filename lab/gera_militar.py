@@ -475,3 +475,6 @@ if __name__ == "__main__":
     militar_2b.gerar(sys.modules[__name__])
     nomes_e_tags()
     conferir()
+    # a F3 da rota nova (28/11/2026): a caixa militar (a madeira e o de dentro) na mistura pelo cliente (os desgastes do mesmo volume; o lab/mistura_das_caixas.py) (depois do conferir: ele lê a chave de um modelo só)
+    import mistura_das_caixas
+    mistura_das_caixas.misturar("devilsden_ruinas", ASSETS, {"caixa_militar": (("caixa_militar", "caixa_dentro"), "solto")})

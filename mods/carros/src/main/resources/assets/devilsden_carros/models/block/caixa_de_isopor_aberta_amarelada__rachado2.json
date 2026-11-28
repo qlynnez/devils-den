@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_carros:block/caixa_de_isopor_aberta_amarelada",
+  "textures": {
+    "caixa_de_isopor": "devilsden_carros:block/caixa_de_isopor_amarelada__rachado2_mc20cc9"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/bau_de_brinquedos_v2_tombado",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d33_bau_amarelo_gasto__lascado2_meb5545",
+    "d33_bau_amarelo": "devilsden_decoracao:block/d33_bau_amarelo_gasto__lascado2_meb5545"
+  }
+}

@@ -1,245 +1,1349 @@
 {
   "variants": {
-    "estado=inteiro,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1"
-    },
-    "estado=inteiro,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2"
-    },
-    "estado=inteiro,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=inteiro,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=inteiro,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=inteiro,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
+    "estado=inteiro,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/prateleira_de_parede_gasto"
     },
@@ -720,246 +1824,1350 @@
       "model": "devilsden_decoracao:block/prateleira_de_parede_tombado",
       "y": 270
     },
-    "estado=aberto,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1"
-    },
-    "estado=aberto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2"
-    },
-    "estado=aberto,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede"
-    },
-    "estado=aberto,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 90
-    },
-    "estado=aberto,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 180
-    },
-    "estado=aberto,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=5": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=6": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=7": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=8": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=9": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/prateleira_de_parede",
-      "y": 270
-    },
+    "estado=aberto,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v1__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede_v2__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=5": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=6": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=7": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=8": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=9": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/prateleira_de_parede__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/prateleira_de_parede_gasto"
     },

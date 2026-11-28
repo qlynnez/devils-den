@@ -1,0 +1,71 @@
+# A F3 DA ROTA NOVA, o complemento (28/11/2026): as caixas das Ruínas e os engradados no mundo, à parte do rota-f3. Lá, o /dd caixas perto
+# com o "ruinas:id" falhava calado (o Brigadier não aceita o ":" num argumento sem aspas: agora "ruinas.id"), e os engradados não nascem no
+# mercado (são da padaria, do açougue e do material de construção: o Comercio3D). Aqui, a busca larga (160 blocos, nos chunks carregados) a
+# partir da metrópole das rodadas (-2720, -4573), da feira e da base. O ANTES (os blockstates da junção 34) e o DEPOIS rodam este mesmo
+# roteiro, num mundo novo (a semente 20261003).
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f3-b
+limite 40
+distancia 12
+mundo teste_rn_f3b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando effect give @s minecraft:night_vision 999999 0 true
+# os engradados (a padaria, o açougue, o material de construção) e o pallet perto da metrópole
+comando dd ir -2720 -4573 14 0 0
+sincronizar 8000
+esperar 400
+comando dd caixas perto engradados 160 3
+sincronizar 2000
+esperar 150
+foto f3b_engradados
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd caixas perto ruinas.pallet 160 4
+sincronizar 2000
+esperar 150
+foto f3b_pallet
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd caixas perto ruinas.dentes_soltos 160 3
+sincronizar 2000
+esperar 150
+foto f3b_dentes_soltos
+# a feira: a banca da feira (os caixotes)
+comando dd feira ir 0 quina 14 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.banca_da_feira 64 3
+sincronizar 2000
+esperar 150
+foto f3b_feira_banca
+comando dd caixas perto ruinas.pallet 160 4
+sincronizar 2000
+esperar 150
+foto f3b_feira_pallet
+# a base militar: a caixa militar
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd base ir paiol 0 frente 12 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.caixa_militar 160 3
+sincronizar 2000
+esperar 150
+foto f3b_base_caixa_militar
+comando dd base ir alojamento 0 frente 10 4
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.caixa_militar 160 3
+sincronizar 2000
+esperar 150
+foto f3b_base_caixa_militar_2
+comando effect clear @s minecraft:night_vision
