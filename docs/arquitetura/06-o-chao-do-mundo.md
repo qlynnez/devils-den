@@ -67,6 +67,8 @@ garantem cidade ali (a metrópole mais perto fica, na mediana, a 4,0 km; o escop
 
 O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em espera): muda uma linha, o `OndeONascer.alvo`.
 
+![O 1º olhar na semente do dono: hoje (o ermo) e em cada modo, às 6h e ao meio-dia (a J1, 27/11/2026)](../design/estudos/alpha-jogavel/ajustes-22-11/j1-nascer-semente-b.jpg)
+
 - **O gancho** (a Terra): o `NascerPelaDificuldadeMixin` entra no HEAD do `MinecraftServer.setInitialSpawn`, que o jogo só chama no
   mundo NOVO (um save existente nunca passa por ali), e só age no mundo do Devils Den (o `ehMundoDevilsDen`), fora do mundo de
   depuração. Ele chama a escolha do `NascerDoMundo`, que as Ruínas inscrevem no `onInitialize` (a Terra não enxerga as Ruínas, como no
