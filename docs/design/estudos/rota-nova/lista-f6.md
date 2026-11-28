@@ -163,9 +163,8 @@ Resolvidos 11 (as rodas de trás, a prova forçada, a margem provada, o `soltoDa
   de -1,2 a 60 graus, dentro da largura da caixa.
 - **As fotos:** a rodada só da vitrine (o roteiro `rota-f6-aba`, 13:47 a 13:51, 27 fotos, nenhum "Invalid rotation" nem "Failed to load
   model") refez as 3 pranchas da vitrine (`f6-vitrine-aba.jpg`, `f6-vitrine-2-partes.jpg`, `f6-vitrine-3-partes.jpg`) com a pose do mundo.
-- **Onde rodaram os testes:** na vaga leve (o Gradle), o `ArticuladosTest` (9), o `AlcanceDoEnumTest` (4), o `TrensTest` (10), o
-  `CarrosTest` (19), o `AutoauditoriaCarrosTest` (10) e o `Frente3CTest` (5); pelo lançador do JUnit sobre o javac, o `SaisTest` (1) e o
-  `ValorDePartidaDasRegrasTest` (1).
+- **Onde rodaram os testes:** todos na vaga leve (o Gradle), verdes: o `ArticuladosTest` (9), o `AlcanceDoEnumTest` (4), o `TrensTest`
+  (10), o `CarrosTest` (19), o `AutoauditoriaCarrosTest` (10), o `Frente3CTest` (5), o `ValorDePartidaDasRegrasTest` (1) e o `SaisTest` (1).
 - **A margem** pelo pior caso, parcela por parcela (a tombada na rampa e de lado com a arfagem, a de trás pendurada, o carro tirado em
   qualquer pose da Frota): 27,33 com o alcance; a margem é 29.
 - **As digitais:** a do main segue `0xF20E6955D274C4CBL` (a regra de antes não mudou); a da F6 ligada passou para `0xB01AC63CC933D988L`.
