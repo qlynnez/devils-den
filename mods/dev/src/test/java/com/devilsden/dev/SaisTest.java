@@ -33,7 +33,8 @@ import org.junit.jupiter.api.Test;
  * AS FAIXAS DA ALPHA JOGÁVEL (a R-A1, 19/11/2026; o plano da Alpha, 3.0 item 7): as frentes rodam em paralelo, então cada uma tira os sais
  * novos da sua faixa, {@code 0xA1FA_XXNNL} (XX a frente, NN de 00 a FF, um por sal), e o grep e este teste conferem. As faixas: V0 00, V1
  * 01, V2 02, V3 03, V4 04, V5 05, V6 06; L0 10, L1 11, L2 12, L3 13; S0 20, S1 21, S2 22; G0 30, G1 31, G2 32, G3 33; E1 40; AA 50; o
- * integrador F0. Nenhum sal do código usava o A1FA (o grep de 19/11/2026).
+ * integrador F0. Nenhum sal do código usava o A1FA (o grep de 19/11/2026). Depois vieram os ajustes da Alpha (26/11/2026: J1 60, J2 61,
+ * J3 62, J4 63) e a rota nova (27/11/2026: F1 71, F3 73, F6 76, B4 84; as frentes F da rota ficam na faixa 7X, e as B na 8X, com X o número da frente).
  */
 class SaisTest {
 	/** Os mods com código de mundo (as criaturas e os gráficos desde a R-A1, 19/11/2026). */
