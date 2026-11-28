@@ -109,3 +109,17 @@ sobre um índice:
 - **Fica para o trem e para a junção:** o `aEncenadaRecuaDoCalorENaoFoge` (só no servidor de teste), a suíte inteira e as digitais (nenhuma
   deve mudar). A medida da fração perto do fogo saiu das arenas da V5-p2 (lá ela não acontece: a revisão, 28/11/2026) e virou o GameTest
   `aFracaoDasEncenacoesPertoDoFogo` (a B5).
+- **A revisão independente** (28/11/2026, o `wf_36e9a114-655`: nenhum ALTO; um MÉDIO e três que o cético baixou, mais os baixos), toda
+  consertada no ramo:
+  - a medida da fração perto do fogo saiu das arenas e virou o GameTest `aFracaoDasEncenacoesPertoDoFogo` (a B5); os contadores do `/dd`
+    zeram com o servidor e pelo `encenacoes zerar`. Medida no cliente, na laje plana: o vulto 33% com o +2 e 29% com o +1; virou +1;
+  - nunca DENTRO da tocha nem da chama baixa (o `ehFogo` na caixa; o GameTest com a tocha nos pés);
+  - o recuo também no raio da fogueira fora da caixa do bônus (o `calorAqui`; dois GameTests novos, só no trem: a 5 na horizontal com o
+    raio 6 e 2 abaixo dos pés, com a criatura de semente escolhida pelo `TesteDaEncenacao.encenarAqui`);
+  - o perdão de 3 s vale na chuva; o relógio órfão sai no `mover`; o JUnit perdeu a prova do pilar no método morto (o
+    `RelogiosDoChunk.mover` saiu; a prova é o GameTest); o loot da lanterna e da abóbora no GameTest do graveto (os 4 casos); a B4 no teste
+    invertido (o lugar na luz não serve à caçada); nenhum golem da abóbora no mundo do Devils Den (o `SemGolemDaAboboraMixin`);
+  - os textos: o guia (a versão de teste depois da 0.2.1, e os mundos jogados na 0.2.1 ou antes com as tochas acesas), a B5 e a medida
+    nesta lista, a Q50, a V5-07, o doc 21 (4.7, 4.8, 4.15, 6.4), a conta do modelo da chuva e os miúdos.
+  - Os GameTests no cliente (28/11/2026 01:28): 9 de 9, com o graveto estendido, a tocha nos pés e a B4. O `Achado` ganhou o campo
+    `fogo` e manteve o construtor de 6 campos (o `TesteDoDiretor` o usa).
