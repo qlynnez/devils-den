@@ -100,6 +100,32 @@ public final class PlantaDaBase {
 		}
 	}
 
+	/** A cópia da planta 'p' sem o bloqueio do acesso (semOBloqueio). */
+	private PlantaDaBase(PlantaDaBase p) {
+		this.sitio = p.sitio;
+		this.acesso = p.acesso;
+		this.alturaDaJuncao = p.alturaDaJuncao;
+		this.estado = p.estado;
+		this.obra = p.obra;
+		this.desenho = p.desenho;
+		this.veiculos.addAll(p.veiculos);
+		for (Marco m : p.marcos) {
+			if (!m.nome().equals("bloqueio")) {
+				this.marcos.add(m);
+			}
+		}
+		this.bloqueio = null;
+	}
+
+	/**
+	 * A mesma planta SEM o bloqueio do acesso (a regra da J2, 28/11/2026, BasesDoMundo.nasce: o bloqueio que faria o 3º a até 512 não
+	 * nasce, e "no acesso da base, a base fica sem o bloqueio dela"): a obra, o acesso (o asfalto e o talude), o estado, os veículos e os
+	 * marcos ficam os mesmos; só o bloqueio e o marco dele saem.
+	 */
+	PlantaDaBase semOBloqueio() {
+		return new PlantaDaBase(this);
+	}
+
 	/**
 	 * O terreno do acampamento do bloqueio do acesso (16/10/2026): o chão da coluna como a planta vai deixar (o alvo, pelo chão cru da
 	 * leitura) e o lugar: fora do núcleo (a 4 dele), longe das rodovias (o talude delas), das cidades, dos trilhos e dos lotes a evitar (os
@@ -223,7 +249,7 @@ public final class PlantaDaBase {
 		return this.marcos;
 	}
 
-	/** O bloqueio militar do acesso (null: a base ficou sem acesso). */
+	/** O bloqueio militar do acesso (null: a base ficou sem acesso ou, no mapa do jogo, a regra da J2 não o deixou nascer: semOBloqueio). */
 	public BloqueiosMilitares.Bloqueio bloqueio() {
 		return this.bloqueio;
 	}
