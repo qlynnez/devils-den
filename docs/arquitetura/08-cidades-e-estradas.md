@@ -2482,7 +2482,21 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   das avenidas (os frades em 35% delas); listrado, cinza, torto, arrancado, caído, os frades de cone, de bola, de cilindro, rachado, rolado. A
   obra parada: 140 valas em 806 km de rua (1,74 por 10 km: na calçada 87, na pista 53; de fundo 1 104 e 2 36), o tapume em 35 dos 290 lotes
   vazios do meio da metrópole (12%). A pipa no alto de 90 dos 3.347 postes das ruas das vilas (2,7%: a pipa 44, a armação 18, o tênis 20, a
-  sacola 8). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
+  sacola 8). **Os presos do poste presos de verdade (a F1 da rota nova, 27/11/2026; o dono, 14/11/2026: o tênis "parece flutuar", "lembra um
+  balão", "o tamanho está grotesco"):** o apoio fino fica no MEIO do bloco vizinho, não na divisa: o braço deitado é a barra de y 22 a 26 e
+  z 6 a 10 no bloco do tênis e da sacola (de través dele), e o cano em pé, a de x 6 a 10 e z 22 a 26 no da pipa e da armação; a 4R supunha
+  o y 16 e o z 16, e as quatro formas ficavam a 6 px dele, no ar. O modelo (`lab/r4_obras.py`, a `pipa`) abraça o apoio: o TÊNIS é um par
+  de `calcado.tenis_pendurado` (cada pé com 4,5 × 2 × 2 px, de bico para baixo, a sola clara de 0,75 px do lado de fora, a biqueira, a
+  língua e a boca escura; torcido 22,5 graus no cadarço; o par com ~5 × 5 px, a boca a 4 px do braço, menor que a cúpula da luminária), e
+  os dois CADARÇOS de 1 px no cinza do cabo da fiação (`r4_cadarco`, RGB 56: a P1 do dono) sobem girados 22,5 graus, dão a volta no braço
+  (os lados a 0,3 px das faces, deitados na de cima) e se amarram no nó em cima dele; a SACOLA sobe para 3 px do braço, com a alça na
+  mesma volta; a PIPA e a ARMAÇÃO mandam a linha esticada até o cano e dão a volta nele (o vão por dentro de x 5,7 a 10,3 e de z 21,7 a
+  26: os lados e a frente a 0,3 px das faces, a de trás deitada na face dele, puxada pela pipa; a linha no barbante velho de 200 anos);
+  na árvore da praça, o tronco é cheio e começa no z 16: o que passa fica dentro dele (um modelo serve aos dois apoios; o ícone do item
+  é a pipa sem a linha, o `pipa_presa_item`). Desde a revisão da F1 (28/11/2026), a sola do tênis tem o solado desenhado (o salto, duas
+  ranhuras e a borda escura, onde a UV lê) e a armação, os restos de papel presos nas varetas (soltos desde a 4R). O `PresosDa4RTest` confere os modelos (os voxels de 1/4 de px: nada dentro do apoio, o abraço dos dois
+  lados, o encosto na face do peso e nenhum pedaço solto) e a amostra (cada preso no apoio que o modelo supõe). A conta não mudou (as
+  mesmas digitais). As reservas da vala vão para a Frota e para a calçada do Carros (`Rua4R.reservas`): desde 12/11/2026, a conta barata, o
   retângulo de cada uma das 8 tentativas da vala da rua sorteada, sem o plano da cidade (antes, a Frota pagava a 4R da cidade inteira e a
   1ª conta da queda foi a 421,9 ms contra a trava de 300); a vala feita é uma delas (o Frente4RTest confere cada uma).
 - **A rodovia e a ferrovia:** o enfeite no vão da rede de madeira perto das vilas, um a cada ~1.600 a 2.000 blocos de rede (a pipa, a armação,

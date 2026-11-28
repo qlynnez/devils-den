@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "devilsden_ruinas:block/relogio_1_rachado",
+    "north": "devilsden_ruinas:block/relogio_1_rachado",
+    "south": "devilsden_ruinas:block/relogio_1_rachado",
+    "east": "devilsden_ruinas:block/letreiro_lado",
+    "west": "devilsden_ruinas:block/letreiro_lado",
+    "up": "devilsden_ruinas:block/letreiro_lado",
+    "down": "devilsden_ruinas:block/letreiro_lado"
+  }
+}

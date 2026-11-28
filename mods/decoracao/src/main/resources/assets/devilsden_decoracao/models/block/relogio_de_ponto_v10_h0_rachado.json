@@ -1,0 +1,165 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_ponto_bege",
+    "d3i_ponto_bege": "devilsden_decoracao:block/d3i_ponto_bege",
+    "mostrador_0_rachado": "devilsden_ruinas:block/relogio_0_rachado",
+    "d3i_cartao": "devilsden_decoracao:block/d3i_cartao"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        0,
+        3
+      ],
+      "to": [
+        9,
+        3.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            12.5,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            12.5,
+            9,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "east": {
+          "uv": [
+            3,
+            12.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "west": {
+          "uv": [
+            3,
+            12.5,
+            11,
+            16.0
+          ],
+          "texture": "#d3i_ponto_bege"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#mostrador_0_rachado"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            3,
+            9,
+            11
+          ],
+          "texture": "#d3i_ponto_bege"
+        }
+      },
+      "rotation": {
+        "origin": [
+          5,
+          0,
+          7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        5,
+        0.2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            15.8,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "south": {
+          "uv": [
+            3,
+            15.8,
+            5,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "east": {
+          "uv": [
+            2,
+            15.8,
+            6,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "west": {
+          "uv": [
+            2,
+            15.8,
+            6,
+            16.0
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "up": {
+          "uv": [
+            3,
+            2,
+            5,
+            6
+          ],
+          "texture": "#d3i_cartao"
+        },
+        "down": {
+          "uv": [
+            3,
+            2,
+            5,
+            6
+          ],
+          "texture": "#d3i_cartao"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4,
+          0,
+          4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

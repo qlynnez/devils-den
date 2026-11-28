@@ -307,6 +307,56 @@ class BlocosDaDecoracaoTest {
 		return c;
 	}
 
+	/** A caixa (6 números a alinhada, 15 a orientada) cabe inteira numa das já postas (com a máscara no fim)? Os 8 cantos dentro: convexas. */
+	private static boolean contidaEmAlguma(double[] a, List<double[]> postas) {
+		double[][] cs = new double[8][3];
+		for (int i = 0; i < 8; i++) {
+			for (int q = 0; q < 3; q++) {
+				if (a.length == 6) {
+					cs[i][q] = ((i >> q) & 1) == 0 ? a[q] : a[q + 3];
+				} else {
+					double v = a[q];
+					for (int k = 0; k < 3; k++) {
+						v += (((i >> k) & 1) == 0 ? -1 : 1) * a[12 + k] * a[3 + 3 * k + q];
+					}
+					cs[i][q] = v;
+				}
+			}
+		}
+		for (double[] b : postas) {
+			boolean todos = true;
+			for (double[] p : cs) {
+				todos &= dentroDa(p, b);
+			}
+			if (todos) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean dentroDa(double[] p, double[] b) {
+		double tol = 1e-6;
+		if (b.length == 7) {
+			for (int q = 0; q < 3; q++) {
+				if (p[q] < b[q] - tol || p[q] > b[q + 3] + tol) {
+					return false;
+				}
+			}
+			return true;
+		}
+		for (int k = 0; k < 3; k++) {
+			double d = 0;
+			for (int q = 0; q < 3; q++) {
+				d += (p[q] - b[q]) * b[3 + 3 * k + q];
+			}
+			if (Math.abs(d) > b[12 + k] + tol) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/** O envelope da caixa (sem a máscara): {x0, y0, z0, x1, y1, z1}. */
 	private static double[] minMax(double[] c) {
 		if (c.length == 6) {
@@ -437,7 +487,8 @@ class BlocosDaDecoracaoTest {
 				}
 				Map<String, List<double[]>> dele = new TreeMap<>();
 				for (Map.Entry<String, List<JsonObject>> e : norte.entrySet()) {
-					// a UNIÃO dos modelos sorteados (o lado seguro, como o lab): as caixas do 1º e, dos outros, as que ele ainda não tem
+					// a UNIÃO dos modelos sorteados (o lado seguro, como o lab): as caixas do 1º e, dos outros, as que ele ainda não tem e que não
+					// cabem inteiras numa já posta (a revisão da F1, 28/11/2026: as alternativas da lista são exclusivas; a contida só inflava o volume)
 					List<double[]> caixas = new ArrayList<>();
 					java.util.Set<String> vistas = new java.util.HashSet<>();
 					for (int k = 0; k < e.getValue().size(); k++) {
@@ -452,7 +503,8 @@ class BlocosDaDecoracaoTest {
 							for (double d : comMascara) {
 								id.append(Math.round(d * 1e4)).append(',');
 							}
-							if (vistas.add(id.toString()) || k == 0) {
+							boolean nova = vistas.add(id.toString());
+							if (k == 0 || nova && !contidaEmAlguma(c, caixas)) {
 								caixas.add(comMascara);
 							}
 						}
