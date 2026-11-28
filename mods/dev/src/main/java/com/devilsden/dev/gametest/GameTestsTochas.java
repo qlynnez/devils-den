@@ -19,8 +19,10 @@ import com.devilsden.criaturas.noite.TesteDoDiretor;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -473,7 +475,10 @@ public class GameTestsTochas implements FabricGameTest {
 		});
 	}
 
-	/** Os blocos das luzes que apagam estão no registro e não dão item (o que sobra da luz não se guarda inteiro). */
+	/**
+	 * Os blocos das luzes que apagam estão no registro, não dão item (o que sobra da luz não se guarda inteiro) e soltam pela tabela de
+	 * loot certa (a de parede pela do chão).
+	 */
 	@GameTest(template = EMPTY_STRUCTURE)
 	public void osBlocosNovosNaoTemItem(GameTestHelper a) {
 		for (Block b : BlocosDasLuzes.TODOS) {
@@ -482,6 +487,17 @@ public class GameTestsTochas implements FabricGameTest {
 		a.assertTrue(BlocosDasLuzes.TOCHA_BAIXA.defaultBlockState().getLightEmission() == BlocosDasLuzes.LUZ_DA_BAIXA, "a luz da chama baixa");
 		a.assertTrue(BlocosDasLuzes.TOCHA_QUEIMADA_PAREDE.getDescriptionId().equals(BlocosDasLuzes.TOCHA_QUEIMADA.getDescriptionId()),
 				"o nome da de parede");
+		// a tabela de loot de cada um (a de parede usa a do chão): na 1ª versão, o dropsLike antes do registro guardava a do ar
+		Block[][] pares = {{BlocosDasLuzes.TOCHA_QUEIMADA, BlocosDasLuzes.TOCHA_QUEIMADA_PAREDE}, {BlocosDasLuzes.TOCHA_BAIXA,
+				BlocosDasLuzes.TOCHA_BAIXA_PAREDE}, {BlocosDasLuzes.TOCHA_BAIXA_ALMAS, BlocosDasLuzes.TOCHA_BAIXA_ALMAS_PAREDE},
+				{BlocosDasLuzes.LANTERNA_APAGADA, BlocosDasLuzes.LANTERNA_APAGADA}};
+		for (Block[] par : pares) {
+			ResourceLocation esperada = BuiltInRegistries.BLOCK.getKey(par[0]).withPrefix("blocks/");
+			for (Block b : par) {
+				a.assertTrue(b.getLootTable().equals(esperada), "a tabela de loot de " + BuiltInRegistries.BLOCK.getKey(b) + ": " + b.getLootTable()
+						+ " (esperada " + esperada + ")");
+			}
+		}
 		a.succeed();
 	}
 }

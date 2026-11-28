@@ -1,6 +1,6 @@
 # A lista da frente J4: as tochas que apagam e a Q50 (b), a cena no fogo
 
-atualizado: 26/11/2026
+atualizado: 27/11/2026
 cobre: a 1ª tarefa da frente J4 da jogabilidade (o pedido em `pedidos/J4.md`; o escopo na seção "G4" do `escopo.md`): o que muda, onde (o arquivo:linha do main `75f4226c`) e a prova de cada linha; as escolhas que são PROPOSTA do agente; o que fica de fora, com a razão
 
 > O dono, 22/11/2026: "Uma lógica em que as tochas apagam na chuva e apagam depois de algum tempo, quando você deixa elas colocadas no
@@ -76,3 +76,21 @@ sobre um índice:
 - **A medida da fração no jogo**: as arenas da V5-p2 são do integrador, depois da junção com a J3 (o comum da jogabilidade, item 6).
 - **As digitais**: nenhuma muda. Nenhuma tocha é gerada ("nada gerado aceso"), a Q50 só mexe no diretor, e os blocos novos entram no
   registro sem tocar em nenhuma planta. A prova é o trem.
+
+## O andamento (27/11/2026)
+
+- **Feito no ramo `ajuste-j4`:** todas as linhas (A1 a A14, B1 a B5, C1 a C4) e a lição nova
+  `o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado` (com as duas linhas do índice; a contagem fica para a junção).
+- **O JUnit** (26/11/2026, na vaga leve): o `LuzesQueApagamTest` 3 de 3 (a chuva: 4,9 s na mediana, 95% em 20,8 s, 94,5% até 20 s; a
+  tocha de 3,0 a 6,0 min, a lanterna de 10,0 a 15,0, a janela de 20 a 40 s; o anexo volta igual); o `AbrigoTest` 5 de 5; o
+  `LinguasDasCriaturasTest` 1 de 1. O módulo dev compila (o `:dev:compileJava`, 27/11/2026).
+- **Os GameTests no cliente** (o roteiro `ajuste-j4-gametests`, 27/11/2026 23:14, o mundo Devils Den, a semente 20261003): 8 de 9 na 1ª
+  rodada (o tempo e a chama baixa, o `setBlock`, o pilar, a lanterna e a abóbora, os blocos sem item, nunca dentro do fogo, o da V5
+  invertido e a chuva, na Floresta Morta). O do graveto FALHOU ("a acesa arrancada depois dos 3 s: 1 tocha(s), 0 graveto(s)"): o relógio
+  saía no `PlayerBlockBreakEvents.AFTER`, que a Fabric dispara no `Block.destroy`, ANTES do loot. Consertado no `41745d69`: o relógio da
+  luz que saiu sai no próximo pulso (o tique que cai no lugar sem a luz). O do recuo (`aEncenadaRecuaDoCalorENaoFoge`) não roda no cliente
+  (o diretor de verdade tica as encenações junto): vai só no trem.
+- **A sequência no jogo** (o `/dd criatura abrigo tocha relogio 20`): a chama baixa no 1º pulso (`[abrigo] chama_baixou ... a tocha, a
+  chama baixa`) e o apagar em 400 tiques (`[abrigo] tocha_apagou ... 20.0 s ... a tocha, pelo tempo`).
+- **As fotos:** a 1ª rodada saiu com a câmera virada para o norte (o yaw 180 do `tp`), de costas para a cena; o roteiro foi refeito (o
+  yaw 0, a laje sob cada câmera).
