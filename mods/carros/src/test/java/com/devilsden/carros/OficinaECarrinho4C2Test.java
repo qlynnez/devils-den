@@ -89,7 +89,8 @@ class OficinaECarrinho4C2Test {
 				int k1 = Math.floorDiv((int) Math.floor(c.z()), 16) * 16;
 				QuedasNaMetropole.NoChunk qm = QuedasNaMetropole.perto(r, k0, k1, k0 + 15, k1 + 15);
 				Estacionar.DeAntes da = RegraDa4C2.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, k0, k1, qm, false));
-				Estacionar.DeAntes dh = Estacionar.veiculosDoChunk(r, k0, k1, qm, false);
+				// a F6 da rota nova (28/11/2026) fica de fora: as variações do articulado e os carros que elas tiram têm a prova delas (ArticuladosTest)
+				Estacionar.DeAntes dh = RegraDaF6.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, k0, k1, qm, false));
 				assertTrue(da.carros().contains(antes) && !da.carros().contains(c), "na regra de antes, o caminhão de rodas");
 				assertTrue(dh.carros().contains(c) && !dh.carros().contains(antes), "com a 2ª parte, o caminhão nos cavaletes no lugar do de rodas");
 				assertTrue(dh.pose(c).base9().falta(1), "o caminhão do chunk com os pneus de trás");

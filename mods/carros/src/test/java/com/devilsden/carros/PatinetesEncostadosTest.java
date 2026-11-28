@@ -245,7 +245,8 @@ class PatinetesEncostadosTest {
 				final int cz = (int) k * 16;
 				QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
 				List<Carro> antes = RegraDa4C2.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false)).carros();
-				List<Carro> hoje = Estacionar.veiculosDoChunk(r, cx, cz, q, false).carros();
+				// a F6 da rota nova (28/11/2026) fica de fora: as variações do articulado e os carros que elas tiram têm a prova delas (ArticuladosTest)
+				List<Carro> hoje = RegraDaF6.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false)).carros();
 				n.merge("chunks", 1, Integer::sum);
 				// cada patinete de antes que virou o encostado: no mesmo índice de hoje está o encostado dele (a troca no lugar da lista)
 				for (Carro a : antes) {

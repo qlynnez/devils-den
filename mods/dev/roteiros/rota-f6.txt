@@ -255,3 +255,7 @@ comando dd veiculos4c perto onibus_articulado 0 diagonal_tras 10 4
 sincronizar 3000
 esperar 150
 foto f6_mundo_articulado_0_tras
+# os motivos das variações que não couberam nas buscas desta rodada (o /dd articulados motivos, no log: a medida do jogo)
+comando dd articulados motivos
+sincronizar 2000
+esperar 40
