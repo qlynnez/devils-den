@@ -423,7 +423,10 @@ public class GameTestsSusto implements FabricGameTest {
 		a.runAfterDelay(1, () -> Fogueiras.definirLenha(a.getLevel(), a.absolutePos(fogueira), 2 * Fogueiras.MINUTO));
 		CriaturaDoVirus c = criatura(a, 4, 13, 0x6270L, 3);
 		GameTestsV4Abrigo.aoFim(a, 400, c, j);
-		nuncaAssusta(a, j, c, 200, "perto da fogueira", () -> a.assertTrue(c.caca().fogueiraSegura(j), "a fogueira não o segura"));
+		nuncaAssusta(a, j, c, 200, "perto da fogueira", () -> a.assertFalse(Percepcao.semLuz(j),
+				"a fogueira acesa a 1 bloco não ilumina os olhos dele: " + Percepcao.luzDeBlocoNosOlhos(j)));
+		// a lista das fogueiras é da navegação dela (refeita a cada 10 tiques, com a IA ligada): no meio da caça, ela o segura
+		a.runAfterDelay(LIGA + 100, () -> a.assertTrue(c.caca().fogueiraSegura(j), "a fogueira acesa não o segura"));
 	}
 
 	/** Através do painel de vidro (ela o vê, mas não há a linha do golpe), nenhum susto. */
