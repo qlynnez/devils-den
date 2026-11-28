@@ -90,8 +90,17 @@ class AlcanceDoEnumTest {
 				double rr = Math.toRadians(r);
 				Carro c = new Carro(tt, px + Math.sin(rr) * Articulados.PIVO_NA_TRAS, pz - Math.cos(rr) * Articulados.PIVO_NA_TRAS, 0, r, 0, 0,
 						Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, ex, 0, 1);
-				for (Carro p : List.of(c, Articulados.narizNoChao(c), Articulados.deLado(c, 1, queda), Articulados.deLado(c, -1, queda))) {
-					aoLongo = Math.max(aoLongo, quinaMaisLonge(p));
+				// de rodas e de nariz no chão na rampa de 1/12 (a arfagem do ônibus, até 4,76 graus); de lado, com a arfagem dos degraus (até a
+				// ARFAGEM_DA_TOMBADA)
+				for (float i : new float[] {-RAMPA, 0, RAMPA}) {
+					Carro ci = c.comGiro(c.rumo(), i, 0);
+					aoLongo = Math.max(aoLongo, Math.max(quinaMaisLonge(ci), quinaMaisLonge(Articulados.narizNoChao(ci))));
+				}
+				for (int lado : new int[] {1, -1}) {
+					Carro d = Articulados.deLado(c, lado, queda);
+					for (double i = -Articulados.ARFAGEM_DA_TOMBADA; i <= Articulados.ARFAGEM_DA_TOMBADA + 1e-9; i += 1) {
+						aoLongo = Math.max(aoLongo, quinaMaisLonge(d.comGiro(d.rumo(), (float) i, d.rolagem())));
+					}
 				}
 			}
 		}
@@ -102,25 +111,56 @@ class AlcanceDoEnumTest {
 					Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 1);
 			Carro t = new Carro(tt, Math.sin(ra) * Articulados.PIVO_NA_TRAS, -pivo - Math.cos(ra) * Articulados.PIVO_NA_TRAS, 0, (float) a, 0, 0,
 					Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, ex, 0, 1);
-			aoLongo = Math.max(aoLongo, Math.max(quinaMaisLonge(f), quinaMaisLonge(t)));
+			// a da frente na rampa de 1/12; a de trás pendurada no pivô, com a arfagem até 15 graus (o penduradaNoPivo)
+			for (float i : new float[] {-15, -RAMPA, 0, RAMPA, 15}) {
+				aoLongo = Math.max(aoLongo, Math.max(quinaMaisLonge(f.comGiro(f.rumo(), Math.max(-RAMPA, Math.min(RAMPA, i)), 0)),
+						quinaMaisLonge(t.comGiro(t.rumo(), i, 0))));
+			}
 		}
 		// de lado: a largura da pista das caixas (a da rua inteira; a do lado do canteiro, na avenida)
 		double deLado = Math.max(2 * (Povoados.Via.RUA.meiaPista + 0.1), Povoados.Via.AVENIDA.meiaPista - Estrada.CANTEIRO + 0.2);
-		// o carro tirado: a coluna em comum e a meia diagonal do maior tipo da rua
+		// o carro tirado: a coluna em comum e, do meio dele à quina mais longe, por eixo, em qualquer pose da Frota (de rodas, batido na
+		// diagonal até 35 graus de rolagem, virado de lado, capotado; a arfagem até 10)
 		double carro = 0;
 		for (TipoDeCarro t : TipoDeCarro.values()) {
-			if (t.categoria.daRua()) {
-				carro = Math.max(carro, Math.hypot(t.comprimento / 32.0, t.largura / 32.0));
+			if (!t.categoria.daRua()) {
+				continue;
+			}
+			for (float rol : new float[] {0, 20, -20, 35, -35, 90, -90, 180}) {
+				for (float inc : new float[] {-10, 0, 10}) {
+					for (float r : new float[] {0, 30, 45, 60, 90}) {
+						Carro c = new Carro(t, 0, 0, 0, r, inc, rol, Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 1);
+						carro = Math.max(carro, quinaPorEixo(c));
+					}
+				}
 			}
 		}
-		double precisa = Math.max(aoLongo, deLado) + Math.sqrt(2) + carro;
-		System.out.printf(java.util.Locale.ROOT, "[medida] a margem do perto pelas constantes: a quina mais longe ao longo da rua %.2f blocos, a pista de "
-				+ "lado %.2f, o carro tirado %.2f (a coluna e a meia diagonal); precisa de %.2f mais o alcance da rua (%d): %.2f; a margem %d%n", aoLongo,
-				deLado, Math.sqrt(2) + carro, precisa, TipoDeCarro.ALCANCE_DA_RUA, precisa + TipoDeCarro.ALCANCE_DA_RUA, Articulados.MARGEM_DO_PERTO);
+		// a coluna em comum: por eixo, 1 bloco
+		double precisa = Math.max(aoLongo, deLado) + 1 + carro;
+		System.out.printf(java.util.Locale.ROOT, "[medida] a margem do perto pelas constantes, o pior caso parcela por parcela: a quina mais longe ao longo "
+				+ "da rua %.2f blocos, a pista de lado %.2f, a coluna em comum 1, o carro tirado %.2f (do meio à quina, por eixo, em qualquer pose); "
+				+ "precisa de %.2f mais o alcance da rua (%d): %.2f; a margem %d%n", aoLongo, deLado, carro, precisa, TipoDeCarro.ALCANCE_DA_RUA,
+				precisa + TipoDeCarro.ALCANCE_DA_RUA, Articulados.MARGEM_DO_PERTO);
 		assertTrue(Articulados.MARGEM_DO_PERTO - TipoDeCarro.ALCANCE_DA_RUA >= precisa, "a margem do Articulados.perto não cobre o carro tirado mais longe");
 	}
 
 	/** A distância ao longo da rua (|z|, do meio do ônibus em 0) da quina mais longe das caixas da colisão do carro. */
+	/** A rampa maior da rua da metrópole (graus: 1/12, a arfagem do ônibus nela). */
+	private static final float RAMPA = (float) Math.toDegrees(Math.atan(1 / 12.0));
+
+	/** A distância por eixo (a maior de |x| e |z|, do meio do carro em 0) da quina mais longe das caixas da colisão. */
+	private static double quinaPorEixo(Carro c) {
+		Postura.Matriz m = Postura.matriz(c);
+		double max = 0;
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				max = Math.max(max, Math.max(Math.abs(w[0]), Math.abs(w[2])));
+			}
+		}
+		return max;
+	}
+
 	private static double quinaMaisLonge(Carro c) {
 		Postura.Matriz m = Postura.matriz(c);
 		double max = 0;

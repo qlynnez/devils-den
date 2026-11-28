@@ -154,10 +154,18 @@ class ArticuladosTest {
 	 * A DIGITAL DO MAIN (a revisão da F6, 28/11/2026): a projeção do Par de antes da F6 (a frente, a de trás, o giro, a pose, a cena e a chave, de
 	 * todos os articulados das metrópoles dos mundos 11 e 22, na ordem: rua por rua, ônibus por ônibus), tirada do 9f36fc1f (o main de antes da
 	 * F6) por uma sonda compilada contra as fontes dele. Na regra de antes, a Corrente tem de dar a mesma, número a número.
+	 * <p>
+	 * REFAZER SÓ A PARTIR DO MAIN SEM A F6, NUNCA DO RAMO (colar o valor que o ramo imprime faz a F6 provar contra ela mesma). A receita, no doc
+	 * 09 (a seção "Na conta" da F6): o git archive do main, o javac do carros dele contra o classpath do build, e uma sonda com o mesmo laço do
+	 * asVariacoesSaemSoEntreOsQueJaCabem e a mesma projeção ('var p = Articulados.doOnibus(r, t, c)' serve ao Par e à Corrente).
 	 */
 	static final long DIGITAL_DO_MAIN = 0xF20E6955D274C4CBL;
-	/** A digital da F6 ligada (as Correntes inteiras: as caixas, as poses, os giros, a cena, a chave, a variação e os carros tirados). */
-	static final long DIGITAL_DA_F6 = 0xA1CC591089F0A5CAL;
+	/**
+	 * A digital da F6 ligada (as Correntes inteiras: as caixas, as poses, os giros, a cena, a chave, a variação e os carros tirados). Muda com a
+	 * F6 de propósito: na reverificação (28/11/2026) passou de 0xA1CC591089F0A5CAL para esta (o canivete até 27 graus, a rasgada na de trás
+	 * pendurada, a lataria, a separação dos tetos no lugar da descida e a tombada nos degraus).
+	 */
+	static final long DIGITAL_DA_F6 = 0xB01AC63CC933D988L;
 
 	/** A digital (FNV-1a de 64 bits sobre o texto de cada articulado, um por linha). */
 	static long digital(long h, String s) {
@@ -177,7 +185,9 @@ class ArticuladosTest {
 		double[] canivete = {Double.MAX_VALUE, 0};
 		double[] recuo = {Double.MAX_VALUE, 0};
 		double[] rodasDeTras = {0};
-		double[] chaoDaTombada = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		double[] lataria = {-Double.MAX_VALUE};
+		// a face de baixo da tombada: o maior vão, a fração da face a 6 px ou mais e as tombadas em rampa
+		double[] faceDaTombada = {0, 0};
 		long digitalDeAntes = DIGITAL_VAZIA;
 		long digitalDaF6 = DIGITAL_VAZIA;
 		double maiorNariz = 0;
@@ -255,7 +265,7 @@ class ArticuladosTest {
 							}
 							case CANIVETE -> {
 								double g = Math.abs(hoje.giro());
-								assertTrue(g >= Articulados.CANIVETE_MINIMO - 1e-4 && g <= Articulados.CANIVETE_MAXIMO + 1e-4, doQue + ": o canivete a " + g);
+								assertTrue(g >= Articulados.CANIVETE_MINIMO - 1e-4 && g <= Articulados.CANIVETE_ATE + 1e-4, doQue + ": o canivete a " + g);
 								assertEquals(diferenca(tr.rumo(), f.rumo()), hoje.giro(), 1e-3, doQue + ": o giro do canivete");
 								assertTrue(junta(f, tr) <= Articulados.JUNTA_MAXIMA + 1e-9, doQue + ": o pivô do canivete separado");
 								assertEquals(-hoje.giro() / 2, hoje.pose().base9().giroCasa(), 1e-4, doQue + ": a sanfona do canivete fora do meio");
@@ -266,6 +276,24 @@ class ArticuladosTest {
 								assertTrue(fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL,
 										doQue + ": uma roda de trás do canivete fora do asfalto: " + java.util.Arrays.toString(fo));
 								rodasDeTras[0] = Math.max(rodasDeTras[0], Math.max(Math.abs(fo[2]), Math.abs(fo[3])));
+								// a lataria dela fora do degrau (a reverificação da F6: o balanço de trás entrava até 7,7 px)
+								assertTrue(!Frota.latariaNoDegrau(tr, t, r.greide()), doQue + ": a lataria de trás do canivete dentro do degrau");
+								lataria[0] = Math.max(lataria[0], Frota.latariaEntra(tr, t, r.greide()));
+								// a de trás com outra arfagem que a da frente leva a rasgada (a sanfona inteira só gira no giro)
+								if (Math.abs(tr.inclinacao() - f.inclinacao()) > Articulados.ARFAGEM_DA_INTEIRA) {
+									assertTrue(rasgada, doQue + ": a sanfona inteira com a de trás pendurada no degrau");
+								}
+								// os tetos fora do mesmo plano onde as quinas se cruzam: a da frente subiu 1/8 de px sem mudar célula nenhuma (nenhum bloco do
+								// mundo muda, nenhum cai na laje); a da frente de antes é a do assento dela
+								if (g > Articulados.QUINAS_SE_CRUZAM) {
+									Carro f0 = Frota.assentarNaPista(f, t, r.greide(), r.desgaste());
+									if (Math.abs(f.chao() - f0.chao() - Articulados.SEPARACAO_DOS_TETOS) < 1e-6) {
+										assertTrue(Articulados.mesmasCelulas(f, f0), doQue + ": a separação dos tetos mudou as células da caixa da frente");
+										n.merge("canivete_tetos_separados", 1, Integer::sum);
+									} else {
+										n.merge("canivete_tetos_juntos", 1, Integer::sum);
+									}
+								}
 								canivete[0] = Math.min(canivete[0], g);
 								canivete[1] = Math.max(canivete[1], g);
 								n.merge(rasgada ? "canivete_rasgado" : "canivete_inteiro", 1, Integer::sum);
@@ -295,16 +323,51 @@ class ArticuladosTest {
 								assertEquals(Postura.Jeito.DE_LADO, Postura.Jeito.de(tr.rolagem()), doQue + ": o jeito da tombada");
 								assertTrue(Articulados.atras(f, tr), doQue + ": a tombada dentro da da frente");
 								assertTrue(Articulados.naPistaToda(t, tr, c), doQue + ": a tombada fora da pista");
-								// de lado NO CHÃO (a linha 7 da lista; a revisão da F6): o assento de todo carro virado (a base mais baixa no topo mais alto do
-								// que a apoia) não a move, e a quina mais baixa fica no asfalto debaixo dela (até o meio bloco de um degrau acima dele)
+								// de lado NO CHÃO (a linha 7 da lista; a reverificação da F6: a FACE DE BAIXO INTEIRA, não uma quina): o assento de todo carro
+								// virado não a move; nenhum ponto da face dentro do asfalto; ela encosta dos dois lados do meio dela (a tábua na escada); e
+								// nenhuma das pontas fica sobre um degrau mais baixo que o apoio mais perto dela (a ponta no ar)
 								assertEquals(tr.chao(), Frota.assentarNaPista(tr, t, r.greide(), r.desgaste()).chao(), 1e-9, doQue + ": a tombada fora do assento");
-								double[] baixo = quinaMaisBaixa(tr);
-								double apoio = Frota.apoioDaRoda(t, r.greide(), r.desgaste(), baixo[0], baixo[2]);
-								if (!Double.isNaN(apoio)) {
-									double v = baixo[1] - apoio;
-									assertTrue(v >= -1 / 16.0 - 1e-9 && v <= 0.5 + 1 / 16.0, doQue + ": a quina mais baixa da tombada a " + v * 16 + " px do asfalto");
-									chaoDaTombada[0] = Math.min(chaoDaTombada[0], v);
-									chaoDaTombada[1] = Math.max(chaoDaTombada[1], v);
+								Articulados.FaceDeBaixo fb = Articulados.faceDeBaixo(tr, t, r.greide());
+								double[] encosta = {Double.NaN, Double.NaN};
+								double[] apoioDoEncosto = {Double.NaN, Double.NaN};
+								int pontos = 0;
+								int noAr = 0;
+								double apoioMin = Double.MAX_VALUE;
+								double apoioMax = -Double.MAX_VALUE;
+								for (int i = 0; i < fb.u().length; i++) {
+									if (Double.isNaN(fb.apoio()[i])) {
+										continue;
+									}
+									double vao = fb.face()[i] - fb.apoio()[i];
+									assertTrue(vao >= -1 / 16.0 - 1e-9, doQue + ": a face da tombada a " + vao * 16 + " px dentro do asfalto");
+									pontos++;
+									noAr += vao >= 6 / 16.0 ? 1 : 0;
+									faceDaTombada[0] = Math.max(faceDaTombada[0], vao);
+									apoioMin = Math.min(apoioMin, fb.apoio()[i]);
+									apoioMax = Math.max(apoioMax, fb.apoio()[i]);
+									if (vao <= 1 / 16.0) {
+										int lado = fb.u()[i] < 0 ? 0 : 1;
+										// o encosto mais perto de cada ponta: o primeiro do lado de trás (u < 0) e o último do lado de lá
+										if (lado == 0 && Double.isNaN(encosta[0]) || lado == 1) {
+											encosta[lado] = fb.u()[i];
+											apoioDoEncosto[lado] = fb.apoio()[i];
+										}
+									}
+								}
+								assertTrue(!Double.isNaN(encosta[0]) && !Double.isNaN(encosta[1]), doQue + ": a tombada não encosta dos dois lados do meio");
+								double primeira = Double.NaN;
+								double ultima = Double.NaN;
+								for (int i = 0; i < fb.u().length; i++) {
+									if (!Double.isNaN(fb.apoio()[i])) {
+										ultima = fb.apoio()[i];
+										primeira = Double.isNaN(primeira) ? fb.apoio()[i] : primeira;
+									}
+								}
+								assertTrue(primeira >= apoioDoEncosto[0] - Articulados.DEGRAU_DA_PONTA && ultima >= apoioDoEncosto[1] - Articulados.DEGRAU_DA_PONTA,
+										doQue + ": uma ponta da tombada no ar, sobre o degrau de baixo");
+								faceDaTombada[1] = Math.max(faceDaTombada[1], noAr / (double) pontos);
+								if (apoioMax - apoioMin > 1e-6) {
+									n.merge("tombada_em_rampa", 1, Integer::sum);
 								}
 								n.merge(tr.rolagem() > 0 ? "tombada_na_direita" : "tombada_na_esquerda", 1, Integer::sum);
 								assertTrue(!encostaEmAlguem(r, f, tr, c), doQue + ": um veículo encostado na tombada");
@@ -315,9 +378,10 @@ class ArticuladosTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) nos mundos 11 e 22: %s; o canivete de %.1f a %.1f graus; as rodas de "
-				+ "trás do canivete até %.2f px do asfalto; o pivô da desengatada a %.2f a %.2f blocos; o nariz até %.1f px do chão; a quina mais baixa da "
-				+ "tombada de %.2f a %.2f px do asfalto debaixo dela; as tentativas que não couberam, por motivo: %s%n", n, canivete[0], canivete[1],
-				rodasDeTras[0] * 16, recuo[0], recuo[1], maiorNariz * 16, chaoDaTombada[0] * 16, chaoDaTombada[1] * 16, new TreeMap<>(Articulados.MOTIVOS));
+				+ "trás do canivete até %.2f px do asfalto, a lataria dela até %.2f px dentro do degrau; o pivô da desengatada a %.2f a %.2f blocos; o nariz "
+				+ "até %.1f px do chão; a face de baixo da tombada com o maior vão de %.2f px e até %.0f%% dela a 6 px ou mais; as tentativas que não "
+				+ "couberam, por motivo: %s%n", n, canivete[0], canivete[1], rodasDeTras[0] * 16, lataria[0] * 16, recuo[0], recuo[1], maiorNariz * 16,
+				faceDaTombada[0] * 16, faceDaTombada[1] * 100, new TreeMap<>(Articulados.MOTIVOS));
 		System.out.printf(Locale.ROOT, "[medida] as digitais do articulado nos mundos 11 e 22: o de antes da F6 0x%016XL (o main, 9f36fc1f: 0x%016XL); "
 				+ "com a F6 0x%016XL%n", digitalDeAntes, DIGITAL_DO_MAIN, digitalDaF6);
 		// um zero na medida é defeito: cada variação e o de antes
@@ -376,6 +440,10 @@ class ArticuladosTest {
 	}
 
 	// ============================================================================================== a prova do limite (o molde: a 4C2)
+	/**
+	 * A PROVA DO LIMITE: a F6 ligada contra a regra de antes DELA (a prova contra o main é a digital do Par, no asVariacoesSaemSoEntreOsQueJaCabem):
+	 * nos chunks da amostra, fora do articulado tudo igual e na mesma ordem, menos os carros soltos da Frota que as variações tiram.
+	 */
 	@Test
 	void aRegraDeAntesSaiExataEAF6SoMudaODela() {
 		Rodovias r = ComposicoesTest.mundo(11);
@@ -607,7 +675,9 @@ class ArticuladosTest {
 				if (solta) {
 					assertTrue(Articulados.atras(a, b), it.cena() + ": a solta dentro da de antes");
 				} else {
-					assertEquals(0, distancia(Articulados.ponto(a, pivoAtras), Articulados.ponto(b, -Articulados.PIVO_NA_TRAS)), 1e-9, it.cena() + ": a junta " + i);
+					// a junta inteira (a da frente pode ter subido a separação dos tetos: a pose do mundo)
+					assertEquals(0, distancia(Articulados.ponto(a, pivoAtras), Articulados.ponto(b, -Articulados.PIVO_NA_TRAS)), Articulados.SEPARACAO_DOS_TETOS + 1e-9,
+							it.cena() + ": a junta " + i);
 					assertEquals(-diferenca(b.rumo(), a.rumo()) / 2, it.poses().get(i).base9().giroCasa(), 1e-3, it.cena() + ": a sanfona " + i);
 				}
 				int bit = b.tipo().bit("sanfona_rasgada");
@@ -645,9 +715,11 @@ class ArticuladosTest {
 	 */
 	@Test
 	void oCaniveteForcadoNaRampaNaoDeixaARodaDeTrasForaDoAsfalto() {
-		double[][] lugares = {{11, 7054.80, 53812.37}, {22, 3805.20, 20960.73}};
+		// os 2 ônibus das rodas de trás (a revisão) e o da lataria (a reverificação: o balanço de trás no degrau de cima)
+		double[][] lugares = {{11, 7054.80, 53812.37}, {22, 3805.20, 20960.73}, {11, 14285.00, 41923.30}};
 		int canivetes = 0;
 		long recusas = 0;
+		long recusasDaLataria = 0;
 		for (double[] lg : lugares) {
 			Rodovias r = ComposicoesTest.mundo((long) lg[0]);
 			Trecho tb = null;
@@ -665,7 +737,8 @@ class ArticuladosTest {
 			final Carro c = bus;
 			Articulados.Corrente antes = RegraDaF6.naRegraDeAntes(() -> Articulados.doOnibus(r, t, c));
 			assertNotNull(antes, "o articulado do ônibus da sonda");
-			long antesDaRecusa = recusas();
+			long antesDaRecusa = recusas("canivete/rodas_de_tras");
+			long antesDaLataria = recusas("canivete/lataria");
 			for (int k = 0; k < 12; k++) {
 				java.util.SplittableRandom q = new java.util.SplittableRandom(Povoados.mistura(antes.chave() ^ 0x5EED_0000L ^ k));
 				Articulados.Corrente cv = Articulados.canivete(new Articulados.Lugar(r, t, c), antes, q, Articulados.SEM_A_SANFONA);
@@ -676,16 +749,21 @@ class ArticuladosTest {
 				double[] fo = Frota.folgas(cv.tras(), t, r.greide(), r.desgaste());
 				assertTrue(fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL,
 						"o canivete forçado em (" + c.x() + ", " + c.z() + "), sorteio " + k + ": uma roda de trás fora do asfalto: " + java.util.Arrays.toString(fo));
+				assertTrue(!Frota.latariaNoDegrau(cv.tras(), t, r.greide()), "o canivete forçado em (" + c.x() + ", " + c.z() + "), sorteio " + k
+						+ ": a lataria de trás dentro do degrau");
 			}
-			recusas += recusas() - antesDaRecusa;
+			recusas += recusas("canivete/rodas_de_tras") - antesDaRecusa;
+			recusasDaLataria += recusas("canivete/lataria") - antesDaLataria;
 		}
-		System.out.printf(Locale.ROOT, "[medida] o canivete forçado nos 2 ônibus em rampa da sonda (12 sorteios cada): %d canivetes, todos com as rodas de "
-				+ "trás no asfalto; %d tentativas recusadas pelas rodas de trás%n", canivetes, recusas);
+		System.out.printf(Locale.ROOT, "[medida] o canivete forçado nos 3 ônibus em rampa das sondas (12 sorteios cada): %d canivetes, todos com as rodas de "
+				+ "trás no asfalto e a lataria fora do degrau; %d tentativas recusadas pelas rodas de trás e %d pela lataria%n", canivetes, recusas,
+				recusasDaLataria);
 		assertTrue(recusas > 0, "o caso forçado não passou pela recusa das rodas de trás");
+		assertTrue(recusasDaLataria > 0, "o caso forçado não passou pela recusa da lataria");
 	}
 
-	private static long recusas() {
-		java.util.concurrent.atomic.AtomicLong a = Articulados.MOTIVOS.get("canivete/rodas_de_tras");
+	private static long recusas(String motivo) {
+		java.util.concurrent.atomic.AtomicLong a = Articulados.MOTIVOS.get(motivo);
 		return a == null ? 0 : a.get();
 	}
 

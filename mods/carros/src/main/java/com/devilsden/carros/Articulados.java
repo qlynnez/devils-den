@@ -149,21 +149,35 @@ public final class Articulados {
 	/** O sorteio do toco (à parte: o bit 5 entrou depois, e o sorteio das variações segue o mesmo). */
 	public static final long SAL_DO_TOCO = 0xA1FA_7601L;
 	/**
-	 * A aba fica na direita, o lado de fora das dobras do mundo (o giro do mundo é positivo: a ponta de trás vai para a esquerda): com o giro
-	 * abaixo de -ABA_ATE graus ela entraria na caixa de trás (a conta S·R·S do modelo: a aba aberta chega a 3,75 px da face da caixa e anda
-	 * 25 px de lado), e na tombada ela entraria no asfalto ou ficaria em pé. Ali ela falta (o bit 2).
+	 * A aba fica na direita, o lado de fora das dobras do mundo (o giro do mundo é positivo: a ponta de trás vai para a esquerda), aberta para
+	 * DENTRO (a reverificação da F6, 28/11/2026: aberta para fora, ela passava do meio-fio, sobre a calçada e o banco do ponto): com o giro
+	 * abaixo de -ABA_ATE graus ela entraria na caixa de trás (a conta S·R·S do modelo), e na tombada ela entraria no asfalto ou ficaria em pé.
+	 * Ali ela falta (o bit 2).
 	 */
 	static final double ABA_ATE = 1;
 	/**
 	 * O canivete acima disto (graus): do lado de fora, as faixas da rasgada deixam de encostar nas caixas (a 28,4 graus) e a de baixo fica presa
-	 * só pela tira daquele lado; as duas tiras ficam (os bits 1 e 3 limpos: nada solto no ar).
+	 * só pela tira daquele lado; as duas tiras ficam (os bits 1 e 3 limpos: nada solto no ar). Com o CANIVETE_ATE, uma guarda para quando o
+	 * dono decidir o ângulo.
 	 */
 	static final double TIRAS_PRESAS = 27;
 	/**
-	 * A caixa de trás do canivete desce isto (blocos, 1/4 de px: a roda dela 1/4 de px no asfalto): os tetos das duas caixas, na mesma altura
-	 * na rua plana, se cruzam na cunha das quinas acima de 22,6 graus e brigariam no mesmo plano (o z-fighting visto de cima).
+	 * O ângulo do canivete ATÉ O DONO DECIDIR (graus; a reverificação da F6, 28/11/2026): a lista pede de 20 a 60 (CANIVETE_MAXIMO), a pista
+	 * deixa ~33, e a junta fecha bem só até ~27 (a parede de fora da sanfona inteira sai do anel a 27,2 graus; as faixas da rasgada, a 28,4).
+	 * O sorteio vai de CANIVETE_MINIMO a isto.
 	 */
-	static final double DESCIDA_DA_DE_TRAS = 1 / 64.0;
+	static final double CANIVETE_ATE = 27;
+	/** As quinas de dentro das duas caixas se cruzam acima disto (graus: o pivô a 4 px da ponta, 40 px de largura). */
+	static final double QUINAS_SE_CRUZAM = 22.6;
+	/**
+	 * Acima de QUINAS_SE_CRUZAM, a caixa da FRENTE sobe isto (blocos, 1/8 de px): os tetos, as testeiras, as vigas e as soleiras das duas
+	 * caixas, na mesma altura na rua plana, se cruzam na cunha das quinas e brigariam no mesmo plano (o z-fighting); com 1/8 de px, nenhuma
+	 * face de cima ou de baixo das duas, a casa inclusa, fica no plano da outra de 20 a 37 graus. Só onde as células da caixa ficam as mesmas
+	 * (a reverificação da F6: a descida de 1/4 de px da de trás punha o bloco do meio na laje do asfalto).
+	 */
+	static final double SEPARACAO_DOS_TETOS = 1 / 128.0;
+	/** A arfagem de uma caixa em relação à outra acima da qual o canivete leva a rasgada (graus: a sanfona inteira gira só no giro). */
+	static final double ARFAGEM_DA_INTEIRA = 1;
 
 	/**
 	 * As tentativas das variações que não couberam, por motivo (a F6: a medida do ArticuladosTest, o porquê da raridade de cada uma; só conta,
@@ -661,7 +675,8 @@ public final class Articulados {
 	 * para o lado do ônibus (DESVIOS_DO_CANIVETE). A junta inteira (o pivô das duas junto, como o de antes).
 	 */
 	static Corrente canivete(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
-		double sorteado = CANIVETE_MINIMO + (CANIVETE_MAXIMO - CANIVETE_MINIMO) * q.nextDouble();
+		// o ângulo até o dono decidir (CANIVETE_ATE: a junta fecha bem só até ~27 graus); o mesmo número do sorteio, na faixa nova
+		double sorteado = CANIVETE_MINIMO + (CANIVETE_ATE - CANIVETE_MINIMO) * q.nextDouble();
 		double fracao = 0.3 + 0.4 * q.nextDouble();
 		boolean rasga = q.nextDouble() < RASGADA_NO_CANIVETE;
 		Carro f0 = antes.frente();
@@ -694,9 +709,6 @@ public final class Articulados {
 					double pz = pivo[2];
 					Carro f = f0.comGiro(rumoF, l.bus.inclinacao(), 0).comLugar(px + hfx * PIVO_NA_FRENTE, pz + hfz * PIVO_NA_FRENTE, l.bus.chao());
 					Carro tr = t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao());
-					if (rasga) {
-						tr = comARasgada(tr);
-					}
 					// o V escorrega de lado até caber na pista (o menor desvio): o ônibus que deu o canivete saiu da faixa dele
 					double d = desvioParaCaber(l.t, l.bus, List.of(f, tr));
 					if (Double.isNaN(d)) {
@@ -722,14 +734,14 @@ public final class Articulados {
 						continue;
 					}
 					// assentadas, as quinas de cima andam com a rolagem e a arfagem (um a dois px): escorrega de novo (de lado, pela normal da rua: a
-					// estação de cada roda não muda) e confere; a de trás desce DESCIDA_DA_DE_TRAS (os tetos fora do mesmo plano)
+					// estação de cada roda não muda) e confere
 					double d2 = desvioParaCaber(l.t, l.bus, List.of(f, tr));
 					if (Double.isNaN(d2)) {
 						motivo("canivete/largura");
 						continue;
 					}
 					f = f.comLugar(f.x() + d2 * nx * -s, f.z() + d2 * nz * -s, f.chao());
-					tr = tr.comLugar(tr.x() + d2 * nx * -s, tr.z() + d2 * nz * -s, tr.chao() - DESCIDA_DA_DE_TRAS);
+					tr = tr.comLugar(tr.x() + d2 * nx * -s, tr.z() + d2 * nz * -s, tr.chao());
 					if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
 						motivo("canivete/pista_assentado");
 						continue;
@@ -740,6 +752,25 @@ public final class Articulados {
 					if (!rodasDeTrasNoChao(tr, l)) {
 						motivo("canivete/rodas_de_tras");
 						continue;
+					}
+					// e a LATARIA dela fora do degrau (a reverificação da F6: com o degrau de cima logo atrás do eixo, o balanço de trás entrava nele até
+					// 7,7 px; a conta do apoiarNasRodas, até os 3 px que não se veem)
+					if (Frota.latariaNoDegrau(tr, l.t, l.rodovias.greide())) {
+						motivo("canivete/lataria");
+						continue;
+					}
+					// os tetos fora do mesmo plano onde as quinas se cruzam: a da frente sobe 1/8 de px, se as células dela ficam as mesmas
+					if (Math.abs(giro) > QUINAS_SE_CRUZAM) {
+						Carro alta = f.comChao(f.chao() + SEPARACAO_DOS_TETOS);
+						if (mesmasCelulas(f, alta)) {
+							f = alta;
+						}
+					}
+					// a sanfona inteira só gira no giro: com a de trás pendurada no degrau (a arfagem dela diferente da da frente), a parede de fora
+					// abria no alto da ponta da frente; ali vai a rasgada (a reverificação da F6)
+					boolean rasgaAqui = rasga || Math.abs(tr.inclinacao() - f.inclinacao()) > ARFAGEM_DA_INTEIRA;
+					if (rasgaAqui) {
+						tr = comARasgada(tr);
 					}
 					double[] jf = ponto(f, PIVO_NA_FRENTE);
 					double[] jt = ponto(tr, -PIVO_NA_TRAS);
@@ -752,7 +783,7 @@ public final class Articulados {
 						motivo("canivete/" + l.porque);
 						continue;
 					}
-					return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? pedacosNaPose(faltas, giro, false) : 0)),
+					return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasgaAqui ? pedacosNaPose(faltas, giro, false) : 0)),
 							List.of(giro), "canivete", antes.chave(), Variacao.CANIVETE, tirados);
 				}
 			}
@@ -853,11 +884,15 @@ public final class Articulados {
 					motivo("tombada/pista");
 					break;
 				}
-				tr = Frota.assentarNaPista(tr, l.t, l.rodovias.greide(), l.rodovias.desgaste());
-				if (tr == null || !Pegada.temMeio(tr)) {
-					motivo("tombada/assento");
-					break;
+				Carro nosDegraus = deLadoNosDegraus(tr, l);
+				if (nosDegraus == null) {
+					motivo("tombada/" + l.porque);
+					if (l.porque.equals("assento")) {
+						break;
+					}
+					continue;
 				}
+				tr = nosDegraus;
 				if (!atras(f, tr)) {
 					continue;
 				}
@@ -915,6 +950,148 @@ public final class Articulados {
 	static boolean rodasDeTrasNoChao(Carro tr, Lugar l) {
 		double[] fo = Frota.folgas(tr, l.t, l.rodovias.greide(), l.rodovias.desgaste());
 		return fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL;
+	}
+
+	/** As duas caixas ocupam as mesmas células (x, y, z) da Pegada (a separação dos tetos não mexe em bloco nenhum do mundo)? */
+	static boolean mesmasCelulas(Carro a, Carro b) {
+		Set<List<Integer>> ca = new HashSet<>();
+		for (Pegada.Celula c : Pegada.celulas(a)) {
+			ca.add(List.of(c.x(), c.y(), c.z()));
+		}
+		Set<List<Integer>> cb = new HashSet<>();
+		for (Pegada.Celula c : Pegada.celulas(b)) {
+			cb.add(List.of(c.x(), c.y(), c.z()));
+		}
+		return ca.equals(cb);
+	}
+
+	/** A arfagem maior da tombada assentada nos degraus (graus) e o passo da amostra da face de baixo dela (blocos). */
+	static final double ARFAGEM_DA_TOMBADA = 10;
+	static final double PASSO_DA_FACE = 1 / 16.0;
+	/** A ponta da tombada sobre um degrau mais baixo que isto (blocos) em relação ao apoio mais perto dela fica no ar: a caixa na quina. */
+	static final double DEGRAU_DA_PONTA = 0.25;
+
+	/**
+	 * A FACE DE BAIXO da caixa de lado, de PASSO_DA_FACE em PASSO_DA_FACE ao longo dela: u (o z do modelo), a altura mais baixa da face e o
+	 * topo mais alto do que a apoia debaixo dela (o Frota.apoio, o do assento de todo carro virado; NaN: sem apoio).
+	 */
+	record FaceDeBaixo(double[] u, double[] face, double[] apoio) {
+	}
+
+	static FaceDeBaixo faceDeBaixo(Carro c, Trecho t, com.devilsden.ruinas.estrada.Greide greide) {
+		Postura.Matriz m = Postura.matriz(c);
+		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
+		double x0 = Double.MAX_VALUE;
+		double x1 = -Double.MAX_VALUE;
+		double z0 = Double.MAX_VALUE;
+		double z1 = -Double.MAX_VALUE;
+		for (double[] k : caixas) {
+			x0 = Math.min(x0, k[0]);
+			x1 = Math.max(x1, k[3]);
+			z0 = Math.min(z0, k[2]);
+			z1 = Math.max(z1, k[5]);
+		}
+		// o lado que ficou embaixo: o x do modelo com o mundo mais baixo
+		boolean deMenos = m.noMundo(x0, 1, 0)[1] < m.noMundo(x1, 1, 0)[1];
+		double xb = deMenos ? x0 : x1;
+		int n = (int) Math.floor((z1 - z0) / PASSO_DA_FACE + 1e-9) + 1;
+		double[] u = new double[n];
+		double[] face = new double[n];
+		double[] apoio = new double[n];
+		for (int i = 0; i < n; i++) {
+			double z = Math.min(z1, z0 + i * PASSO_DA_FACE);
+			double baixo = Double.MAX_VALUE;
+			double alto = Double.NaN;
+			for (double[] k : caixas) {
+				if (z < k[2] - 1e-9 || z > k[5] + 1e-9 || Math.abs((deMenos ? k[0] : k[3]) - xb) > 1e-6) {
+					continue;
+				}
+				for (double v = k[1]; v <= k[4] + 1e-9; v += 2 * PASSO_DA_FACE) {
+					double[] w = m.noMundo(xb, v, z);
+					baixo = Math.min(baixo, c.chao() + w[1]);
+					double a = Frota.apoio(t, greide, (int) Math.floor(c.x() + w[0]), (int) Math.floor(c.z() + w[2]), false);
+					if (!Double.isNaN(a)) {
+						alto = Double.isNaN(alto) ? a : Math.max(alto, a);
+					}
+				}
+			}
+			u[i] = z;
+			face[i] = baixo;
+			apoio[i] = alto;
+		}
+		return new FaceDeBaixo(u, face, apoio);
+	}
+
+	/**
+	 * A TOMBADA NOS DEGRAUS (a reverificação da F6, 28/11/2026; o padrão da regra do dono, "nada flutuando"): a de lado assentada como corpo
+	 * rígido, pelos dois apoios mais altos ao longo dela (a aresta do fecho de cima dos apoios que passa por cima do meio dela: a tábua na
+	 * escada, com a cunha de cada degrau), e depois o assento de todo carro virado. Antes, ela herdava a arfagem do ônibus e só descia até o
+	 * ponto mais alto encostar: na rua em rampa, até 76% da face ficava a meio bloco do asfalto. Null, com o porquê no Lugar: "ponta" se ela
+	 * fica equilibrada numa quina (os dois apoios não ficam um de cada lado do meio dela, ou uma das pontas fica sobre um degrau mais baixo que o
+	 * apoio mais perto dela: a ponta no ar), "arfagem" acima de ARFAGEM_DA_TOMBADA, "apoio" sem apoio, "assento" se o assento falha.
+	 */
+	static Carro deLadoNosDegraus(Carro tr, Lugar l) {
+		Carro plana = tr.comGiro(tr.rumo(), 0, tr.rolagem());
+		FaceDeBaixo fb = faceDeBaixo(plana, l.t, l.rodovias.greide());
+		List<double[]> fecho = new ArrayList<>();
+		for (int i = 0; i < fb.u().length; i++) {
+			if (Double.isNaN(fb.apoio()[i])) {
+				continue;
+			}
+			double[] p = {fb.u()[i], fb.apoio()[i]};
+			while (fecho.size() >= 2) {
+				double[] o = fecho.get(fecho.size() - 2);
+				double[] a = fecho.get(fecho.size() - 1);
+				if ((a[0] - o[0]) * (p[1] - o[1]) - (a[1] - o[1]) * (p[0] - o[0]) >= 0) {
+					fecho.remove(fecho.size() - 1);
+				} else {
+					break;
+				}
+			}
+			fecho.add(p);
+		}
+		if (fecho.size() < 2) {
+			l.porque = "apoio";
+			return null;
+		}
+		double[] a = null;
+		double[] b = null;
+		for (int j = 0; j + 1 < fecho.size(); j++) {
+			if (fecho.get(j)[0] <= 0 && fecho.get(j + 1)[0] >= 0) {
+				a = fecho.get(j);
+				b = fecho.get(j + 1);
+				break;
+			}
+		}
+		if (a == null || a[0] > -PASSO_DA_FACE || b[0] < PASSO_DA_FACE) {
+			l.porque = "ponta";
+			return null;
+		}
+		// as pontas: nenhuma sobre um degrau mais baixo que o apoio mais perto dela
+		double primeira = Double.NaN;
+		double ultima = Double.NaN;
+		for (int i = 0; i < fb.u().length; i++) {
+			if (!Double.isNaN(fb.apoio()[i])) {
+				ultima = fb.apoio()[i];
+				primeira = Double.isNaN(primeira) ? fb.apoio()[i] : primeira;
+			}
+		}
+		if (primeira < a[1] - DEGRAU_DA_PONTA || ultima < b[1] - DEGRAU_DA_PONTA) {
+			l.porque = "ponta";
+			return null;
+		}
+		// a arfagem da aresta: no modelo, o ponto em z sobe -z·sen(arfagem) (a Postura)
+		double arfagem = -Math.toDegrees(Math.atan((b[1] - a[1]) / (b[0] - a[0])));
+		if (Math.abs(arfagem) > ARFAGEM_DA_TOMBADA) {
+			l.porque = "arfagem";
+			return null;
+		}
+		Carro p = Frota.assentarNaPista(tr.comGiro(tr.rumo(), (float) arfagem, tr.rolagem()), l.t, l.rodovias.greide(), l.rodovias.desgaste());
+		if (p == null || !Pegada.temMeio(p)) {
+			l.porque = "assento";
+			return null;
+		}
+		return p;
 	}
 
 	/**
@@ -1275,8 +1452,8 @@ public final class Articulados {
 		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {14}, new double[] {0}, new int[] {0}, 0, "2 partes: dobrado de 14 graus"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {25}, new double[] {0}, new int[] {0}, 0,
 				"2 partes: canivete de 25 graus, a sanfona inteira"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {33}, new double[] {0}, new int[] {s | 1 << 4}, 0,
-				"2 partes: canivete de 33 graus, a sanfona rasgada (a aba na direita, as duas tiras)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {27}, new double[] {0}, new int[] {s | 1 << 4}, 0,
+				"2 partes: canivete de 27 graus (o teto até o dono decidir), a sanfona rasgada (a aba na direita, para dentro)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {2}, new double[] {0}, new int[] {s | 1 << 1 | 1 << 3 | 1 << 5}, 0,
 				"2 partes: a sanfona rasgada, reto (sem a tira da esquerda, a do meio da direita e o toco)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {14}, new double[] {0}, new int[] {s}, 0,
@@ -1290,8 +1467,8 @@ public final class Articulados {
 				"3 partes: reto"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {12, -9}, new double[] {0, 0}, new int[] {0, 0}, 0,
 				"3 partes: dobrado (12 e -9 graus)"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {6, 30}, new double[] {0, 0}, new int[] {0, s | 1 << 5}, 0,
-				"3 partes: canivete de 30 graus na 2ª junta, a sanfona dela rasgada (sem o toco)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {6, 27}, new double[] {0, 0}, new int[] {0, s | 1 << 5}, 0,
+				"3 partes: canivete de 27 graus na 2ª junta, a sanfona dela rasgada (sem o toco)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tm, tt), new float[] {3, 2}, new double[] {0, 0}, new int[] {s | 1 << 4, 0}, 0,
 				"3 partes: a sanfona da 1ª junta rasgada"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {4, 8}, new double[] {0, 1.6}, new int[] {0, s | 1 << 1}, 1,
@@ -1326,6 +1503,13 @@ public final class Articulados {
 				cx = deLado(cx, fim > 0 ? 1 : -1, QUEDA_DA_TOMBADA);
 			}
 			caixas.set(i, cx);
+			// a pose do mundo: os tetos fora do mesmo plano onde as quinas se cruzam (a de antes da junta sobe SEPARACAO_DOS_TETOS)
+			if (folgas[i - 1] == 0 && Math.abs(giros[i - 1]) > QUINAS_SE_CRUZAM) {
+				Carro alta = caixas.get(i - 1).comChao(caixas.get(i - 1).chao() + SEPARACAO_DOS_TETOS);
+				if (mesmasCelulas(caixas.get(i - 1), alta)) {
+					caixas.set(i - 1, alta);
+				}
+			}
 			// as peças da rasgada que cabem na pose: a mesma regra do mundo (pedacosNaPose)
 			float giro = folgas[i - 1] > 0 ? 0 : giros[i - 1];
 			poses.add(poseDaSanfona(-giro / 2, pedacosNaPose(faltas[i - 1], giro, i == caixas.size() - 1 && Math.abs(fim) == 2)));

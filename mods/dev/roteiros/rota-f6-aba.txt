@@ -1,9 +1,9 @@
-# A REVISÃO DA F6 DA ROTA NOVA (28/11/2026, o wf_df245269-692): a aba da sanfona rasgada passou para a DIREITA (o lado de fora das
-# dobras do mundo: o giro do mundo é positivo) e falta só onde não cabe (o giro abaixo de -1 grau e a tombada); o toco da dobra virou o 5º
-# pedaço que pode faltar; no canivete acima de 27 graus as duas tiras ficam. A vitrine mudou: o canivete de 33 graus (era -35) e a
-# rasgada dobrada de +14 (era -9), as duas com a aba à vista. Só a vitrine dos articulados (a seção 2 do rota-f6.txt, as mesmas vistas), e
-# as vistas da DIREITA (outro_lado) de cada rasgada, num mundo novo. O ANTES é a rodada do 1320a5c9 (as fotos da seção 2 do rota-f6).
-#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f6-aba
+# A REVISÃO E A REVERIFICAÇÃO DA F6 DA ROTA NOVA (28/11/2026; o wf_df245269-692 e o wf_57809755-87d): a aba da sanfona rasgada na
+# DIREITA (o lado de fora das dobras do mundo: o giro do mundo é positivo), aberta para DENTRO (para fora, ela passava do meio-fio), e
+# escondida só onde não cabe (o giro abaixo de -1 grau e a tombada); o toco da dobra é o 5º pedaço que pode faltar. O canivete vai até 27
+# graus até o dono decidir, e acima de 22,6 a caixa da frente sobe 1/8 de px (os tetos fora do mesmo plano): a vitrine tem a pose do mundo.
+# Só a vitrine dos articulados (a seção 2 do rota-f6.txt, as mesmas vistas) e as vistas da DIREITA (outro_lado) de cada rasgada, num mundo
+#   novo. bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f6-aba
 limite 30
 distancia 12
 mundo teste_rn_f6 20261003

@@ -21,7 +21,9 @@ relevo; o anel giratório no piso) e mais comprida que o vão: entra 5 px em cad
 de cada lado), a quina de fora sai no máximo 3,3 px do anel (fica dentro dele) e a de dentro entra mais 3,5 px (atrás da parede da caixa).
 Os planos dela são de quarto e de meio px (x ±18,5 e ±19,25: ⛑ 12/11/2026, o TrensTest, de ±19,5 ela ficava no plano do vidro das janelas;
 y 4,5 a 44,5), os das caixas são de px inteiros e o vidro, de ±19,5; as pontas (z ±9 do pivô) ficam dentro das
-caixas, longe de qualquer face delas: nenhuma face no mesmo plano (o TrensTest acusa).
+caixas, longe de qualquer face delas: nenhuma face no mesmo plano (o TrensTest acusa). No CANIVETE (a F6, 28/11/2026), a junta fecha
+assim até ~27 graus: a parede de fora da sanfona inteira sai do anel a 27,2 graus e as faixas da rasgada a 28,4 (o Articulados vai até 27
+até o dono decidir); acima de 22,6 graus as quinas das caixas se cruzam e a caixa da frente sobe 1/8 de px (os tetos fora do mesmo plano).
 
 Sem letra, sem número, sem marca: o letreiro de itinerário apagado, como o do ônibus de hoje. Tudo é proposta do agente; a palavra final é
 a foto no jogo.
@@ -204,7 +206,7 @@ def sanfona_rasgada(m, pivo):
     os dois pelo mesmo bit). A borracha de 200 anos rasgada no vão à vista entre as caixas:
     - SEMPRE: a faixa de cima e a de baixo das duas paredes e a frente do teto;
     - os 5 PEDAÇOS que podem faltar (os bits 1 a 5 das peças que faltam, sorteados pelo Articulados: nenhuma rasgada igual à outra): a tira
-      da frente da parede esquerda (falta_1), a aba descolada da DIREITA, pendurada da faixa de cima e aberta para fora (falta_2), a tira do
+      da frente da parede esquerda (falta_1), a aba descolada da DIREITA, pendurada da faixa de cima e aberta para dentro (falta_2), a tira do
       meio da parede direita (falta_3), o pedaço de trás do teto (falta_4) e o toco de uma dobra no alto da direita (falta_5; a revisão da F6,
       28/11/2026: nenhum detalhe em toda rasgada, a regra 6 do dono).
     A aba fica na direita, o lado de fora das dobras do mundo (o giro do mundo é positivo; a revisão da F6: na esquerda, o lado de dentro, ela
@@ -225,9 +227,10 @@ def sanfona_rasgada(m, pivo):
     # os pedaços que podem faltar
     m.grupo("falta_1", (0, 0, pivo), pai=g)
     m.cubo("rasgada_tira_e", (-RASGADA_X1, RASGADA_BAIXO, za), (-RASGADA_X0, RASGADA_CIMA, pivo - 1.25), "sanfona", grupo="falta_1")
-    # a aba: a dobradiça no pé da faixa de cima da direita, aberta 22,5 graus para fora (o giro em z do Blockbench, a mão direita: o + leva a
-    # ponta de baixo para +x, o lado dela)
-    m.grupo("falta_2", (RASGADA_X1, RASGADA_CIMA, pivo), pai=g, rotacao=(0, 0, 22.5))
+    # a aba: a dobradiça no pé da faixa de cima da direita, aberta 22,5 graus para DENTRO (o giro em z do Blockbench, a mão direita: o - leva a
+    # ponta de baixo para -x, para dentro; a reverificação da F6, 28/11/2026: aberta para fora, ela passava do meio-fio, sobre a calçada e o
+    # banco do ponto)
+    m.grupo("falta_2", (RASGADA_X1, RASGADA_CIMA, pivo), pai=g, rotacao=(0, 0, -22.5))
     m.cubo("rasgada_aba_d", (RASGADA_X0, 17.25, pivo + 0.25), (RASGADA_X1, RASGADA_CIMA, pivo + 3.75), "sanfona", grupo="falta_2")
     m.grupo("falta_3", (0, 0, pivo), pai=g)
     m.cubo("rasgada_tira_d", (RASGADA_X0, RASGADA_BAIXO, pivo - 2.25), (RASGADA_X1, RASGADA_CIMA, pivo + 1.75), "sanfona", grupo="falta_3")
