@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_ruinas:block/caixa_militar_tampa_no_chao",
+  "textures": {
+    "caixa": "devilsden_ruinas:block/caixa_militar__podre1",
+    "dentro": "devilsden_ruinas:block/caixa_dentro__podre1",
+    "particle": "devilsden_ruinas:block/caixa_militar__podre1"
+  }
+}

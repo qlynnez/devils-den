@@ -43,6 +43,20 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class Frente4STest {
 	/**
+	 * A regra de antes da J2 (28/11/2026: o corrimão do corredor do hospital de 65% para 55%): as linhas das digitais desta classe são as de
+	 * antes dela (a HOSPITAL mudava; a revisão da J2, wf_8c44b2d5-ccd); a prova da J2 é o medidor.
+	 */
+	@org.junit.jupiter.api.BeforeEach
+	void naRegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(true);
+	}
+
+	@org.junit.jupiter.api.AfterEach
+	void semARegraDeAntesDaJ2() {
+		RegraDaJ2.naLinhaDoTeste(false);
+	}
+
+	/**
 	 * A regra de antes da B4 dos ajustes da Alpha (22/11/2026: o passe final, nada dentro de nada): as provas desta classe afirmam o mundo de
 	 * antes dela (as digitais, os limites, os mínimos); a prova da B4 é o NadaDentroDeNadaTest.
 	 */
@@ -99,7 +113,10 @@ class Frente4STest {
 	/** Os cômodos que a 4S promove e refaz. */
 	static final Set<Ambiente> PROMOVIDOS = EnumSet.of(Ambiente.RAIO_X, Ambiente.LAVANDERIA_HOSPITALAR, Ambiente.NECROTERIO,
 			Ambiente.SALA_DE_PROVAS, Ambiente.CARTORIO, Ambiente.OFICINA_DE_COSTURA, Ambiente.LAVANDERIA_DO_PRESIDIO);
-	/** O que define o lugar (pode passar de 80% dos cômodos dele: o cômodo nasce com o item; e o corrimão, "comum no corredor"). */
+	/**
+	 * O que define o lugar (pode passar de 80% dos cômodos dele: o cômodo nasce com o item). O corrimão do corredor não define (a J2,
+	 * 28/11/2026: 55% dos corredores no jogo, o teto de 60%; o oCorrimaoDaJ2NoJogo).
+	 */
 	static final Set<String> DEFINEM = Set.of("APARELHO_DE_RAIO_X@RAIO_X", "CAMARA_FRIA_DE_GAVETAS@NECROTERIO",
 			"LAVADORA_INDUSTRIAL@LAVANDERIA_HOSPITALAR", "LAVADORA_INDUSTRIAL@LAVANDERIA_DO_PRESIDIO", "ARMARIO_DE_PROVAS@SALA_DE_PROVAS",
 			"MAQUINA_DE_COSTURA@OFICINA_DE_COSTURA", "MESA_DE_ESCRITORIO#maquina@CARTORIO", "CAMA_HOSPITALAR#uti@UTI");
@@ -167,9 +184,14 @@ class Frente4STest {
 	}
 
 	static synchronized Medida medida() {
-		if (medida != null) {
-			return medida;
+		if (medida == null) {
+			medida = medir();
 		}
+		return medida;
+	}
+
+	/** A medida feita agora, sem guardar (a regra da linha do teste vale: a prova do corrimão da J2 a faz com a regra do jogo). */
+	static Medida medir() {
 		Map<String, Integer> pecas = new TreeMap<>();
 		Map<String, Integer> comodosCom = new TreeMap<>();
 		Map<Ambiente, Integer> comodos = new EnumMap<>(Ambiente.class);
@@ -205,8 +227,27 @@ class Frente4STest {
 				porComodo.forEach((k, s) -> s.forEach(c -> comodosCom.merge(c, 1, Integer::sum)));
 			});
 		}
-		medida = new Medida(pecas, comodosCom, comodos, fora, predios[0]);
-		return medida;
+		return new Medida(pecas, comodosCom, comodos, fora, predios[0]);
+	}
+
+	/**
+	 * O CORRIMÃO DO JOGO (a J2, 28/11/2026: 55% dos corredores do hospital, o teto de 60% do item que não define o cômodo; a reverificação
+	 * da J2): esta classe roda na regra de antes da J2 (as digitais), e esta prova liga a regra do jogo. As variantes do corrimão aparecem, e
+	 * a fração dos corredores do hospital com ele fica abaixo de 60% (a folga da amostra) e acima de 40%.
+	 */
+	@Test
+	void oCorrimaoDaJ2NoJogo() {
+		RegraDaJ2.naLinhaDoTeste(false);
+		Medida m = medir();
+		int com = m.comodosCom().getOrDefault("CORRIMAO_DE_PAREDE@" + Ambiente.CORREDOR_DO_HOSPITAL, 0);
+		int de = m.comodos().getOrDefault(Ambiente.CORREDOR_DO_HOSPITAL, 0);
+		double f = com / (double) Math.max(1, de);
+		System.out.printf(Locale.ROOT, "[medida] o corrimão da J2 no jogo: %d de %d corredores do hospital (%.3f); as variantes v9 %d, v0 %d%n", com, de, f,
+				m.pecas().getOrDefault("CORRIMAO_DE_PAREDE#v9", 0), m.pecas().getOrDefault("CORRIMAO_DE_PAREDE#v0", 0));
+		assertTrue(de >= 50, "poucos corredores do hospital na amostra: " + de);
+		assertTrue(f >= 0.4 && f <= 0.6 + 2 * Math.sqrt(0.6 * 0.4 / de), "o corrimão fora de 40 a 60%: " + f);
+		assertTrue(m.pecas().getOrDefault("CORRIMAO_DE_PAREDE#v9", 0) > 0 && m.pecas().getOrDefault("CORRIMAO_DE_PAREDE#v0", 0) > 0,
+				"uma variante do corrimão sumiu no jogo");
 	}
 
 	private static String chave(Interiores.Movel m) {

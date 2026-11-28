@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/embalagem_de_comida_v3_gasto",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_pizza_gasto__desmanchando1_m9a7614",
+    "d3i_pizza": "devilsden_decoracao:block/d3i_pizza_gasto__desmanchando1_m9a7614"
+  }
+}

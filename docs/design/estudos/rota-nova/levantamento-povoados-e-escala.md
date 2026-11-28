@@ -465,3 +465,21 @@ O que pesa, por ordem:
 4. **"Cidades menores"** são as vilas grandes ou um porte novo, entre 150 e 380?
 5. **Para as regras de metrópole** (a queda, o metrô, o aeroporto, os sítios), a megalópole conta? Uma de cada ou mais?
 6. **Só no mundo novo?** Eu adotaria que sim.
+
+---
+
+## Nota da J2 (26/11/2026): os números que mudam com os povoados 30% maiores na área
+
+> Só a anotação (o pedido da J2, 3.8): nada muda na rota nova agora. O dono escolheu os 30% na ÁREA (22/11/2026 ~19:05); a J2 os pôs no
+> jogo pelo `Povoados.doJogo` (o raio do disco = o sorteado × √1,3; [[../../../arquitetura/08-cidades-e-estradas]]).
+
+- **Os discos do jogo:** a metrópole de 433 a 593 (era 380 a 520), a vila de 103 a 171 (era 90 a 150), a ruína de 16 a 39 (era 14 a 34).
+  A cidade grande inteira passa de 0,45 a 0,85 km² para ~0,59 a 1,10 km² (o 2.4).
+- **A megalópole do 5.1 (a opção A, "≥ 5× a área da MAIOR"):** contra a metrópole de 593, os 5× na área dão o raio ~1.326 (contra 520,
+  ~1.163); a faixa 1.170 a 1.400 vira ~1.326 a 1.587 se a referência passar a ser o disco novo, ou fica em 1.170 a 1.400 (3,9 a 5,6 vezes
+  a área da maior de hoje). ⚑ a decisão 7 do escopo G2 (do dono): qual referência.
+- **A supressão das metrópoles perto da megalópole** (R + 520 + 1.500) passa a R + 593 + 1.500 pelo disco.
+- **A P9 (a vila grande, "se passar de 150"):** o corte de 150 é do raio SORTEADO; o disco da vila de 150 é 171.
+- **As contas do M8** partiram da metrópole de 979 prédios (raio 485); no disco de 553 (o sorteado 485 × √1,3), ~1,3 vez isso.
+- **As proporções** (o metrô em ~38%, o aeroporto em ~20%) leem o raio sorteado: a regra das regras de metrópole (a pergunta 5) segue
+  a mesma.

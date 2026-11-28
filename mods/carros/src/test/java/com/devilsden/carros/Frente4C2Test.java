@@ -343,7 +343,9 @@ class Frente4C2Test {
 			final int cz = (int) k * 16;
 			QuedasNaMetropole.NoChunk q = QuedasNaMetropole.perto(r, cx, cz, cx + 15, cz + 15);
 			Estacionar.DeAntes da = RegraDa4C2.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false));
-			Estacionar.DeAntes dh = Estacionar.veiculosDoChunk(r, cx, cz, q, false);
+			// a F6 da rota nova (28/11/2026) fica de fora desta prova: as variações do articulado e os carros soltos que elas tiram têm a prova
+			// delas (o ArticuladosTest, aRegraDeAntesSaiExataEAF6SoMudaODela)
+			Estacionar.DeAntes dh = RegraDaF6.naRegraDeAntes(() -> Estacionar.veiculosDoChunk(r, cx, cz, q, false));
 			List<Carro> antes = da.carros();
 			List<Carro> hoje = dh.carros();
 			Map<Long, Carro> hojePorSemente = new HashMap<>();
@@ -362,7 +364,7 @@ class Frente4C2Test {
 					trocas.merge("pilha_do_treino", 1, Integer::sum);
 					continue;
 				}
-				if (a.tipo() == TipoDeCarro.ONIBUS && Articulados.virou(a)) {
+				if (a.tipo() == TipoDeCarro.ONIBUS && RegraDaF6.naRegraDeAntes(() -> Articulados.virou(a))) {
 					// o ônibus que virou o articulado (12/11/2026; Articulados): a caixa da frente tem a semente dele; as duas caixas podem estar
 					// na lista de outro chunk (o meio de cada uma anda até 9 blocos), e entram lá como novas
 					trocas.merge("onibus_articulado", 1, Integer::sum);

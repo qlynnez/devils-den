@@ -52,7 +52,9 @@ public final class Busca4C2 {
 			"mesa_do_atendimento", "pilha_de_patinetes", "patinete_no_patamar", "porta_do_xadrez", "armario_aberto", "bicicleta_na_doca",
 			"patinete_na_zona", "bicicleta_largada", "fora_de_estrada_na_oficina", "carrinho_enterrado", "onibus_articulado", "patinete_encostado",
 			"mala_rachada", "estojo_de_violao", "helicoptero_no_heliponto", "carro_na_garagem", "carro_na_desabada", "bicicleta_na_garagem",
-			"lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda", "carro_na_fita", "auto_de_linha_no_metro");
+			"lixao_da_vila", "carcacas_empilhadas", "carroca_sem_roda", "carro_na_fita", "auto_de_linha_no_metro",
+			// a frente F6 da rota nova (28/11/2026): as variações do articulado (Articulados.NA_BUSCA)
+			"articulado_canivete", "articulado_rasgado", "articulado_desengatado", "articulado_tombado");
 
 	/** O que vai até o fim da rua (a calçada, o carro na pista) e da rodovia: a rua mais longe do retângulo que isto não tem nada nele. */
 	private static final int FOLGA_DA_RUA = TipoDeCarro.ALCANCE_DA_RUA + 24;
@@ -141,7 +143,8 @@ public final class Busca4C2 {
 			case "fora_de_estrada_na_oficina" -> OficinaDaMina4C2.caminhoesPerto(r, x0, z0, x1, z1).forEach(c -> l.add(achado(c, "nos_cavaletes")));
 			case "carrinho_enterrado" -> carrinhosEnterrados(r, x0, z0, x1, z1, l);
 			case "bicicleta_na_doca", "patinete_na_zona", "bicicleta_largada" -> Compartilhados4C2.achar(r, cidades(r, x0, z0, x1, z1), coisa, x0, z0, x1, z1, l);
-			case "onibus_articulado" -> Articulados.achados(r, x0, z0, x1, z1, l);
+			case "onibus_articulado", "articulado_canivete", "articulado_rasgado", "articulado_desengatado", "articulado_tombado" ->
+				Articulados.achados(r, coisa, x0, z0, x1, z1, l);
 			// a seção E (13/11/2026): o patinete da calçada encostado no poste ou na lixeira (PatinetesEncostados), as metrópoles célula a célula
 			case "patinete_encostado" -> PatinetesEncostados.achar(r, cidades(r, x0, z0, x1, z1), x0, z0, x1, z1, l);
 			// a seção F (13/11/2026): as malas rachadas e o estojo de violão (MalasDa4C2: a mesma troca do passo dos miúdos), pelos sítios

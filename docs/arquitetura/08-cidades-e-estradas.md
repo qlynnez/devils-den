@@ -71,12 +71,101 @@ amontoam, e nenhum pedaço do mapa fica longe demais de algo.
   (`com.devilsden.terra.agua`: o `Mar`, as `Lagoas` e os `Rios`; [[06-o-chao-do-mundo]], "As águas secas"), uma por mundo pelo
   `AguasDoMundo.de(level)` (o mesmo amostrador do clima que o `Rodovias.de` já tem). O `proibido` de hoje continua só o vulcão, e o mundo
   de hoje fica igual. O que vem: a 8.1b põe o mar (`Mar.noMar`) e o miolo das lagoas (`Lagoas.noMiolo`) no `proibido` dos povoados do
-  mundo NOVO (a chave da rota nova). Pelo `proibido` de hoje, isso apaga o povoado com o CENTRO no mar (Povoados.java:160) e a rodovia
+  mundo NOVO (a chave da rota nova). Pelo `proibido` de hoje, isso apaga o povoado com o CENTRO no mar (Povoados.java:273) e a rodovia
   que cruza o mar num ponto qualquer (Povoados.java:310), e não confere o disco: com o padrão −0,19, no censo da semente 20261003, 9 das
   12 metrópoles têm o disco encostando no mar e 179 das 220 rodovias o cruzam (o doc 06); os planejadores novos (a megalópole, os parques, a usina) leem as três desde o 1º dia; a megalópole
   (8.4a) e os sítios (9.1) se inscrevem na `TerrenoReservado.RESERVAS_DA_ROTA_NOVA` (vazia hoje), onde os lagos de lava e de magma não
   nascem. Quantos povoados de hoje cairiam no mar em cada limite da P21, e as origens dos roteiros: o `AguasNoMundoTest` (o mundo da
   semente 20261003, com os ruídos do jogo refeitos pelo `AguasDoJogo`; os números no doc 06).
+
+### Os povoados 30% maiores, na área (a J2, 26/11/2026)
+O dono, depois de jogar a Alpha (22/11/2026): "eu tive a sensação de que o mapa está meio vazio"; as cidades "pelo menos 30% maiores",
+todo assentamento. Ele escolheu os 30% **na área** (o raio × √1,3 ≈ 1,14) às ~19:05 ([[../design/04-ajustes-da-alpha]]; o pedido e a
+lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `lista-j2.md`).
+
+- **O construtor novo:** o `Povoados.doJogo(sal, proibido)` (a `ESCALA_DO_JOGO` 1,3) é o mapa do jogo, pelo `SalDosPovoados`. O `new
+  Povoados(sal, proibido)` de 2 argumentos é o MUNDO DE ANTES (a escala 1): o dos testes, das digitais e do `HashDeAntes`.
+- **Os mesmos centros:** o `sortear` acha o raio e o centro como antes (a margem pelo raio sorteado) e só no fim faz o disco =
+  `round(raio × √1,3)`. As mesmas sementes, as mesmas rodovias de centro a centro, os mesmos vulcões; só os discos crescem. O raio da
+  tabela de cima é o SORTEADO; o disco no jogo:
+
+  | tipo | o raio sorteado | o disco no jogo |
+  |---|---|---|
+  | metrópole | 380 a 520 | 433 a 593 |
+  | vila | 90 a 150 | 103 a 171 |
+  | ruína | 14 a 34 | 16 a 39 |
+- **O `Povoado` guarda os dois raios:** o `raio` é o do disco; o `raioSorteado`, o de antes da escala (o construtor de 5 argumentos põe os
+  dois iguais: as esquinas, os sítios, os testes sintéticos). O texto do povoado e o do `HashDeAntes` ficam os de antes quando os dois são
+  iguais (as digitais).
+- **Os três leitores do raio:**
+  - a **geometria** (o disco, a borda, a folga até a borda, a grade das ruas, os sítios de fora a raio + folga) lê o disco: a grade enche
+    o disco maior, com as ruas, os quarteirões, os lotes e os prédios do tamanho de antes;
+  - a **proporção** lê o raio sorteado: o metrô a partir de 465 e as chances de 2 e 3 linhas ([[11-o-metro]]), o aeroporto a partir de
+    492 e o internacional a partir de 506 ([[12-os-aeroportos]]), o shopping (120) e o hospital (100) da vila, o banco (115 e 135) e a 2ª
+    oficina (120). A fração de cidades com cada coisa fica a aprovada (a memória `metro-e-aeroportos-aprovados`). As buscas do dev também
+    (o `PlantaDoMetro.porteDoMetro`);
+  - a **densidade** (as contas que subiam com o raio): a conta de antes pelo raio sorteado, vezes a escala da área do povoado
+    (`Povoado.pelaArea`: a parte quebrada vira a chance de mais um, no sal `0xA1FA_6100`, por conta do enum `Povoados.Densidade`). São os
+    estabelecimentos grandes da vila (1 + raio/45), as explosões da vila (2 + raio/40) e da metrópole (8 + raio/25), os quarteirões inteiros
+    (6 + raio/60), os bloqueios da metrópole (1 + raio/150), as estações dos compartilhados (de 6 a 9), os prédios (de 1 a 3) e as
+    explosões (1 ou 2) da ruína, e o λ do caminhão de lixo da vila (o da metrópole já era pelo raio²).
+- **Ficam como estavam:** a frequência (as células e as chances); a vila que some perto da metrópole (pelo raio SORTEADO dela: nenhuma
+  vila some); os sítios de fora (o tamanho e o sorteio; o lugar fica a raio + folga do disco maior); o estabelecimento solto; o bloqueio
+  da vila (25%, um por vila); a regra B2 da ruína.
+- **A ruína da beira:** ela fica a 60 de folga dos DISCOS, os maiores; a que encostaria neles some.
+- **O save velho:** A emenda fica na divisa dos chunks já gerados, onde ela passar, também no miolo: a cidade gerada pela metade sai com a outra metade de outra planta, com prédios e crateras cortados (o tipo dos lotes pela distância ÷ o disco, os estabelecimentos e as explosões pela área, as fachadas); os sítios de fora (o aeroporto, a base, o presídio, o aterro, a mina) também andam com o disco, e os bloqueios militares que a regra da J2 tira somem só nos chunks novos. Nada de chave do mundo: use um mundo novo ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]).
+- **A revisão (28/11/2026):** a vila escolhe os n = 1 + sorteado/45 primeiros como antes e as vagas a mais pulam o hospital e o shopping
+  (as frações deles no `kitPlanejado` ficam as de antes: 14,4% e 8,7%); o total dos estabelecimentos grandes da vila cresce ×1,15 a ×1,19 (o medido; não ×1,3: as vagas a mais pulam o hospital e o shopping, e as chances cortam), e a mistura muda (os bombeiros e o galpão quase dobram). ⚑ Vai ao dono pelo integrador, com o padrão (A), deixar assim; até ele responder, a catraca no total (o `PlantasEscaladasTest`, ≥ ×1,15) não deixa o número cair calado (o kit 3,09 → 3,56). A
+  metrópole do jogo ganha 7 entradas no fim da ordem dos quarteirões inteiros (12,58 → 16,17, ×1,285); as estações dos compartilhados
+  6,83 → 8,67. A vila que encostaria numa metrópole é aparada a 16 do disco dela (`Povoados.aparada`: 5 em 2.000 × 2.000 células). As
+  buscas da ferrovia e das pistas usam o `Povoados.MAIOR_DISCO` (593). O gancho da fachada (o `FachadasDaJ2`) já entrou nas plantas, antes
+  da queda; a planta da metrópole no teste, com ele, de 159 para 313 ms (a maior, de 374 para 762 ms), só impressa.
+- **A lição:** [[../aprendizados/crescer-o-mundo-separa-os-leitores-do-tamanho]].
+- **Medido em 26/11/2026** (os testes `PovoadosEscaladosTest`, `PlantasEscaladasTest` e `SitiosNoMundoEscaladoTest`; [[05-ferramentas-de-teste]]):
+  - 64 × 64 km no sal do `PovoadosTest`: os 723 nós (665 vilas e 58 metrópoles) e as 926 rodovias iguais às de antes, todos com estrada;
+    os discos de 103 a 171, 434 a 593 e 16 a 39; 4.574 ruínas, 36 a menos (0,8%: encostavam no disco maior); a digital nova
+    `0xA768CCB6F5D7C2D5L`;
+  - as menores folgas de borda a borda (antes → no jogo): vila-vila 369 → 332, vila-metrópole 405 → 322, metrópole-metrópole
+    1.982 → 1.843, ruína-nó 60 → 60, ruína-ruína 97 → 90. Nenhum disco sobre outro;
+  - as proporções (330 metrópoles e 4.089 vilas, iguais nos dois mapas): o porte do metrô 39,4%, o aeroporto 18,2% (60% dele
+    internacional); pelo disco, o metrô iria a 80%;
+  - a escala da área de 5.297 povoados: a média 1,3014, de 1,249 a 1,361 (a ruína pequena arredonda mais);
+  - as plantas do mundo 11 (antes → no jogo): as 200 ruínas de 339 para 429 prédios (+27%) e de 1,40 para 1,80 explosões; as 40 vilas
+    de 2.868 para 3.922 prédios (+37%; 1.529 → 1.607 por km²), de 4,53 para 5,90 explosões, de 3,00 para 3,65 estabelecimentos
+    grandes; as 12 metrópoles de 9.668 para 12.742 prédios (+32%; 1.207 → 1.224 por km²), de 25,8 para 33,6 explosões, de 3,42 para
+    4,58 bloqueios, o metrô em 5 nos dois; a planta da metrópole de 218 para 295 ms (+35%; a maior, de 575 para 752 ms);
+  - os sítios de fora no mundo 11 (115 metrópoles; o sorteio é o mesmo, o lugar achado antes → no jogo): o aeroporto 24 → 24, a
+    indústria 39 → 39, a base 17 → 20, o presídio 48 → 42, o aterro 40 → 32, a mina 38 → 37, a pista de terra 85 → 81, o pátio da
+    ferrovia 29 → 29, as quedas do ermo (98 × 98 km) 53 → 53. O aterro e o presídio perdem lugar na franja (o risco 3 do escopo G2);
+  - o medidor (o `VariedadeTest`) mede o mapa do jogo. Na parada de 27/11/2026, 16 checagens da cheia furavam nele; a decisão do
+    integrador (28/11/2026): as 11 catracas por caminhada subiram ao medido, os bloqueios militares voltaram a 2 (a regra da J2 na
+    `BasesDoMundo`), a fachada igual não se repete à vista (o `FachadasDaJ2`) e o corrimão do hospital desceu a 55%. Na cheia final,
+    furam só a fachada (1: dois esqueletos de vilas a ~4,5 km) e os bloqueios com acampamento (0,778): vão ao integrador
+    ([[05-ferramentas-de-teste]]);
+  - a rodada no jogo (28/11/2026, a 2ª, com as câmeras da revisão: o `dd ir` põe a câmera em X, Z sem recuo; o roteiro `ajuste-j2-povoados`, a semente do dono, mundo novo; ANTES o main `75f4226c`, DEPOIS o ramo): o `dd povoados` de 16 × 16 km em volta do spawn, antes → depois: 4 → 4 metrópoles, 39 → 39 vilas, 270 → 266 ruínas, 115,0 → 115,0 km de rodovia, o maior vazio 1411 → 1411 blocos; a 1ª visita à metrópole M1 (o `dd metropole ir rotatoria 0 cima 0 6`) parou o servidor 11,5 s antes e 14,5 s depois (a linha "Can't keep up"; uma medida de cada lado, com a máquina dividida; a 1ª rodada deu 12,9 e 11,9 s; o de 06/10/2026 era 5,4 s); a prancha `docs/design/estudos/alpha-jogavel/ajustes-22-11/j2-povoados-antes-depois.jpg`.
+
+### A regra da J2 da fachada (28/11/2026)
+Com os povoados 30% maiores na área, o medidor viu a mesma fachada em dois prédios do mesmo tipo fora da casa e do sobrado (o duro
+"fachadas iguais fora de casa e sobrado" aceita 0). A decisão do integrador (28/11/2026): "ela não se repete no alcance da vista. Quando
+ia repetir, sorteia de novo pela semente".
+
+- **A regra** (`cidade.FachadasDaJ2.naoRepetir`, na lista dos prédios de uma planta): dois prédios do mesmo tipo, fora a casa, o sobrado, a
+  praça e a rotatória, com as caixas a até `ALCANCE` (320: os dois a até os 160 do medidor de um mesmo ponto) não ficam com a mesma
+  fachada. Na ordem da lista, o de depois sorteia de novo a semente (o sal `0xA1FA_6120` e a tentativa, até `TENTATIVAS`, 24); só a
+  semente muda (o lote, os andares, o estilo, a frente e o estado ficam); sem saída, fica o de antes. O desenho só é feito para quem tem
+  com quem repetir (o mesmo tipo, estilo e largura de frente para o norte, à vista).
+- **A fachada** é a do medidor (`FachadasDaJ2.fachada`, a mesma conta do nível 1 das `Assinaturas` do dev): conferida em 34.250 prédios
+  das 60 caminhadas do mapa do jogo, nenhuma diferente.
+- **Só no mapa do jogo** (a escala da área do povoado maior que 1); no mapa de antes, nada muda.
+- **O gancho nas plantas** (no jogo desde a J2, 28/11/2026): a regra roda no fim do `PlantaDaVila.de` e, no `PlantaDaMetropole.de`,
+  antes do plano da queda de avião e de novo no fim (o `naoRepetirSo`, só nos prédios que o comércio trocou). Vale também na metrópole
+  com a queda: nas 15 metrópoles com queda dos mundos de teste, 0 pares (o `FachadasDaJ2Test`).
+- **Medido** (28/11/2026): o `FachadasDaJ2Test` (a regra nas plantas do mapa do jogo dos mundos 11 e 22: as 428 cidades, todas as
+  metrópoles e as vilas de uma janela de 24 × 24 km, 262.310 prédios): 4 pares com a mesma fachada à vista antes, 0 depois; 4 prédios
+  sortearam de novo, nenhum sem saída. Na simulação nas 60 caminhadas da cheia (a sonda da J2-duros), o par de galpões da mesma metrópole
+  (mundo 11, caminhada 15, a ~73 blocos) some; o par de esqueletos de duas vilas a ~4,5 km (mundo 22, caminhada 23; as vilas a 2 saltos
+  de rodovia) fica: um está fora da vista do outro, e só a memória de 10 km da caminhada os junta. A cheia segue com 1 nesse duro: a
+  decisão é do integrador.
 
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
@@ -2729,3 +2818,7 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   fora) e pelas fotos (`/dd ir_predio TIPO 0 quina ...`).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[09-os-carros]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]] · [[23-o-som]] (o material e o som dos blocos das Ruínas, a S0)   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+
+> **A reverificação da J2 (28/11/2026):** a regra da 1R também nas vagas a mais (a vila não repete o kit completo de uma vizinha de
+> prioridade maior), a planta da vila igual ao planejado; a 1ª visita custa mais na metrópole maior: 11,5 → 14,5 s (+26%) na 2ª rodada, que bate com a conta da planta da metrópole no teste (+35%, de 218 para 295 ms; com o gancho da fachada, de 159 para 313 ms) e com a sonda da reverificação; a 1ª rodada (12,9 → 11,9 s) teve a máquina dividida com as outras frentes; a vila aparada pode ficar MENOR que no mapa de antes: até 0,53 da área (10 das 23 aparadas nos 5 sais da reverificação; no sal do teste, o disco 84 contra o sorteado 106, com 33 prédios contra 59); é ~1 vila em 1,3 milhão (a colada numa metrópole). ⚑ Vai ao dono com o padrão: a vila aparada, sem sobreposição e sem sumir; as 7 entradas a mais da metrópole entram antes
+> do metrô e tiram 4 estações e 16 acessos em 150 metrópoles (a lista da J2, §9).

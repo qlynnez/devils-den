@@ -1,9 +1,9 @@
 ---
 title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
-atualizado: 13/11/2026
+atualizado: 28/11/2026
 forca: ÚTIL
 tema: build
-responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos"
+responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos" · "matei o daemon e o build seguinte deu Failed to remap 55 mods"
 ---
 
 ## A regra
@@ -13,6 +13,10 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - **O executor dos testes de um módulo é um só para a suíte inteira.** Um mundo guardado num campo estático de um teste (para os outros
   casos da classe) vive até o fim da suíte do módulo e soma com os das outras classes. Solte-o no `@AfterAll`, e não deixe mapas
   estáticos crescendo.
+- **O daemon morto no meio deixa a trava do Loom "disowned".** O build seguinte do mesmo projeto refaz o cache do Loom e, no Windows,
+  falha se outra sessão tem o `mappings.jar` aberto ("Failed to remap 55 mods", "Failed to setup mappings"). O conserto, sem nenhum
+  gradle vivo na pasta: apagar a trava do Loom (`~/.gradle/caches/fabric-loom/.<hash>.lock`) e o `loom-cache` da pasta de build do
+  projeto, e rodar de novo.
 
 ## O que foi medido
 - **31/10/2026, a frente 3R:** um build parado pelo bash seguiu rodando no daemon e quebrou o seguinte na mesma pasta. Depois, o build
@@ -42,9 +46,15 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
     `OutOfMemoryError` no Roteador das Ruínas).
   - Com 6.144 MB e o `forkEvery` de 40 (a JVM renova a cada 40 classes), o build final passou: 1.233 casos em 221 classes.
   - Os testes rodados sozinhos na mesma pasta de build apagaram os XML do Carros do build inteiro: as medidas saem do build inteiro.
+- **28/11/2026, a frente F6 da rota nova (o Loom):** o daemon do Gradle parado no meio de um build deixou a trava do Loom do projeto
+  "disowned". O build seguinte refez o cache do Loom e caiu com o "Failed to remap 55 mods" e o "Failed to setup mappings", com o
+  `mappings.jar` aberto por outra sessão. Passou depois de apagar a trava e o `loom-cache` da pasta de build
+  (`docs/design/estudos/rota-nova/lista-f6.md`, a lição candidata).
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).
+- Se o build seguinte a um daemon parado no meio cair no Loom ("Failed to remap", "Failed to setup mappings"): apague a trava do Loom e o
+  `loom-cache` da pasta (sem gradle vivo nela) e rode de novo; não é defeito do código.
 - Nenhum gradle na pasta enquanto o build inteiro dela roda: o teste parcial vai para outra pasta, ou espera.
 - Teste que monta um mundo grande para vários casos: `@BeforeAll` para montar e `@AfterAll` para soltar, nunca um campo estático sem
   dono.

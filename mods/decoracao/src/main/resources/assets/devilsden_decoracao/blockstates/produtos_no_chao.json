@@ -3,18 +3,70 @@
     "estado=inteiro,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/produtos_no_chao"
     },
-    "estado=inteiro,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1"
-    },
-    "estado=inteiro,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2"
-    },
-    "estado=inteiro,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3"
-    },
-    "estado=inteiro,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4"
-    },
+    "estado=inteiro,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao"
     },
@@ -52,22 +104,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 90
     },
-    "estado=inteiro,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 90
-    },
+    "estado=inteiro,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 90
@@ -116,22 +230,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 180
     },
-    "estado=inteiro,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 180
-    },
+    "estado=inteiro,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 180
@@ -180,22 +356,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 270
     },
-    "estado=inteiro,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 270
-    },
+    "estado=inteiro,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=inteiro,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=inteiro,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=inteiro,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 270
@@ -243,18 +481,70 @@
     "estado=gasto,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
-    "estado=gasto,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto"
-    },
-    "estado=gasto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto"
-    },
-    "estado=gasto,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto"
-    },
-    "estado=gasto,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto"
-    },
+    "estado=gasto,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=gasto,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
@@ -292,22 +582,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
     },
-    "estado=gasto,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 90
-    },
+    "estado=gasto,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=gasto,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
@@ -356,22 +708,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
     },
-    "estado=gasto,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 180
-    },
+    "estado=gasto,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=gasto,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
@@ -420,22 +834,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270
     },
-    "estado=gasto,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 270
-    },
+    "estado=gasto,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=gasto,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=gasto,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=gasto,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270
@@ -483,18 +959,70 @@
     "estado=tombado,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
-    "estado=tombado,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto"
-    },
-    "estado=tombado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto"
-    },
-    "estado=tombado,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto"
-    },
-    "estado=tombado,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto"
-    },
+    "estado=tombado,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=tombado,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
@@ -532,22 +1060,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
     },
-    "estado=tombado,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 90
-    },
+    "estado=tombado,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=tombado,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
@@ -596,22 +1186,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
     },
-    "estado=tombado,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 180
-    },
+    "estado=tombado,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=tombado,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
@@ -660,22 +1312,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270
     },
-    "estado=tombado,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 270
-    },
+    "estado=tombado,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=tombado,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=tombado,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=tombado,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270
@@ -723,18 +1437,70 @@
     "estado=aberto,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/produtos_no_chao"
     },
-    "estado=aberto,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1"
-    },
-    "estado=aberto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2"
-    },
-    "estado=aberto,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3"
-    },
-    "estado=aberto,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4"
-    },
+    "estado=aberto,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao"
     },
@@ -772,22 +1538,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 90
     },
-    "estado=aberto,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 90
-    },
+    "estado=aberto,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 90
@@ -836,22 +1664,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 180
     },
-    "estado=aberto,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 180
-    },
+    "estado=aberto,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 180
@@ -900,22 +1790,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 270
     },
-    "estado=aberto,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4",
-      "y": 270
-    },
+    "estado=aberto,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=aberto,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=aberto,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=aberto,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao",
       "y": 270
@@ -963,18 +1915,70 @@
     "estado=quebrado,facing=north,variante=0": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
-    "estado=quebrado,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto"
-    },
-    "estado=quebrado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto"
-    },
-    "estado=quebrado,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto"
-    },
-    "estado=quebrado,facing=north,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto"
-    },
+    "estado=quebrado,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
+    "estado=quebrado,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=north,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto"
     },
@@ -1012,22 +2016,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
     },
-    "estado=quebrado,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 90
-    },
+    "estado=quebrado,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
+    "estado=quebrado,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 90,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=east,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 90,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=east,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 90
@@ -1076,22 +2142,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
     },
-    "estado=quebrado,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 180
-    },
+    "estado=quebrado,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
+    "estado=quebrado,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 180,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=south,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 180,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=south,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 180
@@ -1140,22 +2268,84 @@
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270
     },
-    "estado=quebrado,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=4": {
-      "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
-      "y": 270
-    },
+    "estado=quebrado,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v1_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v2_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
+    "estado=quebrado,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__desbotado1",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v3_gasto__umido1",
+        "y": 270,
+        "weight": 7
+      }
+    ],
+    "estado=quebrado,facing=west,variante=4": [
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desbotado1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/produtos_no_chao_v4_gasto__desmanchando1",
+        "y": 270,
+        "weight": 5
+      }
+    ],
     "estado=quebrado,facing=west,variante=5": {
       "model": "devilsden_decoracao:block/produtos_no_chao_gasto",
       "y": 270

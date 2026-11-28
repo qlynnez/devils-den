@@ -99,7 +99,8 @@ final class LootVeiculosPacote2 {
 		}
 		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.CARRO_FORTE, TipoDeCarro.CAMINHAO_DE_LIXO, TipoDeCarro.AMBULANCIA_DE_CAIXA,
 				TipoDeCarro.AUTO_ESCADA, TipoDeCarro.AUTO_RESGATE, TipoDeCarro.CCI_DO_AEROPORTO, TipoDeCarro.PICAPE_DE_COMANDO, TipoDeCarro.HATCH_SEM_TETO,
-				TipoDeCarro.SEDA_SEM_TETO, TipoDeCarro.ONIBUS_ARTICULADO, TipoDeCarro.ONIBUS_ARTICULADO_TRAS, TipoDeCarro.AUTO_DE_LINHA_DO_METRO,
+				TipoDeCarro.SEDA_SEM_TETO, TipoDeCarro.ONIBUS_ARTICULADO, TipoDeCarro.ONIBUS_ARTICULADO_TRAS, TipoDeCarro.ONIBUS_ARTICULADO_MEIO,
+				TipoDeCarro.AUTO_DE_LINHA_DO_METRO,
 				TipoDeCarro.AUTO_DE_LINHA, TipoDeCarro.REACH_STACKER, TipoDeCarro.ESCAVADEIRA_HIDRAULICA, TipoDeCarro.ESCADA_DE_EMBARQUE,
 				TipoDeCarro.REBOCADOR_DE_AVIOES, TipoDeCarro.CAMINHAO_FORA_DE_ESTRADA, TipoDeCarro.PERFURATRIZ, TipoDeCarro.PA_CARREGADEIRA}) {
 			l.add(new ComandosLootVeiculos.Item(t, 0, t.nome()));

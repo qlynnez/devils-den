@@ -1,0 +1,210 @@
+# A FRENTE F3 DA ROTA NOVA (28/11/2026): as caixas na mistura pelo cliente (os desgastes do mesmo volume do papelão, da madeira, do
+# plástico e do isopor; o pedido em docs/design/estudos/rota-nova/pedidos/F3.md, a lista em lista-f3.md, na pasta de cima). Um mundo NOVO (o
+# rodada_em.sh apaga o teste_rn_f3 antes: a foto só prova em mundo novo), a semente 20261003. O ANTES e o DEPOIS rodam este MESMO roteiro:
+# o ANTES com os blockstates da junção 34 (as caixas sem lista) e as ferramentas do dev novas; o DEPOIS, com tudo. Os pontos são os que o
+# JOGO achou (o /dd), a partir da origem fixa na metrópole das rodadas (-2720, -4573; a mesma da F1). De perto: a 3 e a 4 blocos; dentro,
+# com a visão noturna.
+#   1. a vitrine das caixas, no ar, longe da cidade (-1200, -4560): as 20 grades de 4 x 4 do mesmo estado (a mistura aparece na grade);
+#   2. o mercado (a gôndola, os engradados, a banca de caixotes), o depósito (a porta-pallet, a caixa de papelão), a feira (a banca da
+#      feira das Ruínas), a calçada (a caixa de papelão da rua) e a base militar (a caixa militar, o baú de pé de cama).
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f3
+limite 60
+distancia 12
+mundo teste_rn_f3 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+# ------------------------------------------------------------------------------------------ 1. a vitrine das caixas (no ar)
+comando dd ir -1200 -4560 14 0 0
+sincronizar 4000
+esperar 100
+comando dd caixas
+sincronizar 3000
+esperar 100
+comando dd caixas ver 0 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_00_papelao_4
+comando dd caixas ver 0 2
+sincronizar 1500
+esperar 80
+foto f3_vitrine_00_papelao_2
+comando dd caixas ver 1 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_01_papelao_gasto_4
+comando dd caixas ver 2 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_02_papelao_corda_4
+comando dd caixas ver 3 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_03_papelao_rasgada_4
+comando dd caixas ver 4 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_04_arquivo_pardo_4
+comando dd caixas ver 5 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_05_arquivo_azul_4
+comando dd caixas ver 6 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_06_engradados_4
+comando dd caixas ver 6 2
+sincronizar 1500
+esperar 80
+foto f3_vitrine_06_engradados_2
+comando dd caixas ver 7 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_07_banca_de_caixotes_4
+comando dd caixas ver 8 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_08_bau_de_pe_de_cama_4
+comando dd caixas ver 9 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_09_bau_de_brinquedos_4
+comando dd caixas ver 10 5
+sincronizar 1500
+esperar 80
+foto f3_vitrine_10_porta_pallet_5
+comando dd caixas ver 11 5
+sincronizar 1500
+esperar 80
+foto f3_vitrine_11_gondola_5
+comando dd caixas ver 12 3
+sincronizar 1500
+esperar 80
+foto f3_vitrine_12_pizza_3
+comando dd caixas ver 13 3
+sincronizar 1500
+esperar 80
+foto f3_vitrine_13_produtos_no_chao_3
+comando dd caixas ver 14 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_14_pallet_ruinas_4
+comando dd caixas ver 15 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_15_banca_da_feira_4
+comando dd caixas ver 16 4
+sincronizar 1500
+esperar 80
+foto f3_vitrine_16_caixa_militar_4
+comando dd caixas ver 16 2
+sincronizar 1500
+esperar 80
+foto f3_vitrine_16_caixa_militar_2
+comando dd caixas ver 17 3
+sincronizar 1500
+esperar 80
+foto f3_vitrine_17_dentes_soltos_3
+comando dd caixas ver 18 3
+sincronizar 1500
+esperar 80
+foto f3_vitrine_18_isopor_fechada_3
+comando dd caixas ver 19 3
+sincronizar 1500
+esperar 80
+foto f3_vitrine_19_isopor_aberta_3
+# ------------------------------------------------------------------------------------------ 2. no mundo (a visão noturna para os de dentro)
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd ir -2720 -4573 14 0 0
+sincronizar 6000
+esperar 300
+# o mercado: a gôndola, os engradados, a banca de caixotes
+comando dd decoracao ir mercado 0 gondola
+sincronizar 6000
+esperar 400
+foto f3_mercado_0
+comando dd caixas perto gondola 24 3
+sincronizar 2000
+esperar 150
+foto f3_mercado_0_gondola
+comando dd caixas perto engradados 24 3
+sincronizar 2000
+esperar 150
+foto f3_mercado_0_engradados
+comando dd caixas perto banca_de_caixotes 24 3
+sincronizar 2000
+esperar 150
+foto f3_mercado_0_banca_de_caixotes
+comando dd decoracao ir mercado 1 engradados
+sincronizar 6000
+esperar 400
+comando dd caixas perto engradados 24 3
+sincronizar 2000
+esperar 150
+foto f3_mercado_1_engradados
+# o depósito: a porta-pallet e a caixa de papelão
+comando dd decoracao ir deposito 0 prateleira_porta_pallet
+sincronizar 6000
+esperar 400
+foto f3_deposito_0
+comando dd caixas perto prateleira_porta_pallet 24 4
+sincronizar 2000
+esperar 150
+foto f3_deposito_0_porta_pallet
+comando dd caixas perto caixa_de_papelao 24 3
+sincronizar 2000
+esperar 150
+foto f3_deposito_0_caixa_de_papelao
+comando dd decoracao ir deposito 1 caixa_de_papelao
+sincronizar 6000
+esperar 400
+comando dd caixas perto caixa_de_papelao 24 3
+sincronizar 2000
+esperar 150
+foto f3_deposito_1_caixa_de_papelao
+# a feira: a banca da feira das Ruínas (os caixotes)
+comando dd feira ir 0 quina 14 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.banca_da_feira 48 3
+sincronizar 2000
+esperar 150
+foto f3_feira_0_banca
+comando dd caixas perto ruinas.pallet 96 4
+sincronizar 2000
+esperar 150
+foto f3_feira_0_pallet
+# a calçada: a caixa de papelão da rua (a do Comercio3D) perto da feira
+comando dd caixas perto caixa_de_papelao 96 3
+sincronizar 2000
+esperar 150
+foto f3_calcada_caixa_de_papelao
+comando dd caixas perto prateleira_porta_pallet 96 4
+sincronizar 2000
+esperar 150
+foto f3_calcada_porta_pallet
+# a base militar: a caixa militar e o baú de pé de cama
+comando dd ir -2720 -4573 14 0 0
+sincronizar 4000
+esperar 100
+comando dd base ir paiol 0 frente 12 6
+sincronizar 6000
+esperar 400
+comando dd caixas perto ruinas.caixa_militar 96 3
+sincronizar 2000
+esperar 150
+foto f3_base_caixa_militar
+comando dd caixas perto bau_de_pe_de_cama 96 3
+sincronizar 2000
+esperar 150
+foto f3_base_bau_de_pe_de_cama
+comando dd caixas perto ruinas.dentes_soltos 128 3
+sincronizar 2000
+esperar 150
+foto f3_base_dentes_soltos
+comando effect clear @s minecraft:night_vision

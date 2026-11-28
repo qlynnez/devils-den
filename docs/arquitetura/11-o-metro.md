@@ -1,6 +1,6 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 13/11/2026
+atualizado: 26/11/2026
 cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest); a decoração parte 3 (a frente 1R, 18/10/2026): a parede da parte 3 (os materiais ANUNCIO, MAPA, NUMERO e ORELHAO do PlanoDoMetro, o parede3 e o itensDaParte3, o número da linha no túnel), a base 10 (o chaoEm, o paredesEm e o naLaje da PlantaDoMetro) e os testes PainelDeAnuncioTest e MapaDoMetroTest; desde 05/11/2026, o abrigo no metrô e o lixo da 3I (o Metro3I da decoração); desde 10/11/2026, a lixeira seletiva, a de aro e a de inox no metrô (o Rua4A da decoração, a frente 4A); desde 13/11/2026, o abrigo de mangueira no metrô (o Emergencia4S da decoração, a frente 4S)
 ---
 # O metrô (mod Ruínas, M4A1c)
@@ -50,6 +50,10 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
 ### Quem tem metrô
 - A metrópole de raio `RAIO_MINIMO` (465) ou mais. O raio é sorteado de 380 a 520, então ~37% das metrópoles (38,3%
   medido). As menores ficam sem metrô e sem estação (D3). As do aeroporto (os 20% maiores) ficam todas dentro.
+- **Desde a J2 (26/11/2026: os povoados 30% maiores na área, [[08-cidades-e-estradas]]),** o corte e as chances de 2 e 3 linhas leem o
+  raio SORTEADO (`Povoado.raioSorteado`, o de antes da escala; o `PlantaDoMetro.porteDoMetro`), e a fração fica a aprovada. A rede, as
+  pontas e o 0,6 do raio da 3ª linha leem o disco (433 a 593 no jogo): as linhas são mais compridas e cabem mais. Pelo disco, sem isso,
+  quase toda metrópole passaria do 465.
 - O metrô é feito na planta da metrópole (`PlantaDoMetro.de(...)`, chamado pela PlantaDaMetropole) **depois dos quarteirões
   inteiros e antes dos lotes**: os lotes desviam dos acessos (as reservas). A planta guarda o metrô (`planta.metro()`, null
   na metrópole pequena) e as reservas (`reservas()`).
@@ -713,3 +717,8 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
   metrô e trocar as tabelas de cima.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[respostas-do-ajuste-m4a]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]]
+
+> **A J2, a reverificação (28/11/2026):** no mapa do jogo, as 7 entradas a mais dos quarteirões inteiros entram antes do
+> `PlantaDoMetro.de` e tiram do metrô 4 estações e 16 acessos em 150 metrópoles (a medida da reverificação; a 2ª passada depois do metrô
+> não coube no custo). Contra o mapa de antes, o metrô do jogo ainda cresce com o disco: nas 12 metrópoles do `PlantasEscaladasTest`, as
+> estações 46 → 56 e os acessos 78 → 94.

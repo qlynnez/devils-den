@@ -1,79 +1,899 @@
 {
   "variants": {
-    "estado=inteiro,facing=north": {
-      "model": "devilsden_decoracao:block/caixa_na_laje"
-    },
-    "estado=inteiro,facing=east": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 90
-    },
-    "estado=inteiro,facing=south": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 180
-    },
-    "estado=inteiro,facing=west": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 270
-    },
-    "estado=gasto,facing=north": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto"
-    },
-    "estado=gasto,facing=east": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=south": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=west": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=north": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto"
-    },
-    "estado=tombado,facing=east": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=south": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=west": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 270
-    },
-    "estado=aberto,facing=north": {
-      "model": "devilsden_decoracao:block/caixa_na_laje"
-    },
-    "estado=aberto,facing=east": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 90
-    },
-    "estado=aberto,facing=south": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 180
-    },
-    "estado=aberto,facing=west": {
-      "model": "devilsden_decoracao:block/caixa_na_laje",
-      "y": 270
-    },
-    "estado=quebrado,facing=north": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto"
-    },
-    "estado=quebrado,facing=east": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=south": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=west": {
-      "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
-      "y": 270
-    }
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=gasto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=tombado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=aberto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desbotado2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__umido2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__rasgado2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje__desmanchando2",
+        "y": 270,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 90,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 180,
+        "weight": 3
+      }
+    ],
+    "estado=quebrado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desbotado2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__umido2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__rasgado2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/caixa_na_laje_gasto__desmanchando2",
+        "y": 270,
+        "weight": 3
+      }
+    ]
   }
 }

@@ -228,6 +228,28 @@ public final class BloqueiosMilitares {
 		return this.recusas;
 	}
 
+	/** O motivo nas recusas do bloqueio que a regra da J2 não deixa nascer (BasesDoMundo, 28/11/2026). */
+	public static final String RECUSA_DA_J2 = "a regra da J2 (o 3º a até 512)";
+
+	/**
+	 * Os mesmos bloqueios sem os que a REGRA DA J2 não deixa nascer (BasesDoMundo.nasce, 28/11/2026): a lista na mesma ordem, e as recusas
+	 * com o motivo RECUSA_DA_J2 (quantos saíram). Nenhum saiu: este mesmo.
+	 */
+	BloqueiosMilitares semOs(java.util.function.Predicate<Bloqueio> naoNasce) {
+		List<Bloqueio> ficam = new ArrayList<>();
+		for (Bloqueio b : this.lista) {
+			if (!naoNasce.test(b)) {
+				ficam.add(b);
+			}
+		}
+		if (ficam.size() == this.lista.size()) {
+			return this;
+		}
+		Map<String, Integer> recusas = new TreeMap<>(this.recusas);
+		recusas.merge(RECUSA_DA_J2, this.lista.size() - ficam.size(), Integer::sum);
+		return new BloqueiosMilitares(ficam, recusas);
+	}
+
 	/** As reservas dos bloqueios no trecho. */
 	public List<double[]> reservas(Trecho t) {
 		List<double[]> r = new ArrayList<>();

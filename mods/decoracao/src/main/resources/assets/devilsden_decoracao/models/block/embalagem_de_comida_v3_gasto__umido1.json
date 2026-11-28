@@ -1,0 +1,233 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/d3i_pizza_gasto",
+    "d3i_pizza": "devilsden_decoracao:block/d3i_pizza_gasto",
+    "d3i_pizza__umido1_lado": "devilsden_decoracao:block/d3i_pizza_gasto__umido_lado1_m058b82",
+    "d3i_pizza__umido1_topo": "devilsden_decoracao:block/d3i_pizza_gasto__umido_topo1"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        1.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            14.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            3,
+            14.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            3,
+            14.5,
+            12,
+            16.0
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            12,
+            12
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            12,
+            12
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        1.5,
+        3.2
+      ],
+      "to": [
+        12.5,
+        3.0,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            13.0,
+            12.5,
+            14.5
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            13.0,
+            12.5,
+            14.5
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            3.2,
+            13.0,
+            12.2,
+            14.5
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            3.2,
+            13.0,
+            12.2,
+            14.5
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            3.2,
+            12.5,
+            12.2
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            3.2,
+            12.5,
+            12.2
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          1.5,
+          7.7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3.8
+      ],
+      "to": [
+        12,
+        4.5,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            11.5,
+            12,
+            13
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            11.5,
+            12,
+            13
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            11.5,
+            12.8,
+            13
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            11.5,
+            12.8,
+            13
+          ],
+          "texture": "#d3i_pizza__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            3.8,
+            12,
+            12.8
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            3.8,
+            12,
+            12.8
+          ],
+          "texture": "#d3i_pizza__umido1_topo"
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          3,
+          8.3
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

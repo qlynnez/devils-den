@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/banca_de_caixotes_gasto",
+  "textures": {
+    "caixote": "devilsden_decoracao:block/caixote_gasto__podre2"
+  }
+}
