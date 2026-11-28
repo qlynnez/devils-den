@@ -641,9 +641,15 @@ public final class Articulados {
 					continue;
 				}
 				f = l.deRodas(f);
-				tr = l.deRodas(tr);
-				if (f == null || tr == null) {
+				if (f == null) {
 					motivo("canivete/rodas");
+					continue;
+				}
+				// a de trás pendurada no anel giratório da da frente (o pivô dela no da frente) e com as rodas de trás no chão: no canivete as duas
+				// caixas pisam em estações diferentes da rua em degraus, e o assento de cada uma separava o pivô
+				tr = penduradaNoPivo(tr, ponto(f, PIVO_NA_FRENTE), l);
+				if (tr == null) {
+					motivo("canivete/rodas_de_tras");
 					continue;
 				}
 				double[] jf = ponto(f, PIVO_NA_FRENTE);
@@ -767,6 +773,40 @@ public final class Articulados {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * A caixa de trás PENDURADA NO PIVÔ (o canivete): o pivô dela (PIVO_NA_TRAS à frente do meio, na ALTURA_DA_JUNTA) no ponto 'pivo' e o
+	 * contato das rodas de trás (no eixo de trás, no chão de rodas) no chão da pista debaixo dele: a arfagem e a altura que fazem as duas
+	 * coisas (como a caixa de trás de verdade, que se apoia no anel giratório e no eixo dela). Null se o chão debaixo das rodas não é de pista ou
+	 * a arfagem passa de 15 graus.
+	 */
+	static Carro penduradaNoPivo(Carro tr, double[] pivo, Lugar l) {
+		double zw = tr.tipo().eixoTras / 16.0;
+		Carro c = tr.comGiro(tr.rumo(), 0, 0);
+		double[] w = noMundo(c, 0, 0, zw);
+		double chaoDasRodas = Frota.apoioDaRoda(l.t, l.rodovias.greide(), l.rodovias.desgaste(), w[0], w[2]);
+		if (Double.isNaN(chaoDasRodas)) {
+			return null;
+		}
+		// y = chao + y_modelo * cos(phi) - z_modelo * sin(phi) (Postura: o girarX da inclinação; a frente em -z sobe com o +)
+		double hj = ALTURA_DA_JUNTA;
+		double zj = -PIVO_NA_TRAS;
+		double d = zw - zj;
+		double delta = pivo[1] - chaoDasRodas;
+		double raio = Math.hypot(hj, d);
+		if (Math.abs(delta) > raio) {
+			return null;
+		}
+		double phi = Math.asin(delta / raio) - Math.atan2(hj, d);
+		if (Math.abs(Math.toDegrees(phi)) > 15) {
+			return null;
+		}
+		Carro p = c.comGiro(tr.rumo(), (float) Math.toDegrees(phi), 0);
+		p = p.comChao(chaoDasRodas + zw * Math.sin(phi));
+		// as rodas de trás no chão pela conta (o meio do eixo; a pista é plana de lado); o "eixo da frente" da ficha é o anel giratório, que a da
+		// frente segura: a folga do assento não vale para ele
+		return Pegada.temMeio(p) ? p : null;
 	}
 
 	/**
