@@ -70,8 +70,9 @@ public final class SustoNaTela {
 	private static SoundInstance respiracao;
 	/** O relógio do cliente (os tiques desde o começo, contados no fim de cada tique). */
 	private static long tiques;
-	/** A luz do desenho dela neste quadro (−1: nenhuma). */
+	/** A luz do desenho dela neste quadro (−1: nenhuma) e a fração da cena (0 a 1: o emissivo da {@link CamadaDoSusto}). */
 	private static int luzAgora = -1;
+	private static float fracaoAgora;
 	private static int criaturaDaLuz = -1;
 
 	/** O que a cena guarda. */
@@ -268,7 +269,8 @@ public final class SustoNaTela {
 		boolean devagar = mc.options.hideLightningFlash().get();
 		float sobe = Mth.clamp(t / (devagar ? LUZ_SOBE_DEVAGAR : LUZ_SOBE), 0.0F, 1.0F);
 		float cai = s.desfazDesde < 0 ? 1.0F : 1.0F - Mth.clamp((tiques - s.desfazDesde + parcial) / DESFAZ, 0.0F, 1.0F);
-		luzAgora = Math.round(ParametrosDoSusto.LUZ_NO_DESENHO * sobe * cai);
+		fracaoAgora = sobe * cai;
+		luzAgora = Math.round(ParametrosDoSusto.LUZ_NO_DESENHO * fracaoAgora);
 		criaturaDaLuz = s.criatura;
 		if (s.desfazDesde >= 0 || s.naMorte) {
 			return;
@@ -320,6 +322,11 @@ public final class SustoNaTela {
 	 */
 	public static int luzNoDesenho(CriaturaDoVirus c) {
 		return c.getId() == criaturaDaLuz && cena != null ? luzAgora : -1;
+	}
+
+	/** A fração da cena para o emissivo dela (a {@link CamadaDoSusto}): 0 fora da cena ou em outra criatura. */
+	public static float fracaoNoDesenho(CriaturaDoVirus c) {
+		return c.getId() == criaturaDaLuz && cena != null && luzAgora >= 0 ? fracaoAgora : 0.0F;
 	}
 
 	// ---------------------------------------------------------------- o HUD: o clarão e a vinheta

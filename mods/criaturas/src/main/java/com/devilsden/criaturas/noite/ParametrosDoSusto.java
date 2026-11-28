@@ -58,8 +58,12 @@ public final class ParametrosDoSusto {
 	/** O puxão da câmera para o rosto dela: de 2 a 4 tiques (~0,15 s). */
 	public static final int PUXAO_MIN = 2;
 	public static final int PUXAO_MAX = 4;
-	/** A luz de bloco do desenho dela no auge da cena (só ela se acende; nada no mundo). */
-	public static final int LUZ_NO_DESENHO = 11;
+	/**
+	 * A luz de bloco do desenho dela no auge da cena (só ela se acende; nada no mundo). Vale sem o shader; com ele, o emissivo da
+	 * {@code CamadaDoSusto} (o cliente) acende. A 1ª rodada (27/11/2026) com 11 e sem o emissivo: pálida demais no Mínimo, preta no Baixo e
+	 * no Ultra; agora 7 e o emissivo nos três.
+	 */
+	public static final int LUZ_NO_DESENHO = 7;
 	/** O tremor da câmera no fim do susto, em graus, × o {@code screenEffectScale} do jogo (0 desliga). */
 	public static final float TREMOR_MIN = 1.5F;
 	public static final float TREMOR_MAX = 3.0F;

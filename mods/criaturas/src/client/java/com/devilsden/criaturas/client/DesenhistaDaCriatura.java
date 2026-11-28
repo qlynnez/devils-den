@@ -49,6 +49,8 @@ public class DesenhistaDaCriatura extends MobRenderer<CriaturaDoVirus, ModeloDaC
 	public DesenhistaDaCriatura(EntityRendererProvider.Context contexto) {
 		super(contexto, new ModeloDaCriatura(), SOMBRA);
 		this.addLayer(new CamadaUmida(this));
+		// a J3: a pele emissiva na cena do susto (só ela se acende, também com o shader)
+		this.addLayer(new CamadaDoSusto(this));
 	}
 
 	/** A base da pele do quadro (o modelo a pegou da árvore no {@code setupAnim}, que o jogo chama antes de pedir a textura). */
