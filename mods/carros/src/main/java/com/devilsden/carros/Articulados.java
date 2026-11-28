@@ -710,6 +710,14 @@ public final class Articulados {
 			double px = pivo[0] - hx * r;
 			double pz = pivo[2] - hz * r;
 			Carro tr = comARasgada(t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao()));
+			// a de trás solta escorrega de lado até caber na pista (até 1 bloco: ela saiu da faixa do ônibus com o tranco)
+			double d = desvioParaCaber(l.t, l.bus, List.of(tr));
+			if (Double.isNaN(d) || Math.abs(d) > 1) {
+				motivo("desengatada/largura");
+				return null;
+			}
+			double[] nt = normal(l.t, l.bus);
+			tr = tr.comLugar(tr.x() + d * nt[0], tr.z() + d * nt[1], tr.chao());
 			if (!naPistaToda(l.t, tr, l.bus)) {
 				motivo("desengatada/pista");
 				return null;
