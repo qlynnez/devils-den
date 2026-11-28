@@ -123,3 +123,19 @@ sobre um índice:
     nesta lista, a Q50, a V5-07, o doc 21 (4.7, 4.8, 4.15, 6.4), a conta do modelo da chuva e os miúdos.
   - Os GameTests no cliente (28/11/2026 01:28): 9 de 9, com o graveto estendido, a tocha nos pés e a B4. O `Achado` ganhou o campo
     `fogo` e manteve o construtor de 6 campos (o `TesteDoDiretor` o usa).
+- **O trem da junção 34** (o 34º expresso, 28/11/2026 ~07:15, o `67cfca17`): os GameTests no servidor de teste, 214 casos, 3 falhas, as
+  três da J4. Reproduzido no ramo sozinho (o `365d87b2`, 196 casos): caíram os dois do recuo no raio; o da V5 passou. As causas:
+  - **os dois do recuo no raio** (rodaram ali pela 1ª vez: no cliente, o diretor de verdade tica as encenações): dois defeitos. Do TESTE,
+    a criatura nascia pelo `relativePos`, que no 1.20.1 gira 180° a mais: nasceu no espelho dos pés pela origem, 32 blocos atrás do
+    jogador e a 62 da fogueira (a depuração: os pés em 343, -59, 1, ela em 281,5, -59, -0,5; a lição nova). Do JOGO, o
+    `FontesDeCalor.atualizar` nunca varria na 1ª chamada sem alvo: o "agora − `Long.MIN_VALUE`" estoura para negativo, e a encenada parada
+    no olhar, sem alvo e sem caminho, não sentia o raio da fogueira (a depuração: 0 varreduras do nascer ao sair andando). A 1ª chamada
+    agora sempre varre. O arquivo é da família V-n (`navegacao/`), fora das da J4: a trava `Cr-navegacao`, tomada e solta nesta rodada.
+  - **o da V5 invertido** (`aEncenacaoNaLuzEPertoDoFogoServe`, "a nota perto do fogo 4 (no escuro 0)"): do TESTE. O céu atrás só conta
+    num chunk que tica, e o fim da linha (32 blocos além da cabeça) caía fora dos chunks forçados: no arranjo da junção, ainda sem ticar
+    no t10 (a nota sem o céu, 0) e ticando no t25 (o céu 3 + o fogo 1). O teste força os chunks até 64 blocos do jogador e espera todos
+    ticarem antes do 1º passo (a lição nova).
+  - As provas: no ramo, os GameTests 196 de 196 no servidor de teste, e o JUnit `AbrigoTest` 5 de 5 e `LuzesQueApagamTest` 3 de 3 (o
+    `FontesDeCalor` não tem JUnit: pede o mundo); na junção com o conserto por cima (um worktree temporário de `ajustes-int-34`,
+    `d80f1159`, 08:26): os GameTests 214 de 214 no servidor de teste. A depuração do teste da V5, só nesse worktree: o fim da linha do
+    céu sem ticar no t0 (a nota 0, sem o céu) e ticando no t10 (a nota 3, "contra o céu"); o 1º passo esperou todos os chunks até o t23.

@@ -28,6 +28,7 @@ public final class FontesDeCalor {
 	public static final int MEIO_LADO = 12;
 
 	private final List<BlockPos> fogueiras = new ArrayList<>();
+	/** O tique da última varredura; {@link Long#MIN_VALUE}: nunca varreu. */
 	private long feitaEm = Long.MIN_VALUE;
 	@Nullable
 	private BlockPos centroDela;
@@ -62,11 +63,16 @@ public final class FontesDeCalor {
 		return this.varreduras == 0 ? 0.0 : this.nanosDeVarrer / 1000.0 / this.varreduras;
 	}
 
-	/** Refaz a lista se passaram {@link #REFAZ_A_CADA} tiques, ou se o alvo mudou de lugar mais de 4 blocos. */
+	/**
+	 * Refaz a lista na 1ª vez, se passaram {@link #REFAZ_A_CADA} tiques, ou se o alvo mudou de lugar mais de 4 blocos. A 1ª vez é a conta à
+	 * parte: o "agora − {@code Long.MIN_VALUE}" estoura para negativo, e ela sem alvo e sem caminho (a encenada parada no olhar, a recém-nascida
+	 * que só ronda) nunca varria até a 1ª busca de caminho: no raio de uma fogueira, o {@code calorAqui} dava nada (o trem da junção 34,
+	 * 28/11/2026, os GameTests do recuo no raio).
+	 */
 	public void atualizar(ServerLevel level, BlockPos dela, @Nullable BlockPos alvo) {
 		long agora = level.getGameTime();
 		boolean alvoMudou = alvo != null && (this.centroDoAlvo == null || !alvo.closerThan(this.centroDoAlvo, 4.0));
-		if (agora - this.feitaEm < REFAZ_A_CADA && !alvoMudou) {
+		if (this.feitaEm != Long.MIN_VALUE && agora - this.feitaEm < REFAZ_A_CADA && !alvoMudou) {
 			return;
 		}
 		this.refazer(level, dela, alvo);

@@ -934,6 +934,8 @@ uma região sem luz). O `AvaliadorDaCriatura` (estende o `WalkNodeEvaluator`, en
   alvo, refeitas a cada 10 tiques (ler as entidades de bloco custa menos que o cubo de 13 do plano bloco a bloco), com UM centro do alvo
   em todas as chamadas: o jogador, quando ela tem alvo; o alvo do caminho, só sem ele (desde 21/11/2026, a seção 4.13); o destino de uma
   busca longe dela e do alvo (a pista da PROCURA, o recuo) tem o cubo dele varrido na busca, sem mudar o centro nem o relógio (a 2ª onda).
+  A 1ª chamada sempre varre (desde 28/11/2026: antes, o "agora − `Long.MIN_VALUE`" estourava para negativo, e ela sem alvo e sem
+  caminho, como a encenada parada no olhar, não sentia o raio da fogueira até a 1ª busca; o trem da junção 34, a J4).
   O cubo do ALVO é varrido sempre que ele passa de 4 blocos dela (Chebyshev: `MEIO_LADO - RAIO_MAX - 2`, 12 − 6 − 2: as contas que leem
   a lista olham até 8 blocos em volta dele, a fogueira que fecha o caminho perto dele e o lugar de sair do cavar); antes, só a ≥ 12, e com
   ele a 9 dela a fogueira 4 além dele ficava fora das duas listas (a 7ª onda, 22/11/2026; o GameTest `aFogueiraAlemDoJogadorFicaNaLista`).

@@ -541,11 +541,15 @@ public class GameTestsV5 implements FabricGameTest {
 		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
 		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
 		BlockPos pes = BlockPos.containing(base.getX() + 0.5 + dir.x * 30.0, base.getY(), base.getZ() + 0.5 + dir.z * 30.0);
-		// os chunks do jogador ao lugar (e a fogueira) ficam carregados durante o teste: a luz e a varredura das fogueiras se leem neles
-		int cx0 = Math.min(base.getX(), pes.getX()) - 8 >> 4;
-		int cx1 = Math.max(base.getX(), pes.getX()) + 8 >> 4;
-		int cz0 = Math.min(base.getZ(), pes.getZ()) - 8 >> 4;
-		int cz1 = Math.max(base.getZ(), pes.getZ()) + 8 >> 4;
+		// os chunks do jogador ao lugar (e a fogueira) e ao fim da linha do céu atrás dele (32 blocos além da cabeça, o LugarDeNascer.ceuAtras)
+		// ficam carregados durante o teste: a luz, a varredura das fogueiras e o céu se leem neles. Antes, só até o lugar: no trem da junção 34
+		// (28/11/2026), o fim da linha caiu num chunk que só passou a ticar depois do t10, e a nota no escuro saiu sem o céu (0, contra os 4
+		// perto do fogo no t25)
+		BlockPos fimDoCeu = BlockPos.containing(base.getX() + 0.5 + dir.x * 64.0, base.getY() + 1, base.getZ() + 0.5 + dir.z * 64.0);
+		int cx0 = Math.min(base.getX(), fimDoCeu.getX()) - 8 >> 4;
+		int cx1 = Math.max(base.getX(), fimDoCeu.getX()) + 8 >> 4;
+		int cz0 = Math.min(base.getZ(), fimDoCeu.getZ()) - 8 >> 4;
+		int cz1 = Math.max(base.getZ(), fimDoCeu.getZ()) + 8 >> 4;
 		for (int cx = cx0; cx <= cx1; cx++) {
 			for (int cz = cz0; cz <= cz1; cz++) {
 				level.setChunkForced(cx, cz, true);
@@ -577,15 +581,22 @@ public class GameTestsV5 implements FabricGameTest {
 		BlockPos fogueira = pes.offset(4, 0, 4);
 		BlockPos luz = pes.offset(2, 0, 0);
 		int[] notaNoEscuro = new int[1];
-		ajudante.runAfterDelay(10, () -> {
+		// os passos de 15 em 15 tiques depois que todos os chunks forçados ticam (o céu atrás só se lê no chunk que tica)
+		ajudante.startSequence().thenWaitUntil(() -> {
+			for (int cx = cx0; cx <= cx1; cx++) {
+				for (int cz = cz0; cz <= cz1; cz++) {
+					ajudante.assertTrue(level.isPositionEntityTicking(new BlockPos(cx * 16 + 8, base.getY(), cz * 16 + 8)), "o chunk " + cx + ", " + cz
+							+ " (do jogador ao fim da linha do céu atrás) ainda não tica");
+				}
+			}
+		}).thenExecuteAfter(10, () -> {
 			String noEscuro = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(noEscuro != null, "o lugar no escuro, à vista, não serve (o controle do teste)");
 			ajudante.assertTrue(!noEscuro.contains("perto do fogo"), "no escuro, perto do fogo: " + noEscuro);
 			notaNoEscuro[0] = TesteDaEncenacao.nota(level, j, pes);
 			ajudante.assertTrue(TesteDaEncenacao.servePraCacada(level, pes), "no escuro, o lugar não serve à caçada (o controle da B4)");
 			level.setBlockAndUpdate(fogueira, Blocks.CAMPFIRE.defaultBlockState());
-		});
-		ajudante.runAfterDelay(25, () -> {
+		}).thenExecuteAfter(15, () -> {
 			String noFogo = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(noFogo != null && noFogo.contains(", perto do fogo"), "o lugar no raio da fogueira acesa: " + noFogo);
 			int nota = TesteDaEncenacao.nota(level, j, pes);
@@ -593,21 +604,18 @@ public class GameTestsV5 implements FabricGameTest {
 					+ notaNoEscuro[0] + ")");
 			level.setBlockAndUpdate(fogueira, Blocks.AIR.defaultBlockState());
 			level.setBlockAndUpdate(luz, Blocks.GLOWSTONE.defaultBlockState());
-		});
-		ajudante.runAfterDelay(40, () -> {
+		}).thenExecuteAfter(15, () -> {
 			String naLuz = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(naLuz != null && !naLuz.contains("perto do fogo"), "o lugar na luz de bloco " + level.getBrightness(
 					net.minecraft.world.level.LightLayer.BLOCK, pes) + ": " + naLuz);
 			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da pedra luminosa serviu à caçada (a B4: só no escuro)");
 			level.setBlockAndUpdate(luz, Blocks.TORCH.defaultBlockState());
-		});
-		ajudante.runAfterDelay(55, () -> {
+		}).thenExecuteAfter(15, () -> {
 			String naTocha = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(naTocha != null && naTocha.contains(", perto do fogo"), "o lugar perto da tocha acesa: " + naTocha);
 			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da tocha serviu à caçada (a B4: só no escuro)");
 			level.setBlockAndUpdate(luz, Blocks.AIR.defaultBlockState());
-		});
-		ajudante.runAfterDelay(70, () -> {
+		}).thenExecuteAfter(15, () -> {
 			ajudante.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, j, pes) != null, "de novo no escuro, o lugar não serve");
 			ajudante.assertTrue(TesteDaEncenacao.nota(level, j, pes) == notaNoEscuro[0], "de novo no escuro, a nota mudou");
 			for (int cx = cx0; cx <= cx1; cx++) {

@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **92 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **94 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -108,6 +108,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
 | [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela no passo, recortado de UMA ordem para todos os passos e todos os biomas: só a cópia no mesmo lugar de todas as listas é segura; pôr, tirar ou trocar uma feature (até no fim do passo) pode mudar a semente de outros passos (o `OrdemDasFeaturesTest`) | FORTE | jogo |
 | [[comportamento-novo-nasce-desligado-no-gametest]] | o comportamento novo que mudaria os GameTests de antes ganha uma regra de jogo que nasce desligada no servidor do GameTest (a propriedade fabric-api.gametest); os testes novos a ligam no @BeforeBatch e desligam no @AfterBatch, que roda também na falha | FORTE | build |
+| [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] | no 1.20.1, o `relativePos` do GameTest gira 180° a mais: com a rotação NONE, ir e voltar dá o espelho pela origem; o lugar absoluto vira relativo pela diferença da origem (`absolutePos(BlockPos.ZERO)`), conferida na volta | ÚTIL | build |
+| [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] | o que o jogo só lê em chunk que tica (o céu atrás, as fontes de calor) depende do arranjo do servidor no GameTest: force todos os chunks da conta, até o fim da linha mais longa, e espere que tiquem antes do 1º passo | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -212,5 +214,7 @@ render e a pós).
 | "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |
 | "a variante de parede solta como a do chão" / "o bloco quebrado não solta nada" / "a tabela de loot existe e não é usada" | [[o-dropslike-pede-o-bloco-ja-registrado]] |
 | "o comportamento novo quebra os GameTests das outras frentes" / "ligo a regra no começo do meu teste e desligo no fim" | [[comportamento-novo-nasce-desligado-no-gametest]] |
+| "a criatura do GameTest nasceu longe do lugar" / "converti o lugar absoluto com o relativePos" | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] |
+| "passa no ramo sozinho e falha no trem" / "a nota mudou entre dois passos sem nada mudar" | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]
