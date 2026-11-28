@@ -34,12 +34,34 @@ public final class TerrenoReservado {
 	/** As reservas, na ordem em que os mods se inscreveram (as Ruínas, no onInitialize). */
 	public static final List<Reserva> RESERVAS = new CopyOnWriteArrayList<>();
 
+	/**
+	 * AS RESERVAS DA ROTA NOVA (a B4, 28/11/2026): o terreno dos lugares novos (a megalópole da 8.4a, os sítios da 9.1), onde os LAGOS não
+	 * nascem: os de lava do jogo (o da superfície, o subterrâneo e a fonte de lava) e os nossos (o magma radioativo, os contaminados, os do
+	 * vulcão), pelo filtro ForaDaReserva no fim do lugar de cada um (lab/gera_terra.py). Num sítio de ~3.900 chunks no ermo cairiam ~20 lagos
+	 * de lava e ~6 de magma (o plano da rota nova, 3.2), e o dono não quer fogo nem lava no conteúdo novo.
+	 * <p>
+	 * VAZIA até a 8.4a e a 9.1, que se inscrevem só com a chave da rota nova (o mundo novo): o mundo de hoje fica igual, porque a lista vazia
+	 * não barra nada e o filtro não gasta o sorteio. É separada da RESERVAS de cima: aquela barra as cicatrizes (a cratera, o espinho) nas
+	 * obras de hoje, e pôr os lagos nela mudaria o mundo de hoje.
+	 */
+	public static final List<Reserva> RESERVAS_DA_ROTA_NOVA = new CopyOnWriteArrayList<>();
+
 	private TerrenoReservado() {
 	}
 
 	/** O retângulo encosta no terreno reservado por alguém? */
 	public static boolean reservado(WorldGenLevel level, int x0, int z0, int x1, int z1) {
 		for (Reserva r : RESERVAS) {
+			if (r.encosta(level, x0, z0, x1, z1)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O retângulo encosta no terreno de um lugar novo da rota nova (a lista RESERVAS_DA_ROTA_NOVA; só os lagos a leem)? */
+	public static boolean reservadoNaRotaNova(WorldGenLevel level, int x0, int z0, int x1, int z1) {
+		for (Reserva r : RESERVAS_DA_ROTA_NOVA) {
 			if (r.encosta(level, x0, z0, x1, z1)) {
 				return true;
 			}
