@@ -909,7 +909,9 @@ public enum TipoDeCarro {
 			.portasDobraveis()
 			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"ar"}, new double[] {0}, 0)
+			// a frente F6 da rota nova (28/11/2026): o acessório da SANFONA RASGADA (os restos dela no extra_sanfona_rasgada__b9, filho da casa;
+			// o Articulados liga junto o bit 0 das peças que faltam, que esconde a inteira); o "ar" segue o bit 0
+			.extras(new String[] {"ar", "sanfona_rasgada"}, new double[] {0, 0}, 0)
 			.perfil(new int[][] {{-78, -65, 45}, {-65, 64, 46}, {64, 65, 45}, {-40, 4, 50, 0}})),
 	// --- A 2ª PARTE DA FRENTE 4C, a seção H (13/11/2026; a lista, a via_do_metro, RU 27; AutoDeLinhaDoMetro): o AUTO DE LINHA DO METRÔ, o veículo de
 	// manutenção parado no túnel onde a 4R o marca (a cabine amarela pequena, a plataforma de carga, os dois rodeiros na bitola: o rodeiro é o
@@ -927,6 +929,21 @@ public enum TipoDeCarro {
 				"guindaste"}, new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0}, 7)
 			.perfil(new int[][] {{-48, -47, 11}, {-47, -19, 38}, {-19, 45, 16}, {45, 46, 15}, {46, 48, 11}, {37, 44, 19, 0}, {4, 20, 29, 1}, {-4, 36, 20, 2},
 				{-5, 37, 17, 3}, {-36, -30, 42, 7}, {-18, 32, 33, 8}})),
+	// --- A FRENTE F6 DA ROTA NOVA (28/11/2026; o pedido do dono, 3.22: "ônibus de 3 partes"; Articulados.Corrente): a CAIXA DO MEIO do ônibus
+	// de 3 partes, a frente da caixa de trás (o anel, a SANFONA na casa da base 9, o pivô da frente em -69) e a traseira da da frente (o eixo de
+	// rodas duplas 20 px antes da ponta, o anel de trás, o pivô de trás em +69). MAQUINA: fora da Mistura e do ALCANCE_DA_RUA, como as outras
+	// duas (a regra 13 do plano da rota nova; o AlcanceDoEnumTest); no fim do enum, nenhum ordinal de antes anda. No mundo, só na megalópole
+	// (a 8.18b); até lá, só na vitrine. O modelo em lab/veiculos/onibus_articulado_meio.py ---
+	ONIBUS_ARTICULADO_MEIO(new Ficha(Categoria.MAQUINA, 143, 40)
+			.abertura(0.0F)
+			.eixos(-69, 45).massa(7.5F)
+			.portas(3)
+			.portasADireita()
+			.portasDobraveis()
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"ar", "sanfona_rasgada"}, new double[] {0, 0}, 0)
+			.perfil(new int[][] {{-78, -65, 45}, {-65, 65, 46}, {-40, 4, 50, 0}})),
 	;
 
 	/**

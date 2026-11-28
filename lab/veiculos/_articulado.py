@@ -162,21 +162,70 @@ def ar(m, z0, z1):
 def sanfona(m, pivo):
     """A SANFONA no grupo "casa" (o pivô no pivô, y 0): as duas paredes e o teto de borracha preta canelada (o material "sanfona": as dobras
     de 1 px), as DOBRAS em relevo (as três costelas à vista, meio px para fora, até a largura das caixas, no material dela) e o ANEL GIRATÓRIO do piso (a chapa de aço
-    redonda em degraus). Oca: a passagem fica livre entre as caixas. Os planos são de meio px (nenhum no plano das caixas)."""
+    redonda em degraus). Oca: a passagem fica livre entre as caixas. Os planos são de meio px (nenhum no plano das caixas).
+
+    A frente F6 da rota nova (28/11/2026): as paredes, o teto e as dobras moram no "falta_0" (filho da "casa": a base 9 o esconde, o bit 0
+    das peças que faltam) e os restos da SANFONA RASGADA no acessório "sanfona_rasgada" (sanfona_rasgada, abaixo). Sem o bit e sem o
+    acessório, o desenho é o de antes: o anel giratório fica na "casa" nos dois."""
     m.grupo("casa", (0, 0, pivo))
+    m.grupo("falta_0", (0, 0, pivo), pai="casa")
     za, zb = pivo - SANFONA_MEIA, pivo + SANFONA_MEIA
     for lado, s in (("e", -1), ("d", 1)):
         xa, xb = sorted((s * SANFONA_X0, s * SANFONA_X1))
-        m.cubo(f"sanfona_parede_{lado}", (xa, SANFONA_Y0, za), (xb, SANFONA_Y1 - 1, zb), "sanfona", grupo="casa")
-    m.cubo("sanfona_teto", (-SANFONA_X1, SANFONA_Y1 - 1, za), (SANFONA_X1, SANFONA_Y1, zb), "sanfona", grupo="casa")
+        m.cubo(f"sanfona_parede_{lado}", (xa, SANFONA_Y0, za), (xb, SANFONA_Y1 - 1, zb), "sanfona", grupo="falta_0")
+    m.cubo("sanfona_teto", (-SANFONA_X1, SANFONA_Y1 - 1, za), (SANFONA_X1, SANFONA_Y1, zb), "sanfona", grupo="falta_0")
     # as dobras em relevo: só no vão à vista (de -3,5 a +3,5 do pivô), meio px de largura, meio px para fora das paredes e do teto (até a
     # largura das caixas: a ficha da de trás fica com 40 px)
     for k, dz in enumerate((-2.75, 0.25, 3.25)):
         z0, z1 = pivo + dz - 0.5, pivo + dz
         for lado, s in (("e", -1), ("d", 1)):
             xa, xb = sorted((s * SANFONA_X1, s * MEIO))
-            m.cubo(f"sanfona_dobra_{k}{lado}", (xa, SANFONA_Y0 + 0.5, z0), (xb, SANFONA_Y1, z1), "sanfona", grupo="casa")
-        m.cubo(f"sanfona_dobra_{k}c", (-MEIO, SANFONA_Y1, z0), (MEIO, SANFONA_Y1 + 0.5, z1), "sanfona", grupo="casa")
+            m.cubo(f"sanfona_dobra_{k}{lado}", (xa, SANFONA_Y0 + 0.5, z0), (xb, SANFONA_Y1, z1), "sanfona", grupo="falta_0")
+        m.cubo(f"sanfona_dobra_{k}c", (-MEIO, SANFONA_Y1, z0), (MEIO, SANFONA_Y1 + 0.5, z1), "sanfona", grupo="falta_0")
     # o anel giratório do piso: a chapa redonda (três chapas em degrau, a de cima menor) por cima do piso das duas caixas
     for k, (r, y0, y1) in enumerate(((15.5, 5.25, 6.25), (12.5, 6.25, 6.5), (6.5, 6.5, 6.75))):
         m.cubo(f"anel_giratorio_{k}", (-r, y0, pivo - min(r, SANFONA_MEIA - 0.75)), (r, y1, pivo + min(r, SANFONA_MEIA - 0.75)), "aco", grupo="casa")
+    sanfona_rasgada(m, pivo)
+
+
+# os planos da rasgada: de quarto de px, longe dos da inteira (x 18,5 e 19,25; o teto de 43,5 a 44,5; as dobras), dos das caixas (os px
+# inteiros) e do vidro (19,5): as duas nunca aparecem juntas, mas o TrensTest não sabe disso
+RASGADA_X0 = 18.25
+RASGADA_X1 = 18.75
+RASGADA_CIMA = 33.75            # a faixa de cima das paredes, até o teto
+RASGADA_BAIXO = 9.25            # a faixa de baixo, de cima do piso até aqui
+RASGADA_TETO = (43.25, 44.25)
+
+
+def sanfona_rasgada(m, pivo):
+    """A SANFONA RASGADA (a frente F6 da rota nova, 28/11/2026; o C5 da lista, "a sanfona rasgada"): o acessório "sanfona_rasgada" (a chance 0:
+    quem liga é o Articulados, junto com o bit 0 das peças que faltam, que esconde a inteira). Os restos ficam no grupo
+    "extra_sanfona_rasgada__b9", filho da "casa" (giram com ela, no meio do ângulo); o "extra_sanfona_rasgada" de fora fica vazio (o jogo liga
+    os dois pelo mesmo bit). A borracha de 200 anos rasgada no vão à vista entre as caixas:
+    - SEMPRE: a faixa de cima e a de baixo das duas paredes, a frente do teto e o toco de uma dobra no alto da direita;
+    - os 4 PEDAÇOS que podem faltar (os bits 1 a 4 das peças que faltam, sorteados pelo Articulados: nenhuma rasgada igual à outra): a tira
+      da frente da parede esquerda (falta_1), a aba descolada da esquerda, pendurada da faixa de cima e aberta para fora (falta_2), a tira do
+      meio da parede direita (falta_3) e o pedaço de trás do teto (falta_4).
+    Tudo preso: cada tira e a aba saem de uma faixa que sai da parede de antes (nada solto no ar). Proposta do agente; a foto decide."""
+    m.grupo("extra_sanfona_rasgada", (0, 0, pivo))
+    g = "extra_sanfona_rasgada__b9"
+    m.grupo(g, (0, 0, pivo), pai="casa")
+    za, zb = pivo - SANFONA_MEIA, pivo + SANFONA_MEIA
+    for lado, s in (("e", -1), ("d", 1)):
+        xa, xb = sorted((s * RASGADA_X0, s * RASGADA_X1))
+        m.cubo(f"rasgada_cima_{lado}", (xa, RASGADA_CIMA, za), (xb, RASGADA_TETO[0], zb), "sanfona", grupo=g)
+        m.cubo(f"rasgada_baixo_{lado}", (xa, SANFONA_Y0 + 0.25, za), (xb, RASGADA_BAIXO, zb), "sanfona", grupo=g)
+    m.cubo("rasgada_teto_frente", (-RASGADA_X1, RASGADA_TETO[0], za), (RASGADA_X1, RASGADA_TETO[1], pivo - 0.75), "sanfona", grupo=g)
+    # o toco da dobra do meio, no alto da direita (planos de quarto de px, fora dos das dobras inteiras)
+    m.cubo("rasgada_dobra_d", (RASGADA_X1, RASGADA_CIMA + 0.25, pivo + 0.5), (19.75, RASGADA_TETO[0] - 0.25, pivo + 1.0), "sanfona", grupo=g)
+    # os pedaços que podem faltar
+    m.grupo("falta_1", (0, 0, pivo), pai=g)
+    m.cubo("rasgada_tira_e", (-RASGADA_X1, RASGADA_BAIXO, za), (-RASGADA_X0, RASGADA_CIMA, pivo - 1.25), "sanfona", grupo="falta_1")
+    # a aba: a dobradiça no pé da faixa de cima, aberta 22,5 graus para fora (o giro em z do Blockbench, a mão direita: o + leva a ponta de
+    # baixo para +x; a aba é da esquerda, -x, então o -)
+    m.grupo("falta_2", (-RASGADA_X1, RASGADA_CIMA, pivo), pai=g, rotacao=(0, 0, -22.5))
+    m.cubo("rasgada_aba_e", (-RASGADA_X1, 17.25, pivo + 0.25), (-RASGADA_X0, RASGADA_CIMA, pivo + 3.75), "sanfona", grupo="falta_2")
+    m.grupo("falta_3", (0, 0, pivo), pai=g)
+    m.cubo("rasgada_tira_d", (RASGADA_X0, RASGADA_BAIXO, pivo - 2.25), (RASGADA_X1, RASGADA_CIMA, pivo + 1.75), "sanfona", grupo="falta_3")
+    m.grupo("falta_4", (0, 0, pivo), pai=g)
+    m.cubo("rasgada_teto_tras", (-RASGADA_X1, RASGADA_TETO[0], pivo + 2.25), (RASGADA_X1, RASGADA_TETO[1], zb), "sanfona", grupo="falta_4")

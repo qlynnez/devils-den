@@ -1,6 +1,7 @@
 package com.devilsden.carros;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -40,6 +42,26 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * estação, o lado e o sentido dele; a de trás no rumo da faixa no meio dela, mais o giro: na rua em curva, ela segue a faixa), até GIRO_MAXIMO
  * entre as duas. As portas: a do ônibus (a da frente, a do meio ou a tampa do motor, que é a da caixa de trás) e, com uma porta aberta, a da
  * caixa de trás em 40%. Sob a RegraDa4C2; fora dela, nada.
+ * <p>
+ * AS VARIAÇÕES (a frente F6 da rota nova, 28/11/2026; o C5 da decoração 3, a lista aprovada: "o canivete (as caixas a 20 a 60 graus, a avenida
+ * fechada); a sanfona rasgada; a caixa de trás desengatada; tombado (só a de trás)"): sob a RegraDaF6, ENTRE OS ARTICULADOS QUE JÁ CABEM (o de
+ * antes, reto ou dobrado: os 8,7% ficam), um sorteio à parte (SAL_DA_VARIACAO, pela chave do ônibus) escolhe a variação; a que não cabe volta
+ * à pose de antes, e o ônibus que vira articulado é o mesmo com e sem ela. As quatro (proposta do agente nos pesos e nas medidas):
+ * <ul>
+ * <li>o CANIVETE: o ângulo entre as caixas de 20 a 60 graus, as duas pontas para o meio da rua e o pivô do lado do ônibus (a avenida
+ * fechada), a caixa da frente com uma parte do ângulo; tenta o sorteado e desce de 5 em 5 até 20: a pista decide (as quinas das caixas na
+ * pista e, na avenida, fora do canteiro; o V cabe até ~37 graus na rua e ~22 na pista da avenida). A sanfona rasgada em RASGADA_NO_CANIVETE
+ * deles (o limite dela é o GIRO_MAXIMO);</li>
+ * <li>a SANFONA RASGADA: na pose de antes, a inteira some (o bit 0 das peças que faltam, o "falta_0" da casa) e entram os restos (o acessório
+ * "sanfona_rasgada"), com os pedaços que faltam sorteados (os bits 1 a 4);</li>
+ * <li>a DESENGATADA: a junta quebrou; a de trás recua no rumo dela e gira em volta da ponta da frente, a ponta da frente no chão (a arfagem
+ * que leva a soleira até o chão, as rodas de trás no lugar); a sanfona rasgada;</li>
+ * <li>a TOMBADA: a junta quebrou e a de trás deitou de lado (a rolagem de 90 graus, o lado sorteado e, se não couber, o outro), recuada até
+ * sair da da frente e deslocada para o lado da queda; a sanfona rasgada.</li>
+ * </ul>
+ * Todas passam pelas mesmas contas do articulado de antes (a pista de pé, o mobiliário, os veículos dos chunks das caixas, a queda e a coleta):
+ * nenhum veículo fica dentro do canivete. A CORRENTE: as caixas, cada uma com o pivô da frente no pivô de trás da de antes (montarCorrente, a
+ * conta de 2 para N caixas: o de 3 partes da vitrine, com a CAIXA DO MEIO, e o da megalópole, na 8.18b).
  */
 public final class Articulados {
 	/** O sorteio do articulado (a chance, a pose, as portas), pela semente do ônibus: a faixa da seção D (0xCA77_0098 a 0x009B). */
@@ -71,8 +93,77 @@ public final class Articulados {
 	/** A cor 2 do ônibus escolar (Pinturas.PRETO_DO_ESCOLAR): o escolar não vira articulado. */
 	static final int PRETO_DO_ESCOLAR = 0x2E2C2A;
 
-	/** As duas caixas, o giro do pivô, a pose da de trás (a sanfona na base 9), a cena (reto ou dobrado) e a chave do ônibus que saiu. */
-	public record Par(Carro frente, Carro tras, float giro, Mecanismo pose, String cena, long chave) {
+	/** O pivô de trás da caixa do meio (blocos, atrás do meio dela: os 69 px do lab/veiculos/onibus_articulado_meio.py; a F6). */
+	static final double PIVO_DE_TRAS_DO_MEIO = 69 / 16.0;
+
+	// ============================================================================================== as variações (a frente F6 da rota nova)
+	/** O sorteio da variação (a F6 da rota nova, 28/11/2026), pela chave do ônibus: a faixa da F6, 0xA1FA_76NN (o SaisTest). */
+	public static final long SAL_DA_VARIACAO = 0xA1FA_7600L;
+	/** As chances de cada variação entre os articulados que cabem (proposta do agente): o resto fica reto ou dobrado. */
+	static final double CANIVETE = 0.14;
+	static final double RASGADA = 0.16;
+	static final double DESENGATADA = 0.10;
+	static final double TOMBADA = 0.08;
+	/** O canivete com a sanfona rasgada (proposta do agente: passou do limite dela, o GIRO_MAXIMO). */
+	static final double RASGADA_NO_CANIVETE = 0.65;
+	/** O ângulo entre as caixas do canivete (graus: a lista, "as caixas a 20 a 60 graus") e o passo das tentativas. */
+	static final double CANIVETE_MINIMO = 20;
+	static final double CANIVETE_MAXIMO = 60;
+	static final double PASSO_DO_CANIVETE = 5;
+	/** Os desvios do pivô do canivete para o lado do ônibus (blocos): o V precisa da pista inteira. */
+	static final double[] DESVIOS_DO_CANIVETE = {0, 0.5, 1.0};
+	/** A desengatada: o recuo da de trás (blocos) e o giro em volta da ponta da frente (graus). */
+	static final double RECUO_MINIMO = 0.6;
+	static final double RECUO_MAXIMO = 2.5;
+	static final double GIRO_DA_DESENGATADA = 12;
+	/** A tombada: o recuo (blocos), o giro (graus) e o deslocamento para o lado da queda (blocos: a caixa cai em volta da quina de baixo). */
+	static final double RECUO_DA_TOMBADA = 0.8;
+	static final double GIRO_DA_TOMBADA = 15;
+	static final double QUEDA_DA_TOMBADA = 1.2;
+	/** O quanto o recuo cresce até a de trás sair da da frente (blocos), e até onde. */
+	static final double PASSO_DO_RECUO = 0.25;
+	static final double RECUO_LIMITE = 3.5;
+	/** A soleira da ponta da frente da caixa de trás e da do meio (blocos: 3 px acima do chão de rodas) e a ponta (blocos: o anel, 65 px). */
+	static final double SOLEIRA = 3 / 16.0;
+	static final double PONTA_DA_FRENTE = 65 / 16.0;
+	/** O nariz da desengatada no chão: até isto (blocos, 2 px) acima ou abaixo do chão debaixo dele. */
+	static final double NARIZ_NO_CHAO = 2 / 16.0;
+	/** As peças da sanfona que faltam (Mecanismo.Base9.faltando): o bit 0 esconde a inteira; os bits 1 a 4 tiram os pedaços da rasgada. */
+	static final int SEM_A_SANFONA = 1;
+	static final int PEDACOS_DA_RASGADA = 4;
+	/** A chance de cada pedaço da rasgada faltar (proposta do agente). */
+	static final double PEDACO_FALTA = 0.4;
+
+	/** A variação do articulado (a F6): NENHUMA é o de antes (reto ou dobrado). */
+	public enum Variacao {
+		NENHUMA, CANIVETE, RASGADA, DESENGATADA, TOMBADA
+	}
+
+	/**
+	 * A CORRENTE (o Par de antes, a F6: a conta de 2 para N caixas): as caixas da frente para trás, a pose de cada uma (a base 9 da sanfona; a da
+	 * frente sem: REPOUSO), o giro de cada pivô (graus: o rumo da de trás menos o da de antes), a cena ("reto", "dobrado" ou o nome da
+	 * variação), a chave do ônibus que saiu e a variação.
+	 */
+	public record Corrente(List<Carro> caixas, List<Mecanismo> poses, List<Float> giros, String cena, long chave, Variacao variacao) {
+		/** A caixa da frente. */
+		public Carro frente() {
+			return this.caixas.get(0);
+		}
+
+		/** A caixa de trás (a última). */
+		public Carro tras() {
+			return this.caixas.get(this.caixas.size() - 1);
+		}
+
+		/** O giro do primeiro pivô. */
+		public float giro() {
+			return this.giros.get(0);
+		}
+
+		/** A pose da caixa de trás (a sanfona dela). */
+		public Mecanismo pose() {
+			return this.poses.get(this.poses.size() - 1);
+		}
 	}
 
 	/**
@@ -83,7 +174,9 @@ public final class Articulados {
 		return Povoados.mistura(c.semente() ^ Povoados.mistura(Double.doubleToLongBits(c.x()) * 31 + Double.doubleToLongBits(c.z())));
 	}
 
-	private static final Map<Long, Optional<Par>> DOS_ONIBUS = new ConcurrentHashMap<>();
+	private static final Map<Long, Optional<Corrente>> DOS_ONIBUS = new ConcurrentHashMap<>();
+	/** As de antes da F6 (a RegraDaF6.naRegraDeAntes dos testes e da busca): guardadas à parte, nunca misturadas. */
+	private static final Map<Long, Optional<Corrente>> DOS_ONIBUS_DE_ANTES = new ConcurrentHashMap<>();
 	/** A conta de um articulado pede a lista dos chunks dele (o Estacionar), e ela não pede de volta os articulados. */
 	private static final ThreadLocal<Boolean> CALCULANDO = ThreadLocal.withInitial(() -> false);
 
@@ -93,6 +186,11 @@ public final class Articulados {
 	/** Esquece os articulados guardados (o mundo novo: o Veiculos4C2.esquecer; os testes). */
 	static void esquecer() {
 		DOS_ONIBUS.clear();
+		DOS_ONIBUS_DE_ANTES.clear();
+	}
+
+	private static Map<Long, Optional<Corrente>> guardados() {
+		return RegraDaF6.ativa() ? DOS_ONIBUS : DOS_ONIBUS_DE_ANTES;
 	}
 
 	/**
@@ -118,30 +216,40 @@ public final class Articulados {
 		if (CALCULANDO.get() || !RegraDa4C2.ativa()) {
 			return;
 		}
-		List<Par> pares = perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		List<Corrente> pares = perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		if (pares.isEmpty()) {
 			return;
 		}
 		Set<Long> saem = new HashSet<>();
-		for (Par p : pares) {
+		for (Corrente p : pares) {
 			saem.add(p.chave());
 		}
 		carros.removeIf(c -> c.tipo() == TipoDeCarro.ONIBUS && saem.contains(chave(c)));
 		int a = TipoDeCarro.ALCANCE_DA_RUA;
-		for (Par p : pares) {
-			for (Carro c : new Carro[] {p.frente(), p.tras()}) {
+		for (Corrente p : pares) {
+			for (Carro c : p.caixas()) {
 				if (c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1 && !carros.contains(c)) {
 					carros.add(c);
 				}
 			}
-			poses.put(p.tras(), p.pose());
+			// a pose de cada caixa depois da 1ª (a sanfona dela; a F6: a corrente)
+			for (int k = 1; k < p.caixas().size(); k++) {
+				poses.put(p.caixas().get(k), p.poses().get(k));
+			}
 		}
 	}
 
-	/** Os articulados dos ônibus cujo meio fica perto do retângulo (a margem cobre as duas caixas: 9 blocos de cada lado, mais o alcance). */
-	static List<Par> perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
-		List<Par> l = new ArrayList<>();
-		int m = TipoDeCarro.ALCANCE_DA_RUA + 12;
+	/**
+	 * A margem do perto (blocos, do meio do ônibus): o meio de caixa mais longe do meio do ônibus, mais o alcance da rua (o do noChunk). A F6
+	 * (28/11/2026): o canivete, a desengatada e a tombada levam o meio da caixa até ~8 blocos do meio do ônibus, e o de 3 partes (a 8.18b), até
+	 * ~13; era o alcance mais 12 (as duas caixas de antes, ~5). Ela só decide quais ônibus o chunk confere: os pares saem os mesmos.
+	 */
+	static final int MARGEM_DO_PERTO = TipoDeCarro.ALCANCE_DA_RUA + 14;
+
+	/** Os articulados dos ônibus cujo meio fica perto do retângulo (a margem cobre as caixas de todas as variações: MARGEM_DO_PERTO). */
+	static List<Corrente> perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
+		List<Corrente> l = new ArrayList<>();
+		int m = MARGEM_DO_PERTO;
 		for (Trecho t : rodovias.trechosPerto(x0 - m, z0 - m, x1 + m, z1 + m)) {
 			if (!t.rua()) {
 				continue;
@@ -150,7 +258,7 @@ public final class Articulados {
 				if (c.tipo() != TipoDeCarro.ONIBUS || c.x() < x0 - m || c.x() > x1 + m + 1 || c.z() < z0 - m || c.z() > z1 + m + 1) {
 					continue;
 				}
-				Par p = doOnibus(rodovias, t, c);
+				Corrente p = doOnibus(rodovias, t, c);
 				if (p != null) {
 					l.add(p);
 				}
@@ -160,25 +268,26 @@ public final class Articulados {
 	}
 
 	/** O articulado no lugar do ônibus 'onibus' da Frota do trecho 't', ou null (o sorteio, ou não cabe), guardado pela chave do ônibus. */
-	static Par doOnibus(Rodovias rodovias, Trecho t, Carro onibus) {
+	static Corrente doOnibus(Rodovias rodovias, Trecho t, Carro onibus) {
 		if (!RegraDa4C2.ativa() || onibus.tipo() != TipoDeCarro.ONIBUS) {
 			return null;
 		}
 		long k = chave(onibus);
-		Optional<Par> o = DOS_ONIBUS.get(k);
+		Map<Long, Optional<Corrente>> guardados = guardados();
+		Optional<Corrente> o = guardados.get(k);
 		if (o == null) {
 			o = Optional.ofNullable(calcular(rodovias, t, onibus));
-			if (DOS_ONIBUS.size() > 4096) {
-				DOS_ONIBUS.clear();
+			if (guardados.size() > 4096) {
+				guardados.clear();
 			}
-			DOS_ONIBUS.putIfAbsent(k, o);
+			guardados.putIfAbsent(k, o);
 		}
 		return o.orElse(null);
 	}
 
 	/** O ônibus virou articulado (o guardado: a prova do limite, o ônibus cujas caixas estão na lista de outro chunk)? */
 	static boolean virou(Carro onibus) {
-		Optional<Par> o = DOS_ONIBUS.get(chave(onibus));
+		Optional<Corrente> o = guardados().get(chave(onibus));
 		return o != null && o.isPresent();
 	}
 
@@ -214,7 +323,21 @@ public final class Articulados {
 		return Povoados.mistura(chave(c) ^ SAL_DO_VIZINHO);
 	}
 
-	private static Par calcular(Rodovias rodovias, Trecho t, Carro onibus) {
+	/**
+	 * O articulado do ônibus: o de antes (reto ou dobrado) e, sob a RegraDaF6, a variação sorteada entre os que cabem (a que não cabe volta ao
+	 * de antes: o ônibus que vira articulado é o mesmo com e sem a F6).
+	 */
+	private static Corrente calcular(Rodovias rodovias, Trecho t, Carro onibus) {
+		Corrente antes = calcularDeAntes(rodovias, t, onibus);
+		if (antes == null || !RegraDaF6.ativa()) {
+			return antes;
+		}
+		Corrente v = variacao(rodovias, t, onibus, antes);
+		return v != null ? v : antes;
+	}
+
+	/** O articulado de antes da F6 (a 4C2: reto ou dobrado), ou null. */
+	private static Corrente calcularDeAntes(Rodovias rodovias, Trecho t, Carro onibus) {
 		if (!candidato(rodovias, t, onibus)) {
 			return null;
 		}
@@ -239,7 +362,7 @@ public final class Articulados {
 		boolean trasAberta = q.nextDouble() < 0.4;
 		double[] tentativas = dobrado ? new double[] {giro, giro / 2, 0} : new double[] {giro};
 		for (double g : tentativas) {
-			Par p = montar(rodovias, t, onibus, (float) g, trasAberta);
+			Corrente p = montar(rodovias, t, onibus, (float) g, trasAberta);
 			if (p != null) {
 				return p;
 			}
@@ -248,7 +371,7 @@ public final class Articulados {
 	}
 
 	/** As duas caixas no lugar do ônibus, com o giro 'giro' no pivô, ou null se não cabem (as regras na doc da classe). */
-	static Par montar(Rodovias rodovias, Trecho t, Carro bus, float giro, boolean trasAberta) {
+	static Corrente montar(Rodovias rodovias, Trecho t, Carro bus, float giro, boolean trasAberta) {
 		// a FAIXA do ônibus: a estação, o lado e o sentido dele (a frente de quem anda é (-sen rumo, cos rumo): o -z do modelo, Frota.carroEm);
 		// o articulado vai ALINHADO com a faixa (o ônibus parado tem até 1,5 grau de torto: nos 18 m, a ponta sairia da pista), a caixa da frente
 		// no rumo da faixa no meio dela, a de trás no rumo da faixa no meio dela mais o giro (a rua em curva: a de trás segue a faixa)
@@ -366,7 +489,512 @@ public final class Articulados {
 			return null;
 		}
 		Mecanismo pose = Mecanismo.daBase9(new Mecanismo.Base9(-giroTotal / 2, 0, 0, 0, 0, 0, 0, 0));
-		return new Par(f, tr, giroTotal, pose, Math.abs(giro) >= 4 ? "dobrado" : "reto", chave(bus));
+		return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, pose), List.of(giroTotal), Math.abs(giro) >= 4 ? "dobrado" : "reto", chave(bus),
+				Variacao.NENHUMA);
+	}
+
+	// ============================================================================================== as variações (a F6)
+	/** A variação sorteada do articulado 'antes' do ônibus 'bus' (o sorteio à parte, pela chave), ou null: nenhuma, ou não cabe. */
+	private static Corrente variacao(Rodovias rodovias, Trecho t, Carro bus, Corrente antes) {
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(antes.chave() ^ SAL_DA_VARIACAO));
+		Variacao v = qual(q.nextDouble());
+		int faltas = pedacosQueFaltam(q);
+		return switch (v) {
+			case RASGADA -> rasgada(antes, faltas);
+			case CANIVETE -> canivete(new Lugar(rodovias, t, bus), antes, q, faltas);
+			case DESENGATADA -> desengatada(new Lugar(rodovias, t, bus), antes, q, faltas);
+			case TOMBADA -> tombada(new Lugar(rodovias, t, bus), antes, q, faltas);
+			default -> null;
+		};
+	}
+
+	/** A variação do número 'u' (de 0 a 1) pelas chances. */
+	static Variacao qual(double u) {
+		if (u < CANIVETE) {
+			return Variacao.CANIVETE;
+		}
+		if (u < CANIVETE + RASGADA) {
+			return Variacao.RASGADA;
+		}
+		if (u < CANIVETE + RASGADA + DESENGATADA) {
+			return Variacao.DESENGATADA;
+		}
+		return u < CANIVETE + RASGADA + DESENGATADA + TOMBADA ? Variacao.TOMBADA : Variacao.NENHUMA;
+	}
+
+	/** As peças da sanfona que faltam na rasgada: a inteira (o bit 0) e cada pedaço (os bits 1 a 4) com a chance PEDACO_FALTA. */
+	static int pedacosQueFaltam(SplittableRandom q) {
+		int faltas = SEM_A_SANFONA;
+		for (int k = 1; k <= PEDACOS_DA_RASGADA; k++) {
+			if (q.nextDouble() < PEDACO_FALTA) {
+				faltas |= 1 << k;
+			}
+		}
+		return faltas;
+	}
+
+	/** A caixa com o acessório da sanfona rasgada (os restos; a inteira some pela pose: poseDaSanfona). */
+	static Carro comARasgada(Carro c) {
+		return c.comPintura(c.cor(), c.cor2(), c.extras() | c.tipo().bit("sanfona_rasgada"));
+	}
+
+	/** A pose da sanfona da caixa: o giro da casa e as peças que faltam (0: a inteira). */
+	static Mecanismo poseDaSanfona(float giroCasa, int faltas) {
+		return Mecanismo.daBase9(new Mecanismo.Base9(giroCasa, 0, 0, 0, 0, 0, 0, faltas));
+	}
+
+	private static float rumo(double r) {
+		return (float) ((r % 360 + 360) % 360);
+	}
+
+	private static float diferenca(float a, float b) {
+		return (float) (((a - b) % 360 + 540) % 360 - 180);
+	}
+
+	/** A SANFONA RASGADA: a pose de antes, a de trás com o acessório e a inteira escondida. */
+	private static Corrente rasgada(Corrente antes, int faltas) {
+		return new Corrente(List.of(antes.frente(), comARasgada(antes.tras())), List.of(Mecanismo.REPOUSO, poseDaSanfona(-antes.giro() / 2, faltas)),
+				antes.giros(), "rasgada", antes.chave(), Variacao.RASGADA);
+	}
+
+	/** Os ângulos que o canivete tenta: o sorteado e, de PASSO_DO_CANIVETE em PASSO_DO_CANIVETE, até o mínimo. */
+	static List<Double> angulosDoCanivete(double sorteado) {
+		List<Double> l = new ArrayList<>();
+		for (double a = sorteado; a > CANIVETE_MINIMO + 1e-9; a -= PASSO_DO_CANIVETE) {
+			l.add(a);
+		}
+		l.add(CANIVETE_MINIMO);
+		return l;
+	}
+
+	/**
+	 * O CANIVETE: o ângulo entre as caixas de 20 a 60 graus (tentado do sorteado para baixo), as duas pontas para o meio da rua; a caixa da
+	 * frente gira 'fracao' do ângulo (o nariz para o meio), a de trás o resto (a ponta de trás para o meio), em volta do pivô de antes, desviado
+	 * para o lado do ônibus (DESVIOS_DO_CANIVETE). A junta inteira (o pivô das duas junto, como o de antes).
+	 */
+	private static Corrente canivete(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
+		double sorteado = CANIVETE_MINIMO + (CANIVETE_MAXIMO - CANIVETE_MINIMO) * q.nextDouble();
+		double fracao = 0.3 + 0.4 * q.nextDouble();
+		boolean rasga = q.nextDouble() < RASGADA_NO_CANIVETE;
+		Carro f0 = antes.frente();
+		Carro t0 = antes.tras();
+		Povoados.Posicao pb = Povoados.posicao(l.t, l.bus.x(), l.bus.z());
+		if (pb == null) {
+			return null;
+		}
+		// o meio da rua, do lado do ônibus para o eixo do trecho: -lado vezes a normal (-dirZ, dirX) da Povoados.posicao
+		double[] dir = Povoados.direcaoNaEstacao(l.t, pb.estacao());
+		double s = pb.lado() >= 0 ? 1 : -1;
+		double nx = s * dir[1];
+		double nz = -s * dir[0];
+		double rf = Math.toRadians(f0.rumo());
+		// o rumo cresce girando a frente (-sen, cos) no sentido anti-horário do plano (x, z): o sinal que leva o nariz para o meio
+		int sgn = -Math.sin(rf) * nz - Math.cos(rf) * nx >= 0 ? 1 : -1;
+		double[] pivo = ponto(f0, PIVO_NA_FRENTE);
+		for (double th : angulosDoCanivete(sorteado)) {
+			float rumoF = rumo(f0.rumo() + sgn * fracao * th);
+			float giro = (float) (-sgn * th);
+			float rumoT = rumo(rumoF + giro);
+			double hfx = -Math.sin(Math.toRadians(rumoF));
+			double hfz = Math.cos(Math.toRadians(rumoF));
+			double htx = -Math.sin(Math.toRadians(rumoT));
+			double htz = Math.cos(Math.toRadians(rumoT));
+			for (double desvio : DESVIOS_DO_CANIVETE) {
+				double px = pivo[0] - nx * desvio;
+				double pz = pivo[2] - nz * desvio;
+				Carro f = f0.comGiro(rumoF, l.bus.inclinacao(), 0).comLugar(px + hfx * PIVO_NA_FRENTE, pz + hfz * PIVO_NA_FRENTE, l.bus.chao());
+				Carro tr = t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao());
+				if (rasga) {
+					tr = comARasgada(tr);
+				}
+				if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
+					continue;
+				}
+				f = l.deRodas(f);
+				tr = l.deRodas(tr);
+				if (f == null || tr == null) {
+					continue;
+				}
+				double[] jf = ponto(f, PIVO_NA_FRENTE);
+				double[] jt = ponto(tr, -PIVO_NA_TRAS);
+				if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA || !l.cabem(List.of(f, tr))) {
+					continue;
+				}
+				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
+						antes.chave(), Variacao.CANIVETE);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A DESENGATADA: a de trás recua no rumo dela (de RECUO_MINIMO a RECUO_MAXIMO, e mais, até sair da da frente) e gira em volta da ponta da
+	 * frente (até GIRO_DA_DESENGATADA), com o nariz no chão; a sanfona rasgada. A da frente fica a de antes.
+	 */
+	private static Corrente desengatada(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
+		double recuo = RECUO_MINIMO + (RECUO_MAXIMO - RECUO_MINIMO) * q.nextDouble();
+		float giro = (float) ((q.nextDouble() * 2 - 1) * GIRO_DA_DESENGATADA);
+		Carro f = antes.frente();
+		Carro t0 = antes.tras();
+		double[] pivo = ponto(t0, -PIVO_NA_TRAS);
+		double hx = -Math.sin(Math.toRadians(t0.rumo()));
+		double hz = Math.cos(Math.toRadians(t0.rumo()));
+		float rumoT = rumo(t0.rumo() + giro);
+		double htx = -Math.sin(Math.toRadians(rumoT));
+		double htz = Math.cos(Math.toRadians(rumoT));
+		for (double r = recuo; r <= RECUO_LIMITE + 1e-9; r += PASSO_DO_RECUO) {
+			double px = pivo[0] - hx * r;
+			double pz = pivo[2] - hz * r;
+			Carro tr = comARasgada(t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao()));
+			if (!naPistaToda(l.t, tr, l.bus)) {
+				return null;
+			}
+			tr = l.deRodas(tr);
+			if (tr == null) {
+				return null;
+			}
+			tr = narizNoChao(tr);
+			if (!atras(f, tr)) {
+				continue;
+			}
+			double[] nariz = noMundo(tr, 0, SOLEIRA, -PONTA_DA_FRENTE);
+			double chao = Frota.apoioDaRoda(l.t, l.rodovias.greide(), l.rodovias.desgaste(), nariz[0], nariz[2]);
+			if (Double.isNaN(chao) || Math.abs(nariz[1] - chao) > NARIZ_NO_CHAO || !l.cabem(List.of(tr))) {
+				return null;
+			}
+			return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
+					"desengatada", antes.chave(), Variacao.DESENGATADA);
+		}
+		return null;
+	}
+
+	/**
+	 * A TOMBADA: a de trás deitada de lado (a rolagem de 90 graus; o lado sorteado e, se não couber, o outro), recuada (de RECUO_DA_TOMBADA, e
+	 * mais, até sair da da frente), girada até GIRO_DA_TOMBADA e deslocada para o lado da queda (QUEDA_DA_TOMBADA); a sanfona rasgada.
+	 */
+	private static Corrente tombada(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
+		int s0 = q.nextBoolean() ? 1 : -1;
+		double recuo = RECUO_DA_TOMBADA + 0.8 * q.nextDouble();
+		float giro = (float) ((q.nextDouble() * 2 - 1) * GIRO_DA_TOMBADA);
+		double queda = QUEDA_DA_TOMBADA * (0.85 + 0.3 * q.nextDouble());
+		Carro f = antes.frente();
+		Carro t0 = antes.tras();
+		double[] pivo = ponto(t0, -PIVO_NA_TRAS);
+		double hx = -Math.sin(Math.toRadians(t0.rumo()));
+		double hz = Math.cos(Math.toRadians(t0.rumo()));
+		float rumoT = rumo(t0.rumo() + giro);
+		double htx = -Math.sin(Math.toRadians(rumoT));
+		double htz = Math.cos(Math.toRadians(rumoT));
+		for (int s : new int[] {s0, -s0}) {
+			for (double r = recuo; r <= RECUO_LIMITE + 1e-9; r += PASSO_DO_RECUO) {
+				double px = pivo[0] - hx * r;
+				double pz = pivo[2] - hz * r;
+				Carro tr = deLado(comARasgada(t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS,
+						l.bus.chao())), s, queda);
+				if (!naPistaToda(l.t, tr, l.bus)) {
+					break;
+				}
+				tr = Frota.assentarNaPista(tr, l.t, l.rodovias.greide(), l.rodovias.desgaste());
+				if (tr == null || !Pegada.temMeio(tr)) {
+					break;
+				}
+				if (!atras(f, tr)) {
+					continue;
+				}
+				if (!l.cabem(List.of(tr))) {
+					break;
+				}
+				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
+						"tombada", antes.chave(), Variacao.TOMBADA);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A caixa de NARIZ NO CHÃO (a desengatada: sem o pivô, a ponta da frente cai até a soleira, 3 px acima do chão de rodas, encostar nele): a
+	 * arfagem em volta das rodas de trás, que ficam na mesma altura.
+	 */
+	public static Carro narizNoChao(Carro c) {
+		double eixo = c.tipo().eixoTras / 16.0;
+		float phi = (float) Math.toDegrees(Math.atan2(SOLEIRA, eixo + PONTA_DA_FRENTE));
+		Carro n = c.comGiro(c.rumo(), c.inclinacao() - phi, c.rolagem());
+		double antes = Postura.matriz(c).noMundo(0, 0, eixo)[1];
+		double depois = Postura.matriz(n).noMundo(0, 0, eixo)[1];
+		return n.comChao(c.chao() + antes - depois);
+	}
+
+	/** A caixa DE LADO (a tombada): a rolagem de 90 graus para o lado 's' (+1, o direito desce) e o meio deslocado 'queda' blocos para ele. */
+	public static Carro deLado(Carro c, int s, double queda) {
+		Postura.Matriz m = Postura.matriz(c.comAngulos(c.inclinacao(), 0));
+		double[] o = m.noMundo(0, 0, 0);
+		double[] d = m.noMundo(1, 0, 0);
+		double rx = d[0] - o[0];
+		double rz = d[2] - o[2];
+		double n = Math.hypot(rx, rz);
+		return c.comAngulos(c.inclinacao(), s * 90).comLugar(c.x() + s * queda * rx / n, c.z() + s * queda * rz / n, c.chao());
+	}
+
+	/** O ponto do modelo (blocos, no espaço do gerador) no mundo. */
+	static double[] noMundo(Carro c, double x, double y, double z) {
+		double[] w = Postura.matriz(c).noMundo(x, y, z);
+		return new double[] {c.x() + w[0], c.chao() + w[1], c.z() + w[2]};
+	}
+
+	/** A caixa 'tras' fica toda atrás da ponta de trás da 'frente' (a 1 px dela, no rumo da da frente)? Nada de uma dentro da outra. */
+	static boolean atras(Carro frente, Carro tras) {
+		double rf = Math.toRadians(frente.rumo());
+		double hx = -Math.sin(rf);
+		double hz = Math.cos(rf);
+		double fim = -Double.MAX_VALUE;
+		for (double[] k : frente.tipo().caixas(frente.rodas(), frente.amassado(), frente.extras())) {
+			fim = Math.max(fim, k[5]);
+		}
+		double limite = -fim - 1 / 16.0;
+		Postura.Matriz m = Postura.matriz(tras);
+		for (double[] k : tras.tipo().caixas(tras.rodas(), tras.amassado(), tras.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				if ((tras.x() + w[0] - frente.x()) * hx + (tras.z() + w[2] - frente.z()) * hz > limite) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Todas as quinas da caixa (as 8 de cada caixa da colisão: a de lado também) dentro da pista e entre as margens da rua e, na avenida, do
+	 * lado do canteiro em que o ônibus está, fora dele (a pista das variações: o canivete atravessa a pista inteira).
+	 */
+	static boolean naPistaToda(Trecho t, Carro c, Carro bus) {
+		Povoados.Posicao pb = Povoados.posicao(t, bus.x(), bus.z());
+		if (pb == null) {
+			return false;
+		}
+		double lado = pb.lado() >= 0 ? 1 : -1;
+		Postura.Matriz m = Postura.matriz(c);
+		double de = margem(t.a(), t.via());
+		double ate = t.comprimento() - margem(t.b(), t.via());
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				Povoados.Posicao p = Povoados.posicao(t, c.x() + w[0], c.z() + w[2]);
+				if (p == null || Math.abs(p.lado()) > t.via().meiaPista + 0.1 || p.estacao() < de || p.estacao() > ate
+						|| t.via() == Via.AVENIDA && p.lado() * lado < Estrada.CANTEIRO - 0.1) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** As contas do lugar do ônibus que as variações repetem (o mobiliário, a pista de pé, os veículos dos chunks, a queda e a coleta). */
+	private static final class Lugar {
+		final Rodovias rodovias;
+		final Trecho t;
+		final Carro bus;
+		private List<double[]> reservas;
+		private final Map<Long, List<Carro>> outros = new HashMap<>();
+		private final Map<Long, QuedasNaMetropole.NoChunk> quedas = new HashMap<>();
+		private final Map<Long, Set<Long>> coletas = new HashMap<>();
+
+		Lugar(Rodovias rodovias, Trecho t, Carro bus) {
+			this.rodovias = rodovias;
+			this.t = t;
+			this.bus = bus;
+		}
+
+		/** A caixa de rodas no chão da pista (o assento do articulado de antes), ou null: sem rodas no chão, sem meio ou com a roda no ar. */
+		Carro deRodas(Carro c) {
+			Carro a = Frota.assentarNaPista(c, this.t, this.rodovias.greide(), this.rodovias.desgaste());
+			if (a == null || !a.deRodas() || !Pegada.temMeio(a)
+					|| Frota.folgaDasRodas(a, this.t, this.rodovias.greide(), this.rodovias.desgaste()) > Frota.FOLGA_TOLERAVEL) {
+				return null;
+			}
+			return a;
+		}
+
+		/** As caixas (assentadas) cabem: a pista de pé debaixo delas, nada do mobiliário, a queda, a coleta e nenhum veículo dos chunks delas. */
+		boolean cabem(List<Carro> caixas) {
+			if (this.reservas == null) {
+				this.reservas = Articulados.reservas(this.rodovias, this.t, this.bus);
+			}
+			for (Carro c : caixas) {
+				if (destruida(c) || Frota.encosta(c, this.t, this.reservas)) {
+					return false;
+				}
+			}
+			Set<Long> chunks = new java.util.TreeSet<>();
+			for (Carro c : caixas) {
+				for (Pegada.Celula cel : Pegada.celulas(c)) {
+					chunks.add(((long) Math.floorDiv(cel.x(), 16) << 32) ^ (Math.floorDiv(cel.z(), 16) & 0xFFFFFFFFL));
+				}
+			}
+			boolean antes = CALCULANDO.get();
+			CALCULANDO.set(true);
+			try {
+				for (long k : chunks) {
+					int cx = (int) (k >> 32) * 16;
+					int cz = (int) k * 16;
+					QuedasNaMetropole.NoChunk queda = this.quedas.computeIfAbsent(k, x -> QuedasNaMetropole.perto(this.rodovias, cx, cz, cx + 15, cz + 15));
+					Set<Long> coleta = this.coletas.computeIfAbsent(k, x -> Estacionar.colunasDaColeta(this.rodovias, cx, cz));
+					for (Carro c : caixas) {
+						if (queda.engole(c) || !coleta.isEmpty() && Estacionar.encostaNaColeta(c, coleta)) {
+							return false;
+						}
+					}
+					List<Carro> os = this.outros.get(k);
+					if (os == null) {
+						os = new ArrayList<>();
+						for (Carro o : Estacionar.veiculosDoChunk(this.rodovias, cx, cz, queda, false).carros()) {
+							if (!(o.tipo() == TipoDeCarro.ONIBUS && chave(o) == chave(this.bus))) {
+								os.add(o);
+							}
+						}
+						for (NaFerrovia v : Composicoes.perto(this.rodovias, cx, cz, cx + 15, cz + 15)) {
+							os.add(v.carro());
+						}
+						this.outros.put(k, os);
+					}
+					for (Carro c : caixas) {
+						if (NaFrente.encostaEmAlgum(c, os)) {
+							return false;
+						}
+					}
+				}
+			} finally {
+				CALCULANDO.set(antes);
+			}
+			return true;
+		}
+
+		/** Algum pedaço da pista debaixo da caixa (as estações das quinas dela, de bloco em bloco) está destruído? */
+		private boolean destruida(Carro c) {
+			double s0 = Double.MAX_VALUE;
+			double s1 = -Double.MAX_VALUE;
+			Postura.Matriz m = Postura.matriz(c);
+			for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+				for (int i = 0; i < 4; i++) {
+					double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], 0, k[(i & 2) == 0 ? 2 : 5]);
+					Povoados.Posicao p = Povoados.posicao(this.t, c.x() + w[0], c.z() + w[2]);
+					if (p != null) {
+						s0 = Math.min(s0, p.estacao());
+						s1 = Math.max(s1, p.estacao());
+					}
+				}
+			}
+			for (double s = Math.floor(s0); s <= s1 + 1; s += 1) {
+				if (this.rodovias.desgaste().destruido(this.t, Math.max(0, Math.min(this.t.comprimento(), s)))) {
+					return true;
+				}
+			}
+			return false;
+		}
+	}
+
+	// ============================================================================================== a corrente (a conta de 2 para N caixas)
+	/**
+	 * A CORRENTE MONTADA (a F6: a conta de 2 para N caixas; o de 3 partes da vitrine e o da megalópole, na 8.18b): a caixa da frente 'frente' (no
+	 * lugar e no rumo dela) e, atrás, uma caixa de cada tipo de 'atras' (a do meio, ONIBUS_ARTICULADO_MEIO, ou a de trás), cada uma com o pivô da
+	 * frente (PIVO_NA_TRAS à frente do meio dela) no pivô de trás da de antes (PIVO_NA_FRENTE atrás do meio da da frente; PIVO_DE_TRAS_DO_MEIO
+	 * atrás do da do meio), girada de giros[k] graus em relação a ela e recuada folgas[k] blocos no rumo dela (0: a junta inteira). No chão
+	 * plano da frente, de rodas; a pintura, a ferrugem e o vidro da frente; a semente de cada uma, a da frente misturada com o lugar dela.
+	 */
+	public static List<Carro> montarCorrente(Carro frente, List<TipoDeCarro> atras, float[] giros, double[] folgas) {
+		List<Carro> l = new ArrayList<>();
+		l.add(frente);
+		Carro antes = frente;
+		for (int k = 0; k < atras.size(); k++) {
+			double pivoAtras = antes.tipo() == TipoDeCarro.ONIBUS_ARTICULADO ? PIVO_NA_FRENTE : PIVO_DE_TRAS_DO_MEIO;
+			double ra = Math.toRadians(antes.rumo());
+			double px = antes.x() + Math.sin(ra) * pivoAtras;
+			double pz = antes.z() - Math.cos(ra) * pivoAtras;
+			float r = rumo(antes.rumo() + giros[k]);
+			double rt = Math.toRadians(r);
+			double d = PIVO_NA_TRAS + folgas[k];
+			Carro c = new Carro(atras.get(k), px + Math.sin(rt) * d, pz - Math.cos(rt) * d, frente.chao(), r, 0, 0, Postura.Apoio.CHAO, frente.cor(),
+					frente.cor2(), frente.ferrugem(), frente.vidro(), 0, -1, -1, 0, 0, 0, Povoados.mistura(frente.semente() + k + 1));
+			l.add(c);
+			antes = c;
+		}
+		return l;
+	}
+
+	// ============================================================================================== a vitrine montada (o /dd articulados)
+	/** Um articulado montado da vitrine dos articulados (a F6): as caixas, a pose de cada uma (REPOUSO na da frente) e o nome. */
+	public record Montado(List<Carro> caixas, List<Mecanismo> poses, String cena) {
+	}
+
+	/**
+	 * A VITRINE DOS ARTICULADOS (a F6, o /dd articulados vitrine): o de 2 partes e o de 3 partes MONTADOS, nas poses do mundo e nas da F6 (o
+	 * reto, o dobrado, o canivete, a sanfona rasgada, a desengatada e a tombada), cada um com a caixa da frente em (x + k * passo, y, z), no
+	 * 'rumo'. As poses são as das contas do mundo (montarCorrente, poseDaSanfona, narizNoChao, deLado); as medidas, proposta do agente.
+	 */
+	public static List<Montado> vitrineMontada(double x, double passo, double z, int y, float rumo) {
+		TipoDeCarro tm = TipoDeCarro.ONIBUS_ARTICULADO_MEIO;
+		TipoDeCarro tt = TipoDeCarro.ONIBUS_ARTICULADO_TRAS;
+		int s = SEM_A_SANFONA;
+		List<Montado> l = new ArrayList<>();
+		// o de 2 partes
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {1.5F}, new double[] {0}, new int[] {0}, 0, "2 partes: reto"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {14}, new double[] {0}, new int[] {0}, 0, "2 partes: dobrado de 14 graus"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {25}, new double[] {0}, new int[] {0}, 0,
+				"2 partes: canivete de 25 graus, a sanfona inteira"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {-35}, new double[] {0}, new int[] {s | 1 << 2 | 1 << 4}, 0,
+				"2 partes: canivete de 35 graus, a sanfona rasgada"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {2}, new double[] {0}, new int[] {s | 1 << 1 | 1 << 3}, 0,
+				"2 partes: a sanfona rasgada, reto (sem a tira da esquerda e a do meio da direita)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {-9}, new double[] {0}, new int[] {s}, 0,
+				"2 partes: a sanfona rasgada, dobrado (com todos os pedaços)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {6}, new double[] {1.4}, new int[] {s | 1 << 3}, 1,
+				"2 partes: a de trás desengatada (o nariz no chão)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {-8}, new double[] {1.3}, new int[] {s | 1 << 1 | 1 << 4}, 2,
+				"2 partes: a de trás tombada"));
+		// o de 3 partes (a caixa do meio)
+		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tm, tt), new float[] {1, -1.5F}, new double[] {0, 0}, new int[] {0, 0}, 0,
+				"3 partes: reto"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {12, -9}, new double[] {0, 0}, new int[] {0, 0}, 0,
+				"3 partes: dobrado (12 e -9 graus)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {6, 30}, new double[] {0, 0}, new int[] {0, s | 1 << 2}, 0,
+				"3 partes: canivete de 30 graus na 2ª junta, a sanfona dela rasgada"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tm, tt), new float[] {3, 2}, new double[] {0, 0}, new int[] {s | 1 << 4, 0}, 0,
+				"3 partes: a sanfona da 1ª junta rasgada"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {4, 8}, new double[] {0, 1.6}, new int[] {0, s | 1 << 1}, 1,
+				"3 partes: a de trás desengatada da do meio"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {5, -6}, new double[] {0, 1.2}, new int[] {0, s | 1 << 3 | 1 << 4},
+				-2, "3 partes: a de trás tombada"));
+		return l;
+	}
+
+	/** As pinturas da vitrine (a cor 1 e a 2 de três cidades; proposta do agente: as das metrópoles, Pinturas). */
+	private static final int[][] CORES_DA_VITRINE = {{0x3E5E8E, 0xD8D2C0}, {0x4E6E3E, 0xD0CCBC}, {0x8A3A32, 0xC8C4B8}};
+
+	/**
+	 * Um articulado da vitrine: a corrente montada, as sanfonas (o giro da casa a -giro/2 nas juntas inteiras, 0 nas soltas; as peças que
+	 * faltam e o acessório da rasgada) e o fim: 0 nada, 1 a de trás de nariz no chão, ±2 a de trás de lado (o sinal é o lado).
+	 */
+	private static Montado montado(int k, double x, double passo, double z, int y, float rumo, int cor, List<TipoDeCarro> atras, float[] giros, double[] folgas,
+			int[] faltas, int fim, String cena) {
+		TipoDeCarro tf = TipoDeCarro.ONIBUS_ARTICULADO;
+		int[] c = CORES_DA_VITRINE[cor];
+		Carro f = new Carro(tf, x + k * passo, z, y, rumo, 0, 0, Postura.Apoio.CHAO, c[0], c[1], 1, 0, 0, k % 3 == 0 ? 1 : -1, -1, 0,
+				tf.bit("ar") | tf.bit("espelho_e") | tf.bit("espelho_d"), 0, 0x0A47_0F60L + k);
+		List<Carro> caixas = new ArrayList<>(montarCorrente(f, atras, giros, folgas));
+		List<Mecanismo> poses = new ArrayList<>();
+		poses.add(Mecanismo.REPOUSO);
+		for (int i = 1; i < caixas.size(); i++) {
+			Carro cx = caixas.get(i);
+			cx = cx.comPintura(cx.cor(), cx.cor2(), cx.tipo().bit("ar") | (faltas[i - 1] != 0 ? cx.tipo().bit("sanfona_rasgada") : 0));
+			if (i == caixas.size() - 1 && fim == 1) {
+				cx = narizNoChao(cx);
+			} else if (i == caixas.size() - 1 && Math.abs(fim) == 2) {
+				cx = deLado(cx, fim > 0 ? 1 : -1, QUEDA_DA_TOMBADA);
+			}
+			caixas.set(i, cx);
+			poses.add(poseDaSanfona(folgas[i - 1] > 0 ? 0 : -giros[i - 1] / 2, faltas[i - 1]));
+		}
+		return new Montado(List.copyOf(caixas), List.copyOf(poses), cena);
 	}
 
 	/** O pivô da caixa no mundo (o ponto do eixo dela a 'z' blocos do meio, no espaço do gerador: + para trás, na altura do piso). */
@@ -456,8 +1084,17 @@ public final class Articulados {
 	}
 
 	// ============================================================================================== a câmera (Busca4C2)
-	/** Os articulados das ruas das metrópoles que passam perto do retângulo (o meio da caixa da frente nele): a mesma conta do mundo. */
-	static void achados(Rodovias r, int x0, int z0, int x1, int z1, List<Busca4C2.Achado> l) {
+	/** As coisas da busca das variações (a F6): o nome no /dd veiculos4c ir e a variação. */
+	static final Map<String, Variacao> NA_BUSCA = Map.of("articulado_canivete", Variacao.CANIVETE, "articulado_rasgado", Variacao.RASGADA,
+			"articulado_desengatado", Variacao.DESENGATADA, "articulado_tombado", Variacao.TOMBADA);
+
+	/**
+	 * Os articulados das ruas das metrópoles que passam perto do retângulo (o meio da caixa da frente nele): a mesma conta do mundo. A coisa
+	 * "onibus_articulado" acha todos (o de hoje); as da F6 (NA_BUSCA) só os da variação, sorteada com a F6 ligada mesmo na rodada de ANTES (a
+	 * RegraDaF6.naRegraDeHoje), e o alvo é a caixa da frente de antes da F6: a câmera vai ao mesmo lugar nas duas rodadas de fotos.
+	 */
+	static void achados(Rodovias r, String coisa, int x0, int z0, int x1, int z1, List<Busca4C2.Achado> l) {
+		Variacao quer = NA_BUSCA.get(coisa);
 		Set<Long> vistos = new HashSet<>();
 		for (com.devilsden.ruinas.cidade.Planta p : Busca4C2.cidades(r, x0, z0, x1, z1)) {
 			if (!(p instanceof PlantaDaMetropole m)) {
@@ -472,14 +1109,24 @@ public final class Articulados {
 					if (c.tipo() != TipoDeCarro.ONIBUS || c.x() < x0 - 6 || c.x() > x1 + 7 || c.z() < z0 - 6 || c.z() > z1 + 7) {
 						continue;
 					}
-					Par par = doOnibus(r, t, c);
-					if (par != null && par.frente().x() >= x0 && par.frente().x() <= x1 + 1 && par.frente().z() >= z0 && par.frente().z() <= z1 + 1) {
-						Carro f = par.frente();
+					Corrente par = quer == null ? doOnibus(r, t, c) : RegraDaF6.naRegraDeHoje(() -> doOnibus(r, t, c));
+					if (par == null || quer != null && par.variacao() != quer) {
+						continue;
+					}
+					Corrente deAntes = quer == null ? par : RegraDaF6.naRegraDeAntes(() -> doOnibus(r, t, c));
+					Carro f = deAntes.frente();
+					if (f.x() >= x0 && f.x() <= x1 + 1 && f.z() >= z0 && f.z() <= z1 + 1) {
 						l.add(new Busca4C2.Achado(new Veiculos4C.Alvo(f.x(), f.chao(), f.z(), f.rumo(), String.format(java.util.Locale.ROOT,
-								"%s (%s, %.0f graus) em (%.1f, %.1f, %.1f)", f.tipo().nome(), par.cena(), par.giro(), f.x(), f.chao(), f.z())), f, null, null));
+								"%s (%s, %.0f graus) em (%.1f, %.1f, %.1f)", f.tipo().nome(), par.cena(), par.giro(), f.x(), f.chao(), f.z())), par.frente(),
+								null, null));
 					}
 				}
 			}
 		}
+	}
+
+	/** Os articulados das ruas das metrópoles que passam perto do retângulo (o de antes do nome: a busca "onibus_articulado"). */
+	static void achados(Rodovias r, int x0, int z0, int x1, int z1, List<Busca4C2.Achado> l) {
+		achados(r, "onibus_articulado", x0, z0, x1, z1, l);
 	}
 }

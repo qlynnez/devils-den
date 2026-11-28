@@ -1,0 +1,223 @@
+# A FRENTE F6 DA ROTA NOVA (28/11/2026): o ônibus articulado (o canivete, a sanfona rasgada, a caixa de trás desengatada e a tombada) e o
+# ônibus de 3 partes (o pedido em docs/design/estudos/rota-nova/pedidos/F6.md; a lista, lista-f6.md, na pasta de cima). Um mundo NOVO (o
+# rodada_em.sh apaga o teste_rn_f6 antes: a foto só prova em mundo novo), a semente 20261003. O ANTES e o DEPOIS rodam este MESMO roteiro: o
+# ANTES com o RegraDaF6.DE_PARTIDA trocado para true (o mundo sai como o do main: o articulado só reto ou dobrado) e desfeito depois; o
+# DEPOIS, com tudo. A busca das variações sorteia a variação mesmo no ANTES, e a câmera vai à caixa da frente de antes: o mesmo lugar nas
+# duas. A vitrine nova (o de 2 e o de 3 partes montados) só vale no DEPOIS; o ANTES dela é a vitrine da 4C (as duas caixas soltas).
+# De perto: a 3 a 5 blocos, na altura dos olhos. As nuvens: o run/options.txt com renderClouds:"false".
+#   1. a vitrine da 4C (as duas caixas soltas, a sanfona);
+#   2. a vitrine dos articulados (os 14 montados), de longe e de perto na junta;
+#   3. no mundo, as 4 variações (a 1ª e a 2ª de cada), de longe e de perto, e o articulado de hoje.
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f6
+limite 80
+distancia 12
+mundo teste_rn_f6 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+# ------------------------------------------------------------------------------------------ 1. a vitrine da 4C (no ar)
+comando dd ir -1100 -4633 170 0 90
+sincronizar 6000
+esperar 300
+comando dd veiculos4c vitrine
+sincronizar 3000
+esperar 200
+comando dd veiculos4c vitrine ver 60 frente 5 2
+sincronizar 2000
+esperar 120
+foto f6_vitrine4c_sanfona
+comando dd veiculos4c vitrine ver 60 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto f6_vitrine4c_tras
+# ------------------------------------------------------------------------------------------ 2. a vitrine dos articulados (no ar)
+comando dd ir -2160 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd articulados vitrine
+sincronizar 3000
+esperar 200
+comando dd articulados vitrine ver 0 diagonal 16 6
+sincronizar 2000
+esperar 120
+foto f6_vitrine_00_2p_reto
+comando dd articulados vitrine ver 1 diagonal 16 6
+sincronizar 2000
+esperar 80
+foto f6_vitrine_01_2p_dobrado
+comando dd articulados vitrine ver 2 cima 3 18
+sincronizar 2000
+esperar 80
+foto f6_vitrine_02_2p_canivete25_cima
+comando dd articulados vitrine ver 2 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_02_2p_canivete25
+comando dd articulados vitrine ver 3 cima 3 18
+sincronizar 2000
+esperar 80
+foto f6_vitrine_03_2p_canivete35_cima
+comando dd articulados vitrine ver 3 lado 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_03_2p_canivete35_junta
+comando dd articulados vitrine ver 4 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_04_2p_rasgada_esquerda
+comando dd articulados vitrine ver 4 frente 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_04_2p_rasgada_frente
+comando dd articulados vitrine ver 5 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_05_2p_rasgada_inteira
+comando dd articulados vitrine ver 6 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto f6_vitrine_06_2p_desengatada
+comando dd articulados vitrine ver 6 lado 4 1
+sincronizar 2000
+esperar 80
+foto f6_vitrine_06_2p_desengatada_nariz
+comando dd articulados vitrine ver 7 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_07_2p_tombada
+comando dd articulados vitrine ver 7 frente 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_07_2p_tombada_sanfona
+comando dd articulados vitrine ver 8 diagonal 20 8
+sincronizar 2000
+esperar 80
+foto f6_vitrine_08_3p_reto
+comando dd articulados vitrine ver 8 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_08_3p_reto_junta
+comando dd articulados vitrine ver 9 cima 4 24
+sincronizar 2000
+esperar 80
+foto f6_vitrine_09_3p_dobrado_cima
+comando dd articulados vitrine ver 10 cima 4 24
+sincronizar 2000
+esperar 80
+foto f6_vitrine_10_3p_canivete_cima
+comando dd articulados vitrine ver 10 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_10_3p_canivete
+comando dd articulados vitrine ver 11 diagonal 16 6
+sincronizar 2000
+esperar 80
+foto f6_vitrine_11_3p_rasgada
+comando dd articulados vitrine ver 12 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_12_3p_desengatada
+comando dd articulados vitrine ver 13 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_13_3p_tombada
+# ------------------------------------------------------------------------------------------ 3. no mundo (a origem da metrópole das rodadas)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_canivete 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_canivete 0 cima 2 22
+sincronizar 3000
+esperar 200
+foto f6_mundo_canivete_0_cima
+comando dd veiculos4c perto articulado_canivete 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_canivete_0
+comando dd veiculos4c perto articulado_canivete 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto f6_mundo_canivete_0_perto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_canivete 1 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_canivete 1 cima 2 22
+sincronizar 3000
+esperar 200
+foto f6_mundo_canivete_1_cima
+comando dd veiculos4c perto articulado_canivete 1 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_canivete_1
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_rasgado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_rasgado 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_rasgado_0
+comando dd veiculos4c perto articulado_rasgado 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto f6_mundo_rasgado_0_perto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_desengatado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_desengatado 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_desengatado_0
+comando dd veiculos4c perto articulado_desengatado 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto f6_mundo_desengatado_0_perto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_tombado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_tombado 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_tombado_0
+comando dd veiculos4c perto articulado_tombado 0 lado 5 2
+sincronizar 3000
+esperar 150
+foto f6_mundo_tombado_0_perto
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir articulado_tombado 1 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto articulado_tombado 1 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_tombado_1
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+esperar 400
+comando dd veiculos4c ir onibus_articulado 0 cima 0 40
+sincronizar 6000
+esperar 300
+comando dd veiculos4c perto onibus_articulado 0 diagonal 14 6
+sincronizar 3000
+esperar 150
+foto f6_mundo_articulado_0

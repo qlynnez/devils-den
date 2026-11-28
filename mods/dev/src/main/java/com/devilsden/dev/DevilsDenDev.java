@@ -100,6 +100,8 @@ public class DevilsDenDev implements ModInitializer {
 		// a frente 4C da decoração parte 3 (05/11/2026): a câmera e a contagem dos veículos novos e das trocas
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos4C.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa4C.registrar(dispatcher));
+		// a frente F6 da rota nova (28/11/2026): a vitrine do articulado de 2 e de 3 partes montados, em cada pose (/dd articulados vitrine)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosArticulados.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDa3C.registrar(dispatcher));
 		// a frente 2S da decoração parte 3 (30/10/2026): /dd saude2s ir COISA INDICE VISTA DIST ALT e /dd saude2s contar RAIO (os setores do
 		// hospital, as peças novas da saúde, as cenas, o socorro e os interiores da base)
