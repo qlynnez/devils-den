@@ -200,12 +200,12 @@ public final class Roteiro {
 		return passos;
 	}
 
-	/** O limite da rodada deste roteiro, em ms: o do passo "limite" (a E1), ou os 20 min de sempre. */
 	/** A dificuldade do passo "mundo" (a J1), ou null: o mundo de antes, com o nascer do jogo. */
 	public static String dificuldade(Passo mundo) {
 		return mundo.args().size() >= 3 ? mundo.texto(2) : null;
 	}
 
+	/** O limite da rodada deste roteiro, em ms: o do passo "limite" (a E1), ou os 20 min de sempre. */
 	public static long limiteMs(List<Passo> passos) {
 		for (Passo p : passos) {
 			if (p.acao().equals("limite")) {

@@ -256,14 +256,15 @@ public final class OndeONascer {
 		double ax = centro.x() - x;
 		double az = centro.z() - z;
 		double sinal = d[0] * ax + d[1] * az < 0 ? -1 : 1;
-		return (float) Math.toDegrees(Math.atan2(-d[0] * sinal, d[1] * sinal));
+		// o + 0.0F tira o -0 (o "yaw -0" da linha do log): o -0,0 + 0,0 é +0,0
+		return (float) Math.toDegrees(Math.atan2(-d[0] * sinal, d[1] * sinal)) + 0.0F;
 	}
 
 	/** O yaw (em graus, o do jogo: 0 olha para +z, 90 para -x) de quem está em (x, z) e olha para (alvoX, alvoZ). */
 	public static float yawPara(int x, int z, int alvoX, int alvoZ) {
 		double dx = alvoX + 0.5 - (x + 0.5);
 		double dz = alvoZ + 0.5 - (z + 0.5);
-		return (float) Math.toDegrees(Math.atan2(-dx, dz));
+		return (float) Math.toDegrees(Math.atan2(-dx, dz)) + 0.0F;
 	}
 
 	// ============================================================================== o Hardcore

@@ -14,8 +14,9 @@ import java.util.Map;
  * <li>os 3 blocos debaixo do apoio são cubos cheios (tira a ponte, o telhado, a boca do metrô e o buraco);</li>
  * <li>os pés batem com a conta (pesDaConta: a calçada, a praça), quando a conta diz a altura;</li>
  * <li>no ermo, as 49 colunas do quadrado 7 × 7 ficam a ±2 dos pés (o chão firme);</li>
- * <li>no 5 × 5 em volta, do bloco debaixo do apoio até a cabeça, nenhum líquido nem perigo (o magma, o fogo, a fogueira, o cacto, os blocos
- * do vulcão).</li>
+ * <li>no 5 × 5 em volta, de 3 blocos abaixo do apoio até a cabeça, nenhum líquido nem perigo (o magma, o fogo, a fogueira, o cacto, os
+ * blocos do vulcão). Os 3 de baixo pegam a beira do lago de lava do ermo, 2 abaixo, numa coluna vizinha que o 7 × 7 aceita (±2): o
+ * jogador daria um passo e cairia nele (a revisão independente, 28/11/2026).</li>
  * </ul>
  * A regra lê um {@link Mundo}: no jogo, o MundoDoJogo (os chunks gerados na hora, pela thread do servidor); nos testes, um mundo de
  * mentira. A busca anda em espiral (anéis) em volta do candidato e testa só as colunas que a conta aceita.
@@ -28,8 +29,9 @@ public final class LugarSeguro {
 	/** O quadrado do chão firme do ermo (7 × 7) e a folga dele (±2). */
 	static final int ERMO_MEIO_LADO = 3;
 	static final int ERMO_FOLGA = 2;
-	/** O quadrado sem perigo (5 × 5). */
+	/** O quadrado sem perigo (5 × 5) e até quantos blocos abaixo do apoio ele olha. */
 	static final int PERIGO_MEIO_LADO = 2;
+	static final int PERIGO_ABAIXO = 3;
 
 	/** O que a regra lê do mundo. */
 	public interface Mundo {
@@ -116,7 +118,7 @@ public final class LugarSeguro {
 		}
 		for (int i = -PERIGO_MEIO_LADO; i <= PERIGO_MEIO_LADO; i++) {
 			for (int j = -PERIGO_MEIO_LADO; j <= PERIGO_MEIO_LADO; j++) {
-				for (int yy = y - 1; yy <= y + 2; yy++) {
+				for (int yy = y - PERIGO_ABAIXO; yy <= y + 2; yy++) {
 					Bloco b = m.bloco(x + i, yy, z + j);
 					if (b.liquido() || b.perigo()) {
 						return new Teste(pes, Recusa.PERIGO);

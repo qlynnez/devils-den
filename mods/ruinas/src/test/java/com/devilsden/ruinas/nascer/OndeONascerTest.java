@@ -41,9 +41,11 @@ import org.junit.jupiter.api.Test;
 /**
  * A CONTA DE ONDE SE NASCE (a frente J1, 26/11/2026; o pedido J1, 5): a tabela; os alvos das sementes das rodadas (20261003) e do dono
  * (−977011983113982915), pelos centros que o escopo (G1, as notas) tirou da conta da semente portada e conferida contra o jogo; os 200
- * sais (os anéis acham e batem com a busca bruta; o Hardcore acha e fica longe de tudo, medido de novo aqui, sem o LongeDeTudo); a mesma
- * semente dá o mesmo lugar; os candidatos ficam na calçada da conta; e o ponto seguro no mundo de mentira. NENHUM RAIO FIXO: a J2 cresce
- * os raios e mantém os centros (o comum-jogabilidade, item 6).
+ * sais (os anéis acham e batem com a busca bruta; o Hardcore acha e passa pela conta do LongeDeTudo, sem as reservas do terreno, que
+ * pedem o mundo; o anel, o vulcão, as cidades, as ruínas, as rodovias da rede e os trilhos são medidos de novo aqui, com o
+ * LongeDeTudo.distancia e as constantes dele; as plantas de perto e as quedas de avião passam só pela conta, e as reservas, pela reserva de
+ * mentira do aReservaDoTerrenoRecusaOPonto e pela rodada no jogo); a mesma semente dá o mesmo lugar; os candidatos ficam na calçada da
+ * conta; e o ponto seguro no mundo de mentira. NENHUM RAIO FIXO: a J2 cresce os raios e mantém os centros (o comum-jogabilidade, item 6).
  */
 class OndeONascerTest {
 	static final long SEMENTE_DAS_RODADAS = 20261003L;
@@ -173,7 +175,11 @@ class OndeONascerTest {
 		return null;
 	}
 
-	/** As distâncias do Hardcore medidas de novo, sem o LongeDeTudo: o anel, as cidades, as ruínas, as rodovias e os trilhos. */
+	/**
+	 * As distâncias do Hardcore medidas de novo, fora do LongeDeTudo.recusa (com o LongeDeTudo.distancia e as constantes dele): o anel, o
+	 * vulcão, as cidades, as ruínas (as 3 × 3 células em volta), as rodovias da rede (o Povoados.trechosPerto, sem as ruas e os acessos) e
+	 * os trilhos. As plantas, as quedas de avião e as reservas não são medidas aqui.
+	 */
 	static void conferirLongeDeTudo(Rodovias r, int[] ponto) {
 		int x = ponto[0];
 		int z = ponto[1];
@@ -197,6 +203,36 @@ class OndeONascerTest {
 		for (Ferrovias.Trilho t : r.ferrovias().trilhosPerto(x - caixa, z - caixa, x + caixa, z + caixa, 0)) {
 			assertTrue(LongeDeTudo.distancia(t.trecho(), x, z) >= LongeDeTudo.DAS_VIAS, "perto do trilho");
 		}
+	}
+
+	/**
+	 * A RESERVA DO TERRENO RECUSA O PONTO (a revisão independente, 28/11/2026: o ramo das reservas não rodava em teste nenhum). Uma reserva
+	 * de mentira, um sítio de 1 bloco no 1º ponto que o anel aceita sem reservas: o LongeDeTudo o recusa como "um sítio (a reserva do
+	 * terreno)" e o ponto escolhido passa a ser o seguinte. Cobre o retângulo de DOS_SITIOS em volta do ponto, não o lambda do jogo (o
+	 * NascerPelaDificuldade.noErmo, provado na rodada).
+	 */
+	@Test
+	void aReservaDoTerrenoRecusaOPonto() throws IOException {
+		Rodovias r = mundo(SementeDoJogo.salDosVulcoes(SEMENTE_DO_DONO));
+		List<int[]> aceitos = new java.util.ArrayList<>();
+		for (int k = 0; k < NascerPelaDificuldade.PONTOS_DO_ERMO && aceitos.size() < 2; k++) {
+			int[] c = OndeONascer.pontoDoErmo(r.povoados(), k);
+			if (LongeDeTudo.recusa(r, LongeDeTudo.Reservas.NENHUMA, c[0], c[1]) == null) {
+				aceitos.add(c);
+			}
+		}
+		assertEquals(2, aceitos.size());
+		int[] primeiro = aceitos.get(0);
+		LongeDeTudo.Reservas sitio = (x0, z0, x1, z1) -> x0 <= primeiro[0] && primeiro[0] <= x1 && z0 <= primeiro[1] && primeiro[1] <= z1;
+		assertEquals("um sítio (a reserva do terreno)", LongeDeTudo.recusa(r, sitio, primeiro[0], primeiro[1]));
+		int[] escolhido = null;
+		for (int k = 0; k < NascerPelaDificuldade.PONTOS_DO_ERMO && escolhido == null; k++) {
+			int[] c = OndeONascer.pontoDoErmo(r.povoados(), k);
+			if (LongeDeTudo.recusa(r, sitio, c[0], c[1]) == null) {
+				escolhido = c;
+			}
+		}
+		assertArrayEquals2(aceitos.get(1), escolhido);
 	}
 
 	// ======================================================================= a mesma semente
@@ -385,6 +421,12 @@ class OndeONascerTest {
 		m.por(83, MundoDeMentira.CHAO + 3, 0, Bloco.CHEIO);
 		assertEquals(Recusa.ACIDENTADO, LugarSeguro.coluna(m, 80, 0, LugarSeguro.QUALQUER, true).recusa(), "o morro do lado");
 		assertTrue(LugarSeguro.coluna(m, 80, 0, LugarSeguro.QUALQUER, false).serve(), "na cidade o 7 × 7 não conta");
+		// a beira do lago de lava no ermo (a revisão independente, 28/11/2026): a lava 2 abaixo do apoio, na coluna do lado, com o ar em cima;
+		// o 7 × 7 aceita (a coluna dela fica a -2), e o 5 × 5 tem de ver
+		m.por(91, MundoDeMentira.CHAO - 2, 0, LAVA);
+		m.por(91, MundoDeMentira.CHAO - 1, 0, Bloco.AR);
+		m.por(91, MundoDeMentira.CHAO, 0, Bloco.AR);
+		assertEquals(Recusa.PERIGO, LugarSeguro.coluna(m, 90, 0, LugarSeguro.QUALQUER, true).recusa(), "a lava 2 abaixo, do lado");
 	}
 
 	@Test

@@ -13,7 +13,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * <ul>
  * <li>na região do vulcão (o proibido dos povoados);</li>
  * <li>a menos de DAS_CIDADES (1.000) da borda de uma vila ou metrópole;</li>
- * <li>a menos de DAS_RUINAS (200) da borda de uma ruína;</li>
+ * <li>a menos de DAS_RUINAS (200) da borda de uma ruína (as 3 × 3 células de ruína em volta, sem raio fixo);</li>
  * <li>a menos de DAS_VIAS (300) de uma rodovia (as da rede, os acessos dos aeroportos e as ruas de quem estiver perto: o
  * Rodovias.trechosPerto, a lista da Estrada) ou de um trilho (o Ferrovias.trilhosPerto);</li>
  * <li>a menos de DOS_SITIOS (200) de outro sítio: as plantas de perto (os aeroportos, os terminais, as estações, as pistas de terra, os
@@ -29,8 +29,6 @@ public final class LongeDeTudo {
 	public static final int DOS_SITIOS = 200;
 	/** A folga que o plantasPerto já soma ao retângulo (as plantas com algo a até 40 blocos dele). */
 	private static final int FOLGA_DAS_PLANTAS = 40;
-	/** O maior raio de ruína (o Povoados: 14 a 34). */
-	private static final int RUINA_MAXIMA = 34;
 
 	/** As reservas do terreno fora da conta das Ruínas (no jogo, o TerrenoReservado; nos testes, nenhuma). */
 	@FunctionalInterface
@@ -49,15 +47,22 @@ public final class LongeDeTudo {
 		if (povoados.proibido(x, z)) {
 			return "o vulcão";
 		}
-		// as vilas e as metrópoles: o centro a até 1.000 + 520 cabe nas 3 × 3 células de vila em volta (2.048 de cada lado, no mínimo)
+		// as vilas e as metrópoles: as 3 × 3 células de vila em volta cobrem 2.048 de cada lado, no mínimo, ou seja, a borda de qualquer
+		// cidade de raio até 1.048 (hoje 520; ~590 com os 30% na área da J2): pelo centro, sem raio fixo
 		for (Povoado no : povoados.nosPerto(x, z, 1)) {
 			if (no.distancia(x, z) - no.raio() < DAS_CIDADES) {
 				return no.tipo() == Povoados.Tipo.METROPOLE ? "a metrópole" : "a vila";
 			}
 		}
-		int alcance = DAS_RUINAS + RUINA_MAXIMA;
-		for (int cx = Math.floorDiv(x - alcance, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x + alcance, Povoados.CELULA_RUINA); cx++) {
-			for (int cz = Math.floorDiv(z - alcance, Povoados.CELULA_RUINA); cz <= Math.floorDiv(z + alcance, Povoados.CELULA_RUINA); cz++) {
+		// as ruínas: as 3 × 3 células de ruína em volta do ponto (640 de cada lado, no mínimo), SEM RAIO FIXO (a revisão independente da J1,
+		// 28/11/2026). O alcance de antes (200 + 34, o maior raio de hoje) já era seguro pela margem do sorteio (o centro da ruína fica a
+		// raio + 40 da borda da célula dela: a ruína de uma célula de fora tinha a borda a mais de 274 do ponto, mesmo com o raio 39 da J2),
+		// mas dependia do raio e dessa margem. Assim vale para qualquer raio de ruína até 440: pelo centro, nunca pelo raio (o item 6 do
+		// comum-jogabilidade)
+		int cx0 = Math.floorDiv(x, Povoados.CELULA_RUINA);
+		int cz0 = Math.floorDiv(z, Povoados.CELULA_RUINA);
+		for (int cx = cx0 - 1; cx <= cx0 + 1; cx++) {
+			for (int cz = cz0 - 1; cz <= cz0 + 1; cz++) {
 				Povoado r = povoados.ruinaDaCelula(cx, cz);
 				if (r != null && r.distancia(x, z) - r.raio() < DAS_RUINAS) {
 					return "a ruína";
