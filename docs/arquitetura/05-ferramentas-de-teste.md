@@ -2154,9 +2154,13 @@ Os povoados 30% maiores na área ([[08-cidades-e-estradas]], "Os povoados 30% ma
   os prédios por km², as explosões, os estabelecimentos, os bloqueios, o metrô, a borda e o tempo da planta) e o
   `SitiosNoMundoEscaladoTest` (o mundo 11 inteiro: o aeroporto, a indústria, a base, o presídio, o aterro, a mina, a pista de terra, o
   pátio da ferrovia e as quedas do ermo, sorteados e achados nos dois mapas).
-- **O medidor** (`VariedadeTest`) mede o mundo do jogo (o `mundoDoJogo(sal)`); o `mundo(sal)` de antes fica para as buscas (os
-  `*NasBuscasTest`, o `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). A comparação, à mão: `-Dvariedade=antes` (a pequena) e
-  `-Dvariedade=cheia-antes` (a cheia) medem o mapa de antes. ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros
+- **O medidor** (`VariedadeTest`): as medidas dele passam pelo `mundoDoJogo(sal)`. Com a chave `-Dvariedade=jogo` (a pequena) ou
+  `-Dvariedade=cheia-jogo` (a cheia), no mapa do jogo; sem ela (o build) ou com `-Dvariedade=cheia`, no mapa de antes. ⚑ O ponto seguro de
+  27/11/2026: no mapa do jogo, a pequena fura o duro "bloqueios militares a até 512 (pior caminhada)" (3, o limite 2; o mapa de antes, 2),
+  e o build segue no mapa de antes até o integrador decidir. O `mundo(sal)` de antes fica para as buscas (os `*NasBuscasTest`, o
+  `ConsertoDaOnda1Test`, o `EpiDasGaragensDoMedidorTest`). ⚠ Duas vagas leves no mesmo worktree ao mesmo tempo apagam os resultados uma da
+  outra (27/11/2026: o `java.io.EOFException` numa e o `NoSuchFileException` do `in-progress-results-generic.bin` na outra, e nenhum XML).
+  ⚠ As cidades dos dois mapas do mesmo sal têm as mesmas sementes, e o Carros
   e a decoração guardam contas em mapas estáticos pela semente: os dois mapas do mesmo sal nunca na mesma classe de teste (o Carros
   esquece os dele depois de cada classe, o `EsquecerDepoisDaClasse`; a decoração, não).
 - **O roteiro `ajuste-j2-povoados.txt`** (o mundo novo `teste_j2_povoados`, a semente do dono -977011983113982915): o `dd povoados` em

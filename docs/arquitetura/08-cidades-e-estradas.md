@@ -118,7 +118,10 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
     4,58 bloqueios, o metrô em 5 nos dois; a planta da metrópole de 218 para 295 ms (+35%; a maior, de 575 para 752 ms);
   - os sítios de fora no mundo 11 (115 metrópoles; o sorteio é o mesmo, o lugar achado antes → no jogo): o aeroporto 24 → 24, a
     indústria 39 → 39, a base 17 → 20, o presídio 48 → 42, o aterro 40 → 32, a mina 38 → 37, a pista de terra 85 → 81, o pátio da
-    ferrovia 29 → 29, as quedas do ermo (98 × 98 km) 53 → 53. O aterro e o presídio perdem lugar na franja (o risco 3 do escopo G2).
+    ferrovia 29 → 29, as quedas do ermo (98 × 98 km) 53 → 53. O aterro e o presídio perdem lugar na franja (o risco 3 do escopo G2);
+  - o medidor (o `VariedadeTest`, a pequena, os mundos 11 e 22): no mapa do jogo, um duro fura, os bloqueios militares a até 512 na pior
+    caminhada (3, o limite 2; no mapa de antes, 2; a média por caminhada 0,55 contra 0,50). O build mede o mapa de antes até a decisão
+    do integrador ([[05-ferramentas-de-teste]]).
 
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
