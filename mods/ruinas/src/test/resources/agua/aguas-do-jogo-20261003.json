@@ -1,0 +1,91 @@
+{
+ "_": "o /dd aguas mapa 16384 32 b4_aguas2 da rodada rota-b4-controle (28/11/2026, o mundo teste_rn_b4, a semente 20261003, o centro (0, 0)): o mapa de hoje dos povoados, as contas do commit 4cb47b6e",
+ "centro": {
+  "x": 0,
+  "z": 0
+ },
+ "raio_blocos": 16384,
+ "passo_blocos": 32,
+ "povoados": {
+  "VILA": 168,
+  "METROPOLE": 12,
+  "RUINA": 1056
+ },
+ "por_limite": [
+  {
+   "limite": -0.11,
+   "mar_pct": 37.0,
+   "lagoas": 13,
+   "rios_pct": 3.1,
+   "povoados_no_mar": {
+    "VILA": {
+     "disco_no_mar": 104,
+     "centro_no_mar": 67,
+     "total": 168
+    },
+    "METROPOLE": {
+     "disco_no_mar": 9,
+     "centro_no_mar": 2,
+     "total": 12
+    },
+    "RUINA": {
+     "disco_no_mar": 414,
+     "centro_no_mar": 366,
+     "total": 1056
+    }
+   },
+   "origem_das_rodadas_no_mar": true,
+   "disco_da_metropole_das_rodadas_no_mar": true
+  },
+  {
+   "limite": -0.19,
+   "mar_pct": 28.4,
+   "lagoas": 14,
+   "rios_pct": 3.5,
+   "povoados_no_mar": {
+    "VILA": {
+     "disco_no_mar": 90,
+     "centro_no_mar": 56,
+     "total": 168
+    },
+    "METROPOLE": {
+     "disco_no_mar": 9,
+     "centro_no_mar": 2,
+     "total": 12
+    },
+    "RUINA": {
+     "disco_no_mar": 331,
+     "centro_no_mar": 276,
+     "total": 1056
+    }
+   },
+   "origem_das_rodadas_no_mar": true,
+   "disco_da_metropole_das_rodadas_no_mar": true
+  },
+  {
+   "limite": -0.3,
+   "mar_pct": 18.7,
+   "lagoas": 22,
+   "rios_pct": 4.0,
+   "povoados_no_mar": {
+    "VILA": {
+     "disco_no_mar": 67,
+     "centro_no_mar": 32,
+     "total": 168
+    },
+    "METROPOLE": {
+     "disco_no_mar": 5,
+     "centro_no_mar": 1,
+     "total": 12
+    },
+    "RUINA": {
+     "disco_no_mar": 230,
+     "centro_no_mar": 186,
+     "total": 1056
+    }
+   },
+   "origem_das_rodadas_no_mar": false,
+   "disco_da_metropole_das_rodadas_no_mar": false
+  }
+ ]
+}

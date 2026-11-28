@@ -26,7 +26,7 @@ public final class Mar {
 	 * ⚑ P21, o limite (o padrão do plano até o dono escolher pelas fotos do mapa da B4): −0,19, a borda do oceano do jogo. As faixas da
 	 * continentalidade do jogo (a Minecraft Wiki, "World generation"): o oceano fundo de −1,05 a −0,455, o oceano de −0,455 a −0,19, a costa de
 	 * −0,19 a −0,11 e o interior próximo de −0,11 a 0,03. Abaixo do limite, o mar; a faixa da costa fica em terra (a praia de cascalho do
-	 * Leito Seco de hoje, que vai até o LIMITE_LEITO, −0,046, do lab/gera_terra.py). O escolhido fica aqui, travado pelo MarTest.
+	 * Leito Seco de hoje, que vai até o LIMITE_LEITO, −0,046, do lab/gera_terra.py). O escolhido fica aqui, travado pelo AguasTest.
 	 */
 	public static final double LIMITE = -0.19;
 	/** Os limites das fotos do mapa para a P21: mais mar (a costa do jogo inteira no mar), o padrão e menos mar (a plataforma em terra). */

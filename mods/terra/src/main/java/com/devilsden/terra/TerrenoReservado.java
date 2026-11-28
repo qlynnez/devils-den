@@ -3,6 +3,7 @@ package com.devilsden.terra;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 
 /**
@@ -57,6 +58,17 @@ public final class TerrenoReservado {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * A DECISÃO DO FILTRO DOS LAGOS (o ForaDaReserva, devilsden_terra:fora_da_reserva), pura, para os testes (o ForaDaReserva não se cria
+	 * fora do jogo: o PlacementModifier pede o Bootstrap): o lago no ponto (x, z), com a caixa [x + x0, x + x1] × [z + z0, z + z1], fica FORA
+	 * da reserva da rota nova? O 'sorte' é o sorteio que o jogo passa ao filtro, e a decisão NÃO o usa: o lugar do lago segue com o mesmo
+	 * sorteio (um filtro que usa o sorteio, como o RarityFilter, gasta; este não). Com a lista vazia, sempre sim. O ReservaDosLagosTest
+	 * confere a caixa, a lista e o sorteio.
+	 */
+	public static boolean lagoForaDaReserva(WorldGenLevel level, RandomSource sorte, int x, int z, int x0, int z0, int x1, int z1) {
+		return !reservadoNaRotaNova(level, x + x0, z + z0, x + x1, z + z1);
 	}
 
 	/** O retângulo encosta no terreno de um lugar novo da rota nova (a lista RESERVAS_DA_ROTA_NOVA; só os lagos a leem)? */

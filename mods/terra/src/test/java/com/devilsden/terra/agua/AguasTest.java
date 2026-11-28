@@ -6,10 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
@@ -21,6 +26,27 @@ import com.devilsden.terra.vulcao.Vulcoes;
  */
 class AguasTest {
 	static final long SAL = 0x5EED_B4B4_0000_0001L;
+
+	// ============================================================================================== a trava dos rios
+
+	/**
+	 * Até a 10.1 (o relevo das águas), nenhum JSON de mundo lê o ruído devilsden_terra:rios: ele só existe para as contas (o AguasDoMundo, o
+	 * dev e os testes), e o mundo de hoje fica igual. A 10.1 tira esta trava quando ligar o rio no relevo, pela chave da rota nova.
+	 */
+	@Test
+	void nenhumJsonDoMundoLeOsRiosAteA101() throws IOException {
+		Path dados = Path.of("src/main/resources/data");
+		List<String> leem = new ArrayList<>();
+		try (Stream<Path> l = Files.walk(dados)) {
+			for (Path p : l.filter(f -> f.toString().endsWith(".json")).toList()) {
+				String relativo = dados.relativize(p).toString().replace(java.io.File.separatorChar, '/');
+				if (!relativo.equals("devilsden_terra/worldgen/noise/rios.json") && Files.readString(p, StandardCharsets.UTF_8).contains("devilsden_terra:rios")) {
+					leem.add(relativo);
+				}
+			}
+		}
+		assertTrue(leem.isEmpty(), "o ruído dos rios entrou no mundo antes da 10.1: " + leem);
+	}
 
 	// ============================================================================================== o mar
 

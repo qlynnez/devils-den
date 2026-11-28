@@ -21,6 +21,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import net.minecraft.util.RandomSource;
+
 /**
  * A RESERVA DOS LAGOS DA ROTA NOVA (a B4, 28/11/2026): a lista TerrenoReservado.RESERVAS_DA_ROTA_NOVA, o filtro ForaDaReserva e os lugares
  * dos lagos que o lab/gera_terra.py escreve. A prova de que o mundo de hoje fica igual com a lista vazia é o ANTES e o DEPOIS da rodada da B4
@@ -57,6 +59,41 @@ class ReservaDosLagosTest {
 		} finally {
 			TerrenoReservado.RESERVAS_DA_ROTA_NOVA.remove(quadrado);
 		}
+	}
+
+	/**
+	 * A decisão do filtro (o TerrenoReservado.lagoForaDaReserva, a mesma que o ForaDaReserva.shouldPlace chama), com a caixa de cada lugar
+	 * lida do JSON: o lago cuja caixa encosta na reserva some inteiro, o do lado nasce, a lista vazia deixa todos, e o sorteio que o jogo
+	 * passa ao filtro sai intocado (o lugar do lago segue com o mesmo sorteio).
+	 */
+	@Test
+	void aDecisaoDoFiltroComAsCaixasDoJsonENenhumSorteioGasto() throws IOException {
+		TerrenoReservado.Reserva quadrado = (level, x0, z0, x1, z1) -> x1 >= 0 && x0 <= 99 && z1 >= 0 && z0 <= 99;
+		RandomSource sorte = RandomSource.create(20261003L);
+		for (String lugar : LAGOS.keySet()) {
+			int[] c = caixaDoJson(lugar);
+			// o ponto em que a borda leste da caixa encosta na reserva (x + x1 = 0), e o ponto um bloco a oeste (x + x1 = −1)
+			int encosta = -c[2];
+			int fora = -c[2] - 1;
+			assertTrue(TerrenoReservado.lagoForaDaReserva(null, sorte, encosta, 50, c[0], c[1], c[2], c[3]), "a lista vazia barrou " + lugar);
+			TerrenoReservado.RESERVAS_DA_ROTA_NOVA.add(quadrado);
+			try {
+				assertFalse(TerrenoReservado.lagoForaDaReserva(null, sorte, encosta, 50, c[0], c[1], c[2], c[3]), "a caixa encosta: " + lugar);
+				assertTrue(TerrenoReservado.lagoForaDaReserva(null, sorte, fora, 50, c[0], c[1], c[2], c[3]), "a caixa não encosta: " + lugar);
+				// a caixa inteira: o canto de baixo (z + z1 = 0) encosta, um bloco acima não
+				assertFalse(TerrenoReservado.lagoForaDaReserva(null, sorte, 50, -c[3], c[0], c[1], c[2], c[3]), "o canto de cima: " + lugar);
+				assertTrue(TerrenoReservado.lagoForaDaReserva(null, sorte, 50, -c[3] - 1, c[0], c[1], c[2], c[3]), "acima da caixa: " + lugar);
+			} finally {
+				TerrenoReservado.RESERVAS_DA_ROTA_NOVA.remove(quadrado);
+			}
+		}
+		assertEquals(RandomSource.create(20261003L).nextLong(), sorte.nextLong(), "o filtro gastou o sorteio do lugar");
+	}
+
+	static int[] caixaDoJson(String lugar) throws IOException {
+		JsonArray passos = ler(MUNDO.resolve("placed_feature/" + lugar + ".json")).getAsJsonArray("placement");
+		JsonObject f = passos.get(passos.size() - 1).getAsJsonObject();
+		return new int[] {f.get("x0").getAsInt(), f.get("z0").getAsInt(), f.get("x1").getAsInt(), f.get("z1").getAsInt()};
 	}
 
 	@Test

@@ -17,8 +17,9 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
  * qualquer ordem dos chunks. A caixa do lago do jogo é de 0 a 15 em x e em z a partir do ponto (o LakeFeature do 1.20.1 escreve de
  * origem até origem + 15).
  * <p>
- * O filtro não gasta o sorteio (um PlacementFilter só diz sim ou não ao ponto), e com a lista vazia diz sempre sim: o mundo de hoje fica
- * igual (a prova: o ANTES e o DEPOIS da B4, no doc 06).
+ * O filtro não gasta o sorteio porque não usa o RandomSource (o RarityFilter, que também é um PlacementFilter, gasta), e com a lista vazia
+ * diz sempre sim: o mundo de hoje fica igual (as provas no doc 06: a ordem das features do OrdemDasFeaturesTest e o ANTES e o DEPOIS da B4).
+ * A decisão mora no TerrenoReservado.lagoForaDaReserva, pura, testada sem o jogo.
  */
 public final class ForaDaReserva extends PlacementFilter {
 	public static final Codec<ForaDaReserva> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -40,15 +41,9 @@ public final class ForaDaReserva extends PlacementFilter {
 		this.z1 = z1;
 	}
 
-	/** A caixa do lugar (x, z) em blocos: {x0, z0, x1, z1}, inclusive. */
-	public int[] caixa(int x, int z) {
-		return new int[] {x + this.x0, z + this.z0, x + this.x1, z + this.z1};
-	}
-
 	@Override
 	protected boolean shouldPlace(PlacementContext contexto, RandomSource sorte, BlockPos pos) {
-		int[] c = this.caixa(pos.getX(), pos.getZ());
-		return !TerrenoReservado.reservadoNaRotaNova(contexto.getLevel(), c[0], c[1], c[2], c[3]);
+		return TerrenoReservado.lagoForaDaReserva(contexto.getLevel(), sorte, pos.getX(), pos.getZ(), this.x0, this.z0, this.x1, this.z1);
 	}
 
 	@Override

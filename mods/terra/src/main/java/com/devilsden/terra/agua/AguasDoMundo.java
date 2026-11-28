@@ -24,7 +24,8 @@ import net.minecraft.world.level.levelgen.synth.NormalNoise;
  * <li>o sal das lagoas sai do sal dos vulcões (SalDosVulcoes).</li>
  * </ul>
  * Tudo pura conta (nenhum chunk gerado), de qualquer thread. Os testes refazem os mesmos números sem o jogo (o AguasDoJogo das Ruínas,
- * conferido com o CSV do /dd biomas do jogo). Hoje só o dev lê (o /dd aguas): o mundo fica igual.
+ * conferido com o jogo: a continentalidade e a estranheza pelo CSV do /dd biomas; a máscara, as lagoas e o mar pelo /dd aguas perfis e
+ * pelo /dd aguas mapa). Hoje só o dev lê (o /dd aguas): o mundo fica igual.
  */
 public final class AguasDoMundo {
 	/** O ruído da máscara dos rios (lab/gera_terra.py). */

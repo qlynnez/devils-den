@@ -3,9 +3,12 @@
 # antes) da semente das rodadas, 20261003:
 #   1. a medida sem mexer nos mods: o clima cru de 32 x 32 km a cada 64 blocos (o CSV x, z, t, h, c, e, w do /dd biomas: a continentalidade
 #      e a estranheza que as contas da B4 leem), o de 4 x 4 km a cada 4 blocos (a largura dos vales) e o mapa dos povoados de 32 x 32 km;
-#   2. as 3 áreas dos lagos para a prova do mundo igual (o /dd mapa: os fluidos, a lava, todos os blocos e as alturas), a partir do mesmo
-#      ponto (0, 200, 0) nos dois roteiros: o Ermo de Pedra mais perto (o lake_lava_surface e o magma radioativo), a Floresta Morta mais
-#      perto (o contaminado e o radioativo) e o vulcão mais perto (o magma e a lava dele); o lake_lava_underground e o spring_lava em todas.
+#   2. as áreas dos lagos para a prova do mundo igual (o /dd mapa: os fluidos, a lava, todos os blocos e as alturas), a partir do mesmo
+#      ponto (0, 200, 0) nos dois roteiros: o Ermo de Pedra mais perto, a Floresta Morta mais perto e o vulcão mais perto. ⚠ Medido em
+#      28/11/2026: as duas primeiras saíram quase a mesma (93,8% em comum; a do ermo com só 6% de Ermo de Pedra), e nelas não nasceu nenhum
+#      lago da superfície, do magma do ermo, contaminado ou radioativo: a amostra cobre o lake_lava_underground, os dois lagos do vulcão e o
+#      spring_lava, e o resto fica com a prova estática (o OrdemDasFeaturesTest; o doc 06). Para cobrir os outros, centrar cada /dd mapa
+#      numa mancha grande do bioma, longe da outra área.
 # O DEPOIS (rota-b4.txt) repete as 3 áreas com o código da B4 e a lista RESERVAS_DA_ROTA_NOVA vazia: os arquivos saem iguais. Entre os
 # dois, as saídas deste saem do run/saida para fora (o DEPOIS usa outros nomes). A chamada:
 #   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-b4-antes

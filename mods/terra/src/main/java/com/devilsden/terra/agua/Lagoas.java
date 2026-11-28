@@ -24,10 +24,16 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * <p>
  * Tudo é conta pura, sem nada do Minecraft: o mesmo número decide o relevo (a 10.1), os planejadores (a 8.1b) e os testes. O sal sai do sal
  * dos vulcões do mundo (SalDosVulcoes), misturado com o SAL das lagoas (a faixa 0xA1FA_84NN da B4, o SaisTest). Os números são PROPOSTA
- * (o levantamento do terreno, §2.3: ~1 a cada 24 km², de raio 60 a 260, o fundo de 6 a 15). Hoje ninguém lê as lagoas: o mundo fica igual.
+ * (o levantamento do terreno, §2.3: ~1 a cada 24 km² antes do mar e do vulcão, de raio 60 a 260, o fundo de 6 a 15; o medido, na CELULA).
+ * Hoje ninguém lê as lagoas: o mundo fica igual.
  */
 public final class Lagoas {
-	/** Um quadrado de lagoa: com a CHANCE, dá uma a cada ~23,6 km² (3.072² ÷ 0,40). */
+	/**
+	 * Um quadrado de lagoa. Com a CHANCE, 40% dos quadrados sorteiam: uma lagoa a cada ~23,6 km² (3.072² ÷ 0,40) ANTES do mar e do vulcão.
+	 * No mundo da semente 20261003, o mar em manchas e o vulcão recusam ~2/3 dos sorteios: uma a cada ~75 km² com o mar de −0,19 e ~49 com
+	 * o de −0,30 (o AguasNoMundoTest e o /dd aguas mapa, 28/11/2026). A CHANCE em 1 para em ~29 km² com −0,19: para mais, sortear de novo
+	 * dentro do quadrado ou quadrados menores (a escolha vai ao dono com a P21).
+	 */
 	public static final int CELULA = 3072;
 	public static final double CHANCE = 0.40;
 	/** O raio médio da bacia (antes das ondas), sorteado por igual. */
@@ -45,7 +51,7 @@ public final class Lagoas {
 	/** O centro fica a pelo menos isto da borda do quadrado: a bacia (até ALCANCE) nunca sai dele. */
 	static final int MARGEM = 300;
 	/**
-	 * A maior região vulcânica: o Vulcoes.RAIO_REGIAO vezes 1 + 0,11 (o Vulcoes.ONDAS, que é do pacote dele; o LagoasTest confere o raio da
+	 * A maior região vulcânica: o Vulcoes.RAIO_REGIAO vezes 1 + 0,11 (o Vulcoes.ONDAS, que é do pacote dele; o AguasTest confere o raio da
 	 * região de muitos vulcões contra este número).
 	 */
 	static final double REGIAO_DO_VULCAO = Vulcoes.RAIO_REGIAO * 1.11;
@@ -125,7 +131,10 @@ public final class Lagoas {
 	private final long sal;
 	private final long salDosVulcoes;
 	private final Mar mar;
-	/** As lagoas já sorteadas, por quadrado (o mar custa 17 amostras por quadrado; o planejador pergunta muitas vezes no mesmo). */
+	/**
+	 * As lagoas já sorteadas, por quadrado: o mar custa até ~1.400 amostras da continentalidade por quadrado sorteado (a grade de
+	 * PASSO_DO_MAR no disco de ~331 blocos, ~2 ms), e o planejador (e, na 10.1, o relevo) pergunta muitas vezes no mesmo quadrado.
+	 */
 	private final Map<Long, Optional<Lagoa>> porCelula = new ConcurrentHashMap<>();
 
 	/** As lagoas do mundo cujo sal dos vulcões é 'salDosVulcoes', fora do 'mar' e das regiões vulcânicas. */

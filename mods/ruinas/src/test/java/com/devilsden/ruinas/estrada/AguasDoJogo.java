@@ -32,8 +32,10 @@ import net.minecraft.world.level.levelgen.WorldgenRandom;
  * <li>a máscara dos rios é o ruído devilsden_terra:rios em (x, 0, z).</li>
  * </ul>
  * Os números dos ruídos do jogo vêm do arquivo que o lab/gera_terra.py tira do jar (mods/terra/src/test/resources/ruidos-do-jogo.json); o
- * dos rios, do noise/rios.json do mod Terra. A prova de que a conta é a do jogo: o AguasNoMundoTest.aContaEADoJogo (os pontos do CSV do
- * /dd biomas da rodada da B4).
+ * dos rios, do noise/rios.json do mod Terra (o mesmo que o jogo carrega). As provas de que a conta é a do jogo, no AguasNoMundoTest: o
+ * aContaEADoJogo (a continentalidade e a estranheza nos 409 pontos do /dd biomas da rodada ANTES) e o aMascaraEAsLagoasSaoAsDoJogo (a
+ * máscara dos rios, a continentalidade e os picos e vales nos 458 pontos do /dd aguas perfis do DEPOIS, e as lagoas, o mar e os povoados
+ * no mar do censo do /dd aguas mapa do CONTROLE).
  */
 public final class AguasDoJogo {
 	static final Path TERRA = Path.of("../terra/src");

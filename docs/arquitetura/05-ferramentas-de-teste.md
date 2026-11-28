@@ -2155,12 +2155,15 @@ contas do `AguasDoMundo` da Terra (nenhum chunk gerado, menos os da câmera do `
 - `/dd aguas perfis NOME`: os cortes do chão de HOJE (o chão cru, o mesmo do `Rodovias`) em 8 rumos a partir de quem chamou: na 1ª costa
   do `Mar.LIMITE` (de −512 a +512, a cada 8, da terra para o mar) e no 1º canal de rio (de −256 a +256, a cada 4). Salva o `perfis.csv`,
   o `perfis.json` (o degrau da costa; a fundura e a largura do vale) e o `PRONTO`;
-- `/dd aguas ir LIMITE YAW RECUO ALTURA PITCH`: anda no rumo do yaw até a costa do mar no limite (até 12 km, a cada 8) e põe a câmera em
-  terra, a RECUO blocos dela, ALTURA acima do chão, olhando o mar (se começou no mar, de costas para o rumo).
+- `/dd aguas ir LIMITE YAW RECUO ALTURA PITCH`: anda no rumo do yaw até a costa do mar no limite (até 12 km, a cada 8) e põe a câmera a
+  RECUO blocos dela, do lado da terra, ALTURA acima do chão, olhando o mar (se começou no mar, de costas para o rumo). ⚠ A terra pode ser
+  mais estreita que o RECUO: na rodada da B4, a câmera do −0,11 para o norte caiu noutra mancha de mar ((−2, −1200), a continentalidade
+  −0,139). E de cima a costa não aparece no chão de hoje (o Leito Seco passa dela): só a 10.1 a cava.
 
 Os roteiros: o `rota-b4-antes.txt` (no código do main) faz a medida sem mexer nos mods (o `/dd biomas 16384 64 b4_clima`, o
 `/dd biomas 2048 4 b4_vales` e o `/dd povoados 16384 64 b4_povoados`) e o `/dd mapa 384` em 3 áreas com lagos, a partir de (0, 200, 0): o
-Ermo de Pedra mais perto, a Floresta Morta mais perto e o vulcão mais perto. O `rota-b4.txt` (no ramo) repete as 3 áreas (o mundo igual
+Ermo de Pedra mais perto, a Floresta Morta mais perto e o vulcão mais perto (as duas primeiras saíram 93,8% a mesma: o que a amostra
+cobre está no doc 06). O `rota-b4.txt` (no ramo) repete as 3 áreas (o mundo igual
 com a lista da reserva vazia), roda o `/dd aguas mapa 16384 32 b4_aguas` e o `/dd aguas perfis b4_perfis` e tira as fotos de cima da
 costa nos 3 limites, para o sul e para o norte (a distância 16, as nuvens desligadas no `run/options.txt`). O `rota-b4-controle.txt`
 repete as 3 áreas do DEPOIS com o mesmo código (o tamanho da variação da lava que escorre entre duas rodadas iguais) e refaz o mapa das

@@ -103,7 +103,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-noite-se-compara-no-mesmo-degrau]] | a luma da noite muda com o degrau de desenho (o Mínimo a 6 chunks mede de 3% a 4% mais escuro que o Sodium a 12): compare a noite no mesmo degrau e na mesma tela, e diga a referência | ÚTIL | jogo |
 | [[o-factor-baixo-solta-o-chao]] | o factor baixo do relevo do jogo (0,625 nas zonas "estilhaçadas") deixa o ruído 3D vencer a mais de 100 blocos e solta ilhas de chão no céu: o conserto é um piso no factor, escolhido medindo (a curva não é monótona), e a prova é a varredura de um mundo novo (`lab/varre_flutuantes.py`) | FORTE | jogo |
 | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
-| [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela na lista do passo, montada com os biomas todos: a cópia no mesmo lugar de todas as listas mantém o mundo; pôr, tirar ou trocar só em alguns biomas muda a semente das de depois em todos | FORTE | jogo |
+| [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela no passo, recortado de UMA ordem para todos os passos e todos os biomas: só a cópia no mesmo lugar de todas as listas é segura; pôr, tirar ou trocar uma feature (até no fim do passo) pode mudar a semente de outros passos (o `OrdemDasFeaturesTest`) | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -202,7 +202,7 @@ render e a pós).
 | "vou acertar o lote enquanto ele roda" / "o lote fez uma coisa que não está no script" / "o .sh parou no meio com um erro estranho" | [[o-script-que-roda-nao-se-edita]] |
 | "o perfil clareia a noite em X% contra o Mínimo" / "a G1 e a G3 deram números diferentes para a mesma noite" / "vou calibrar a noite de um degrau" | [[a-noite-se-compara-no-mesmo-degrau]] |
 | "a regra nova tira prédios: vamos subir as tentativas" / "o declive vai mudar as digitais?" / "vamos pôr o declive também nas vilas" | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] |
-| "vou tirar o spring_lava só do bioma novo" / "vou pôr um filtro no lago do jogo" / "um bioma novo com outra lista muda o mundo?" / "a lava contada mudou entre o antes e o depois" | [[o-indice-da-feature-no-passo-e-a-semente-dela]] |
+| "vou tirar o spring_lava só do bioma novo" / "vou pôr um filtro no lago do jogo" / "vou pôr uma feature nova no fim do passo" / "um bioma novo com outra lista muda o mundo?" / "a lava contada mudou entre o antes e o depois" | [[o-indice-da-feature-no-passo-e-a-semente-dela]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -33,6 +34,9 @@ import com.devilsden.terra.agua.Lagoas;
 import com.devilsden.terra.agua.Mar;
 import com.devilsden.terra.agua.Rios;
 import com.devilsden.terra.vulcao.Vulcoes;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 /**
  * AS ÁGUAS SECAS NO MUNDO DA SEMENTE DAS RODADAS (a B4 da rota nova, 28/11/2026; o pedido em docs/design/estudos/rota-nova/pedidos/B4.md):
@@ -90,6 +94,115 @@ class AguasNoMundoTest {
 		assertTrue(n >= 300, "o recorte tem " + n + " pontos");
 		assertTrue(maiorC <= 1.2e-4, "a continentalidade refeita difere do jogo em " + maiorC);
 		assertTrue(maiorW <= 1.2e-4, "a estranheza refeita difere do jogo em " + maiorW);
+	}
+
+	/** O CORTE e a RAMPA da máscara na rodada do DEPOIS (o perfis.csv saiu do commit 2453e5cb, antes da calibração de hoje). */
+	static final double CORTE_DO_DEPOIS = 0.0;
+	static final double RAMPA_DO_DEPOIS = 0.25;
+
+	/**
+	 * A MÁSCARA DOS RIOS E AS LAGOAS SÃO AS DO JOGO (a revisão da B4, 28/11/2026). (1) Os 458 pontos do /dd aguas perfis do DEPOIS com a força
+	 * entre 0 e 1 (perfis-do-jogo-20261003.csv): a máscara crua do jogo é CORTE + força × RAMPA daquela rodada, e a força veio com 3 casas
+	 * (o arredondamento: 0,0005 × 0,25 = 1,25·10⁻⁴); a continentalidade e os picos e vales, com 4 casas. (2) O censo do /dd aguas mapa do
+	 * CONTROLE (aguas-do-jogo-20261003.json: 32 × 32 km em volta de (0, 0), a cada 32): as lagoas e o mar de cada limite e os povoados
+	 * com o centro no mar (os discos, só no mapa de hoje: a J2 os aumenta).
+	 */
+	@Test
+	void aMascaraEAsLagoasSaoAsDoJogo() throws IOException {
+		Rios rios = ruidos.aguas(Mar.LIMITE).rios();
+		int n = 0;
+		double maiorC = 0;
+		double maiorPv = 0;
+		double maiorMascara = 0;
+		try (BufferedReader r = new BufferedReader(new InputStreamReader(
+				Objects.requireNonNull(AguasNoMundoTest.class.getResourceAsStream("/agua/perfis-do-jogo-20261003.csv")), StandardCharsets.UTF_8))) {
+			assertEquals("x,z,c,pv,forca", r.readLine(), "o cabeçalho do recorte dos perfis do jogo");
+			String linha;
+			while ((linha = r.readLine()) != null) {
+				String[] p = linha.split(",");
+				int x = Integer.parseInt(p[0]);
+				int z = Integer.parseInt(p[1]);
+				maiorC = Math.max(maiorC, Math.abs(rios.mar().continentalidade(x, z) - Double.parseDouble(p[2])));
+				maiorPv = Math.max(maiorPv, Math.abs(rios.picosEVales(x, z) - Double.parseDouble(p[3])));
+				maiorMascara = Math.max(maiorMascara, Math.abs(rios.mascara(x, z) - (CORTE_DO_DEPOIS + Double.parseDouble(p[4]) * RAMPA_DO_DEPOIS)));
+				n++;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os perfis do jogo (o DEPOIS, %d pontos com a força entre 0 e 1): a maior diferença da continentalidade "
+				+ "%.2e, dos picos e vales %.2e e da máscara crua %.2e%n", n, maiorC, maiorPv, maiorMascara);
+		assertTrue(n >= 400, "o recorte dos perfis tem " + n + " pontos");
+		assertTrue(maiorC <= 1e-4, "a continentalidade refeita difere do jogo em " + maiorC);
+		assertTrue(maiorPv <= 1e-4, "os picos e vales refeitos diferem do jogo em " + maiorPv);
+		assertTrue(maiorMascara <= 1.3e-4, "a máscara dos rios refeita difere do jogo em " + maiorMascara);
+
+		JsonObject jogo;
+		try (InputStream in = Objects.requireNonNull(AguasNoMundoTest.class.getResourceAsStream("/agua/aguas-do-jogo-20261003.json"))) {
+			jogo = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+		}
+		int raio = jogo.get("raio_blocos").getAsInt();
+		int passo = jogo.get("passo_blocos").getAsInt();
+		int lado = 2 * raio / passo;
+		// o MapaAguas guarda a continentalidade em float (a mesma conta aqui, para o mesmo mar na beira do limite)
+		float[] c = new float[lado * lado];
+		for (int j = 0; j < lado; j++) {
+			for (int i = 0; i < lado; i++) {
+				c[j * lado + i] = (float) ruidos.continentalidade().em((-raio + i * passo) & ~3, (-raio + j * passo) & ~3);
+			}
+		}
+		boolean deHoje = AguasDoJogo.qualMapa().startsWith("o de hoje");
+		List<Povoado> todos = censo(raio);
+		for (JsonElement e : jogo.getAsJsonArray("por_limite")) {
+			JsonObject l = e.getAsJsonObject();
+			double limite = l.get("limite").getAsDouble();
+			Aguas a = ruidos.aguas(limite);
+			int lagoas = a.lagoas().perto(-raio, -raio, raio, raio).size();
+			long mar = 0;
+			for (float v : c) {
+				mar += v < limite ? 1 : 0;
+			}
+			double marPct = Math.round(1000.0 * mar / c.length) / 10.0;
+			System.out.printf(Locale.ROOT, "[medida] o censo do jogo (o CONTROLE) com o mar abaixo de %.2f: as lagoas %d (o jogo %d), o mar %.1f%% (o jogo %.1f%%)%n",
+					limite, lagoas, l.get("lagoas").getAsInt(), marPct, l.get("mar_pct").getAsDouble());
+			assertEquals(l.get("lagoas").getAsInt(), lagoas, "as lagoas do censo com o mar abaixo de " + limite);
+			assertEquals(l.get("mar_pct").getAsDouble(), marPct, 1e-9, "o mar do censo abaixo de " + limite);
+			for (Map.Entry<String, JsonElement> t : l.getAsJsonObject("povoados_no_mar").entrySet()) {
+				Tipo tipo = Tipo.valueOf(t.getKey());
+				long centro = 0;
+				long disco = 0;
+				for (Povoado p : todos) {
+					if (p.tipo() == tipo) {
+						centro += a.mar().noMar(p.x(), p.z()) ? 1 : 0;
+						disco += noDisco(p, a.mar()::noMar) ? 1 : 0;
+					}
+				}
+				assertEquals(t.getValue().getAsJsonObject().get("centro_no_mar").getAsLong(), centro, tipo + " com o centro no mar abaixo de " + limite);
+				if (deHoje) {
+					assertEquals(t.getValue().getAsJsonObject().get("disco_no_mar").getAsLong(), disco, tipo + " com o disco no mar abaixo de " + limite);
+				}
+			}
+		}
+	}
+
+	/** Os povoados com o centro no quadrado [−r, r]² (as vilas, as metrópoles e as ruínas), como o /dd aguas mapa. */
+	static List<Povoado> censo(int r) {
+		List<Povoado> todos = new ArrayList<>();
+		for (int cx = Math.floorDiv(-r, Povoados.CELULA_VILA); cx <= Math.floorDiv(r, Povoados.CELULA_VILA); cx++) {
+			for (int cz = Math.floorDiv(-r, Povoados.CELULA_VILA); cz <= Math.floorDiv(r, Povoados.CELULA_VILA); cz++) {
+				Povoado p = povoados.noDaCelula(cx, cz);
+				if (p != null && dentro(p.x(), p.z(), r)) {
+					todos.add(p);
+				}
+			}
+		}
+		for (int cx = Math.floorDiv(-r, Povoados.CELULA_RUINA); cx <= Math.floorDiv(r, Povoados.CELULA_RUINA); cx++) {
+			for (int cz = Math.floorDiv(-r, Povoados.CELULA_RUINA); cz <= Math.floorDiv(r, Povoados.CELULA_RUINA); cz++) {
+				Povoado p = povoados.ruinaDaCelula(cx, cz);
+				if (p != null && dentro(p.x(), p.z(), r)) {
+					todos.add(p);
+				}
+			}
+		}
+		return todos;
 	}
 
 	// ============================================================================================== as faixas e os gradientes
