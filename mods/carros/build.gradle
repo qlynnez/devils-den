@@ -41,7 +41,10 @@ loom {
 // vez); quem segura memória entre as classes (as Ruínas) continua para investigar.
 // ⛑ As 5 linhas da 4R e os últimos cortes (13/11/2026): mais 6 classes pesadas (o lixão, a garagem e o heliponto, a fita e o metrô, as malas,
 // o patinete encostado): um executor novo a cada 40 classes, para o que elas deixam vivo nos guardados das Ruínas não somar até o fim.
+// ⛑ A junção 35 (28/11/2026): com a J2 (as cidades 30% maiores) e a F6 no mapa do jogo (o ArticuladosNoMapaDoJogoTest), o executor de
+// 6144 MB caiu sem memória no 35º expresso (o OutOfMemoryError em Material.java:12, depois de 136 min no :carros:test; 3 classes sem
+// rodar). O executor renova a cada 20 classes; a memória fica, porque o build inteiro roda os executores dos módulos juntos.
 test {
 	maxHeapSize = '6144m'
-	forkEvery = 40
+	forkEvery = 20
 }
