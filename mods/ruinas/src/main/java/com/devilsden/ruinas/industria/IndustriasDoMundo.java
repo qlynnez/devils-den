@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
-import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.ToIntFunction;
@@ -28,7 +27,10 @@ import net.minecraft.server.level.ServerLevel;
 /**
  * OS DISTRITOS INDUSTRIAIS DE UM MUNDO (M4A5, 16/10/2026): o sítio de cada um (Industrias, a conta pura) e a planta (PlantaDaIndustria),
  * feitos uma vez e guardados, e o que o resto pergunta por retângulo (as obras do chunk, os veículos, o terreno reservado, o dev). Um
- * objeto por Rodovias (o mundo), guardado AQUI, fora do Rodovias (os ganchos mínimos nos arquivos centrais: o Rodovias não muda).
+ * objeto por Rodovias (o mundo), guardado no próprio Rodovias pelo sitioDaVariacao (o gancho que já existe; o Rodovias não muda).
+ * ⛑ A B1 da rota nova (28/11/2026): até ali, o guardado ficava AQUI, num WeakHashMap estático pelo Rodovias, e o valor segurava a chave (os
+ * postos e a altura da junção leem o Rodovias): o mapa fraco nunca soltava, e todo mundo que pediu os distritos ficava vivo até o fim da JVM
+ * (61% das amostras do JFR no executor dos testes do Carros, o doc 05). No Rodovias, os distritos vivem e morrem com o mundo.
  * <p>
  * ⚑ A ordem de leitura: o sítio lê os povoados, a ferrovia, os sítios dos aeroportos, os das pistas de terra (o Pistas do Rodovias: a
  * caixa de cada uma), as QUEDAS de avião (o QuedasDoMundo do Rodovias: a caixa do chão de cada uma), os POSTOS das rodovias (a
@@ -36,7 +38,6 @@ import net.minecraft.server.level.ServerLevel;
  * o acesso desviar deles) e a altura do greide na junção. Nenhuma outra conta lê os distritos.
  */
 public final class IndustriasDoMundo {
-	private static final Map<Rodovias, IndustriasDoMundo> POR_MUNDO = new WeakHashMap<>();
 	private static final int PLANTAS = 64;
 	static final int REGIAO = 256;
 	static final int FOLGA_DA_REGIAO = 64;
@@ -66,27 +67,15 @@ public final class IndustriasDoMundo {
 
 	/** Os distritos do mundo do Rodovias, com os vulcões dados (os testes passam os do mundo de teste). */
 	public static IndustriasDoMundo de(Rodovias r, Ferrovias.Vulcoes vulcoes) {
-		synchronized (POR_MUNDO) {
-			IndustriasDoMundo i = POR_MUNDO.get(r);
-			if (i == null) {
-				i = novo(r, vulcoes);
-				POR_MUNDO.put(r, i);
-			}
-			return i;
-		}
+		return r.sitioDaVariacao(IndustriasDoMundo.class, mundo -> novo(mundo, vulcoes));
 	}
 
 	/** Os distritos do mundo do jogo (os vulcões pelo sal do mundo, como o Rodovias.de). */
 	public static IndustriasDoMundo de(ServerLevel level) {
-		Rodovias r = Rodovias.de(level);
-		synchronized (POR_MUNDO) {
-			IndustriasDoMundo i = POR_MUNDO.get(r);
-			if (i != null) {
-				return i;
-			}
-		}
-		long sal = SalDosVulcoes.de(level);
-		return de(r, (x0, z0, x1, z1) -> centrosDosVulcoes(sal, x0, z0, x1, z1));
+		return Rodovias.de(level).sitioDaVariacao(IndustriasDoMundo.class, mundo -> {
+			long sal = SalDosVulcoes.de(level);
+			return novo(mundo, (x0, z0, x1, z1) -> centrosDosVulcoes(sal, x0, z0, x1, z1));
+		});
 	}
 
 	/** Os centros dos vulcões (um por quadrado de Vulcoes.CELULA) cujo quadrado encosta no retângulo: {x, z} (o mesmo do Rodovias). */

@@ -21,6 +21,7 @@ import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.estrada.GuardadoPorBytes;
 import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -57,11 +58,22 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * ⚠ Só nos chunks novos: o mundo que já existe não ganha móveis.
  */
 public final class Mobiliar implements Estrada.DepoisDasRuinas {
-	private static final Map<Long, Interiores.Mobiliado> GUARDADOS = new ConcurrentHashMap<>();
+	/**
+	 * O MOBILIADO de cada prédio, pela semente dele. Desde a B1 da rota nova (28/11/2026), um LRU por bytes, seguro entre threads (o
+	 * GuardadoPorBytes das Ruínas; o peso pelo {@link #peso(Interiores.Mobiliado)}, calibrado pelo PesoDoMobiliadoTest): antes, o mapa
+	 * recomeçava inteiro ao passar de 1.500 prédios. O orçamento (PROPOSTA): ORCAMENTO_MOBILIADO; o doc 05, "A memória dos testes e os
+	 * guardados por bytes".
+	 */
+	private static final GuardadoPorBytes<Long, Interiores.Mobiliado> GUARDADOS = new GuardadoPorBytes<>("o mobiliado dos prédios",
+			Mobiliar.ORCAMENTO_MOBILIADO, Mobiliar::peso);
 	/** Os guardados (os baús que viram móveis) de cada prédio, e os móveis de cada obra da indústria (pelo canto e pelo y da colocada). */
-	private static final Map<Long, List<Guardados.Guardado>> BAUS = new ConcurrentHashMap<>();
-	private static final Map<Long, List<Interiores.Movel>> DA_INDUSTRIA = new ConcurrentHashMap<>();
-	private static final int GUARDADOS_MAX = 1500;
+	private static final GuardadoPorBytes<Long, List<Guardados.Guardado>> BAUS = new GuardadoPorBytes<>("os baús dos prédios",
+			Mobiliar.ORCAMENTO_BAUS, l -> 40 + 56L * l.size());
+	private static final GuardadoPorBytes<Long, List<Interiores.Movel>> DA_INDUSTRIA = new GuardadoPorBytes<>("os móveis das obras da indústria",
+			Mobiliar.ORCAMENTO_BAUS, l -> 40 + 56L * l.size());
+	/** Os orçamentos (a B1 da rota nova, 28/11/2026; PROPOSTA): o mobiliado, e os baús e os móveis da indústria (cada um). */
+	public static final long ORCAMENTO_MOBILIADO = 16L << 20;
+	public static final long ORCAMENTO_BAUS = 2L << 20;
 	/** Os prédios cuja conta falhou (o aviso sai uma vez só). */
 	private static final Set<Long> FALHAS = ConcurrentHashMap.newKeySet();
 	/** O rumo em x e z (0 norte, 1 leste, 2 sul, 3 oeste; o mesmo do Comodos). */
@@ -70,38 +82,30 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/** Esquece os móveis guardados (o mundo novo: o desenho dos prédios depende da chave da queda, que é do mundo). */
 	static void esquecer() {
-		GUARDADOS.clear();
-		BAUS.clear();
-		DA_INDUSTRIA.clear();
+		GUARDADOS.esquecer();
+		BAUS.esquecer();
+		DA_INDUSTRIA.esquecer();
 	}
 
 	/** Os guardados do prédio (os baús e os barris do desenho que viram móveis), feitos uma vez e guardados. */
 	public static List<Guardados.Guardado> guardadosDoPredio(Rodovias rodovias, Planta planta, Predio p) {
-		if (BAUS.size() > GUARDADOS_MAX) {
-			BAUS.clear();
-		}
 		List<Guardados.Guardado> g = BAUS.get(p.semente());
 		if (g != null) {
 			return g;
 		}
 		List<Guardados.Guardado> novos = Guardados.doPredio(p, rodovias.volume(p, planta.explosoes()));
-		BAUS.putIfAbsent(p.semente(), novos);
-		return novos;
+		return BAUS.guardarSeNaoTem(p.semente(), novos);
 	}
 
 	/** Os móveis de uma obra da indústria (a entrada ou um lote), feitos uma vez e guardados. */
 	public static List<Interiores.Movel> daObra(PlantaDaIndustria.Colocada c, InterioresDaIndustria.DeQue de, double estado) {
-		if (DA_INDUSTRIA.size() > GUARDADOS_MAX) {
-			DA_INDUSTRIA.clear();
-		}
 		long chave = Povoados.mistura(((long) c.x0() << 32) ^ (c.z0() & 0xFFFFFFFFL) ^ (long) c.y0() * 0x9E3779B97F4A7C15L);
 		List<Interiores.Movel> m = DA_INDUSTRIA.get(chave);
 		if (m != null) {
 			return m;
 		}
 		List<Interiores.Movel> novos = InterioresDaIndustria.noMundo(c, de, estado);
-		DA_INDUSTRIA.putIfAbsent(chave, novos);
-		return novos;
+		return DA_INDUSTRIA.guardarSeNaoTem(chave, novos);
 	}
 
 	/** Os móveis do prédio, feitos uma vez e guardados. */
@@ -111,17 +115,26 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/** O prédio mobiliado (os móveis, os emprestados da parte 2, o ambiente final de cada cômodo e a cena), feito uma vez e guardado. */
 	public static Interiores.Mobiliado mobiliadoDoPredio(Rodovias rodovias, Planta planta, Predio p) {
-		if (GUARDADOS.size() > GUARDADOS_MAX) {
-			GUARDADOS.clear();
-		}
 		Interiores.Mobiliado guardado = GUARDADOS.get(p.semente());
 		if (guardado != null) {
 			return guardado;
 		}
 		// o volume fora do computeIfAbsent (o Rodovias guarda os dele noutro mapa)
 		Interiores.Mobiliado novos = Interiores.mobiliado(p, rodovias.volume(p, planta.explosoes()));
-		GUARDADOS.putIfAbsent(p.semente(), novos);
-		return novos;
+		return GUARDADOS.guardarSeNaoTem(p.semente(), novos);
+	}
+
+	/**
+	 * O peso do mobiliado em bytes (a B1): os móveis (o registro de 48 bytes e a referência na lista), os emprestados (40 e 4), os ambientes
+	 * (uma referência cada) e as listas. Calibrado pelo PesoDoMobiliadoTest (o heap medido com o guardado cheio e vazio).
+	 */
+	static long peso(Interiores.Mobiliado m) {
+		return 200 + 56L * m.moveis().size() + 48L * m.emprestados().size() + 8L * m.ambientes().size();
+	}
+
+	/** O guardado do mobiliado (a medida do PesoDoMobiliadoTest). */
+	static GuardadoPorBytes<Long, Interiores.Mobiliado> guardadoDoMobiliado() {
+		return GUARDADOS;
 	}
 
 	@Override

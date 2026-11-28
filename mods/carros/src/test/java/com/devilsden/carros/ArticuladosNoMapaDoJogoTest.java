@@ -33,8 +33,13 @@ class ArticuladosNoMapaDoJogoTest {
 		DevilsDenCarros.esquecerOMundo();
 	}
 
+	/**
+	 * Solta os dois mundos do mapa do jogo no fim da classe (a B1 da rota nova, 28/11/2026: o campo estático segurava os mundos 11 e 22 até o
+	 * fim do executor, 31% das amostras do JFR no 1º executor do Carros; o doc 05).
+	 */
 	@AfterAll
 	static void soltar() {
+		mundos = null;
 		DevilsDenCarros.esquecerOMundo();
 	}
 
