@@ -128,97 +128,130 @@ sincronizar 2000
 esperar 80
 foto f6_vitrine_13_3p_tombada
 # ------------------------------------------------------------------------------------------ 3. no mundo (a origem da metrópole das rodadas)
+# cada variação de cima, na diagonal e na diagonal de trás (a 3ª rodada, 05:05: a câmera de lado a 5 blocos dava em paredes e postes)
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_canivete 0 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_canivete 0 cima 2 22
+comando dd veiculos4c perto articulado_canivete 0 cima 2 24
 sincronizar 3000
 esperar 200
 foto f6_mundo_canivete_0_cima
-comando dd veiculos4c perto articulado_canivete 0 diagonal 14 6
+comando dd veiculos4c perto articulado_canivete 0 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_canivete_0
-comando dd veiculos4c perto articulado_canivete 0 lado 5 2
+comando dd veiculos4c perto articulado_canivete 0 diagonal_tras 10 4
 sincronizar 3000
 esperar 150
-foto f6_mundo_canivete_0_perto
+foto f6_mundo_canivete_0_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_canivete 1 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_canivete 1 cima 2 22
+comando dd veiculos4c perto articulado_canivete 1 cima 2 24
 sincronizar 3000
 esperar 200
 foto f6_mundo_canivete_1_cima
-comando dd veiculos4c perto articulado_canivete 1 diagonal 14 6
+comando dd veiculos4c perto articulado_canivete 1 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_canivete_1
+comando dd veiculos4c perto articulado_canivete 1 diagonal_tras 10 4
+sincronizar 3000
+esperar 150
+foto f6_mundo_canivete_1_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_rasgado 0 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_rasgado 0 diagonal 14 6
+comando dd veiculos4c perto articulado_rasgado 0 cima 2 24
+sincronizar 3000
+esperar 200
+foto f6_mundo_rasgado_0_cima
+comando dd veiculos4c perto articulado_rasgado 0 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_rasgado_0
-comando dd veiculos4c perto articulado_rasgado 0 lado 5 2
+comando dd veiculos4c perto articulado_rasgado 0 diagonal_tras 10 4
 sincronizar 3000
 esperar 150
-foto f6_mundo_rasgado_0_perto
+foto f6_mundo_rasgado_0_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_desengatado 0 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_desengatado 0 diagonal 14 6
+comando dd veiculos4c perto articulado_desengatado 0 cima 2 24
+sincronizar 3000
+esperar 200
+foto f6_mundo_desengatado_0_cima
+comando dd veiculos4c perto articulado_desengatado 0 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_desengatado_0
-comando dd veiculos4c perto articulado_desengatado 0 lado 5 2
+comando dd veiculos4c perto articulado_desengatado 0 diagonal_tras 10 4
 sincronizar 3000
 esperar 150
-foto f6_mundo_desengatado_0_perto
+foto f6_mundo_desengatado_0_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_tombado 0 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_tombado 0 diagonal 14 6
+comando dd veiculos4c perto articulado_tombado 0 cima 2 24
+sincronizar 3000
+esperar 200
+foto f6_mundo_tombado_0_cima
+comando dd veiculos4c perto articulado_tombado 0 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_tombado_0
-comando dd veiculos4c perto articulado_tombado 0 lado 5 2
+comando dd veiculos4c perto articulado_tombado 0 diagonal_tras 10 4
 sincronizar 3000
 esperar 150
-foto f6_mundo_tombado_0_perto
+foto f6_mundo_tombado_0_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir articulado_tombado 1 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto articulado_tombado 1 diagonal 14 6
+comando dd veiculos4c perto articulado_tombado 1 cima 2 24
+sincronizar 3000
+esperar 200
+foto f6_mundo_tombado_1_cima
+comando dd veiculos4c perto articulado_tombado 1 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_tombado_1
+comando dd veiculos4c perto articulado_tombado 1 diagonal_tras 10 4
+sincronizar 3000
+esperar 150
+foto f6_mundo_tombado_1_tras
 comando dd ir -2720 -4573 90 0 90
 sincronizar 3000
 esperar 400
 comando dd veiculos4c ir onibus_articulado 0 cima 0 40
 sincronizar 30000
 esperar 1200
-comando dd veiculos4c perto onibus_articulado 0 diagonal 14 6
+comando dd veiculos4c perto onibus_articulado 0 cima 2 24
+sincronizar 3000
+esperar 200
+foto f6_mundo_articulado_0_cima
+comando dd veiculos4c perto onibus_articulado 0 diagonal 12 5
 sincronizar 3000
 esperar 150
 foto f6_mundo_articulado_0
+comando dd veiculos4c perto onibus_articulado 0 diagonal_tras 10 4
+sincronizar 3000
+esperar 150
+foto f6_mundo_articulado_0_tras

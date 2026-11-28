@@ -59,3 +59,25 @@ cobre: a 1ª tarefa da frente F6 (o invólucro em `pedidos/F6.md`; o pedido na s
 
 - **O de 3 partes no mundo**: é da megalópole, na 8.18b. Aqui, só na vitrine (o plano).
 - **A colisão da Frota**: não muda (as contas, acima).
+
+## A situação (28/11/2026, em andamento)
+
+- **As mudanças do desenho no caminho (o código vale, e se anota):**
+  - **A colisão da Frota.** A 1ª rodada DEPOIS (02:44 a 03:01) achou 1 canivete e nenhuma tombada a até 24.000 blocos: a recusa por
+    qualquer carro encostado barrava quase todas. O plano pedia o contrário ("muda a colisão da Frota"; "o canivete que fecha a avenida não
+    pode pôr outro carro dentro dele"): agora o carro SOLTO da Frota (igual ao que ela sorteou) que ficaria dentro da variação sai com ela
+    (`Corrente.tirados`; o `noChunk` o tira); o veículo que outra conta pôs ou trocou ainda a recusa. A margem do `perto` foi a 29 (o chunk
+    do carro tirado). O `Frota.java` segue sem mudança.
+  - **O escorregar de lado** (`desvioParaCaber`): o canivete e a tombada escorregam até caber na pista. Com ele, a tombada saiu a ~3.300
+    blocos da origem (a 3ª rodada, 05:05 a 05:27).
+  - **A de trás do canivete pendurada no anel giratório** (`penduradaNoPivo`): o assento separado de cada caixa separava o pivô nos degraus
+    da rua.
+  - **A parte justa do ângulo** (`FRACAO_JUSTA`, 0,45): na avenida, a pista de uma mão tem 4 blocos e o V de 20 graus pede ~4,2; com a parte
+    sorteada (de 30 a 70%) ele quase nunca cabia.
+  - **A busca das variações pula a região dos vulcões** (`noVulcao`): o canivete e a desengatada da 1ª rodada ficavam na parte de uma
+    metrópole que a região vulcânica cobre, e o mundo não tem a rua ali (o chão de basalto nas fotos).
+- **Um achado para o integrador:** o `Busca4C2` (a câmera) acha veículos da conta onde o mundo não tem a cidade (a parte da metrópole que
+  encosta na região de um vulcão: o `proibido` do `Povoados` só olha o centro). Vale para as buscas de antes também; só as da F6 pulam.
+- **Uma lição candidata:** matar o daemon do Gradle no meio deixa a trava do Loom do projeto em "disowned"; o build seguinte refaz o cache
+  do Loom, que no Windows falha com o `mappings.jar` aberto por outra sessão (o "Failed to remap 55 mods" e o "Failed to setup mappings").
+  O conserto: apagar a trava (`~/.gradle/caches/fabric-loom/.<hash>.lock`) e o `loom-cache` da pasta de build do projeto.
