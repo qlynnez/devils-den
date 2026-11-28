@@ -157,14 +157,25 @@ else:
 
 # ---------------------------------------------------------------------------------------------
 titulo("TESTE — os [[links]] entre documentos")
-quebrados = []
+quebrados, sem_video = [], []
+# Num worktree esparso, a pasta docs/video/ fica fora (o teste da pasta acima ja' falha por isso): os links para ela nao se
+# conferem e vao a' parte, para que um link quebrado de verdade nao se esconda atras deles (a juncao 34, 28/11/2026).
+tem_video = os.path.isdir(os.path.join(DOCS, "video"))
 for pasta, nome, caminho in docs:
     for m in RX_LINK.finditer(RX_INLINE.sub(" ", ler(caminho))):
-        if m.group(1).strip() not in nomes:
-            quebrados.append(f"{pasta}/{nome}: [[{m.group(1)}]]")
+        alvo = m.group(1).strip()
+        if alvo not in nomes:
+            if not tem_video and (alvo.startswith("../video/") or alvo.startswith("video/") or alvo.startswith("docs/video/")):
+                sem_video.append(alvo)
+            else:
+                quebrados.append(f"{pasta}/{nome}: [[{m.group(1)}]]")
 conf("nenhum link aponta para documento ou memoria que nao existe", not quebrados)
 for q in quebrados[:10]:
     print(f"        {q}")
+if len(quebrados) > 10:
+    print(f"        ... e mais {len(quebrados) - 10}")
+if sem_video:
+    print(f"  (sem a pasta docs/video/ neste checkout: {len(sem_video)} links para ela nao conferidos)")
 
 # ---------------------------------------------------------------------------------------------
 titulo("TESTE — toda porta aponta para todos os documentos da sua pasta")
