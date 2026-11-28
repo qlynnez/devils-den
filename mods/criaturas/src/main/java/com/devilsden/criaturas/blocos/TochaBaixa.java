@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A TOCHA BAIXA no chão (a D5 da J4, 26/11/2026): a chama que baixa nos últimos 20 a 40 s antes de apagar. A luz é a do registro
- * ({@link BlocosDasLuzes}); aqui, o que se vê e se ouve no cliente: a chama pequena que vacila (nem todo quadro), mais fumaça que a tocha
- * acesa e o estalo de vez em quando. "O pavor de ver o escuro chegar, com tempo para reagir."
+ * ({@link BlocosDasLuzes}); aqui, o que se vê e se ouve no cliente: a chama pequena que vacila (em 1 de 3 quadros), a fumaça de sempre e o
+ * estalo de vez em quando. "O pavor de ver o escuro chegar, com tempo para reagir."
  */
 public class TochaBaixa extends TorchBlock {
 	public TochaBaixa(Properties propriedades, ParticleOptions chama) {

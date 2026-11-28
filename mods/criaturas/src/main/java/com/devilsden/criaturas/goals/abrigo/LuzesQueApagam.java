@@ -7,9 +7,11 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.blocos.BlocosDasLuzes;
+import com.devilsden.criaturas.noite.LugarDeNascer;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -105,7 +107,10 @@ public final class LuzesQueApagam {
 	private LuzesQueApagam() {
 	}
 
-	/** Os blocos novos e a condição do loot. Chamado pelo {@code MetasDoAbrigo.iniciar()} (o onInitialize). */
+	/**
+	 * Os blocos novos, a condição do loot e o zerar da medida do fogo quando o servidor para (o mundo que fecha). Chamado pelo
+	 * {@code MetasDoAbrigo.iniciar()} (o onInitialize).
+	 */
 	public static void iniciar() {
 		if (iniciada) {
 			return;
@@ -113,6 +118,7 @@ public final class LuzesQueApagam {
 		iniciada = true;
 		BlocosDasLuzes.registrar();
 		Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, LuzInteira.ID, LuzInteira.TIPO);
+		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> LugarDeNascer.zerarMedida());
 	}
 
 	/** O tipo da luz que queima, ou null (as outras luzes e todo o resto: a tocha de redstone, a vela, a fogueira, que já tem lenha). */
@@ -223,6 +229,12 @@ public final class LuzesQueApagam {
 		if (!(level instanceof ServerLevel servidor) || de.equals(para)) {
 			return;
 		}
+		// o relógio só muda de lugar junto com uma luz que queima: o que ficou num lugar sem ela (o bloco posto ali nos 2 s antes do pulso que o
+		// tiraria) sai aqui, senão ficaria órfão para sempre (sem tique no lugar novo; a revisão da J4)
+		if (tipo(estado.getBlock()) == null) {
+			tirar(level, de);
+			return;
+		}
 		LevelChunk cDe = MarcaDoPosto.chunk(level, de);
 		LevelChunk cPara = MarcaDoPosto.chunk(level, para);
 		RelogiosDoChunk mDe = cDe == null ? null : cDe.getAttached(TIPO);
@@ -240,9 +252,7 @@ public final class LuzesQueApagam {
 		}
 		mPara.por(para.asLong(), r.resto, r.baixa, r.postaEm);
 		salvar(cPara, mPara);
-		if (tipo(estado.getBlock()) != null) {
-			servidor.scheduleTick(para.immutable(), estado.getBlock(), PULSO);
-		}
+		servidor.scheduleTick(para.immutable(), estado.getBlock(), PULSO);
 	}
 
 	/** A luz arrancada volta inteira? Sem relógio (a de antes, a do setBlock), sim; com ele, só nos primeiros {@link #PERDAO} tiques. */
@@ -311,7 +321,9 @@ public final class LuzesQueApagam {
 			tirar(level, pos);
 			return;
 		}
-		if (t.apagaNaChuva && level.isRainingAt(pos) && level.random.nextFloat() < CHANCE_NA_CHUVA) {
+		// o perdão de 3 s vale também na chuva: a tocha posta no lugar errado volta inteira (a D4; a revisão da J4)
+		boolean noPerdao = level.getGameTime() - r.postaEm < PERDAO;
+		if (t.apagaNaChuva && !noPerdao && level.isRainingAt(pos) && level.random.nextFloat() < CHANCE_NA_CHUVA) {
 			apagar(level, pos, estado, r, "pela chuva");
 			return;
 		}

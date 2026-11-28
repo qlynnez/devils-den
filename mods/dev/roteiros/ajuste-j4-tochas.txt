@@ -1,8 +1,8 @@
 # A frente J4 dos ajustes da Alpha (26/11/2026): as tochas que apagam (o pedido em docs/design/estudos/alpha-jogavel/ajustes-22-11/
 # pedidos/J4.md; a lista-j4.md, C3). Três cenas em lajes no alto (o y 199, longe do chão do mundo), a câmera sempre olhando para o SUL
 # (o yaw 0 do tp, o +z; a 1ª rodada, 27/11/2026 23:09, saiu olhando para o norte, o 180, e as fotos não pegaram a cena):
-# - A, as tochas (x 0 a 14): na parede de tijolo de pedra (o z 10; as tochas no z 9, a face sul) e no chão (o z 6), da esquerda para a
-#   direita, a TOCHA DE HOJE (acesa, sem relógio: o ANTES), a CHAMA BAIXA e a TOCHA QUEIMADA (o DEPOIS); depois, a das almas acesa e a baixa;
+# - A, as tochas (x 0 a 14): na parede de tijolo de pedra (o z 10; as tochas no z 9, a face sul) e no chão (o z 6), no x crescente (na
+#   foto, da direita para a esquerda: a câmera olha para o sul), a TOCHA DE HOJE (acesa, sem relógio: o ANTES), a CHAMA BAIXA e a TOCHA QUEIMADA (o DEPOIS); depois, a das almas acesa e a baixa;
 # - B, as lanternas e as abóboras (x 18 a 32, o z 4): a lanterna acesa e a APAGADA, a abóbora acesa e a entalhada, e as duas penduradas;
 # - C, a SEQUÊNCIA de uma tocha só (x 38 a 46): o /dd criatura abrigo tocha relogio 20 dá o relógio de 20 s à tocha do chão e à da parede
 #   (a janela de 20 a 40 s: a chama baixa no 1º pulso, 2 s), e as fotos da acesa, da baixa e da queimada.

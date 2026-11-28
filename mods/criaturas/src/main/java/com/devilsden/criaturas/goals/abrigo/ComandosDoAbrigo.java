@@ -41,7 +41,8 @@ import net.minecraft.world.phys.AABB;
  * <li>{@code tocha}, {@code tocha SEGUNDOS} e {@code tocha relogio SEGUNDOS} (a J4, 26/11/2026): as luzes com relógio a ≤ 8 blocos (o resto,
  * a janela do aviso, a idade); o resto delas; e o relógio a toda luz que queima a ≤ 8 blocos, com ou sem ele (a tocha do comando, a prova no
  * jogo);</li>
- * <li>{@code encenacoes} (a J4): a medida do fogo, as encenações perto do fogo desde que o servidor subiu;</li>
+ * <li>{@code encenacoes} e {@code encenacoes zerar} (a J4): as encenações perto do fogo desde que o mundo abriu (o servidor subiu) ou desde o
+ * último zerar; a fração de verdade sai do GameTest {@code aFracaoDasEncenacoesPertoDoFogo};</li>
  * <li>{@code noite N [PESADA]}: a noite das criaturas a ≤ 64 blocos (a ponte provisória; no merge, o {@code setNoite} da entidade);</li>
  * <li>{@code estado}: as contas do abrigo da criatura mais perto.</li>
  * </ul>
@@ -66,7 +67,8 @@ final class ComandosDoAbrigo {
 								.then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600)).executes(ComandosDoAbrigo::tochaResto))
 								.then(Commands.literal("relogio").then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600))
 										.executes(ComandosDoAbrigo::tochaRelogio))))
-						.then(Commands.literal("encenacoes").executes(ComandosDoAbrigo::encenacoes))
+						.then(Commands.literal("encenacoes").executes(ComandosDoAbrigo::encenacoes)
+								.then(Commands.literal("zerar").executes(ComandosDoAbrigo::encenacoesZerar)))
 						.then(Commands.literal("noite").then(Commands.argument("n", IntegerArgumentType.integer(1, 999))
 								.executes(ctx -> noite(ctx, false))
 								.then(Commands.argument("pesada", BoolArgumentType.bool())
@@ -131,9 +133,16 @@ final class ComandosDoAbrigo {
 	private static int encenacoes(CommandContext<CommandSourceStack> ctx) {
 		int n = LugarDeNascer.encenacoes();
 		int f = LugarDeNascer.encenacoesNoFogo();
-		dizer(ctx, String.format(Locale.ROOT, "[medida] as encenações desde que o servidor subiu: %d; perto do fogo: %d (%.1f%%; o teto é ~33%%)", n, f,
-				n == 0 ? 0.0 : 100.0 * f / n));
+		dizer(ctx, String.format(Locale.ROOT, "[medida] as encenações desde que o mundo abriu (ou o último zerar): %d; perto do fogo: %d (%.1f%%; o "
+				+ "teto é ~33%%)", n, f, n == 0 ? 0.0 : 100.0 * f / n));
 		return n;
+	}
+
+	/** {@code encenacoes zerar}: zera a conta (uma medida nova no mesmo mundo). */
+	private static int encenacoesZerar(CommandContext<CommandSourceStack> ctx) {
+		LugarDeNascer.zerarMedida();
+		dizer(ctx, "[medida] as encenações: a conta zerada");
+		return 1;
 	}
 
 	private static void dizer(CommandContext<CommandSourceStack> ctx, String texto) {

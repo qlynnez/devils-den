@@ -141,8 +141,9 @@ public final class ParametrosDaNoite {
 	 * A CENA NO FOGO (a Q50 (b) do dono, 22/11/2026 ~18:25: "a cena no fogo volta"; a J4, 26/11/2026): a luz e o fogo não impedem mais a
 	 * encenação (o "nunca na luz nem no fogo" do plano 1.2, de 21/11/2026, saiu). O lugar a ≤ {@link #FOGO_PERTO} blocos de um fogo cuja luz
 	 * chega aos pés dela (a tag do fogo, o verde do vulcão junto; a fogueira acesa; a tocha e a lanterna acesas, a D8 (1)) ganha
-	 * {@link #NOTA_PERTO_DO_FOGO} na nota: a silhueta preta contra o chão aceso. Se a medida das arenas passar de ~1 em 3 encenações perto do
-	 * fogo, a nota vira 1 (o vulto sempre nas tochas teria cara de padrão). Nunca DENTRO do fogo (o {@code LugarDeNascer.serve}), e ela
+	 * {@link #NOTA_PERTO_DO_FOGO} na nota: a silhueta preta contra o chão aceso. Se a medida (o GameTest {@code aFracaoDasEncenacoesPertoDoFogo}:
+	 * as tochas em anel a 24-64 blocos e a regra do diretor, o melhor de 3 por tique e o "boa" 5) passar de ~1 em 3 encenações perto do fogo,
+	 * a nota vira 1 (o vulto sempre nas tochas teria cara de padrão). Nunca DENTRO do fogo (o {@code LugarDeNascer.serve}), e ela
 	 * recua do calor antes de ir ({@link #RECUO_DA_ENCENACAO_MIN}).
 	 */
 	public static final int FOGO_PERTO = 4;

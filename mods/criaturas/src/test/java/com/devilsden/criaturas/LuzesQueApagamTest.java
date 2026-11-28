@@ -27,8 +27,9 @@ import net.minecraft.util.RandomSource;
 
 /**
  * AS LUZES QUE APAGAM sem o jogo (a J4 dos ajustes da Alpha, 26/11/2026; a lista-j4.md, C2): as faixas sorteadas (a tocha de 3 a 6 min, a
- * mesma da fogueira sem lenha; a lanterna e a abóbora de 10 a 15; a janela do aviso de 20 a 40 s), o pulso de 2 s, a chance da chuva (o
- * pedido: ~5 s na mediana, quase todas em 20 s) e o relógio que grava com o chunk e volta igual (o caminho do {@code ChunkSerializer} pela
+ * mesma da fogueira sem lenha; a lanterna e a abóbora de 10 a 15; a janela do aviso de 20 a 40 s), o pulso de 2 s, a conta do modelo da
+ * chuva com as constantes (o pedido: ~5 s na mediana, quase todas em 20 s; a prova da chuva no jogo é o GameTest
+ * naChuvaAExpostaApagaEACobertaNao) e o relógio que grava com o chunk e volta igual (o caminho do {@code ChunkSerializer} pela
  * Fabric API, o molde do {@code AbrigoTest}).
  */
 class LuzesQueApagamTest {
@@ -60,8 +61,9 @@ class LuzesQueApagamTest {
 	}
 
 	/**
-	 * A chuva: a tocha exposta pulsa a cada 2 s, e cada pulso apaga com {@link LuzesQueApagam#CHANCE_NA_CHUVA}. A chuva começa numa fase
-	 * qualquer do pulso: o tempo até apagar é a fase (de 0 a 2 s) mais 2 s por pulso que não apagou.
+	 * A CONTA DO MODELO DA CHUVA com as constantes (não o código do pulso: a revisão da J4): a tocha exposta pulsa a cada
+	 * {@link LuzesQueApagam#PULSO} tiques, e cada pulso apaga com {@link LuzesQueApagam#CHANCE_NA_CHUVA}. A chuva começa numa fase qualquer do
+	 * pulso: o tempo até apagar é a fase (de 0 a 2 s) mais 2 s por pulso que não apagou.
 	 */
 	@Test
 	void aChuvaApagaEmCincoSegundosNaMediana() {
@@ -82,7 +84,7 @@ class LuzesQueApagamTest {
 		assertTrue(mediana >= 4.0 && mediana <= 6.0, "a mediana " + mediana + " s (o pedido: ~5 s)");
 		assertTrue(p95 <= 22.0, "o 95% " + p95 + " s (o pedido: quase todas em 20 s)");
 		assertTrue(ate20 >= 0.93 * n, "até 20 s: " + ate20 + " de " + n);
-		System.out.printf(Locale.ROOT, "[medida] a chuva apaga a tocha exposta: a mediana %.1f s, o 95%% %.1f s, %.1f%% até 20 s%n", mediana, p95,
+		System.out.printf(Locale.ROOT, "[medida] a conta do modelo da chuva com as constantes: a mediana %.1f s, o 95%% %.1f s, %.1f%% até 20 s%n", mediana, p95,
 				100.0 * ate20 / n);
 	}
 
@@ -113,12 +115,9 @@ class LuzesQueApagamTest {
 		RelogiosDoChunk deVolta = (RelogiosDoChunk) voltaram.get(tipo);
 		assertNotNull(deVolta, "o relógio não voltou");
 		igual(relogios, deVolta);
-		// o pilar: o relógio desce com a luz, inteiro
-		assertTrue(deVolta.mover(b, new BlockPos(3, 64, 6).asLong()));
-		assertNull(deVolta.de(b), "o relógio ficou no lugar de antes");
-		assertEquals(15 * 1200, deVolta.de(new BlockPos(3, 64, 6).asLong()).resto());
-		assertTrue(!deVolta.mover(b, a), "mover sem relógio");
+		// o tirar (a prova do pilar, que move o relógio pelo LuzesQueApagam.mover com o tique no lugar novo, é o GameTest oPilarLevaORelogio)
 		assertNotNull(deVolta.tirar(c));
+		assertNull(deVolta.de(c), "o relógio tirado ficou");
 		assertEquals(2, deVolta.tamanho());
 		System.out.printf(Locale.ROOT, "[medida] o anexo do chunk com 3 relógios: %s%n", chunk);
 	}

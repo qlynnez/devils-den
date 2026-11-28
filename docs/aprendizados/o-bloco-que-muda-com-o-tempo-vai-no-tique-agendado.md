@@ -1,6 +1,6 @@
 ---
 title: O bloco do jogo que muda com o tempo vai no tique agendado do jogo, com o dado num anexo do chunk
-atualizado: 26/11/2026
+atualizado: 27/11/2026
 forca: ÚTIL
 tema: jogo
 responde: "vamos fazer X apagar (queimar, apodrecer, enferrujar) com o tempo" · "o bloco do jogo não tem tique" · "o tempo tem de parar com o chunk parado" · "o jogador pega de volta e o relógio recomeça"

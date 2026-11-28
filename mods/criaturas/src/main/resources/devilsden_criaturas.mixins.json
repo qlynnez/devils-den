@@ -12,7 +12,8 @@
 		"AlvoDaAranhaAcessor",
 		"EstadoDoCaminhoAcessor",
 		"PortaAbertaMixin",
-		"RelogioDaLuzMixin"
+		"RelogioDaLuzMixin",
+		"SemGolemDaAboboraMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -75,16 +75,6 @@ public final class RelogiosDoChunk {
 		return this.relogios.remove(posicao);
 	}
 
-	/** Muda o relógio de lugar (o pilar que afunda); devolve se havia. */
-	public boolean mover(long de, long para) {
-		Relogio r = this.relogios.remove(de);
-		if (r == null) {
-			return false;
-		}
-		this.relogios.put(para, r);
-		return true;
-	}
-
 	public int tamanho() {
 		return this.relogios.size();
 	}

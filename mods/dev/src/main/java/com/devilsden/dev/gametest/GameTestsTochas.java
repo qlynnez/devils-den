@@ -2,6 +2,7 @@ package com.devilsden.dev.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Supplier;
 
 import com.devilsden.criaturas.blocos.BlocosDasLuzes;
@@ -13,6 +14,9 @@ import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.MetasDoAbrigo;
 import com.devilsden.criaturas.goals.abrigo.RelogiosDoChunk;
 import com.devilsden.criaturas.goals.abrigo.TesteDasLuzes;
+import com.devilsden.criaturas.navegacao.CustosDoCaminho;
+import com.devilsden.criaturas.noite.LugarDeNascer;
+import com.devilsden.criaturas.noite.ParametrosDaNoite;
 import com.devilsden.criaturas.noite.TesteDaEncenacao;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 
@@ -26,6 +30,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -39,6 +44,7 @@ import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -50,6 +56,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code setBlock} não ganha relógio; a lanterna e a abóbora queimam no tempo delas; a encenação nunca DENTRO do fogo; a encenada perto do
  * fogo recua do calor e não foge. O "a encenação na luz e perto do fogo serve" é o do {@code GameTestsV5} (o de 21/11, invertido).
  * <p>
+ * Desde a revisão (28/11/2026), também: a encenada recua no raio da fogueira fora da caixa do +2 (a 5 na horizontal com o raio 6; 2 abaixo
+ * dos pés), a lanterna e a abóbora pelo loot, a tocha nos pés e a medida da fração perto do fogo (as tochas em anel, a regra do diretor).
  * Cada teste num lote próprio ({@code j4_*}): o da chuva muda o tempo do mundo inteiro, e os da encenação usam o diretor. O relógio de verdade
  * (3 a 6 min) se encurta pelo {@code LuzesQueApagam.definirResto} depois de posta: o pulso (2 s), a janela e o apagar são os do jogo.
  */
@@ -227,6 +235,19 @@ public class GameTestsTochas implements FabricGameTest {
 		BlockPos doSetBlock = a.absolutePos(new BlockPos(0, 1, 8));
 		level.setBlockAndUpdate(doSetBlock, Blocks.TORCH.defaultBlockState());
 		a.assertTrue(LuzesQueApagam.relogio(level, doSetBlock) == null, "a tocha do setBlock ganhou relógio");
+		// a lanterna e a abóbora acesa (a revisão da J4: as tabelas delas sem prova): uma de cada arrancada logo, uma depois dos 3 s
+		BlockPos lanternaVelha = porPeloJogador(a, p, Items.LANTERN, new BlockPos(4, 0, 0), Direction.UP);
+		BlockPos aboboraVelha = porPeloJogador(a, p, Items.JACK_O_LANTERN, new BlockPos(0, 0, 4), Direction.UP);
+		BlockPos lanternaNova = porPeloJogador(a, p, Items.LANTERN, new BlockPos(4, 0, 8), Direction.UP);
+		BlockPos aboboraNova = porPeloJogador(a, p, Items.JACK_O_LANTERN, new BlockPos(8, 0, 4), Direction.UP);
+		p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+		p.gameMode.destroyBlock(lanternaNova);
+		p.gameMode.destroyBlock(aboboraNova);
+		a.assertTrue(itens(level, lanternaNova, Items.LANTERN) == 1 && itens(level, lanternaNova, Items.IRON_NUGGET) == 0
+				&& itens(level, lanternaNova, Items.STICK) == 0, "a lanterna arrancada nos 3 s não voltou inteira: " + itens(level, lanternaNova,
+						Items.LANTERN) + " lanterna(s), " + itens(level, lanternaNova, Items.IRON_NUGGET) + " pepita(s)");
+		a.assertTrue(itens(level, aboboraNova, Items.JACK_O_LANTERN) == 1 && itens(level, aboboraNova, Items.STICK) == 0,
+				"a abóbora acesa arrancada nos 3 s não voltou inteira: " + itens(level, aboboraNova, Items.JACK_O_LANTERN));
 		// a recém-posta: arrancada no mesmo tique, volta inteira
 		BlockPos nova = porPeloJogador(a, p, Items.TORCH, new BlockPos(8, 0, 8), Direction.UP);
 		p.gameMode.destroyBlock(nova);
@@ -237,13 +258,23 @@ public class GameTestsTochas implements FabricGameTest {
 			p.gameMode.destroyBlock(velha);
 			p.gameMode.destroyBlock(queimada);
 			p.gameMode.destroyBlock(doSetBlock);
+			p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+			p.gameMode.destroyBlock(lanternaVelha);
+			p.gameMode.destroyBlock(aboboraVelha);
 		});
 		a.runAfterDelay(90, () -> {
 			a.assertTrue(itens(level, velha, Items.STICK) == 1 && itens(level, velha, Items.TORCH) == 0, "a acesa arrancada depois dos 3 s: "
 					+ itens(level, velha, Items.TORCH) + " tocha(s), " + itens(level, velha, Items.STICK) + " graveto(s)");
 			a.assertTrue(itens(level, queimada, Items.STICK) == 1, "a queimada não deu o graveto: " + itens(level, queimada, Items.STICK));
 			a.assertTrue(itens(level, doSetBlock, Items.TORCH) == 1, "a tocha sem relógio não voltou inteira: " + itens(level, doSetBlock, Items.TORCH));
-			for (BlockPos q : List.of(velha, queimada, doSetBlock, nova)) {
+			a.assertTrue(itens(level, lanternaVelha, Items.IRON_NUGGET) == 8 && itens(level, lanternaVelha, Items.STICK) == 1
+					&& itens(level, lanternaVelha, Items.LANTERN) == 0, "a lanterna arrancada depois dos 3 s: " + itens(level, lanternaVelha,
+							Items.IRON_NUGGET) + " pepita(s), " + itens(level, lanternaVelha, Items.STICK) + " graveto(s), " + itens(level, lanternaVelha,
+									Items.LANTERN) + " lanterna(s)");
+			a.assertTrue(itens(level, aboboraVelha, Items.CARVED_PUMPKIN) == 1 && itens(level, aboboraVelha, Items.STICK) == 1
+					&& itens(level, aboboraVelha, Items.JACK_O_LANTERN) == 0, "a abóbora acesa arrancada depois dos 3 s: " + itens(level, aboboraVelha,
+							Items.CARVED_PUMPKIN) + " entalhada(s), " + itens(level, aboboraVelha, Items.STICK) + " graveto(s)");
+			for (BlockPos q : List.of(velha, queimada, doSetBlock, nova, lanternaVelha, aboboraVelha, lanternaNova, aboboraNova)) {
 				limparItens(level, q);
 			}
 		});
@@ -403,7 +434,10 @@ public class GameTestsTochas implements FabricGameTest {
 		});
 	}
 
-	/** Nunca DENTRO do fogo (a Q50 b): o lugar à vista serve no escuro; com o fogo nos pés (sobre a netherrack, que o segura), não serve. */
+	/**
+	 * Nunca DENTRO do fogo (a Q50 b): o lugar à vista serve no escuro; com o fogo nos pés (sobre a netherrack, que o segura), não serve; com a
+	 * tocha acesa nos pés (sem colisão: a revisão da J4, 28/11/2026), também não; de novo vazio, serve.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_dentro_do_fogo", timeoutTicks = 200)
 	public void aEncenacaoNuncaDentroDoFogo(GameTestHelper a) {
 		ServerLevel level = a.getLevel();
@@ -422,6 +456,15 @@ public class GameTestsTochas implements FabricGameTest {
 		});
 		a.runAfterDelay(30, () -> {
 			a.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, ar.jogador(), pes) != null, "sem o fogo, o lugar não serve de novo");
+			level.setBlockAndUpdate(pes, Blocks.TORCH.defaultBlockState());
+		});
+		a.runAfterDelay(36, () -> {
+			a.assertTrue(level.getBlockState(pes).is(Blocks.TORCH), "a tocha do teste não ficou: " + level.getBlockState(pes));
+			a.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, ar.jogador(), pes) == null, "o lugar DENTRO da tocha acesa serviu");
+			level.setBlockAndUpdate(pes, Blocks.AIR.defaultBlockState());
+		});
+		a.runAfterDelay(52, () -> {
+			a.assertTrue(TesteDoDiretor.lugarDaEncenacao(level, ar.jogador(), pes) != null, "sem a tocha, o lugar não serve de novo");
 			ar.soltar().run();
 			GameTestsV5.sair(a, ar.jogador());
 			a.succeed();
@@ -476,10 +519,206 @@ public class GameTestsTochas implements FabricGameTest {
 	}
 
 	/**
+	 * A ENCENADA RECUA NO RAIO DA FOGUEIRA FORA DA CAIXA DO +2 (a revisão da J4, 28/11/2026): a criatura com a semente que o teste escolhe,
+	 * encenada nos pés dados (o {@code TesteDaEncenacao.encenarAqui}), com a fogueira acesa num lugar que a caixa do "+2 perto do fogo" (±4 na
+	 * horizontal, −1 a +2 na altura) não pega, mas o raio dela pega. Ela recua (a marca RECUANDO), não foge, e vai embora.
+	 */
+	static void recuaNoRaio(GameTestHelper a, long semente, BlockPos fogueiraRelativaAosPes, String nome) {
+		ServerLevel level = a.getLevel();
+		long relogioAntes = level.getDayTime();
+		GameTestsV5.relogio(level, GameTestsV5.diaNovo(level) + 15_000L);
+		Arena ar = arena(a);
+		BlockPos pes = ar.pes();
+		BlockPos fogueira = pes.offset(fogueiraRelativaAosPes);
+		BlockState antes = level.getBlockState(fogueira);
+		level.setBlockAndUpdate(fogueira, Blocks.CAMPFIRE.defaultBlockState());
+		CriaturaDoVirus[] c = new CriaturaDoVirus[1];
+		boolean[] visto = new boolean[3];
+		a.runAfterDelay(3, () -> {
+			String lugar = TesteDoDiretor.lugarDaEncenacao(level, ar.jogador(), pes);
+			a.assertTrue(lugar != null && !lugar.contains("perto do fogo"), nome + ": o controle (o lugar serve sem o +2 do fogo): " + lugar);
+			// a criatura nasce e é encenada no MESMO tique: livre um tique que fosse, o FugirDoCalor a tiraria da fogueira antes da cena
+			c[0] = GameTestsV0.criatura(a, a.relativePos(pes), semente);
+			TesteDaEncenacao.encenarAqui(level, ar.jogador(), c[0], 20);
+		});
+		a.onEachTick(() -> {
+			if (c[0] == null || c[0].isRemoved()) {
+				return;
+			}
+			TesteDaEncenacao.tique(level);
+			visto[0] |= Marcas.tem(c[0].marcas(), Marcas.RECUANDO);
+			visto[1] |= FugirDoCalor.calorAqui(c[0]) != null;
+			String s = TesteDaEncenacao.passo(level, c[0]);
+			visto[2] |= "INDO".equals(s) || "ENTERRANDO".equals(s);
+			a.assertTrue(MetasDoAbrigo.estado(c[0]).fugas == 0, nome + ": a encenada fugiu do calor (o passo " + s + ")");
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(c[0] != null, nome + ": sem a criatura");
+			a.assertTrue(visto[1], nome + ": o controle: ela nunca esteve no raio da fogueira (o raio " + CustosDoCaminho.raioDaFogueira(semente) + ")");
+			a.assertTrue(visto[0], nome + ": ela não recuou do calor (o passo " + TesteDaEncenacao.passo(level, c[0]) + ")");
+			a.assertTrue(visto[2] || c[0].isRemoved(), nome + ": ela não foi embora depois do recuo");
+			TesteDaEncenacao.tirar(level, c[0]);
+			c[0].discard();
+			level.setBlockAndUpdate(fogueira, antes);
+			ar.soltar().run();
+			GameTestsV5.sair(a, ar.jogador());
+			GameTestsV5.relogio(level, relogioAntes);
+		});
+	}
+
+	/** A 1ª semente de {@code base} em diante com o raio da fogueira {@code raio} (o {@code CustosDoCaminho.raioDaFogueira}). */
+	static long sementeComRaio(long base, int raio) {
+		long s = base;
+		while (CustosDoCaminho.raioDaFogueira(s) != raio) {
+			s++;
+		}
+		return s;
+	}
+
+	/** A fogueira a 5 blocos na horizontal (fora da caixa de ±4), com a criatura de raio 6: o anel do raio. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_recuo_raio6", timeoutTicks = 600)
+	public void aEncenadaRecuaNoRaioDaFogueiraForaDaCaixa(GameTestHelper a) {
+		recuaNoRaio(a, sementeComRaio(0xA1FA_6320L, 6), new BlockPos(5, 0, 0), "a fogueira a 5 na horizontal, o raio 6");
+	}
+
+	/** A fogueira 2 blocos abaixo dos pés (o vulto no alto de um muro de 2, a fogueira ao pé: fora da caixa, que vai de −1 a +2). */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_recuo_abaixo", timeoutTicks = 600)
+	public void aEncenadaRecuaDaFogueiraAbaixoDosPes(GameTestHelper a) {
+		recuaNoRaio(a, sementeComRaio(0xA1FA_6340L, 4), new BlockPos(0, -2, 0), "a fogueira 2 abaixo dos pés");
+	}
+
+	// ---------------------------------------------------------------- a medida da fração perto do fogo
+
+	/**
+	 * A FRAÇÃO DAS ENCENAÇÕES PERTO DO FOGO (a B5 da J4; a revisão, 28/11/2026: a medida não sai nas arenas da V5-p2, onde a caçadora ocupa a
+	 * vaga principal e o único fogo fica aos pés dela). O jogador em sobrevivência no meio de um anel de 12 tochas postas a 24-64 blocos (a
+	 * trilha que ele deixa para trás; o dono pôs 19 na sessão de 22/11), longe do ponto de nascer do mundo, olhando para um lado sorteado a
+	 * cada encenação. Cada encenação sorteia os lugares como o diretor ({@code TesteDaEncenacao.sorteio}) e escolhe pela regra dele (o melhor
+	 * de 3 por tique, o "boa" 5, o preferir), com o +2, o +1 e o +0 perto do fogo nos MESMOS sorteios. Não reprova: imprime a fração no
+	 * {@code [medida]}; acima de ~1 em 3, o pedido manda o {@code NOTA_PERTO_DO_FOGO} virar 1.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_medida_fogo", timeoutTicks = 2400)
+	public void aFracaoDasEncenacoesPertoDoFogo(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		BlockPos base = a.absolutePos(new BlockPos(1, 1, 1));
+		Vec3 fora = Vec3.atCenterOf(base).subtract(Vec3.atCenterOf(level.getSharedSpawnPos())).multiply(1.0, 0.0, 1.0);
+		Vec3 dir = fora.lengthSqr() < 1.0 ? new Vec3(1.0, 0.0, 0.0) : fora.normalize();
+		// longe do ponto de nascer do mundo (a encenação nunca a < 24 dele): perto dele (o servidor do trem), o meio sai 160 blocos para fora
+		double longe = fora.length() < 120.0 ? 160.0 : 0.0;
+		int cx = Mth.floor(base.getX() + dir.x * longe);
+		int cz = Mth.floor(base.getZ() + dir.z * longe);
+		List<long[]> forcados = new ArrayList<>();
+		for (int x = (cx - 72) >> 4; x <= (cx + 72) >> 4; x++) {
+			for (int z = (cz - 72) >> 4; z <= (cz + 72) >> 4; z++) {
+				level.setChunkForced(x, z, true);
+				forcados.add(new long[] {x, z});
+			}
+		}
+		final int encenacoes = 120;
+		final int revelacoes = 60;
+		int[][] total = new int[2][3];
+		int[][] fogo = new int[2][3];
+		int[] sorteios = new int[2];
+		int[] noFogo = new int[2];
+		List<BlockPos> tochas = new ArrayList<>();
+		ServerPlayer[] j = new ServerPlayer[1];
+		RandomSource r = RandomSource.create(0xA1FA_6350L);
+		int[] feitas = new int[2];
+		long[] pronto = {-1L};
+		a.onEachTick(() -> {
+			if (j[0] == null) {
+				// o arranjo espera os chunks do anel ticarem (no mundo Devils Den do cliente, a geração leva mais que no plano do trem)
+				for (int[] q : new int[][] {{0, 0}, {66, 0}, {-66, 0}, {0, 66}, {0, -66}}) {
+					if (!level.isPositionEntityTicking(new BlockPos(cx + q[0], level.getMinBuildHeight() + 1, cz + q[1]))) {
+						return;
+					}
+				}
+				int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, cx, cz);
+				j[0] = GameTestsV0.jogadorEmSobrevivencia(a);
+				j[0].moveTo(cx + 0.5, y, cz + 0.5, 0.0F, 0.0F);
+				java.util.Random rt = new java.util.Random(0xA1FA_6351L);
+				for (int i = 0; i < 12; i++) {
+					double ang = rt.nextDouble() * Math.PI * 2.0;
+					double d = Math.sqrt(24.0 * 24.0 + rt.nextDouble() * (64.0 * 64.0 - 24.0 * 24.0));
+					int tx = Mth.floor(cx + 0.5 + Math.cos(ang) * d);
+					int tz = Mth.floor(cz + 0.5 + Math.sin(ang) * d);
+					BlockPos t = new BlockPos(tx, level.getHeight(Heightmap.Types.MOTION_BLOCKING, tx, tz), tz);
+					level.setBlockAndUpdate(t, Blocks.TORCH.defaultBlockState());
+					tochas.add(t);
+				}
+				pronto[0] = level.getGameTime();
+				return;
+			}
+			// a luz das tochas se espalha nos tiques seguintes
+			if (level.getGameTime() - pronto[0] < 10) {
+				return;
+			}
+			for (int n = 0; n < 4; n++) {
+				int tipo = feitas[0] < encenacoes ? 0 : feitas[1] < revelacoes ? 1 : -1;
+				if (tipo < 0) {
+					return;
+				}
+				float yaw = r.nextFloat() * 360.0F;
+				j[0].setYRot(yaw);
+				j[0].setYHeadRot(yaw);
+				j[0].yHeadRotO = yaw;
+				j[0].setXRot(0.0F);
+				int preferir = tipo == 0 ? TesteDaEncenacao.PREFERIR_DO_VULTO : TesteDaEncenacao.PREFERIR_DA_REVELACAO;
+				List<LugarDeNascer.Achado> lista = new ArrayList<>();
+				for (int k = 0; k < 3 * (preferir + 1); k++) {
+					LugarDeNascer.Achado l = TesteDaEncenacao.sorteio(level, j[0], r, tipo == 1);
+					lista.add(l);
+					if (l != null) {
+						sorteios[tipo]++;
+						if (l.fogo()) {
+							noFogo[tipo]++;
+						}
+					}
+				}
+				for (int bonus = 0; bonus <= 2; bonus++) {
+					TesteDaEncenacao.Escolha e = TesteDaEncenacao.escolher(lista, preferir, bonus);
+					if (e.lugar() != null) {
+						total[tipo][bonus]++;
+						if (e.lugar().fogo()) {
+							fogo[tipo][bonus]++;
+						}
+					}
+				}
+				feitas[tipo]++;
+			}
+		});
+		a.succeedWhen(() -> {
+			a.assertTrue(feitas[0] >= encenacoes && feitas[1] >= revelacoes, "a medida ainda corre: " + feitas[0] + " vultos, " + feitas[1]
+					+ " revelações");
+			String[] nomes = {"o vulto (24 a 64 blocos, de noite)", "a revelação (32 a 48, o crepúsculo)"};
+			for (int t = 0; t < 2; t++) {
+				GameTestsV4Abrigo.medida(String.format(Locale.ROOT,
+						"a fração perto do fogo, %s, 12 tochas em anel a 24-64 blocos, %d encenações: com o +2, %d de %d (%.0f%%); com o +1, %d de %d "
+								+ "(%.0f%%); com o +0, %d de %d (%.0f%%); dos sorteios que serviram, %.1f%% perto do fogo (%d de %d); o constante hoje: +%d",
+						nomes[t], t == 0 ? encenacoes : revelacoes, fogo[t][2], total[t][2], pct(fogo[t][2], total[t][2]), fogo[t][1], total[t][1],
+						pct(fogo[t][1], total[t][1]), fogo[t][0], total[t][0], pct(fogo[t][0], total[t][0]), pct(noFogo[t], sorteios[t]), noFogo[t],
+						sorteios[t], ParametrosDaNoite.NOTA_PERTO_DO_FOGO));
+			}
+			a.assertTrue(total[0][2] >= encenacoes * 0.8, "o vulto achou lugar em só " + total[0][2] + " de " + encenacoes + " encenações");
+			for (BlockPos t : tochas) {
+				level.setBlockAndUpdate(t, Blocks.AIR.defaultBlockState());
+			}
+			for (long[] f : forcados) {
+				level.setChunkForced((int) f[0], (int) f[1], false);
+			}
+			GameTestsV0.remover(a, j[0]);
+		});
+	}
+
+	static double pct(int parte, int todo) {
+		return todo == 0 ? 0.0 : 100.0 * parte / todo;
+	}
+
+	/**
 	 * Os blocos das luzes que apagam estão no registro, não dão item (o que sobra da luz não se guarda inteiro) e soltam pela tabela de
 	 * loot certa (a de parede pela do chão).
 	 */
-	@GameTest(template = EMPTY_STRUCTURE)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "j4_blocos")
 	public void osBlocosNovosNaoTemItem(GameTestHelper a) {
 		for (Block b : BlocosDasLuzes.TODOS) {
 			a.assertTrue(b.asItem() == Items.AIR, "o bloco " + b + " tem item");

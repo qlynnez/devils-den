@@ -56,8 +56,8 @@ public final class LugarDeNascer {
 	/** Perto da altura do jogador primeiro: de +8 a −8 (o metrô, o prédio, a caverna); depois o chão de cima. */
 	static final int FAIXA_DA_ALTURA = 8;
 
-	/** Um lugar achado: os pés, a nota e o porquê. */
-	public record Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque) {
+	/** Um lugar achado: os pés, a nota e o porquê; {@code fogo}, perto do fogo (o +2 da Q50 b; a medida da fração). */
+	public record Achado(BlockPos pos, int nota, boolean chaoMole, boolean ceuAtras, boolean coberto, String porque, boolean fogo) {
 	}
 
 	private LugarDeNascer() {
@@ -84,7 +84,7 @@ public final class LugarDeNascer {
 		boolean coberto = !level.canSeeSky(p.above());
 		int nota = (mole ? 2 : 0) + (coberto ? 1 : 0);
 		return new Achado(p, nota, mole, false, coberto, String.format(Locale.ROOT, "a %.1f blocos%s%s", Math.sqrt(jogador.distanceToSqr(
-				Vec3.atBottomCenterOf(p))), mole ? ", o chão mole" : "", coberto ? ", o escuro coberto" : ""));
+				Vec3.atBottomCenterOf(p))), mole ? ", o chão mole" : "", coberto ? ", o escuro coberto" : ""), false);
 	}
 
 	/**
@@ -174,7 +174,8 @@ public final class LugarDeNascer {
 
 	/**
 	 * O lugar achado serve à encenação (o {@code TesteDoDiretor.lugarDaEncenacao} o confere no GameTest)? À vista do jogador, longe do ponto de
-	 * nascer e de todo jogador, fora da luz e do fogo; a nota pelo lugar onde se lê. Null se não serve.
+	 * nascer e de todo jogador, nunca DENTRO do fogo (nem da tocha, da lanterna ou da chama baixa); perto do fogo, +2 (a Q50 b); a nota pelo
+	 * lugar onde se lê. Null se não serve.
 	 */
 	@Nullable
 	static Achado avaliarEncenacao(ServerLevel level, ServerPlayer jogador, BlockPos p, int perto, boolean crepusculo) {
@@ -198,7 +199,8 @@ public final class LugarDeNascer {
 				return null;
 			}
 		}
-		// nunca DENTRO do fogo (a J4): o lugar guardado se confere de novo aqui, sem passar pelo serve da busca
+		// nunca DENTRO do fogo (a J4): o diretor passa pelo serve antes (a busca e o guardado), mas os ganchos dos GameTests (o TesteDoDiretor e
+		// o TesteDaEncenacao) chamam direto, sem o serve
 		if (fogoNaCaixa(level, CAIXA_MAIOR.makeBoundingBox(p.getX() + 0.5, p.getY(), p.getZ() + 0.5))) {
 			return null;
 		}
@@ -222,7 +224,7 @@ public final class LugarDeNascer {
 		if (mole) {
 			porque.append(", no chão mole");
 		}
-		return new Achado(p, nota, mole, ceu, !level.canSeeSky(p.above()), porque.toString());
+		return new Achado(p, nota, mole, ceu, !level.canSeeSky(p.above()), porque.toString(), fogo);
 	}
 
 	/** O chão na coluna (x, z): perto da altura {@code y0} primeiro (±8), depois o chão de cima; só em chunk que tica. */
@@ -244,8 +246,10 @@ public final class LugarDeNascer {
 	}
 
 	/**
-	 * O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca, sem fogo dentro (e a luz de bloco 0, para a caçada). O fogo não
-	 * colide: sem a conferência, a encenação perto do fogo (a Q50 b) podia sair DENTRO dele, e o dano a atordoaria no meio da cena (a J4).
+	 * O lugar segura a criatura: o chão firme embaixo, a caixa livre e seca, sem fogo dentro ({@link #ehFogo}: a tag do fogo, a fogueira
+	 * acesa, a tocha, a lanterna e a chama baixa) e, para a caçada, a luz de bloco 0. O fogo e a tocha não colidem: sem a conferência, a
+	 * encenação perto do fogo (a Q50 b) podia sair DENTRO deles, e o fogo a atordoaria no meio da cena (a J4; a tocha, pela revisão: a lore
+	 * diz "muito sensível a calor e à luz").
 	 */
 	static boolean serve(ServerLevel level, BlockPos p, boolean luzZero) {
 		if (p.getY() <= level.getMinBuildHeight() || p.getY() >= level.getMaxBuildHeight() - 2) {
@@ -262,11 +266,11 @@ public final class LugarDeNascer {
 		return level.noCollision(caixa) && !level.containsAnyLiquid(caixa) && !fogoNaCaixa(level, caixa);
 	}
 
-	/** Um bloco de fogo (a tag do fogo: o do jogo, o das almas, o verde do vulcão) dentro da caixa. */
+	/** Um fogo ({@link #ehFogo}: a tag do fogo, a fogueira acesa, a tocha, a lanterna e a chama baixa) dentro da caixa. */
 	static boolean fogoNaCaixa(ServerLevel level, AABB caixa) {
 		for (BlockPos q : BlockPos.betweenClosed(Mth.floor(caixa.minX), Mth.floor(caixa.minY), Mth.floor(caixa.minZ), Mth.floor(caixa.maxX - 1.0E-7),
 				Mth.floor(caixa.maxY - 1.0E-7), Mth.floor(caixa.maxZ - 1.0E-7))) {
-			if (level.getBlockState(q).is(BlockTags.FIRE)) {
+			if (ehFogo(level.getBlockState(q))) {
 				return true;
 			}
 		}
@@ -370,7 +374,9 @@ public final class LugarDeNascer {
 		return s.is(BlockTags.FIRE) || CampfireBlock.isLitCampfire(s) || LuzesQueApagam.chamaAcesa(s.getBlock());
 	}
 
-	// ---------------------------------------------------------------- a medida do fogo (o [medida] da V5; a J4)
+	// ---------------------------------------------------------------- a medida do fogo (a J4): os contadores do /dd, zerados quando o servidor
+	// para (o mundo do singleplayer que fecha) ou pelo /dd criatura abrigo encenacoes zerar. A fração de verdade sai do GameTest
+	// aFracaoDasEncenacoesPertoDoFogo (as tochas em anel e a regra do diretor), não daqui
 	private static int encenacoes;
 	private static int encenacoesNoFogo;
 
@@ -382,7 +388,13 @@ public final class LugarDeNascer {
 		}
 	}
 
-	/** As encenações contadas desde que o servidor subiu (o {@code /dd criatura abrigo encenacoes}). */
+	/** Zera os contadores (o servidor parou; o {@code /dd criatura abrigo encenacoes zerar}). */
+	public static void zerarMedida() {
+		encenacoes = 0;
+		encenacoesNoFogo = 0;
+	}
+
+	/** As encenações contadas desde que o servidor subiu (o mundo abriu) ou desde o último zerar (o {@code /dd criatura abrigo encenacoes}). */
 	public static int encenacoes() {
 		return encenacoes;
 	}

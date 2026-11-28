@@ -1,6 +1,6 @@
 # A lista da frente J4: as tochas que apagam e a Q50 (b), a cena no fogo
 
-atualizado: 27/11/2026
+atualizado: 28/11/2026
 cobre: a 1ª tarefa da frente J4 da jogabilidade (o pedido em `pedidos/J4.md`; o escopo na seção "G4" do `escopo.md`): o que muda, onde (o arquivo:linha do main `75f4226c`) e a prova de cada linha; as escolhas que são PROPOSTA do agente; o que fica de fora, com a razão
 
 > O dono, 22/11/2026: "Uma lógica em que as tochas apagam na chuva e apagam depois de algum tempo, quando você deixa elas colocadas no
@@ -45,9 +45,9 @@ sobre um índice:
 | B2 | **Nunca DENTRO do fogo**: a caixa dela (os pés e a cabeça) não pode ter bloco de fogo; vale para a encenação, a saída e a caçada (o `serve`) | `noite/LugarDeNascer.java:241-254` | GameTest: nunca dentro do fogo |
 | B3 | **O recuo do calor** (a D8 (2)): o `FugirDoCalor` não age na encenada (`c.caca().livre()`, `Caca.java:761-763`); e, antes de ir embora (andando ou se enterrando), a encenada perto do fogo recua (o `Caca.recuar`: a marca RECUANDO e o evento 104, a ação "recuo" que já existe) por 1 a 2 s | `goals/abrigo/FugirDoCalor.java:43-51` e `:79-81`; `noite/Encenacao.java:79-86` (o passo novo RECUANDO) | GameTest: a encenada recua do calor e não foge |
 | B4 | **A caçada continua nascendo só na luz 0** (a D8 (3)): o `daCacada` não muda | `noite/LugarDeNascer.java:65-82` (nada muda) | os GameTests da V5 de hoje |
-| B5 | **A medida do fogo** (o `[medida]` da V5): cada encenação conta se foi perto do fogo; o `/dd criatura abrigo encenacoes` dá a fração, e o porquê do registro (o CSV) já traz o ", perto do fogo". Se passar de ~1 em 3, o +2 vira +1 (uma constante do `ParametrosDaNoite`) | `LugarDeNascer` (os contadores), `Encenacao` (a conta) | as arenas da V5-p2, junto da J3, depois da junção (o integrador) |
+| B5 | **A medida do fogo**: o GameTest `aFracaoDasEncenacoesPertoDoFogo` (12 tochas em anel a 24-64 blocos do jogador; cada encenação sorteia os lugares como o diretor e escolhe pela regra dele: o melhor de 3 por tique, o "boa" 5, o preferir) imprime a fração perto do fogo com o +2, o +1 e o +0 nos mesmos sorteios. Se passar de ~1 em 3, o +2 vira +1 (a `NOTA_PERTO_DO_FOGO`). Os contadores do `/dd criatura abrigo encenacoes` zeram quando o servidor para e pelo `encenacoes zerar`. ⚑ Até 28/11/2026 a lista punha a medida nas arenas da V5-p2, onde ela não sai (a revisão: a caçadora ocupa a vaga principal, e o único fogo fica aos pés dela) | `noite/LugarDeNascer` (o `fogo` do `Achado`, o `zerarMedida`), `noite/TesteDaEncenacao` (o sorteio e a escolha), `GameTestsTochas` | o `[medida]` do GameTest (no cliente e no trem) |
 | C1 | **Os GameTests** numa classe nova, `GameTestsTochas` (um lote por teste, `j4_*`), e o `aEncenacaoNuncaNaLuzNemNoFogo` invertido no `GameTestsV5` | `mods/dev/.../gametest/GameTestsTochas.java` (novo); `GameTestsV5.java:527-600`; o `fabric.mod.json` do dev (de costura) | o trem do integrador |
-| C2 | **O JUnit** `LuzesQueApagamTest`: as durações, a janela, o pulso, a chance na chuva (a mediana e o 95%), o codec do anexo | `mods/criaturas/src/test/.../LuzesQueApagamTest.java` (novo) | na vaga leve |
+| C2 | **O JUnit** `LuzesQueApagamTest`: as durações, a janela, o pulso, a conta do modelo da chuva com as constantes (a mediana e o 95%; a prova da chuva no jogo é o GameTest), o codec do anexo (a prova do pilar é o GameTest `oPilarLevaORelogio`) | `mods/criaturas/src/test/.../LuzesQueApagamTest.java` (novo) | na vaga leve |
 | C3 | **As fotos** num mundo novo: a tocha acesa, a chama baixa e a queimada, no chão e na parede, de perto e de longe, sem e com o shader; a lanterna apagada; a sequência de uma tocha só (o `tocha relogio`) | `mods/dev/roteiros/ajuste-j4-tochas.txt` (novo) | a prancha ANTES/DEPOIS em `ajustes-22-11/j4-*.jpg` |
 | C4 | **Os docs**: o `21-as-criaturas.md` (as luzes do jogador, a 4.15 nova; a 4.1, a 4.7 e a 4.8; a 6.4 com a Q50 b), o `perguntas-ao-dono.md` (a Q50), o `plano.md`, o `pedidos/V5.md`, a `lista-v5.md` e o `guia-para-jogar.md` | os arquivos (de costura onde o comum diz) | o `python lab/t_docs.py` |
 
@@ -73,7 +73,9 @@ sobre um índice:
 - **A tocha na mão** (a D6): fica como hoje, o padrão do pedido.
 - **As tempestades de areia e de poeira apagando** (a D2): "não apagam, por ora".
 - **A fogueira**: já queima lenha e apaga sozinha (a V4); nada muda nela.
-- **A medida da fração no jogo**: as arenas da V5-p2 são do integrador, depois da junção com a J3 (o comum da jogabilidade, item 6).
+- **A medida da fração numa noite de verdade**: a do GameTest (a B5) é a do modelo de 12 tochas; a de uma noite jogada (a trilha de tochas
+  do dono, o CSV do registro: as linhas `vulto` e `revelacao` com o ", perto do fogo") fica para uma noite medida por roteiro, se o
+  integrador quiser.
 - **As digitais**: nenhuma muda. Nenhuma tocha é gerada ("nada gerado aceso"), a Q50 só mexe no diretor, e os blocos novos entram no
   registro sem tocar em nenhuma planta. A prova é o trem.
 
@@ -105,4 +107,5 @@ sobre um índice:
   blocos confere a tabela de loot de cada um); as pranchas com o shader `j4s-tochas-de-perto.jpg`, `j4s-tochas-de-longe-e-lanternas.jpg`
   e `j4s-tocha-sequencia.jpg` (a brasa da chama baixa brilha no grupo da tocha acesa; a poça de luz encolhe; a queimada fica escura).
 - **Fica para o trem e para a junção:** o `aEncenadaRecuaDoCalorENaoFoge` (só no servidor de teste), a suíte inteira e as digitais (nenhuma
-  deve mudar); a medida da fração das encenações perto do fogo nas arenas da V5-p2, junto da J3 (o `/dd criatura abrigo encenacoes`).
+  deve mudar). A medida da fração perto do fogo saiu das arenas da V5-p2 (lá ela não acontece: a revisão, 28/11/2026) e virou o GameTest
+  `aFracaoDasEncenacoesPertoDoFogo` (a B5).

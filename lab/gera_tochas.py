@@ -88,7 +88,7 @@ def tocha_baixa(brasa):
     quente, morna, funda = brasa
     img = tela()
     cabo(img)
-    px(img, 7, 5, quente, 200)          # a ponta da chama pequena, acima do cabo (meio transparente)
+    px(img, 7, 5, quente, 200)          # a ponta da chama pequena, acima do cabo (o alfa 200 sai opaco no recorte do jogo)
     px(img, 7, 6, CARVAO[1])
     px(img, 8, 6, quente)
     px(img, 7, 7, morna)

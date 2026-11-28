@@ -8,6 +8,7 @@ import java.util.UUID;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.criaturas.entidade.Fase;
 import com.devilsden.criaturas.entidade.Ordem;
+import com.devilsden.criaturas.goals.abrigo.FugirDoCalor;
 import com.devilsden.criaturas.noite.MenteDaNoite.Papel;
 
 import net.minecraft.core.BlockPos;
@@ -33,7 +34,8 @@ import org.jetbrains.annotations.Nullable;
  * registro seguem os 60°.
  * <p>
  * <b>A cena no fogo</b> (a Q50 (b) do dono, a J4, 26/11/2026): o lugar perto do fogo serve e ganha nota. Antes de ir embora (andando ou se
- * enterrando), a encenada perto do fogo RECUA DO CALOR (a D8 (2)): o recuo da caça ({@code Caca.recuar}: a marca RECUANDO e o evento 104, a
+ * enterrando), a encenada perto do fogo ou no raio de uma fogueira acesa (o {@code FugirDoCalor.calorAqui}: o anel do raio de 4 a 6 fora da
+ * caixa do +2, a revisão da J4) RECUA DO CALOR (a D8 (2)): o recuo da caça ({@code Caca.recuar}: a marca RECUANDO e o evento 104, a
  * ação "recuo" que já existe) de 1 a 2 s no lugar, olhando o jogador; o {@code FugirDoCalor} não age nela (o {@code livre()}). Cada
  * encenação conta para a medida do fogo ({@link LugarDeNascer#encenacoesNoFogo}).
  */
@@ -91,7 +93,7 @@ final class Encenacao {
 					olharPara(c, j);
 				}
 				if (this.tiques >= this.olhar) {
-					if (!this.recuou && LugarDeNascer.pertoDoFogo(level, c.blockPosition())) {
+					if (!this.recuou && (LugarDeNascer.pertoDoFogo(level, c.blockPosition()) || FugirDoCalor.calorAqui(c) != null)) {
 						this.recuar(level, j, r);
 					} else {
 						this.sair(level, j, r);

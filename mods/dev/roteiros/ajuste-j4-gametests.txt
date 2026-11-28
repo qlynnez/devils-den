@@ -1,6 +1,6 @@
-# A frente J4 dos ajustes da Alpha (26/11/2026): os GameTests da GameTestsTochas e o da V5 invertido no cliente, antes do trem (o
-# resultado no log: o /test run de cada um). Sem o aEncenadaRecuaDoCalorENaoFoge: ele encena pelo diretor, e no mundo Devils Den o
-# diretor de verdade tica as encenações junto (e as recolhe com a regra desligada); esse vai só no servidor de teste do trem, que não tem o
+# A frente J4 dos ajustes da Alpha (26/11/2026; a revisão, 28/11/2026): os GameTests da GameTestsTochas e o da V5 invertido no cliente, antes do trem (o
+# resultado no log: o /test run de cada um). Sem os três do recuo (o aEncenadaRecuaDoCalorENaoFoge e os dois do raio, da revisão): encenam pelo diretor, e no mundo Devils Den o
+# diretor de verdade tica as encenações junto (e as recolhe com a regra desligada); esses vão só no servidor de teste do trem, que não tem o
 # diretor. O da chuva roda no bioma com chuva mais perto (o /dd criatura chuva: a Floresta Morta ou o Leito Seco). Cada teste longe do
 # outro (o spreadplayers). Um mundo novo; a semente 20261003; as criaturas desligadas.
 limite 40
@@ -43,6 +43,12 @@ sincronizar 600
 esperar 200
 comando test run gametestsv5.aencenacaonaluzepertodofogoserve
 esperar 300
+# a medida da fração das encenações perto do fogo (a B5; a revisão da J4, 28/11/2026): o [medida] no log
+comando spreadplayers 2600 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gameteststochas.afracaodasencenacoespertodofogo
+esperar 1500
 comando dd criatura chuva
 sincronizar 1200
 esperar 200

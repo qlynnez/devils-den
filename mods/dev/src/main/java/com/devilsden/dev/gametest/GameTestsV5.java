@@ -530,7 +530,8 @@ public class GameTestsV5 implements FabricGameTest {
 	 * A ENCENAÇÃO NA LUZ E PERTO DO FOGO SERVE (a Q50 (b) do dono, 22/11/2026: "a cena no fogo volta"; a J4, 26/11/2026; antes, de 21/11, o
 	 * {@code aEncenacaoNuncaNaLuzNemNoFogo}, invertido aqui): o mesmo lugar à vista serve no escuro; com a fogueira acesa no raio dela (a 5,7
 	 * blocos, na diagonal: a luz ali é 7) serve, "perto do fogo", e a nota sobe 2; com a luz de bloco ≥ 8 da pedra luminosa (a 2 blocos)
-	 * serve, sem o fogo; com a tocha acesa a 2 blocos (a D8 (1)), serve "perto do fogo"; de novo no escuro, a nota de antes.
+	 * serve, sem o fogo; com a tocha acesa a 2 blocos (a D8 (1)), serve "perto do fogo"; de novo no escuro, a nota de antes. A B4: a caçada
+	 * segue só no escuro (o mesmo lugar serve a ela no escuro e não na luz da pedra luminosa nem da tocha).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "v5_encenacao_luz", timeoutTicks = 200)
 	public void aEncenacaoNaLuzEPertoDoFogoServe(GameTestHelper ajudante) {
@@ -581,6 +582,7 @@ public class GameTestsV5 implements FabricGameTest {
 			ajudante.assertTrue(noEscuro != null, "o lugar no escuro, à vista, não serve (o controle do teste)");
 			ajudante.assertTrue(!noEscuro.contains("perto do fogo"), "no escuro, perto do fogo: " + noEscuro);
 			notaNoEscuro[0] = TesteDaEncenacao.nota(level, j, pes);
+			ajudante.assertTrue(TesteDaEncenacao.servePraCacada(level, pes), "no escuro, o lugar não serve à caçada (o controle da B4)");
 			level.setBlockAndUpdate(fogueira, Blocks.CAMPFIRE.defaultBlockState());
 		});
 		ajudante.runAfterDelay(25, () -> {
@@ -596,11 +598,13 @@ public class GameTestsV5 implements FabricGameTest {
 			String naLuz = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(naLuz != null && !naLuz.contains("perto do fogo"), "o lugar na luz de bloco " + level.getBrightness(
 					net.minecraft.world.level.LightLayer.BLOCK, pes) + ": " + naLuz);
+			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da pedra luminosa serviu à caçada (a B4: só no escuro)");
 			level.setBlockAndUpdate(luz, Blocks.TORCH.defaultBlockState());
 		});
 		ajudante.runAfterDelay(55, () -> {
 			String naTocha = TesteDoDiretor.lugarDaEncenacao(level, j, pes);
 			ajudante.assertTrue(naTocha != null && naTocha.contains(", perto do fogo"), "o lugar perto da tocha acesa: " + naTocha);
+			ajudante.assertTrue(!TesteDaEncenacao.servePraCacada(level, pes), "o lugar na luz da tocha serviu à caçada (a B4: só no escuro)");
 			level.setBlockAndUpdate(luz, Blocks.AIR.defaultBlockState());
 		});
 		ajudante.runAfterDelay(70, () -> {
