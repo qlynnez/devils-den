@@ -33,7 +33,10 @@ de tokens, para a gente já chegar o mais longe possível e começar a trabalhar
     grande cabe em ~440 manchas por mundo de 98 × 98 km; pelo disco de 250 todo na Floresta, em ~10. A P40 virou a escolha do critério
     (o padrão: o da P38). A medida está no doc 06 e no [[estudo-area-rural]]; a prancha é a `ar0b-floresta-faixas.jpg`.
 
-  A F1 e a B4 fecharam em 28/11/2026 e entraram no main na versão 0.2.2 (`56a773b5`). A F3 e a F6 vão na junção 35, com a J2.
+  - a B1, a memória dos testes e os guardados por bytes (28/11/2026), a mais barata depois da 0.2.3 e a resposta ao executor do Carros
+    que caiu sem memória no 35º expresso.
+
+  A F1 e a B4 fecharam em 28/11/2026 e entraram no main na versão 0.2.2 (`56a773b5`); a F3 e a F6, na 0.2.3 (`52c4ad52`), com a J2.
 
 ⚑ **19/11/2026: EM ESPERA.** O dono passou para a Alpha jogável (`docs/design/03-alpha-jogavel.md`). Nada desta pasta roda até a
 Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada-para-depois]]), para voltar depois.
