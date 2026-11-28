@@ -124,8 +124,8 @@ public final class Rodovias {
 			PesoDosGuardados::planta);
 	private final GuardadoPorBytes<Long, PlantaDaMetropole> metropoles = new GuardadoPorBytes<>("as plantas das metrópoles",
 			ORCAMENTO_METROPOLES, PesoDosGuardados::planta);
-	public static final long ORCAMENTO_METROPOLES = 128L << 20;
-	public static final long ORCAMENTO_VILAS = 32L << 20;
+	public static final long ORCAMENTO_METROPOLES = 192L << 20;
+	public static final long ORCAMENTO_VILAS = 64L << 20;
 	public static final long ORCAMENTO_RUINAS = 8L << 20;
 	/**
 	 * O terminal de carga e as estações (M4A1b, nível 2), pela semente da metrópole e da vila, e a rua da cidade até o terminal

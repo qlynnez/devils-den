@@ -5,7 +5,11 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.util.concurrent.ExecutionError;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import java.util.function.ToLongFunction;
 
@@ -28,7 +32,10 @@ import java.util.function.ToLongFunction;
  * valor maior que 1/4 do orçamento sairia logo ao entrar).
  */
 public final class GuardadoPorBytes<K, V> {
+	private static final Logger LOGGER = LoggerFactory.getLogger("devilsden_ruinas");
 	private final String nome;
+	/** Quantos valores o LRU soltou por causa do orçamento (o esquecer não conta); o 1º sai no log, uma vez por guardado. */
+	private final AtomicLong saidas = new AtomicLong();
 	private final long orcamento;
 	private final ToLongFunction<? super V> peso;
 	private final Cache<K, V> guardados;
@@ -43,7 +50,11 @@ public final class GuardadoPorBytes<K, V> {
 		this.orcamento = orcamento;
 		this.peso = peso;
 		this.guardados = CacheBuilder.newBuilder().concurrencyLevel(1).maximumWeight(orcamento)
-				.weigher((K k, V v) -> (int) Math.max(1, Math.min(Integer.MAX_VALUE, peso.applyAsLong(v)))).build();
+				.weigher((K k, V v) -> (int) Math.max(1, Math.min(Integer.MAX_VALUE, peso.applyAsLong(v)))).removalListener(saiu -> {
+					if (saiu.wasEvicted() && this.saidas.getAndIncrement() == 0) {
+						LOGGER.info("[ruinas] o guardado {} chegou ao orçamento ({} MB): o LRU começou a soltar os mais velhos", nome, orcamento >> 20);
+					}
+				}).build();
 	}
 
 	/** O valor guardado, ou null. */
@@ -90,6 +101,11 @@ public final class GuardadoPorBytes<K, V> {
 			soma += Math.max(1, this.peso.applyAsLong(v));
 		}
 		return soma;
+	}
+
+	/** Quantos valores o LRU já soltou por causa do orçamento. */
+	public long saidas() {
+		return this.saidas.get();
 	}
 
 	public long orcamento() {
