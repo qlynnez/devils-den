@@ -104,6 +104,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-factor-baixo-solta-o-chao]] | o factor baixo do relevo do jogo (0,625 nas zonas "estilhaçadas") deixa o ruído 3D vencer a mais de 100 blocos e solta ilhas de chão no céu: o conserto é um piso no factor, escolhido medindo (a curva não é monótona), e a prova é a varredura de um mundo novo (`lab/varre_flutuantes.py`) | FORTE | jogo |
 | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
 | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] | o bloco do jogo que muda com o tempo (a tocha que apaga) vai no tique agendado do jogo (um `@Inject` no `ServerLevel.tickBlock`), com o dado num anexo do chunk: o tempo para com o chunk parado de graça; o que o jogador pega de volta se decide na tabela de loot com uma condição | ÚTIL | jogo |
+| [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -204,5 +205,6 @@ render e a pós).
 | "a regra nova tira prédios: vamos subir as tentativas" / "o declive vai mudar as digitais?" / "vamos pôr o declive também nas vilas" | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 | "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |
+| "a variante de parede solta como a do chão" / "o bloco quebrado não solta nada" / "a tabela de loot existe e não é usada" | [[o-dropslike-pede-o-bloco-ja-registrado]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

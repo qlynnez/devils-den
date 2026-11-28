@@ -30,5 +30,5 @@ responde: "vamos fazer X apagar (queimar, apodrecer, enferrujar) com o tempo" ·
   inteira) ([[../arquitetura/21-as-criaturas]], 4.15; a `lista-j4.md`).
 - **27/11/2026, o AFTER antes do loot:** a 1ª versão tirava o relógio no `PlayerBlockBreakEvents.AFTER`, e o GameTest do graveto, no
   cliente, falhou: "a acesa arrancada depois dos 3 s: 1 tocha(s), 0 graveto(s)". O código da Fabric API
-  (`ServerPlayerInteractionManagerMixin.java:116-118`, pelo `lab/fonte_mc.py`) dispara o AFTER no `onBroken`, antes do drop.
+  (o `ServerPlayerInteractionManagerMixin`, lido com o `python lab/fonte_mc.py ServerPlayerInteractionManagerMixin`) dispara o AFTER no `onBroken`, antes do drop.
 - A escolha contra o laço do servidor está na `lista-j4.md` (a seção "A escolha do tique").

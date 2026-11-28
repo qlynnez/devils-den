@@ -1288,7 +1288,8 @@ integrador adotou do escopo (26/11/2026), PROPOSTA até o dono mudar; o que a li
   desta versão não têm relógio: ficam acesas e voltam inteiras.
 - **O pulso:** o tique agendado do jogo a cada 2 s (o `scheduleTick`), entregue pelo `RelogioDaLuzMixin` na cabeça do `ServerLevel.tickBlock`.
   O jogo salva o atraso relativo e só roda o tique em chunk que tica: o relógio para com o chunk parado, como a lenha da fogueira; e não
-  repete o tique do mesmo lugar e bloco. A escolha, contra o laço do servidor sobre um índice das tochas, está na lista.
+  repete o tique do mesmo lugar e bloco. A escolha, contra o laço do servidor sobre um índice das tochas, está na lista (a lição
+  [[../aprendizados/o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]]).
 - **A chuva:** a cada pulso, com o `isRainingAt` (o céu à vista e o bioma com chuva: a Floresta Morta e o Leito Seco), 25% de apagar a
   tocha: ~5 s na mediana, 95% em ~21 s. Debaixo de teto e nos biomas secos, só o tempo. A lanterna e a abóbora não apagam na chuva. As
   tempestades de areia e de poeira não apagam, por ora.
@@ -1307,7 +1308,9 @@ integrador adotou do escopo (26/11/2026), PROPOSTA até o dono mudar; o que a li
 - **O pilar que afunda** leva o relógio (a 4.5): o `RoerOAbrigo.porDeVolta` (a luz presa que desce) e a coluna (a abóbora acesa posta nela)
   chamam o `LuzesQueApagam.mover`, e o pulso se agenda no lugar novo. A queimada e a lanterna apagada não são luz: presas no topo da
   coluna, caem com ele (o graveto).
-- **Os blocos novos** (`BlocosDasLuzes`, os primeiros do mod): nenhum tem item nem é gerado ("nada gerado aceso"). A textura é por código
+- **Os blocos novos** (`BlocosDasLuzes`, os primeiros do mod): nenhum tem item nem é gerado ("nada gerado aceso"). Cada um se
+  registra na hora em que nasce (o `dropsLike` da de parede pede a tabela da do chão já registrada: a lição
+  [[../aprendizados/o-dropslike-pede-o-bloco-ja-registrado]]). A textura é por código
   (`lab/gera_tochas.py`, sem copiar a arte do jogo: só a UV dos modelos `template_torch` e `template_lantern` que eles usam de pai): a
   ponta carbonizada com a fuligem subindo pelo cabo em linha, a brasa pequena, o vidro escurecido. A camada recortada no cliente
   (`CamadaDasLuzes`) e, no shader, a chama baixa nos grupos da tocha acesa (o 10036) e da das almas (o 10043).
