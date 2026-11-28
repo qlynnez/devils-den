@@ -102,6 +102,23 @@ lista em `docs/design/estudos/alpha-jogavel/ajustes-22-11/pedidos/J2.md` e `list
 - **O save velho:** não há chave do mundo. Um mundo de antes aberto com esta versão ganha as cidades maiores só nos chunks novos: a
   cidade que já foi gerada fica como estava, e a borda dela ganha uma emenda com o anel novo, que só nasce nos chunks ainda não gerados
   ([[../aprendizados/foto-de-mudanca-so-em-mundo-novo]]). O dono joga num mundo novo.
+- **A lição:** [[../aprendizados/crescer-o-mundo-separa-os-leitores-do-tamanho]].
+- **Medido em 26/11/2026** (os testes `PovoadosEscaladosTest`, `PlantasEscaladasTest` e `SitiosNoMundoEscaladoTest`; [[05-ferramentas-de-teste]]):
+  - 64 × 64 km no sal do `PovoadosTest`: os 723 nós (665 vilas e 58 metrópoles) e as 926 rodovias iguais às de antes, todos com estrada;
+    os discos de 103 a 171, 434 a 593 e 16 a 39; 4.574 ruínas, 36 a menos (0,8%: encostavam no disco maior); a digital nova
+    `0xA768CCB6F5D7C2D5L`;
+  - as menores folgas de borda a borda (antes → no jogo): vila-vila 369 → 332, vila-metrópole 405 → 322, metrópole-metrópole
+    1.982 → 1.843, ruína-nó 60 → 60, ruína-ruína 97 → 90. Nenhum disco sobre outro;
+  - as proporções (330 metrópoles e 4.089 vilas, iguais nos dois mapas): o porte do metrô 39,4%, o aeroporto 18,2% (60% dele
+    internacional); pelo disco, o metrô iria a 80%;
+  - a escala da área de 5.297 povoados: a média 1,3014, de 1,249 a 1,361 (a ruína pequena arredonda mais);
+  - as plantas do mundo 11 (antes → no jogo): as 200 ruínas de 339 para 429 prédios (+27%) e de 1,40 para 1,80 explosões; as 40 vilas
+    de 2.868 para 3.922 prédios (+37%; 1.529 → 1.607 por km²), de 4,53 para 5,90 explosões, de 3,00 para 3,65 estabelecimentos
+    grandes; as 12 metrópoles de 9.668 para 12.742 prédios (+32%; 1.207 → 1.224 por km²), de 25,8 para 33,6 explosões, de 3,42 para
+    4,58 bloqueios, o metrô em 5 nos dois; a planta da metrópole de 218 para 295 ms (+35%; a maior, de 575 para 752 ms);
+  - os sítios de fora no mundo 11 (115 metrópoles; o sorteio é o mesmo, o lugar achado antes → no jogo): o aeroporto 24 → 24, a
+    indústria 39 → 39, a base 17 → 20, o presídio 48 → 42, o aterro 40 → 32, a mina 38 → 37, a pista de terra 85 → 81, o pátio da
+    ferrovia 29 → 29, as quedas do ermo (98 × 98 km) 53 → 53. O aterro e o presídio perdem lugar na franja (o risco 3 do escopo G2).
 
 ### As rodovias (Povoados.trecho, Rodovias)
 - **Quem liga com quem:** cada vila e cada metrópole liga às duas mais perto, até 4.000 blocos.
