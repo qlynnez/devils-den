@@ -27,9 +27,10 @@ de tokens, para a gente já chegar o mais longe possível e começar a trabalhar
   - a F1, os presos do poste e os relógios;
   - a B4, as máscaras do mar, das lagoas e dos rios;
   - a F6, o articulado e o ônibus de 3 partes;
-  - a F3, as caixas, que sai da junção 34 porque usa o medidor da F1.
+  - a F3, as caixas, que sai da junção 34 porque usa o medidor da F1;
+  - a AR0b, a medida da oferta da Floresta Morta para as fazendas (28/11/2026), a mais barata que podia rodar com a F3 e a F6 abertas.
 
-  A F1 e a B4 fecharam em 28/11/2026 e estão na junção 34, esperando o trem.
+  A F1 e a B4 fecharam em 28/11/2026 e entraram no main na versão 0.2.2 (`56a773b5`). A F3 e a F6 vão na junção 35, com a J2.
 
 ⚑ **19/11/2026: EM ESPERA.** O dono passou para a Alpha jogável (`docs/design/03-alpha-jogavel.md`). Nada desta pasta roda até a
 Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada-para-depois]]), para voltar depois.
