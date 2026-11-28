@@ -37,7 +37,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta, o
    ermo seco, sem nenhum mob do Minecraft.
    - **Onde se nasce, desde a versão 0.2.1** (a J1, 26/11/2026; o pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
-     No **Easy**, no **Normal** e no **Peaceful**, numa calçada do miolo da cidade grande mais perto, olhando para o centro; no **Hard**,
+     No **Easy**, no **Normal** e no **Peaceful**, numa calçada do miolo da cidade grande mais perto, olhando ao longo da rua; no **Hard**,
      na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do nada, a 2 a 10 km da origem, longe de tudo. O lugar é
      escolhido uma vez, na criação: mudar a dificuldade depois não o move. A tela só mostra o tipo de mundo Devils Den (a Q49 b). Os
      detalhes: [[../../../arquitetura/06-o-chao-do-mundo]], "Onde o jogador nasce".

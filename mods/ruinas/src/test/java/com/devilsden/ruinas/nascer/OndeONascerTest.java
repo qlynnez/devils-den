@@ -275,8 +275,8 @@ class OndeONascerTest {
 							double yaw = Math.toRadians(OndeONascer.yawNaCidade(c, col[0], col[1]));
 							double vx = -Math.sin(yaw);
 							double vz = Math.cos(yaw);
-							double[] d = Povoados.direcaoNaEstacao(l.rua(), l.estacao());
-							assertEquals(1.0, Math.abs(vx * d[0] + vz * d[1]), 1e-6, "o olhar fora da rua");
+							double[] rumo = Povoados.direcaoNaEstacao(l.rua(), l.estacao());
+							assertEquals(1.0, Math.abs(vx * rumo[0] + vz * rumo[1]), 1e-6, "o olhar fora da rua");
 							assertTrue(vx * (c.centro().x() - col[0]) + vz * (c.centro().z() - col[1]) >= 0, "o olhar de costas para o centro");
 						}
 					}

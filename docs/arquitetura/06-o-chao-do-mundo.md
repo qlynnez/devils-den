@@ -97,8 +97,10 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
 - **A linha `[nascer]`** no log diz o modo, o alvo (o centro, o raio, a distância), o ponto, as recusas por motivo, os chunks lidos e
   o tempo da escolha. O "Time elapsed" do jogo mede só os 441 chunks de DEPOIS dela. A linha fica salva no mundo
   (`data/devilsden_nascer.dat`), e o `/dd nascer` a mostra ([[05-ferramentas-de-teste]]).
-- **O 1º olhar** (a proposta da frente, o pedido 3.7): na cidade, o ângulo gravado com o ponto olha para o centro, e na 1ª entrada do
-  jogador (sem tempo de jogo, parado no ponto) o olhar vira para lá. O jogo sempre põe o 1º olhar para o sul, que pode dar numa parede.
+- **O 1º olhar** (a proposta da frente, o pedido 3.7): na cidade, o ângulo gravado com o ponto olha AO LONGO DA RUA da coluna, para o
+  lado do centro (o `OndeONascer.yawNaCidade`; na praça da vila, para o monumento), e na 1ª entrada do jogador (sem tempo de jogo,
+  parado no ponto) o olhar vira para lá. O jogo sempre põe o 1º olhar para o sul. Olhar direto para o centro deu na parede do prédio
+  da frente, a 2 blocos, na 1ª rodada (26/11/2026, a semente do dono, o Normal): na cidade densa, só a rua tem vista.
 - **Uma vez só:** o lugar é escolhido na criação. Mudar a dificuldade depois (o menu, o `/difficulty`, o `server.properties`) não o
   move.
 - **As rodadas do integrador:** o passo `mundo NOME SEMENTE [dificuldade]` do roteiro cria o mundo na dificuldade pedida (o `hardcore`
