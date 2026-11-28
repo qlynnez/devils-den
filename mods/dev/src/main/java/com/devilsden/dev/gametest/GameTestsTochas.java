@@ -538,8 +538,13 @@ public class GameTestsTochas implements FabricGameTest {
 		a.runAfterDelay(3, () -> {
 			String lugar = TesteDoDiretor.lugarDaEncenacao(level, ar.jogador(), pes);
 			a.assertTrue(lugar != null && !lugar.contains("perto do fogo"), nome + ": o controle (o lugar serve sem o +2 do fogo): " + lugar);
-			// a criatura nasce e é encenada no MESMO tique: livre um tique que fosse, o FugirDoCalor a tiraria da fogueira antes da cena
-			c[0] = GameTestsV0.criatura(a, a.relativePos(pes), semente);
+			// a criatura nasce e é encenada no MESMO tique: livre um tique que fosse, o FugirDoCalor a tiraria da fogueira antes da cena. Os pés
+			// relativos pela origem, não pelo relativePos: o do 1.20.1 gira 180° com a rotação NONE, e ela nascia no espelho dos pés pela
+			// origem do teste, 32 blocos atrás do jogador e a 62 da fogueira (o trem da junção 34, 28/11/2026)
+			BlockPos rel = pes.subtract(a.absolutePos(BlockPos.ZERO));
+			a.assertTrue(a.absolutePos(rel).equals(pes), nome + ": a montagem: o teste girado (os pés relativos não voltam aos absolutos)");
+			c[0] = GameTestsV0.criatura(a, rel, semente);
+			a.assertTrue(c[0].blockPosition().equals(pes), nome + ": a montagem: a criatura em " + c[0].blockPosition() + ", não nos pés " + pes);
 			TesteDaEncenacao.encenarAqui(level, ar.jogador(), c[0], 20);
 		});
 		a.onEachTick(() -> {

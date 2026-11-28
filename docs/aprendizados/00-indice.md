@@ -105,6 +105,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] | a regra nova que recusa um lugar sorteado entra depois das conferências de antes, devolve o valor de antes quando ele cabe e dá tentativas a mais só a quem ela recusou: onde o valor de antes cabe em todo lugar tentado, a planta e as digitais ficam as de antes, bit a bit | ÚTIL | build |
 | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] | o bloco do jogo que muda com o tempo (a tocha que apaga) vai no tique agendado do jogo (um `@Inject` no `ServerLevel.tickBlock`), com o dado num anexo do chunk: o tempo para com o chunk parado de graça; o que o jogador pega de volta se decide na tabela de loot com uma condição | ÚTIL | jogo |
 | [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
+| [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] | no 1.20.1, o `relativePos` do GameTest gira 180° a mais: com a rotação NONE, ir e voltar dá o espelho pela origem; o lugar absoluto vira relativo pela diferença da origem (`absolutePos(BlockPos.ZERO)`), conferida na volta | ÚTIL | build |
+| [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] | o que o jogo só lê em chunk que tica (o céu atrás, as fontes de calor) depende do arranjo do servidor no GameTest: force todos os chunks da conta, até o fim da linha mais longa, e espere que tiquem antes do 1º passo | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -206,5 +208,7 @@ render e a pós).
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 | "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |
 | "a variante de parede solta como a do chão" / "o bloco quebrado não solta nada" / "a tabela de loot existe e não é usada" | [[o-dropslike-pede-o-bloco-ja-registrado]] |
+| "a criatura do GameTest nasceu longe do lugar" / "converti o lugar absoluto com o relativePos" | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] |
+| "passa no ramo sozinho e falha no trem" / "a nota mudou entre dois passos sem nada mudar" | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]
