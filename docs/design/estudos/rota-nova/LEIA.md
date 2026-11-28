@@ -9,6 +9,15 @@ agente**, salvo o que está entre aspas (o dono) e o que cita o código (o main 
 
 ## O estado (14/11/2026)
 
+⚑ **27/11/2026, ~23:00: RECOMEÇOU.** O dono, por voz: "por mais que não dê para fazer tudo dentro de uma semana, você já pode começar a
+rodada do nosso master plan para a criação das megalópoles e oceanos. [...] Você já pode pegar o item que vá consumir a menor quantidade
+de tokens, para a gente já chegar o mais longe possível e começar a trabalhar em cima dele."
+- A ordem passa a ser a do custo: o alvo em M eq de cada frente, com as dependências do plano.
+- A 1ª é a F0, a varredura dos cortes (só leitura, alvo 15 M eq): o workflow `wf_002ea593-e24`, com a saída no `cortes-final.md` e na
+  `lista-do-fecho.md` desta pasta.
+- A régua nova é de ~9 M eq por ponto da semanal, no plano Ultra (medida em 22/11/2026). O plano conta ~5.
+- A jogabilidade da Alpha (as frentes J1 a J4 dos ajustes de 22/11/2026) roda ao mesmo tempo.
+
 ⚑ **19/11/2026: EM ESPERA.** O dono passou para a Alpha jogável (`docs/design/03-alpha-jogavel.md`). Nada desta pasta roda até a
 Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada-para-depois]]), para voltar depois.
 
