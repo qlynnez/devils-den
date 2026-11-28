@@ -1,11 +1,27 @@
 # Como jogar a Alpha: o guia do dono
 
-atualizado: 22/11/2026
+atualizado: 27/11/2026
 cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde estão os mods, como abrir, a 1ª abertura, o mundo novo, as 3 noites e as notas), escrito a pedido do dono em 22/11/2026, e o registro da instalação limpa feita nesse dia
 
 > O pedido do dono (22/11/2026): "me deixa um guia passo a passo que me mostra como é que eu faço para jogar. Onde é que estão os
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
+
+## ⚑ A versão mais recente: a 0.2.1 (instalada em 27/11/2026)
+
+- **O perfil:** **Devils Den teste 20261126** no app da CurseForge (My Modpacks). A pasta dele é
+  `C:\Users\pedro\curseforge\minecraft\Instances\Devils Den teste 20261126\`.
+- **A importação:** feita pelo agente em 27/11/2026, às 23:04, com o `DevilsDen-teste-0.2.1.zip`. O perfil saiu com os 6 mods, o jar
+  `devilsden-0.2.1+1.20.1.jar` (MD5 `972832054e86299272de6d770731e075`) e 6.144 MB de memória.
+- **O que mudou desde a 0.2.0:** os 5 defeitos dos seus prints foram consertados:
+  - o solo que flutuava;
+  - a ruína no topo do morro;
+  - os guard rails que não se emendavam;
+  - o extintor dentro da cadeira;
+  - o porta-malas que levitava.
+- **Para ver os consertos, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava.
+- **O perfil de 22/11** (Devils Den teste 20261122, com a 0.2.0 e o seu "New World") ficou como estava.
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil.
 
 ## Onde estão os mods
 
