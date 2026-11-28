@@ -56,7 +56,9 @@ Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada
   No mesmo recado, ele acrescentou as portas, as escadas, o elevador, os veículos por dentro e as passarelas: é a seção 3.7 do
   [[plano]], com as perguntas P33 a P37. As outras perguntas seguem abertas, cada uma com o padrão.
 - **A área rural:** ainda em 14/11/2026, o dono a trouxe para a rota (o P31). É a seção 3.8 do [[plano]], no M9, e o estudo dela (a
-  AR0) roda na renovação, junto da F0.
+  AR0) roda na renovação, junto da F0. **A AR0 fechou em 28/11/2026** (o workflow `wf_39d612a5-390`, só de leitura): o
+  [[estudo-area-rural]] e a [[lista-area-rural]], com as 4 frentes do plano divididas em 8 (nenhuma acima de 90 M eq no teto), a medida
+  da oferta da Floresta Morta (a AR0b) antes de todas e as perguntas P38 a P47, cada uma com o padrão.
 - **O começo:** "vamos começar quando tivermos mais cota". A semanal fechou o dia em 74%. Pelo teto de 75%
   ([[cota-semanal-ate-75]]), a R0 e a F0 começam na renovação, em 19/11/2026 às 17:00 de Brasília.
 
@@ -72,6 +74,8 @@ Alpha sair; o plano inteiro está compactado na memória ([[ambientacao-guardada
 | [[semana-dupla]] | a engenharia da semana dupla (19 a 26/11/2026): o que se mediu, a fábrica para gastar duas cotas inteiras, a preparação, o calendário e as decisões do dono (proposta, 14/11/2026) |
 | [[cortes-final]] | a saída da F0 (28/11/2026): os 35 cortes conferidos no código de hoje, os achados novos, o custo do fecho por frente e as decisões do dono |
 | [[lista-do-fecho]] | a lista do fecho no formato da lista da decoração 3: os 35 cortes e os achados, por frente, com o "Onde" e a prova |
+| [[estudo-area-rural]] | a saída da AR0 (28/11/2026): a área rural item a item, o que o código já tem, a pesquisa das fazendas e das máquinas do Brasil, a proposta, os riscos, as perguntas P38 a P47 e o custo firme das 8 frentes |
+| [[lista-area-rural]] | a lista da área rural no formato da lista do fecho: a AR0b e as frentes AR1a a AR4, com o "Onde", a prova e o custo |
 | [[plano]] | o plano executável, em 9 seções: (0) em uma página; (1) as leituras e as divergências; (2) a ordem e o calendário; (3) as frentes, cada uma pronta para virar o pedido de um agente; (4) a rastreabilidade de cada item do pedido; (5) os riscos; (6) o que fica para depois; (7) as perguntas ao dono; (8) o que a crítica mudou |
 | [[levantamento-povoados-e-escala]] | as grades dos povoados, os portes e a escala da megalópole; a geração, o custo por chunk, a altura do mundo, as digitais |
 | [[levantamento-ruas-e-rodovias]] | as vias de hoje (as larguras, a pintura, a rotatória), as rodovias e quem lê as vias; a hierarquia de faixas e o overhaul |
