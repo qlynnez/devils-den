@@ -46,6 +46,12 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
     `OutOfMemoryError` no Roteador das Ruínas).
   - Com 6.144 MB e o `forkEvery` de 40 (a JVM renova a cada 40 classes), o build final passou: 1.233 casos em 221 classes.
   - Os testes rodados sozinhos na mesma pasta de build apagaram os XML do Carros do build inteiro: as medidas saem do build inteiro.
+- **28/11/2026, a junção 35 (o executor do Carros a cada 20 classes):** com a J2 (as cidades 30% maiores na área) e a F6 provada no
+  mapa do jogo (o `ArticuladosNoMapaDoJogoTest`), o executor dos testes do Carros, com 6.144 MB e o `forkEvery` de 40, caiu sem memória
+  no 35º expresso (o `OutOfMemoryError` em `Material.java:12`) depois de 136 min no `:carros:test`, com 3 classes sem rodar. Com o
+  `forkEvery` de 20 e a mesma memória, o 35b passou: 384 casos em 69 min. O que cada classe deixa vivo nos guardados das Ruínas cresce
+  com o mundo; quando o mundo cresce, a renovação mais frequente do executor vem antes de mais memória, porque o build inteiro roda os
+  executores dos módulos juntos.
 - **28/11/2026, a frente F6 da rota nova (o Loom):** o daemon do Gradle parado no meio de um build deixou a trava do Loom do projeto
   "disowned". O build seguinte refez o cache do Loom e caiu com o "Failed to remap 55 mods" e o "Failed to setup mappings", com o
   `mappings.jar` aberto por outra sessão. Passou depois de apagar a trava e o `loom-cache` da pasta de build
