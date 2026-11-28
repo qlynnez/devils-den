@@ -5,7 +5,6 @@
     "aco_cinza": "devilsden_decoracao:block/aco_cinza",
     "aco_branco": "devilsden_decoracao:block/aco_branco",
     "pacotes": "devilsden_decoracao:block/pacotes",
-    "pacotes__umido1_lado": "devilsden_decoracao:block/pacotes__umido_lado1_m853679",
     "pacotes__umido1_topo": "devilsden_decoracao:block/pacotes__umido_topo1"
   },
   "elements": [
@@ -640,7 +639,7 @@
             15.4,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -649,7 +648,7 @@
             15.4,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -658,7 +657,7 @@
             7.3,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -667,7 +666,7 @@
             7.3,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -708,7 +707,7 @@
             15.4,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -717,7 +716,7 @@
             15.4,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -726,7 +725,7 @@
             13.8,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -735,7 +734,7 @@
             13.8,
             14.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -1048,7 +1047,7 @@
             15.4,
             9.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -1057,7 +1056,7 @@
             15.4,
             9.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -1066,7 +1065,7 @@
             13.8,
             9.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -1075,7 +1074,7 @@
             13.8,
             9.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -1252,7 +1251,7 @@
             15.4,
             4.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -1261,7 +1260,7 @@
             15.4,
             4.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -1270,7 +1269,7 @@
             13.8,
             4.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -1279,7 +1278,7 @@
             13.8,
             4.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -1474,7 +1473,7 @@
             6.5,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -1483,7 +1482,7 @@
             6.5,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -1492,7 +1491,7 @@
             6.6,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -1501,7 +1500,7 @@
             6.6,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -1551,7 +1550,7 @@
             13.5,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -1560,7 +1559,7 @@
             13.5,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -1569,7 +1568,7 @@
             7,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -1578,7 +1577,7 @@
             7,
             8.9
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
@@ -1619,7 +1618,7 @@
             7,
             16.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -1628,7 +1627,7 @@
             7,
             16.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -1637,7 +1636,7 @@
             1.4,
             16.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -1646,7 +1645,7 @@
             1.4,
             16.0
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [

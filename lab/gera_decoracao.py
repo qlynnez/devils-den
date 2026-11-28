@@ -1590,6 +1590,7 @@ CAIXAS_NA_MISTURA = {
     "caixas_de_arquivo": (("d4d_papelao_mofado", "d4d_arquivo_pardo_frente", "d4d_polionda_azul", "d4d_polionda_amarela",
                            "d4d_arquivo_azul_frente", "d4d_arquivo_amarelo_frente"), "solto"),
     # o papelão dentro de outro móvel: a caixa esquecida da porta-pallet, as da esteira, a pizza, os pacotes e as caixinhas dos produtos
+    # (o pacote de arroz dos produtos no chão, o d3d_pacote, é plástico: a família 'pacote' do motor, o desbotado do plástico e o úmido)
     "prateleira_porta_pallet": (("papelao",), "dentro"),
     "esteira_de_roletes": (("papelao",), "dentro"),
     "embalagem_de_comida": (("d3i_pizza", "d3i_pizza_dentro"), "dentro"),
@@ -1889,7 +1890,7 @@ def gerar():
         escrever(pasta_loot, nome, {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": NS + nome}],
                                                                           "conditions": condicoes}]})
     # a F3 da rota nova (28/11/2026): as caixas na mistura pelo cliente, sobre os blockstates e os modelos acabados de escrever (o
-    # --sem-mistura deixa as de antes)
+    # --sem-mistura-das-caixas deixa as de antes; o --sem-mistura é o dos relógios da F1)
     mistura_das_caixas.misturar(MOD, ASSETS, CAIXAS_NA_MISTURA)
 
 

@@ -5,7 +5,7 @@
     "d4d_papelao_mofado": "devilsden_decoracao:block/d4d_papelao_mofado",
     "d4d_arquivo_pardo_frente": "devilsden_decoracao:block/d4d_arquivo_pardo_frente",
     "d4d_papelao_mofado__dentro1": "devilsden_decoracao:block/d4d_papelao_mofado__dentro1_0-10-9-16",
-    "d4d_papelao_mofado__rasgo1_south": "devilsden_decoracao:block/d4d_papelao_mofado__rasgo1_mfc73d9"
+    "d4d_papelao_mofado__rasgo1_west": "devilsden_decoracao:block/d4d_papelao_mofado__rasgo1_m8dff69"
   },
   "elements": [
     {
@@ -308,7 +308,7 @@
             8.1,
             8
           ],
-          "texture": "#d4d_papelao_mofado__rasgo1_south"
+          "texture": "#d4d_papelao_mofado"
         },
         "east": {
           "uv": [
@@ -326,7 +326,7 @@
             16.0,
             8
           ],
-          "texture": "#d4d_papelao_mofado"
+          "texture": "#d4d_papelao_mofado__rasgo1_west"
         },
         "up": {
           "uv": [

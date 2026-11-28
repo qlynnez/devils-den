@@ -1206,60 +1206,15 @@
         "weight": 5
       }
     ],
-    "estado=gasto,facing=north,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
+    "estado=gasto,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto"
+    },
+    "estado=gasto,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto"
+    },
     "estado=gasto,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto"
     },
@@ -1284,252 +1239,48 @@
     "estado=gasto,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/gondola_v5_gasto"
     },
-    "estado=gasto,facing=north,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=north,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
+    "estado=gasto,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=gasto,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 90
+    },
     "estado=gasto,facing=east,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 90
@@ -1560,292 +1311,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 90
     },
-    "estado=gasto,facing=east,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=east,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
+    "estado=gasto,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 180
+    },
     "estado=gasto,facing=south,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 180
@@ -1876,292 +1393,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 180
     },
-    "estado=gasto,facing=south,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=south,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
+    "estado=gasto,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 270
+    },
     "estado=gasto,facing=west,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 270
@@ -2192,280 +1475,55 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 270
     },
-    "estado=gasto,facing=west,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=gasto,facing=west,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
+    "estado=gasto,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=gasto,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_tombado"
+    },
+    "estado=tombado,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_tombado"
+    },
     "estado=tombado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_tombado"
     },
@@ -2490,252 +1548,48 @@
     "estado=tombado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/gondola_v5_tombado"
     },
-    "estado=tombado,facing=north,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=north,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
+    "estado=tombado,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_tombado"
+    },
+    "estado=tombado,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_tombado",
+      "y": 90
+    },
     "estado=tombado,facing=east,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_tombado",
       "y": 90
@@ -2766,292 +1620,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_tombado",
       "y": 90
     },
-    "estado=tombado,facing=east,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=east,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
+    "estado=tombado,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_tombado",
+      "y": 180
+    },
     "estado=tombado,facing=south,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_tombado",
       "y": 180
@@ -3082,292 +1702,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_tombado",
       "y": 180
     },
-    "estado=tombado,facing=south,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=south,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
+    "estado=tombado,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_tombado",
+      "y": 270
+    },
     "estado=tombado,facing=west,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_tombado",
       "y": 270
@@ -3398,226 +1784,46 @@
       "model": "devilsden_decoracao:block/gondola_v5_tombado",
       "y": 270
     },
-    "estado=tombado,facing=west,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=tombado,facing=west,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_tombado__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
+    "estado=tombado,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
+    "estado=tombado,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_tombado",
+      "y": 270
+    },
     "estado=aberto,facing=north,variante=0": [
       {
         "model": "devilsden_decoracao:block/gondola",
@@ -4824,60 +3030,15 @@
         "weight": 5
       }
     ],
-    "estado=quebrado,facing=north,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
+    "estado=quebrado,facing=north,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto"
+    },
+    "estado=quebrado,facing=north,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto"
+    },
     "estado=quebrado,facing=north,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto"
     },
@@ -4902,252 +3063,48 @@
     "estado=quebrado,facing=north,variante=5": {
       "model": "devilsden_decoracao:block/gondola_v5_gasto"
     },
-    "estado=quebrado,facing=north,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=north,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
+    "estado=quebrado,facing=north,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=north,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto"
+    },
+    "estado=quebrado,facing=east,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 90
+    },
     "estado=quebrado,facing=east,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 90
@@ -5178,292 +3135,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 90
     },
-    "estado=quebrado,facing=east,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=east,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 90,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 90,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 90,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 90,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
+    "estado=quebrado,facing=east,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=east,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 90
+    },
+    "estado=quebrado,facing=south,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 180
+    },
     "estado=quebrado,facing=south,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 180
@@ -5494,292 +3217,58 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 180
     },
-    "estado=quebrado,facing=south,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=south,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 180,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 180,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 180,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 180,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=0": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=1": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v1_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=2": [
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_v2_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
+    "estado=quebrado,facing=south,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=south,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 180
+    },
+    "estado=quebrado,facing=west,variante=0": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=1": {
+      "model": "devilsden_decoracao:block/gondola_v1_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=2": {
+      "model": "devilsden_decoracao:block/gondola_v2_gasto",
+      "y": 270
+    },
     "estado=quebrado,facing=west,variante=3": {
       "model": "devilsden_decoracao:block/gondola_v3_gasto",
       "y": 270
@@ -5810,225 +3299,45 @@
       "model": "devilsden_decoracao:block/gondola_v5_gasto",
       "y": 270
     },
-    "estado=quebrado,facing=west,variante=6": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=7": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=8": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=9": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=10": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=11": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=12": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=13": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=14": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ],
-    "estado=quebrado,facing=west,variante=15": [
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto",
-        "y": 270,
-        "weight": 4
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desbotado1",
-        "y": 270,
-        "weight": 6
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__umido1",
-        "y": 270,
-        "weight": 5
-      },
-      {
-        "model": "devilsden_decoracao:block/gondola_gasto__desmanchando1",
-        "y": 270,
-        "weight": 5
-      }
-    ]
+    "estado=quebrado,facing=west,variante=6": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=7": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=8": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=9": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=10": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=11": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=12": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=13": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=14": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    },
+    "estado=quebrado,facing=west,variante=15": {
+      "model": "devilsden_decoracao:block/gondola_gasto",
+      "y": 270
+    }
   }
 }

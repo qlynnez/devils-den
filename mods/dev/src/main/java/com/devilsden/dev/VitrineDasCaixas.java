@@ -73,7 +73,7 @@ final class VitrineDasCaixas {
 			{"prateleira_porta_pallet", "estado=inteiro,variante=0", "a porta-pallet (a caixa esquecida)"},
 			{"gondola", "estado=inteiro,variante=0", "a gôndola (os pacotes)"},
 			{"embalagem_de_comida", "estado=inteiro,variante=0", "a caixa de pizza"},
-			{"produtos_no_chao", "estado=inteiro,variante=0", "os produtos no chão"},
+			{"produtos_no_chao", "estado=inteiro,variante=1", "os produtos no chão: o saco de arroz (o pacote de plástico, a família dele)"},
 			{"ruinas:pallet", "forma=caixas,laje=false", "o pallet com as caixas (Ruínas)"},
 			{"ruinas:banca_da_feira", "forma=seca", "a banca da feira (os caixotes; Ruínas)"},
 			{"ruinas:caixa_militar", "forma=0", "a caixa militar fechada (Ruínas)"},
@@ -348,8 +348,9 @@ final class VitrineDasCaixas {
 		Direction[] lados = {frente, frente.getCounterClockWise(), frente.getClockWise(), frente.getOpposite()};
 		Direction escolhido = null;
 		int dist = d;
-		for (int k = d; k >= 2 && escolhido == null; k--) {
-			for (Direction l : lados) {
+		// a frente em todas as distâncias antes dos lados (a 2ª revisão: o laço pegava o lado a 3 antes da frente a 2)
+		for (Direction l : lados) {
+			for (int k = d; k >= 2 && escolhido == null; k--) {
 				boolean ok = true;
 				for (int i = 1; i <= k && ok; i++) {
 					BlockPos p = melhor.relative(l, i);
@@ -358,8 +359,10 @@ final class VitrineDasCaixas {
 				if (ok) {
 					escolhido = l;
 					dist = k;
-					break;
 				}
+			}
+			if (escolhido != null) {
+				break;
 			}
 		}
 		String lado;
@@ -368,10 +371,17 @@ final class VitrineDasCaixas {
 			olhar(jogador, cam.getX() + 0.5, melhor.getY() + 1.7, cam.getZ() + 0.5, melhor.getX() + 0.5, melhor.getY() + 0.4, melhor.getZ() + 0.5);
 			lado = "a " + dist + " blocos do lado " + escolhido.getName();
 		} else {
-			// nenhum lado livre: de cima, um pouco para a frente
-			BlockPos cam = melhor.relative(frente, 1);
-			olhar(jogador, cam.getX() + 0.5, melhor.getY() + 2.6, cam.getZ() + 0.5, melhor.getX() + 0.5, melhor.getY() + 0.4, melhor.getZ() + 0.5);
-			lado = "de cima (nenhum lado livre)";
+			// nenhum lado livre: de cima, um pouco para a frente, subindo até o pé e a cabeça ficarem no ar livre (a 2ª revisão: o jogo
+			// empurrava a câmera posta dentro de um bloco)
+			BlockPos cam = melhor.relative(frente, 1).above(2);
+			for (int sobe = 0; sobe < 8 && !(livre(level, cam) && livre(level, cam.above())); sobe++) {
+				cam = cam.above();
+			}
+			olhar(jogador, cam.getX() + 0.5, cam.getY() + 1.62, cam.getZ() + 0.5, melhor.getX() + 0.5, melhor.getY() + 0.4, melhor.getZ() + 0.5);
+			lado = "de cima (nenhum lado livre), o pé em y " + cam.getY();
+			if (jogador.blockPosition().distManhattan(cam) > 1) {
+				lado += " (AVISO: a câmera não ficou onde foi posta: " + jogador.blockPosition() + ")";
+			}
 		}
 		String texto = String.format(Locale.ROOT, "[dd] caixas perto: %s em (%d, %d, %d) %s; o cliente sorteia %s; a câmera %s", qual, melhor.getX(),
 				melhor.getY(), melhor.getZ(), s, familia != null ? sorteio(familia, melhor) : "?", lado);

@@ -1,7 +1,7 @@
 {
   "parent": "devilsden_decoracao:block/caixa_de_papelao_gasto",
   "textures": {
-    "particle": "devilsden_decoracao:block/papelao_gasto__desmanchando2_m087e32",
-    "papelao": "devilsden_decoracao:block/papelao_gasto__desmanchando2_m087e32"
+    "particle": "devilsden_decoracao:block/papelao_gasto__desmanchando2_mc7303c",
+    "papelao": "devilsden_decoracao:block/papelao_gasto__desmanchando2_mc7303c"
   }
 }

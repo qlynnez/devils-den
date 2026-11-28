@@ -1,7 +1,7 @@
 {
   "parent": "devilsden_ruinas:block/caixa_militar_desmanchada",
   "textures": {
-    "caixa": "devilsden_ruinas:block/caixa_militar__lascado2_m7d856b",
-    "particle": "devilsden_ruinas:block/caixa_militar__lascado2_m7d856b"
+    "caixa": "devilsden_ruinas:block/caixa_militar__lascado2_me68cd2",
+    "particle": "devilsden_ruinas:block/caixa_militar__lascado2_me68cd2"
   }
 }

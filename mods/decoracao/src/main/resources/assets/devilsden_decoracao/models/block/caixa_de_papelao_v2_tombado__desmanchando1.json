@@ -1,7 +1,7 @@
 {
   "parent": "devilsden_decoracao:block/caixa_de_papelao_v2_tombado",
   "textures": {
-    "particle": "devilsden_decoracao:block/papelao_gasto__desmanchando1_m8b9a2f",
-    "papelao": "devilsden_decoracao:block/papelao_gasto__desmanchando1_m8b9a2f"
+    "particle": "devilsden_decoracao:block/papelao_gasto__desmanchando1_mb08fac",
+    "papelao": "devilsden_decoracao:block/papelao_gasto__desmanchando1_mb08fac"
   }
 }

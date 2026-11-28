@@ -3,7 +3,7 @@
   "textures": {
     "particle": "devilsden_decoracao:block/papelao",
     "papelao": "devilsden_decoracao:block/papelao",
-    "papelao__umido2_lado": "devilsden_decoracao:block/papelao__umido_lado2_mf8afa9",
+    "papelao__umido2_lado": "devilsden_decoracao:block/papelao__umido_lado2_m44fbc7",
     "papelao__umido2_topo": "devilsden_decoracao:block/papelao__umido_topo2"
   },
   "elements": [

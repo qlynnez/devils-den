@@ -68,8 +68,12 @@ ASSETS_DO_NS = {
     "devilsden_carros": os.path.join(RAIZ, "mods", "carros", "src", "main", "resources", "assets", "devilsden_carros"),
 }
 SEP = "__"
+# o fundo de cada textura de cena, pelo gerador (o cache do _fundo_do_gerador)
+_FUNDOS = {}
 # os texels que cada desgaste muda à vista, no mínimo (a revisão: 6 lascados não mudavam nenhum)
 N_A_VISTA = 6
+# as caixinhas à vista, no mínimo, para a cena da prateleira entrar na mistura (a prateleira gasta quase vazia fica de fora)
+MINIMO_DA_CENA = 24
 
 # ============================================================================================ as famílias, os desgastes e os pesos
 # (PROPOSTA do agente; o número medido no jogo vale). Cada desgaste: (o nome, o jeito, os pesos de cada desenho). O jeito: "tex" (a textura
@@ -143,12 +147,20 @@ def _mascara(retangulos, forma):
     return m
 
 
-def _mascara_uv(uv, forma):
-    """Os texels cujo centro cai dentro do retângulo de UV (a parte coberta de uma face)."""
+def _mascara_uv(uv, forma, toca=False):
+    """Os texels do retângulo de UV: os de centro dentro dele, ou (toca) todo texel que ele toca (a corda de 0,4 px cobre a coluna inteira:
+    a 2ª revisão)."""
     h, w = forma[:2]
     s = w / 16.0
     u0, u1 = sorted((uv[0], uv[2]))
     v0, v1 = sorted((uv[1], uv[3]))
+    if toca:
+        m = np.zeros((h, w), bool)
+        x0, x1 = int(np.floor(u0 * s + 1e-6)), int(np.ceil(u1 * s - 1e-6))
+        y0, y1 = int(np.floor(v0 * s + 1e-6)), int(np.ceil(v1 * s - 1e-6))
+        if x1 > x0 and y1 > y0:
+            m[max(0, y0):min(h, y1), max(0, x0):min(w, x1)] = True
+        return m
     cx = (np.arange(w) + 0.5) / s
     cy = (np.arange(h) + 0.5) / s
     return (cy[:, None] >= v0) & (cy[:, None] <= v1) & (cx[None, :] >= u0) & (cx[None, :] <= u1)
@@ -166,17 +178,55 @@ def _hash(m):
     return "%06x" % (zlib.crc32(np.packbits(m).tobytes()) & 0xFFFFFF)
 
 
+def _fundo_do_gerador(ref):
+    """O FUNDO de uma textura de cena (o vão e a POEIRA dele: a 2ª revisão achou a poeira de lum 94-98 fora do corte pela cor), pelo próprio
+    gerador: a textura refeita duas vezes, com o fundo de sempre e com um fundo-sentinela (a mesma semente, o fundo deslocado); o texel que
+    muda é do fundo. None se o gerador não refaz o PNG byte a byte."""
+    if ref in _FUNDOS:
+        return _FUNDOS[ref]
+    nome = ref.split("/")[-1]
+    m = None
+    try:
+        import gera_texturas_decoracao as gt
+        fazer = gt.MATERIAIS.get(_base(nome))
+        png = os.path.join(ASSETS_DO_NS["devilsden_decoracao"], "textures", "block", nome + ".png")
+        if fazer is not None and os.path.exists(png):
+            gasto = nome.endswith("_gasto")
+            a = fazer(_base(nome), gasto)
+            original = gt.base
+
+            def deslocada(cor, r, grao=10.0):
+                t = original(cor, r, grao)
+                t[..., :3] += 97.0
+                return t
+
+            gt.base = deslocada
+            try:
+                b = fazer(_base(nome), gasto)
+            finally:
+                gt.base = original
+            igual = np.array_equal(np.clip(a, 0, 255).astype(np.uint8), np.array(Image.open(png).convert("RGBA")))
+            fundo = np.abs(np.clip(a, 0, 255) - np.clip(b, 0, 255))[..., :3].max(-1) > 0.5
+            if igual and fundo.any():
+                m = fundo
+    except Exception as e:                                             # noqa: BLE001
+        print(f"[mistura] AVISO: o fundo de {ref} não saiu do gerador ({e}); vale o corte pela cor")
+    _FUNDOS[ref] = m
+    return m
+
+
 def protegidos(ref, base):
-    """Os texels que nenhum desgaste muda (voltam iguais à base): o fundo neutro e escuro e a tábua da cena da prateleira (a luminância < 75
-    e o máximo menos o mínimo <= 12; as linhas da tábua), e a etiqueta e a alça da frente da caixa-arquivo (o retângulo das claras e o das
-    escuras)."""
+    """Os texels que nenhum desgaste muda (voltam iguais à base): o FUNDO e a TÁBUA da cena da prateleira (o fundo pelo próprio gerador, com a
+    poeira; se o gerador não refaz o PNG, o corte pela cor: o croma < 18 e a luminância < 100; a tábua, as linhas dela), e a etiqueta e a alça
+    da frente da caixa-arquivo (o retângulo das claras e o das escuras)."""
     nome = _base(ref.split("/")[-1])
     h, w = base.shape[:2]
     m = np.zeros((h, w), bool)
     rgb = base[..., :3]
     lum = rgb @ np.array([0.299, 0.587, 0.114])
     if nome in CENAS:
-        m |= (lum < 75) & (rgb.max(-1) - rgb.min(-1) <= 12)
+        fundo = _fundo_do_gerador(ref)
+        m |= fundo if fundo is not None else (lum < 100) & (rgb.max(-1) - rgb.min(-1) < 18)
         for y in CENAS[nome]:
             if y < h:
                 m[y, :] = True
@@ -190,10 +240,9 @@ def protegidos(ref, base):
 
 
 # ============================================================================================ os pintores das texturas de desgaste
-# Cada pintor recebe a textura (float, h x w x 4), o gerador da semente e o 'info': a "mascara" (onde a marca local pode ir), os "retangulos"
-# (as faces de lado do úmido, em texels), a "uv" e o "livre" (o rasgo). Depois de pintar, o alfa, o protegido e o que fica fora da máscara
-# voltam iguais à base (textura_de_desgaste).
-
+# Cada pintor recebe a textura (float, h x w x 4), o gerador da semente e o 'info': a "mascara" (onde a marca local pode ir: o que o modelo
+# mostra), os "retangulos" (as faces de lado do úmido, em texels, sem repetição), a "uv" e o "livre" (o rasgo). Depois de pintar, o alfa,
+# o protegido e o que fica fora da máscara voltam iguais à base (textura_de_desgaste).
 
 def _rng(nome):
     return np.random.default_rng(zlib.crc32(("mistura/" + nome).encode("utf-8")))
@@ -270,9 +319,15 @@ def p_desbotado_papelao(t, r, info):
 
 
 def p_umido_lado(t, r, info):
-    """O úmido nas faces de LADO: em cada uma (o retângulo dela na textura), a água subiu do pé da face: o de baixo escuro, a linha da maré
-    ondulada e mais escura, o mofo em pontos e um escorrido acima da linha."""
-    for x0, y0, x1, y1 in info["retangulos"]:
+    """O úmido nas faces de LADO: em cada retângulo (o de cada face de lado que se vê, SEM REPETIÇÃO: a 2ª revisão achou o mesmo retângulo
+    pintado de 2 a 16 vezes, e o pé quase preto, com cara de queimado), a água subiu do pé da face: o de baixo escuro, a linha da maré ondulada
+    e mais escura. Os fatores de cada retângulo se juntam pelo MÍNIMO e se aplicam UMA vez por texel (os retângulos que se sobrepõem, como no
+    pallet, não escurecem duas vezes); depois o mofo em pontos e um escorrido acima da linha."""
+    h, w = t.shape[:2]
+    fator = np.ones((h, w))
+    tinta = np.zeros((h, w), bool)
+    topos = []
+    for x0, y0, x1, y1 in dict.fromkeys(info["retangulos"]):
         alto = y1 - y0
         if alto < 2 or x1 <= x0:
             continue
@@ -283,14 +338,17 @@ def p_umido_lado(t, r, info):
             linha = int(round(y1 - nivel + amp * np.sin(x * 0.9 + fase)))
             linha = max(y0 + 1, min(y1 - 1, linha))
             topo = min(topo, linha)
-            t[linha:y1, x, :3] = t[linha:y1, x, :3] * 0.6 + np.array((52, 44, 30), float) * 0.12
-            t[linha, x, :3] *= 0.72                                   # a linha da maré
-            t[linha - 1, x, :3] = np.minimum(255, t[linha - 1, x, :3] * 1.04)
-        for _ in range(int(r.integers(1, 4))):                        # o mofo
+            fator[linha:y1, x] = np.minimum(fator[linha:y1, x], 0.66)
+            fator[linha, x] = min(fator[linha, x], 0.56)              # a linha da maré
+            tinta[linha:y1, x] = True
+        topos.append((x0, y0, x1, y1, topo))
+    t[..., :3] = t[..., :3] * fator[..., None] + np.where(tinta[..., None], np.array((52, 44, 30), float) * 0.08, 0)
+    for x0, y0, x1, y1, topo in topos:
+        for _ in range(int(r.integers(1, 3))):                        # o mofo
             y, x = int(r.integers(topo, y1)), int(r.integers(x0, x1))
-            t[y, x, :3] = (58, 64, 46)
+            t[y, x, :3] = t[y, x, :3] * 0.5 + np.array((58, 64, 46), float) * 0.5
         x = int(r.integers(x0, x1))                                   # o escorrido
-        t[max(y0, topo - int(r.integers(1, 4))):topo, x, :3] *= 0.8
+        t[max(y0, topo - int(r.integers(1, 4))):topo, x, :3] *= 0.86
     return t
 
 
@@ -372,10 +430,16 @@ def p_podre(t, r, info):
 ESCURO_DE_DENTRO = np.array((40, 31, 22), float)
 
 
+def _escuro_com_grao(t, ys, xs):
+    """O de dentro com o grão da madeira (a 2ª revisão: o escuro chapado lia como tábua preta): a própria madeira na sombra."""
+    t[ys, xs, :3] = t[ys, xs, :3] * 0.36 + ESCURO_DE_DENTRO * 0.22
+
+
 def p_lascado(t, r, info):
-    """A ripa quebrada ou faltando, só onde o modelo mostra. No caixote VAZADO (as frestas de hoje): um pedaço de uma ripa falta, pintado com
-    o escuro de dentro, opaco, e as pontas quebradas mais escuras (a revisão: a ripa aberta para o vazio deixava a fruta da banca da feira
-    como uma folha solta; o alfa não muda). Na tábua CHEIA: a rachadura ao longo do veio e o lasco na beira, com o mesmo escuro."""
+    """A ripa quebrada ou faltando, só onde o modelo mostra (a máscara das faces que se veem). No caixote VAZADO (as frestas de hoje): um
+    pedaço de uma ripa falta, numa faixa que mostra ao menos 2 linhas e 4 colunas (a 2ª revisão: uma linha só lia como emenda), pintado com
+    o de dentro na sombra (o escuro com o grão da madeira, opaco: o alfa não muda), e as pontas quebradas mais claras, de lasca velha. Na tábua
+    CHEIA: a rachadura ao longo do veio (só onde a linha mostra ao menos 5 colunas) e o lasco na beira, com o mesmo escuro."""
     h, w = t.shape[:2]
     m = _onde(info, t)
     if not m.any():
@@ -390,31 +454,34 @@ def p_lascado(t, r, info):
             atual.append(y)
         if atual:
             faixas.append(atual)
-        boas = [f for f in faixas if m[f].any(axis=0).sum() >= 3]
+        boas = []
+        for f in faixas:
+            linhas = [y for y in f if m[y].sum() >= 4]
+            cols = m[linhas].all(axis=0) if linhas else np.zeros(w, bool)
+            if len(linhas) >= 2 and cols.sum() >= 4:
+                boas.append((linhas, np.nonzero(cols)[0]))
         if boas:
-            faixa = boas[int(r.integers(0, len(boas)))]
-            cols = np.nonzero(m[faixa].any(axis=0))[0]
+            linhas, cols = boas[int(r.integers(0, len(boas)))]
             n = int(min(len(cols), r.integers(4, 9)))
             i0 = int(r.integers(0, len(cols) - n + 1))
             x0, x1 = int(cols[i0]), int(cols[i0 + n - 1]) + 1
-            for y in faixa:
-                t[y, x0:x1, :3] = ESCURO_DE_DENTRO * (0.9 + 0.2 * r.random((x1 - x0, 1)))
+            for y in linhas:
+                _escuro_com_grao(t, y, slice(x0, x1))
                 for x in (x0 - 1, x1):
                     if 0 <= x < w and t[y, x, 3] > 0:
-                        t[y, x, :3] *= 0.6
+                        t[y, x, :3] = t[y, x, :3] * 0.6 + np.array((128, 118, 100), float) * 0.4
             return t
-    linhas = np.nonzero(m.any(axis=1))[0]
+    linhas = [y for y in range(1, h - 1) if m[y].sum() >= 5]
     for _ in range(int(r.integers(1, 3))):
-        if len(linhas) < 3:
+        if not linhas:
             break
-        y = int(linhas[int(r.integers(1, len(linhas) - 1))])
+        y = int(linhas[int(r.integers(0, len(linhas)))])
         cols = np.nonzero(m[y])[0]
-        if len(cols) < 4:
-            continue
         n = int(min(len(cols), r.integers(5, 12)))
         i0 = int(r.integers(0, len(cols) - n + 1))
         xs = cols[i0:i0 + n]
-        t[y, xs, :3] = ESCURO_DE_DENTRO
+        _escuro_com_grao(t, y, xs)
+        t[y, xs, :3] *= 0.7
         if y > 0:
             t[y - 1, xs, :3] = np.minimum(255, t[y - 1, xs, :3] * 1.1)
     pts = np.argwhere(m)
@@ -422,7 +489,7 @@ def p_lascado(t, r, info):
     canto = int(r.integers(0, 4))
     ys = slice(ya, ya + 2) if canto < 2 else slice(max(ya, yb - 1), yb + 1)
     xs = slice(xa, xa + 3) if canto % 2 == 0 else slice(max(xa, xb - 2), xb + 1)
-    t[ys, xs, :3] = ESCURO_DE_DENTRO * 1.1
+    _escuro_com_grao(t, ys, xs)
     return t
 
 
@@ -553,6 +620,8 @@ class Mod:
         self.escritos = []
         self.texturas_feitas = {}
         self.pares = []
+        self.poucos = []
+        self.cenas_vazias = []
 
     def caminho_do_modelo(self, ref):
         ns, nome = ref.split(":", 1) if ":" in ref else (self.ns, ref)
@@ -659,18 +728,35 @@ def _troca(mod, res, permitidas):
     return saida
 
 
-def _regioes(res):
-    """As regiões de UV que o modelo mostra de cada textura: {a referência: {"todas": [...], "lados": [...], "topos": [...]}}."""
+def _mascara_da_face(els, i, d, uv, forma, mod=None, res=None):
+    """Os texels que a face d do elemento i mostra: o de centro dentro da UV, menos o que outro elemento cobre encostado nela (a até 0,05
+    px), e nada na face de BAIXO (a 2ª revisão: o lascado caía na face de baixo do caixote, colada no tampo, e ninguém o via)."""
+    if d == "down":
+        return np.zeros(forma[:2], bool)
+    return _mascara_uv(uv, forma) & ~_cobertos(els, i, d, uv, forma, 0.05, mod, res)
+
+
+def _regioes(mod, res):
+    """As regiões que o modelo mostra de cada textura: {a referência: {"todas": [retângulos de UV], "vis": a máscara do que se vê,
+    "lados": [os retângulos em texels das faces de lado que se veem, sem repetição], "vis_lados": a máscara delas}}."""
     saida = {}
-    for e in res["elementos"]:
+    els = res["elementos"]
+    for i, e in enumerate(els):
         for d, f in e["faces"].items():
             _, v = _face_ref(e, d, res)
             if not v:
                 continue
-            r = _regiao(_uv_da_face(f, d, e))
-            g = saida.setdefault(v, {"todas": [], "lados": [], "topos": []})
-            g["todas"].append(r)
-            g["lados" if d in LADOS else "topos"].append(r)
+            forma = mod.png(v).shape
+            uv = _uv_da_face(f, d, e)
+            g = saida.setdefault(v, {"todas": [], "vis": np.zeros(forma[:2], bool), "lados": [], "vis_lados": np.zeros(forma[:2], bool)})
+            g["todas"].append(_regiao(uv))
+            mf = _mascara_da_face(els, i, d, uv, forma, mod, res)
+            g["vis"] |= mf
+            if d in LADOS and mf.any():
+                g["vis_lados"] |= mf
+                ret = _texels(_regiao(uv), forma)
+                if ret not in g["lados"]:
+                    g["lados"].append(ret)
     return saida
 
 
@@ -683,14 +769,15 @@ def _familia_do_modelo(trocas):
 
 def _filho_de_textura(mod, modelo, res, trocas, desgaste, n, regioes, local):
     """O modelo-filho do desgaste de textura: o 'parent' e as texturas trocadas das chaves cuja família tem o pintor do desgaste (a marca
-    local, pintada só na região que o modelo mostra, com a máscara no nome). None se nenhuma chave troca."""
+    local, pintada só no que o modelo mostra: as faces que se veem, sem a de baixo e sem o que outra peça cobre; a máscara no nome). None se
+    nenhuma chave troca."""
     texturas = {}
     for k, (ref, fam) in trocas.items():
         if (fam, desgaste) not in PINTORES:
             continue
         info, extra = None, ""
         if local:
-            m = _mascara(regioes[ref]["todas"], mod.png(ref).shape)
+            m = regioes[ref]["vis"]
             info, extra = {"mascara": m}, "m" + _hash(m)
         texturas[k] = mod.textura_de_desgaste(ref, desgaste, n, fam, info, extra)
     if not texturas:
@@ -706,8 +793,9 @@ def _volume(e):
 
 def _umido(mod, modelo, res, trocas, n, regioes):
     """O ÚMIDO desenhado: os mesmos elementos; cada face de lado com textura da tabela (da família que tem o úmido) leva a água subindo do pé
-    dela (o retângulo de cada face de lado do modelo, na textura do lado), e as de cima e de baixo, o escuro por igual (a textura da tampa,
-    sem a linha da maré). None se nenhuma face troca."""
+    (os retângulos das faces de lado que se veem, sem repetição, na textura do lado), e as de cima e de baixo, o escuro por igual (a textura
+    da tampa, sem a linha da maré). Na cena da prateleira (a fileira de caixinhas sobre o fundo), o escuro por igual em toda face: a água do pé
+    da face não tem sentido numa fileira de produtos. None se nenhuma face troca."""
     elementos = json.loads(json.dumps(res["elementos"]))
     texturas = dict(res["texturas"])
     mudou = False
@@ -719,12 +807,11 @@ def _umido(mod, modelo, res, trocas, n, regioes):
             fam = trocas[k][1]
             if (fam, "umido_lado") not in PINTORES:
                 continue
-            if d in LADOS:
-                forma = mod.png(v).shape
-                rets = [_texels(r, forma) for r in regioes[v]["lados"]]
-                m = _mascara(regioes[v]["lados"], forma)
+            if d in LADOS and _base(v.split("/")[-1]) not in CENAS:
+                g = regioes[v]
+                m = g["vis_lados"]
                 nova = f"{k}{SEP}umido{n}_lado"
-                texturas[nova] = mod.textura_de_desgaste(v, "umido_lado", n, fam, {"mascara": m, "retangulos": rets}, "m" + _hash(m))
+                texturas[nova] = mod.textura_de_desgaste(v, "umido_lado", n, fam, {"mascara": m, "retangulos": list(g["lados"])}, "m" + _hash(m))
             else:
                 nova = f"{k}{SEP}umido{n}_topo"
                 texturas[nova] = mod.textura_de_desgaste(v, "umido_topo", n, fam)
@@ -737,9 +824,11 @@ def _umido(mod, modelo, res, trocas, n, regioes):
     return mod.ns + ":block/" + nome
 
 
-def _cobertos(els, i, d, uv, forma):
-    """Os texels da face d do elemento i que outro elemento cobre, a até 1 px na frente dela ou cortando o plano dela (a etiqueta, a fita, a
-    tampa deitada): a parte da face que se sobrepõe a ele, levada à textura pela UV da face (na orientação do jogo)."""
+def _cobertos(els, i, d, uv, forma, fundo=1.0, mod=None, res=None):
+    """Os texels da face d do elemento i que outro elemento cobre, a até 'fundo' px na frente dela ou cortando o plano dela (a etiqueta, a
+    fita, a corda, a tampa deitada): a parte da face que se sobrepõe a ele, levada à textura pela UV da face (na orientação do jogo), com
+    todo texel que ela toca (a corda de 0,4 px também cobre: a 2ª revisão). Com o mod e o res, só tapa o elemento cuja face virada para quem
+    olha existe e é opaca (a grade de arame do carrinho, vazada, deixa ver os pacotes)."""
     E0, E1 = els[i]["from"], els[i]["to"]
     eixo, lado = PLANO_DA_FACE[d]
     plano = E1[eixo] if lado else E0[eixo]
@@ -750,11 +839,15 @@ def _cobertos(els, i, d, uv, forma):
             continue
         O0, O1 = o["from"], o["to"]
         if lado:
-            perto = O1[eixo] > plano - 0.01 and O0[eixo] < plano + 1.0
+            perto = O1[eixo] > plano - 0.01 and O0[eixo] < plano + fundo
         else:
-            perto = O0[eixo] < plano + 0.01 and O1[eixo] > plano - 1.0
+            perto = O0[eixo] < plano + 0.01 and O1[eixo] > plano - fundo
         if not perto:
             continue
+        if mod is not None and res is not None:
+            _, tv = _face_ref(o, d, res)
+            if not tv or _vazado(mod.png(tv)):
+                continue
         a0 = [max(E0[k], O0[k]) for k in range(3)]
         a1 = [min(E1[k], O1[k]) for k in range(3)]
         if any(a1[k] - a0[k] <= 0.01 for k in outros):
@@ -762,14 +855,14 @@ def _cobertos(els, i, d, uv, forma):
         p0, p1 = list(E0), list(E1)
         for k in outros:
             p0[k], p1[k] = a0[k], a1[k]
-        cob |= _mascara_uv(_uv_parcial(uv, d, E0, E1, p0, p1), forma)
+        cob |= _mascara_uv(_uv_parcial(uv, d, E0, E1, p0, p1), forma, toca=True)
     return cob
 
 
 def _rasgado(mod, modelo, res, trocas, n):
     """O RASGADO desenhado (o papelão solto): o CORPO (o elemento de papelão maior; no empate, o mais alto) leva o RASGO na face de lado com
-    mais área à vista (fora do que outro elemento cobre e do protegido; nenhuma, se a melhor tem menos de 6 texels: o tombado com a tampa
-    deitada na frente); o DE DENTRO vai na face de cima do elemento de papelão mais alto que cobre ao menos 60% da planta do corpo (o próprio
+    área à vista, na ordem a frente, a leste, a oeste e a de trás por último (fora do que outro elemento cobre e do protegido; nenhuma, se a
+    melhor tem menos de 6 texels); o DE DENTRO vai na face de cima do elemento de papelão mais alto que cobre ao menos 60% da planta do corpo (o próprio
     corpo, ou a tampa da caixa amarrada; a aba em pé e a meia tampa não cobrem). None sem o corpo."""
     chaves = {k for k, (_, fam) in trocas.items() if fam == "papelao"}
     candidatos = []
@@ -803,16 +896,22 @@ def _rasgado(mod, modelo, res, trocas, n):
         u0, v0, u1, v1 = _regiao(uv)
         texturas[nova] = mod.textura_de_desgaste(v, "dentro", n, "papelao", {"uv": uv}, f"{u0}-{v0}-{u1}-{v1}")
         f["texture"] = "#" + nova
-    # o rasgo, na face de lado do corpo com mais área à vista
+    # o rasgo: as faces de lado do corpo na ordem a frente, a leste, a oeste e a de TRÁS por último (a de trás fica contra a parede: a pilha
+    # de arquivo vai sempre encostada; a 2ª revisão), a 1ª com ao menos 40% da região livre (fora do que outro elemento cobre, a corda e o
+    # barbante também, e do protegido); senão, a com mais texels livres
     melhor = None
-    for d in LADOS:
+    for d in ("north", "east", "west", "south"):
         f = els[corpo]["faces"].get(d)
         k, v = _face_ref(els[corpo], d, res)
         if not f or k not in chaves:
             continue
         uv = _uv_da_face(f, d, els[corpo])
         b = mod.png(v)
-        livre = _mascara([_regiao(uv)], b.shape) & ~_cobertos(els, corpo, d, uv, b.shape) & ~protegidos(v, b) & (b[..., 3] > 0)
+        regiao = _mascara_uv(uv, b.shape)
+        livre = regiao & ~_cobertos(els, corpo, d, uv, b.shape, 1.0, mod, res) & ~protegidos(v, b) & (b[..., 3] > 0)
+        if livre.sum() >= 6 and livre.sum() >= 0.4 * max(1, regiao.sum()):
+            melhor = (int(livre.sum()), d, k, v, uv, livre)
+            break
         if melhor is None or livre.sum() > melhor[0]:
             melhor = (int(livre.sum()), d, k, v, uv, livre)
     if melhor and melhor[0] >= 6:
@@ -961,7 +1060,14 @@ def lista_do_modelo(mod, modelo, permitidas, jeito):
     if familia is None:
         return None
     tabela = FAMILIAS.get((familia, jeito)) or FAMILIAS[(familia, "solto")]
-    regioes = _regioes(res)
+    regioes = _regioes(mod, res)
+    # a CENA da prateleira quase vazia (a gasta: o fundo é 77 a 89% da textura e fica protegido): com menos de MINIMO_DA_CENA texels de
+    # caixinha à vista, não há o que desgastar, e o modelo fica sem lista (a 2ª revisão: o desmanchando e o úmido não mudavam nada ali)
+    if all(_base(ref.split("/")[-1]) in CENAS for ref, _ in trocas.values()):
+        caixinhas = sum(int((regioes[ref]["vis"] & ~protegidos(ref, mod.png(ref))).sum()) for ref in {r for r, _ in trocas.values()})
+        if caixinhas < MINIMO_DA_CENA:
+            mod.cenas_vazias.append((modelo.split("/")[-1], caixinhas))
+            return None
     lista = []
     for desgaste, como, pesos in tabela:
         for n, peso in enumerate(pesos, start=1):
@@ -978,8 +1084,8 @@ def lista_do_modelo(mod, modelo, permitidas, jeito):
             else:
                 m = _sem_canto(mod, modelo, res, trocas, n)
                 if m is None:
-                    # o canto não se corta: o rachado no lugar, com o mesmo peso (e o aviso: a lista deixa de ser a mesma das outras chaves,
-                    # e o MisturaDoClienteTest reprova)
+                    # o canto não se corta: o rachado no lugar, com o mesmo peso (e o aviso: a lista deixa de ser a mesma das outras chaves
+                    # do material, e o MisturaDoClienteTest reprova, pela classe tirada das texturas)
                     print(f"[mistura] AVISO: {modelo}: o sem canto {n} não se corta; o rachado no lugar")
                     m = _filho_de_textura(mod, modelo, res, trocas, "rachado", n, regioes, True)
                     feito = "loc"
@@ -1055,28 +1161,33 @@ def misturar(ns, assets, caixas):
     erros = conferir(mod)
     print(f"[mistura] {ns}: {len(caixas)} caixas, {chaves} chaves com lista, {len(set(mod.escritos))} modelos e "
           f"{len(mod.texturas_feitas)} texturas de desgaste (apagados {am} modelos e {at} texturas órfãos); conferência: "
-          f"{'ok' if not erros else erros[:10]}")
+          f"{'ok' if not erros else erros[:10]}"
+          + (f"; a cena com menos de {N_A_VISTA} texels à vista: {len(mod.poucos)} ({mod.poucos[:4]})" if mod.poucos else "")
+          + (f"; as cenas quase vazias, sem lista: {len(mod.cenas_vazias)} ({mod.cenas_vazias[:6]})" if mod.cenas_vazias else ""))
     if erros:
         raise SystemExit(1)
     return {"caixas": len(caixas), "chaves": chaves, "modelos": len(set(mod.escritos)), "texturas": len(mod.texturas_feitas)}
 
 
 def _texels_a_vista(mod, modelo, base):
-    """Os texels que o desgaste muda À VISTA: em cada face cuja textura mudou (o mesmo elemento e a mesma face no de antes), os texels da
-    região da face em que a textura de desgaste difere da de antes (a união por par de texturas, para não contar duas vezes)."""
+    """Os texels que o desgaste muda À VISTA e que se LEEM: nas faces que se veem (sem a de baixo e sem o que outra peça cobre, o centro do
+    texel dentro da UV) cuja textura mudou (o mesmo elemento e a mesma face no de antes), os texels em que a textura de desgaste difere da de
+    antes em ao menos 24 níveis num canal (a 2ª revisão: a prova contava a face de baixo, o meio texel e a mudança de 1 nível)."""
     rm, rb = mod.resolvido(modelo), mod.resolvido(base)
     regioes = {}
-    for em, eb in zip(rm["elementos"], rb["elementos"]):
+    els = rb["elementos"]
+    for i, (em, eb) in enumerate(zip(rm["elementos"], els)):
         for d, f in em["faces"].items():
             _, tm = _face_ref(em, d, rm)
             _, tb = _face_ref(eb, d, rb)
             if tm and tb and tm != tb:
-                regioes.setdefault((tm, tb), []).append(_regiao(_uv_da_face(f, d, em)))
+                forma = mod.png(tb).shape
+                m = _mascara_da_face(els, i, d, _uv_da_face(f, d, em), forma, mod, rb)
+                regioes[(tm, tb)] = regioes.get((tm, tb), np.zeros(forma[:2], bool)) | m
     total = 0
-    for (tm, tb), rets in regioes.items():
+    for (tm, tb), m in regioes.items():
         a, b = mod.png(tm), mod.png(tb)
-        m = _mascara(rets, b.shape)
-        total += int((np.abs(a - b).max(-1)[m] > 0).sum())
+        total += int((np.abs(a - b).max(-1)[m] >= 24).sum())
     return total
 
 
@@ -1104,16 +1215,41 @@ def conferir(mod):
         if (a[..., 3] != b[..., 3]).any():
             erros.append(f"{novo}: o alfa mudou")
         prot = protegidos(ref, b)
+        nome = _base(ref.split("/")[-1])
+        if nome in CENAS:
+            # contra o FUNDO DO GERADOR (com a poeira) e a tábua, não contra o corte pela cor (a 2ª revisão: a prova era circular)
+            fundo = _fundo_do_gerador(ref)
+            if fundo is None:
+                erros.append(f"{ref}: o gerador não refez a textura de cena (sem o fundo dele, a prova não vale)")
+            else:
+                prot = fundo.copy()
+                for y in CENAS[nome]:
+                    prot[y, :] = True
         if prot.any() and (np.abs(a - b).max(-1)[prot] > 0).any():
-            erros.append(f"{novo}: mudou o protegido (o fundo da prateleira, a tábua, a etiqueta ou a alça)")
+            erros.append(f"{novo}: mudou o protegido (o fundo da prateleira e a poeira dele, a tábua, a etiqueta ou a alça)")
+        if desgaste == "umido_lado":
+            # o piso do úmido (a 2ª revisão: o mesmo retângulo pintado várias vezes deixava o pé quase preto): a mediana da luminância/base
+            # dos texels molhados >= 0,55
+            lb = b[..., :3] @ np.array([0.299, 0.587, 0.114])
+            la = a[..., :3] @ np.array([0.299, 0.587, 0.114])
+            molhado = (np.abs(a - b).max(-1) > 0) & (lb > 0)
+            if molhado.any() and float(np.median(la[molhado] / lb[molhado])) < 0.55:
+                erros.append(f"{novo}: o úmido escuro demais (a mediana da luminância/base {float(np.median(la[molhado] / lb[molhado])):.2f} < 0,55)")
     for modelo, base, como in mod.pares:
         if como == "canto":
             if len(mod.resolvido(modelo)["elementos"]) == len(mod.resolvido(base)["elementos"]):
                 erros.append(f"{modelo}: o sem canto não cortou nada")
             continue
         n = _texels_a_vista(mod, modelo, base)
-        if n < N_A_VISTA:
-            erros.append(f"{modelo}: o desgaste muda só {n} texels à vista (o mínimo é {N_A_VISTA})")
+        # a cena da prateleira quase vazia (o gasto: o fundo é 77 a 89% da textura e fica protegido): o desmanchando e o úmido só pegam as
+        # poucas caixinhas que sobraram; o mínimo ali é 1 texel que se lê, e o número vai no relatório (o doc 14: nessas chaves, a mistura é
+        # quase só o desbotado)
+        cena = any(_base(t.split("/")[-1]) in CENAS for t in mod.resolvido(base)["texturas"].values() if ":" in t)
+        minimo = 1 if cena and como in ("loc", "umido") else N_A_VISTA
+        if n < minimo:
+            erros.append(f"{modelo}: o desgaste muda só {n} texels à vista que se leem (o mínimo é {minimo})")
+        elif n < N_A_VISTA:
+            mod.poucos.append((modelo.split("/")[-1], n))
     return erros
 
 

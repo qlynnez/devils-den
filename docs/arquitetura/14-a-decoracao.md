@@ -1404,12 +1404,12 @@ lição: [[../aprendizados/o-que-passa-do-bloco-se-confere-no-fim]].
 - **A caixa real de cada modelo** (o `lab/caixas_reais.py` escreve o `data/devilsden_decoracao/caixas_reais.json`): por móvel x estado x
   variante x parte, virado para o norte, as caixas dos elementos com o giro do FaceBakery (a alinhada; a de 22,5 e 45 graus como caixa
   orientada: o envelope dela seria maior que ela) e a máscara das 27 células (a dele e as 26 vizinhas) em que cada uma entra mais de 0,05 px.
-  As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.344 caixas, 490 que passam da célula; 681 KB). O estado com
+  As geometrias iguais ficam uma vez só (1.209 para os 282 blocos, 12.342 caixas desde a revisão da F3 (eram 12.344), 490 que passam da célula; 681 KB). O estado com
   mais de um modelo, que o jogo sorteia pela posição (o "_b" espelhado dos livros caídos, das garrafas de vidro, das latas amassadas e da
   sacola rasgada; desde a F1 da rota nova, as horas e os desgastes dos relógios), grava a UNIÃO das caixas de todos (o lado seguro; a
   revisão da junção 30); desde a revisão da F1 (28/11/2026), a caixa de outro modelo que cabe inteira numa já posta não entra (as
   alternativas são exclusivas: a contida não ocupa nada a mais, e somada só inflava o volume do desempate). Na memória, a tabela guarda só o norte, em
-  dados planos, e cada caixa se vira na hora da conta: 2,6 MB (2.767.616 bytes, a conta dos vetores no `NadaDentroDeNadaTest.aTabelaCabeNoHeap`) (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
+  dados planos, e cada caixa se vira na hora da conta: 2,6 MB (2.767.224 bytes, a conta dos vetores no `NadaDentroDeNadaTest.aTabelaCabeNoHeap`) (antes, ~17 MB das caixas pré-giradas nos 4 rumos). O
   `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` refaz a tabela em Java a partir dos JSON e reprova a velha: o modelo novo pede o lab.
 - **A conta** (`CaixasDaMobilia`, sem o jogo): a geometria virada pelo rumo; o bloco do mundo de cada móvel (a regra do
   `Mobiliar.porNoLugar`: o de parede no bloco de cima do piso, o pendurado e o do ar no y dele, o quadro no de cima); a PENETRAÇÃO pelo eixo
@@ -1535,20 +1535,25 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   os escorridos claros); a MADEIRA cinza do tempo (fica um quinto da cor de antes; na madeira pintada, o enfeite gasta junto: as estrelas e
   as cruzes do baú perdem o contraste e somem em parte, como a tinta) e podre (escura e úmida, o mofo verde-escuro e os pontos pretos, mais
   embaixo); o PLÁSTICO desbotado (calcário, mais por cima).
-- **As marcas locais** (modelos-filho também, mas a textura de desgaste é pintada SÓ na região que o modelo mostra: a união das regiões de
-  UV das faces dele que usam a textura, com a máscara no nome, o `_m<hash>`; modelos que mostram a mesma região dividem a textura): o
+- **As marcas locais** (modelos-filho também, mas a textura de desgaste é pintada SÓ na região que o modelo mostra: a união das faces dele
+  que usam a textura e que se veem (desde a 2ª revisão: sem a de baixo, sem o que outra peça opaca cobre encostada), com a máscara no nome, o `_m<hash>`; modelos que mostram a mesma região dividem a textura): o
   papelão desmanchando (a capa descolada mostrando a onda do miolo, com a borda clara rasgada), a madeira lascada (a ripa quebrada ou
-  faltando: no caixote vazado, o pedaço da ripa que falta é pintado com o escuro de dentro, opaco, e a ponta quebrada mais escura; na tábua
+  faltando: no caixote vazado, o pedaço da ripa que falta é pintado com o de dentro na sombra (a própria madeira escurecida, com o grão; opaco),
+  numa faixa que mostra ao menos 2 linhas e 4 colunas, e a ponta quebrada fica mais clara, de lasca velha; na tábua
   cheia, a rachadura ao longo do veio e o lasco na beira, com o mesmo escuro) e o plástico e o isopor rachados (a trinca escura; no plástico,
   a marca branca do esforço ao lado). Antes da revisão, o lascado era sorteado na textura toda e, em 6 modelos (a banca de caixotes gasta,
   o baú de pé de cama tombado, a balança e a tombada da feira), caía onde nenhuma face olha.
 - **Os desenhados**, modelos inteiros com os mesmos elementos (ou caixas contidas neles):
   - o ÚMIDO (o papelão e o pacote): nas faces de lado, a água sobe do pé de cada face (o escuro, a linha da maré ondulada, o mofo, um
-    escorrido), pintada no retângulo dela; nas de cima e de baixo, só o escuro por igual, sem a linha (antes, a linha atravessava a tampa:
+    escorrido), pintada no retângulo dela, sem repetição (a 2ª revisão: as faces que dividem a região da UV pintavam o mesmo retângulo de 2 a 16 vezes,
+    e o pé ficava quase preto, com cara de queimado; nos retângulos que se sobrepõem, a água vale uma vez por texel; a conferência tem o
+    piso da mediana da luminância/base >= 0,55, medido de 0,57 a 0,67); nas de cima e de baixo, só o escuro por igual, sem a linha; na cena
+    da prateleira, o escuro por igual nas caixinhas (antes, a linha atravessava a tampa:
     na pizza, ela a cortava ao meio);
   - o RASGADO (o papelão solto: a caixa de papelão, a da laje e a pilha parda do arquivo): o corpo (o elemento de papelão maior) leva o
-    RASGO na face de lado com mais área à vista, fora do que outro elemento cobre a até 1 px na frente dela (a etiqueta, a fita, a tampa
-    deitada do tombado) e fora do protegido (a etiqueta do ano); nenhuma, se a melhor tem menos de 6 texels. A face de cima do elemento mais
+    RASGO numa face de lado, na ordem a frente, a leste, a oeste e a de trás por último (a pilha de arquivo vai encostada na parede), a 1ª
+    com 40% da região livre: fora do que outro elemento opaco cobre a até 1 px na frente dela (a etiqueta, a fita, a corda e o barbante,
+    todo texel que eles tocam; a tampa deitada do tombado) e fora do protegido (a etiqueta do ano); nenhuma, se a melhor tem menos de 6 texels. A face de cima do elemento mais
     alto que cobre 60% da planta do corpo (o corpo, ou a tampa da amarrada) mostra o DE DENTRO (a borda do corte, as paredes por dentro, o
     fundo escuro). Os dois pintados na região da própria face, sem esticar a textura e sem furo de recorte ("a peça aberta mostra o de
     dentro", como a `d4d_caixa_aberta`). No tombado da amarrada, o rasgo vai para a face livre (a tampa deitada cobre a da frente);
@@ -1558,8 +1563,8 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
     corte levam a UV do jogo pela posição. Ele desiste se um elemento de outro material entra no canto ou pousa nele (a revisão: a peça
     pousada tocava sem sobrepor e ficaria sem apoio); se o canto da planta não corta nada (a pilha de arquivo desabada), vale o da caixa
     mais alta.
-- **O protegido e o alfa.** Depois de pintar, o protegido de cada textura volta igual à base: o fundo neutro e escuro (a luminância < 75 e
-  o máximo menos o mínimo <= 12) e a tábua (as linhas 7 e 15) das texturas de cena da prateleira (o `pacotes`, o `produtos` e o
+- **O protegido e o alfa.** Depois de pintar, o protegido de cada textura volta igual à base: o fundo do vão com a poeira dele (pelo próprio
+  gerador, desde a 2ª revisão: a textura refeita com um fundo-sentinela e a mesma semente; o texel que muda é do vão) e a tábua (as linhas 7 e 15) das texturas de cena da prateleira (o `pacotes`, o `produtos` e o
   `d3d_ultimos`: as caixinhas sobre o fundo, não papelão liso; antes da revisão, o desbotado deixava a gôndola, a prateleira de parede e o
   carrinho leitosos e o desmanchando punha a onda parda no vão), e a etiqueta e a alça da frente da caixa-arquivo. O alfa nunca muda (o
   lascado do caixote vazado abria uma janela de até 8 × 3 px: na banca da feira, a fruta, que é só um plano de cima, virava uma folha
@@ -1573,8 +1578,8 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   podre 25%, lascado 20%; o plástico: inteiro 35%, desbotado 30%, rachado 20%, sem canto 15%; o isopor: inteiro 45%, rachado 30%, sem canto
   25% (a cor do servidor já dá o encardido e o amarelado). O estado GASTO soma a mancha da textura `_gasto`: o papelão inteiro de verdade
   fica perto de 4 a 15% do mundo.
-- **As caixas na mistura** (20 blocos, 2.604 chaves com lista, 796 modelos de desgaste e 501 texturas: 664 e 422 da decoração, 84 e 55 das
-  Ruínas, 48 e 24 do Carros): a decoração (15), a caixa de papelão (os desenhos 0 a 3 e 5; o 4, embrulhado no filme verde, fica sem
+- **As caixas na mistura** (20 blocos, 2.256 chaves com lista, 760 modelos de desgaste e 503 texturas: 628 e 422 da decoração, 84 e 57 das
+  Ruínas, 48 e 24 do Carros; desde a 2ª revisão, a cena da prateleira quase vazia fica sem lista, ver abaixo): a decoração (15), a caixa de papelão (os desenhos 0 a 3 e 5; o 4, embrulhado no filme verde, fica sem
   lista), a da laje, as caixas de arquivo (a parda no papelão; a azul, a amarela, a desabada e a mista no plástico), a caixa esquecida da
   porta-pallet, as da esteira de roletes, a pizza e o de dentro dela, os pacotes da gôndola, da prateleira de parede, das prateleiras
   caídas, dos produtos no chão (o pacote de arroz na família dele) e do carrinho de compras, a banca de caixotes, o baú de pé de cama, o de
@@ -1582,9 +1587,13 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   de madeira); o Carros (1), a caixa de isopor. Ficam de fora as caixas de metal (a P3): o quadro elétrico, a caixa de comando, o baú de
   metal, o armário de armas e o cunhete (o `d3f_cunhete` é metal; os cunhetes vazios das Ruínas são as latas de munição; pendente do dono,
   com o padrão "fica fora").
+- **A cena quase vazia** (a 2ª revisão): o modelo de cena da prateleira com menos de 24 texels de caixinha à vista (fora do fundo e da
+  tábua) fica SEM LISTA, porque não há o que desgastar: a gôndola e a prateleira de parede gastas e tombadas (12 modelos, de 12 a 13
+  texels; antes, o desmanchando e o úmido mudavam ali de 0 a 9 texels, e o jogador via o inteiro onde o medidor contava o desgaste).
 - **A conferência do motor** (o `conferir()`, a cada geração): os modelos e as texturas citados existem, a UV fica em 0..16, o alfa e o
-  protegido de toda textura de desgaste são os da base, e CADA desgaste muda ao menos 6 texels à vista (nas regiões das faces dele; o sem
-  canto, a forma). Senão, a geração reprova.
+  protegido de toda textura de desgaste são os da base, e CADA desgaste muda ao menos 6 texels que se LEEM (24 níveis num canal) nas faces que se VEEM (sem a de baixo e sem o
+  que um elemento opaco cobre encostado; o centro do texel dentro da UV; na cena da prateleira, o desmanchando e o úmido ao menos 1); o
+  sem canto, a forma; o úmido, o piso dele. Senão, a geração reprova.
 - **Os órfãos.** No fim de cada geração, o motor apaga os modelos de desgaste das caixas da tabela que não saíram dela e as texturas de
   desgaste que nenhum modelo cita (o "__" não aparece em nenhum outro nome).
 - **A caixa real** (a B4): os desgastes de textura e os desenhados têm a geometria do de antes, e o sem canto, caixas contidas nela. Na
@@ -1593,9 +1602,10 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   do bloco de pacotes da prateleira de baixo, com a frente no mesmo plano dele). Todas as caixas mudadas ficam na célula do móvel (a máscara
   só da célula): o passe da B4 faz no mundo o mesmo de antes.
 - **O medidor** (o `MisturaDoClienteTest`, nas 20 caixas): em cada chave com lista, a faixa do inteiro (± 4 pontos), nenhum zero e nenhum
-  visual acima de 50% da família; o número de chaves com lista de cada caixa (2.604 no total: perder um estado inteiro da mistura reprova);
+  visual acima de 50% da família; o número de chaves com lista de cada caixa (2.256 no total: perder um estado inteiro da mistura reprova);
   as 4 facings iguais; a mesma lista por material em todos os estados, com o desgaste e o desenho de cada índice; o aberto igual ao fechado
-  nas 20.000 posições, o desgaste e o desenho (176 pares, nenhuma troca); o par com a lista de um lado só reprova, salvo as duas exceções (a
+  nas 20.000 posições: o mesmo desgaste e o mesmo número do desenho (192 pares, com a caixa de isopor do Carros, a fechada que vira a
+  aberta; a marca em si é redesenhada na região que cada modelo mostra); o par com a lista de um lado só reprova, salvo as duas exceções (a
   embalagem 4 e 5, a marmita de isopor sem papelão, e o carrinho de compras 4, que revirado vira o 0 sem os pacotes; 40 pares); o controle
   negativo (o blockstate adulterado, a caixa de papelão 5 sem lista, o rasgado1 e o rasgado2 trocados, o baú aberto sem lista, reprova); e
   a colisão: nenhum modelo de desgaste passa da caixa do de antes nem baixa o topo dele. Medido (28/11/2026, 20.000 posições): o papelão solto, inteiro 19,9%, desbotado 25,3%, úmido 24,5%, rasgado 15,2%, desmanchando 15,0%; o de dentro, 19,7%, 29,8%, 25,2% e

@@ -335,24 +335,67 @@ class MisturaDoClienteTest {
 		return m.find() ? m.group(1) : "inteiro";
 	}
 
+	/** O material de cada textura de base (o lab/mistura_das_caixas.py, a TEXTURAS; o nome sem o "_gasto"). */
+	static final Map<String, String> MATERIAL_DA_TEXTURA = new java.util.HashMap<>();
+	static {
+		for (String t : List.of("papelao", "d4d_papelao_mofado", "d4d_arquivo_pardo_frente", "d3i_pizza", "d3i_pizza_dentro", "pacotes", "produtos",
+				"d3d_ultimos", "d3d_caixinha")) {
+			MATERIAL_DA_TEXTURA.put(t, "papelão");
+		}
+		MATERIAL_DA_TEXTURA.put("d3d_pacote", "pacote");
+		for (String t : List.of("caixote", "banca_caixote", "caixote_fundo", "caixa_militar", "caixa_dentro", "r4_caixa_de_madeira", "d3s_oliva",
+				"d34_madeira_crua", "d33_bau_azul", "d33_bau_rosa", "d33_bau_amarelo", "d33_bau_verde", "d33_bau_dentro")) {
+			MATERIAL_DA_TEXTURA.put(t, "madeira");
+		}
+		for (String t : List.of("plastico_vermelho", "plastico_amarelo", "d4d_polionda_azul", "d4d_polionda_amarela", "d4d_arquivo_azul_frente",
+				"d4d_arquivo_amarelo_frente")) {
+			MATERIAL_DA_TEXTURA.put(t, "plástico");
+		}
+		for (String c : List.of("branca", "encardida", "amarelada", "cinza")) {
+			MATERIAL_DA_TEXTURA.put("caixa_de_isopor_" + c, "isopor");
+		}
+	}
+	private static final Map<String, List<String>> TEXTURAS_DO_MODELO = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** As texturas citadas pelo próprio JSON do modelo (sem os pais). */
+	static List<String> texturasDoModelo(String ref) {
+		return TEXTURAS_DO_MODELO.computeIfAbsent(ref, r -> {
+			try {
+				String ns = r.substring(0, r.indexOf(':'));
+				Path p = MODELOS.get(ns).resolve(r.substring(r.indexOf(':') + 1) + ".json");
+				JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
+				List<String> l = new ArrayList<>();
+				if (o.has("textures")) {
+					o.getAsJsonObject("textures").entrySet().forEach(e -> l.add(e.getValue().getAsString()));
+				}
+				return l;
+			} catch (IOException e) {
+				throw new java.io.UncheckedIOException(e);
+			}
+		});
+	}
+
 	/**
-	 * O material da lista, pelos desgastes dela (o papelão rasga e desmancha; a madeira apodrece; o plástico desbota e perde o canto; o isopor
-	 * racha e perde o canto; o pacote de plástico só desbota e molha).
+	 * O material da lista, pelas TEXTURAS DE DESGASTE dos modelos dela (o "<base>__..." e a tabela da base; a 2ª revisão: pela classe dos
+	 * desgastes, por eliminação, a lista que perdia o desgaste que define o material mudava de classe e escapava do confronto da mesma caixa).
 	 */
 	static String materialDaLista(List<Entrada> l) {
-		java.util.Set<String> v = new java.util.TreeSet<>();
-		l.forEach(e -> v.add(visualDaCaixa(e.modelo())));
-		if (v.contains("rasgado") || v.contains("desmanchando")) {
-			return "papelão";
+		Map<String, Integer> conta = new TreeMap<>();
+		for (Entrada e : l.subList(1, l.size())) {
+			for (String t : texturasDoModelo(e.modelo())) {
+				int i = t.indexOf("__");
+				if (i < 0) {
+					continue;
+				}
+				String base = t.substring(t.lastIndexOf('/') + 1, i);
+				base = base.endsWith("_gasto") ? base.substring(0, base.length() - 6) : base;
+				String m = MATERIAL_DA_TEXTURA.get(base);
+				if (m != null) {
+					conta.merge(m, 1, Integer::sum);
+				}
+			}
 		}
-		if (v.contains("podre") || v.contains("cinza") || v.contains("lascado")) {
-			return "madeira";
-		}
-		if (v.contains("sem_canto")) {
-			return v.contains("desbotado") ? "plástico" : "isopor";
-		}
-		// o pacote de plástico dos produtos (o arroz: o desbotado e o úmido, a decisão do integrador de 28/11/2026)
-		return "pacote";
+		return conta.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse("sem textura de desgaste");
 	}
 
 	/** As chaves com lista (a caixa que não mostra o material, como a de papelão embrulhada no filme, fica com um modelo só). */
@@ -427,13 +470,14 @@ class MisturaDoClienteTest {
 
 	/**
 	 * As CHAVES COM LISTA de cada caixa (a revisão da F3: perder um estado inteiro da mistura, como o tombado ou o aberto, passava calado; o
-	 * medidor só pegava a caixa sem nenhuma lista). O número de hoje (28/11/2026), 2.604 no total; a chave sem lista é a que não mostra o
-	 * material (a caixa de papelão 4, no filme verde; a gôndola sem pacote; o carrinho vazio; o pallet sem carga).
+	 * medidor só pegava a caixa sem nenhuma lista). O número de hoje (28/11/2026, a 2ª revisão), 2.256 no total; a chave sem lista é a que não
+	 * mostra o material (a caixa de papelão 4, no filme verde; a gôndola sem pacote; o carrinho vazio; o pallet sem carga) e a cena da
+	 * prateleira quase vazia (a gôndola e a prateleira de parede gastas e tombadas: menos de 24 texels de caixinha à vista).
 	 */
 	static final Map<String, Integer> CHAVES_COM_LISTA = new LinkedHashMap<>();
 	static {
 		Object[] t = {"caixa_de_papelao", 300, "caixa_na_laje", 20, "caixas_de_arquivo", 320, "prateleira_porta_pallet", 260, "esteira_de_roletes",
-				40, "embalagem_de_comida", 140, "gondola", 280, "prateleira_de_parede", 320, "prateleiras_caidas", 20, "produtos_no_chao", 80,
+				40, "embalagem_de_comida", 140, "gondola", 124, "prateleira_de_parede", 128, "prateleiras_caidas", 20, "produtos_no_chao", 80,
 				"carrinho_de_compras", 20, "banca_de_caixotes", 20, "bau_de_pe_de_cama", 320, "bau_de_brinquedos", 320, "engradados", 20,
 				"ruinas:pallet", 16, "ruinas:banca_da_feira", 24, "ruinas:caixa_militar", 32, "ruinas:dentes_soltos", 4, "carros:caixa_de_isopor", 48};
 		for (int i = 0; i < t.length; i += 2) {
@@ -494,6 +538,11 @@ class MisturaDoClienteTest {
 		for (String f : List.of("north", "east", "south", "west")) {
 			pares.add(new String[] {"ruinas:caixa_militar", "facing=" + f + ",forma=0", "facing=" + f + ",forma=1", "caixa_militar 0->1"});
 			pares.add(new String[] {"ruinas:banca_da_feira", "facing=" + f + ",forma=seca", "facing=" + f + ",forma=vazia", "banca_da_feira seca->vazia"});
+			// a caixa de isopor do Carros: a fechada (0) vira a aberta (1), a mesma cor e o mesmo rumo (MiudosQueGuardam, a forma aberta 1)
+			for (int cor = 0; cor < 4; cor++) {
+				pares.add(new String[] {"carros:caixa_de_isopor", "cor=" + cor + ",facing=" + f + ",forma=0", "cor=" + cor + ",facing=" + f + ",forma=1",
+						"caixa_de_isopor 0->1"});
+			}
 		}
 		return pares;
 	}
@@ -557,33 +606,35 @@ class MisturaDoClienteTest {
 	 * MESMO DESGASTE E DESENHO em cada índice, em todos os estados e variantes: a mesma posição sorteia o mesmo índice. Nos pares de abrir (o
 	 * {@code abre()}: o INTEIRO e o GASTO viram o ABERTO, o baú de pé de cama; as formas abertas do {@link GuardaDaMobilia}: a caixa de papelão
 	 * 1 vira a 5, a pizza fechada vira a aberta; as das Ruínas, do {@code CandidatosDasRuinas}: a caixa militar 0 vira a 1, a banca seca vira a
-	 * vazia), o desgaste e o desenho do fechado e os do aberto são os mesmos nas 20.000 posições; a lista de um lado só, só nas duas exceções.
-	 * Os números de hoje presos: 176 pares conferidos e 40 de um lado só.
+	 * vazia; a caixa de isopor do Carros, a fechada vira a aberta), o desgaste e o número do desenho do fechado e os do aberto são os mesmos nas
+	 * 20.000 posições (a marca em si é redesenhada na região de cada modelo); a lista de um lado só, só nas duas exceções. Os números de hoje
+	 * presos: 192 pares conferidos e 40 de um lado só.
 	 */
 	@Test
 	void aCaixaNaoTrocaDeDesgasteAoAbrir() throws IOException {
 		int[] contagem = new int[2];
 		List<String> falhas = falhasDoAbrir(todasAsCaixas(), contagem);
-		System.out.printf(Locale.ROOT, "[medida] o abrir das caixas: %d pares conferidos em %d posições (nenhuma troca de desgaste nem de desenho);"
-				+ " %d pares com a lista de um lado só (as exceções: %s)%n", contagem[0], AMOSTRA, contagem[1], SO_UM_LADO);
+		System.out.printf(Locale.ROOT, "[medida] o abrir das caixas: %d pares conferidos em %d posições (o mesmo desgaste e o mesmo número do"
+				+ " desenho em cada posição; a marca local, o úmido e o rasgo são redesenhados na região que cada modelo mostra); %d pares com a lista"
+				+ " de um lado só (as exceções: %s)%n", contagem[0], AMOSTRA, contagem[1], SO_UM_LADO);
 		assertTrue(falhas.isEmpty(), "o abrir reprova: " + falhas.subList(0, Math.min(10, falhas.size())));
-		assertEquals(176, contagem[0], "os pares de abrir conferidos");
+		assertEquals(192, contagem[0], "os pares de abrir conferidos");
 		assertEquals(40, contagem[1], "os pares com a lista de um lado só");
 	}
 
-	/** A cobertura de cada caixa: o número de chaves com lista de hoje (2.604 no total). */
+	/** A cobertura de cada caixa: o número de chaves com lista de hoje (2.256 no total). */
 	@Test
 	void cadaCaixaTemAsChavesComLista() throws IOException {
 		Map<String, Map<String, List<Entrada>>> todas = todasAsCaixas();
 		List<String> falhas = falhasDaCobertura(todas);
 		assertTrue(falhas.isEmpty(), "a cobertura reprova: " + falhas);
-		assertEquals(2604, todas.values().stream().mapToInt(l -> comLista(l).size()).sum(), "as chaves com lista das 20 caixas");
+		assertEquals(2256, todas.values().stream().mapToInt(l -> comLista(l).size()).sum(), "as chaves com lista das 20 caixas");
 	}
 
 	/**
 	 * O CONTROLE NEGATIVO (a revisão da F3): o medidor reprova o blockstate adulterado. Numa cópia das listas de hoje: (a) a caixa de papelão 5
 	 * (a forma aberta da 1) sem lista; (b) o rasgado1 e o rasgado2 trocados na 5; (c) o ABERTO do baú de pé de cama sem lista. Cada um tem de
-	 * dar falha no abrir, e o (a) e o (c), também na cobertura.
+	 * dar falha no abrir, e o (a) e o (c), também na cobertura; (d) o rachado no lugar do sem canto dos engradados, falha no abrir.
 	 */
 	@Test
 	void oMedidorReprovaOBlockstateAdulterado() throws IOException {
@@ -617,6 +668,19 @@ class MisturaDoClienteTest {
 		c.get("bau_de_pe_de_cama").replaceAll((k, l) -> k.startsWith("estado=aberto,") ? List.of(l.get(0)) : l);
 		assertTrue(!falhasDoAbrir(c, contagem).isEmpty(), "(c) o aberto do baú sem lista passou no abrir");
 		assertTrue(!falhasDaCobertura(c).isEmpty(), "(c) o aberto do baú sem lista passou na cobertura");
+		// (d) o rachado no lugar do sem canto numa chave dos engradados (a 2ª revisão: pela classe por eliminação, a lista mudava de classe e
+		// escapava; pelas texturas, ela segue no plástico e não casa com as outras)
+		Map<String, Map<String, List<Entrada>>> d = todasAsCaixas();
+		d.get("engradados").computeIfPresent("estado=inteiro,facing=north", (k, l) -> {
+			List<Entrada> n = new ArrayList<>(l);
+			for (int i = 0; i < n.size(); i++) {
+				if (n.get(i).modelo().endsWith("__sem_canto1")) {
+					n.set(i, new Entrada(n.get(i).modelo().replace("__sem_canto1", "__rachado1"), n.get(i).peso()));
+				}
+			}
+			return n;
+		});
+		assertTrue(!falhasDoAbrir(d, contagem).isEmpty(), "(d) o rachado no lugar do sem canto passou no abrir");
 	}
 
 	/** Os elementos do modelo (o do mais perto na cadeia dos pais do nosso namespace). */

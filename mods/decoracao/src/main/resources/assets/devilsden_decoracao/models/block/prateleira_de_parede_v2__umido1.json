@@ -4,7 +4,7 @@
     "particle": "devilsden_decoracao:block/aco_cinza",
     "aco_cinza": "devilsden_decoracao:block/aco_cinza",
     "d3d_ultimos": "devilsden_decoracao:block/d3d_ultimos",
-    "d3d_ultimos__umido1_lado": "devilsden_decoracao:block/d3d_ultimos__umido_lado1_m36547c"
+    "d3d_ultimos__umido1_topo": "devilsden_decoracao:block/d3d_ultimos__umido_topo1"
   },
   "elements": [
     {
@@ -298,7 +298,7 @@
             15,
             16.0
           ],
-          "texture": "#d3d_ultimos__umido1_lado"
+          "texture": "#d3d_ultimos__umido1_topo"
         },
         "south": {
           "uv": [

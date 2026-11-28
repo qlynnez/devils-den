@@ -12,7 +12,6 @@
     "pacotes": "devilsden_decoracao:block/pacotes_gasto",
     "d3d_caixinha__umido1_lado": "devilsden_decoracao:block/d3d_caixinha_gasto__umido_lado1_m9c9fda",
     "d3d_caixinha__umido1_topo": "devilsden_decoracao:block/d3d_caixinha_gasto__umido_topo1",
-    "pacotes__umido1_lado": "devilsden_decoracao:block/pacotes_gasto__umido_lado1_m660df8",
     "pacotes__umido1_topo": "devilsden_decoracao:block/pacotes_gasto__umido_topo1"
   },
   "elements": [
@@ -951,7 +950,7 @@
             8,
             10.5
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "south": {
           "uv": [
@@ -960,7 +959,7 @@
             8,
             10.5
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "east": {
           "uv": [
@@ -969,7 +968,7 @@
             12,
             10.5
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "west": {
           "uv": [
@@ -978,7 +977,7 @@
             12,
             10.5
           ],
-          "texture": "#pacotes__umido1_lado"
+          "texture": "#pacotes__umido1_topo"
         },
         "up": {
           "uv": [
