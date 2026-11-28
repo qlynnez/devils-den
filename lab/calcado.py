@@ -141,6 +141,41 @@ def tenis(x, z, de_lado=False, sola_para_cima=False, giro=0.0):
     return els
 
 
+def tenis_pendurado(x, y, z, sola_ao_norte=True):
+    """O TENIS PENDURADO pelo cadarco (a frente F1 da rota nova, 27/11/2026: o do poste da rua da vila; o dono, 14/11/2026, "refazer para parecer
+    um tenis de verdade" e "reduzir para uma escala coerente"): um pe' de BICO PARA BAIXO, na medida de um tenis (~28 cm: 4,5 px de comprido,
+    2 de largo, 2 de alto no calcanhar, afinando para o bico), o calcanhar e a boca em cima. O canto de baixo do pe' em (x, y, z): a largura em
+    x (de x a x + 2), o comprido em y (o bico em y, a boca em y + 4,5) e a altura em z (a sola de 0,75 px do lado de fora, o peito do pe' e a
+    lingua do lado de dentro, por onde sai o cadarco). As texturas: "sola" (a borracha clara), "couro" (o cabedal na cor), "detalhe" (a
+    biqueira e a lingua, claras) e "dentro" (a boca escura). O calcado.tenis da 3I (o tenis perdido no chao) nao muda."""
+    s = 1 if sola_ao_norte else -1
+
+    def zz(a, b):
+        # a altura do pe' (de 0, a sola de fora, a 2, o peito de dentro) no z do mundo
+        return (z + a, z + b) if s == 1 else (z + 2 - b, z + 2 - a)
+
+    els = []
+    a, b = zz(0, 0.75)
+    els.append(_el((x, y, a), (x + 2, y + 4.5, b), "sola"))
+    # o cabedal: alto no calcanhar (de cima), baixo no bico (de baixo)
+    a, b = zz(0.75, 2)
+    els.append(_el((x + 0.1, y + 2.2, a), (x + 1.9, y + 4.3, b), "couro", "nsewd"))
+    a, b = zz(0.75, 1.55)
+    els.append(_el((x + 0.1, y + 0.5, a), (x + 1.9, y + 2.2, b), "couro", "nsewd"))
+    # a biqueira clara no bico
+    a, b = zz(0.75, 1.45)
+    els.append(_el((x + 0.15, y, a), (x + 1.85, y + 0.5, b), "detalhe", "nsewd"))
+    # a lingua clara no peito do pe' (do lado de dentro, por onde o cadarco sai), perto da boca
+    a, b = zz(2, 2.25)
+    els.append(_el((x + 0.55, y + 2.6, a), (x + 1.45, y + 4.2, b), "detalhe"))
+    # o colarinho do calcanhar: em cima, a boca escura (a face de cima com o "dentro": nenhuma face por cima de outra)
+    a, b = zz(0.75, 2)
+    gola = _el((x + 0.1, y + 4.3, a), (x + 1.9, y + 4.5, b), "couro", "nsewud")
+    gola["faces"]["up"] = {"texture": "#dentro"}
+    els.append(gola)
+    return els
+
+
 def sapato(x, z, giro=0.0):
     """O SAPATO SOCIAL preto perdido (a frente 3I): a sola fina, o cabedal baixo e a boca com o lado de dentro escuro."""
     rot = {"origin": [x + 1.75, 0, z + 3.5], "axis": "y", "angle": giro} if giro else None

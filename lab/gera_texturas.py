@@ -2491,9 +2491,14 @@ def letreiro_estacao():
     return _letreiro(9831, ["#2A4664", "#304E6E", "#365678"], "locomotiva", {"#": "#D8D2C6", "w": "#3E4A56", "o": "#E8C04A"})
 
 
-def _relogio(hora):
+def _relogio(hora, desgaste="inteiro"):
     """O relogio parado: o mostrador branco sujo e redondo na caixa de metal, os 12 tracos das horas (sem numero), os dois
-    ponteiros parados (a hora 0 a 3) e o vidro trincado."""
+    ponteiros parados (a hora 0 a 3). Desde a F1 da rota nova (27/11/2026; o dono, 14/11/2026: os relogios "aparecem perfeitos",
+    "variacoes com pequenas rachaduras ou quebras"), o vidro em quatro desgastes, a mesma face nos tres relogios (a estacao, o de
+    parede e o de ponto): o INTEIRO (sem a trinca fraca de antes, que nao se lia de longe e apagava a diferenca: a PROPOSTA do
+    plano), o RACHADO (as trincas claras e longas, ramificadas, com a linha escura do lado), o QUEBRADO (a estrela de trincas de um
+    ponto, os cacos que faltam e o mostrador mais escuro por baixo) e o SEM PONTEIRO (o do relogio sem o vidro: os ponteiros
+    cairam, o mostrador mais sujo)."""
     import math
     rng = np.random.default_rng(9832 + hora)
     img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#3A3734", "#433F3B", "#4C4843"])
@@ -2511,20 +2516,128 @@ def _relogio(hora):
         x = int(round(meio + 5.6 * math.sin(a)))
         y = int(round(meio - 5.6 * math.cos(a)))
         img[y, x] = hexa("#2A2724")
-    # os ponteiros parados: (hora, minuto) de cada estado
+    # os ponteiros parados: (hora, minuto) de cada estado (o sem ponteiro: so' o pino do meio)
     horas = [(10, 10), (4, 42), (7, 25), (1, 55)][hora]
-    for comprimento, angulo in ((3.6, (horas[0] % 12 + horas[1] / 60) * math.pi / 6), (5.4, horas[1] * math.pi / 30)):
-        for t in np.linspace(0, comprimento, 12):
-            x = int(round(meio + t * math.sin(angulo)))
-            y = int(round(meio - t * math.cos(angulo)))
-            img[y, x] = hexa("#1E1B19")
+    if desgaste != "sem_ponteiro":
+        for comprimento, angulo in ((3.6, (horas[0] % 12 + horas[1] / 60) * math.pi / 6), (5.4, horas[1] * math.pi / 30)):
+            for t in np.linspace(0, comprimento, 12):
+                x = int(round(meio + t * math.sin(angulo)))
+                y = int(round(meio - t * math.cos(angulo)))
+                img[y, x] = hexa("#1E1B19")
     img[7:9, 7:9] = hexa("#5A3A24")
-    # o vidro trincado: uma rachadura clara
-    x, y = int(rng.integers(3, 6)), int(rng.integers(3, 6))
-    for k in range(int(rng.integers(4, 8))):
-        if 0 <= y + k < N and 0 <= x + k // 2 < N:
-            img[y + k, x + k // 2] = img[y + k, x + k // 2] * 0.6 + hexa("#E8E4DA") * 0.4
-    return _envelhecer(img, rng, 0.04, 0.1)
+    # a trinca fraca de antes (60% do fundo, 40% de claro) saiu; os sorteios dela ficam, para o resto da textura nao mudar
+    int(rng.integers(3, 6)), int(rng.integers(3, 6))
+    int(rng.integers(4, 8))
+    img = _envelhecer(img, rng, 0.04, 0.1)
+    if desgaste == "rachado":
+        img = _trincas_do_vidro(img, hora)
+    elif desgaste == "quebrado":
+        img = _vidro_estilhacado(img, hora)
+    elif desgaste == "sem_ponteiro":
+        # sem o vidro, o po' assentou no mostrador: mais escuro e mais manchado
+        r2 = np.random.default_rng(9852 + hora)
+        img[..., :3] *= 0.9
+        img[r2.random((N, N)) < 0.10, :3] *= 0.75
+    return img
+
+
+DESGASTES_DO_RELOGIO = ("rachado", "quebrado", "sem_ponteiro")
+TRINCA_CLARA = "#ECE8DE"
+TRINCA_ESCURA = "#4A4640"
+
+
+def _dentro_do_vidro(x, y):
+    import math
+    return 0 <= x < N and 0 <= y < N and math.hypot(x - 7.5, y - 7.5) <= 6.9
+
+
+def _riscar(img, pontos, dentro=_dentro_do_vidro):
+    """A trinca pelos pontos (a linha de 1 pixel): o claro no caminho e a sombra escura logo abaixo (a luz de cima), so' no vidro; o que e'
+    escuro (os ponteiros, os tracos das horas) fica por cima, para o relogio continuar se lendo."""
+    claro, escuro = hexa(TRINCA_CLARA), hexa(TRINCA_ESCURA)
+    vistos = []
+    for (x0, y0), (x1, y1) in zip(pontos, pontos[1:]):
+        n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+        for t in np.linspace(0, 1, n * 2):
+            q = (int(round(x0 + (x1 - x0) * t)), int(round(y0 + (y1 - y0) * t)))
+            if q not in vistos and dentro(*q):
+                vistos.append(q)
+    for x, y in vistos:
+        if img[y, x, :3].mean() > 70:
+            img[y, x, :3] = claro
+    for x, y in vistos:
+        q = (x, y + 1)
+        if q not in vistos and dentro(*q) and img[q[1], q[0], :3].mean() > 70 and img[q[1], q[0], :3].mean() < 225:
+            img[q[1], q[0], :3] = img[q[1], q[0], :3] * 0.5 + escuro * 0.5
+    return vistos
+
+
+def _trincas_do_vidro(img, hora):
+    """O VIDRO RACHADO (a "pequena rachadura" do dono): uma trinca longa que entra pela beira e anda em zigue-zague ate' passar do meio, sem
+    passar nele (nao le como ponteiro), com um galho curto; as vezes, uma segunda trinca curta na beira. Clara, de 1 pixel, com a sombra
+    escura logo abaixo: legivel de 3 a 5 blocos."""
+    import math
+    rng = np.random.default_rng(9862 + hora)
+    a = rng.uniform(0, 2 * math.pi)
+    b = a + math.pi + rng.uniform(-0.7, 0.7)
+    x0, y0 = 7.5 + 6.9 * math.cos(a), 7.5 + 6.9 * math.sin(a)
+    x1, y1 = 7.5 + 5.0 * math.cos(b), 7.5 + 5.0 * math.sin(b)
+    nx, ny = -(y1 - y0), x1 - x0
+    n = math.hypot(nx, ny) or 1
+    pontos = [(x0, y0)]
+    for j in range(1, 4):
+        t = j / 4
+        desvio = rng.uniform(-1.4, 1.4)
+        px, py = x0 + (x1 - x0) * t + nx / n * desvio, y0 + (y1 - y0) * t + ny / n * desvio
+        if math.hypot(px - 7.5, py - 7.5) < 2.0:
+            px, py = px + nx / n * 2.2, py + ny / n * 2.2
+        pontos.append((px, py))
+    pontos.append((x1, y1))
+    _riscar(img, pontos)
+    gx, gy = pontos[1]
+    ga = math.atan2(y1 - y0, x1 - x0) + rng.choice([-1, 1]) * rng.uniform(0.8, 1.2)
+    comp = rng.uniform(2.5, 3.5)
+    _riscar(img, [(gx, gy), (gx + comp * math.cos(ga), gy + comp * math.sin(ga))])
+    if rng.random() < 0.5:
+        c = a + rng.uniform(1.8, 2.6)
+        cx0, cy0 = 7.5 + 6.9 * math.cos(c), 7.5 + 6.9 * math.sin(c)
+        _riscar(img, [(cx0, cy0), (cx0 - 2.2 * math.cos(c) + rng.uniform(-0.8, 0.8), cy0 - 2.2 * math.sin(c) + rng.uniform(-0.8, 0.8)),
+                      (cx0 - 4.0 * math.cos(c), cy0 - 4.0 * math.sin(c))])
+    return img
+
+
+def _vidro_estilhacado(img, hora):
+    """O VIDRO QUEBRADO: o ponto da pancada (fora do meio, o miolo esmigalhado claro), a estrela curta de 5 a 7 trincas saindo dele e 1 ou 2
+    CACOS que faltam junto dela (as fatias entre duas trincas): ali o mostrador fica mais escuro (o po', sem o vidro por cima)."""
+    import math
+    rng = np.random.default_rng(9872 + hora)
+    ang0 = rng.uniform(0, 2 * math.pi)
+    raio0 = rng.uniform(2.4, 3.4)
+    cx, cy = 7.5 + raio0 * math.cos(ang0), 7.5 + raio0 * math.sin(ang0)
+    n = int(rng.integers(5, 8))
+    angulos = sorted((2 * math.pi * k / n + rng.uniform(-0.3, 0.3)) % (2 * math.pi) for k in range(n))
+    comprimentos = [rng.uniform(3.5, 6.5) for _ in range(n)]
+    for i in sorted(int(v) for v in rng.choice(n, size=int(rng.integers(1, 3)), replace=False)):
+        a, b = angulos[i], angulos[(i + 1) % n] + (2 * math.pi if i + 1 == n else 0)
+        alcance = min(comprimentos[i], comprimentos[(i + 1) % n]) * 0.8
+        for y in range(N):
+            for x in range(N):
+                if not _dentro_do_vidro(x, y):
+                    continue
+                d = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+                t = math.atan2(y + 0.5 - cy, x + 0.5 - cx) % (2 * math.pi)
+                if 1.0 < d <= alcance and (a <= t <= b or a <= t + 2 * math.pi <= b):
+                    img[y, x, :3] *= 0.6
+    for a, comp in zip(angulos, comprimentos):
+        meio_a = a + rng.uniform(-0.2, 0.2)
+        _riscar(img, [(cx, cy), (cx + comp * 0.5 * math.cos(meio_a), cy + comp * 0.5 * math.sin(meio_a)),
+                      (cx + comp * math.cos(a), cy + comp * math.sin(a))])
+    for dx in (0, 1):
+        for dy in (0, 1):
+            x, y = int(cx) + dx, int(cy) + dy
+            if _dentro_do_vidro(x, y) and img[y, x, :3].mean() > 70:
+                img[y, x, :3] = hexa("#DAD6CC")
+    return img
 
 
 # ------------------------------------------------------------------- a logistica (o ajuste do M4A1, 07/10/2026)
@@ -2614,6 +2727,10 @@ def geradores_do_terminal():
     saida.append((m, "letreiro_estacao", letreiro_estacao))
     for h in range(4):
         saida.append((m, "relogio_%d" % h, lambda h=h: _relogio(h)))
+    # os desgastes do vidro (a F1 da rota nova, 27/11/2026): o rachado, o quebrado e o sem ponteiro de cada hora
+    for d in DESGASTES_DO_RELOGIO:
+        for h in range(4):
+            saida.append((m, "relogio_%d_%s" % (h, d), lambda h=h, d=d: _relogio(h, d)))
     # a logistica (o ajuste do M4A1): o pallet e a carga dele
     saida += [(m, "pallet_madeira", pallet_madeira), (m, "pallet_toco", pallet_toco), (m, "papelao", papelao), (m, "saco_de_rafia", saco_de_rafia),
               (m, "filme", filme), (m, "cinta", cinta)]
