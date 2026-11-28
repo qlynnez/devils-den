@@ -7,14 +7,15 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.2 (pronta em 28/11/2026)
+## ⚑ A versão mais recente: a 0.2.3 (pronta em 28/11/2026)
 
-- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.2.zip`, com o jar `devilsden-0.2.2+1.20.1.jar`
-  (MD5 `7cbd42f14ed7230448bc1d51daf33f8b`), provado no servidor em 28/11/2026 (os 214 GameTests passaram).
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.3.zip`, com o jar `devilsden-0.2.3+1.20.1.jar`
+  (MD5 `a64e2904767e928c3fa297dca9291efd`), provado no servidor em 28/11/2026 (os 214 GameTests passaram). Ela já traz tudo da 0.2.2,
+  que ficou pronta no mesmo dia e não chegou a ser instalada.
 - **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Para importar sozinho: no app da
   CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create Custom Profile**), escolha o zip acima (se o app avisar do
   arquivo de fora da CurseForge, escolha **All Files**: é o nosso jar) e, no perfil novo, **Profile Options → Memory: 6.144 MB**.
-- **O que mudou desde a 0.2.1:**
+- **O que mudou desde a 0.2.1 (o seu perfil de 26/11):**
   - **Onde se nasce (a J1):** a dificuldade escolhida na tela de criar o mundo decide. No **Easy**, no **Normal** e no **Peaceful**, numa
     calçada do miolo da cidade grande mais perto; no **Hard**, na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do
     nada, a 2 a 10 km da origem. A tela só mostra o tipo de mundo Devils Den. Os detalhes estão no item 6, abaixo.
@@ -26,6 +27,15 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
   - **Os relógios e os pendurados (a F1 da rota nova):** os relógios aparecem inteiros, rachados, tortos ou estilhaçados. O tênis
     pendurado pelos cadarços, a pipa, a armação e a sacola ficam presos no poste ou no fio, sem nada solto no ar.
   - **Por baixo (a B4 da rota nova):** a base das águas secas (o mar, as lagoas e os rios). Ainda não aparece no jogo.
+  - **As cidades 30% maiores (a J2, na 0.2.3):** as vilas, as cidades e as metrópoles ocupam 30% mais área, com os mesmos centros. Nas
+    vilas maiores entram mais prédios grandes (os bombeiros, o galpão, a delegacia, a igreja e a escola), e o hospital e o shopping
+    continuam raros como hoje.
+  - **As caixas gastas (a F3 da rota nova, na 0.2.3):** as caixas de papelão, de madeira, de plástico e de isopor aparecem inteiras ou
+    gastas: desbotadas, úmidas, rasgadas, desmanchando, lascadas, rachadas, sem canto, acinzentadas ou podres. Abrir uma caixa não muda o
+    desgaste dela.
+  - **O ônibus articulado acidentado (a F6 da rota nova, na 0.2.3):** cerca de 1 em cada 3 articulados aparece numa pose de acidente: o
+    "canivete" (as duas partes dobradas em V, de 20 a 27°), a sanfona rasgada, as duas partes desengatadas ou a de trás tombada de lado.
+    O carro que ficaria dentro dele sai do lugar.
 - **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, e as tochas postas antes não apagam.
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261126** (a 0.2.1, importada pelo agente em 27/11/2026, às 23:04, com
   os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a 0.2.0 e o seu "New World").
