@@ -21,7 +21,7 @@ import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.EstadoDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.noite.ModoDeMedida;
-import com.devilsden.criaturas.noite.ParametrosDoSusto;
+import com.devilsden.criaturas.noite.RegraDoSusto;
 import com.devilsden.criaturas.noite.RegistroDaNoite;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.dev.DevilsDenDev;
@@ -73,7 +73,7 @@ import net.minecraft.world.phys.Vec3;
  * <p>
  * <b>O susto</b> (a J3, 26/11/2026): a chave {@code susto=1} (o padrão: o jogo de hoje, com o susto que mata no escuro) ou {@code susto=0}
  * (a caçada de antes) põe a regra {@code sustoNoEscuro} no lote da calibração (no servidor do GameTest ela nasce desligada:
- * {@code ParametrosDoSusto}); no fim, ela volta a desligada. As linhas sem luz (o PARADO, o CORREDOR, o LUTADOR, o ENCAIXOTADO) medem o susto;
+ * {@code RegraDoSusto}); no fim, ela volta a desligada. As linhas sem luz (o PARADO, o CORREDOR, o LUTADOR, o ENCAIXOTADO) medem o susto;
  * a morte por ele é a do jogo, virtual ({@code [noite] susto_morte} no {@code noite.csv}).
  * <p>
  * A saída: {@code saida/sintetico/cacadas.csv} (uma linha por caçada) e {@code saida/sintetico/noite.csv} (o registro do diretor), na pasta
@@ -387,7 +387,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 			}
 			ModoDeMedida.ligar(true, true);
 			// a J3: o susto que mata no escuro na calibração pela chave (o padrão: ligado, o jogo de hoje)
-			ParametrosDoSusto.definir(this.level, config.susto());
+			RegraDoSusto.definir(this.level, config.susto());
 			DevilsDenDev.LOGGER.info("[calibracao] {} arenas ({} por política e saber), {} rodadas de {} s; as políticas {}; o saber {}; o susto {}; "
 					+ "a saída em {}", this.arenas.size(), config.arenas(), config.rodadas(), config.janelaS(),
 					config.linhas().stream().map(Linha::nome).toList(), "-", config.susto() ? "ligado" : "desligado", this.pasta);
@@ -410,7 +410,7 @@ public class GameTestsV5Calibracao implements FabricGameTest {
 
 		void desligarTudo() {
 			ModoDeMedida.ligar(false);
-			ParametrosDoSusto.definir(this.level, false);
+			RegraDoSusto.definir(this.level, false);
 			RegistroDaNoite.desligar();
 			for (long[] c : this.forcados) {
 				this.level.setChunkForced((int) c[0], (int) c[1], false);

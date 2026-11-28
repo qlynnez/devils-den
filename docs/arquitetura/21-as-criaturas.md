@@ -2505,7 +2505,7 @@ PROPOSTA do agente, cada número uma constante do `ParametrosDoSusto`.
 |---|---|
 | o escuro: a luz de BLOCO nos olhos ≤ 3 e nada que acende nas duas mãos (a emissão ≥ 8 do facho) | `main/.../percepcao/Percepcao.java` (`semLuz`, `luzDeBlocoNosOlhos`) |
 | a permissão do diretor (o campo `susto` do contexto, escrito no nascer pelo papel) | `main/.../noite/ContextoDaNoite.java` (`assusta`, `podeAssustar`) |
-| os números e a regra de jogo `sustoNoEscuro` | `main/.../noite/ParametrosDoSusto.java` |
+| os números (contas puras) e a regra de jogo `sustoNoEscuro` | `main/.../noite/ParametrosDoSusto.java` e `main/.../noite/RegraDoSusto.java` |
 | a meta: o aviso do susto, o bote ao rosto, o susto e a morte | `main/.../goals/caca/MetaDoSusto.java`, na prioridade 3 do `MetasDaCaca` |
 | a cena pela semente (o lado, os tempos, o tremor, as variantes do som) | `main/.../goals/caca/CenaDoSusto.java` (conta pura, a mesma nos dois lados) |
 | o pacote só à vítima (o AVISO, a CENA, o FIM) | `main/.../goals/caca/RedeDoSusto.java` (o canal `devilsden_criaturas:susto`) |
@@ -2587,7 +2587,9 @@ evento 108). No cliente da vítima, a `SustoNaTela`:
   parada; a de antes volta no fim);
 - **só ela se acende** no desenho, e fica PRETA: a `CamadaDoSusto` põe a pele dela de novo por cima, EMISSIVA (o `RenderType.eyes`, que o
   Iris desenha como emissivo), NA COR DA PRÓPRIA PELE (a base cinza × a tinta quase preta × 1,5, PROPOSTA): a forma se lê no escuro e a pele
-  fica escura, a mesma leitura com e sem o shader. Sobe em 1 tique, ou em 8 com o "ocultar os clarões" (`hideLightningFlash`), e cai no fim.
+  fica escura. Com um pacote de shader em uso (a API pública do Iris, por reflexão: o mod não depende do Iris), a cor vai compensada (R ×
+  0,74, G × 1,08, B × 1,37): o Devils Den Shaders esquenta o emissivo (a 4ª rodada, 28/11/2026: a mesma cor saía R57 G54 B52 no Mínimo e R77
+  G50 B38 no Ultra, a luma igual), e a compensação a deixa o mesmo carvão neutro nos 3 degraus. Sobe em 1 tique, ou em 8 com o "ocultar os clarões" (`hideLightningFlash`), e cai no fim.
   A luz de bloco do desenho (`DesenhistaDaCriatura.getBlockLightLevel`, `ParametrosDoSusto.LUZ_NO_DESENHO`) fica como botão, desligada (0).
   Nada se acende no mundo, e os outros a veem como sempre. ⚑ As rodadas de 27 e 28/11/2026: só a luz de bloco (11), ela lia pálida no
   Mínimo e ficava uma silhueta preta no Baixo e no Ultra (o shader não acende a luz de bloco do desenho); o emissivo cinza neutro (0,32) e a

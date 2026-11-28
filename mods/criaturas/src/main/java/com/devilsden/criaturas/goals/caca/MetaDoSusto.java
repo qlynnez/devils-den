@@ -14,6 +14,7 @@ import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.ParametrosDoSusto;
+import com.devilsden.criaturas.noite.RegraDoSusto;
 import com.devilsden.criaturas.percepcao.Percepcao;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -114,7 +115,7 @@ public final class MetaDoSusto extends Goal {
 		if (!(alvo instanceof ServerPlayer j) || !alvo.isAlive() || alvo.level() != level || !Percepcao.alvoValido(j)) {
 			return null;
 		}
-		if (!ParametrosDoSusto.ligado(level) || !ContextoDaNoite.podeAssustar(this.c) || DiretorDaNoite.emGraca(level, j.getUUID())) {
+		if (!RegraDoSusto.ligado(level) || !ContextoDaNoite.podeAssustar(this.c) || DiretorDaNoite.emGraca(level, j.getUUID())) {
 			// a graça: quem ela já pegou nesta noite não é escolhido como alvo (o Caca.acharQuemVe); aqui, a mesma regra pelo alvo posto
 			return null;
 		}
@@ -170,7 +171,7 @@ public final class MetaDoSusto extends Goal {
 			// o atordoar, o fogo (a fraqueza: grita, foge e se enterra), o sol, o enterrar do diretor
 			return "ela saiu da caça (" + this.c.fase() + ")";
 		}
-		if (!this.c.caca().livre() || !(this.c.level() instanceof ServerLevel level) || !ParametrosDoSusto.ligado(level)) {
+		if (!this.c.caca().livre() || !(this.c.level() instanceof ServerLevel level) || !RegraDoSusto.ligado(level)) {
 			return "a regra ou o diretor";
 		}
 		if (this.passo != Passo.SUSTO) {

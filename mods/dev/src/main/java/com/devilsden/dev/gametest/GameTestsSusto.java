@@ -13,7 +13,7 @@ import com.devilsden.criaturas.noite.ContextoDaNoite;
 import com.devilsden.criaturas.noite.DanoDaCriatura;
 import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.ModoDeMedida;
-import com.devilsden.criaturas.noite.ParametrosDoSusto;
+import com.devilsden.criaturas.noite.RegraDoSusto;
 import com.devilsden.criaturas.noite.TesteDoDiretor;
 import com.devilsden.criaturas.percepcao.Percepcao;
 
@@ -42,7 +42,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * OS GAMETESTS DO SUSTO QUE MATA NO ESCURO (a J3 da jogabilidade, 26/11/2026; a família Dev-gt-susto; o pedido da J3, a seção 5 "As provas").
  * O pedido do dono: no escuro, sem luz nenhuma, a criatura que caça chega perto e, em vez de atacar, dá o susto, e ele morre; desde a 1ª noite.
  * <p>
- * <b>A regra de jogo:</b> no servidor do GameTest, a {@code sustoNoEscuro} nasce DESLIGADA ({@code ParametrosDoSusto}: os GameTests de antes
+ * <b>A regra de jogo:</b> no servidor do GameTest, a {@code sustoNoEscuro} nasce DESLIGADA ({@code RegraDoSusto}: os GameTests de antes
  * seguem medindo a caçada de sempre no mundo plano à meia-noite, que é o escuro do susto). Cada lote daqui a LIGA no {@code @BeforeBatch} e a
  * DESLIGA no {@code @AfterBatch} (que o jogo roda também quando o teste falha ou estoura o tempo); o lote {@code j3_sem_regra} a deixa
  * desligada. CADA TESTE NUM LOTE SÓ DELE (a regra das criaturas ao ar livre: a do lote ao lado caçaria o jogador deste) e de noite (a arena
@@ -62,11 +62,11 @@ public class GameTestsSusto implements FabricGameTest {
 	// ---------------------------------------------------------------- a regra em cada lote
 
 	static void ligar(ServerLevel level) {
-		ParametrosDoSusto.definir(level, true);
+		RegraDoSusto.definir(level, true);
 	}
 
 	static void desligar(ServerLevel level) {
-		ParametrosDoSusto.definir(level, false);
+		RegraDoSusto.definir(level, false);
 		ModoDeMedida.ligar(false);
 	}
 
@@ -601,7 +601,7 @@ public class GameTestsSusto implements FabricGameTest {
 		CriaturaDoVirus c = criatura(a, 4, 11, 0x62E0L, 3);
 		GameTestsV4Abrigo.aoFim(a, 400, c, j);
 		a.runAfterDelay(LIGA, () -> {
-			a.assertFalse(ParametrosDoSusto.ligado(a.getLevel()), "a regra ligada no lote sem a regra");
+			a.assertFalse(RegraDoSusto.ligado(a.getLevel()), "a regra ligada no lote sem a regra");
 			cacar(c, j);
 		});
 		a.onEachTick(() -> a.assertFalse(assustou(c) || !nenhumRecado(j), "o susto com a regra desligada: " + recados(j)));

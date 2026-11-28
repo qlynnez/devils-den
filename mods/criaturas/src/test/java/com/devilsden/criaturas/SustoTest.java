@@ -150,6 +150,34 @@ class SustoTest {
 	}
 
 	@Test
+	void aCorDoEmissivo() {
+		// a tinta nominal da pele (0,25) e as pontas (0,21 a 0,28), com o quente do gene (o vermelho acima, o azul abaixo)
+		float[][] tintas = {{0.25F, 0.25F, 0.25F}, {0.28F, 0.26F, 0.24F}, {0.21F, 0.21F, 0.22F}};
+		// o que o Devils Den Shaders faz no emissivo (a 4ª rodada, 28/11/2026: R57 G54 B52 no Mínimo, R77 G50 B38 no Ultra)
+		double[] shader = {77.0 / 57.0, 50.0 / 54.0, 38.0 / 52.0};
+		for (float[] t : tintas) {
+			float[] sem = ParametrosDoSusto.corDoEmissivo(t[0], t[1], t[2], 1.0F, false);
+			float[] com = ParametrosDoSusto.corDoEmissivo(t[0], t[1], t[2], 1.0F, true);
+			for (int i = 0; i < 3; i++) {
+				assertEquals(t[i] * ParametrosDoSusto.EMISSIVO, sem[i], 1e-6F, "sem o shader, a pele × o emissivo");
+				assertTrue(com[i] >= 0.0F && com[i] <= 1.0F, "o canal no intervalo");
+			}
+			// o que sai na tela com o shader: a cor compensada × o que o shader faz; o mesmo carvão do Mínimo (os canais e a luma a ±8%)
+			double[] tela = {com[0] * shader[0], com[1] * shader[1], com[2] * shader[2]};
+			double lumaSem = 0.299 * sem[0] + 0.587 * sem[1] + 0.114 * sem[2];
+			double lumaTela = 0.299 * tela[0] + 0.587 * tela[1] + 0.114 * tela[2];
+			assertEquals(1.0, lumaTela / lumaSem, 0.08, "a luma com o shader e a compensação");
+			for (int i = 0; i < 3; i++) {
+				assertEquals(1.0, tela[i] / sem[i], 0.08, "o canal " + i + " com o shader e a compensação");
+			}
+		}
+		// a fração da cena: 0 apaga, a metade é a metade; e nunca passa de 1
+		assertEquals(0.0F, ParametrosDoSusto.corDoEmissivo(0.25F, 0.25F, 0.25F, 0.0F, true)[0], 1e-6F);
+		assertEquals(0.25F * ParametrosDoSusto.EMISSIVO * 0.5F, ParametrosDoSusto.corDoEmissivo(0.25F, 0.25F, 0.25F, 0.5F, false)[1], 1e-6F);
+		assertEquals(1.0F, ParametrosDoSusto.corDoEmissivo(1.0F, 1.0F, 1.0F, 1.0F, true)[2], 1e-6F);
+	}
+
+	@Test
 	void oSilencioNaContaDaMente() {
 		PlanoDaNoite plano = PlanoDaNoite.gerar(Genomas.mistura(62L), 2, ParametrosDaNoite.NORMAL, false);
 		MenteDaNoite m = new MenteDaNoite(plano, false);

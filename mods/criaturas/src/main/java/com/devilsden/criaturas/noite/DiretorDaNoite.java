@@ -150,7 +150,7 @@ public final class DiretorDaNoite {
 		ConquistasDaNoite.registrar();
 		ModoDeMedida.iniciar();
 		// a J3 (26/11/2026): a regra de jogo do susto que mata no escuro (o registro no carregar da classe)
-		ParametrosDoSusto.iniciar();
+		RegraDoSusto.iniciar();
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDaNoite::tique);
 		ServerTickEvents.END_WORLD_TICK.register(ConquistasDaNoite::vigiar);
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> KitDaPrimeiraNoite.aoEntrar(handler.player));

@@ -1,10 +1,5 @@
 package com.devilsden.criaturas.noite;
 
-import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
-import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.GameRules;
-
 /**
  * OS NÚMEROS DO SUSTO QUE MATA NO ESCURO (a J3 da jogabilidade, 26/11/2026; o pedido do dono de 22/11/2026: "Caso o cara fique no escuro ou
  * andando durante a noite sem iluminação nenhuma e tiver uma criatura por perto, ela nem ataque ele. Ela deu um jump scare [...] e aí ele
@@ -12,20 +7,10 @@ import net.minecraft.world.level.GameRules;
  * Uma classe só do susto: o {@link ParametrosDaNoite} é da J4 nesta leva. Cada número é PROPOSTA (o padrão do escopo, a seção G3), trocável
  * numa linha; o dono muda pelo que vir e ouvir na cena.
  * <p>
- * <b>A regra de jogo</b> {@code /gamerule sustoNoEscuro} (a D8 (a)): ligada, o susto vale; desligada, a caçada é a de antes (o aviso, o bote e
- * o golpe). PROPOSTA do agente: no servidor dos GameTests (a propriedade {@code -Dfabric-api.gametest} do {@code :dev:runGametest}) ela nasce
- * DESLIGADA, para os GameTests de antes (a V0, a V4, a V5, a V6) seguirem medindo a caçada de sempre no mundo plano à meia-noite, que é o
- * escuro do susto; os GameTests do susto ({@code GameTestsSusto}) e as arenas ({@code GameTestsV5Calibracao}) a ligam no lote deles. No
- * jogo (o cliente, o servidor dedicado), ela nasce ligada.
+ * Só contas e constantes, sem efeito no carregar (o teste sem o jogo as lê): a regra de jogo {@code /gamerule sustoNoEscuro} mora no
+ * {@link RegraDoSusto}.
  */
 public final class ParametrosDoSusto {
-	/** O servidor do GameTest (a Fabric API põe a propriedade no {@code runGametest}): a regra nasce desligada lá. */
-	static final boolean SERVIDOR_DE_TESTE = System.getProperty("fabric-api.gametest") != null;
-
-	/** A regra {@code /gamerule sustoNoEscuro}: ligada no jogo; desligada no servidor dos GameTests (acima). */
-	public static final GameRules.Key<GameRules.BooleanValue> REGRA = GameRuleRegistry.register("sustoNoEscuro", GameRules.Category.MOBS,
-			GameRuleFactory.createBooleanRule(!SERVIDOR_DE_TESTE));
-
 	// ---------------------------------------------------------------- os passos da meta (em tiques)
 
 	/** O aviso do susto: de 12 a 20 tiques (0,6 a 1,0 s), o tempo do aviso da investida. Quem acende a luz ou a atordoa nele escapa. */
@@ -64,6 +49,15 @@ public final class ParametrosDoSusto {
 	 * Baixo e no Ultra; com 7 e o emissivo cinza, cinza médio no Mínimo e marrom no Ultra. Fica o botão, para o dono.
 	 */
 	public static final int LUZ_NO_DESENHO = 0;
+	/** O emissivo da pele dela no auge da cena (a {@code CamadaDoSusto} do cliente), em vezes a cor da pele (a tinta). PROPOSTA. */
+	public static final float EMISSIVO = 1.5F;
+	/**
+	 * Com um pacote de shader em uso, a compensação da cor do emissivo (R, G, B): o Devils Den Shaders esquenta o emissivo (a 4ª rodada
+	 * j3-susto, 28/11/2026: a mesma cor saía R57 G54 B52 no Mínimo e R77 G50 B38 no Ultra, a luma igual: R × 1,35, G × 0,93, B × 0,73); o
+	 * inverso, na mesma luma, a deixa o mesmo carvão neutro.
+	 */
+	public static final float[] COMPENSA_O_SHADER = {0.74F, 1.08F, 1.37F};
+
 	/** O tremor da câmera no fim do susto, em graus, × o {@code screenEffectScale} do jogo (0 desliga). */
 	public static final float TREMOR_MIN = 1.5F;
 	public static final float TREMOR_MAX = 3.0F;
@@ -75,18 +69,19 @@ public final class ParametrosDoSusto {
 	private ParametrosDoSusto() {
 	}
 
-	/** Carrega a classe (a regra de jogo se registra no carregar): o {@code DiretorDaNoite.iniciar} chama. */
-	public static void iniciar() {
-		// nada: o registro da regra está no inicializador estático acima
-	}
-
-	/** A regra está ligada neste mundo? */
-	public static boolean ligado(ServerLevel level) {
-		return level.getGameRules().getBoolean(REGRA);
-	}
-
-	/** Liga ou desliga a regra (os GameTests do susto e as arenas). */
-	public static void definir(ServerLevel level, boolean ligado) {
-		level.getGameRules().getRule(REGRA).set(ligado, level.getServer());
+	/**
+	 * A cor do emissivo da pele dela (a {@code CamadaDoSusto}): a tinta da pele × o {@link #EMISSIVO} × a fração da cena, e com o shader a
+	 * {@link #COMPENSA_O_SHADER}; cada canal até 1. Conta pura.
+	 */
+	public static float[] corDoEmissivo(float r, float g, float b, float fracao, boolean comShader) {
+		float k = EMISSIVO * Math.max(0.0F, Math.min(1.0F, fracao));
+		float[] c = {r * k, g * k, b * k};
+		for (int i = 0; i < 3; i++) {
+			if (comShader) {
+				c[i] *= COMPENSA_O_SHADER[i];
+			}
+			c[i] = Math.max(0.0F, Math.min(1.0F, c[i]));
+		}
+		return c;
 	}
 }
