@@ -1,6 +1,7 @@
 package com.devilsden.ruinas.cidade;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.RelevoDeMentira;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -31,9 +33,21 @@ class PlantasEscaladasTest {
 			Predio.Tipo.HOSPITAL, Predio.Tipo.SHOPPING, Predio.Tipo.BOMBEIROS, Predio.Tipo.GALPAO);
 
 	static Rodovias mundo(boolean doJogo) {
+		return mundo(doJogo, RelevoDeMentira::chao);
+	}
+
+	/** O mundo 11 num chão dado (o relevo de mentira, ou o morro do PlantaDaRuinaTest). */
+	static Rodovias mundo(boolean doJogo, Greide.Chao chao) {
 		Povoados p = doJogo ? Povoados.doJogo(Povoados.mistura(MUNDO ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(MUNDO, x, z))
 				: HashDeAntes.povoados(MUNDO);
-		return new Rodovias(p, RelevoDeMentira::chao, HashDeAntes.vulcoes(MUNDO), (x, z) -> HashDeAntes.PESOS);
+		return new Rodovias(p, chao, HashDeAntes.vulcoes(MUNDO), (x, z) -> HashDeAntes.PESOS);
+	}
+
+	/** Os dentes do MORRO do PlantaDaRuinaTest (o relevo do save do dono, calibrado nos prédios de ruína acima de 4). */
+	private static final double[][] DENTES_DO_MORRO = {{48, 1.0}, {16, 0.8}};
+
+	static int morro(int x, int z) {
+		return RelevoDeMentira.serrilhado(x, z, 42, 0.3, DENTES_DO_MORRO);
 	}
 
 	/** O que se mede de um tipo de povoado num mundo. */
@@ -44,6 +58,8 @@ class PlantasEscaladasTest {
 		long explosoes;
 		long estabelecimentos;
 		long bloqueios;
+		long quarteiroes;
+		long estacoes;
 		int comMetro;
 		double alemDaBorda = Double.NEGATIVE_INFINITY;
 		long nanos;
@@ -101,6 +117,8 @@ class PlantasEscaladasTest {
 					c.somar(m, pl, ns);
 					c.comMetro += pl.metro() != null ? 1 : 0;
 					c.bloqueios += r.bloqueios(m).lista().size();
+					c.quarteiroes += pl.quarteiroesInteiros();
+					c.estacoes += estacoes(r, m, pl);
 				}
 			}
 		}
@@ -145,6 +163,13 @@ class PlantasEscaladasTest {
 			System.out.printf(Locale.ROOT, "[medida] J2, %s antes: %s%n", nomes[k], a[k].texto());
 			System.out.printf(Locale.ROOT, "[medida] J2, %s no jogo: %s%n", nomes[k], j[k].texto());
 		}
+		// os quarteirões inteiros da metrópole pela área (a revisão da J2, 28/11/2026: com a ordem de antes saturada, cresciam ~8%) e as estações
+		// dos compartilhados postas (o alvo pela área, limitado pelo espaço)
+		double quarteiroes = (double) j[2].quarteiroes / a[2].quarteiroes;
+		System.out.printf(Locale.ROOT, "[medida] J2, as metrópoles: os quarteirões inteiros por metrópole %.2f antes → %.2f no jogo (×%.3f); as estações dos "
+				+ "compartilhados postas por metrópole %.2f → %.2f (×%.3f)%n", (double) a[2].quarteiroes / a[2].cidades, (double) j[2].quarteiroes / j[2].cidades,
+				quarteiroes, (double) a[2].estacoes / a[2].cidades, (double) j[2].estacoes / j[2].cidades, (double) j[2].estacoes / Math.max(1, a[2].estacoes));
+		assertTrue(quarteiroes >= 1.2 && quarteiroes <= 1.4, "os quarteirões inteiros não cresceram com a área: ×" + quarteiroes);
 		// a densidade dos prédios fica a de antes (a grade enche o disco maior); as explosões crescem com a área
 		for (int k = 1; k < 3; k++) {
 			double densidade = (j[k].predios / j[k].km2) / (a[k].predios / a[k].km2);
@@ -161,5 +186,150 @@ class PlantasEscaladasTest {
 		assertTrue(j[2].bloqueios >= a[2].bloqueios, "a metrópole maior perdeu bloqueios");
 		// o metrô: o porte é o de antes; no disco maior, as linhas cabem mais, nunca menos
 		assertTrue(j[2].comMetro >= a[2].comMetro, "o metrô sumiu de uma metrópole maior");
+	}
+
+	/** As estações dos compartilhados postas na metrópole (o Sinalizacao.estacoes de cada rua da planta). */
+	static int estacoes(Rodovias r, Povoado m, PlantaDaMetropole pl) {
+		com.devilsden.ruinas.estrada.Sinalizacao s = r.sinalizacao(m);
+		Set<Long> vistas = new java.util.HashSet<>();
+		int n = 0;
+		for (Povoados.Trecho t : pl.ruas()) {
+			if (vistas.add(t.semente())) {
+				n += s.estacoes(t).size();
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * OS LIMIARES DA VILA NO MAPA DO JOGO (a revisão da J2, 28/11/2026: as provas dirigidas). O shopping a partir de 120, o hospital de 100, o
+	 * banco de 115, o 2º banco de 135 e a 2ª oficina de 120 leem o raio SORTEADO: nas vilas do mundo 11 (o mapa do jogo), nenhuma com o
+	 * shopping ou o hospital abaixo do limiar no kit planejado, e nas plantas (com o comércio) das vilas das FAIXAS (o disco no limiar e o
+	 * raio sorteado abaixo dele: de 90 a 99 o hospital, de 101 a 114 o banco, de 106 a 119 o shopping e a 2ª oficina, de 119 a 134 o 2º
+	 * banco), nenhum shopping, hospital, banco, 2º banco nem 2ª oficina abaixo do limiar. A amostra tem vila em cada faixa.
+	 */
+	@Test
+	void osLimiaresDaVilaPeloRaioSorteado() {
+		Rodovias jogo = mundo(true);
+		Povoados pj = jogo.povoados();
+		int[] limiar = {100, ComercioDaCidade.RAIO_DO_BANCO, 120, ComercioDaCidade.RAIO_DO_SEGUNDO_BANCO};
+		String[] faixas = {"o hospital (90 a 99)", "o banco (101 a 114)", "o shopping e a 2ª oficina (106 a 119)", "o 2º banco (119 a 134)"};
+		assertEquals(120, ComercioDaCidade.RAIO_DA_SEGUNDA_OFICINA);
+		int[] noKit = new int[4];
+		int[] naPlanta = new int[4];
+		int vilas = 0;
+		int plantas = 0;
+		int[] tem = new int[5];
+		for (int cx = 0; cx < 48; cx++) {
+			for (int cz = 0; cz < 48; cz++) {
+				Povoado v = pj.noDaCelula(cx, cz);
+				if (v == null || v.tipo() != Tipo.VILA) {
+					continue;
+				}
+				vilas++;
+				int s = v.raioSorteado();
+				java.util.SortedSet<String> kit = PlantaDaVila.kitPlanejado(v, pj, PlantaDaVila.tentativa(v, pj));
+				assertFalse(s < 120 && kit.contains("SHOPPING"), "o shopping no kit abaixo de 120: " + v);
+				assertFalse(s < 100 && kit.contains("HOSPITAL"), "o hospital no kit abaixo de 100: " + v);
+				boolean naFaixa = false;
+				for (int f = 0; f < 4; f++) {
+					if (s < limiar[f] && v.raio() >= limiar[f]) {
+						noKit[f]++;
+						naFaixa = true;
+					}
+				}
+				if (!naFaixa || plantas >= 160) {
+					continue;
+				}
+				plantas++;
+				for (int f = 0; f < 4; f++) {
+					naPlanta[f] += s < limiar[f] && v.raio() >= limiar[f] ? 1 : 0;
+				}
+				int bancos = 0;
+				int oficinas = 0;
+				for (Predio p : jogo.planta(v).predios()) {
+					assertFalse(p.tipo() == Predio.Tipo.SHOPPING && s < 120, "o shopping na planta abaixo de 120: " + v);
+					assertFalse(p.tipo() == Predio.Tipo.HOSPITAL && s < 100, "o hospital na planta abaixo de 100: " + v);
+					tem[0] += p.tipo() == Predio.Tipo.SHOPPING ? 1 : 0;
+					tem[1] += p.tipo() == Predio.Tipo.HOSPITAL ? 1 : 0;
+					bancos += p.tipo() == Predio.Tipo.BANCO ? 1 : 0;
+					oficinas += p.tipo() == Predio.Tipo.OFICINA ? 1 : 0;
+				}
+				assertFalse(bancos > 0 && s < ComercioDaCidade.RAIO_DO_BANCO, "o banco abaixo do limiar: " + v);
+				assertFalse(bancos > 1 && s < ComercioDaCidade.RAIO_DO_SEGUNDO_BANCO, "o 2º banco abaixo do limiar: " + v);
+				assertFalse(oficinas > 1 && s < ComercioDaCidade.RAIO_DA_SEGUNDA_OFICINA, "a 2ª oficina abaixo do limiar: " + v);
+				tem[2] += bancos > 0 ? 1 : 0;
+				tem[3] += bancos > 1 ? 1 : 0;
+				tem[4] += oficinas > 1 ? 1 : 0;
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		for (int f = 0; f < 4; f++) {
+			t.append(String.format(Locale.ROOT, "; %s: %d vilas no kit, %d nas plantas", faixas[f], noKit[f], naPlanta[f]));
+		}
+		System.out.printf(Locale.ROOT, "[medida] J2, os limiares da vila pelo raio sorteado no mapa do jogo (mundo 11): %d vilas no kit planejado, %d plantas das "
+				+ "faixas (o disco no limiar, o sorteado abaixo)%s; nas plantas, %d shoppings, %d hospitais, %d vilas com banco, %d com 2 bancos e %d com 2 "
+				+ "oficinas, nenhum abaixo do limiar%n", vilas, plantas, t, tem[0], tem[1], tem[2], tem[3], tem[4]);
+		for (int f = 0; f < 4; f++) {
+			assertTrue(naPlanta[f] > 0, "a amostra sem vila na faixa d" + faixas[f]);
+		}
+	}
+
+	/**
+	 * O RISCO 4 DO ESCOPO G2, A VILA NO MORRO (a revisão da J2, 28/11/2026): a vila não aplaina o chão, e a regra B2 do declive vale só para a
+	 * ruína; o anel novo (os prédios da vila do mapa do jogo com o meio entre o raio sorteado e o disco) põe casas no chão cru. A régua é a da
+	 * B2 (o PlantaDaRuinaTest): o pior corte ou aterro nas colunas do lote, |o chão cru − o chão do prédio| (o da vila é o piso − 1: o piso
+	 * fica um acima da rua; o da ruína é o próprio chão), acima de PlantaDaRuina.DECLIVE (4). Nas 40 vilas do teste de cima, no relevo de
+	 * mentira e no MORRO (o relevo do mundo do dono, calibrado nas ruínas): a fração no mapa de antes, no miolo do mapa do jogo (até o raio
+	 * sorteado) e no anel novo. Só mede: a decisão (a B2 nas vilas: "não agora; junto da G2", o escopo) é do integrador.
+	 */
+	@Test
+	void aVilaNoMorro() {
+		for (int w = 0; w < 2; w++) {
+			Greide.Chao chao = w == 0 ? RelevoDeMentira::chao : PlantasEscaladasTest::morro;
+			Rodovias antes = mundo(false, chao);
+			Rodovias jogo = mundo(true, chao);
+			long[] n = new long[6];
+			int vilas = 0;
+			for (int cx = 0; cx < 48 && vilas < 40; cx++) {
+				for (int cz = 0; cz < 48 && vilas < 40; cz++) {
+					Povoado va = antes.povoados().noDaCelula(cx, cz);
+					Povoado vj = jogo.povoados().noDaCelula(cx, cz);
+					if (va == null || va.tipo() != Tipo.VILA) {
+						continue;
+					}
+					vilas++;
+					for (Predio p : antes.planta(va).predios()) {
+						if (p.tipo() != Predio.Tipo.PRACA) {
+							n[0]++;
+							n[1] += piorDeclive(chao, p) > PlantaDaRuina.DECLIVE ? 1 : 0;
+						}
+					}
+					for (Predio p : jogo.planta(vj).predios()) {
+						if (p.tipo() != Predio.Tipo.PRACA) {
+							int k = vj.distancia((p.x0() + p.x1() + 1) / 2.0, (p.z0() + p.z1() + 1) / 2.0) > vj.raioSorteado() ? 4 : 2;
+							n[k]++;
+							n[k + 1] += piorDeclive(chao, p) > PlantaDaRuina.DECLIVE ? 1 : 0;
+						}
+					}
+				}
+			}
+			System.out.printf(Locale.ROOT, "[medida] J2, a vila no %s (o risco 4: o corte ou o aterro acima de %d nas colunas do lote), %d vilas: antes %d de %d "
+					+ "prédios (%.1f%%); no jogo, o miolo (até o raio sorteado) %d de %d (%.1f%%) e o ANEL NOVO %d de %d (%.1f%%)%n", w == 0 ? "relevo" : "morro",
+					PlantaDaRuina.DECLIVE, vilas, n[1], n[0], 100.0 * n[1] / Math.max(1, n[0]), n[3], n[2], 100.0 * n[3] / Math.max(1, n[2]), n[5], n[4],
+					100.0 * n[5] / Math.max(1, n[4]));
+			assertTrue(n[4] > 0, "nenhum prédio no anel novo");
+		}
+	}
+
+	/** O pior corte ou aterro do prédio da vila: |o chão cru − (o piso − 1)| nas colunas do lote. */
+	static int piorDeclive(Greide.Chao chao, Predio p) {
+		int pior = 0;
+		for (int x = p.x0(); x <= p.x1(); x++) {
+			for (int z = p.z0(); z <= p.z1(); z++) {
+				pior = Math.max(pior, Math.abs(chao.em(x, z) - (p.piso() - 1)));
+			}
+		}
+		return pior;
 	}
 }

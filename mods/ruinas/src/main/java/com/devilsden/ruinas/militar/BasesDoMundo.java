@@ -620,24 +620,42 @@ public final class BasesDoMundo {
 		return l;
 	}
 
-	/** Os bloqueios crus (os das entradas e os dos acessos, antes da regra) a até VISTA_DA_REGRA da rodovia, guardados pela semente dela. */
-	private List<BloqueiosMilitares.Bloqueio> aVistaDe(Trecho t) {
+	/**
+	 * A CHAVE DAS PROVAS (a revisão da J2, 28/11/2026): true, a vista monta pela caixa da rodovia, como antes do filtro da polilinha (a conta
+	 * do RegraDaJ2DosBloqueiosTest, num BasesDoMundo só dela). No jogo, nunca.
+	 */
+	boolean pelaCaixa;
+
+	/** O que este BasesDoMundo já montou (as provas): {as metrópoles com os bloqueios crus, as bases com a planta crua}. */
+	int[] montados() {
+		return new int[] {this.crus.size(), this.plantas.size()};
+	}
+
+	/** A caixa {x0, z0, x1, z1} dos pontos da rodovia. */
+	static int[] caixaDe(Trecho t) {
+		int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+		for (int i = 0; i < t.xs().length; i++) {
+			c[0] = Math.min(c[0], (int) Math.floor(t.xs()[i]));
+			c[1] = Math.min(c[1], (int) Math.floor(t.zs()[i]));
+			c[2] = Math.max(c[2], (int) Math.ceil(t.xs()[i]));
+			c[3] = Math.max(c[3], (int) Math.ceil(t.zs()[i]));
+		}
+		return c;
+	}
+
+	/**
+	 * Os bloqueios crus (os das entradas e os dos acessos, antes da regra) a até VISTA_DA_REGRA da rodovia, guardados pela semente dela. Só
+	 * as metrópoles e as bases que podem ter um bloqueio à vista da POLILINHA são montadas (a revisão da J2, 28/11/2026: pela caixa da
+	 * rodovia, a 1ª consulta montava as de toda a caixa; o resultado é o mesmo, o RegraDaJ2DosBloqueiosTest confere).
+	 */
+	List<BloqueiosMilitares.Bloqueio> aVistaDe(Trecho t) {
 		List<BloqueiosMilitares.Bloqueio> guardada = this.aVista.get(t.semente());
 		if (guardada != null) {
 			return guardada;
 		}
-		int x0 = Integer.MAX_VALUE;
-		int z0 = Integer.MAX_VALUE;
-		int x1 = Integer.MIN_VALUE;
-		int z1 = Integer.MIN_VALUE;
-		for (int i = 0; i < t.xs().length; i++) {
-			x0 = Math.min(x0, (int) Math.floor(t.xs()[i]));
-			z0 = Math.min(z0, (int) Math.floor(t.zs()[i]));
-			x1 = Math.max(x1, (int) Math.ceil(t.xs()[i]));
-			z1 = Math.max(z1, (int) Math.ceil(t.zs()[i]));
-		}
+		int[] c = caixaDe(t);
 		List<BloqueiosMilitares.Bloqueio> l = new ArrayList<>();
-		for (BloqueiosMilitares.Bloqueio b : this.crusPerto(x0, z0, x1, z1, VISTA_DA_REGRA + 8)) {
+		for (BloqueiosMilitares.Bloqueio b : this.crusPerto(c[0], c[1], c[2], c[3], VISTA_DA_REGRA + 8, t, null)) {
 			if (distancia(b.caixa(), t) <= VISTA_DA_REGRA) {
 				l.add(b);
 			}
@@ -652,11 +670,44 @@ public final class BasesDoMundo {
 
 	/** Os bloqueios CRUS (antes da regra da J2) cuja caixa encosta no retângulo alargado de 'folga': a mesma busca do bloqueiosPerto. */
 	List<BloqueiosMilitares.Bloqueio> crusPerto(int x0, int z0, int x1, int z1, double folga) {
+		return this.crusPerto(x0, z0, x1, z1, folga, null, null);
+	}
+
+	/**
+	 * A CONTA da vista da rodovia t (só as provas; nada é montado): {as metrópoles que a caixa da rodovia montaria, as que a polilinha
+	 * monta, as bases pela caixa, pela polilinha}.
+	 */
+	int[] montadosNaVista(Trecho t) {
+		int[] c = caixaDe(t);
+		int[] conta = new int[4];
+		this.crusPerto(c[0], c[1], c[2], c[3], VISTA_DA_REGRA + 8, t, conta);
+		return conta;
+	}
+
+	/**
+	 * O crusPerto com a POLILINHA da rodovia 't' (ou null: só a caixa). A metrópole só é montada (o bloqueiosCrus) se o centro dela fica a até
+	 * raio + ATE + 120 + 'folga' dos pontos da rodovia (os do distancia, de 16 em 16): a caixa de todo bloqueio dela fica a até raio + ATE +
+	 * 120 do centro (a mesma conta da caixa), e o de fora não ficaria a até 'folga' de nenhum ponto. A base só é montada (o plantaCrua) se o
+	 * alcance dela alargado de ALEM_DO_ALCANCE (onde a caixa do bloqueio dela fica) fica a até 'folga' dos pontos. 'conta' (ou null): só
+	 * conta, sem montar ({as metrópoles pela caixa, pela polilinha, as bases pela caixa, pela polilinha}).
+	 */
+	private List<BloqueiosMilitares.Bloqueio> crusPerto(int x0, int z0, int x1, int z1, double folga, Trecho t, int[] conta) {
 		Map<String, BloqueiosMilitares.Bloqueio> saida = new TreeMap<>();
 		double alcance = 600 + BloqueiosMilitares.ATE + 120 + folga;
 		int celulas = (int) Math.ceil((Math.max(x1 - x0, z1 - z0) / 2.0 + alcance) / Povoados.CELULA_VILA) + 1;
 		for (Povoado c : this.povoados.nosPerto(Math.floorDiv(x0 + x1, 2), Math.floorDiv(z0 + z1, 2), celulas)) {
-			if (c.tipo() != Povoados.Tipo.METROPOLE || Industrias.distancia(x0, z0, x1, z1, c.x(), c.z()) > c.raio() + BloqueiosMilitares.ATE + 120 + folga) {
+			double ate = c.raio() + BloqueiosMilitares.ATE + 120 + folga;
+			if (c.tipo() != Povoados.Tipo.METROPOLE || Industrias.distancia(x0, z0, x1, z1, c.x(), c.z()) > ate) {
+				continue;
+			}
+			if (conta != null) {
+				conta[0]++;
+			}
+			if (t != null && !this.pelaCaixa && distancia(new int[] {c.x(), c.z(), c.x(), c.z()}, t) > ate) {
+				continue;
+			}
+			if (conta != null) {
+				conta[1]++;
 				continue;
 			}
 			for (BloqueiosMilitares.Bloqueio b : this.bloqueiosCrus(c).lista()) {
@@ -666,6 +717,19 @@ public final class BasesDoMundo {
 			}
 		}
 		for (Sitio s : this.bases.sitiosPerto(x0, z0, x1, z1, folga + ALEM_DO_ALCANCE)) {
+			if (conta != null) {
+				conta[2]++;
+			}
+			if (t != null && !this.pelaCaixa) {
+				int[] a = s.alcance();
+				if (distancia(new int[] {a[0] - ALEM_DO_ALCANCE, a[1] - ALEM_DO_ALCANCE, a[2] + ALEM_DO_ALCANCE, a[3] + ALEM_DO_ALCANCE}, t) > folga) {
+					continue;
+				}
+			}
+			if (conta != null) {
+				conta[3]++;
+				continue;
+			}
 			BloqueiosMilitares.Bloqueio b = this.plantaCrua(s).bloqueio();
 			if (b != null && encosta(b, x0, z0, x1, z1, folga)) {
 				saida.putIfAbsent(chave(b), b);

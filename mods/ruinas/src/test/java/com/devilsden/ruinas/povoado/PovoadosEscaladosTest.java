@@ -10,6 +10,7 @@ import java.util.Locale;
 
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.povoado.Povoados.Densidade;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -218,6 +219,8 @@ class PovoadosEscaladosTest {
 		int metropoles = 0;
 		int vilas = 0;
 		int peloDisco = 0;
+		int[] kitA = new int[KIT.length + 1];
+		int[] kitJ = new int[KIT.length + 1];
 		Povoados pa = antes();
 		Povoados pj = jogo();
 		for (int cx = 0; cx < celulas; cx++) {
@@ -244,23 +247,60 @@ class PovoadosEscaladosTest {
 				vilas++;
 				contar(a, va);
 				contar(j, vj);
+				// o KIT PLANEJADO (a revisão da J2, 28/11/2026): a tentativa e o kit da base (o de antes da área) são os mesmos nos dois mapas; as
+				// vagas a mais do mapa do jogo pulam o hospital e o shopping
+				int t = PlantaDaVila.tentativa(va, pa);
+				assertEquals(t, PlantaDaVila.tentativa(vj, pj), "a tentativa (a vocação) mudou com a escala: " + vj);
+				assertEquals(PlantaDaVila.kitDaBase(va, pa, t), PlantaDaVila.kitDaBase(vj, pj, t), "o kit da base mudou com a escala: " + vj);
+				contarKit(kitA, PlantaDaVila.kitPlanejado(va, pa, t));
+				contarKit(kitJ, PlantaDaVila.kitPlanejado(vj, pj, t));
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] J2, as proporções (antes = no jogo, pelo raio sorteado): de %d metrópoles, o porte do metrô %.1f%%, o aeroporto "
-				+ "%.1f%%, o internacional %.1f%% dos aeroportos (pelo DISCO, o metrô iria a %.1f%%); de %d vilas, o hospital %.1f%%, o shopping %.1f%%, "
-				+ "o banco %.1f%%, o 2º banco %.1f%%, a 2ª oficina %.1f%%%n", metropoles, 100.0 * j[0] / metropoles, 100.0 * j[1] / metropoles,
-				100.0 * j[2] / Math.max(1, j[1]), 100.0 * peloDisco / metropoles, vilas, 100.0 * j[3] / vilas, 100.0 * j[4] / vilas,
-				100.0 * j[5] / vilas, 100.0 * j[6] / vilas, 100.0 * j[7] / vilas);
-		for (int k = 0; k < a.length; k++) {
-			assertEquals(a[k], j[k], "a proporção " + k + " mudou com a escala");
+				+ "%.1f%%, o internacional %.1f%% dos aeroportos (pelo DISCO, o metrô iria a %.1f%%); de %d vilas, a ELEGIBILIDADE (o raio sorteado no "
+				+ "limiar): ao hospital %.1f%%, ao shopping %.1f%%, ao banco %.1f%%, ao 2º banco %.1f%%, à 2ª oficina %.1f%%%n", metropoles,
+				100.0 * j[0] / metropoles, 100.0 * j[1] / metropoles, 100.0 * j[2] / Math.max(1, j[1]), 100.0 * peloDisco / metropoles, vilas,
+				100.0 * j[3] / vilas, 100.0 * j[4] / vilas, 100.0 * j[5] / vilas, 100.0 * j[6] / vilas, 100.0 * j[7] / vilas);
+		StringBuilder kit = new StringBuilder();
+		for (int k = 0; k < KIT.length; k++) {
+			kit.append(String.format(Locale.ROOT, "%s %.1f%% → %.1f%%; ", KIT[k], 100.0 * kitA[k] / vilas, 100.0 * kitJ[k] / vilas));
 		}
+		System.out.printf(Locale.ROOT, "[medida] J2, o kit planejado das %d vilas (o kitPlanejado na tentativa, antes → no jogo): %so kit médio %.2f → %.2f%n",
+				vilas, kit, (double) kitA[KIT.length] / vilas, (double) kitJ[KIT.length] / vilas);
+		for (int k = 0; k < a.length; k++) {
+			assertEquals(a[k], j[k], "a elegibilidade " + k + " mudou com a escala");
+		}
+		// o hospital e o shopping (os de limiar, um por vila: o pedido 3.4) na mesma fração; os outros crescem com a área
+		for (int k = 0; k < KIT.length; k++) {
+			if (KIT[k].equals("HOSPITAL") || KIT[k].equals("SHOPPING")) {
+				assertEquals(kitA[k], kitJ[k], "a fração de vilas com " + KIT[k] + " no kit planejado mudou com a escala");
+			} else {
+				assertTrue(kitJ[k] >= kitA[k], KIT[k] + ": menos vilas com ele no mapa do jogo");
+			}
+		}
+		assertTrue(kitJ[KIT.length] > kitA[KIT.length], "o kit planejado não cresceu com a área");
 		double metro = (double) j[0] / metropoles;
 		double aeroporto = (double) j[1] / metropoles;
 		assertTrue(metro > 0.33 && metro < 0.42, "o metrô fora de ~37%: " + metro);
 		assertTrue(aeroporto > 0.17 && aeroporto < 0.24, "o aeroporto fora de ~20%: " + aeroporto);
 	}
 
-	/** As proporções que o raio sorteado decide (a lista da J2, linhas 8 a 10 e 16). */
+	/** Os estabelecimentos grandes da vila, na ordem de antes. */
+	private static final String[] KIT = {"IGREJA", "MERCADO", "ESCOLA", "DELEGACIA", "HOSPITAL", "SHOPPING", "BOMBEIROS", "GALPAO"};
+
+	/** Soma o kit: cada tipo e, na última posição, o tamanho. */
+	private static void contarKit(int[] n, java.util.SortedSet<String> kit) {
+		for (int k = 0; k < KIT.length; k++) {
+			n[k] += kit.contains(KIT[k]) ? 1 : 0;
+		}
+		n[KIT.length] += kit.size();
+	}
+
+	/**
+	 * A ELEGIBILIDADE que o raio sorteado decide (a lista da J2, linhas 8 a 10 e 16): o metrô e o aeroporto pela conta deles; nas vilas, só o
+	 * raio sorteado no limiar (igual nos dois mapas por construção: a fração de vilas com cada um no kit é a conta de cima, e os limiares na
+	 * planta, o PlantasEscaladasTest).
+	 */
 	private static void contar(int[] n, Povoado p) {
 		if (p.tipo() == Tipo.METROPOLE) {
 			n[0] += PlantaDoMetro.porteDoMetro(p) ? 1 : 0;
@@ -273,6 +313,78 @@ class PovoadosEscaladosTest {
 		n[5] += p.raioSorteado() >= com.devilsden.ruinas.cidade.ComercioDaCidade.RAIO_DO_BANCO ? 1 : 0;
 		n[6] += p.raioSorteado() >= com.devilsden.ruinas.cidade.ComercioDaCidade.RAIO_DO_SEGUNDO_BANCO ? 1 : 0;
 		n[7] += p.raioSorteado() >= com.devilsden.ruinas.cidade.ComercioDaCidade.RAIO_DA_SEGUNDA_OFICINA ? 1 : 0;
+	}
+
+	/**
+	 * A VILA NUNCA SOBRE A METRÓPOLE (a revisão da J2, 28/11/2026): a regra da vila perto da metrópole lê o raio sorteado, e os dois discos
+	 * crescem; num pedaço grande (2.000 × 2.000 células de vila, 4.096 × 4.096 km; só os povoados, segundos), o mapa do jogo apara o disco da
+	 * vila que chegaria a menos de FOLGA_DA_VILA_NA_METROPOLE de uma metrópole. As mesmas vilas nos dois mapas (nenhuma some), os mesmos
+	 * centros, sementes e raios sorteados; quantos pares se sobreporiam sem a apara, quantas vilas aparadas e as menores folgas.
+	 */
+	@Test
+	void aVilaNuncaSobreAMetropole() {
+		assertEquals(com.devilsden.ruinas.cidade.PlantaDaMetropole.FORA_DO_CHAO, Povoados.FOLGA_DA_VILA_NA_METROPOLE);
+		assertEquals(593, Povoados.MAIOR_DISCO);
+		Povoados a = antes();
+		Povoados j = jogo();
+		int lado = 2000;
+		int vilas = 0;
+		int sobrepostas = 0;
+		int aparadas = 0;
+		int menorDisco = Integer.MAX_VALUE;
+		double menorAntes = Double.MAX_VALUE;
+		double menorSemAApara = Double.MAX_VALUE;
+		double menorNoJogo = Double.MAX_VALUE;
+		String pior = "";
+		long t0 = System.nanoTime();
+		for (int cx = 0; cx < lado; cx++) {
+			for (int cz = 0; cz < lado; cz++) {
+				Povoado va = a.noDaCelula(cx, cz);
+				Povoado vj = j.noDaCelula(cx, cz);
+				assertEquals(va == null, vj == null, "a célula de vila mudou");
+				if (va == null || va.tipo() != Tipo.VILA) {
+					continue;
+				}
+				assertEquals(Tipo.VILA, vj.tipo());
+				assertEquals(va.x(), vj.x());
+				assertEquals(va.z(), vj.z());
+				assertEquals(va.semente(), vj.semente());
+				assertEquals(va.raio(), vj.raioSorteado());
+				vilas++;
+				int semAApara = disco(va.raio());
+				assertTrue(vj.raio() <= semAApara && vj.raio() >= 1, "o disco da vila");
+				if (vj.raio() < semAApara) {
+					aparadas++;
+					menorDisco = Math.min(menorDisco, vj.raio());
+				}
+				int mx = Math.floorDiv(va.x(), Povoados.CELULA_METROPOLE);
+				int mz = Math.floorDiv(va.z(), Povoados.CELULA_METROPOLE);
+				for (int i = -1; i <= 1; i++) {
+					for (int k = -1; k <= 1; k++) {
+						Povoado ma = a.metropoleDaCelula(mx + i, mz + k);
+						Povoado mj = j.metropoleDaCelula(mx + i, mz + k);
+						if (ma == null) {
+							continue;
+						}
+						double d = ma.distancia(va.x(), va.z());
+						menorAntes = Math.min(menorAntes, d - ma.raio() - va.raio());
+						double sem = d - mj.raio() - semAApara;
+						sobrepostas += sem < 0 ? 1 : 0;
+						if (sem < menorSemAApara) {
+							menorSemAApara = sem;
+							pior = vj + " / " + mj;
+						}
+						menorNoJogo = Math.min(menorNoJogo, d - mj.raio() - vj.raio());
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] J2, a vila sobre a metrópole em %d × %d células de vila (%d vilas): a menor folga vila-metrópole antes %.1f; no jogo "
+				+ "sem a apara %.1f (%s), %d pares sobrepostos; com a apara: %d vilas aparadas (o menor disco %d), a menor folga %.1f; %.1f s%n", lado, lado,
+				vilas, menorAntes, menorSemAApara, pior, sobrepostas, aparadas, aparadas > 0 ? menorDisco : 0, menorNoJogo, (System.nanoTime() - t0) / 1e9);
+		assertTrue(menorNoJogo >= Povoados.FOLGA_DA_VILA_NA_METROPOLE, "uma vila a menos de " + Povoados.FOLGA_DA_VILA_NA_METROPOLE + " de uma metrópole: "
+				+ menorNoJogo);
+		assertTrue(sobrepostas > 0 && aparadas >= sobrepostas, "a apara não foi exercitada: " + sobrepostas + " sobrepostas, " + aparadas + " aparadas");
 	}
 
 	@Test

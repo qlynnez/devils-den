@@ -203,4 +203,62 @@ public final class FachadasDaJ2 {
 		}
 		return new Conta(sorteados, semSaida);
 	}
+
+	/**
+	 * A REGRA SÓ NOS PRÉDIOS 'mudaveis' (a revisão da J2, 28/11/2026: a metrópole com a queda de avião, em que a regra roda antes do plano da
+	 * queda, que lê as sementes; o comércio vem depois, longe da queda, e os prédios que ele trocou passam por aqui): cada um, na ordem da
+	 * lista, olha TODOS os outros do mesmo grupo à vista (antes e depois dele) e, se repetiria a fachada de algum, sorteia de novo a semente
+	 * como no naoRepetir. Os outros não mudam. No mapa de antes (e dentro do semARegra), nada.
+	 */
+	public static Conta naoRepetirSo(List<Predio> predios, Povoado cidade, java.util.SortedSet<Integer> mudaveis) {
+		if (cidade.escalaDaArea() <= 1 || SEM_A_REGRA.get() || mudaveis.isEmpty()) {
+			return Conta.NADA;
+		}
+		int sorteados = 0;
+		int semSaida = 0;
+		Map<Integer, Long> fachadas = new HashMap<>();
+		for (int i : mudaveis) {
+			Predio p = predios.get(i);
+			if (!entra(p.tipo())) {
+				continue;
+			}
+			List<Long> aVista = new ArrayList<>();
+			for (int j = 0; j < predios.size(); j++) {
+				Predio q = predios.get(j);
+				if (j != i && q.tipo() == p.tipo() && q.estilo() == p.estilo() && larguraNoNorte(q) == larguraNoNorte(p) && entre(p, q) <= ALCANCE) {
+					aVista.add(fachadas.computeIfAbsent(j, k -> fachada(predios.get(k))));
+				}
+			}
+			if (aVista.isEmpty() || !aVista.contains(fachadas.computeIfAbsent(i, k -> fachada(p)))) {
+				continue;
+			}
+			Predio novo = null;
+			for (int k = 1; k <= TENTATIVAS && novo == null; k++) {
+				Predio q = comSemente(p, semente(p.semente(), k));
+				long fq = fachada(q);
+				if (!aVista.contains(fq)) {
+					novo = q;
+					fachadas.put(i, fq);
+				}
+			}
+			if (novo == null) {
+				semSaida++;
+				continue;
+			}
+			predios.set(i, novo);
+			sorteados++;
+		}
+		return new Conta(sorteados, semSaida);
+	}
+
+	/** Os índices da lista 'depois' com outro prédio que o da 'antes' no mesmo lugar (os de depois do fim dela também); 'antes' null: nenhum. */
+	public static java.util.SortedSet<Integer> trocados(List<Predio> antes, List<Predio> depois) {
+		java.util.SortedSet<Integer> s = new java.util.TreeSet<>();
+		for (int i = 0; antes != null && i < depois.size(); i++) {
+			if (i >= antes.size() || antes.get(i) != depois.get(i)) {
+				s.add(i);
+			}
+		}
+		return s;
+	}
 }

@@ -22,7 +22,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * A REGRA DA J2 DA FACHADA (28/11/2026; FachadasDaJ2.naoRepetir, chamada no fim do PlantaDaVila.de e do PlantaDaMetropole.de), nas plantas
  * das vilas e das metrópoles do MAPA DO JOGO dos mundos 11 e 22 (as metrópoles do mundo inteiro e as vilas de uma janela de 24 x 24 km no
  * meio): o ANTES são as plantas sem a regra (a chave de teste FachadasDaJ2.semARegra, num Rodovias só dele) e o DEPOIS as plantas do
- * Rodovias com o gancho. A planta com o gancho é a de antes com a regra à parte (na metrópole com a queda de avião, a de antes); com o
+ * Rodovias com o gancho. A planta com o gancho é a de antes com a regra à parte (na metrópole sorteada para a queda de avião, a regra roda
+ * antes do plano dela: a revisão de 28/11/2026, e ali só os pares que sobram contam: nenhum); com o
  * gancho, nenhum par de prédios do mesmo tipo (fora a casa e o sobrado) à vista um do outro (FachadasDaJ2.ALCANCE) com a mesma fachada; só
  * a semente muda (o mesmo tipo, o mesmo lote, os mesmos andares, o mesmo estilo, a mesma frente e o mesmo estado), e a semente nova não
  * repete nenhuma da planta. As contas antes e depois. E no MAPA DE ANTES a regra não mexe em nada.
@@ -94,6 +95,8 @@ class FachadasDaJ2Test {
 		int sorteados = 0;
 		int semSaida = 0;
 		int comQueda = 0;
+		int comLugar = 0;
+		int naQuedaAntes = 0;
 		for (long sal : new long[] {11, 22}) {
 			// o ANTES: as plantas sem a regra (a chave de teste FachadasDaJ2.semARegra), num Rodovias só dele (ele guarda as plantas); o DEPOIS:
 			// as plantas de outro Rodovias, com o gancho (a regra no fim do PlantaDaVila.de e do PlantaDaMetropole.de)
@@ -102,23 +105,26 @@ class FachadasDaJ2Test {
 			for (Povoado c : cidades(comRegra)) {
 				List<Predio> deAntes = FachadasDaJ2.semARegra(() -> List.copyOf(predios(semRegra, c)));
 				List<Predio> l = predios(comRegra, c);
-				// o gancho é a regra no fim da planta: a planta de antes com a regra à parte é a planta com o gancho (na metrópole com a queda de
-				// avião, a regra não roda, como o posto de saúde)
-				boolean queda = c.tipo() == Povoados.Tipo.METROPOLE && comRegra.plantaDaMetropole(c).queda() != null;
-				List<Predio> esperada = new ArrayList<>(deAntes);
-				FachadasDaJ2.Conta conta = queda ? FachadasDaJ2.Conta.NADA : FachadasDaJ2.naoRepetir(esperada, c);
-				assertEquals(esperada, l, () -> "a planta com o gancho não é a de antes com a regra: " + c);
 				int a = pares(deAntes);
 				int d = pares(l);
 				cidades++;
 				predios += l.size();
 				antes += a;
-				if (queda) {
+				// a metrópole SORTEADA para a queda de avião (com o lugar ou sem): a regra roda antes do plano dela, que lê as sementes (a revisão
+				// de 28/11/2026), e só os prédios que o comércio trocou depois passam por ela de novo; a planta não é mais a de antes com a regra à
+				// parte (o plano e o lugar podem mudar), e a conta é a dos pares que sobram
+				if (c.tipo() == Povoados.Tipo.METROPOLE && comRegra.plantaDaMetropole(c).quedaSorteada() != null) {
 					comQueda++;
+					comLugar += comRegra.plantaDaMetropole(c).queda() != null ? 1 : 0;
+					naQuedaAntes += a;
 					naQueda += d;
-				} else {
-					depois += d;
+					continue;
 				}
+				// nas outras, o gancho é a regra no fim da planta: a planta de antes com a regra à parte é a planta com o gancho
+				List<Predio> esperada = new ArrayList<>(deAntes);
+				FachadasDaJ2.Conta conta = FachadasDaJ2.naoRepetir(esperada, c);
+				assertEquals(esperada, l, () -> "a planta com o gancho não é a de antes com a regra: " + c);
+				depois += d;
 				sorteados += conta.sorteados();
 				semSaida += conta.semSaida();
 				assertEquals(deAntes.size(), l.size());
@@ -133,18 +139,19 @@ class FachadasDaJ2Test {
 						assertEquals(p, q);
 					}
 				}
-				if (!queda) {
-					assertTrue(d <= conta.semSaida(), "a fachada repetida à vista com o gancho: " + c);
-				}
+				assertTrue(d <= conta.semSaida(), "a fachada repetida à vista com o gancho: " + c);
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] a regra da J2 da fachada no mapa do jogo (os mundos 11 e 22: as metrópoles e as vilas da janela): %d cidades"
-				+ " (%d com a queda de avião, sem a regra), %d prédios; os pares com a mesma fachada à vista (a até %d) sem a regra %d, com o gancho %d (e %d nas"
-				+ " metrópoles com a queda); %d prédios sortearam de novo, %d sem saída; %.1f s%n", cidades, comQueda, predios, FachadasDaJ2.ALCANCE, antes,
-				depois, naQueda, sorteados, semSaida, (System.nanoTime() - t0) / 1e9);
+				+ " (%d sorteadas para a queda de avião, %d com o lugar: a regra antes do plano), %d prédios; os pares com a mesma fachada à vista (a até %d) sem"
+				+ " a regra %d, com o gancho %d; nas sorteadas para a queda, %d sem a regra e %d com ela; %d prédios sortearam de novo, %d sem saída; %.1f s%n",
+				cidades, comQueda, comLugar, predios, FachadasDaJ2.ALCANCE, antes, depois, naQuedaAntes, naQueda, sorteados, semSaida,
+				(System.nanoTime() - t0) / 1e9);
 		assertTrue(antes > 0, "nenhum par sem a regra: a janela não mede nada");
 		assertTrue(sorteados > 0, "o gancho não sorteou nenhum prédio de novo");
 		assertEquals(semSaida, depois, "a fachada repetida à vista com o gancho");
+		assertTrue(comLugar > 0, "nenhuma metrópole com a queda de avião na amostra");
+		assertEquals(0, naQueda, "a fachada repetida à vista numa metrópole com a queda de avião");
 	}
 
 	@Test

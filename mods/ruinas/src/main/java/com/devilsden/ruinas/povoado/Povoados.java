@@ -159,6 +159,17 @@ public final class Povoados {
 	 * na ÁREA, às ~19:05: o raio do disco é o sorteado × √1,3 (~1,14). A vila de 103 a 171, a metrópole de 433 a 593, a ruína de 16 a 39.
 	 */
 	public static final double ESCALA_DO_JOGO = 1.3;
+	/**
+	 * O MAIOR DISCO do mapa do jogo: a metrópole de raio sorteado 520 vezes √1,3 (593). As BUSCAS que somavam o raio da maior metrópole (o
+	 * Ferrovias.ALCANCE_DO_PAR e o Pistas.ALCANCE_DA_BUSCA) somam este (a revisão da J2, 28/11/2026): quem passa é a geometria de cada um, e
+	 * a saída do mapa de antes não muda.
+	 */
+	public static final int MAIOR_DISCO = (int) Math.round(520 * Math.sqrt(ESCALA_DO_JOGO));
+	/**
+	 * A FOLGA da vila até o disco de uma metrópole no mapa do jogo (a revisão da J2, 28/11/2026): o chão aplainado da metrópole vai até 16
+	 * depois da borda dela (o PlantaDaMetropole.FORA_DO_CHAO). O disco da vila que chegaria mais perto é aparado (o calcularNo).
+	 */
+	public static final int FOLGA_DA_VILA_NA_METROPOLE = 16;
 	/** O sal do dado da conta pela área (Povoado.pelaArea): a faixa da J2, 0xA1FA_61NN (o SaisTest). */
 	static final long SAL_DA_AREA = 0xA1FA_6100L;
 
@@ -318,7 +329,30 @@ public final class Povoados {
 				return null;
 			}
 		}
-		return this.sortear(Tipo.VILA, 2, cx, cz, CELULA_VILA, CHANCE_VILA, 90, 150);
+		Povoado vila = this.sortear(Tipo.VILA, 2, cx, cz, CELULA_VILA, CHANCE_VILA, 90, 150);
+		return vila == null || this.escalaDoRaio == 1 ? vila : this.aparada(vila);
+	}
+
+	/**
+	 * A VILA APARADA no mapa do jogo (a revisão da J2, 28/11/2026): a regra da vila perto da metrópole (o calcularNo) lê o raio sorteado, e os
+	 * dois discos crescem; no pior caso, o disco da vila passaria por cima do da metrópole (em 4.096 × 4.096 km do sal do PovoadosTest, 2
+	 * pares, o pior a 20 blocos: o PovoadosEscaladosTest). O disco da vila fica a FOLGA_DA_VILA_NA_METROPOLE do disco de toda metrópole das 9
+	 * células em volta: só o disco diminui (às vezes abaixo do raio sorteado); o centro, a semente e o raio sorteado ficam, e nenhuma vila
+	 * some. No mapa de antes, nunca.
+	 */
+	private Povoado aparada(Povoado vila) {
+		int disco = vila.raio();
+		int mx = Math.floorDiv(vila.x(), CELULA_METROPOLE);
+		int mz = Math.floorDiv(vila.z(), CELULA_METROPOLE);
+		for (int i = -1; i <= 1; i++) {
+			for (int j = -1; j <= 1; j++) {
+				Povoado m = this.metropoleDaCelula(mx + i, mz + j);
+				if (m != null) {
+					disco = Math.min(disco, (int) Math.floor(m.distancia(vila.x(), vila.z()) - m.raio() - FOLGA_DA_VILA_NA_METROPOLE));
+				}
+			}
+		}
+		return disco >= vila.raio() ? vila : new Povoado(vila.tipo(), vila.x(), vila.z(), Math.max(1, disco), vila.semente(), vila.raioSorteado());
 	}
 
 	/**

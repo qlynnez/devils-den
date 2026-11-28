@@ -253,4 +253,114 @@ class RegraDaJ2DosBloqueiosTest {
 		System.out.printf(Locale.ROOT, "[medida] a regra da J2 no mapa de antes: nenhum bloqueio sai (a regra só vale no mapa escalado); se valesse, %d dos %d"
 				+ " não nasceriam%n", seria, todos);
 	}
+
+	/**
+	 * A VISTA PELA POLILINHA (a revisão da J2, 28/11/2026: o aVistaDe só monta as metrópoles e as bases que podem ter um bloqueio à vista da
+	 * rodovia, e não as de toda a caixa dela): em toda rodovia da regra dos mundos 11 e 22 inteiros (o mapa do jogo), os bloqueios à vista são
+	 * os mesmos da busca pela caixa (o crusPerto da caixa alargada, filtrado a até VISTA_DA_REGRA da rodovia). E a CONTA, sem afirmar tempo:
+	 * quantas metrópoles (o BloqueiosMilitares.daMetropole, o chão cru) e bases (o PlantaDaBase.de) cada consulta monta, pela caixa e pela
+	 * polilinha.
+	 */
+	@Test
+	void aVistaPelaPolilinhaEAMesmaDaCaixa() {
+		int consultas = 0;
+		long[] soma = new long[4];
+		int[] maior = new int[4];
+		int vistos = 0;
+		int perto = 0;
+		for (long sal : BasesTest.SAIS) {
+			Rodovias r = mundo(sal, true);
+			BasesDoMundo mundo = BasesDoMundo.de(r);
+			for (Trecho t : r.povoados().trechosPerto(0, 0, LADO, LADO, 0)) {
+				if (!BasesDoMundo.rodoviaDaRegra(t)) {
+					continue;
+				}
+				consultas++;
+				int[] c = BasesDoMundo.caixaDe(t);
+				Set<String> pelaCaixa = new TreeSet<>();
+				for (BloqueiosMilitares.Bloqueio b : mundo.crusPerto(c[0], c[1], c[2], c[3], BasesDoMundo.VISTA_DA_REGRA + 8)) {
+					if (BasesDoMundo.distancia(b.caixa(), t) <= BasesDoMundo.VISTA_DA_REGRA) {
+						pelaCaixa.add(BasesDoMundo.chave(b));
+					}
+				}
+				Set<String> pelaPolilinha = new TreeSet<>();
+				for (BloqueiosMilitares.Bloqueio b : mundo.aVistaDe(t)) {
+					pelaPolilinha.add(BasesDoMundo.chave(b));
+				}
+				assertEquals(pelaCaixa, pelaPolilinha, () -> "a vista pela polilinha não é a da caixa: a rodovia " + t.semente());
+				vistos += pelaCaixa.size();
+				int[] n = mundo.montadosNaVista(t);
+				perto += n[0] + n[2] > 0 ? 1 : 0;
+				for (int k = 0; k < 4; k++) {
+					soma[k] += n[k];
+					maior[k] = Math.max(maior[k], n[k]);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a vista da regra da J2 pela polilinha (os mundos 11 e 22, o mapa do jogo): %d consultas (as rodovias da regra), "
+				+ "%d bloqueios à vista, os mesmos da caixa; montadas por consulta, pela caixa → pela polilinha: as metrópoles (os bloqueios crus) %.2f → %.2f "
+				+ "(a maior %d → %d), as bases (a planta crua) %.2f → %.2f (a maior %d → %d); nas %d consultas com alguma pela caixa, as metrópoles %.2f → %.2f e "
+				+ "as bases %.2f → %.2f; no todo, %d → %d metrópoles e %d → %d bases%n", consultas, vistos, (double) soma[0] / consultas,
+				(double) soma[1] / consultas, maior[0], maior[1], (double) soma[2] / consultas, (double) soma[3] / consultas, maior[2], maior[3], perto,
+				(double) soma[0] / Math.max(1, perto), (double) soma[1] / Math.max(1, perto), (double) soma[2] / Math.max(1, perto),
+				(double) soma[3] / Math.max(1, perto), soma[0], soma[1], soma[2], soma[3]);
+		assertTrue(consultas > 100 && vistos > 0, "poucas consultas: " + consultas);
+		assertTrue(soma[1] <= soma[0] && soma[3] <= soma[2]);
+	}
+
+	/**
+	 * A 1ª CONSULTA DE CADA METRÓPOLE (a revisão da J2, 28/11/2026: o achado "a regra faz a 1ª consulta perto de uma metrópole montar os
+	 * bloqueios crus e as bases das metrópoles vizinhas"): no mundo 11 (o mapa do jogo), o bloqueios(c) das 40 primeiras metrópoles, cada um
+	 * num BasesDoMundo novo (nada guardado), pela caixa (a busca de antes do filtro: a chave pelaCaixa) e pela polilinha: os mesmos
+	 * bloqueios, e quantas metrópoles (os bloqueios crus: o daMetropole, com o chão cru) e bases (a planta crua: o PlantaDaBase.de) a cascata
+	 * da regra monta. No mapa de antes, a regra não roda: só a própria. Só conta, sem afirmar tempo (a conta cai na geração do mundo).
+	 */
+	@Test
+	void aPrimeiraConsultaDeCadaMetropole() {
+		Rodovias r = mundo(11, true);
+		Rodovias r0 = mundo(11, false);
+		int n = 0;
+		int comVizinhas = 0;
+		long[] soma = new long[4];
+		int[] maior = new int[4];
+		for (int cx = 0; cx < LADO / Povoados.CELULA_METROPOLE && n < 40; cx++) {
+			for (int cz = 0; cz < LADO / Povoados.CELULA_METROPOLE && n < 40; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				if (m == null) {
+					continue;
+				}
+				n++;
+				BasesDoMundo caixa = BasesDoMundo.criar(r);
+				caixa.pelaCaixa = true;
+				Set<String> a = new TreeSet<>();
+				for (BloqueiosMilitares.Bloqueio b : caixa.bloqueios(m).lista()) {
+					a.add(BasesDoMundo.chave(b));
+				}
+				BasesDoMundo poli = BasesDoMundo.criar(r);
+				Set<String> p = new TreeSet<>();
+				for (BloqueiosMilitares.Bloqueio b : poli.bloqueios(m).lista()) {
+					p.add(BasesDoMundo.chave(b));
+				}
+				assertEquals(a, p, () -> "os bloqueios da metrópole pela polilinha não são os da caixa: " + m);
+				int[] ma = caixa.montados();
+				int[] mp = poli.montados();
+				int[] v = {ma[0], mp[0], ma[1], mp[1]};
+				for (int k = 0; k < 4; k++) {
+					soma[k] += v[k];
+					maior[k] = Math.max(maior[k], v[k]);
+				}
+				comVizinhas += mp[0] > 1 ? 1 : 0;
+				// no mapa de antes, a regra não roda: o bloqueios(c) monta só a própria
+				BasesDoMundo deAntes = BasesDoMundo.criar(r0);
+				deAntes.bloqueios(r0.povoados().metropoleDaCelula(cx, cz));
+				assertEquals(1, deAntes.montados()[0], "no mapa de antes, o bloqueios(c) montou outra metrópole");
+				assertEquals(0, deAntes.montados()[1], "no mapa de antes, o bloqueios(c) montou uma base");
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a 1ª consulta de cada metrópole (o bloqueios(c) num BasesDoMundo novo; o mundo 11, o mapa do jogo; %d metrópoles): "
+				+ "monta, pela caixa → pela polilinha, %.2f → %.2f metrópoles por consulta (com a própria; a maior %d → %d) e %.2f → %.2f bases (a maior %d → %d); "
+				+ "%d de %d montam alguma vizinha; no mapa de antes, só a própria (1 metrópole, nenhuma base)%n", n, (double) soma[0] / n, (double) soma[1] / n,
+				maior[0], maior[1], (double) soma[2] / n, (double) soma[3] / n, maior[2], maior[3], comVizinhas, n);
+		assertTrue(n >= 30 && soma[1] <= soma[0] && soma[3] <= soma[2]);
+	}
 }

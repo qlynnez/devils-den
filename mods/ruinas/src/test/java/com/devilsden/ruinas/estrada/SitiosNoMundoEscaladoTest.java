@@ -128,4 +128,65 @@ class SitiosNoMundoEscaladoTest {
 		// a metrópole sem aeroporto (o risco 3): no máximo uma a mais que antes
 		assertTrue(jogo[0].achados() >= antes[0].achados() - 1, "o aeroporto perdeu lugar no disco maior: " + antes[0].achados() + " → " + jogo[0].achados());
 	}
+
+	/**
+	 * A ENERGIA E A FERROVIA NO DISCO MAIOR (a revisão da J2, 28/11/2026: ninguém tinha medido): no mundo 11, no mapa de antes e no do jogo, as
+	 * subestações das metrópoles e das vilas (sorteadas e achadas: a raio + 30 a 320 do disco), as linhas de transmissão (sorteadas e
+	 * feitas, nas rodovias), as vilas com ramal e as com a estação (a candidata e a planta feita). O sorteio não lê o raio: o mesmo nos dois
+	 * mapas; o resto é medido (o que cair vai ao integrador, como o aterro).
+	 */
+	@Test
+	void aEnergiaEAFerroviaNoDiscoMaior() {
+		long t0 = System.nanoTime();
+		String[] nomes = {"as subestações das metrópoles", "as subestações das vilas", "as linhas de transmissão", "os ramais (das vilas)",
+			"as estações das vilas"};
+		int[][] sorteados = new int[2][5];
+		int[][] achados = new int[2][5];
+		for (int w = 0; w < 2; w++) {
+			Rodovias r = mundo(w == 1);
+			Povoados p = r.povoados();
+			com.devilsden.ruinas.energia.SubestacoesDasCidades sub = com.devilsden.ruinas.energia.SubestacoesDoMundo.de(r).conta();
+			com.devilsden.ruinas.energia.LinhasDeTransmissao lin = com.devilsden.ruinas.energia.LinhasDoMundo.de(r).conta();
+			com.devilsden.ruinas.povoado.Ferrovias f = r.ferrovias();
+			for (int cx = 0; cx < LADO / Povoados.CELULA_VILA; cx++) {
+				for (int cz = 0; cz < LADO / Povoados.CELULA_VILA; cz++) {
+					Povoado c = p.noDaCelula(cx, cz);
+					if (c == null) {
+						continue;
+					}
+					int k = c.tipo() == Povoados.Tipo.METROPOLE ? 0 : 1;
+					if (sub.tem(c)) {
+						sorteados[w][k]++;
+						achados[w][k] += sub.sitio(c) != null ? 1 : 0;
+					}
+					if (k == 1) {
+						sorteados[w][3]++;
+						achados[w][3] += f.ramal(c) != null ? 1 : 0;
+						if (f.estacoes().candidata(c) != null) {
+							sorteados[w][4]++;
+							achados[w][4] += r.plantaDaEstacao(c) != null ? 1 : 0;
+						}
+					}
+				}
+			}
+			for (Povoados.Trecho t : p.trechosPerto(0, 0, LADO, LADO, 0)) {
+				if (lin.temLinha(t)) {
+					sorteados[w][2]++;
+					achados[w][2] += lin.linha(t) != null ? 1 : 0;
+				}
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		for (int k = 0; k < 3; k++) {
+			t.append(String.format(Locale.ROOT, "; %s: %d → %d sorteadas, %d → %d achadas", nomes[k], sorteados[0][k], sorteados[1][k], achados[0][k],
+					achados[1][k]));
+		}
+		t.append(String.format(Locale.ROOT, "; %s: das %d vilas, %d → %d com ramal; %s: %d → %d candidatas, %d → %d feitas (a planta)", nomes[3],
+				sorteados[0][3], achados[0][3], achados[1][3], nomes[4], sorteados[0][4], sorteados[1][4], achados[0][4], achados[1][4]));
+		System.out.printf(Locale.ROOT, "[medida] J2, a energia e a ferrovia no mundo 11 (antes → no jogo)%s; %.1f s%n", t, (System.nanoTime() - t0) / 1e9);
+		for (int k = 0; k < 4; k++) {
+			// o sorteio da subestação e da linha não lê o raio; as vilas são as mesmas
+			assertEquals(sorteados[0][k], sorteados[1][k], nomes[k] + ": o sorteio mudou com a escala");
+		}
+	}
 }
