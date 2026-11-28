@@ -29,8 +29,9 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * OS SÍTIOS DE FORA NO MUNDO ESCALADO (a J2, 26/11/2026; o pedido, 5: "as proporções dos sítios medidos de novo no mundo escalado"; o risco 3
  * do escopo: o aeroporto, a indústria, a base, o presídio, o aterro e a mina disputam a franja com os discos maiores). No mundo 11 do
  * HashDeAntes (98 × 98 km, o relevo de mentira), no mapa de antes e no do jogo: de cada metrópole, se o sítio foi sorteado e se achou
- * lugar. Os sítios ficam como estão (o pedido, 3.6): o sorteio é o mesmo nos dois mundos; o lugar, medido (a fração que o disco maior
- * tira vai ao integrador).
+ * lugar. Os sítios ficam como estão (o pedido, 3.6): o sorteio é o mesmo nos dois mundos; o lugar é medido. No mundo 11 (28/11/2026), o
+ * aterro acha lugar em 40 → 32 metrópoles, o presídio 48 → 42, a mina 38 → 37, a pista de terra 85 → 81 e a base 17 → 20: é o risco 3 do
+ * escopo G2 (os sítios da franja disputam o espaço com os discos maiores), e as faixas do censo do medidor passam (a lista-j2, §8).
  */
 class SitiosNoMundoEscaladoTest {
 	static final long MUNDO = HashDeAntes.MUNDO;
