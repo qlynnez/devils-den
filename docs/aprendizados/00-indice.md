@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 22/11/2026
+atualizado: 28/11/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **87 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **88 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -106,6 +106,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-ponto-de-nascer-e-a-coluna]] | o jogo põe o jogador no 1º bloco de face cheia de cima para baixo da coluna do ponto (o y não conta) e espalha por `spawnRadius`: escolha a coluna de apoio cheio no topo, ponha o `spawnRadius` 0 e vire o olhar só no JOIN | FORTE | jogo |
 | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] | o bloco do jogo que muda com o tempo (a tocha que apaga) vai no tique agendado do jogo (um `@Inject` no `ServerLevel.tickBlock`), com o dado num anexo do chunk: o tempo para com o chunk parado de graça; o que o jogador pega de volta se decide na tabela de loot com uma condição | ÚTIL | jogo |
 | [[o-dropslike-pede-o-bloco-ja-registrado]] | o `getLootTable()` guarda o nome na 1ª chamada, e antes do registro é o do ar: o `dropsLike` da variante criada antes do registro deixa os dois sem loot; registre cada bloco na hora em que ele nasce | ÚTIL | jogo |
+| [[o-indice-da-feature-no-passo-e-a-semente-dela]] | a feature nasce com a semente do índice dela no passo, recortado de UMA ordem para todos os passos e todos os biomas: só a cópia no mesmo lugar de todas as listas é segura; pôr, tirar ou trocar uma feature (até no fim do passo) pode mudar a semente de outros passos (o `OrdemDasFeaturesTest`) | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -204,6 +205,7 @@ render e a pós).
 | "vou acertar o lote enquanto ele roda" / "o lote fez uma coisa que não está no script" / "o .sh parou no meio com um erro estranho" | [[o-script-que-roda-nao-se-edita]] |
 | "o perfil clareia a noite em X% contra o Mínimo" / "a G1 e a G3 deram números diferentes para a mesma noite" / "vou calibrar a noite de um degrau" | [[a-noite-se-compara-no-mesmo-degrau]] |
 | "a regra nova tira prédios: vamos subir as tentativas" / "o declive vai mudar as digitais?" / "vamos pôr o declive também nas vilas" | [[a-regra-de-lugar-compensa-so-quem-ela-recusa]] |
+| "vou tirar o spring_lava só do bioma novo" / "vou pôr um filtro no lago do jogo" / "vou pôr uma feature nova no fim do passo" / "um bioma novo com outra lista muda o mundo?" / "a lava contada mudou entre o antes e o depois" | [[o-indice-da-feature-no-passo-e-a-semente-dela]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 | "vamos mudar onde o jogador nasce" / "nasceu dentro da laje" / "nasceu no telhado" / "nasce olhando a parede" / "quanto custa criar o mundo?" | [[o-ponto-de-nascer-e-a-coluna]] |
 | "vamos fazer X apagar (queimar, apodrecer) com o tempo" / "o bloco do jogo não tem tique" / "o jogador pega de volta e o relógio recomeça" | [[o-bloco-que-muda-com-o-tempo-vai-no-tique-agendado]] |

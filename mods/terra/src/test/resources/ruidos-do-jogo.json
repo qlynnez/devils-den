@@ -1,0 +1,48 @@
+{
+  "_": "gerado pelo lab/gera_terra.py (a B4 da rota nova) a partir do jar do 1.20.1; nao se edita a mao",
+  "continentalidade": {
+    "ruido": "minecraft:continentalness",
+    "xz_scale": 0.25
+  },
+  "estranheza": {
+    "ruido": "minecraft:ridge",
+    "xz_scale": 0.25
+  },
+  "deslocamento": "minecraft:offset",
+  "ruidos": {
+    "minecraft:continentalness": {
+      "amplitudes": [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "firstOctave": -9
+    },
+    "minecraft:ridge": {
+      "amplitudes": [
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "firstOctave": -7
+    },
+    "minecraft:offset": {
+      "amplitudes": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "firstOctave": -3
+    }
+  }
+}

@@ -3,6 +3,7 @@ package com.devilsden.terra;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 
 /**
@@ -34,12 +35,45 @@ public final class TerrenoReservado {
 	/** As reservas, na ordem em que os mods se inscreveram (as Ruínas, no onInitialize). */
 	public static final List<Reserva> RESERVAS = new CopyOnWriteArrayList<>();
 
+	/**
+	 * AS RESERVAS DA ROTA NOVA (a B4, 28/11/2026): o terreno dos lugares novos (a megalópole da 8.4a, os sítios da 9.1), onde os LAGOS não
+	 * nascem: os de lava do jogo (o da superfície, o subterrâneo e a fonte de lava) e os nossos (o magma radioativo, os contaminados, os do
+	 * vulcão), pelo filtro ForaDaReserva no fim do lugar de cada um (lab/gera_terra.py). Num sítio de ~3.900 chunks no ermo cairiam ~20 lagos
+	 * de lava e ~6 de magma (o plano da rota nova, 3.2), e o dono não quer fogo nem lava no conteúdo novo.
+	 * <p>
+	 * VAZIA até a 8.4a e a 9.1, que se inscrevem só com a chave da rota nova (o mundo novo): o mundo de hoje fica igual, porque a lista vazia
+	 * não barra nada e o filtro não gasta o sorteio. É separada da RESERVAS de cima: aquela barra as cicatrizes (a cratera, o espinho) nas
+	 * obras de hoje, e pôr os lagos nela mudaria o mundo de hoje.
+	 */
+	public static final List<Reserva> RESERVAS_DA_ROTA_NOVA = new CopyOnWriteArrayList<>();
+
 	private TerrenoReservado() {
 	}
 
 	/** O retângulo encosta no terreno reservado por alguém? */
 	public static boolean reservado(WorldGenLevel level, int x0, int z0, int x1, int z1) {
 		for (Reserva r : RESERVAS) {
+			if (r.encosta(level, x0, z0, x1, z1)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A DECISÃO DO FILTRO DOS LAGOS (o ForaDaReserva, devilsden_terra:fora_da_reserva), pura, para os testes (o ForaDaReserva não se cria
+	 * fora do jogo: o PlacementModifier pede o Bootstrap): o lago no ponto (x, z), com a caixa [x + x0, x + x1] × [z + z0, z + z1], fica FORA
+	 * da reserva da rota nova? O 'sorte' é o sorteio que o jogo passa ao filtro, e a decisão NÃO o usa: o lugar do lago segue com o mesmo
+	 * sorteio (um filtro que usa o sorteio, como o RarityFilter, gasta; este não). Com a lista vazia, sempre sim. O ReservaDosLagosTest
+	 * confere a caixa, a lista e o sorteio.
+	 */
+	public static boolean lagoForaDaReserva(WorldGenLevel level, RandomSource sorte, int x, int z, int x0, int z0, int x1, int z1) {
+		return !reservadoNaRotaNova(level, x + x0, z + z0, x + x1, z + z1);
+	}
+
+	/** O retângulo encosta no terreno de um lugar novo da rota nova (a lista RESERVAS_DA_ROTA_NOVA; só os lagos a leem)? */
+	public static boolean reservadoNaRotaNova(WorldGenLevel level, int x0, int z0, int x1, int z1) {
+		for (Reserva r : RESERVAS_DA_ROTA_NOVA) {
 			if (r.encosta(level, x0, z0, x1, z1)) {
 				return true;
 			}

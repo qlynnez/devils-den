@@ -106,6 +106,84 @@ def gravar(pendentes):
             f.write("\n")
 
 
+# ---------------------------------------------------------------- as aguas secas (a B4 da rota nova)
+# ⚑ 28/11/2026 (a B4 da rota nova; o pedido do dono de 14/11/2026: "rios, riachos, lagos, mares e oceanos secos"; o pedido da frente em
+# docs/design/estudos/rota-nova/pedidos/B4.md). As MASCARAS do mar, das lagoas e dos rios sao contas puras em
+# mods/terra/src/main/java/com/devilsden/terra/agua/ (o Mar, as Lagoas, os Rios e o AguasDoMundo). Ninguem de hoje as le: o relevo e os
+# biomas ficam iguais, e o relevo das aguas e' da 10.1. Daqui saem so':
+# - O RUIDO DOS RIOS (devilsden_terra:rios): a mascara lenta que da' a forca de cada trecho do vale (Rios.java: o rio fundo, raso, ou que
+#   some e volta). PROPOSTA calibrada pela medida de 28/11/2026 na semente 20261003 (doc 06): a oitava -10 (~1 km) e a -9.
+RUIDO_DOS_RIOS = {"firstOctave": -10, "amplitudes": [1.0, 1.0]}
+# - OS RUIDOS DO JOGO PARA OS TESTES (o molde do salDoJogo do QuedasDoMundoTest): a continentalidade, a estranheza e o deslocamento (o
+#   ruido "offset" do shift_x e do shift_z), lidos do jar, num arquivo que os testes das Ruinas leem (o AguasDoJogo) para refazer o mar e
+#   os rios sem o jogo. O gerador confere a estrutura das funcoes do jogo e para, sem gravar nada, se ela mudar.
+PARA_OS_TESTES = "../../test/resources/ruidos-do-jogo.json"     # relativo a' SAIDA: mods/terra/src/test/resources/
+
+
+def ruidos_do_jogo():
+    def funcao(nome):
+        return ler_vanilla(f"data/minecraft/worldgen/density_function/{nome}.json")
+
+    def deslocada(nome):
+        f = funcao(nome)
+        a = f.get("argument", {})
+        if (f.get("type") != "minecraft:flat_cache" or a.get("type") != "minecraft:shifted_noise" or a.get("shift_x") != "minecraft:shift_x"
+                or a.get("shift_z") != "minecraft:shift_z" or a.get("shift_y") != 0.0 or a.get("y_scale") != 0.0):
+            raise SystemExit(f"  *** a funcao {nome} do jogo mudou de forma (o AguasDoJogo dos testes precisa de outra conta): {f}")
+        return {"ruido": a["noise"], "xz_scale": a["xz_scale"]}
+    for nome, tipo in (("shift_x", "minecraft:shift_a"), ("shift_z", "minecraft:shift_b")):
+        a = funcao(nome).get("argument", {}).get("argument", {})
+        if a != {"type": tipo, "argument": "minecraft:offset"}:
+            raise SystemExit(f"  *** o {nome} do jogo mudou de forma: {funcao(nome)}")
+    dobra = json.dumps(funcao("overworld/ridges_folded"), sort_keys=True)
+    if '"argument1": -3.0' not in dobra or "-0.6666666666666666" not in dobra or "-0.3333333333333333" not in dobra:
+        raise SystemExit(f"  *** o ridges_folded do jogo mudou (o Rios.picosEVales e' a conta dele): {dobra}")
+    return escrever(PARA_OS_TESTES, {
+        "_": "gerado pelo lab/gera_terra.py (a B4 da rota nova) a partir do jar do 1.20.1; nao se edita a mao",
+        "continentalidade": deslocada("overworld/continents"),
+        "estranheza": deslocada("overworld/ridges"),
+        "deslocamento": "minecraft:offset",
+        "ruidos": {f"minecraft:{n}": ler_vanilla(f"data/minecraft/worldgen/noise/{n}.json") for n in ("continentalness", "ridge", "offset")}})
+
+
+def aguas_da_b4():
+    return [escrever(f"data/{NS}/worldgen/noise/rios.json", RUIDO_DOS_RIOS), ruidos_do_jogo()]
+
+
+# A RESERVA DOS LAGOS (a B4 da rota nova, 28/11/2026). Os lagos da Terra nao liam o TerrenoReservado (so' a cratera e o espinho leem):
+# num sitio novo de ~3.900 chunks no ermo cairiam ~20 lagos de lava e ~6 de magma (o plano, 3.2). Todo lugar de lago ganha no FIM o filtro
+# devilsden_terra:fora_da_reserva (ForaDaReserva.java), que confere a caixa do lago inteira na lista TerrenoReservado.RESERVAS_DA_ROTA_NOVA:
+# - os do jogo viram COPIAS nossas com o filtro, no MESMO lugar das listas dos 5 biomas (o indice de cada feature no passo da' a semente
+#   dela: trocar uma pela outra em todos os biomas mantem as sementes; trocar so' em alguns mudaria o mundo);
+# - os nossos (o magma, os contaminados, os do vulcao) ganham o filtro no proprio lugar.
+# A lista fica VAZIA ate' a 8.4a (a megalopole) e a 9.1 (os sitios), que se inscrevem so' com a chave da rota nova; o filtro nao gasta o
+# sorteio e, com a lista vazia, diz sempre sim: o mundo de hoje fica igual (o ANTES e o DEPOIS da B4, no doc 06).
+CAIXA_DO_LAGO = (0, 0, 15, 15)      # o LakeFeature do 1.20.1 escreve da origem ate' a origem + 15 em x e em z (LakeFeature.java:33-95)
+CAIXA_DA_FONTE = (-8, -8, 8, 8)     # a fonte de lava: 1 bloco que escorre ~3 por nivel (PROPOSTA: 8 de folga)
+LAGOS_DO_JOGO = {                   # o lugar do jogo -> (a copia nossa, a caixa)
+    "minecraft:lake_lava_surface": ("lago_de_lava_da_superficie", CAIXA_DO_LAGO),
+    "minecraft:lake_lava_underground": ("lago_de_lava_subterraneo", CAIXA_DO_LAGO),
+    "minecraft:spring_lava": ("fonte_de_lava", CAIXA_DA_FONTE),
+}
+
+
+def fora_da_reserva(caixa):
+    x0, z0, x1, z1 = caixa
+    return {"type": f"{NS}:fora_da_reserva", "x0": x0, "z0": z0, "x1": x1, "z1": z1}
+
+
+def lago_do_jogo(lugar):
+    """O id da copia nossa do lugar de lago do jogo (escrita por lagos_do_jogo_reservaveis)."""
+    return f"{NS}:{LAGOS_DO_JOGO[lugar][0]}"
+
+
+def lagos_do_jogo_reservaveis():
+    for lugar, (nome, caixa) in LAGOS_DO_JOGO.items():
+        do_jogo = ler_vanilla(f"data/minecraft/worldgen/placed_feature/{lugar.split(':')[1]}.json")
+        colocado(nome, do_jogo["feature"], do_jogo["placement"] + [fora_da_reserva(caixa)])
+    return ["os lugares dos lagos do jogo com a reserva (" + ", ".join(n for n, _ in LAGOS_DO_JOGO.values()) + ")"]
+
+
 # ---------------------------------------------------------------- funcoes de densidade (relevo)
 def funcoes_de_densidade():
     df = f"data/{NS}/worldgen/density_function/ermo"
@@ -139,7 +217,7 @@ def funcoes_de_densidade():
     queijo = queijo.replace('"minecraft:overworld/jaggedness"', f'"{NS}:ermo/jaggedness"')
     queijo = queijo.replace('"minecraft:overworld/factor"', f'"{NS}:ermo/factor"')
     feitos.append(escrever(f"{df}/sloped_cheese.json", json.loads(queijo)))
-    return feitos
+    return feitos + aguas_da_b4()
 
 
 # As funcoes do relevo do jogo e o UNICO JSON de mundo do mod onde cada uma pode aparecer (None: em nenhum). O factor so' no
@@ -326,8 +404,8 @@ def um_bioma(nome, temperatura, neblina, ceu, extras=None, particula=None, chanc
     if som:
         efeitos["ambient_sound"] = som
     passos = [[] for _ in range(11)]
-    passos[1] = ["minecraft:lake_lava_underground"]
-    passos[8] = ["minecraft:spring_lava"]
+    passos[1] = [lago_do_jogo("minecraft:lake_lava_underground")]     # a B4: as copias com a reserva, no mesmo lugar
+    passos[8] = [lago_do_jogo("minecraft:spring_lava")]
     passos[9] = ["minecraft:glow_lichen"]
     for passo, lista in (extras or {}).items():
         passos[passo] = passos[passo] + lista
@@ -377,11 +455,14 @@ def features_do_ermo():
     lago("lago_contaminado", f"{NS}:agua_contaminada", "minecraft:mud")
     lago("lago_radioativo", f"{NS}:agua_radioativa", "minecraft:mud")
     lago("lago_magma_radioativo", f"{NS}:magma_radioativo", "minecraft:blackstone")
-    colocado("lago_contaminado_floresta", f"{NS}:lago_contaminado", raro(100))
-    colocado("lago_radioativo_floresta", f"{NS}:lago_radioativo", raro(200))
-    colocado("lago_magma_radioativo_ermo", f"{NS}:lago_magma_radioativo", raro(700))
-    colocado("lago_magma_radioativo_vulcao", f"{NS}:lago_magma_radioativo", raro(7))
-    colocado("lago_lava_vulcao", "minecraft:lake_lava", raro(30))
+    # a B4 (28/11/2026): a reserva da rota nova no fim de todo lugar de lago (ver LAGOS_DO_JOGO)
+    reserva = [fora_da_reserva(CAIXA_DO_LAGO)]
+    colocado("lago_contaminado_floresta", f"{NS}:lago_contaminado", raro(100) + reserva)
+    colocado("lago_radioativo_floresta", f"{NS}:lago_radioativo", raro(200) + reserva)
+    colocado("lago_magma_radioativo_ermo", f"{NS}:lago_magma_radioativo", raro(700) + reserva)
+    colocado("lago_magma_radioativo_vulcao", f"{NS}:lago_magma_radioativo", raro(7) + reserva)
+    colocado("lago_lava_vulcao", "minecraft:lake_lava", raro(30) + reserva)
+    lagos_do_jogo_reservaveis()
     ravina = ler_vanilla("data/minecraft/worldgen/configured_carver/canyon.json")
     ravina["config"]["probability"] = 0.05
     ravina["config"]["shape"]["thickness"] = {"type": "minecraft:trapezoid", "value": {"min": 0.0, "max": 8.0, "plateau": 3.0}}
@@ -412,7 +493,7 @@ def features_do_ermo():
 def biomas():
     return [
         um_bioma("ermo_de_pedra", 0.9, 0x9A9A92, 0xA7A9A6,
-                 {1: ["minecraft:lake_lava_surface", f"{NS}:lago_magma_radioativo_ermo"],
+                 {1: [lago_do_jogo("minecraft:lake_lava_surface"), f"{NS}:lago_magma_radioativo_ermo"],
                   9: [f"{NS}:arvore_morta_esparsa", "minecraft:patch_dead_bush"]},
                  particula="minecraft:white_ash", chance=0.004),
         um_bioma("deserto_queimado", 2.0, 0xC9A27E, 0xD9B48F, {9: ["minecraft:patch_dead_bush_2"]}),
@@ -519,3 +600,4 @@ if __name__ == "__main__":
         print(f"     {f}")
     print(f"  relevo: CENTRO={CENTRO} ACHATAMENTO={ACHATAMENTO} PICOS={PICOS} FATOR_MINIMO={FATOR_MINIMO}")
     print(f"  biomas: LIMITE_LEITO={LIMITE_LEITO} QUENTE={QUENTE} UMIDO={UMIDO} VULCANICO={VULCANICO}")
+    print(f"  aguas (a B4): RUIDO_DOS_RIOS={RUIDO_DOS_RIOS}; a reserva dos lagos em {len(LAGOS_DO_JOGO)} lugares do jogo e 5 nossos")
