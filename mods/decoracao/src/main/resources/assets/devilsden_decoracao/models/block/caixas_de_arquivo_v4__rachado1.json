@@ -1,10 +1,10 @@
 {
   "parent": "devilsden_decoracao:block/caixas_de_arquivo_v4",
   "textures": {
-    "particle": "devilsden_decoracao:block/d4d_polionda_azul__rachado1",
-    "d4d_polionda_azul": "devilsden_decoracao:block/d4d_polionda_azul__rachado1",
-    "d4d_arquivo_azul_frente": "devilsden_decoracao:block/d4d_arquivo_azul_frente__rachado1",
-    "d4d_polionda_amarela": "devilsden_decoracao:block/d4d_polionda_amarela__rachado1",
-    "d4d_arquivo_amarelo_frente": "devilsden_decoracao:block/d4d_arquivo_amarelo_frente__rachado1"
+    "particle": "devilsden_decoracao:block/d4d_polionda_azul__rachado1_m5a1340",
+    "d4d_polionda_azul": "devilsden_decoracao:block/d4d_polionda_azul__rachado1_m5a1340",
+    "d4d_arquivo_azul_frente": "devilsden_decoracao:block/d4d_arquivo_azul_frente__rachado1_m92459c",
+    "d4d_polionda_amarela": "devilsden_decoracao:block/d4d_polionda_amarela__rachado1_m37e0f8",
+    "d4d_arquivo_amarelo_frente": "devilsden_decoracao:block/d4d_arquivo_amarelo_frente__rachado1_m342505"
   }
 }

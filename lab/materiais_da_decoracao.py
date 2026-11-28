@@ -281,6 +281,8 @@ PREFIXO = re.compile(r"^(d3d|d3f|d3s|d3a|d3i|d33|d34|d4s|d4d)_")
 
 def classe_da_textura(tex, pintores):
     """A classe de material de uma textura (o nome sem o _gasto). Devolve (a classe, de onde veio)."""
+    # a F3 da rota nova (28/11/2026): a textura de desgaste das caixas ("<textura>__<desgaste><n>...") é da classe da textura de base
+    tex = tex.split("__")[0]
     base = tex[:-6] if tex.endswith("_gasto") else tex
     if base in TEXTURA_FIXA:
         return TEXTURA_FIXA[base], "fixa"

@@ -6,7 +6,7 @@
     "d34_fita": "devilsden_decoracao:block/d34_fita_gasto",
     "d34_etiqueta": "devilsden_decoracao:block/d34_etiqueta_gasto",
     "papelao__dentro2": "devilsden_decoracao:block/papelao_gasto__dentro2_3-8-13-16",
-    "papelao__rasgo2": "devilsden_decoracao:block/papelao_gasto__rasgo2_3-5-13-16"
+    "papelao__rasgo2_south": "devilsden_decoracao:block/papelao_gasto__rasgo2_m44fbc7"
   },
   "elements": [
     {
@@ -28,7 +28,7 @@
             13,
             15.85
           ],
-          "texture": "#papelao__rasgo2"
+          "texture": "#papelao"
         },
         "south": {
           "uv": [
@@ -37,7 +37,7 @@
             13,
             15.85
           ],
-          "texture": "#papelao"
+          "texture": "#papelao__rasgo2_south"
         },
         "east": {
           "uv": [

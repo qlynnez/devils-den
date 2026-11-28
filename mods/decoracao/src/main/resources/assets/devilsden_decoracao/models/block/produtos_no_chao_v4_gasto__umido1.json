@@ -1,7 +1,207 @@
 {
-  "parent": "devilsden_decoracao:block/produtos_no_chao_v4_gasto",
+  "parent": "minecraft:block/block",
   "textures": {
-    "particle": "devilsden_decoracao:block/d3d_caixinha_gasto__umido1",
-    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto__umido1"
-  }
+    "particle": "devilsden_decoracao:block/d3d_caixinha_gasto",
+    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha_gasto",
+    "d3d_filme": "devilsden_decoracao:block/d3d_filme_gasto",
+    "d3d_caixinha__umido1_lado": "devilsden_decoracao:block/d3d_caixinha_gasto__umido_lado1_mbc2e93",
+    "d3d_caixinha__umido1_topo": "devilsden_decoracao:block/d3d_caixinha_gasto__umido_topo1"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        6,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            10,
+            13,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            4,
+            10,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            4,
+            10,
+            10,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ],
+          "texture": "#d3d_caixinha__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            10
+          ],
+          "texture": "#d3d_caixinha__umido1_topo"
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        0,
+        3.8
+      ],
+      "to": [
+        13.2,
+        6.2,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.8,
+            9.8,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "south": {
+          "uv": [
+            2.8,
+            9.8,
+            13.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "east": {
+          "uv": [
+            3.8,
+            9.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "west": {
+          "uv": [
+            3.8,
+            9.8,
+            10.2,
+            16.0
+          ],
+          "texture": "#d3d_filme"
+        },
+        "up": {
+          "uv": [
+            2.8,
+            3.8,
+            13.2,
+            10.2
+          ],
+          "texture": "#d3d_filme"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        11.5
+      ],
+      "to": [
+        15,
+        2,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            9,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            14,
+            14.5,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            14,
+            14.5,
+            16.0
+          ],
+          "texture": "#d3d_caixinha__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            9,
+            11.5,
+            15,
+            14.5
+          ],
+          "texture": "#d3d_caixinha__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            9,
+            11.5,
+            15,
+            14.5
+          ],
+          "texture": "#d3d_caixinha__umido1_topo"
+        }
+      }
+    }
+  ]
 }

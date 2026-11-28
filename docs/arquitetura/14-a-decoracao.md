@@ -1520,70 +1520,104 @@ F3 seguem.
 O dono, 14/11/2026: "Aplicar o mesmo princípio às caixas de papelão e a qualquer tipo de caixa" e "o objetivo é variação, não deteriorar
 tudo. Alguns itens continuam inteiros". A P3 (14/11/2026 ~11:30, "Exatamente"): só os desgastes do MESMO VOLUME, pela lista; a caixa murcha
 pela conta e as caixas de metal ficam de fora. Segue o piloto da F1 (a seção de cima): a lista com o peso, que o cliente sorteia pela posição.
-A conta, o loot (o `GuardaDaMobilia` lê a variante do servidor) e as digitais não mudam: nenhuma `RegraDaF3`.
+A conta, o loot (o `GuardaDaMobilia` lê a variante do servidor) e as digitais não mudam: nenhuma `RegraDaF3`. A revisão independente
+(wf_0b8b7ff8-943, 28/11/2026) achou o fundo da prateleira pintado, o lascado que abria a ripa para o vazio e o que não se via, o úmido
+atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
 
 - **O motor** (`lab/mistura_das_caixas.py`), um só para os três mods. Cada gerador escreve como sempre e chama o motor no fim, com a tabela
   das caixas dele: a decoração, o `CAIXAS_NA_MISTURA` do `gera_decoracao.py` (no fim do `gerar()`, antes do `conferir()`); as Ruínas, o
-  `gera_galpoes.py` (o pallet), o `gera_comercio.py` (a banca da feira), o `gera_militar.py` (a caixa militar: o blockstate é o do
-  `militar_2b.py`, que ele chama antes) e o `gera_4r.py` (os dentes soltos), depois do `conferir()` de cada um, que lê a chave de um modelo
-  só; o Carros, o `gera_miudos_4c.py` (a caixa de isopor). O motor lê os JSON escritos (o blockstate, os modelos e os pais) e troca o
-  modelo de cada chave pela lista: o de antes e os desgastes. A família vem da textura (a tabela `TEXTURAS`), e a troca é POR MODELO: só as
-  texturas da tabela da caixa (o `plastico_vermelho` só troca nos engradados), e só as que alguma face usa (o pallet vazio leva o papelão no
-  mapa das texturas sem nenhuma face dele).
-- **Os desgastes por textura** (o plano), modelos-filho (o `parent` e só as texturas trocadas): o PAPELÃO desbotado (o pardo lavado por
-  partes, os escorridos claros), úmido (a água subiu do chão: o de baixo escuro, a linha da maré ondulada, o mofo em pontos, um escorrido)
-  e desmanchando (a capa descolada mostrando a onda do miolo, com a borda clara rasgada); a MADEIRA cinza do tempo (fica um quinto da cor de
-  antes: a tinta do baú some quase toda), podre (escura e úmida, o mofo verde-escuro e os pontos pretos, mais embaixo) e lascada (a ripa
-  quebrada ou faltando: no caixote vazado, um pedaço da ripa some como as frestas de hoje; na tábua cheia, a rachadura ao longo do veio e o
-  lasco na beira, pintados com o escuro de dentro, sem furo para o vazio); o PLÁSTICO desbotado (calcário, mais por cima) e rachado (a
-  trinca escura com a marca branca do esforço); o ISOPOR rachado (a trinca cinzenta, as bolinhas que caíram). A textura de desgaste sai do
-  PNG de base pelo pintor do desgaste, com a semente do nome (`<textura>__<desgaste><n>`): rodar de novo dá o mesmo PNG. A caixa solta tem 2
-  desenhos de cada desgaste (as sementes diferentes); a desenhada dentro de outro móvel, 1 (o detalhe é pequeno).
-- **Os desgastes desenhados**, com os mesmos elementos ou caixas contidas neles:
+  `gera_galpoes.py` (o pallet, antes do `conferir()` dele, que lê a lista), o `gera_comercio.py` (a banca da feira), o `gera_militar.py`
+  (a caixa militar: o blockstate é o do `militar_2b.py`, que ele chama antes) e o `gera_4r.py` (os dentes soltos), estes três depois do
+  `conferir()` de cada um, que lê a chave de um modelo só; o Carros, o `gera_miudos_4c.py` (a caixa de isopor). O motor lê os JSON escritos
+  e troca o modelo de cada chave pela lista: o de antes e os desgastes. A família vem da textura (a tabela `TEXTURAS`), e a troca é POR
+  MODELO: só as texturas da tabela da caixa (o `plastico_vermelho` só troca nos engradados), e só as que alguma face usa.
+- **Os desgastes de textura toda** (modelos-filho: o `parent` e só as texturas trocadas): o PAPELÃO desbotado (o pardo lavado por partes,
+  os escorridos claros); a MADEIRA cinza do tempo (fica um quinto da cor de antes; na madeira pintada, o enfeite gasta junto: as estrelas e
+  as cruzes do baú perdem o contraste e somem em parte, como a tinta) e podre (escura e úmida, o mofo verde-escuro e os pontos pretos, mais
+  embaixo); o PLÁSTICO desbotado (calcário, mais por cima).
+- **As marcas locais** (modelos-filho também, mas a textura de desgaste é pintada SÓ na região que o modelo mostra: a união das regiões de
+  UV das faces dele que usam a textura, com a máscara no nome, o `_m<hash>`; modelos que mostram a mesma região dividem a textura): o
+  papelão desmanchando (a capa descolada mostrando a onda do miolo, com a borda clara rasgada), a madeira lascada (a ripa quebrada ou
+  faltando: no caixote vazado, o pedaço da ripa que falta é pintado com o escuro de dentro, opaco, e a ponta quebrada mais escura; na tábua
+  cheia, a rachadura ao longo do veio e o lasco na beira, com o mesmo escuro) e o plástico e o isopor rachados (a trinca escura; no plástico,
+  a marca branca do esforço ao lado). Antes da revisão, o lascado era sorteado na textura toda e, em 6 modelos (a banca de caixotes gasta,
+  o baú de pé de cama tombado, a balança e a tombada da feira), caía onde nenhuma face olha.
+- **Os desenhados**, modelos inteiros com os mesmos elementos (ou caixas contidas neles):
+  - o ÚMIDO (o papelão e o pacote): nas faces de lado, a água sobe do pé de cada face (o escuro, a linha da maré ondulada, o mofo, um
+    escorrido), pintada no retângulo dela; nas de cima e de baixo, só o escuro por igual, sem a linha (antes, a linha atravessava a tampa:
+    na pizza, ela a cortava ao meio);
   - o RASGADO (o papelão solto: a caixa de papelão, a da laje e a pilha parda do arquivo): o corpo (o elemento de papelão maior) leva o
-    RASGO na face da frente (o buraco irregular com o escuro de dentro, mais claro embaixo, a borda clara do papel e um farrapo), e a face de
-    cima do elemento mais alto que cobre 60% da planta do corpo (o próprio corpo, ou a tampa da caixa amarrada) mostra o DE DENTRO (a borda
-    do corte, as paredes por dentro, o fundo escuro com uns farelos). Os dois pintados na região da UV da própria face, sem esticar a
-    textura; nenhum furo de recorte ("a peça aberta mostra o de dentro", como a `d4d_caixa_aberta`);
+    RASGO na face de lado com mais área à vista, fora do que outro elemento cobre a até 1 px na frente dela (a etiqueta, a fita, a tampa
+    deitada do tombado) e fora do protegido (a etiqueta do ano); nenhuma, se a melhor tem menos de 6 texels. A face de cima do elemento mais
+    alto que cobre 60% da planta do corpo (o corpo, ou a tampa da amarrada) mostra o DE DENTRO (a borda do corte, as paredes por dentro, o
+    fundo escuro). Os dois pintados na região da própria face, sem esticar a textura e sem furo de recorte ("a peça aberta mostra o de
+    dentro", como a `d4d_caixa_aberta`). No tombado da amarrada, o rasgo vai para a face livre (a tampa deitada cobre a da frente);
   - o SEM CANTO (o plástico e o isopor): o canto de cima da frente (à esquerda num desenho, à direita no outro; um terço da largura e da
     fundura, até 4 px, e 45% da altura) sai dos elementos do material sem giro, cada um partido em até 6 caixas contidas nele. As faces que
-    ficam guardam o pedaço da UV de antes, na orientação do jogo (o `FaceInfo` e o `BlockFaceUV` do 1.20.1, conferidos no código: a textura
-    não anda); as do corte levam a UV do jogo pela posição. Se o canto da planta não corta nada (a pilha de arquivo desabada), vale o canto
-    da caixa mais alta.
+    ficam guardam o pedaço da UV de antes, na orientação do jogo (o `FaceInfo` e o `BlockFaceUV` do 1.20.1, conferidos no código), e as do
+    corte levam a UV do jogo pela posição. Ele desiste se um elemento de outro material entra no canto ou pousa nele (a revisão: a peça
+    pousada tocava sem sobrepor e ficaria sem apoio); se o canto da planta não corta nada (a pilha de arquivo desabada), vale o da caixa
+    mais alta.
+- **O protegido e o alfa.** Depois de pintar, o protegido de cada textura volta igual à base: o fundo neutro e escuro (a luminância < 75 e
+  o máximo menos o mínimo <= 12) e a tábua (as linhas 7 e 15) das texturas de cena da prateleira (o `pacotes`, o `produtos` e o
+  `d3d_ultimos`: as caixinhas sobre o fundo, não papelão liso; antes da revisão, o desbotado deixava a gôndola, a prateleira de parede e o
+  carrinho leitosos e o desmanchando punha a onda parda no vão), e a etiqueta e a alça da frente da caixa-arquivo. O alfa nunca muda (o
+  lascado do caixote vazado abria uma janela de até 8 × 3 px: na banca da feira, a fruta, que é só um plano de cima, virava uma folha
+  solta; a lição [[../aprendizados/o-decalque-no-ar]]).
 - **Os pesos** (PROPOSTA do agente; o medido vale): UMA lista por material em TODOS os estados e variantes, porque a mesma posição sorteia
   o mesmo índice e a caixa não troca de desgaste ao abrir (o baú de pé de cama vai do INTEIRO e do GASTO para o ABERTO; a caixa de papelão
   1 vira a 5; a pizza fechada vira a aberta; a caixa militar 0 vira a 1; a banca seca vira a vazia). O papelão solto: inteiro 20%,
   desbotado 25%, úmido 25%, rasgado 15%, desmanchando 15%; o de dentro de outro móvel: inteiro 20%, desbotado 30%, úmido 25%,
-  desmanchando 25%; a madeira: inteiro 30%, cinza 25%, podre 25%, lascado 20%; o plástico: inteiro 35%, desbotado 30%, rachado 20%, sem
-  canto 15%; o isopor: inteiro 45%, rachado 30%, sem canto 25% (a cor do servidor já dá o encardido e o amarelado). O estado GASTO soma a
-  mancha da textura `_gasto`: o papelão inteiro de verdade fica perto de 4 a 15% do mundo.
-- **As caixas na mistura** (20 blocos, 2.604 chaves com lista, 800 modelos de desgaste e 285 texturas: 668 e 244 da decoração, 84 e 33 das Ruínas, 48 e 8 do Carros): a decoração (15), a caixa de
-  papelão (os desenhos 0 a 3 e 5; o 4, embrulhado no filme verde, fica sem lista), a da laje, as caixas de arquivo (a parda no papelão; a
-  azul, a amarela, a desabada e a mista no plástico), a caixa esquecida da porta-pallet, as da esteira de roletes, a pizza e o de dentro
-  dela, os pacotes da gôndola, da prateleira de parede, das prateleiras caídas, dos produtos no chão e do carrinho de compras, a banca de
-  caixotes, o baú de pé de cama, o de brinquedos e os engradados; as Ruínas (4), o pallet (a carga de papelão), a banca da feira, a caixa
-  militar e os dentes soltos (a caixa de madeira); o Carros (1), a caixa de isopor. Ficam de fora as caixas de metal (a P3): o quadro
-  elétrico, a caixa de comando, o baú de metal, o armário de armas e o cunhete (o `d3f_cunhete` é metal; os cunhetes vazios das Ruínas são
-  as latas de munição).
-- **A caixa real** (a B4): os desgastes por textura e o rasgado têm a geometria do de antes, e o sem canto, caixas contidas nela: a tabela
-  saiu IGUAL à da junção 34, byte a byte (1.209 geometrias, 12.344 caixas, 490 que passam da célula); o passe da B4 faz no mundo o mesmo.
-- **O medidor** (o `MisturaDoClienteTest`, quatro provas novas, nas 20 caixas): em cada chave com lista, a faixa do inteiro (± 4 pontos),
-  nenhum zero e nenhum visual acima de 50% da família; as 4 facings iguais; a mesma lista por material em todos os estados, e o aberto
-  igual ao fechado nas 20.000 posições (176 pares, nenhuma troca de desgaste; 40 pares sem a lista dos dois lados: a embalagem 4 e 5, a
-  marmita de isopor sem papelão, e o carrinho de compras 4, que revirado vira o 0 sem os pacotes); e a colisão: nenhum modelo de desgaste passa da caixa do de antes nem baixa o
-  topo dele (800 modelos). Medido (28/11/2026, 20.000 posições): o papelão solto, inteiro 19,9%, desbotado 25,3%, úmido 24,5%, rasgado
-  15,2%, desmanchando 15,0%; o de dentro, 19,7%, 29,8%, 25,2% e 25,3%; a madeira, inteiro 30,3%, cinza 25,0%, podre 24,7%, lascado 20,0%;
-  o plástico, inteiro 35,2%, desbotado 29,6%, rachado 20,1%, sem canto 15,0%; o isopor, inteiro 45,2%, rachado 29,7%, sem canto 25,1%. Toda
-  chave do mesmo material dá o mesmo número: o índice sai da posição e do total da lista, e todas as listas de um material têm o mesmo total.
-- **O `--sem-mistura`** em todos os ganchos: o motor não faz nada (as caixas sem lista, as de antes).
-- **As fotos:** a vitrine das caixas (`/dd caixas`, a `VitrineDasCaixas` do dev: as 20 grades de 4 × 4 do mesmo estado, no chão de
-  concreto; `/dd caixas ver G D`, a câmera a D blocos da grade G; `/dd caixas perto BLOCO RAIO D`, a câmera na caixa mais perto nos chunks
-  carregados, do lado da frente ou do 1º lado livre) e o roteiro `rota-f3` (o mercado, o depósito, a feira, a calçada e a base).
+  desmanchando 25%; o pacote de plástico dos produtos (o arroz, o `d3d_pacote`: o plano o põe no papelão, o código diz plástico; a decisão
+  do integrador de 28/11/2026, pendente do dono): inteiro 30%, desbotado 35% (o do plástico), úmido 35%; a madeira: inteiro 30%, cinza 25%,
+  podre 25%, lascado 20%; o plástico: inteiro 35%, desbotado 30%, rachado 20%, sem canto 15%; o isopor: inteiro 45%, rachado 30%, sem canto
+  25% (a cor do servidor já dá o encardido e o amarelado). O estado GASTO soma a mancha da textura `_gasto`: o papelão inteiro de verdade
+  fica perto de 4 a 15% do mundo.
+- **As caixas na mistura** (20 blocos, 2.604 chaves com lista, 796 modelos de desgaste e 501 texturas: 664 e 422 da decoração, 84 e 55 das
+  Ruínas, 48 e 24 do Carros): a decoração (15), a caixa de papelão (os desenhos 0 a 3 e 5; o 4, embrulhado no filme verde, fica sem
+  lista), a da laje, as caixas de arquivo (a parda no papelão; a azul, a amarela, a desabada e a mista no plástico), a caixa esquecida da
+  porta-pallet, as da esteira de roletes, a pizza e o de dentro dela, os pacotes da gôndola, da prateleira de parede, das prateleiras
+  caídas, dos produtos no chão (o pacote de arroz na família dele) e do carrinho de compras, a banca de caixotes, o baú de pé de cama, o de
+  brinquedos e os engradados; as Ruínas (4), o pallet (a carga de papelão), a banca da feira, a caixa militar e os dentes soltos (a caixa
+  de madeira); o Carros (1), a caixa de isopor. Ficam de fora as caixas de metal (a P3): o quadro elétrico, a caixa de comando, o baú de
+  metal, o armário de armas e o cunhete (o `d3f_cunhete` é metal; os cunhetes vazios das Ruínas são as latas de munição; pendente do dono,
+  com o padrão "fica fora").
+- **A conferência do motor** (o `conferir()`, a cada geração): os modelos e as texturas citados existem, a UV fica em 0..16, o alfa e o
+  protegido de toda textura de desgaste são os da base, e CADA desgaste muda ao menos 6 texels à vista (nas regiões das faces dele; o sem
+  canto, a forma). Senão, a geração reprova.
+- **Os órfãos.** No fim de cada geração, o motor apaga os modelos de desgaste das caixas da tabela que não saíram dela e as texturas de
+  desgaste que nenhum modelo cita (o "__" não aparece em nenhum outro nome).
+- **A caixa real** (a B4): os desgastes de textura e os desenhados têm a geometria do de antes, e o sem canto, caixas contidas nela. Na
+  revisão, a tabela mudou só no que dois geradores de fora consertaram: as duas caixas de cima da pilha de arquivo (de x 0,3 a 8,1 e de 8,1
+  a 15,9, encostadas de costas, sem os 0,2 px sobrepostos cujas frentes piscavam) e a gôndola v2 (sem o pacote que ficava inteiro dentro
+  do bloco de pacotes da prateleira de baixo, com a frente no mesmo plano dele). Todas as caixas mudadas ficam na célula do móvel (a máscara
+  só da célula): o passe da B4 faz no mundo o mesmo de antes.
+- **O medidor** (o `MisturaDoClienteTest`, nas 20 caixas): em cada chave com lista, a faixa do inteiro (± 4 pontos), nenhum zero e nenhum
+  visual acima de 50% da família; o número de chaves com lista de cada caixa (2.604 no total: perder um estado inteiro da mistura reprova);
+  as 4 facings iguais; a mesma lista por material em todos os estados, com o desgaste e o desenho de cada índice; o aberto igual ao fechado
+  nas 20.000 posições, o desgaste e o desenho (176 pares, nenhuma troca); o par com a lista de um lado só reprova, salvo as duas exceções (a
+  embalagem 4 e 5, a marmita de isopor sem papelão, e o carrinho de compras 4, que revirado vira o 0 sem os pacotes; 40 pares); o controle
+  negativo (o blockstate adulterado, a caixa de papelão 5 sem lista, o rasgado1 e o rasgado2 trocados, o baú aberto sem lista, reprova); e
+  a colisão: nenhum modelo de desgaste passa da caixa do de antes nem baixa o topo dele. Medido (28/11/2026, 20.000 posições): o papelão solto, inteiro 19,9%, desbotado 25,3%, úmido 24,5%, rasgado 15,2%, desmanchando 15,0%; o de dentro, 19,7%, 29,8%, 25,2% e
+  25,3%; o pacote, inteiro 29,5%, desbotado 35,2%, úmido 35,3%; a madeira, inteiro 30,3%, cinza 25,0%, podre 24,7%, lascado 20,0%; o
+  plástico, inteiro 35,2%, desbotado 29,6%, rachado 20,1%, sem canto 15,0%; o isopor, inteiro 45,2%, rachado 29,7%, sem canto 25,1%. Toda
+  chave do mesmo material dá o mesmo número: o índice sai da posição e do total da lista, e todas as listas de um material têm o mesmo
+  total. Desde a revisão, o número pelo nome é o que se vê: a conferência do motor reprova o desgaste que não muda nada à vista.
+- **O `--sem-mistura-das-caixas`** (a chave só das caixas; o `--sem-mistura` da F1 é o dos relógios) em todos os ganchos: as caixas ficam
+  sem lista, os blockstates iguais aos da junção 34, e os desgastes delas são apagados.
+- **As fotos:** a vitrine das caixas (`/dd caixas`, a `VitrineDasCaixas` do dev: as 24 grades de 4 × 4 do mesmo estado, no chão de
+  concreto; `/dd caixas ver G D`; `/dd caixas perto BLOCO RAIO D [FAMILIA DESGASTE]`, a câmera na caixa mais perto nos chunks carregados,
+  com o estado entre aspas, `"ruinas.pallet[forma=caixas]"`, e o desgaste que o cliente sorteia ali; `/dd caixas desgaste BLOCO ESTADO
+  FAMILIA DESGASTE`, a caixa posta só onde o sorteio do cliente dá aquele desgaste, pela sequência da família, que a conta repete sem ler os
+  recursos) e os roteiros `rota-f3`, `rota-f3-b` e `rota-f3-c` (a revisão).
 
 ## Onde quebra, e como se percebe
-- **A caixa sempre inteira no jogo:** o gerador rodou com o `--sem-mistura`, ou outro gerador reescreveu o blockstate depois do motor (o
-  `militar_2b.py` reescreve o da caixa militar: o gancho é no `gera_militar.py`, depois dele). O `MisturaDoClienteTest` reprova a caixa sem
-  lista (`asCaixasMisturamOsDesgastes`).
+- **A caixa sempre inteira no jogo:** o gerador rodou com o `--sem-mistura-das-caixas`, ou outro gerador reescreveu o blockstate depois
+  do motor (o `militar_2b.py` reescreve o da caixa militar: o gancho é no `gera_militar.py`, depois dele). O `MisturaDoClienteTest` reprova
+  a caixa sem lista e a que perdeu chaves (o `cadaCaixaTemAsChavesComLista`, com o número de cada uma).
+- **O desgaste da caixa com a cara da base velha:** o pintor de uma textura de base mudou e só o gerador de texturas rodou. As texturas de
+  desgaste saem do PNG de base quando o gerador da CAIXA roda: depois do `gera_texturas_decoracao.py` sozinho, rode o `gera_decoracao.py`;
+  depois do `gera_texturas.py` (o papelão das Ruínas, a carga do pallet), o `gera_galpoes.py`.
 - **Um móvel dentro do outro** (a B4): o modelo novo sem a tabela (o `BlocosDaDecoracaoTest.aTabelaDasCaixasEstaEmDia` reprova: rodar
   `python lab/caixas_reais.py`), a lista de saída que não passa pelo `parteDois` (a base, a indústria, a rua) ou o par de propósito que
   ficou fora das exceções; a recontagem no save (`--conta`) diz o par e a medida.

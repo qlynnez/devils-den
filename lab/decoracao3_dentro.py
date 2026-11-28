@@ -409,7 +409,9 @@ def variantes(g):
         c = _sem(g.gondola(), "f11.5", "f6.5")
         c += tabua(g, 6.5, -22.5, z0=1.6, z1=7.5, eixo="x", origem=[8, 7, 7.5])
         c += tabua(g, 9.5, 22.5, z0=1.6, z1=7.5, eixo="x", origem=[8, 12, 1.6])
-        c += [B((4, 2.1, 2.2), (9, 4.6, 6.4), "pacotes"), B((10, 0, 0.1), (14, 1.2, 1.4), "pacotes")]
+        # a F3 da rota nova (28/11/2026, a revisão): sem o pacote (4..9, 2,1..4,6, 2,2..6,4), que ficava inteiro dentro do bloco de pacotes
+        # da prateleira de baixo e só mostrava a frente no mesmo plano dele (z 2,2): as duas faces piscavam
+        c += [B((10, 0, 0.1), (14, 1.2, 1.4), "pacotes")]
         return c
 
     def gondola_esqueleto():

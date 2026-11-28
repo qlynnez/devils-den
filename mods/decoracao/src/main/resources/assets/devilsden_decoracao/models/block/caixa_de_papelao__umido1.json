@@ -1,7 +1,215 @@
 {
-  "parent": "devilsden_decoracao:block/caixa_de_papelao",
+  "parent": "minecraft:block/block",
   "textures": {
-    "particle": "devilsden_decoracao:block/papelao__umido1",
-    "papelao": "devilsden_decoracao:block/papelao__umido1"
-  }
+    "particle": "devilsden_decoracao:block/papelao",
+    "papelao": "devilsden_decoracao:block/papelao",
+    "papelao__umido1_lado": "devilsden_decoracao:block/papelao__umido_lado1_mf8afa9",
+    "papelao__umido1_topo": "devilsden_decoracao:block/papelao__umido_topo1"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8,
+            13,
+            16.0
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            13,
+            16.0
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            3,
+            8,
+            13,
+            16.0
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            3,
+            8,
+            13,
+            16.0
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#papelao__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#papelao__umido1_topo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8,
+        2.6
+      ],
+      "to": [
+        13,
+        11,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            13,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            13,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            2.6,
+            5,
+            3,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            2.6,
+            5,
+            3,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            2.6,
+            13,
+            3
+          ],
+          "texture": "#papelao__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            2.6,
+            13,
+            3
+          ],
+          "texture": "#papelao__umido1_topo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        8,
+        13
+      ],
+      "to": [
+        13,
+        11,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            13,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            13,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "east": {
+          "uv": [
+            13,
+            5,
+            13.4,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "west": {
+          "uv": [
+            13,
+            5,
+            13.4,
+            8
+          ],
+          "texture": "#papelao__umido1_lado"
+        },
+        "up": {
+          "uv": [
+            3,
+            13,
+            13,
+            13.4
+          ],
+          "texture": "#papelao__umido1_topo"
+        },
+        "down": {
+          "uv": [
+            3,
+            13,
+            13,
+            13.4
+          ],
+          "texture": "#papelao__umido1_topo"
+        }
+      }
+    }
+  ]
 }

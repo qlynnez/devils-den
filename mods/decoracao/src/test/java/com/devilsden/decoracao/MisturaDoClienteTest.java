@@ -335,17 +335,24 @@ class MisturaDoClienteTest {
 		return m.find() ? m.group(1) : "inteiro";
 	}
 
-	/** O material da lista, pelos desgastes dela (o papelão rasga e desmancha; a madeira apodrece; o plástico desbota; o isopor só racha). */
+	/**
+	 * O material da lista, pelos desgastes dela (o papelão rasga e desmancha; a madeira apodrece; o plástico desbota e perde o canto; o isopor
+	 * racha e perde o canto; o pacote de plástico só desbota e molha).
+	 */
 	static String materialDaLista(List<Entrada> l) {
 		java.util.Set<String> v = new java.util.TreeSet<>();
 		l.forEach(e -> v.add(visualDaCaixa(e.modelo())));
-		if (v.contains("umido") || v.contains("rasgado") || v.contains("desmanchando")) {
+		if (v.contains("rasgado") || v.contains("desmanchando")) {
 			return "papelão";
 		}
 		if (v.contains("podre") || v.contains("cinza") || v.contains("lascado")) {
 			return "madeira";
 		}
-		return v.contains("desbotado") ? "plástico" : "isopor";
+		if (v.contains("sem_canto")) {
+			return v.contains("desbotado") ? "plástico" : "isopor";
+		}
+		// o pacote de plástico dos produtos (o arroz: o desbotado e o úmido, a decisão do integrador de 28/11/2026)
+		return "pacote";
 	}
 
 	/** As chaves com lista (a caixa que não mostra o material, como a de papelão embrulhada no filme, fica com um modelo só). */
@@ -407,7 +414,7 @@ class MisturaDoClienteTest {
 		});
 		System.out.printf(Locale.ROOT, "[medida] as caixas (%d blocos, %d chaves com lista, %d posições): a média por material %s%n", CAIXAS.size(),
 				chaves, AMOSTRA, arredondar(media));
-		assertEquals(4, porMaterial.size(), "as três famílias (o papelão, a madeira, o plástico) e o isopor na mistura: " + porMaterial.keySet());
+		assertEquals(5, porMaterial.size(), "as três famílias (o papelão, a madeira, o plástico), o isopor e o pacote na mistura: " + porMaterial.keySet());
 	}
 
 	/** As 4 facings de cada estado de cada caixa têm a mesma lista (o modelo, o peso, o giro). */
@@ -419,72 +426,197 @@ class MisturaDoClienteTest {
 	}
 
 	/**
-	 * A CAIXA NÃO TROCA DE DESGASTE AO ABRIR (o pedido da F3). Em cada caixa, as listas do mesmo material têm a MESMA ORDEM, os MESMOS PESOS e o
-	 * MESMO DESGASTE em cada índice, em todos os estados e variantes: a mesma posição sorteia o mesmo índice. E nos pares de abrir: o
-	 * {@code abre()} (o INTEIRO e o GASTO viram o ABERTO: o baú de pé de cama), as formas abertas do {@link GuardaDaMobilia} (a caixa de
-	 * papelão 1 vira a 5, a pizza fechada vira a aberta) e as das Ruínas ({@code CandidatosDasRuinas}: a caixa militar 0 vira a 1, a banca
-	 * seca vira a vazia): nas 20.000 posições, o desgaste do fechado e o do aberto são o mesmo.
+	 * As CHAVES COM LISTA de cada caixa (a revisão da F3: perder um estado inteiro da mistura, como o tombado ou o aberto, passava calado; o
+	 * medidor só pegava a caixa sem nenhuma lista). O número de hoje (28/11/2026), 2.604 no total; a chave sem lista é a que não mostra o
+	 * material (a caixa de papelão 4, no filme verde; a gôndola sem pacote; o carrinho vazio; o pallet sem carga).
 	 */
-	@Test
-	void aCaixaNaoTrocaDeDesgasteAoAbrir() throws IOException {
+	static final Map<String, Integer> CHAVES_COM_LISTA = new LinkedHashMap<>();
+	static {
+		Object[] t = {"caixa_de_papelao", 300, "caixa_na_laje", 20, "caixas_de_arquivo", 320, "prateleira_porta_pallet", 260, "esteira_de_roletes",
+				40, "embalagem_de_comida", 140, "gondola", 280, "prateleira_de_parede", 320, "prateleiras_caidas", 20, "produtos_no_chao", 80,
+				"carrinho_de_compras", 20, "banca_de_caixotes", 20, "bau_de_pe_de_cama", 320, "bau_de_brinquedos", 320, "engradados", 20,
+				"ruinas:pallet", 16, "ruinas:banca_da_feira", 24, "ruinas:caixa_militar", 32, "ruinas:dentes_soltos", 4, "carros:caixa_de_isopor", 48};
+		for (int i = 0; i < t.length; i += 2) {
+			CHAVES_COM_LISTA.put((String) t[i], (Integer) t[i + 1]);
+		}
+	}
+	/**
+	 * Os pares de abrir em que só um lado tem lista, e o porquê (a revisão da F3: qualquer outro reprova): o carrinho de compras 4 revirado
+	 * vira o 0, sem os pacotes (saíram com o loot); a embalagem 4 vira a 5, a marmita de isopor, sem papelão dos dois lados.
+	 */
+	static final java.util.Set<String> SO_UM_LADO = java.util.Set.of("carrinho_de_compras 4->0", "embalagem_de_comida 4->5");
+
+	/** O desgaste e o desenho de um modelo da lista (o nome depois do "__", com o número; o de antes é o inteiro). */
+	static String sufixoDaCaixa(String modelo) {
+		int i = modelo.lastIndexOf("__");
+		return i < 0 ? "inteiro" : modelo.substring(i + 2);
+	}
+
+	/** As listas de todas as caixas, lidas dos blockstates: {caixa: {chave: lista}}. */
+	static Map<String, Map<String, List<Entrada>>> todasAsCaixas() throws IOException {
+		Map<String, Map<String, List<Entrada>>> m = new LinkedHashMap<>();
 		for (Map.Entry<String, Path> c : CAIXAS.entrySet()) {
-			Map<String, List<Entrada>> l = listas(c.getValue());
-			Map<String, String> molde = new TreeMap<>();
-			Map<String, String> chaveDoMolde = new TreeMap<>();
-			for (String k : comLista(l)) {
-				List<Entrada> lista = l.get(k);
-				String mat = materialDaLista(lista);
-				StringBuilder sb = new StringBuilder();
-				lista.forEach(e -> sb.append(visualDaCaixa(e.modelo())).append(':').append(e.peso()).append(' '));
-				String antes = molde.putIfAbsent(mat, sb.toString());
-				chaveDoMolde.putIfAbsent(mat, k);
-				assertTrue(antes == null || antes.equals(sb.toString()), c.getKey() + " " + k + ": a lista (" + sb + ") não é a de " + chaveDoMolde.get(mat)
-						+ " (" + antes + "): a caixa trocaria de desgaste ao mudar de estado");
+			m.put(c.getKey(), listas(c.getValue()));
+		}
+		return m;
+	}
+
+	/** O que a cobertura reprova: a caixa com outro número de chaves com lista que o de hoje. */
+	static List<String> falhasDaCobertura(Map<String, Map<String, List<Entrada>>> todas) {
+		List<String> f = new ArrayList<>();
+		for (Map.Entry<String, Integer> e : CHAVES_COM_LISTA.entrySet()) {
+			int n = comLista(todas.get(e.getKey())).size();
+			if (n != e.getValue()) {
+				f.add(e.getKey() + ": " + n + " chaves com lista, e são " + e.getValue());
 			}
 		}
+		return f;
+	}
+
+	/** Os pares de abrir: {a caixa, o fechado, o aberto, o rótulo do par}. */
+	static List<String[]> paresDeAbrir(Map<String, Map<String, List<Entrada>>> todas) {
 		List<String[]> pares = new ArrayList<>();
 		for (Mobilia m : Mobilia.values()) {
-			if (!CAIXAS.containsKey(m.id())) {
+			if (!todas.containsKey(m.id())) {
 				continue;
 			}
-			for (String k : listas(CAIXAS.get(m.id())).keySet()) {
+			for (String k : todas.get(m.id()).keySet()) {
 				if (m.abre() && (k.contains("estado=inteiro,") || k.contains("estado=gasto,"))) {
-					pares.add(new String[] {m.id(), k, k.replaceFirst("estado=(inteiro|gasto),", "estado=aberto,")});
+					pares.add(new String[] {m.id(), k, k.replaceFirst("estado=(inteiro|gasto),", "estado=aberto,"), m.id() + " aberto"});
 				}
 				for (Map.Entry<Integer, Integer> a : GuardaDaMobilia.formasAbertas(m).entrySet()) {
 					if (k.endsWith(",variante=" + a.getKey())) {
-						pares.add(new String[] {m.id(), k, k.substring(0, k.lastIndexOf('=') + 1) + a.getValue()});
+						pares.add(new String[] {m.id(), k, k.substring(0, k.lastIndexOf('=') + 1) + a.getValue(), m.id() + " " + a.getKey() + "->" + a.getValue()});
 					}
 				}
 			}
 		}
 		for (String f : List.of("north", "east", "south", "west")) {
-			pares.add(new String[] {"ruinas:caixa_militar", "facing=" + f + ",forma=0", "facing=" + f + ",forma=1"});
-			pares.add(new String[] {"ruinas:banca_da_feira", "facing=" + f + ",forma=seca", "facing=" + f + ",forma=vazia"});
+			pares.add(new String[] {"ruinas:caixa_militar", "facing=" + f + ",forma=0", "facing=" + f + ",forma=1", "caixa_militar 0->1"});
+			pares.add(new String[] {"ruinas:banca_da_feira", "facing=" + f + ",forma=seca", "facing=" + f + ",forma=vazia", "banca_da_feira seca->vazia"});
+		}
+		return pares;
+	}
+
+	/**
+	 * O que o abrir reprova (a revisão da F3: o par com a lista de um lado só passava calado, e o teste comparava o desgaste sem o desenho):
+	 * em cada caixa, as listas do mesmo material com outra ordem, outro peso ou outro desgaste e desenho em algum índice; o par de abrir com a
+	 * lista de um lado só fora das exceções; e o par em que o fechado e o aberto sorteiam outro desgaste ou outro desenho numa das 20.000
+	 * posições. 'contagem' devolve {os pares conferidos, os de um lado só}.
+	 */
+	static List<String> falhasDoAbrir(Map<String, Map<String, List<Entrada>>> todas, int[] contagem) {
+		List<String> f = new ArrayList<>();
+		for (Map.Entry<String, Map<String, List<Entrada>>> c : todas.entrySet()) {
+			Map<String, String> molde = new TreeMap<>();
+			Map<String, String> chaveDoMolde = new TreeMap<>();
+			for (String k : comLista(c.getValue())) {
+				List<Entrada> lista = c.getValue().get(k);
+				String mat = materialDaLista(lista);
+				StringBuilder sb = new StringBuilder();
+				lista.forEach(e -> sb.append(sufixoDaCaixa(e.modelo())).append(':').append(e.peso()).append(' '));
+				String antes = molde.putIfAbsent(mat, sb.toString());
+				chaveDoMolde.putIfAbsent(mat, k);
+				if (antes != null && !antes.equals(sb.toString())) {
+					f.add(c.getKey() + " " + k + ": a lista (" + sb + ") não é a de " + chaveDoMolde.get(mat) + " (" + antes + ")");
+				}
+			}
 		}
 		int conferidos = 0;
 		int soUmLado = 0;
 		int[][] pos = posicoes();
-		for (String[] p : pares) {
-			Map<String, List<Entrada>> l = listas(CAIXAS.get(p[0]));
-			List<Entrada> fechado = l.get(p[1]);
-			List<Entrada> aberto = l.get(p[2]);
-			assertTrue(fechado != null && aberto != null, p[0] + ": o par de abrir sem a chave: " + p[1] + " -> " + p[2]);
+		for (String[] p : paresDeAbrir(todas)) {
+			List<Entrada> fechado = todas.get(p[0]).get(p[1]);
+			List<Entrada> aberto = todas.get(p[0]).get(p[2]);
+			if (fechado == null || aberto == null) {
+				f.add(p[0] + ": o par de abrir sem a chave: " + p[1] + " -> " + p[2]);
+				continue;
+			}
 			if (fechado.size() == 1 || aberto.size() == 1) {
-				// a forma aberta sem a caixa desenhada (o carrinho de compras esvaziado: os pacotes saíram com o loot), ou o contrário
 				soUmLado++;
+				if (!SO_UM_LADO.contains(p[3])) {
+					f.add(p[0] + ": " + p[1] + " -> " + p[2] + ": a lista de um lado só (o desgaste some ou aparece ao abrir)");
+				}
 				continue;
 			}
 			int trocas = 0;
 			for (int[] q : pos) {
-				trocas += visualDaCaixa(escolhido(fechado, q[0], q[1], q[2])).equals(visualDaCaixa(escolhido(aberto, q[0], q[1], q[2]))) ? 0 : 1;
+				trocas += sufixoDaCaixa(escolhido(fechado, q[0], q[1], q[2])).equals(sufixoDaCaixa(escolhido(aberto, q[0], q[1], q[2]))) ? 0 : 1;
 			}
-			assertEquals(0, trocas, p[0] + ": " + p[1] + " -> " + p[2] + ": a caixa troca de desgaste ao abrir em " + trocas + " posições");
+			if (trocas > 0) {
+				f.add(p[0] + ": " + p[1] + " -> " + p[2] + ": a caixa troca de desgaste ou de desenho ao abrir em " + trocas + " posições");
+			}
 			conferidos++;
 		}
-		System.out.printf(Locale.ROOT, "[medida] o abrir das caixas: %d pares conferidos em %d posições (nenhuma troca de desgaste); %d pares com a lista"
-				+ " só de um lado (a forma aberta sem a caixa desenhada)%n", conferidos, AMOSTRA, soUmLado);
-		assertTrue(conferidos >= 24, "poucos pares de abrir conferidos: " + conferidos);
+		contagem[0] = conferidos;
+		contagem[1] = soUmLado;
+		return f;
+	}
+
+	/**
+	 * A CAIXA NÃO TROCA DE DESGASTE AO ABRIR (o pedido da F3). Em cada caixa, as listas do mesmo material têm a MESMA ORDEM, os MESMOS PESOS e o
+	 * MESMO DESGASTE E DESENHO em cada índice, em todos os estados e variantes: a mesma posição sorteia o mesmo índice. Nos pares de abrir (o
+	 * {@code abre()}: o INTEIRO e o GASTO viram o ABERTO, o baú de pé de cama; as formas abertas do {@link GuardaDaMobilia}: a caixa de papelão
+	 * 1 vira a 5, a pizza fechada vira a aberta; as das Ruínas, do {@code CandidatosDasRuinas}: a caixa militar 0 vira a 1, a banca seca vira a
+	 * vazia), o desgaste e o desenho do fechado e os do aberto são os mesmos nas 20.000 posições; a lista de um lado só, só nas duas exceções.
+	 * Os números de hoje presos: 176 pares conferidos e 40 de um lado só.
+	 */
+	@Test
+	void aCaixaNaoTrocaDeDesgasteAoAbrir() throws IOException {
+		int[] contagem = new int[2];
+		List<String> falhas = falhasDoAbrir(todasAsCaixas(), contagem);
+		System.out.printf(Locale.ROOT, "[medida] o abrir das caixas: %d pares conferidos em %d posições (nenhuma troca de desgaste nem de desenho);"
+				+ " %d pares com a lista de um lado só (as exceções: %s)%n", contagem[0], AMOSTRA, contagem[1], SO_UM_LADO);
+		assertTrue(falhas.isEmpty(), "o abrir reprova: " + falhas.subList(0, Math.min(10, falhas.size())));
+		assertEquals(176, contagem[0], "os pares de abrir conferidos");
+		assertEquals(40, contagem[1], "os pares com a lista de um lado só");
+	}
+
+	/** A cobertura de cada caixa: o número de chaves com lista de hoje (2.604 no total). */
+	@Test
+	void cadaCaixaTemAsChavesComLista() throws IOException {
+		Map<String, Map<String, List<Entrada>>> todas = todasAsCaixas();
+		List<String> falhas = falhasDaCobertura(todas);
+		assertTrue(falhas.isEmpty(), "a cobertura reprova: " + falhas);
+		assertEquals(2604, todas.values().stream().mapToInt(l -> comLista(l).size()).sum(), "as chaves com lista das 20 caixas");
+	}
+
+	/**
+	 * O CONTROLE NEGATIVO (a revisão da F3): o medidor reprova o blockstate adulterado. Numa cópia das listas de hoje: (a) a caixa de papelão 5
+	 * (a forma aberta da 1) sem lista; (b) o rasgado1 e o rasgado2 trocados na 5; (c) o ABERTO do baú de pé de cama sem lista. Cada um tem de
+	 * dar falha no abrir, e o (a) e o (c), também na cobertura.
+	 */
+	@Test
+	void oMedidorReprovaOBlockstateAdulterado() throws IOException {
+		int[] contagem = new int[2];
+		// (a) a variante 5 da caixa de papelão sem lista
+		Map<String, Map<String, List<Entrada>>> a = todasAsCaixas();
+		a.get("caixa_de_papelao").replaceAll((k, l) -> k.endsWith(",variante=5") ? List.of(l.get(0)) : l);
+		assertTrue(!falhasDoAbrir(a, contagem).isEmpty(), "(a) a caixa de papelão 5 sem lista passou no abrir");
+		assertTrue(!falhasDaCobertura(a).isEmpty(), "(a) a caixa de papelão 5 sem lista passou na cobertura");
+		// (b) o rasgado1 e o rasgado2 trocados na 5
+		Map<String, Map<String, List<Entrada>>> b = todasAsCaixas();
+		b.get("caixa_de_papelao").replaceAll((k, l) -> {
+			if (!k.endsWith(",variante=5")) {
+				return l;
+			}
+			List<Entrada> n = new ArrayList<>(l);
+			int r1 = -1;
+			int r2 = -1;
+			for (int i = 0; i < n.size(); i++) {
+				r1 = n.get(i).modelo().endsWith("__rasgado1") ? i : r1;
+				r2 = n.get(i).modelo().endsWith("__rasgado2") ? i : r2;
+			}
+			Entrada t = n.get(r1);
+			n.set(r1, new Entrada(n.get(r2).modelo(), t.peso()));
+			n.set(r2, new Entrada(t.modelo(), n.get(r2).peso()));
+			return n;
+		});
+		assertTrue(!falhasDoAbrir(b, contagem).isEmpty(), "(b) o rasgado1 e o rasgado2 trocados na 5 passaram no abrir");
+		// (c) o aberto do baú de pé de cama sem lista
+		Map<String, Map<String, List<Entrada>>> c = todasAsCaixas();
+		c.get("bau_de_pe_de_cama").replaceAll((k, l) -> k.startsWith("estado=aberto,") ? List.of(l.get(0)) : l);
+		assertTrue(!falhasDoAbrir(c, contagem).isEmpty(), "(c) o aberto do baú sem lista passou no abrir");
+		assertTrue(!falhasDaCobertura(c).isEmpty(), "(c) o aberto do baú sem lista passou na cobertura");
 	}
 
 	/** Os elementos do modelo (o do mais perto na cadeia dos pais do nosso namespace). */

@@ -5,7 +5,7 @@
     "papelao": "devilsden_decoracao:block/papelao",
     "d34_barbante": "devilsden_decoracao:block/d34_barbante",
     "papelao__dentro1": "devilsden_decoracao:block/papelao__dentro1_3-3-13-13",
-    "papelao__rasgo1": "devilsden_decoracao:block/papelao__rasgo1_3-8-13-16"
+    "papelao__rasgo1_north": "devilsden_decoracao:block/papelao__rasgo1_m764a44"
   },
   "elements": [
     {
@@ -27,7 +27,7 @@
             13,
             16.0
           ],
-          "texture": "#papelao__rasgo1"
+          "texture": "#papelao__rasgo1_north"
         },
         "south": {
           "uv": [

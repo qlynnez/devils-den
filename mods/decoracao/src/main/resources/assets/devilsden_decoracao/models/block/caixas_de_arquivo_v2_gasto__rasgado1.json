@@ -4,8 +4,8 @@
     "particle": "devilsden_decoracao:block/d4d_papelao_mofado_gasto",
     "d4d_papelao_mofado": "devilsden_decoracao:block/d4d_papelao_mofado_gasto",
     "d4d_arquivo_pardo_frente": "devilsden_decoracao:block/d4d_arquivo_pardo_frente_gasto",
-    "d4d_papelao_mofado__dentro1": "devilsden_decoracao:block/d4d_papelao_mofado_gasto__dentro1_8-10-16-16",
-    "d4d_arquivo_pardo_frente__rasgo1": "devilsden_decoracao:block/d4d_arquivo_pardo_frente_gasto__rasgo1_8-4-16-8"
+    "d4d_papelao_mofado__dentro1": "devilsden_decoracao:block/d4d_papelao_mofado_gasto__dentro1_0-10-9-16",
+    "d4d_papelao_mofado__rasgo1_south": "devilsden_decoracao:block/d4d_papelao_mofado_gasto__rasgo1_mfc73d9"
   },
   "elements": [
     {
@@ -282,33 +282,33 @@
     },
     {
       "from": [
-        0.4,
+        0.3,
         8,
         10.0
       ],
       "to": [
-        8.2,
+        8.1,
         11.9,
         16.0
       ],
       "faces": {
         "north": {
           "uv": [
-            0.4,
+            0.3,
             4.1,
-            8.2,
+            8.1,
             8
           ],
           "texture": "#d4d_arquivo_pardo_frente"
         },
         "south": {
           "uv": [
-            0.4,
+            0.3,
             4.1,
-            8.2,
+            8.1,
             8
           ],
-          "texture": "#d4d_papelao_mofado"
+          "texture": "#d4d_papelao_mofado__rasgo1_south"
         },
         "east": {
           "uv": [
@@ -330,18 +330,18 @@
         },
         "up": {
           "uv": [
-            0.4,
+            0.3,
             10.0,
-            8.2,
+            8.1,
             16.0
           ],
-          "texture": "#d4d_papelao_mofado"
+          "texture": "#d4d_papelao_mofado__dentro1"
         },
         "down": {
           "uv": [
-            0.4,
+            0.3,
             10.0,
-            8.2,
+            8.1,
             16.0
           ],
           "texture": "#d4d_papelao_mofado"
@@ -350,30 +350,30 @@
     },
     {
       "from": [
-        8.0,
+        8.1,
         8,
         10.0
       ],
       "to": [
-        15.8,
+        15.899999999999999,
         11.9,
         16.0
       ],
       "faces": {
         "north": {
           "uv": [
-            8.0,
+            8.1,
             4.1,
-            15.8,
+            15.9,
             8
           ],
-          "texture": "#d4d_arquivo_pardo_frente__rasgo1"
+          "texture": "#d4d_arquivo_pardo_frente"
         },
         "south": {
           "uv": [
-            8.0,
+            8.1,
             4.1,
-            15.8,
+            15.9,
             8
           ],
           "texture": "#d4d_papelao_mofado"
@@ -398,18 +398,18 @@
         },
         "up": {
           "uv": [
-            8.0,
+            8.1,
             10.0,
-            15.8,
+            15.9,
             16.0
           ],
-          "texture": "#d4d_papelao_mofado__dentro1"
+          "texture": "#d4d_papelao_mofado"
         },
         "down": {
           "uv": [
-            8.0,
+            8.1,
             10.0,
-            15.8,
+            15.9,
             16.0
           ],
           "texture": "#d4d_papelao_mofado"

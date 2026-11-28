@@ -5,7 +5,7 @@
     "papelao": "devilsden_decoracao:block/papelao_gasto",
     "d34_barbante": "devilsden_decoracao:block/d34_barbante_gasto",
     "papelao__dentro2": "devilsden_decoracao:block/papelao_gasto__dentro2_3-8-13-16",
-    "papelao__rasgo2": "devilsden_decoracao:block/papelao_gasto__rasgo2_3-5-13-16"
+    "papelao__rasgo2_south": "devilsden_decoracao:block/papelao_gasto__rasgo2_m44fbc7"
   },
   "elements": [
     {
@@ -27,7 +27,7 @@
             13,
             15.5
           ],
-          "texture": "#papelao__rasgo2"
+          "texture": "#papelao"
         },
         "south": {
           "uv": [
@@ -36,7 +36,7 @@
             13,
             15.5
           ],
-          "texture": "#papelao"
+          "texture": "#papelao__rasgo2_south"
         },
         "east": {
           "uv": [

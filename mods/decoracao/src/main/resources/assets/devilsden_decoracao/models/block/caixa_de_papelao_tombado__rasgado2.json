@@ -4,7 +4,7 @@
     "particle": "devilsden_decoracao:block/papelao_gasto",
     "papelao": "devilsden_decoracao:block/papelao_gasto",
     "papelao__dentro2": "devilsden_decoracao:block/papelao_gasto__dentro2_3-8-13-16",
-    "papelao__rasgo2": "devilsden_decoracao:block/papelao_gasto__rasgo2_3-5-13-16"
+    "papelao__rasgo2_north": "devilsden_decoracao:block/papelao_gasto__rasgo2_m44fbc7"
   },
   "elements": [
     {
@@ -26,7 +26,7 @@
             13,
             15.6
           ],
-          "texture": "#papelao__rasgo2"
+          "texture": "#papelao__rasgo2_north"
         },
         "south": {
           "uv": [

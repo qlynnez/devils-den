@@ -1,8 +1,8 @@
 {
   "parent": "devilsden_decoracao:block/bau_de_brinquedos_v7",
   "textures": {
-    "particle": "devilsden_decoracao:block/d33_bau_verde__lascado1",
-    "d33_bau_verde": "devilsden_decoracao:block/d33_bau_verde__lascado1",
-    "d33_bau_dentro": "devilsden_decoracao:block/d33_bau_dentro__lascado1"
+    "particle": "devilsden_decoracao:block/d33_bau_verde__lascado1_ma74f50",
+    "d33_bau_verde": "devilsden_decoracao:block/d33_bau_verde__lascado1_ma74f50",
+    "d33_bau_dentro": "devilsden_decoracao:block/d33_bau_dentro__lascado1_m7a0e04"
   }
 }

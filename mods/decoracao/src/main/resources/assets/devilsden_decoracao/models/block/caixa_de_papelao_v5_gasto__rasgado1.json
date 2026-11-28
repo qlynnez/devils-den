@@ -5,7 +5,7 @@
     "papelao": "devilsden_decoracao:block/papelao_gasto",
     "d34_corda_azul": "devilsden_decoracao:block/d34_corda_azul_gasto",
     "papelao__dentro1": "devilsden_decoracao:block/papelao_gasto__dentro1_3-3-13-13",
-    "papelao__rasgo1": "devilsden_decoracao:block/papelao_gasto__rasgo1_3-8-13-16"
+    "papelao__rasgo1_north": "devilsden_decoracao:block/papelao_gasto__rasgo1_m764a44"
   },
   "elements": [
     {
@@ -27,7 +27,7 @@
             13,
             16.0
           ],
-          "texture": "#papelao__rasgo1"
+          "texture": "#papelao__rasgo1_north"
         },
         "south": {
           "uv": [

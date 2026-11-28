@@ -1,7 +1,0 @@
-{
-  "parent": "devilsden_decoracao:block/produtos_no_chao_v3",
-  "textures": {
-    "d3d_caixinha": "devilsden_decoracao:block/d3d_caixinha__desmanchando1",
-    "d3d_pacote": "devilsden_decoracao:block/d3d_pacote__desmanchando1"
-  }
-}
