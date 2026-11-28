@@ -659,6 +659,19 @@ public final class Articulados {
 						motivo("canivete/rodas_de_tras");
 						continue;
 					}
+					// assentadas, as quinas de cima andam com a rolagem e a arfagem (um a dois px): escorrega de novo (a pista é plana de lado: o chão
+					// debaixo das rodas não muda) e confere
+					double d2 = desvioParaCaber(l.t, l.bus, List.of(f, tr));
+					if (Double.isNaN(d2)) {
+						motivo("canivete/largura");
+						continue;
+					}
+					f = f.comLugar(f.x() + d2 * nx * -s, f.z() + d2 * nz * -s, f.chao());
+					tr = tr.comLugar(tr.x() + d2 * nx * -s, tr.z() + d2 * nz * -s, tr.chao());
+					if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
+						motivo("canivete/pista_assentado");
+						continue;
+					}
 					double[] jf = ponto(f, PIVO_NA_FRENTE);
 					double[] jt = ponto(tr, -PIVO_NA_TRAS);
 					if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA) {
