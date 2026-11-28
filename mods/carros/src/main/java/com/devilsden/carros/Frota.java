@@ -791,6 +791,19 @@ public final class Frota {
 	}
 
 	/**
+	 * O quanto a lataria (as caixas sem as rodas) entra no degrau debaixo dela, em blocos (a conta do apoiarNasRodas; até LATARIA_ENTRA não se
+	 * vê). A F6 da rota nova (28/11/2026): a caixa de trás do canivete, pendurada no pivô, confere o corpo, e não só as rodas (Articulados).
+	 */
+	static boolean latariaNoDegrau(Carro c, Trecho t, Greide greide) {
+		return sobeParaAssentar(c, c.tipo().caixas(2, c.amassado(), c.extras()), (bx, bz) -> apoio(t, greide, bx, bz, false)) > LATARIA_ENTRA;
+	}
+
+	/** A lataria pode entrar até isto no degrau (blocos; a do apoiarNasRodas): a medida dos testes. */
+	static double latariaEntra(Carro c, Trecho t, Greide greide) {
+		return sobeParaAssentar(c, c.tipo().caixas(2, c.amassado(), c.extras()), (bx, bz) -> apoio(t, greide, bx, bz, false));
+	}
+
+	/**
 	 * A suspensão numa superfície qualquer (desde 07/10/2026, a rotatória do centro da metrópole: NaRotatoria): 'roda' dá o
 	 * topo debaixo de cada ponto de contato e 'coluna' o do que apoia o carro em cada coluna. A mesma conta de cima.
 	 */
