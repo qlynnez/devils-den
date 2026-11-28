@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 """As provas da oferta da Floresta do lab/analisa_biomas.py (a AR0b da rota nova, 28/11/2026; o pedido em
 docs/design/estudos/rota-nova/pedidos/AR0b.md): o raio inscrito de um disco sintético sai o raio dele (com a tolerância de 1 passo);
-dois discos separados são 2 manchas; a grande tem o disco no ponto mais fundo da mancha; a mancha cortada pela borda vai à parte (e o
-raio dela sai menor), e a Floresta que passa da borda não perde a faixa na área interna; os ladrilhos do /dd biomas se juntam no lugar,
-com o PNG valendo sobre o CSV e o marcador saindo do CSV.
+dois discos separados são 2 manchas, e a diagonal não liga duas (os 4 vizinhos); o meio passo é exato; a pegada da grande pela cobertura
+(80, 90 e 100%) e a soma exata da caixa; a grande tem o disco no ponto mais fundo da mancha; a mancha cortada por cada uma das 4 bordas
+vai à parte (e o raio dela sai menor), e a Floresta que passa da borda não perde a faixa na área interna; os ladrilhos do /dd biomas se
+juntam no lugar, com o PNG valendo sobre o CSV, o marcador saindo do CSV e o ladrilho sobreposto recusado.
 
     python -m pytest lab/test_analisa_biomas.py -q -p no:cacheprovider
 """
 import json
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -56,10 +58,12 @@ def test_dois_discos_separados_sao_duas_manchas():
     assert ab.oferta(junto, passo)["manchas"] == 1
 
 
-def test_a_mancha_cortada_pela_borda_vai_a_parte():
+@pytest.mark.parametrize("cx,cz", [(0, 100), (199, 100), (100, 0), (100, 199)], ids=["esquerda", "direita", "cima", "baixo"])
+def test_a_mancha_cortada_pela_borda_vai_a_parte(cx, cz):
     passo, lado = 8, 200
-    cortada = disco(lado, 0, 100, 200, passo)               # o centro na borda: metade de fora da área
+    cortada = disco(lado, cx, cz, 200, passo)               # o centro na borda: metade de fora da área, em cada uma das 4
     inteira = disco(lado, 140, 100, 200, passo)
+    assert not (cortada & inteira).any()
     o = ab.oferta(cortada | inteira, passo)
     assert o["manchas"] == 2
     media = a_faixa(o, "150 a 250 (a média)")
@@ -70,8 +74,48 @@ def test_a_mancha_cortada_pela_borda_vai_a_parte():
     assert rot.max() < 200 - passo
     visto = next(f for f in o["faixas"] if f["tocam_a_borda"] == 1)
     assert visto["inteiras"] == 0 and visto["por_100_km2"] == 0.0   # a densidade sai só das inteiras
+    assert visto["parte_da_floresta"] > 0                         # mas a área dela conta na parte da Floresta
     # o "ou mais" separa as duas também
     assert [q["tocam_a_borda"] for q in o["ou_mais"]][0] == 1
+
+
+def test_a_diagonal_nao_liga_duas_manchas():
+    m = np.zeros((40, 40), dtype=bool)
+    m[10:20, 10:20] = True
+    m[20:30, 20:30] = True                                   # os dois quadrados se tocam só pela quina, na diagonal
+    assert ab.oferta(m, 8)["manchas"] == 2                     # os 4 vizinhos: 2 manchas
+
+
+def test_o_meio_passo_e_exato():
+    passo = 8
+    m = np.zeros((60, 60), dtype=bool)
+    m[:, 10:] = True                                         # o meio-plano: a borda da Floresta entre as colunas 9 e 10
+    r = ab.raio_inscrito(m, passo)
+    assert r[30, 10] == passo / 2                            # o vizinho da borda: meio passo
+    assert r[30, 12] == 2.5 * passo                          # o 3º: (3 - 1/2) passos
+
+
+@pytest.mark.parametrize("lado,cabe", [(63, {0.8, 0.9, 1.0}), (62, {0.8, 0.9}), (57, {0.8}), (56, set())])
+def test_a_pegada_da_grande_pela_cobertura(lado, cabe):
+    # o quadrado de Floresta de 'lado' pontos; a pegada da grande tem 63 x 63 pontos (504 blocos no passo 8): 62² / 63² = 96,9%,
+    # 57² / 63² = 81,9% e 56² / 63² = 79,0%
+    m = np.zeros((100, 100), dtype=bool)
+    m[18:18 + lado, 18:18 + lado] = True
+    o = ab.oferta(m, 8)
+    grande = {q["cobertura"]: q for q in o["pegada"] if q["porte"] == "a grande"}
+    assert {q for q, d in grande.items() if d["inteiras"] == 1} == cabe
+    assert all(d["tocam_a_borda"] == 0 for d in grande.values())
+    assert grande[1.0]["lado_blocos"] == 504
+
+
+def test_a_cobertura_conta_a_caixa_exata():
+    rng = np.random.default_rng(3)
+    m = rng.random((23, 31)) < 0.4
+    c = ab.cobertura(m, 2)
+    p = np.pad(m, 2).astype(int)                             # fora da área conta como fora da Floresta
+    for j in range(m.shape[0]):
+        for i in range(m.shape[1]):
+            assert c[j, i] == p[j:j + 5, i:i + 5].sum()
 
 
 def test_a_grande_tem_o_disco_no_ponto_mais_fundo_da_mancha():
@@ -137,6 +181,11 @@ def test_os_ladrilhos_se_juntam_no_lugar(tmp_path):
     assert info["do_csv"] == 1 and info["diferentes"] == 1
     f = np.argwhere(grade == ab.FLORESTA).tolist()
     assert f == [[1, 10], [4, 12], [8, 0]]                  # o z para baixo, o x para a direita
+    # um ladrilho por cima de outro não passa
+    escreve_ladrilho(os.path.join(saida, "ar0b_t_z0x2"), 0, -32, vazio, vazio, vazio)
+    with pytest.raises(ValueError, match="cobre"):
+        ab.juntar(saida, "ar0b_t")
+    shutil.rmtree(os.path.join(saida, "ar0b_t_z0x2"))
     # sem um ladrilho, a área tem buraco
     os.rename(os.path.join(saida, "ar0b_t_z1x1"), os.path.join(saida, "fora_z1x1"))
     with pytest.raises(ValueError, match="buraco"):
