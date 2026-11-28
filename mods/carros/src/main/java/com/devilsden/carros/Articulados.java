@@ -107,6 +107,11 @@ public final class Articulados {
 	static final double TOMBADA = 0.08;
 	/** O canivete com a sanfona rasgada (proposta do agente: passou do limite dela, o GIRO_MAXIMO). */
 	static final double RASGADA_NO_CANIVETE = 0.65;
+	/**
+	 * A parte do ângulo do canivete que fica com a caixa da frente quando a sorteada não cabe: a do V mais estreito (as pontas das duas caixas
+	 * no mesmo recuo de lado: 9,6 blocos do pivô ao nariz e 8,4 à cauda; ~4,2 blocos de largura a 20 graus, a pista de uma mão da avenida).
+	 */
+	static final double FRACAO_JUSTA = 0.45;
 	/** O ângulo entre as caixas do canivete (graus: a lista, "as caixas a 20 a 60 graus") e o passo das tentativas. */
 	static final double CANIVETE_MINIMO = 20;
 	static final double CANIVETE_MAXIMO = 60;
@@ -613,58 +618,61 @@ public final class Articulados {
 		int sgn = -Math.sin(rf) * nz - Math.cos(rf) * nx >= 0 ? 1 : -1;
 		double[] pivo = ponto(f0, PIVO_NA_FRENTE);
 		for (double th : angulosDoCanivete(sorteado)) {
-			float rumoF = rumo(f0.rumo() + sgn * fracao * th);
-			float giro = (float) (-sgn * th);
-			float rumoT = rumo(rumoF + giro);
-			double hfx = -Math.sin(Math.toRadians(rumoF));
-			double hfz = Math.cos(Math.toRadians(rumoF));
-			double htx = -Math.sin(Math.toRadians(rumoT));
-			double htz = Math.cos(Math.toRadians(rumoT));
-			{
-				double px = pivo[0];
-				double pz = pivo[2];
-				Carro f = f0.comGiro(rumoF, l.bus.inclinacao(), 0).comLugar(px + hfx * PIVO_NA_FRENTE, pz + hfz * PIVO_NA_FRENTE, l.bus.chao());
-				Carro tr = t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao());
-				if (rasga) {
-					tr = comARasgada(tr);
+			// a parte da caixa da frente: a sorteada e, se não couber, a justa (FRACAO_JUSTA: o V mais estreito, o da pista de 4 blocos da avenida)
+			for (double fr : Math.abs(fracao - FRACAO_JUSTA) < 0.02 ? new double[] {fracao} : new double[] {fracao, FRACAO_JUSTA}) {
+				float rumoF = rumo(f0.rumo() + sgn * fr * th);
+				float giro = (float) (-sgn * th);
+				float rumoT = rumo(rumoF + giro);
+				double hfx = -Math.sin(Math.toRadians(rumoF));
+				double hfz = Math.cos(Math.toRadians(rumoF));
+				double htx = -Math.sin(Math.toRadians(rumoT));
+				double htz = Math.cos(Math.toRadians(rumoT));
+				{
+					double px = pivo[0];
+					double pz = pivo[2];
+					Carro f = f0.comGiro(rumoF, l.bus.inclinacao(), 0).comLugar(px + hfx * PIVO_NA_FRENTE, pz + hfz * PIVO_NA_FRENTE, l.bus.chao());
+					Carro tr = t0.comGiro(rumoT, l.bus.inclinacao(), 0).comLugar(px - htx * PIVO_NA_TRAS, pz - htz * PIVO_NA_TRAS, l.bus.chao());
+					if (rasga) {
+						tr = comARasgada(tr);
+					}
+					// o V escorrega de lado até caber na pista (o menor desvio): o ônibus que deu o canivete saiu da faixa dele
+					double d = desvioParaCaber(l.t, l.bus, List.of(f, tr));
+					if (Double.isNaN(d)) {
+						motivo("canivete/largura");
+						continue;
+					}
+					f = f.comLugar(f.x() + d * nx * -s, f.z() + d * nz * -s, f.chao());
+					tr = tr.comLugar(tr.x() + d * nx * -s, tr.z() + d * nz * -s, tr.chao());
+					if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
+						motivo("canivete/pista");
+						continue;
+					}
+					f = l.deRodas(f);
+					if (f == null) {
+						motivo("canivete/rodas");
+						continue;
+					}
+					// a de trás pendurada no anel giratório da da frente (o pivô dela no da frente) e com as rodas de trás no chão: no canivete as duas
+					// caixas pisam em estações diferentes da rua em degraus, e o assento de cada uma separava o pivô
+					tr = penduradaNoPivo(tr, ponto(f, PIVO_NA_FRENTE), l);
+					if (tr == null) {
+						motivo("canivete/rodas_de_tras");
+						continue;
+					}
+					double[] jf = ponto(f, PIVO_NA_FRENTE);
+					double[] jt = ponto(tr, -PIVO_NA_TRAS);
+					if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA) {
+						motivo("canivete/junta");
+						continue;
+					}
+					List<Carro> tirados = l.cabem(List.of(f, tr));
+					if (tirados == null) {
+						motivo("canivete/" + l.porque);
+						continue;
+					}
+					return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
+							antes.chave(), Variacao.CANIVETE, tirados);
 				}
-				// o V escorrega de lado até caber na pista (o menor desvio): o ônibus que deu o canivete saiu da faixa dele
-				double d = desvioParaCaber(l.t, l.bus, List.of(f, tr));
-				if (Double.isNaN(d)) {
-					motivo("canivete/largura");
-					continue;
-				}
-				f = f.comLugar(f.x() + d * nx * -s, f.z() + d * nz * -s, f.chao());
-				tr = tr.comLugar(tr.x() + d * nx * -s, tr.z() + d * nz * -s, tr.chao());
-				if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
-					motivo("canivete/pista");
-					continue;
-				}
-				f = l.deRodas(f);
-				if (f == null) {
-					motivo("canivete/rodas");
-					continue;
-				}
-				// a de trás pendurada no anel giratório da da frente (o pivô dela no da frente) e com as rodas de trás no chão: no canivete as duas
-				// caixas pisam em estações diferentes da rua em degraus, e o assento de cada uma separava o pivô
-				tr = penduradaNoPivo(tr, ponto(f, PIVO_NA_FRENTE), l);
-				if (tr == null) {
-					motivo("canivete/rodas_de_tras");
-					continue;
-				}
-				double[] jf = ponto(f, PIVO_NA_FRENTE);
-				double[] jt = ponto(tr, -PIVO_NA_TRAS);
-				if (Math.sqrt(Math.pow(jf[0] - jt[0], 2) + Math.pow(jf[1] - jt[1], 2) + Math.pow(jf[2] - jt[2], 2)) > JUNTA_MAXIMA) {
-					motivo("canivete/junta");
-					continue;
-				}
-				List<Carro> tirados = l.cabem(List.of(f, tr));
-				if (tirados == null) {
-					motivo("canivete/" + l.porque);
-					continue;
-				}
-				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
-						antes.chave(), Variacao.CANIVETE, tirados);
 			}
 		}
 		return null;
@@ -903,8 +911,8 @@ public final class Articulados {
 				}
 			}
 		}
-		double de = lo + 0.02 - min;
-		double ate = hi - 0.02 - max;
+		double de = lo + 0.005 - min;
+		double ate = hi - 0.005 - max;
 		if (de > ate) {
 			return Double.NaN;
 		}
