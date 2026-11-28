@@ -2,342 +2,1498 @@
   "variants": {
     "estado=inteiro,facing=north": [
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede"
+        "model": "devilsden_decoracao:block/relogio_de_parede",
+        "weight": 5
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_1"
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_2"
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto"
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_3"
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado"
       }
     ],
     "estado=inteiro,facing=east": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 90
       }
     ],
     "estado=inteiro,facing=south": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 180
       }
     ],
     "estado=inteiro,facing=west": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 270
       }
     ],
     "estado=gasto,facing=north": [
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
+        "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "weight": 7
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "weight": 6
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "weight": 4
       }
     ],
     "estado=gasto,facing=east": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       }
     ],
     "estado=gasto,facing=south": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       }
     ],
     "estado=gasto,facing=west": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       }
     ],
     "estado=tombado,facing=north": [
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
+        "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "weight": 7
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "weight": 6
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "weight": 4
       }
     ],
     "estado=tombado,facing=east": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       }
     ],
     "estado=tombado,facing=south": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       }
     ],
     "estado=tombado,facing=west": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       }
     ],
     "estado=aberto,facing=north": [
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede"
+        "model": "devilsden_decoracao:block/relogio_de_parede",
+        "weight": 5
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_1"
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_2"
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto"
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_3"
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado"
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado"
       }
     ],
     "estado=aberto,facing=east": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 90
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 90
       }
     ],
     "estado=aberto,facing=south": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 180
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 180
       }
     ],
     "estado=aberto,facing=west": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_torto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_torto_rachado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_torto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado",
         "y": 270
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_torto_rachado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado",
         "y": 270
       }
     ],
     "estado=quebrado,facing=north": [
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
+        "weight": 3
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "weight": 7
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "weight": 6
       },
       {
-        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto"
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "weight": 4
       }
     ],
     "estado=quebrado,facing=east": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 90,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 90
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 90,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 90,
+        "weight": 4
       }
     ],
     "estado=quebrado,facing=south": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 180,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 180
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 180,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 180,
+        "weight": 4
       }
     ],
     "estado=quebrado,facing=west": [
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_1_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_1_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_2_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_2_sem_vidro_sem_ponteiro_gasto",
+        "y": 270,
+        "weight": 4
       },
       {
         "model": "devilsden_decoracao:block/relogio_de_parede_3_gasto",
-        "y": 270
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_rachado_gasto",
+        "y": 270,
+        "weight": 7
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_quebrado_gasto",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_parede_3_sem_vidro_gasto",
+        "y": 270,
+        "weight": 4
       }
     ]
   }

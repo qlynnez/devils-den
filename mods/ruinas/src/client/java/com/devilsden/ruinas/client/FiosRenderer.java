@@ -197,8 +197,10 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 	/**
 	 * O ENFEITE no ponto t do fio, no plano de pé que contém o fio (visto do lado da estrada): cada peça é um quadrilátero colorido (a tira de
 	 * 4 vértices, com os repetidos nas pontas). A PIPA: o losango de papel de 8 × 10 px desbotado (a cor pela variante), as varetas em cruz e a
-	 * rabiola de 10 px; a ARMAÇÃO: só as varetas, uma ponta de papel; o TÊNIS: o par pelos cadarços, 4 × 2 px cada, pendurado dos dois lados;
-	 * a SACOLA: o plástico branco sujo de 6 × 8 px, enroscado.
+	 * rabiola de 10 px; a ARMAÇÃO: só as varetas, uma ponta de papel; o TÊNIS: o par pelos cadarços (de 1 px, a grossura do cabo), cada pé uma
+	 * caixinha de 4,5 × 2 × 2 px de bico para baixo, a lona e a sola escura do lado de fora, um de cada lado do ponto, ao longo do fio (desde a
+	 * F1 da rota nova, 27/11/2026, pela coerência com o tênis do poste da vila; antes, um quadro chapado de 4 × 4 px, 3 de lona e 1 de sola, que
+	 * de lado sumia); a SACOLA: o plástico branco sujo de 6 × 8 px, enroscado.
 	 */
 	private static void enfeite(FichaDosFios.Fio f, VertexConsumer v, Matrix4f m, Level level, BlockPos origem, int luzDoBloco) {
 		double t = f.ta() + (f.tb() - f.ta()) * FichaDosFios.pontoDoEnfeite(f.estilo());
@@ -240,20 +242,18 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 						pz + uz * 2.5F * s, px + ux * 1.5F * s, py - 3.5F * s, pz + uz * 1.5F * s, papel, luz);
 			}
 			case TENIS -> {
-				// os cadarços (2 a 3 px) e os dois pés pendurados dos dois lados do fio, de través dele (o X de pé)
+				// os cadarços (de 1 px, do ponto do fio até a boca de cada pé) e os dois pés, cada um uma caixinha de 4,5 × 2 × 2 px de bico para
+				// baixo, um de cada lado do ponto, ao longo do fio (a F1 da rota nova): a lona (1,5 px) e a sola escura (0,5 px) do lado de fora
 				float[] lona = {0.82F, 0.80F, 0.76F};
 				float[] sola = {0.20F, 0.20F, 0.21F};
 				for (int lado : new int[] {-1, 1}) {
-					float cx = px + ux * lado * 1.2F * s;
-					float cz = pz + uz * lado * 1.2F * s;
-					float desce = (lado < 0 ? 3 : 4) * s;
-					vareta(v, m, px, py, pz, cx, py - desce, cz, 0, 0, new float[] {0.75F, 0.74F, 0.70F}, luz);
-					float wx = -uz * 2 * s;
-					float wz = ux * 2 * s;
-					quad(v, m, cx - wx, py - desce, cz - wz, cx + wx, py - desce, cz + wz, cx - wx, py - desce - 3 * s, cz - wz, cx + wx, py - desce - 3 * s,
-							cz + wz, lona, luz);
-					quad(v, m, cx - wx, py - desce - 3 * s, cz - wz, cx + wx, py - desce - 3 * s, cz + wz, cx - wx, py - desce - 4 * s, cz - wz, cx + wx,
-							py - desce - 4 * s, cz + wz, sola, luz);
+					float cx = px + ux * lado * 1.6F * s;
+					float cz = pz + uz * lado * 1.6F * s;
+					float boca = py - (lado < 0 ? 3 : 3.8F) * s;
+					grossa(v, m, px, py, pz, cx, boca, cz, new float[] {0.75F, 0.74F, 0.70F}, luz);
+					// a1 ao longo do fio (o lado de fora é o da sola), a2 de través dele
+					caixa(v, m, cx, cz, boca - 4.5F * s, boca, ux * lado, uz * lado, -s, 0.5F * s, -uz, ux, -s, s, lona, luz);
+					caixa(v, m, cx, cz, boca - 4.5F * s, boca, ux * lado, uz * lado, 0.5F * s, s, -uz, ux, -s, s, sola, luz);
 				}
 			}
 			case SACOLA -> {
@@ -279,6 +279,40 @@ public class FiosRenderer implements BlockEntityRenderer<FiosBlockEntity> {
 		vertice(v, m, cx, cy, cz, c, 1, luz);
 		vertice(v, m, dx, dy, dz, c, 1, luz);
 		vertice(v, m, dx, dy, dz, c, 1, luz);
+	}
+
+	/**
+	 * Uma CAIXINHA (o pé do tênis do vão, a F1 da rota nova): o centro (cx, cz), de y0 (embaixo) a y1 (em cima), de a0 a a1 no eixo (e1x, e1z)
+	 * e de b0 a b1 no eixo (e2x, e2z); os 6 lados, cada um com o seu tom (o de cima mais claro, o de baixo mais escuro), para a forma se ler sem
+	 * textura (a guia não tem a luz da face). Sem a face escondida: o leash não corta o verso.
+	 */
+	private static void caixa(VertexConsumer v, Matrix4f m, float cx, float cz, float y0, float y1, float e1x, float e1z, float a0, float a1, float e2x,
+			float e2z, float b0, float b1, float[] c, int luz) {
+		float[][] p = new float[8][];
+		for (int q = 0; q < 8; q++) {
+			float a = (q & 1) == 0 ? a0 : a1;
+			float b = (q & 2) == 0 ? b0 : b1;
+			p[q] = new float[] {cx + e1x * a + e2x * b, (q & 4) == 0 ? y0 : y1, cz + e1z * a + e2z * b};
+		}
+		// cada lado: os 4 cantos na ordem da tira (a e b numa aresta, c e d na outra) e o tom
+		int[][] lados = {{4, 5, 0, 1}, {6, 7, 2, 3}, {4, 6, 0, 2}, {5, 7, 1, 3}, {4, 5, 6, 7}, {0, 1, 2, 3}};
+		float[] tons = {0.82F, 0.82F, 0.7F, 0.7F, 1.0F, 0.55F};
+		for (int k = 0; k < lados.length; k++) {
+			int[] q = lados[k];
+			vertice(v, m, p[q[0]][0], p[q[0]][1], p[q[0]][2], c, tons[k], luz);
+			vertice(v, m, p[q[0]][0], p[q[0]][1], p[q[0]][2], c, tons[k], luz);
+			vertice(v, m, p[q[1]][0], p[q[1]][1], p[q[1]][2], c, tons[k], luz);
+			vertice(v, m, p[q[2]][0], p[q[2]][1], p[q[2]][2], c, tons[k], luz);
+			vertice(v, m, p[q[3]][0], p[q[3]][1], p[q[3]][2], c, tons[k], luz);
+			vertice(v, m, p[q[3]][0], p[q[3]][1], p[q[3]][2], c, tons[k], luz);
+		}
+	}
+
+	/** O cadarço de 1 px de a a b (a F1 da rota nova: a grossura do cabo): a fita em X, as duas faces de 1 px de largura cruzadas. */
+	private static void grossa(VertexConsumer v, Matrix4f m, float ax, float ay, float az, float bx, float by, float bz, float[] c, int luz) {
+		float w = 0.5F / 16;
+		quad(v, m, ax - w, ay, az, ax + w, ay, az, bx - w, by, bz, bx + w, by, bz, c, luz);
+		quad(v, m, ax, ay, az - w, ax, ay, az + w, bx, by, bz - w, bx, by, bz + w, c, luz);
 	}
 
 	/** Uma vareta de 0,6 px de a a b (o quadrilátero fino de través dela, no plano de pé que contém o fio). */

@@ -1,17 +1,61 @@
 {
   "variants": {
-    "estado=inteiro,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=inteiro,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1"
-    },
-    "estado=inteiro,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2"
-    },
-    "estado=inteiro,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3"
-    },
+    "estado=inteiro,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "weight": 2
+      }
+    ],
     "estado=inteiro,facing=north,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4"
     },
@@ -30,40 +74,158 @@
     "estado=inteiro,facing=north,variante=9": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9"
     },
-    "estado=inteiro,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10"
-    },
-    "estado=inteiro,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11"
-    },
-    "estado=inteiro,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=inteiro,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=inteiro,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=inteiro,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=inteiro,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 90
-    },
+    "estado=inteiro,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
     "estado=inteiro,facing=east,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 90
@@ -88,46 +250,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 90
     },
-    "estado=inteiro,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=inteiro,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=inteiro,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 180
-    },
+    "estado=inteiro,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
     "estado=inteiro,facing=south,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 180
@@ -152,46 +444,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 180
     },
-    "estado=inteiro,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=inteiro,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=inteiro,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 270
-    },
+    "estado=inteiro,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
     "estado=inteiro,facing=west,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 270
@@ -216,42 +638,164 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 270
     },
-    "estado=inteiro,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=inteiro,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=gasto,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=gasto,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto"
-    },
-    "estado=gasto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto"
-    },
-    "estado=gasto,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto"
-    },
+    "estado=inteiro,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=inteiro,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=inteiro,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=gasto,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "weight": 4
+      }
+    ],
     "estado=gasto,facing=north,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto"
     },
@@ -270,40 +814,158 @@
     "estado=gasto,facing=north,variante=9": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto"
     },
-    "estado=gasto,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto"
-    },
-    "estado=gasto,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto"
-    },
-    "estado=gasto,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=gasto,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=gasto,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=gasto,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=gasto,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 90
-    },
+    "estado=gasto,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
     "estado=gasto,facing=east,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 90
@@ -328,46 +990,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 90
     },
-    "estado=gasto,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=gasto,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 180
-    },
+    "estado=gasto,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
     "estado=gasto,facing=south,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 180
@@ -392,46 +1184,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 180
     },
-    "estado=gasto,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=gasto,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 270
-    },
+    "estado=gasto,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
     "estado=gasto,facing=west,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 270
@@ -456,42 +1378,164 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 270
     },
-    "estado=gasto,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=gasto,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=tombado,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto"
-    },
-    "estado=tombado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto"
-    },
-    "estado=tombado,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto"
-    },
+    "estado=gasto,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=gasto,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=gasto,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "weight": 4
+      }
+    ],
     "estado=tombado,facing=north,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto"
     },
@@ -510,40 +1554,158 @@
     "estado=tombado,facing=north,variante=9": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto"
     },
-    "estado=tombado,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto"
-    },
-    "estado=tombado,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto"
-    },
-    "estado=tombado,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=tombado,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=tombado,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=tombado,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=tombado,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 90
-    },
+    "estado=tombado,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
     "estado=tombado,facing=east,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 90
@@ -568,46 +1730,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 90
     },
-    "estado=tombado,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=tombado,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 180
-    },
+    "estado=tombado,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
     "estado=tombado,facing=south,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 180
@@ -632,46 +1924,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 180
     },
-    "estado=tombado,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=tombado,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 270
-    },
+    "estado=tombado,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
     "estado=tombado,facing=west,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 270
@@ -696,42 +2118,164 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 270
     },
-    "estado=tombado,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=tombado,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=aberto,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=aberto,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1"
-    },
-    "estado=aberto,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2"
-    },
-    "estado=aberto,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3"
-    },
+    "estado=tombado,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=tombado,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=tombado,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=aberto,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "weight": 2
+      }
+    ],
     "estado=aberto,facing=north,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4"
     },
@@ -750,40 +2294,158 @@
     "estado=aberto,facing=north,variante=9": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9"
     },
-    "estado=aberto,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10"
-    },
-    "estado=aberto,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11"
-    },
-    "estado=aberto,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=aberto,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=aberto,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=aberto,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto"
-    },
-    "estado=aberto,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 90
-    },
+    "estado=aberto,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
     "estado=aberto,facing=east,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 90
@@ -808,46 +2470,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 90
     },
-    "estado=aberto,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=aberto,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 90
-    },
-    "estado=aberto,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 180
-    },
+    "estado=aberto,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
     "estado=aberto,facing=south,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 180
@@ -872,46 +2664,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 180
     },
-    "estado=aberto,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=aberto,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 180
-    },
-    "estado=aberto,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
-      "y": 270
-    },
+    "estado=aberto,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
     "estado=aberto,facing=west,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4",
       "y": 270
@@ -936,42 +2858,164 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9",
       "y": 270
     },
-    "estado=aberto,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=aberto,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto",
-      "y": 270
-    },
-    "estado=quebrado,facing=north,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=quebrado,facing=north,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto"
-    },
-    "estado=quebrado,facing=north,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto"
-    },
-    "estado=quebrado,facing=north,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto"
-    },
+    "estado=aberto,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=aberto,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=aberto,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=quebrado,facing=north,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "weight": 4
+      }
+    ],
     "estado=quebrado,facing=north,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto"
     },
@@ -990,40 +3034,158 @@
     "estado=quebrado,facing=north,variante=9": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto"
     },
-    "estado=quebrado,facing=north,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto"
-    },
-    "estado=quebrado,facing=north,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto"
-    },
-    "estado=quebrado,facing=north,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=quebrado,facing=north,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=quebrado,facing=north,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=quebrado,facing=north,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto"
-    },
-    "estado=quebrado,facing=east,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 90
-    },
+    "estado=quebrado,facing=north,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=north,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=north,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=north,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
     "estado=quebrado,facing=east,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 90
@@ -1048,46 +3210,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 90
     },
-    "estado=quebrado,facing=east,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=east,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 90
-    },
-    "estado=quebrado,facing=south,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 180
-    },
+    "estado=quebrado,facing=east,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=east,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 90,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 90,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=east,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=east,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 90,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
     "estado=quebrado,facing=south,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 180
@@ -1112,46 +3404,176 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 180
     },
-    "estado=quebrado,facing=south,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=south,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 180
-    },
-    "estado=quebrado,facing=west,variante=0": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=1": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=2": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=3": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
-      "y": 270
-    },
+    "estado=quebrado,facing=south,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=south,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 180,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 180,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=south,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=south,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 180,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=0": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=1": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v1_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=2": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v2_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=3": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v3_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
     "estado=quebrado,facing=west,variante=4": {
       "model": "devilsden_decoracao:block/relogio_de_ponto_v4_gasto",
       "y": 270
@@ -1176,29 +3598,107 @@
       "model": "devilsden_decoracao:block/relogio_de_ponto_v9_gasto",
       "y": 270
     },
-    "estado=quebrado,facing=west,variante=10": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=11": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=12": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=13": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=14": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    },
-    "estado=quebrado,facing=west,variante=15": {
-      "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
-      "y": 270
-    }
+    "estado=quebrado,facing=west,variante=10": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v10_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=west,variante=11": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_gasto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_rachado_gasto",
+        "y": 270,
+        "weight": 8
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_v11_quebrado_gasto",
+        "y": 270,
+        "weight": 9
+      }
+    ],
+    "estado=quebrado,facing=west,variante=12": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=13": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=14": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ],
+    "estado=quebrado,facing=west,variante=15": [
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_gasto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_rachado_gasto",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "devilsden_decoracao:block/relogio_de_ponto_quebrado_gasto",
+        "y": 270,
+        "weight": 4
+      }
+    ]
   }
 }

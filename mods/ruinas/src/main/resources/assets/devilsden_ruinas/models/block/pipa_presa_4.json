@@ -9,6 +9,7 @@
   "couro": "devilsden_ruinas:block/r4_tenis_couro",
   "detalhe": "devilsden_ruinas:block/r4_tenis_detalhe",
   "dentro": "devilsden_ruinas:block/r4_tenis_dentro",
+  "c": "devilsden_ruinas:block/r4_cadarco",
   "particle": "devilsden_ruinas:block/r4_linha"
  },
  "elements": [

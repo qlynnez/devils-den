@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_preto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto",
+    "mostrador_0_rachado": "devilsden_ruinas:block/relogio_0_rachado",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        5,
+        15
+      ],
+      "to": [
+        13,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#mostrador_0_rachado"
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#plastico_preto"
+        },
+        "east": {
+          "uv": [
+            15,
+            1,
+            16.0,
+            11
+          ],
+          "texture": "#plastico_preto"
+        },
+        "west": {
+          "uv": [
+            15,
+            1,
+            16.0,
+            11
+          ],
+          "texture": "#plastico_preto"
+        },
+        "up": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        },
+        "down": {
+          "uv": [
+            3,
+            15,
+            13,
+            16.0
+          ],
+          "texture": "#plastico_preto"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        15,
+        15.4
+      ],
+      "to": [
+        8.5,
+        15.6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0.4,
+            8.5,
+            1
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0.4,
+            8.5,
+            1
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "east": {
+          "uv": [
+            15.4,
+            0.4,
+            16.0,
+            1
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "west": {
+          "uv": [
+            15.4,
+            0.4,
+            16.0,
+            1
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "up": {
+          "uv": [
+            7.5,
+            15.4,
+            8.5,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        },
+        "down": {
+          "uv": [
+            7.5,
+            15.4,
+            8.5,
+            16.0
+          ],
+          "texture": "#ferro_escuro"
+        }
+      }
+    }
+  ]
+}
