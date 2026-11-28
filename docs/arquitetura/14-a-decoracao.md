@@ -1607,8 +1607,8 @@ atravessando a tampa e o rasgo debaixo da etiqueta; os consertos estão abaixo.
   sem lista, os blockstates iguais aos da junção 34, e os desgastes delas são apagados.
 - **As fotos:** a vitrine das caixas (`/dd caixas`, a `VitrineDasCaixas` do dev: as 24 grades de 4 × 4 do mesmo estado, no chão de
   concreto; `/dd caixas ver G D`; `/dd caixas perto BLOCO RAIO D [FAMILIA DESGASTE]`, a câmera na caixa mais perto nos chunks carregados,
-  com o estado entre aspas, `"ruinas.pallet[forma=caixas]"`, e o desgaste que o cliente sorteia ali; `/dd caixas desgaste BLOCO ESTADO
-  FAMILIA DESGASTE`, a caixa posta só onde o sorteio do cliente dá aquele desgaste, pela sequência da família, que a conta repete sem ler os
+  com o estado entre aspas, `"ruinas.pallet[forma=caixas]"`, e o desgaste que o cliente sorteia ali; `/dd caixas desgaste BLOCO "ESTADO"
+  FAMILIA DESGASTE` (o estado entre aspas: o "=" e a vírgula não passam sem elas), a caixa posta só onde o sorteio do cliente dá aquele desgaste, pela sequência da família, que a conta repete sem ler os
   recursos) e os roteiros `rota-f3`, `rota-f3-b` e `rota-f3-c` (a revisão).
 
 ## Onde quebra, e como se percebe

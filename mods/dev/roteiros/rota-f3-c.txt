@@ -48,105 +48,105 @@ foto f3c_vitrine_23_carrinho_3
 comando dd ir -1200 -4500 14 0 0
 sincronizar 3000
 esperar 80
-comando dd caixas desgaste ruinas.banca_da_feira forma=podre madeira lascado2
+comando dd caixas desgaste ruinas.banca_da_feira "forma=podre" madeira lascado2
 sincronizar 1500
 esperar 80
 foto f3c_banca_podre_lascado2
 comando dd ir -1200 -4490 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste ruinas.banca_da_feira forma=seca madeira lascado2
+comando dd caixas desgaste ruinas.banca_da_feira "forma=seca" madeira lascado2
 sincronizar 1500
 esperar 80
 foto f3c_banca_seca_lascado2
 comando dd ir -1200 -4480 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste ruinas.banca_da_feira forma=vazia madeira lascado2
+comando dd caixas desgaste ruinas.banca_da_feira "forma=vazia" madeira lascado2
 sincronizar 1500
 esperar 80
 foto f3c_banca_vazia_lascado2
 comando dd ir -1200 -4470 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste ruinas.banca_da_feira forma=tombada madeira lascado1
+comando dd caixas desgaste ruinas.banca_da_feira "forma=tombada" madeira lascado1
 sincronizar 1500
 esperar 80
 foto f3c_banca_tombada_lascado1
 comando dd ir -1200 -4460 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste ruinas.banca_da_feira forma=chao madeira lascado1
+comando dd caixas desgaste ruinas.banca_da_feira "forma=chao" madeira lascado1
 sincronizar 1500
 esperar 80
 foto f3c_banca_chao_lascado1
 comando dd ir -1200 -4450 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste banca_de_caixotes estado=gasto madeira lascado1
+comando dd caixas desgaste banca_de_caixotes "estado=gasto" madeira lascado1
 sincronizar 1500
 esperar 80
 foto f3c_banca_de_caixotes_gasta_lascado1
 comando dd ir -1200 -4440 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste bau_de_pe_de_cama estado=tombado,variante=0 madeira lascado1
+comando dd caixas desgaste bau_de_pe_de_cama "estado=tombado,variante=0" madeira lascado1
 sincronizar 1500
 esperar 80
 foto f3c_bau_de_pe_de_cama_tombado_lascado1
 comando dd ir -1200 -4430 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste caixa_de_papelao estado=inteiro,variante=0 papelao_solto umido1
+comando dd caixas desgaste caixa_de_papelao "estado=inteiro,variante=0" papelao_solto umido1
 sincronizar 1500
 esperar 80
 foto f3c_caixa_de_papelao_umido1
 comando dd ir -1200 -4420 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste embalagem_de_comida estado=inteiro,variante=0 papelao_dentro umido1
+comando dd caixas desgaste embalagem_de_comida "estado=inteiro,variante=0" papelao_dentro umido1
 sincronizar 1500
 esperar 80
 foto f3c_pizza_umido1
 comando dd ir -1200 -4410 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste bau_de_brinquedos estado=inteiro,variante=0 madeira cinza1
+comando dd caixas desgaste bau_de_brinquedos "estado=inteiro,variante=0" madeira cinza1
 sincronizar 1500
 esperar 80
 foto f3c_bau_de_brinquedos_cinza1
 comando dd ir -1200 -4400 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste caixas_de_arquivo estado=inteiro,variante=2 papelao_solto rasgado1
+comando dd caixas desgaste caixas_de_arquivo "estado=inteiro,variante=2" papelao_solto rasgado1
 sincronizar 1500
 esperar 80
 foto f3c_arquivo_pardo_rasgado1
 comando dd ir -1200 -4390 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste caixa_de_papelao estado=tombado,variante=1 papelao_solto rasgado1
+comando dd caixas desgaste caixa_de_papelao "estado=tombado,variante=1" papelao_solto rasgado1
 sincronizar 1500
 esperar 80
 foto f3c_caixa_amarrada_tombada_rasgado1
 comando dd ir -1200 -4380 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste gondola estado=gasto,variante=0 papelao_dentro desbotado1
+comando dd caixas desgaste gondola "estado=gasto,variante=0" papelao_dentro desbotado1
 sincronizar 1500
 esperar 80
 foto f3c_gondola_gasta_desbotado1
 comando dd ir -1200 -4370 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste gondola estado=gasto,variante=0 papelao_dentro desmanchando1
+comando dd caixas desgaste gondola "estado=gasto,variante=0" papelao_dentro desmanchando1
 sincronizar 1500
 esperar 80
 foto f3c_gondola_gasta_desmanchando1
 comando dd ir -1200 -4360 14 0 0
 sincronizar 2000
 esperar 60
-comando dd caixas desgaste prateleira_de_parede estado=inteiro,variante=0 papelao_dentro desbotado1
+comando dd caixas desgaste prateleira_de_parede "estado=inteiro,variante=0" papelao_dentro desbotado1
 sincronizar 1500
 esperar 80
 foto f3c_prateleira_de_parede_desbotado1
