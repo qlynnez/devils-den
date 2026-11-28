@@ -32,11 +32,14 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 
 ## O mundo novo
 
-5. **Singleplayer → Create New World**: **Survival**, **Normal**. A semente é opcional; a `20261122` é a da 2ª noite preparada.
-   Clique em **Create**.
-6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta, o
-   ermo seco, sem nenhum mob do Minecraft.
-   - **Onde se nasce, desde a versão 0.2.1** (a J1, 26/11/2026; o pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
+5. **Singleplayer → Create New World**: **Survival**, **Normal**. A semente é opcional. A `20261122` foi a da 2ª noite preparada, no
+   ermo perto da origem (o roteiro `alpha-aa1b-dono2`, com o nascer de antes): pela tela, na versão com a J1, ela começa na cidade grande
+   dessa semente e não repete aquela noite. Clique em **Create**.
+6. Ao nascer, no inventário: **4 tochas e 2 pães**, com o aviso "For the first night: four torches and two loaves of bread". Em volta,
+   pela dificuldade: a cidade grande no **Easy**, no **Normal** e no **Peaceful**, a vila no **Hard** e o ermo seco no **Hardcore**;
+   nenhum mob do Minecraft em lugar nenhum.
+   - **Onde se nasce, na próxima versão de teste depois da 0.2.1** (a que trouxer a J1; o integrador põe o número no corte da versão; o
+     pedido do dono de 22/11/2026): a dificuldade escolhida na tela decide.
      No **Easy**, no **Normal** e no **Peaceful**, numa calçada do miolo da cidade grande mais perto, olhando ao longo da rua; no **Hard**,
      na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do nada, a 2 a 10 km da origem, longe de tudo. O lugar é
      escolhido uma vez, na criação: mudar a dificuldade depois não o move. A tela só mostra o tipo de mundo Devils Den (a Q49 b). Os

@@ -7,13 +7,18 @@ responde: "vamos mudar onde o jogador nasce" · "o jogador nasceu dentro da laje
 ---
 
 ## A regra
-O 1.20.1 não usa o y do ponto de nascer: o `ServerPlayer.fudgeSpawnLocation` sorteia uma coluna a até `spawnRadius` blocos do ponto (o
-padrão é 10) e, nela, o `PlayerRespawnLogic.getOverworldRespawnPos` põe os pés em cima do 1º bloco com a FACE DE CIMA CHEIA, descendo do
-topo. Para o jogador nascer onde a conta quer:
-- a coluna escolhida precisa ter, como bloco mais alto que não é ar, um apoio de face de cima cheia (a laje de baixo não tem: o jogo põe
-  os pés DENTRO dela; o fio, a placa ou a lâmpada acima mudam o topo);
-- a regra `spawnRadius` vai a 0 (com 10, o jogo espalha o jogador e o põe no bloco mais alto de outra coluna: o telhado, o poste);
-- o 1º olhar é sempre o sul (o fudge zera o yaw): para virar o jogador, só depois que ele entra (o `ServerPlayConnectionEvents.JOIN`).
+**O que o jogo faz.** O 1.20.1 não usa o y do ponto de nascer. O `ServerPlayer.fudgeSpawnLocation` sorteia uma coluna a até
+`spawnRadius` blocos do ponto (o padrão é 10). Nela, o `PlayerRespawnLogic.getOverworldRespawnPos` parte do topo que segura o passo (o
+`MOTION_BLOCKING`: o fio e a placa, que não seguram, ficam de fora) e desce até o 1º bloco com a FACE DE CIMA CHEIA; os pés vão em cima
+dele. A laje de baixo não tem a face cheia: os pés caem DENTRO dela. O 1º olhar é sempre o sul (o fudge zera o yaw).
+
+**O que se faz para o jogador nascer onde a conta quer:**
+- escolha uma coluna cujo topo que segura o passo tenha a face de cima cheia (nunca a laje);
+- ponha a regra `spawnRadius` em 0 (com 10, o jogo espalha o jogador e o põe no topo de outra coluna: o telhado, o poste);
+- vire o olhar só depois que ele entra (o `ServerPlayConnectionEvents.JOIN`).
+
+A J1 exige mais que o jogo, de propósito: nada acima dos pés (o céu à vista: o fio acima também recusa a coluna), os 3 blocos debaixo do
+apoio cheios e a altura da conta ([[../arquitetura/06-o-chao-do-mundo]], "Onde o jogador nasce").
 
 ## O que foi medido
 - **26 a 28/11/2026, a frente J1 (onde o jogador nasce, pela dificuldade):** nos 12 mundos novos da rodada `j1-*`, com o ponto numa
@@ -24,8 +29,9 @@ topo. Para o jogador nascer onde a conta quer:
   calçada sem a laje e a de meio bloco; na metrópole, os 6 candidatos de cada semente tiveram coluna (o `OndeONascerTest`).
 - **O 1º olhar:** olhar direto para o centro da metrópole encostou a câmera na fachada a 2 blocos (a semente do dono, o Normal, yaw 19).
   Ao longo da rua, o 1º olhar mostra a rua e os prédios dos dois lados.
-- **O tempo:** o "Time elapsed" do jogo mede só os 441 chunks DEPOIS do ponto escolhido. A busca do próprio jogo pelo clima, antes dele,
-  levou 13 a 15 s (a máquina sozinha, 28/11/2026). O tempo de criar o mundo se mede do "criando o mundo" ao jogador entrar.
+- **O tempo:** o "Time elapsed" do jogo mede só os 441 chunks DEPOIS do ponto escolhido. O caminho do próprio jogo antes dele (o clima
+  e a geração dos chunks da espiral perto da origem) levou 13 a 15 s (a máquina sozinha, 28/11/2026). O tempo de criar o mundo se mede do
+  "criando o mundo" ao jogador entrar.
 
 ## Como usar
 - **Mudar onde se nasce** (a megalópole do Fácil, o renascer, a cama): escolha a COLUNA pela regra do jogo (o apoio cheio no topo, nada

@@ -86,14 +86,16 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
   cima cheia, e o jogo poria os pés dentro dela. Servem a calçada sem a laje e a de meio bloco (a calçada inteira).
 - **O Hardcore** (o `LongeDeTudo`): os pontos do anel são recusados no vulcão, a menos de 1.000 da borda de uma vila ou metrópole, a
   menos de 200 da borda de uma ruína, a menos de 300 de rodovia, rua ou trilho, e a menos de 200 de outro sítio (as plantas de perto,
-  as quedas de avião e as reservas do `TerrenoReservado`).
+  as quedas de avião e as reservas do `TerrenoReservado`). As cidades e as ruínas são varridas pelas 3 × 3 células em volta do ponto,
+  pelo centro e sem raio fixo: cobrem qualquer raio até 1.048 (a cidade) e 440 (a ruína).
 - **O ponto seguro, no mundo** (o `LugarSeguro`; [[../aprendizados/a-conta-nao-e-o-mundo]]): o chunk do candidato é gerado na hora e
   a busca anda em espiral (até 8 blocos, até 48 colunas testadas). A coluna serve se:
   - o bloco mais alto não-ar é o apoio, com a face de cima cheia e sem líquido (o céu à vista nos pés, pela altura do
     `WORLD_SURFACE`, sem depender da luz do chunk recém-gerado);
   - os 3 blocos embaixo são cubos cheios (tira a ponte, o telhado, a boca do metrô e o buraco);
   - os pés batem com a conta; no ermo, o 7 × 7 em volta fica a ±2;
-  - no 5 × 5 não há líquido, magma, fogo, fogueira, cacto nem bloco do vulcão.
+  - no 5 × 5, de 3 abaixo do apoio até a cabeça, não há líquido, magma, fogo, fogueira, cacto nem bloco do vulcão (os 3 de baixo
+    pegam a beira do lago de lava, 2 abaixo numa coluna vizinha que o 7 × 7 aceita).
 
   Sem coluna, vem o próximo candidato (até 6), depois o 2º alvo e, por fim, o caminho do jogo.
 - **A linha `[nascer]`** no log diz o modo, o alvo (o centro, o raio, a distância), o ponto, as recusas por motivo, os chunks lidos e
@@ -105,10 +107,12 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
   da frente, a 2 blocos, na 1ª rodada (26/11/2026, a semente do dono, o Normal): na cidade densa, só a rua tem vista.
 - **Medido** (28/11/2026, 00:30 a 00:37, a máquina sozinha, os roteiros `j1-*`): criar o mundo até o jogador entrar levou 34 s (a
   semente 20261003) e 32 s (a do dono) no nascer de hoje, e 38 s e 40 s na metrópole: +4 a +8 s (o escopo estimava +8 a +25 s). A escolha
-  (16,3 s e 18,7 s, quase toda na planta da metrópole e nos sítios do mundo) toma o lugar da busca do jogo pelo clima, que levava 13 a
-  15 s; os 441 chunks da cidade levam 15,4 a 15,7 s, contra 10,1 a 11,6 s no ermo. Com a máquina dividida com outras frentes (27/11/2026),
+  (16,3 s e 18,7 s: a planta da cidade, o nascimento do Rodovias e dos sítios do mundo e os chunks lidos; a divisão não foi medida) toma
+  o lugar do caminho do jogo, que levava 13 a 15 s (o clima e a geração dos chunks da espiral perto da origem, que também faz nascer o
+  Rodovias e os sítios: a vila, sem planta de metrópole, levou 11,7 e 14,4 s); os 441 chunks da cidade levam 15,4 a 15,7 s, contra 10,1 a
+  11,6 s no ermo. Com a máquina dividida com outras frentes (27/11/2026),
   a escolha foi de 11,7 s (a vila) a 35 s (a metrópole). Nas duas sementes, o 1º candidato serviu, sem nenhuma coluna recusada na
-  cidade; no Hardcore, 25 e 38 colunas recusadas (o chão acidentado) antes da boa.
+  cidade; no Hardcore, 25 colunas recusadas (o chão acidentado) e 38 (34 do chão acidentado e 4 do oco) antes da boa.
 - **Uma vez só:** o lugar é escolhido na criação. Mudar a dificuldade depois (o menu, o `/difficulty`, o `server.properties`) não o
   move.
 - **As rodadas do integrador:** o passo `mundo NOME SEMENTE [dificuldade]` do roteiro cria o mundo na dificuldade pedida (o `hardcore`
