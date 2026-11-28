@@ -1321,6 +1321,11 @@ GameTests da `GameTestsTochas` (um lote por teste, `j4_*`) e o `aEncenacaoNaLuzE
 `/dd criatura abrigo tocha` (as luzes com relógio a ≤ 8 blocos), `tocha SEGUNDOS`, `tocha relogio SEGUNDOS` (o relógio também à luz sem
 ele) e `encenacoes` (a medida do fogo); o roteiro `mods/dev/roteiros/ajuste-j4-tochas.txt`.
 
+**O que o medido mostrou** (26/11/2026, na vaga leve): o `LuzesQueApagamTest` 3 de 3: a tocha de 3,0 a 6,0 min, a lanterna de 10,0 a 15,0,
+a janela de 20 a 40 s; a chuva apaga a tocha exposta em 4,9 s na mediana, 95% em 20,8 s, 94,5% até 20 s (200.000 sorteios, a fase do pulso
+junto); o anexo com 3 relógios grava com o chunk e volta igual. O `AbrigoTest` (5 de 5) e o `LinguasDasCriaturasTest` (1 de 1) seguem
+verdes.
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
