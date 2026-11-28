@@ -157,8 +157,9 @@ ia repetir, sorteia de novo pela semente".
 - **A fachada** é a do medidor (`FachadasDaJ2.fachada`, a mesma conta do nível 1 das `Assinaturas` do dev): conferida em 34.250 prédios
   das 60 caminhadas do mapa do jogo, nenhuma diferente.
 - **Só no mapa do jogo** (a escala da área do povoado maior que 1); no mapa de antes, nada muda.
-- **O gancho nas plantas** (a chamada no fim do `PlantaDaVila.de` e do `PlantaDaMetropole.de`, nesta só sem a queda de avião, como o
-  posto de saúde) é da frente J2 (os dois arquivos são da lista dela); até lá, a regra não roda no jogo.
+- **O gancho nas plantas** (no jogo desde a J2, 28/11/2026): a regra roda no fim do `PlantaDaVila.de` e, no `PlantaDaMetropole.de`,
+  antes do plano da queda de avião e de novo no fim (o `naoRepetirSo`, só nos prédios que o comércio trocou). Vale também na metrópole
+  com a queda: nas 15 metrópoles com queda dos mundos de teste, 0 pares (o `FachadasDaJ2Test`).
 - **Medido** (28/11/2026): o `FachadasDaJ2Test` (a regra nas plantas do mapa do jogo dos mundos 11 e 22: as 428 cidades, todas as
   metrópoles e as vilas de uma janela de 24 × 24 km, 262.310 prédios): 4 pares com a mesma fachada à vista antes, 0 depois; 4 prédios
   sortearam de novo, nenhum sem saída. Na simulação nas 60 caminhadas da cheia (a sonda da J2-duros), o par de galpões da mesma metrópole
