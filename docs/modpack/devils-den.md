@@ -1,6 +1,6 @@
 ---
 title: Ficha — Devils Den (o jar único com os nossos módulos)
-atualizado: 26/11/2026
+atualizado: 28/11/2026
 cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar), a versão, o lado, as dependências, o que ele mexe no jogo (os mixins), os conflitos conhecidos e por que está no pack
 ---
 
@@ -8,7 +8,7 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 
 - **Nome e origem:** o nosso código, `mods/` deste repositório; na CurseForge, o projeto de mod "Devils Den Core" (preparado em
   20/11/2026, ainda não enviado: [[../curseforge/03-o-projeto-de-mod]]). O id do jar é `devilsden`.
-- **Versão exata:** `devilsden-0.2.1+1.20.1.jar` (69,8 MB; o `mod_version=0.2.1` desde o 33º expresso, 26/11/2026: a versão de teste com os 5 defeitos dos prints consertados; a 0.2.0 veio do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
+- **Versão exata:** `devilsden-0.2.2+1.20.1.jar` (70,2 MB; o `mod_version=0.2.2` desde o 34º expresso, 28/11/2026: a versão de teste com a jogabilidade da Alpha (a J1, a J3 e a J4) e as frentes F1 e B4 da rota nova; a 0.2.1 veio do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
   ([[../curseforge/01-o-pacote]]); Fabric, Minecraft 1.20.1.
 - **O que tem dentro:** os 8 módulos, cada um com o próprio `fabric.mod.json`: o `devilsden_nucleo`, o `devilsden_terra`, o
   `devilsden_atmosfera`, o `devilsden_ruinas`, o `devilsden_carros`, o `devilsden_decoracao`, o `devilsden_criaturas` e o
@@ -17,7 +17,9 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 - **Depende de:** o Fabric Loader 0.19.5 ou mais novo, o Minecraft 1.20.1, o Java 17 e o Fabric API ([[fabric-api]]).
 - **O que ele mexe:** registros novos (blocos, itens, entidades, biomas, sons, estruturas) e mixins em classes do jogo. Na Terra:
   o servidor sem o Nether, o portal que não acende, o frasco que não enche nas águas contaminada e radioativa, os spawners do
-  phantom, da patrulha, do gato, do cerco e do mercador desligados. Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
+  phantom, da patrulha, do gato, do cerco e do mercador desligados; desde 28/11/2026 (a 0.2.2), o ponto de nascer do mundo novo pela
+  dificuldade (o `MinecraftServer.setInitialSpawn`, um `@Inject` cancelável na cabeça, só no mundo do Devils Den; ele põe a regra
+  `spawnRadius` em 0 quando ela está no padrão). Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
   `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Nas Criaturas: o bloco posto, a
   fogueira, o ouvido do mundo (o `ServerLevel.gameEvent`), a navegação da aranha, o rastreio da entidade e, desde 21/11/2026, o
   evento de nível do servidor (o `ServerLevel.levelEvent`: um `@Inject` cancelável na cabeça, a quebra calada da silenciosa, que só
@@ -27,7 +29,11 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   aberto contra a parede e a porta de lado fechada contra a parede do corredor, e o `getVisualShape`, que devolve a forma do jogo para
   todo mundo; a folha de través, a forma, o desenho, o caminho, o jogador e os outros bichos ficam como no jogo). A conferir com outro
   mod: um que também mexa na colisão ou no olhar dessas duas classes, e as portas de outros mods com a colisão própria (essas ficam fora
-  do conserto, e a folha delas a segura). No núcleo, desde 22/11/2026, a interface `AtravessaPassagemAberta` (a marca do corpo que
+  do conserto, e a folha delas a segura). Desde 28/11/2026 (a 0.2.2), nas Criaturas: o pulso das luzes que apagam (o
+  `ServerLevel.tickBlock`, um `@Inject` na cabeça para a tocha, a lanterna, a abóbora acesa e a chama baixa; o jogo segue depois),
+  nenhum golem da abóbora no mundo do Devils Den (o `CarvedPumpkinBlock.trySpawnGolem`, cancelável) e, só no cliente, o mouse preso na
+  cena do susto (o `MouseHandler.turnPlayer`, que descarta o giro do quadro enquanto a cena segura a câmera). A conferir com outro mod:
+  um que também escolha o ponto de nascer, dê tique agendado à tocha ou mexa no giro do mouse. No núcleo, desde 22/11/2026, a interface `AtravessaPassagemAberta` (a marca do corpo que
   atravessa a passagem aberta gerada; a criatura a leva); nas Ruínas, a `PecaDaRua3` com o `getCollisionShape` (vazio só para esse
   corpo, na porta aberta e no vão da cabine da polícia, a `PAREDE_DA_CABINE`) e o `getVisualShape` (a forma do bloco para todo mundo):
   blocos nossos, sem mixin, e nada da geração mudou.
