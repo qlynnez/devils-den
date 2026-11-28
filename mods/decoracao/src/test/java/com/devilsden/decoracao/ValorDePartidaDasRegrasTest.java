@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
  */
 class ValorDePartidaDasRegrasTest {
 	@Test
-	void asTresRegrasSaemDoJogoComOsConsertosLigados() throws InterruptedException {
+	void asQuatroRegrasSaemDoJogoComOsConsertosLigados() throws InterruptedException {
 		boolean[] ativa = new boolean[4];
 		Thread linha = new Thread(() -> {
 			ativa[0] = com.devilsden.carros.RegraDaAutoauditoria.ativa();

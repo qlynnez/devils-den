@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -149,11 +150,36 @@ class ArticuladosTest {
 	}
 
 	// ============================================================================================== a F6 da rota nova: as variações
+	/**
+	 * A DIGITAL DO MAIN (a revisão da F6, 28/11/2026): a projeção do Par de antes da F6 (a frente, a de trás, o giro, a pose, a cena e a chave, de
+	 * todos os articulados das metrópoles dos mundos 11 e 22, na ordem: rua por rua, ônibus por ônibus), tirada do 9f36fc1f (o main de antes da
+	 * F6) por uma sonda compilada contra as fontes dele. Na regra de antes, a Corrente tem de dar a mesma, número a número.
+	 */
+	static final long DIGITAL_DO_MAIN = 0xF20E6955D274C4CBL;
+	/** A digital da F6 ligada (as Correntes inteiras: as caixas, as poses, os giros, a cena, a chave, a variação e os carros tirados). */
+	static final long DIGITAL_DA_F6 = 0xA1CC591089F0A5CAL;
+
+	/** A digital (FNV-1a de 64 bits sobre o texto de cada articulado, um por linha). */
+	static long digital(long h, String s) {
+		for (byte b : s.getBytes(java.nio.charset.StandardCharsets.UTF_8)) {
+			h ^= b & 0xff;
+			h *= 0x100000001b3L;
+		}
+		h ^= 0x0A;
+		return h * 0x100000001b3L;
+	}
+
+	static final long DIGITAL_VAZIA = 0xcbf29ce484222325L;
+
 	@Test
 	void asVariacoesSaemSoEntreOsQueJaCabem() {
 		Map<String, Integer> n = new TreeMap<>();
 		double[] canivete = {Double.MAX_VALUE, 0};
 		double[] recuo = {Double.MAX_VALUE, 0};
+		double[] rodasDeTras = {0};
+		double[] chaoDaTombada = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		long digitalDeAntes = DIGITAL_VAZIA;
+		long digitalDaF6 = DIGITAL_VAZIA;
 		double maiorNariz = 0;
 		for (long sal : new long[] {11, 22}) {
 			Rodovias r = ComposicoesTest.mundo(sal);
@@ -176,6 +202,10 @@ class ArticuladosTest {
 						if (hoje == null) {
 							continue;
 						}
+						digitalDeAntes = digital(digitalDeAntes, antes.frente() + "|" + antes.tras() + "|" + Float.floatToIntBits(antes.giro()) + "|"
+								+ antes.pose() + "|" + antes.cena() + "|" + antes.chave());
+						digitalDaF6 = digital(digitalDaF6, hoje.caixas() + "|" + hoje.poses() + "|" + hoje.giros() + "|" + hoje.cena() + "|" + hoje.chave()
+								+ "|" + hoje.variacao() + "|" + hoje.tirados());
 						n.merge("articulados", 1, Integer::sum);
 						n.merge(hoje.variacao().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
 						n.merge(hoje.variacao().name().toLowerCase(Locale.ROOT) + "_na_" + via, 1, Integer::sum);
@@ -187,12 +217,26 @@ class ArticuladosTest {
 						boolean rasgada = (tr.extras() & bitRasgada) != 0;
 						// a sanfona rasgada e a inteira escondida andam juntas (o bit 0 das peças que faltam)
 						assertEquals(rasgada, (faltas & Articulados.SEM_A_SANFONA) != 0, doQue + ": o acessório da rasgada sem esconder a inteira");
+						// as peças da rasgada que cabem na pose (a revisão da F6): a aba (na direita) falta na de lado e com o giro abaixo de -ABA_ATE;
+						// no canivete aberto, as duas tiras ficam
+						if (rasgada) {
+							float giroDaJunta = -2 * hoje.pose().base9().giroCasa();
+							if (hoje.variacao() == Articulados.Variacao.TOMBADA || giroDaJunta < -Articulados.ABA_ATE) {
+								assertTrue((faltas & Articulados.ABA) != 0, doQue + ": a aba onde ela não cabe");
+							}
+							if (Math.abs(giroDaJunta) > Articulados.TIRAS_PRESAS) {
+								assertEquals(0, faltas & (Articulados.TIRA_DA_ESQUERDA | Articulados.TIRA_DA_DIREITA), doQue + ": uma faixa solta no canivete");
+							}
+							n.merge((faltas & Articulados.ABA) != 0 ? "rasgada_sem_a_aba" : "rasgada_com_a_aba", 1, Integer::sum);
+							n.merge((faltas & Articulados.TOCO) != 0 ? "rasgada_sem_o_toco" : "rasgada_com_o_toco", 1, Integer::sum);
+						}
 						assertEquals(antes.tras().extras(), tr.extras() & ~bitRasgada, doQue + ": os acessórios de antes da de trás mudaram");
 						assertEquals(antes.frente().semente(), f.semente(), doQue + ": a semente da frente");
 						assertEquals(antes.tras().semente(), tr.semente(), doQue + ": a semente de trás");
-						// os carros tirados: soltos da Frota (da rua), cada um encostado numa caixa da variação; só o canivete, a desengatada e a tombada
+						// os carros tirados: soltos da Frota (da rua, iguais ao sorteio dela), cada um encostado numa caixa da variação; só o canivete, a
+						// desengatada e a tombada
 						for (Carro x : hoje.tirados()) {
-							assertTrue(x.tipo().categoria.daRua(), doQue + ": tirou um " + x.tipo());
+							assertTrue(Articulados.soltoDaFrota(r, x), doQue + ": tirou um " + x.tipo() + " que não é solto da Frota");
 							assertTrue(NaFrente.encostaEmAlgum(f, List.of(x)) || NaFrente.encostaEmAlgum(tr, List.of(x)), doQue + ": tirou um carro longe");
 						}
 						assertTrue(hoje.tirados().isEmpty() || hoje.variacao() == Articulados.Variacao.CANIVETE
@@ -216,7 +260,12 @@ class ArticuladosTest {
 								assertTrue(junta(f, tr) <= Articulados.JUNTA_MAXIMA + 1e-9, doQue + ": o pivô do canivete separado");
 								assertEquals(-hoje.giro() / 2, hoje.pose().base9().giroCasa(), 1e-4, doQue + ": a sanfona do canivete fora do meio");
 								assertTrue(Articulados.naPistaToda(t, f, c) && Articulados.naPistaToda(t, tr, c), doQue + ": o canivete fora da pista");
-								assertTrue(f.deRodas() && tr.deRodas(), doQue + ": o canivete fora das rodas");
+								assertTrue(f.deRodas(), doQue + ": a caixa da frente do canivete fora das rodas");
+								// as duas rodas de trás no asfalto, nem no ar nem dentro dele (a revisão da F6: o deRodas é só a rolagem)
+								double[] fo = Frota.folgas(tr, t, r.greide(), r.desgaste());
+								assertTrue(fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL,
+										doQue + ": uma roda de trás do canivete fora do asfalto: " + java.util.Arrays.toString(fo));
+								rodasDeTras[0] = Math.max(rodasDeTras[0], Math.max(Math.abs(fo[2]), Math.abs(fo[3])));
 								canivete[0] = Math.min(canivete[0], g);
 								canivete[1] = Math.max(canivete[1], g);
 								n.merge(rasgada ? "canivete_rasgado" : "canivete_inteiro", 1, Integer::sum);
@@ -246,6 +295,17 @@ class ArticuladosTest {
 								assertEquals(Postura.Jeito.DE_LADO, Postura.Jeito.de(tr.rolagem()), doQue + ": o jeito da tombada");
 								assertTrue(Articulados.atras(f, tr), doQue + ": a tombada dentro da da frente");
 								assertTrue(Articulados.naPistaToda(t, tr, c), doQue + ": a tombada fora da pista");
+								// de lado NO CHÃO (a linha 7 da lista; a revisão da F6): o assento de todo carro virado (a base mais baixa no topo mais alto do
+								// que a apoia) não a move, e a quina mais baixa fica no asfalto debaixo dela (até o meio bloco de um degrau acima dele)
+								assertEquals(tr.chao(), Frota.assentarNaPista(tr, t, r.greide(), r.desgaste()).chao(), 1e-9, doQue + ": a tombada fora do assento");
+								double[] baixo = quinaMaisBaixa(tr);
+								double apoio = Frota.apoioDaRoda(t, r.greide(), r.desgaste(), baixo[0], baixo[2]);
+								if (!Double.isNaN(apoio)) {
+									double v = baixo[1] - apoio;
+									assertTrue(v >= -1 / 16.0 - 1e-9 && v <= 0.5 + 1 / 16.0, doQue + ": a quina mais baixa da tombada a " + v * 16 + " px do asfalto");
+									chaoDaTombada[0] = Math.min(chaoDaTombada[0], v);
+									chaoDaTombada[1] = Math.max(chaoDaTombada[1], v);
+								}
 								n.merge(tr.rolagem() > 0 ? "tombada_na_direita" : "tombada_na_esquerda", 1, Integer::sum);
 								assertTrue(!encostaEmAlguem(r, f, tr, c), doQue + ": um veículo encostado na tombada");
 							}
@@ -254,13 +314,35 @@ class ArticuladosTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) nos mundos 11 e 22: %s; o canivete de %.1f a %.1f graus; o pivô da "
-				+ "desengatada a %.2f a %.2f blocos; o nariz até %.1f px do chão; as tentativas que não couberam, por motivo: %s%n", n, canivete[0],
-				canivete[1], recuo[0], recuo[1], maiorNariz * 16, new TreeMap<>(Articulados.MOTIVOS));
+		System.out.printf(Locale.ROOT, "[medida] as variações do articulado (a F6) nos mundos 11 e 22: %s; o canivete de %.1f a %.1f graus; as rodas de "
+				+ "trás do canivete até %.2f px do asfalto; o pivô da desengatada a %.2f a %.2f blocos; o nariz até %.1f px do chão; a quina mais baixa da "
+				+ "tombada de %.2f a %.2f px do asfalto debaixo dela; as tentativas que não couberam, por motivo: %s%n", n, canivete[0], canivete[1],
+				rodasDeTras[0] * 16, recuo[0], recuo[1], maiorNariz * 16, chaoDaTombada[0] * 16, chaoDaTombada[1] * 16, new TreeMap<>(Articulados.MOTIVOS));
+		System.out.printf(Locale.ROOT, "[medida] as digitais do articulado nos mundos 11 e 22: o de antes da F6 0x%016XL (o main, 9f36fc1f: 0x%016XL); "
+				+ "com a F6 0x%016XL%n", digitalDeAntes, DIGITAL_DO_MAIN, digitalDaF6);
 		// um zero na medida é defeito: cada variação e o de antes
-		for (String v : List.of("nenhuma", "canivete", "rasgada", "desengatada", "tombada")) {
+		for (String v : List.of("nenhuma", "canivete", "rasgada", "desengatada", "tombada", "rasgada_com_a_aba", "rasgada_sem_a_aba", "rasgada_com_o_toco",
+				"rasgada_sem_o_toco")) {
 			assertTrue(n.getOrDefault(v, 0) > 0, "nenhum articulado " + v + ": " + n);
 		}
+		// a regra de antes da F6 é o main número a número; a F6 ligada, a dela
+		assertEquals(DIGITAL_DO_MAIN, digitalDeAntes, "a regra de antes da F6 não é o main de antes dela (o 9f36fc1f)");
+		assertEquals(DIGITAL_DA_F6, digitalDaF6, "a F6 ligada mudou");
+	}
+
+	/** A quina mais baixa das caixas da colisão (no mundo: x, y, z). */
+	static double[] quinaMaisBaixa(Carro c) {
+		Postura.Matriz m = Postura.matriz(c);
+		double[] menor = {0, Double.MAX_VALUE, 0};
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				if (c.chao() + w[1] < menor[1]) {
+					menor = new double[] {c.x() + w[0], c.chao() + w[1], c.z() + w[2]};
+				}
+			}
+		}
+		return menor;
 	}
 
 	private static float diferenca(float a, float b) {
@@ -313,17 +395,23 @@ class ArticuladosTest {
 			}
 		}
 		// e os chunks em volta das primeiras 40 variações do mundo 11 (a metrópole da amostra pode não ter nenhuma: na de 28/11/2026, 4 articulados
-		// e nenhuma variação)
+		// e nenhuma variação); os carros tirados são os de TODAS as variações do mundo (a revisão da F6: o conjunto de fora, e não o perto do chunk,
+		// que é a conta que a prova confere)
 		int variacoes = 0;
 		Set<Long> vistas = new HashSet<>();
+		Set<Carro> tirados = new HashSet<>();
 		for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
 			for (Trecho t : r.plantaDaMetropole(m).ruas()) {
-				if (variacoes >= 40 || !vistas.add(t.semente())) {
+				if (!vistas.add(t.semente())) {
 					continue;
 				}
 				for (Carro c : Frota.daEstrada(r, t)) {
 					Articulados.Corrente p = c.tipo() == TipoDeCarro.ONIBUS ? Articulados.doOnibus(r, t, c) : null;
-					if (p == null || p.variacao() == Articulados.Variacao.NENHUMA || variacoes >= 40) {
+					if (p == null || p.variacao() == Articulados.Variacao.NENHUMA) {
+						continue;
+					}
+					tirados.addAll(p.tirados());
+					if (variacoes >= 40) {
 						continue;
 					}
 					variacoes++;
@@ -337,6 +425,8 @@ class ArticuladosTest {
 		}
 		Map<String, Integer> n = new TreeMap<>();
 		n.put("variacoes_na_amostra", variacoes);
+		n.put("carros_tirados_no_mundo", tirados.size());
+		Set<Carro> sairam = new HashSet<>();
 		for (long k : chunks) {
 			final int cx = (int) (k >> 32) * 16;
 			final int cz = (int) k * 16;
@@ -348,16 +438,17 @@ class ArticuladosTest {
 			// Frota que uma variação perto tirou (cada um encosta numa caixa dela)
 			List<Carro> outrosAntes = semOArticulado(da.carros());
 			List<Carro> outrosHoje = semOArticulado(dh.carros());
-			Set<Carro> tirados = new HashSet<>();
-			for (Articulados.Corrente p : Articulados.perto(r, cx, cz, cx + 15, cz + 15)) {
-				tirados.addAll(p.tirados());
-			}
 			List<Carro> esperado = new ArrayList<>(outrosAntes);
 			int saiu = esperado.size();
+			for (Carro c : outrosAntes) {
+				if (tirados.contains(c)) {
+					sairam.add(c);
+				}
+			}
 			esperado.removeIf(tirados::contains);
 			saiu -= esperado.size();
 			assertEquals(esperado, outrosHoje, onde + ": a F6 mudou um veículo que não é do articulado nem um carro que ela tirou");
-			n.merge("carros_tirados", saiu, Integer::sum);
+			n.merge("entradas_tiradas", saiu, Integer::sum);
 			for (Carro c : outrosHoje) {
 				assertEquals(da.poses().get(c), dh.poses().get(c), onde + ": a F6 mudou a pose de " + c.tipo());
 			}
@@ -378,8 +469,9 @@ class ArticuladosTest {
 				n.merge(ca.equals(ch) ? "caixas_iguais" : "caixas_mudaram", 1, Integer::sum);
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações): %s%n",
-				chunks.size(), n);
+		n.put("carros_tirados_distintos", sairam.size());
+		System.out.printf(Locale.ROOT, "[medida] a prova do limite da F6 em %d chunks (1 metrópole e 12 vilas do mundo 11, e em volta de 40 variações; "
+				+ "as entradas são das listas dos chunks, os carros distintos à parte): %s%n", chunks.size(), n);
 		assertTrue(n.getOrDefault("caixas_mudaram", 0) > 0, "a amostra não tem variação");
 	}
 
@@ -459,7 +551,10 @@ class ArticuladosTest {
 		assertEquals(143, TipoDeCarro.ONIBUS_ARTICULADO_MEIO.comprimento);
 		assertEquals(4, Articulados.PIVO_DE_TRAS_DO_MEIO * 16 - 65, 1e-9, "a ponta de trás da do meio a 4 px do pivô");
 		assertEquals(Articulados.PIVO_NA_TRAS * 16, -TipoDeCarro.ONIBUS_ARTICULADO_MEIO.eixoFrente, 1e-9, "o pivô da frente da do meio é o eixo dela");
-		assertEquals(426, 150 + 8 + 130 + 8 + 130, "o de 3 partes");
+		// o de 3 partes pelas constantes: o nariz da frente (75 px do meio dela) ao pivô, a do meio de pivô a pivô e a de trás do pivô à cauda (65)
+		assertEquals(426, TipoDeCarro.ONIBUS_ARTICULADO.comprimento / 2.0
+				+ (Articulados.PIVO_NA_FRENTE + Articulados.PIVO_NA_TRAS + Articulados.PIVO_DE_TRAS_DO_MEIO + Articulados.PIVO_NA_TRAS) * 16 + 65, 1e-9,
+				"o de 3 partes");
 		// as caixas nunca mais largas que o ônibus nem fora do alcance da rua (a margem da Frota e do Estacionar)
 		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.ONIBUS_ARTICULADO, TipoDeCarro.ONIBUS_ARTICULADO_TRAS, TipoDeCarro.ONIBUS_ARTICULADO_MEIO}) {
 			assertEquals(TipoDeCarro.ONIBUS.largura, t.largura, t + ": a largura");
@@ -540,5 +635,175 @@ class ArticuladosTest {
 		}
 		assertEquals(6, tres, "os de 3 partes da vitrine");
 		assertNotNull(l.get(0).cena());
+	}
+
+	// ============================================================================================== as provas da revisão da F6 (28/11/2026)
+	/**
+	 * O CANIVETE FORÇADO (a revisão da F6: a sonda do revisor achou 4 ônibus, em ruas em rampa, em que o canivete sorteado à mão deixava uma
+	 * roda de trás 8 px no ar ou 8 px dentro do degrau; no 1320a5c9, 11 ou 12 dos 12 sorteios saíam assim). Os mesmos 12 sorteios em dois deles:
+	 * cada canivete que sai tem as duas rodas de trás no asfalto, e a recusa nova (o motivo "canivete/rodas_de_tras") acontece.
+	 */
+	@Test
+	void oCaniveteForcadoNaRampaNaoDeixaARodaDeTrasForaDoAsfalto() {
+		double[][] lugares = {{11, 7054.80, 53812.37}, {22, 3805.20, 20960.73}};
+		int canivetes = 0;
+		long recusas = 0;
+		for (double[] lg : lugares) {
+			Rodovias r = ComposicoesTest.mundo((long) lg[0]);
+			Trecho tb = null;
+			Carro bus = null;
+			for (Trecho t : r.trechosPerto((int) lg[1] - 2, (int) lg[2] - 2, (int) lg[1] + 2, (int) lg[2] + 2)) {
+				for (Carro c : t.rua() ? Frota.daEstrada(r, t) : List.<Carro>of()) {
+					if (c.tipo() == TipoDeCarro.ONIBUS && Math.abs(c.x() - lg[1]) < 0.01 && Math.abs(c.z() - lg[2]) < 0.01) {
+						tb = t;
+						bus = c;
+					}
+				}
+			}
+			assertNotNull(bus, "o ônibus da sonda em (" + lg[1] + ", " + lg[2] + ") no mundo " + (long) lg[0]);
+			final Trecho t = tb;
+			final Carro c = bus;
+			Articulados.Corrente antes = RegraDaF6.naRegraDeAntes(() -> Articulados.doOnibus(r, t, c));
+			assertNotNull(antes, "o articulado do ônibus da sonda");
+			long antesDaRecusa = recusas();
+			for (int k = 0; k < 12; k++) {
+				java.util.SplittableRandom q = new java.util.SplittableRandom(Povoados.mistura(antes.chave() ^ 0x5EED_0000L ^ k));
+				Articulados.Corrente cv = Articulados.canivete(new Articulados.Lugar(r, t, c), antes, q, Articulados.SEM_A_SANFONA);
+				if (cv == null) {
+					continue;
+				}
+				canivetes++;
+				double[] fo = Frota.folgas(cv.tras(), t, r.greide(), r.desgaste());
+				assertTrue(fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL,
+						"o canivete forçado em (" + c.x() + ", " + c.z() + "), sorteio " + k + ": uma roda de trás fora do asfalto: " + java.util.Arrays.toString(fo));
+			}
+			recusas += recusas() - antesDaRecusa;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o canivete forçado nos 2 ônibus em rampa da sonda (12 sorteios cada): %d canivetes, todos com as rodas de "
+				+ "trás no asfalto; %d tentativas recusadas pelas rodas de trás%n", canivetes, recusas);
+		assertTrue(recusas > 0, "o caso forçado não passou pela recusa das rodas de trás");
+	}
+
+	private static long recusas() {
+		java.util.concurrent.atomic.AtomicLong a = Articulados.MOTIVOS.get("canivete/rodas_de_tras");
+		return a == null ? 0 : a.get();
+	}
+
+	/**
+	 * A MARGEM DO PERTO PROVADA NA LISTA (a revisão da F6: a prova do limite tirava os esperados do mesmo perto que devia provar). Nos mundos 11
+	 * e 22, sem passar pelo perto: todo chunk a até 48 blocos do ônibus de uma variação que tirou carro não tem nenhum carro tirado do mundo na
+	 * lista; todo chunk com uma célula de uma caixa de uma variação tem a caixa na lista. A maior distância, por eixo, do meio do ônibus ao meio
+	 * de um carro tirado, mais o alcance da rua, fica dentro da margem (a conta das constantes, a que trava, é a do AlcanceDoEnumTest).
+	 */
+	@Test
+	void oCarroTiradoSaiDeTodaListaEACaixaEntraEmTodas() {
+		Map<String, Integer> n = new TreeMap<>();
+		double maiorPorEixo = 0;
+		for (long sal : new long[] {11, 22}) {
+			Rodovias r = ComposicoesTest.mundo(sal);
+			List<Carro[]> comTirados = new ArrayList<>();
+			List<Articulados.Corrente> variacoes = new ArrayList<>();
+			Set<Carro> tirados = new HashSet<>();
+			Set<Long> vistas = new HashSet<>();
+			for (Povoado m : MotoDaPoliciaTest.metropoles(r)) {
+				for (Trecho t : r.plantaDaMetropole(m).ruas()) {
+					if (!vistas.add(t.semente())) {
+						continue;
+					}
+					for (Carro c : Frota.daEstrada(r, t)) {
+						Articulados.Corrente p = c.tipo() == TipoDeCarro.ONIBUS ? Articulados.doOnibus(r, t, c) : null;
+						if (p == null || p.variacao() == Articulados.Variacao.NENHUMA) {
+							continue;
+						}
+						variacoes.add(p);
+						for (Carro x : p.tirados()) {
+							tirados.add(x);
+							comTirados.add(new Carro[] {c, x});
+							maiorPorEixo = Math.max(maiorPorEixo, Math.max(Math.abs(x.x() - c.x()), Math.abs(x.z() - c.z())));
+						}
+					}
+				}
+			}
+			Map<Long, List<Carro>> listas = new HashMap<>();
+			for (Carro[] bx : comTirados) {
+				Carro c = bx[0];
+				for (int x0 = Math.floorDiv((int) Math.floor(c.x()) - 48, 16) * 16; x0 <= c.x() + 48; x0 += 16) {
+					for (int z0 = Math.floorDiv((int) Math.floor(c.z()) - 48, 16) * 16; z0 <= c.z() + 48; z0 += 16) {
+						List<Carro> l = lista(r, listas, x0, z0);
+						for (Carro x : l) {
+							assertTrue(!tirados.contains(x), "o chunk (" + x0 + ", " + z0 + ") tem o " + x.tipo() + " que uma variação tirou");
+						}
+					}
+				}
+			}
+			for (Articulados.Corrente p : variacoes) {
+				for (Carro cx : p.caixas()) {
+					Set<Long> seus = new HashSet<>();
+					for (Pegada.Celula cel : Pegada.celulas(cx)) {
+						seus.add(((long) Math.floorDiv(cel.x(), 16) << 32) ^ (Math.floorDiv(cel.z(), 16) & 0xFFFFFFFFL));
+					}
+					for (long k : seus) {
+						int x0 = (int) (k >> 32) * 16;
+						int z0 = (int) k * 16;
+						assertTrue(lista(r, listas, x0, z0).contains(cx), "a caixa " + cx.tipo() + " da variação " + p.cena() + " fora da lista do chunk ("
+								+ x0 + ", " + z0 + ") de uma célula dela");
+						n.merge("caixa_e_chunk", 1, Integer::sum);
+					}
+				}
+			}
+			n.merge("variacoes", variacoes.size(), Integer::sum);
+			n.merge("carros_tirados", tirados.size(), Integer::sum);
+			n.merge("chunks_conferidos", listas.size(), Integer::sum);
+		}
+		System.out.printf(Locale.ROOT, "[medida] o carro tirado fora de toda lista a até 48 blocos e a caixa em toda lista das células dela, nos mundos 11 e "
+				+ "22: %s; a maior distância por eixo do ônibus ao carro tirado %.2f blocos (mais o alcance da rua: %.2f; a margem do perto: %d)%n", n,
+				maiorPorEixo, maiorPorEixo + TipoDeCarro.ALCANCE_DA_RUA, Articulados.MARGEM_DO_PERTO);
+		assertTrue(n.getOrDefault("carros_tirados", 0) > 0, "nenhum carro tirado: a prova não prova nada");
+		assertTrue(Articulados.MARGEM_DO_PERTO >= Math.ceil(maiorPorEixo + TipoDeCarro.ALCANCE_DA_RUA), "a margem do perto não cobre o carro tirado mais longe");
+	}
+
+	private static List<Carro> lista(Rodovias r, Map<Long, List<Carro>> listas, int x0, int z0) {
+		return listas.computeIfAbsent(((long) (x0 >> 4) << 32) ^ ((z0 >> 4) & 0xFFFFFFFFL),
+				k -> Estacionar.veiculosDoChunk(r, x0, z0, QuedasNaMetropole.perto(r, x0, z0, x0 + 15, z0 + 15), false).carros());
+	}
+
+	/**
+	 * O "NÃO" DO SOLTO DA FROTA (a revisão da F6: nenhuma prova exercitava a recusa). A variação só tira o carro igual ao sorteio da Frota; o
+	 * decorado, a viatura trocada pela 4C e o carro da frente do prédio são de outra conta, e a variação que encosta neles não cabe.
+	 */
+	@Test
+	void soOCarroSoltoDaFrotaSaiComAVariacao() {
+		Rodovias r = ComposicoesTest.mundo(11);
+		Povoado m = MotoDaPoliciaTest.metropoles(r).get(0);
+		Carro solto = null;
+		Carro policia = null;
+		for (Trecho t : r.plantaDaMetropole(m).ruas()) {
+			for (Carro c : Frota.daEstrada(r, t)) {
+				if (solto == null && c.tipo().categoria.daRua() && c.tipo() != TipoDeCarro.ONIBUS) {
+					solto = c;
+				}
+				if (policia == null && c.tipo() == TipoDeCarro.POLICIA && !Viaturas4C.trocada(c).equals(c)) {
+					policia = c;
+				}
+			}
+		}
+		assertNotNull(solto, "nenhum carro da Frota na metrópole");
+		assertTrue(Articulados.soltoDaFrota(r, solto), "o carro da Frota não é solto");
+		Carro decorado = solto.comPintura(solto.cor(), solto.cor2(), solto.extras() ^ 1);
+		assertTrue(!Articulados.soltoDaFrota(r, decorado), "o carro decorado (outro acessório) é solto da Frota");
+		assertTrue(!Articulados.soltoDaFrota(r, solto.comLugar(solto.x() + 0.25, solto.z(), solto.chao())), "o carro mudado de lugar é solto da Frota");
+		assertNotNull(policia, "nenhuma viatura que a 4C troca na metrópole");
+		assertTrue(Articulados.soltoDaFrota(r, policia), "a viatura da Frota não é solta");
+		assertTrue(!Articulados.soltoDaFrota(r, Viaturas4C.trocada(policia)), "a viatura trocada pela 4C é solta da Frota");
+		Carro daFrente = null;
+		for (com.devilsden.ruinas.cidade.Predio p : r.plantaDaMetropole(m).predios()) {
+			if (daFrente == null && NaFrente.temCarros(p.tipo())) {
+				for (Carro c : NaFrente.doPredio(r, p)) {
+					daFrente = daFrente == null && c.tipo().categoria.daRua() ? c : daFrente;
+				}
+			}
+		}
+		assertNotNull(daFrente, "nenhum carro da frente de prédio na metrópole");
+		assertTrue(!Articulados.soltoDaFrota(r, daFrente), "o carro da frente do prédio é solto da Frota");
 	}
 }

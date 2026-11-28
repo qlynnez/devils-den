@@ -1,0 +1,132 @@
+# A REVISÃO DA F6 DA ROTA NOVA (28/11/2026, o wf_df245269-692): a aba da sanfona rasgada passou para a DIREITA (o lado de fora das
+# dobras do mundo: o giro do mundo é positivo) e falta só onde não cabe (o giro abaixo de -1 grau e a tombada); o toco da dobra virou o 5º
+# pedaço que pode faltar; no canivete acima de 27 graus as duas tiras ficam. A vitrine mudou: o canivete de 33 graus (era -35) e a
+# rasgada dobrada de +14 (era -9), as duas com a aba à vista. Só a vitrine dos articulados (a seção 2 do rota-f6.txt, as mesmas vistas), e
+# as vistas da DIREITA (outro_lado) de cada rasgada, num mundo novo. O ANTES é a rodada do 1320a5c9 (as fotos da seção 2 do rota-f6).
+#   bash /c/Users/pedro/.devilsden-build/integrador/rodada_em.sh <worktree> <pasta de build> rota-f6-aba
+limite 30
+distancia 12
+mundo teste_rn_f6 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando time set noon
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+# ------------------------------------------------------------------------------------------ 2. a vitrine dos articulados (no ar)
+comando dd ir -2160 -4573 170 0 90
+sincronizar 6000
+esperar 300
+comando dd articulados vitrine
+sincronizar 3000
+esperar 200
+comando dd articulados vitrine ver 0 diagonal 16 6
+sincronizar 2000
+esperar 120
+foto f6_vitrine_00_2p_reto
+comando dd articulados vitrine ver 1 diagonal 16 6
+sincronizar 2000
+esperar 80
+foto f6_vitrine_01_2p_dobrado
+comando dd articulados vitrine ver 2 cima 3 18
+sincronizar 2000
+esperar 80
+foto f6_vitrine_02_2p_canivete25_cima
+comando dd articulados vitrine ver 2 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_02_2p_canivete25
+comando dd articulados vitrine ver 3 cima 3 18
+sincronizar 2000
+esperar 80
+foto f6_vitrine_03_2p_canivete35_cima
+comando dd articulados vitrine ver 3 lado 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_03_2p_canivete35_junta
+comando dd articulados vitrine ver 3 outro_lado 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_03_2p_canivete_direita
+comando dd articulados vitrine ver 4 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_04_2p_rasgada_esquerda
+comando dd articulados vitrine ver 4 frente 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_04_2p_rasgada_frente
+comando dd articulados vitrine ver 4 outro_lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_04_2p_rasgada_direita
+comando dd articulados vitrine ver 5 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_05_2p_rasgada_inteira
+comando dd articulados vitrine ver 5 outro_lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_05_2p_rasgada_direita
+comando dd articulados vitrine ver 5 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto f6_vitrine_05_2p_rasgada_diagonal
+comando dd articulados vitrine ver 6 diagonal 8 3
+sincronizar 2000
+esperar 80
+foto f6_vitrine_06_2p_desengatada
+comando dd articulados vitrine ver 6 lado 4 1
+sincronizar 2000
+esperar 80
+foto f6_vitrine_06_2p_desengatada_nariz
+comando dd articulados vitrine ver 6 outro_lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_06_2p_desengatada_direita
+comando dd articulados vitrine ver 7 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_07_2p_tombada
+comando dd articulados vitrine ver 7 frente 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_07_2p_tombada_sanfona
+comando dd articulados vitrine ver 8 diagonal 20 8
+sincronizar 2000
+esperar 80
+foto f6_vitrine_08_3p_reto
+comando dd articulados vitrine ver 8 lado 4 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_08_3p_reto_junta
+comando dd articulados vitrine ver 9 cima 4 24
+sincronizar 2000
+esperar 80
+foto f6_vitrine_09_3p_dobrado_cima
+comando dd articulados vitrine ver 10 cima 4 24
+sincronizar 2000
+esperar 80
+foto f6_vitrine_10_3p_canivete_cima
+comando dd articulados vitrine ver 10 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_10_3p_canivete
+comando dd articulados vitrine ver 10 outro_lado 5 2
+sincronizar 2000
+esperar 80
+foto f6_vitrine_10_3p_canivete_direita
+comando dd articulados vitrine ver 11 diagonal 16 6
+sincronizar 2000
+esperar 80
+foto f6_vitrine_11_3p_rasgada
+comando dd articulados vitrine ver 12 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_12_3p_desengatada
+comando dd articulados vitrine ver 13 diagonal 9 4
+sincronizar 2000
+esperar 80
+foto f6_vitrine_13_3p_tombada

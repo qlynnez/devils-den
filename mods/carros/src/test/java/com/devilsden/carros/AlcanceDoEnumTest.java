@@ -8,6 +8,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.povoado.Povoados;
+
 /**
  * O TESTE DO ALCANCE (a regra 13 do plano da rota nova, seção 3.0, "Os tipos novos do Carros"; era da R0 e veio com a F6, a dona do enum,
  * 28/11/2026). O ALCANCE_DA_RUA sai do enum (a meia diagonal do maior tipo da rua, mais 1: TipoDeCarro.alcanceDoEnum) e é a margem da Frota e do
@@ -54,7 +57,79 @@ class AlcanceDoEnumTest {
 			double meiaDiagonal = Math.hypot(t.comprimento / 32.0, t.largura / 32.0);
 			assertTrue(meiaDiagonal < TipoDeCarro.ALCANCE_DA_RUA - 1, t + ": a meia diagonal " + meiaDiagonal + " fora do alcance da rua");
 		}
-		// a margem do perto do articulado cobre o meio de caixa mais longe do meio do ônibus (o de 3 partes: ~13 blocos), mais o alcance
-		assertTrue(Articulados.MARGEM_DO_PERTO >= TipoDeCarro.ALCANCE_DA_RUA + 13, "a margem do Articulados.perto não cobre o de 3 partes");
+	}
+
+	/**
+	 * A MARGEM DO PERTO PELAS CONSTANTES (a revisão da F6, 28/11/2026; a conta do javadoc do Articulados.MARGEM_DO_PERTO, refeita com os
+	 * escorregões): o chunk tem de enxergar todo ônibus cuja variação põe uma caixa na lista dele ou tira dela um carro. Por eixo (a rua da
+	 * metrópole segue os eixos):
+	 * <ul>
+	 * <li>ao longo da rua, a quina mais longe de uma caixa: a de trás solta (a desengatada e a tombada: o pivô de antes a |DO_MEIO - PIVO_NA_FRENTE|
+	 * do meio do ônibus, recuado até RECUO_LIMITE no rumo da de trás de antes, que fica até GIRO_MAXIMO da rua, e girada até GIRO_DA_TOMBADA; de
+	 * rodas, de nariz no chão e de lado com a queda maior) e as duas do canivete (até CANIVETE_MAXIMO em volta do pivô); o escorregão é de lado;</li>
+	 * <li>de lado, a pista em que as caixas ficam (a rua inteira; na avenida, o lado do canteiro do ônibus);</li>
+	 * <li>o carro tirado divide uma coluna com a caixa (até √2) e tem o meio a até a meia diagonal do maior tipo da rua.</li>
+	 * </ul>
+	 * A margem menos o alcance da rua (o chunk põe na lista o carro a até ele) cobre a maior das duas, mais a do carro. Cobre o de 2 partes; o de
+	 * 3 partes com carro tirado (a 8.18b) pede a conta dele.
+	 */
+	@Test
+	void aMargemDoPertoCobreACaixaEOCarroTiradoMaisLonge() {
+		TipoDeCarro tf = TipoDeCarro.ONIBUS_ARTICULADO;
+		TipoDeCarro tt = TipoDeCarro.ONIBUS_ARTICULADO_TRAS;
+		int ex = tt.bit("ar") | tt.bit("sanfona_rasgada");
+		double pivo = Math.abs(Articulados.DO_MEIO - Articulados.PIVO_NA_FRENTE);
+		double queda = Articulados.QUEDA_DA_TOMBADA * 1.15;
+		double aoLongo = 0;
+		// a de trás solta: o ônibus no meio (0, 0), a rua ao longo de z, a frente para +z (o rumo 0)
+		for (double antes = -Articulados.GIRO_MAXIMO; antes <= Articulados.GIRO_MAXIMO + 1e-9; antes += 1) {
+			double px = Math.sin(Math.toRadians(antes)) * Articulados.RECUO_LIMITE;
+			double pz = -pivo - Math.cos(Math.toRadians(antes)) * Articulados.RECUO_LIMITE;
+			for (double g = -Articulados.GIRO_DA_TOMBADA; g <= Articulados.GIRO_DA_TOMBADA + 1e-9; g += 1) {
+				float r = (float) (antes + g);
+				double rr = Math.toRadians(r);
+				Carro c = new Carro(tt, px + Math.sin(rr) * Articulados.PIVO_NA_TRAS, pz - Math.cos(rr) * Articulados.PIVO_NA_TRAS, 0, r, 0, 0,
+						Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, ex, 0, 1);
+				for (Carro p : List.of(c, Articulados.narizNoChao(c), Articulados.deLado(c, 1, queda), Articulados.deLado(c, -1, queda))) {
+					aoLongo = Math.max(aoLongo, quinaMaisLonge(p));
+				}
+			}
+		}
+		// o canivete: as duas caixas em volta do pivô de antes, cada uma até o ângulo maior
+		for (double a = -Articulados.CANIVETE_MAXIMO; a <= Articulados.CANIVETE_MAXIMO + 1e-9; a += 1) {
+			double ra = Math.toRadians(a);
+			Carro f = new Carro(tf, -Math.sin(ra) * Articulados.PIVO_NA_FRENTE, -pivo + Math.cos(ra) * Articulados.PIVO_NA_FRENTE, 0, (float) a, 0, 0,
+					Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, 0, 0, 1);
+			Carro t = new Carro(tt, Math.sin(ra) * Articulados.PIVO_NA_TRAS, -pivo - Math.cos(ra) * Articulados.PIVO_NA_TRAS, 0, (float) a, 0, 0,
+					Postura.Apoio.CHAO, 0, 0, 0, 0, 0, -1, -1, 0, ex, 0, 1);
+			aoLongo = Math.max(aoLongo, Math.max(quinaMaisLonge(f), quinaMaisLonge(t)));
+		}
+		// de lado: a largura da pista das caixas (a da rua inteira; a do lado do canteiro, na avenida)
+		double deLado = Math.max(2 * (Povoados.Via.RUA.meiaPista + 0.1), Povoados.Via.AVENIDA.meiaPista - Estrada.CANTEIRO + 0.2);
+		// o carro tirado: a coluna em comum e a meia diagonal do maior tipo da rua
+		double carro = 0;
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			if (t.categoria.daRua()) {
+				carro = Math.max(carro, Math.hypot(t.comprimento / 32.0, t.largura / 32.0));
+			}
+		}
+		double precisa = Math.max(aoLongo, deLado) + Math.sqrt(2) + carro;
+		System.out.printf(java.util.Locale.ROOT, "[medida] a margem do perto pelas constantes: a quina mais longe ao longo da rua %.2f blocos, a pista de "
+				+ "lado %.2f, o carro tirado %.2f (a coluna e a meia diagonal); precisa de %.2f mais o alcance da rua (%d): %.2f; a margem %d%n", aoLongo,
+				deLado, Math.sqrt(2) + carro, precisa, TipoDeCarro.ALCANCE_DA_RUA, precisa + TipoDeCarro.ALCANCE_DA_RUA, Articulados.MARGEM_DO_PERTO);
+		assertTrue(Articulados.MARGEM_DO_PERTO - TipoDeCarro.ALCANCE_DA_RUA >= precisa, "a margem do Articulados.perto não cobre o carro tirado mais longe");
+	}
+
+	/** A distância ao longo da rua (|z|, do meio do ônibus em 0) da quina mais longe das caixas da colisão do carro. */
+	private static double quinaMaisLonge(Carro c) {
+		Postura.Matriz m = Postura.matriz(c);
+		double max = 0;
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				max = Math.max(max, Math.abs(c.z() + w[2]));
+			}
+		}
+		return max;
 	}
 }

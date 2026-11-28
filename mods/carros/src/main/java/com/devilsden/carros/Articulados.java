@@ -53,7 +53,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * de 5 em 5 até 20: a pista decide (as quinas das caixas na pista e, na avenida, fora do canteiro; o V cabe até ~37 graus na rua e ~22 na
  * pista da avenida). A sanfona rasgada em RASGADA_NO_CANIVETE deles (o limite dela é o GIRO_MAXIMO);</li>
  * <li>a SANFONA RASGADA: na pose de antes, a inteira some (o bit 0 das peças que faltam, o "falta_0" da casa) e entram os restos (o acessório
- * "sanfona_rasgada"), com os pedaços que faltam sorteados (os bits 1 a 4);</li>
+ * "sanfona_rasgada"), com os pedaços que faltam sorteados (os bits 1 a 4 e o toco, o bit 5) e a regra da pose (pedacosNaPose: a aba só onde
+ * cabe; as duas tiras no canivete aberto);</li>
  * <li>a DESENGATADA: a junta quebrou; a de trás recua no rumo dela e gira em volta da ponta da frente, a ponta da frente no chão (a arfagem
  * que leva a soleira até o chão, as rodas de trás no lugar); a sanfona rasgada;</li>
  * <li>a TOMBADA: a junta quebrou e a de trás deitou de lado (a rolagem de 90 graus, o lado sorteado e, se não couber, o outro), recuada até
@@ -132,11 +133,37 @@ public final class Articulados {
 	static final double PONTA_DA_FRENTE = 65 / 16.0;
 	/** O nariz da desengatada no chão: até isto (blocos, 2 px) acima ou abaixo do chão debaixo dele. */
 	static final double NARIZ_NO_CHAO = 2 / 16.0;
-	/** As peças da sanfona que faltam (Mecanismo.Base9.faltando): o bit 0 esconde a inteira; os bits 1 a 4 tiram os pedaços da rasgada. */
+	/**
+	 * As peças da sanfona que faltam (Mecanismo.Base9.faltando): o bit 0 esconde a inteira; os bits 1 a 4 tiram os pedaços da rasgada (a tira
+	 * da esquerda, a ABA da direita, a tira da direita, o pedaço de trás do teto); o bit 5, o TOCO da dobra no alto da direita (a revisão da F6,
+	 * 28/11/2026: nenhum detalhe em toda rasgada, a regra 6 do dono).
+	 */
 	static final int SEM_A_SANFONA = 1;
 	static final int PEDACOS_DA_RASGADA = 4;
+	static final int TIRA_DA_ESQUERDA = 1 << 1;
+	static final int ABA = 1 << 2;
+	static final int TIRA_DA_DIREITA = 1 << 3;
+	static final int TOCO = 1 << 5;
 	/** A chance de cada pedaço da rasgada faltar (proposta do agente). */
 	static final double PEDACO_FALTA = 0.4;
+	/** O sorteio do toco (à parte: o bit 5 entrou depois, e o sorteio das variações segue o mesmo). */
+	public static final long SAL_DO_TOCO = 0xA1FA_7601L;
+	/**
+	 * A aba fica na direita, o lado de fora das dobras do mundo (o giro do mundo é positivo: a ponta de trás vai para a esquerda): com o giro
+	 * abaixo de -ABA_ATE graus ela entraria na caixa de trás (a conta S·R·S do modelo: a aba aberta chega a 3,75 px da face da caixa e anda
+	 * 25 px de lado), e na tombada ela entraria no asfalto ou ficaria em pé. Ali ela falta (o bit 2).
+	 */
+	static final double ABA_ATE = 1;
+	/**
+	 * O canivete acima disto (graus): do lado de fora, as faixas da rasgada deixam de encostar nas caixas (a 28,4 graus) e a de baixo fica presa
+	 * só pela tira daquele lado; as duas tiras ficam (os bits 1 e 3 limpos: nada solto no ar).
+	 */
+	static final double TIRAS_PRESAS = 27;
+	/**
+	 * A caixa de trás do canivete desce isto (blocos, 1/4 de px: a roda dela 1/4 de px no asfalto): os tetos das duas caixas, na mesma altura
+	 * na rua plana, se cruzam na cunha das quinas acima de 22,6 graus e brigariam no mesmo plano (o z-fighting visto de cima).
+	 */
+	static final double DESCIDA_DA_DE_TRAS = 1 / 64.0;
 
 	/**
 	 * As tentativas das variações que não couberam, por motivo (a F6: a medida do ArticuladosTest, o porquê da raridade de cada uma; só conta,
@@ -271,11 +298,16 @@ public final class Articulados {
 	}
 
 	/**
-	 * A margem do perto (blocos, do meio do ônibus): o chunk tem de conferir todo ônibus cuja variação mexe na lista dele. A F6 (28/11/2026): o
-	 * meio de uma caixa fica até ~8,5 blocos do meio do ônibus (a desengatada recuada; o de 3 partes da 8.18b, ~13), e um carro tirado por ela
-	 * encosta na caixa (o meio dele a até ~12,5 do meio dela: as duas meias diagonais e a coluna do encosto) e entra na lista de todo chunk a até
-	 * o alcance da rua do meio dele: 7 + 12,5 + 8,5 = 28. Era o alcance mais 12 (as duas caixas de antes, ~5). Ela só decide quais ônibus o
-	 * chunk confere: os pares saem os mesmos.
+	 * A margem do perto (blocos, do meio do ônibus, em cada eixo): o chunk tem de conferir todo ônibus cuja variação mexe na lista dele: as
+	 * caixas (cada uma entra na lista do chunk a até o alcance da rua do meio dela) e os carros que ela tira (cada um está na lista de todo chunk
+	 * a até o alcance da rua do meio dele, Frota.perto, e só sai se o chunk enxerga o ônibus). A conta (a F6; refeita na revisão de 28/11/2026,
+	 * com os escorregões): a rua da metrópole segue os eixos; ao longo dela, a quina mais longe é a da de trás solta (o pivô de antes a 0,625 do
+	 * meio do ônibus, o recuo até RECUO_LIMITE, a caixa girada até 35 graus, de rodas, de nariz no chão ou de lado com a queda): 12,9 blocos; de
+	 * lado, a pista (5,2: o escorregão de lado, até 1 bloco na desengatada e até a queda, ~1,4, na tombada, só a põe de volta nela); o carro
+	 * tirado divide uma coluna com a caixa (até √2) e tem o meio a até a meia diagonal do maior tipo da rua (o ônibus, 5,6): 20,0 por eixo, e o
+	 * alcance (7) dá 27,0. O AlcanceDoEnumTest refaz a conta com as constantes e trava a margem acima dela. Ela cobre só o de 2 partes; o de 3
+	 * partes com carro tirado (a 8.18b: a caixa de trás 8,6 blocos mais longe pela corrente) pede ~33 ou mais, e a conta é dela. Era o alcance mais 12 (as duas caixas de antes). Ela só
+	 * decide quais ônibus o chunk confere: os pares saem os mesmos.
 	 */
 	static final int MARGEM_DO_PERTO = TipoDeCarro.ALCANCE_DA_RUA + 22;
 
@@ -531,7 +563,7 @@ public final class Articulados {
 	private static Corrente variacao(Rodovias rodovias, Trecho t, Carro bus, Corrente antes) {
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(antes.chave() ^ SAL_DA_VARIACAO));
 		Variacao v = qual(q.nextDouble());
-		int faltas = pedacosQueFaltam(q);
+		int faltas = pedacosQueFaltam(q) | tocoQueFalta(antes.chave());
 		return switch (v) {
 			case RASGADA -> rasgada(antes, faltas);
 			case CANIVETE -> canivete(new Lugar(rodovias, t, bus), antes, q, faltas);
@@ -566,6 +598,28 @@ public final class Articulados {
 		return faltas;
 	}
 
+	/** O toco da dobra (o bit 5) falta com a chance PEDACO_FALTA, pelo sorteio dele (SAL_DO_TOCO, pela chave do ônibus). */
+	static int tocoQueFalta(long chave) {
+		return new SplittableRandom(Povoados.mistura(chave ^ SAL_DO_TOCO)).nextDouble() < PEDACO_FALTA ? TOCO : 0;
+	}
+
+	/**
+	 * As peças da rasgada que cabem na pose (a revisão da F6, 28/11/2026): a aba falta com o giro abaixo de -ABA_ATE e na de lado; acima de
+	 * TIRAS_PRESAS graus, as duas tiras ficam. A sanfona inteira (sem o bit 0) fica como está.
+	 */
+	static int pedacosNaPose(int faltas, float giro, boolean deLado) {
+		if ((faltas & SEM_A_SANFONA) == 0) {
+			return faltas;
+		}
+		if (deLado || giro < -ABA_ATE) {
+			faltas |= ABA;
+		}
+		if (Math.abs(giro) > TIRAS_PRESAS) {
+			faltas &= ~(TIRA_DA_ESQUERDA | TIRA_DA_DIREITA);
+		}
+		return faltas;
+	}
+
 	/** A caixa com o acessório da sanfona rasgada (os restos; a inteira some pela pose: poseDaSanfona). */
 	static Carro comARasgada(Carro c) {
 		return c.comPintura(c.cor(), c.cor2(), c.extras() | c.tipo().bit("sanfona_rasgada"));
@@ -586,7 +640,8 @@ public final class Articulados {
 
 	/** A SANFONA RASGADA: a pose de antes, a de trás com o acessório e a inteira escondida. */
 	private static Corrente rasgada(Corrente antes, int faltas) {
-		return new Corrente(List.of(antes.frente(), comARasgada(antes.tras())), List.of(Mecanismo.REPOUSO, poseDaSanfona(-antes.giro() / 2, faltas)),
+		return new Corrente(List.of(antes.frente(), comARasgada(antes.tras())),
+				List.of(Mecanismo.REPOUSO, poseDaSanfona(-antes.giro() / 2, pedacosNaPose(faltas, antes.giro(), false))),
 				antes.giros(), "rasgada", antes.chave(), Variacao.RASGADA, List.of());
 	}
 
@@ -605,7 +660,7 @@ public final class Articulados {
 	 * frente gira 'fracao' do ângulo (o nariz para o meio), a de trás o resto (a ponta de trás para o meio), em volta do pivô de antes, desviado
 	 * para o lado do ônibus (DESVIOS_DO_CANIVETE). A junta inteira (o pivô das duas junto, como o de antes).
 	 */
-	private static Corrente canivete(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
+	static Corrente canivete(Lugar l, Corrente antes, SplittableRandom q, int faltas) {
 		double sorteado = CANIVETE_MINIMO + (CANIVETE_MAXIMO - CANIVETE_MINIMO) * q.nextDouble();
 		double fracao = 0.3 + 0.4 * q.nextDouble();
 		boolean rasga = q.nextDouble() < RASGADA_NO_CANIVETE;
@@ -663,20 +718,27 @@ public final class Articulados {
 					// caixas pisam em estações diferentes da rua em degraus, e o assento de cada uma separava o pivô
 					tr = penduradaNoPivo(tr, ponto(f, PIVO_NA_FRENTE), l);
 					if (tr == null) {
-						motivo("canivete/rodas_de_tras");
+						motivo("canivete/pendurada");
 						continue;
 					}
-					// assentadas, as quinas de cima andam com a rolagem e a arfagem (um a dois px): escorrega de novo (a pista é plana de lado: o chão
-					// debaixo das rodas não muda) e confere
+					// assentadas, as quinas de cima andam com a rolagem e a arfagem (um a dois px): escorrega de novo (de lado, pela normal da rua: a
+					// estação de cada roda não muda) e confere; a de trás desce DESCIDA_DA_DE_TRAS (os tetos fora do mesmo plano)
 					double d2 = desvioParaCaber(l.t, l.bus, List.of(f, tr));
 					if (Double.isNaN(d2)) {
 						motivo("canivete/largura");
 						continue;
 					}
 					f = f.comLugar(f.x() + d2 * nx * -s, f.z() + d2 * nz * -s, f.chao());
-					tr = tr.comLugar(tr.x() + d2 * nx * -s, tr.z() + d2 * nz * -s, tr.chao());
+					tr = tr.comLugar(tr.x() + d2 * nx * -s, tr.z() + d2 * nz * -s, tr.chao() - DESCIDA_DA_DE_TRAS);
 					if (!naPistaToda(l.t, f, l.bus) || !naPistaToda(l.t, tr, l.bus)) {
 						motivo("canivete/pista_assentado");
+						continue;
+					}
+					// as DUAS rodas de trás no asfalto (a revisão da F6, 28/11/2026): o penduradaNoPivo assenta o meio do eixo, e a caixa girada em
+					// relação à rua pisa com cada roda numa estação; o degrau de meio bloco entre elas deixava uma 8 px no ar ou 8 px no degrau (a folga
+					// das duas, em valor absoluto: o folgaDasRodas só pega a do ar)
+					if (!rodasDeTrasNoChao(tr, l)) {
+						motivo("canivete/rodas_de_tras");
 						continue;
 					}
 					double[] jf = ponto(f, PIVO_NA_FRENTE);
@@ -690,8 +752,8 @@ public final class Articulados {
 						motivo("canivete/" + l.porque);
 						continue;
 					}
-					return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? faltas : 0)), List.of(giro), "canivete",
-							antes.chave(), Variacao.CANIVETE, tirados);
+					return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(-giro / 2, rasga ? pedacosNaPose(faltas, giro, false) : 0)),
+							List.of(giro), "canivete", antes.chave(), Variacao.CANIVETE, tirados);
 				}
 			}
 		}
@@ -804,8 +866,8 @@ public final class Articulados {
 					motivo("tombada/" + l.porque);
 					break;
 				}
-				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, faltas)), List.of(diferenca(tr.rumo(), f.rumo())),
-						"tombada", antes.chave(), Variacao.TOMBADA, tirados);
+				return new Corrente(List.of(f, tr), List.of(Mecanismo.REPOUSO, poseDaSanfona(0, pedacosNaPose(faltas, 0, true))),
+						List.of(diferenca(tr.rumo(), f.rumo())), "tombada", antes.chave(), Variacao.TOMBADA, tirados);
 			}
 		}
 		return null;
@@ -840,9 +902,19 @@ public final class Articulados {
 		}
 		Carro p = c.comGiro(tr.rumo(), (float) Math.toDegrees(phi), 0);
 		p = p.comChao(chaoDasRodas + zw * Math.sin(phi));
-		// as rodas de trás no chão pela conta (o meio do eixo; a pista é plana de lado); o "eixo da frente" da ficha é o anel giratório, que a da
-		// frente segura: a folga do assento não vale para ele
+		// o meio do eixo de trás no chão pela conta; as duas rodas, o canivete confere depois do escorregão (rodasDeTrasNoChao: a caixa girada em
+		// relação à rua pisa com cada roda numa estação). O "eixo da frente" da ficha é o anel giratório, que a da frente segura: a folga do
+		// assento não vale para ele
 		return Pegada.temMeio(p) ? p : null;
+	}
+
+	/**
+	 * As duas rodas de trás da caixa (as folgas 2 e 3 da Frota.folgas: os contatos do eixo de trás) no asfalto: nem no ar nem dentro dele mais
+	 * que a Frota.FOLGA_TOLERAVEL (a revisão da F6, 28/11/2026).
+	 */
+	static boolean rodasDeTrasNoChao(Carro tr, Lugar l) {
+		double[] fo = Frota.folgas(tr, l.t, l.rodovias.greide(), l.rodovias.desgaste());
+		return fo != null && Math.abs(fo[2]) <= Frota.FOLGA_TOLERAVEL && Math.abs(fo[3]) <= Frota.FOLGA_TOLERAVEL;
 	}
 
 	/**
@@ -973,8 +1045,61 @@ public final class Articulados {
 		return true;
 	}
 
+	/**
+	 * O carro SOLTO DA FROTA (o que a variação pode tirar): um veículo da rua (Categoria.daRua) da Frota de uma rua perto dele, igual ao que a
+	 * Frota sorteou (nenhuma conta depois dela o trocou: o carro decorado, a viatura da 4C, o carro da frente do prédio, o carro da fita, a
+	 * ambulância de caixa e a moto de trânsito ficam, e a variação que encosta neles não cabe). O ônibus perto não é articulado (dois
+	 * articulados ficam a VIZINHO um do outro).
+	 */
+	static boolean soltoDaFrota(Rodovias rodovias, Carro o) {
+		if (!o.tipo().categoria.daRua()) {
+			return false;
+		}
+		for (Trecho t2 : rodovias.trechosPerto((int) Math.floor(o.x()) - 2, (int) Math.floor(o.z()) - 2, (int) Math.floor(o.x()) + 2,
+				(int) Math.floor(o.z()) + 2)) {
+			if (t2.rua() && Frota.daEstrada(rodovias, t2).contains(o)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A caixa encosta (com os 0,3 de folga do Frota.encosta) num retângulo reservado do trecho, pelas 8 quinas de cada caixa da colisão (a
+	 * revisão da F6, 28/11/2026: o Frota.encosta lê as 4 de baixo, e na de lado elas caem numa borda só; o corpo deitado ficava de fora).
+	 */
+	static boolean encostaNoCorpo(Carro c, Trecho t, List<double[]> reservas) {
+		if (reservas.isEmpty()) {
+			return false;
+		}
+		Postura.Matriz m = Postura.matriz(c);
+		double s0 = Double.MAX_VALUE;
+		double s1 = -Double.MAX_VALUE;
+		double l0 = Double.MAX_VALUE;
+		double l1 = -Double.MAX_VALUE;
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				Povoados.Posicao p = Povoados.posicao(t, c.x() + w[0], c.z() + w[2]);
+				if (p == null) {
+					return true;
+				}
+				s0 = Math.min(s0, p.estacao());
+				s1 = Math.max(s1, p.estacao());
+				l0 = Math.min(l0, p.lado());
+				l1 = Math.max(l1, p.lado());
+			}
+		}
+		for (double[] r : reservas) {
+			if (s0 < r[1] + 0.3 && s1 > r[0] - 0.3 && l0 < r[3] + 0.3 && l1 > r[2] - 0.3) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** As contas do lugar do ônibus que as variações repetem (o mobiliário, a pista de pé, os veículos dos chunks, a queda e a coleta). */
-	private static final class Lugar {
+	static final class Lugar {
 		final Rodovias rodovias;
 		final Trecho t;
 		final Carro bus;
@@ -1015,7 +1140,7 @@ public final class Articulados {
 					this.porque = "destruida";
 					return null;
 				}
-				if (Frota.encosta(c, this.t, this.reservas)) {
+				if (encostaNoCorpo(c, this.t, this.reservas)) {
 					this.porque = "mobiliario";
 					return null;
 				}
@@ -1061,7 +1186,7 @@ public final class Articulados {
 						List<Carro> um = List.of(o);
 						for (Carro c : caixas) {
 							if (NaFrente.encostaEmAlgum(c, um)) {
-								if (!daFrota(o)) {
+								if (!soltoDaFrota(this.rodovias, o)) {
 									this.porque = "veiculo_" + o.tipo().nome();
 									return null;
 								}
@@ -1075,24 +1200,6 @@ public final class Articulados {
 				CALCULANDO.set(antes);
 			}
 			return List.copyOf(tirados);
-		}
-
-		/**
-		 * O carro SOLTO DA FROTA (o que a variação pode tirar): um veículo da rua (Categoria.daRua) da Frota de uma rua perto dele, igual ao que a
-		 * Frota sorteou (nenhuma conta depois dela o trocou: o carro da fita, a ambulância de caixa, a moto de trânsito ficam, e a variação que
-		 * encosta neles não cabe). O ônibus perto não é articulado (dois articulados ficam a VIZINHO um do outro).
-		 */
-		private boolean daFrota(Carro o) {
-			if (!o.tipo().categoria.daRua()) {
-				return false;
-			}
-			for (Trecho t2 : this.rodovias.trechosPerto((int) Math.floor(o.x()) - 2, (int) Math.floor(o.z()) - 2, (int) Math.floor(o.x()) + 2,
-					(int) Math.floor(o.z()) + 2)) {
-				if (t2.rua() && Frota.daEstrada(this.rodovias, t2).contains(o)) {
-					return true;
-				}
-			}
-			return false;
 		}
 
 		/** Algum pedaço da pista debaixo da caixa (as estações das quinas dela, de bloco em bloco) está destruído? */
@@ -1125,7 +1232,8 @@ public final class Articulados {
 	 * lugar e no rumo dela) e, atrás, uma caixa de cada tipo de 'atras' (a do meio, ONIBUS_ARTICULADO_MEIO, ou a de trás), cada uma com o pivô da
 	 * frente (PIVO_NA_TRAS à frente do meio dela) no pivô de trás da de antes (PIVO_NA_FRENTE atrás do meio da da frente; PIVO_DE_TRAS_DO_MEIO
 	 * atrás do da do meio), girada de giros[k] graus em relação a ela e recuada folgas[k] blocos no rumo dela (0: a junta inteira). No chão
-	 * plano da frente, de rodas; a pintura, a ferrugem e o vidro da frente; a semente de cada uma, a da frente misturada com o lugar dela.
+	 * plano da frente, de rodas, sem o assento na pista (a vitrine; a 8.18b vai pedir a conta com o assento); a pintura, a ferrugem e o vidro da
+	 * frente; a semente de cada uma, a chave da frente (a semente e o lugar dela, como a caixa de trás do mundo) misturada com a ordem dela.
 	 */
 	public static List<Carro> montarCorrente(Carro frente, List<TipoDeCarro> atras, float[] giros, double[] folgas) {
 		List<Carro> l = new ArrayList<>();
@@ -1140,7 +1248,7 @@ public final class Articulados {
 			double rt = Math.toRadians(r);
 			double d = PIVO_NA_TRAS + folgas[k];
 			Carro c = new Carro(atras.get(k), px + Math.sin(rt) * d, pz - Math.cos(rt) * d, frente.chao(), r, 0, 0, Postura.Apoio.CHAO, frente.cor(),
-					frente.cor2(), frente.ferrugem(), frente.vidro(), 0, -1, -1, 0, 0, 0, Povoados.mistura(frente.semente() + k + 1));
+					frente.cor2(), frente.ferrugem(), frente.vidro(), 0, -1, -1, 0, 0, 0, Povoados.mistura(chave(frente) ^ (k + 1)));
 			l.add(c);
 			antes = c;
 		}
@@ -1167,12 +1275,12 @@ public final class Articulados {
 		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {14}, new double[] {0}, new int[] {0}, 0, "2 partes: dobrado de 14 graus"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {25}, new double[] {0}, new int[] {0}, 0,
 				"2 partes: canivete de 25 graus, a sanfona inteira"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {-35}, new double[] {0}, new int[] {s | 1 << 2 | 1 << 4}, 0,
-				"2 partes: canivete de 35 graus, a sanfona rasgada"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {2}, new double[] {0}, new int[] {s | 1 << 1 | 1 << 3}, 0,
-				"2 partes: a sanfona rasgada, reto (sem a tira da esquerda e a do meio da direita)"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {-9}, new double[] {0}, new int[] {s}, 0,
-				"2 partes: a sanfona rasgada, dobrado (com todos os pedaços)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {33}, new double[] {0}, new int[] {s | 1 << 4}, 0,
+				"2 partes: canivete de 33 graus, a sanfona rasgada (a aba na direita, as duas tiras)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {2}, new double[] {0}, new int[] {s | 1 << 1 | 1 << 3 | 1 << 5}, 0,
+				"2 partes: a sanfona rasgada, reto (sem a tira da esquerda, a do meio da direita e o toco)"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tt), new float[] {14}, new double[] {0}, new int[] {s}, 0,
+				"2 partes: a sanfona rasgada, dobrado de 14 graus (com todos os pedaços: a aba na direita, do lado de fora)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tt), new float[] {6}, new double[] {1.4}, new int[] {s | 1 << 3}, 1,
 				"2 partes: a de trás desengatada (o nariz no chão)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tt), new float[] {-8}, new double[] {1.3}, new int[] {s | 1 << 1 | 1 << 4}, 2,
@@ -1182,8 +1290,8 @@ public final class Articulados {
 				"3 partes: reto"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {12, -9}, new double[] {0, 0}, new int[] {0, 0}, 0,
 				"3 partes: dobrado (12 e -9 graus)"));
-		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {6, 30}, new double[] {0, 0}, new int[] {0, s | 1 << 2}, 0,
-				"3 partes: canivete de 30 graus na 2ª junta, a sanfona dela rasgada"));
+		l.add(montado(l.size(), x, passo, z, y, rumo, 1, List.of(tm, tt), new float[] {6, 30}, new double[] {0, 0}, new int[] {0, s | 1 << 5}, 0,
+				"3 partes: canivete de 30 graus na 2ª junta, a sanfona dela rasgada (sem o toco)"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 2, List.of(tm, tt), new float[] {3, 2}, new double[] {0, 0}, new int[] {s | 1 << 4, 0}, 0,
 				"3 partes: a sanfona da 1ª junta rasgada"));
 		l.add(montado(l.size(), x, passo, z, y, rumo, 0, List.of(tm, tt), new float[] {4, 8}, new double[] {0, 1.6}, new int[] {0, s | 1 << 1}, 1,
@@ -1218,7 +1326,9 @@ public final class Articulados {
 				cx = deLado(cx, fim > 0 ? 1 : -1, QUEDA_DA_TOMBADA);
 			}
 			caixas.set(i, cx);
-			poses.add(poseDaSanfona(folgas[i - 1] > 0 ? 0 : -giros[i - 1] / 2, faltas[i - 1]));
+			// as peças da rasgada que cabem na pose: a mesma regra do mundo (pedacosNaPose)
+			float giro = folgas[i - 1] > 0 ? 0 : giros[i - 1];
+			poses.add(poseDaSanfona(-giro / 2, pedacosNaPose(faltas[i - 1], giro, i == caixas.size() - 1 && Math.abs(fim) == 2)));
 		}
 		return new Montado(List.copyOf(caixas), List.copyOf(poses), cena);
 	}
