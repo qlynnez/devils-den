@@ -16,6 +16,7 @@ cobre: a frente B1 (o invólucro em `pedidos/B1.md`; o pedido na seção "B1" do
 | **M1** (o antes, 18:06 às 19:20) | o `:carros:test` sozinho no main `67d7ce83`, o executor de 6.144 MB e o `forkEvery` de 20, com o log do GC, o JFR dos objetos velhos e o histograma a cada 150 s | 68 classes, 384 casos, 0 falhas, 72 min 16 s; 6 executores; o vivo chegava a 3.405, 3.324, 1.040, 773, 1.359 e 851 MB, com até 29 `Rodovias` vivos |
 | **M2** (o build inteiro, 19:38 às 21:05) | o ramo com tudo, o executor de 3.072 MB e um só, com os mesmos instrumentos (o histograma a cada 300 s) | 1.764 casos, 0 falhas; as 87 digitais iguais às da 0.2.3; o vivo do Carros de 77 a 1.396 MB, sem crescer; o build em 86 min 43 s com as 4 suítes juntas |
 | **M3** (o tempo limpo) | o build com só o `:carros:test` refeito (como o 35b), sem os instrumentos (só o log do GC) | o build em 70 min 08 s e o `:carros:test` em 69 min 54 s (o 35b: 69 min 57 s e 69 min 41 s); 1.764 casos, 0 falhas; as 87 digitais iguais; as pausas do GC 65 s |
+| **M4** (o build inteiro da revisão, 29/11/2026, 00:20 às 01:49) | o ramo com a rodada da revisão, as 4 suítes juntas, sem os instrumentos | 1.781 casos, 0 falhas; as 87 digitais iguais às da 0.2.3; o build em 88 min 31 s (o `:carros:test` em 88 min 17 s) |
 
 ## Quem segurava (o JFR no fim de cada executor da M1)
 

@@ -2291,7 +2291,9 @@ instrumentos em `lab/memoria_do_executor/` ([[01-ambiente]]).
   refeito, sem os instrumentos), a M3, das 21:06 às 22:17: o build em 70 min 08 s e o `:carros:test` em 69 min 54 s (o 35b: 69 min 57 s e
   69 min 41 s), as classes do Carros somando 69,8 min (69,5); 1.764 casos, nenhuma falha, as 87 digitais iguais. Com metade da memória e
   um executor só, o tempo é o mesmo (+0,3%). O `QuedasNaMetropoleTest` subiu de 341 para 377 s sem linha de orçamento que o explique (o GC
-  explica ~3 s). ⟨M4⟩
+  explica ~3 s). O build inteiro da revisão (a M4, 29/11/2026, das 00:20 às 01:49, as 4 suítes juntas e sem os instrumentos): 88 min 31 s,
+  o `:carros:test` em 88 min 17 s e o `:ruinas:test` em 87 min 10 s (a M2, com os instrumentos: 86 min 43 s); 1.781 casos (17 novos),
+  nenhuma falha, e as 87 digitais iguais às da 0.2.3.
 - **Os guardados por bytes:** o `GuardadoPorBytes` das Ruínas é o `CacheBuilder` do Guava do jogo com o `maximumWeight` e o peso de cada
   valor, num segmento só (o LRU do guardado inteiro; um valor cabe até o orçamento inteiro), seguro entre threads. O peso é uma conta
   barata, pesada uma vez, ao guardar (o que o valor monta depois não entra). A saída pelo orçamento sai no log na 1ª, 2ª, 4ª, 8ª...
