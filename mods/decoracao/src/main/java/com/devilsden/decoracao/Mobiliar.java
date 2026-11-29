@@ -68,9 +68,9 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			Mobiliar.ORCAMENTO_MOBILIADO, Mobiliar::peso);
 	/** Os guardados (os baús que viram móveis) de cada prédio, e os móveis de cada obra da indústria (pelo canto e pelo y da colocada). */
 	private static final GuardadoPorBytes<Long, List<Guardados.Guardado>> BAUS = new GuardadoPorBytes<>("os baús dos prédios",
-			Mobiliar.ORCAMENTO_BAUS, l -> 40 + 56L * l.size());
+			Mobiliar.ORCAMENTO_BAUS, l -> 96 + 56L * l.size());
 	private static final GuardadoPorBytes<Long, List<Interiores.Movel>> DA_INDUSTRIA = new GuardadoPorBytes<>("os móveis das obras da indústria",
-			Mobiliar.ORCAMENTO_BAUS, l -> 40 + 56L * l.size());
+			Mobiliar.ORCAMENTO_BAUS, l -> 96 + 56L * l.size());
 	/** Os orçamentos (a B1 da rota nova, 28/11/2026; PROPOSTA): o mobiliado, e os baús e os móveis da indústria (cada um). */
 	public static final long ORCAMENTO_MOBILIADO = 16L << 20;
 	public static final long ORCAMENTO_BAUS = 2L << 20;
@@ -119,7 +119,7 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		if (guardado != null) {
 			return guardado;
 		}
-		// o volume fora do computeIfAbsent (o Rodovias guarda os dele noutro mapa)
+		// o volume pedido antes, fora daqui (o Rodovias o guarda no guardado dele); o get e o guardarSeNaoTem: duas threads podem fazer a mesma conta
 		Interiores.Mobiliado novos = Interiores.mobiliado(p, rodovias.volume(p, planta.explosoes()));
 		return GUARDADOS.guardarSeNaoTem(p.semente(), novos);
 	}
@@ -135,6 +135,11 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	/** O guardado do mobiliado (a medida do PesoDoMobiliadoTest). */
 	static GuardadoPorBytes<Long, Interiores.Mobiliado> guardadoDoMobiliado() {
 		return GUARDADOS;
+	}
+
+	/** Os três guardados por bytes do Mobiliar: o mobiliado, os baús e os móveis da indústria (o peso dos baús e a soma dos orçamentos). */
+	static List<GuardadoPorBytes<Long, ?>> guardados() {
+		return List.of(GUARDADOS, BAUS, DA_INDUSTRIA);
 	}
 
 	@Override

@@ -6,13 +6,13 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -32,8 +32,11 @@ import com.google.gson.JsonParser;
  * e os aros, o vidro, as portas que faltam; os "perto_*" ficam de fora: o interior), os pontos disso no mundo (o contorno do opaco de
  * cada face, pelos PNG), e as caixas da colisão no mundo (as caixas orientadas e o teste dos eixos separados). Conta pura, sem o
  * cliente: lê os .bbmodel e os PNG pelo carregador de classes (os assets do mod). Quem usa: a vitrine dos aviões do devilsden_dev (a
- * seção solta do destroçado apoiada no ponto mais baixo do desenho), o AvioesBaseTest e o VitrineDosAvioesTest. Guarda só os modelos
- * dos aviões; soltar() larga tudo (a vitrine solta depois de usar).
+ * seção solta do destroçado apoiada no ponto mais baixo do desenho), o AvioesBaseTest e o VitrineDosAvioesTest. Guarda o que o desenho
+ * usa (os cubos, as formas, os pontos visíveis, os acessórios); soltar() larga tudo (a vitrine solta depois de usar).
+ * ⛑ A revisão da B1 da rota nova (28/11/2026): o .bbmodel inteiro de cada avião ficava guardado (o JSONS: as árvores do gson, 409 MB os 48
+ * aviões depois de um GC completo, no jogo até fechar), e cada cubo segurava a subárvore das faces. Agora o .bbmodel é lido, usado e solto,
+ * e o cubo guarda só as {@link Faces} (as nulas e os uv): os 48 aviões guardam o que o PesoDosDesenhosTest mede (o doc 05).
  */
 public final class DesenhoDoModelo {
 	private static final Pattern FORMA = Pattern.compile(".*__(frente|traseira|teto|lado_e|lado_d)_([0-9])$");
@@ -61,8 +64,66 @@ public final class DesenhoDoModelo {
 	public record Grupo(String nome, float[] origem, float[] rot) {
 	}
 
+	/**
+	 * As 6 faces de um cubo do .bbmodel (a revisão da B1): só o que se lê delas, no lugar da subárvore do gson. A face nula (a ausente, ou com
+	 * "texture": null) e o uv de cada face (4 números, na ordem do .bbmodel; null na ausente).
+	 */
+	public static final class Faces {
+		private static final List<String> NOMES = List.of("north", "south", "east", "west", "up", "down");
+		private final int nulas;
+		private final double[][] uv;
+
+		private Faces(int nulas, double[][] uv) {
+			this.nulas = nulas;
+			this.uv = uv;
+		}
+
+		/** As faces de um "faces" do .bbmodel (null: nenhuma face). */
+		public static Faces de(JsonObject faces) {
+			int nulas = 0;
+			double[][] uv = new double[NOMES.size()][];
+			for (int i = 0; i < NOMES.size(); i++) {
+				JsonObject f = faces == null ? null : faces.getAsJsonObject(NOMES.get(i));
+				if (f == null || f.has("texture") && f.get("texture").isJsonNull()) {
+					nulas |= 1 << i;
+				}
+				if (f != null && f.has("uv")) {
+					JsonArray a = f.getAsJsonArray("uv");
+					uv[i] = new double[a.size()];
+					for (int k = 0; k < a.size(); k++) {
+						uv[i][k] = a.get(k).getAsDouble();
+					}
+				}
+			}
+			return new Faces(nulas, uv);
+		}
+
+		/** A face (north, south, east, west, up, down) é nula: ausente, ou com a textura null. */
+		public boolean nula(String face) {
+			int i = NOMES.indexOf(face);
+			return i < 0 || (this.nulas >> i & 1) != 0;
+		}
+
+		/** O uv da face (os 4 números do .bbmodel), ou null se a face não tem. */
+		public double[] uv(String face) {
+			int i = NOMES.indexOf(face);
+			return i < 0 || this.uv[i] == null ? null : this.uv[i].clone();
+		}
+
+		/** Iguais pelo conteúdo, como o JsonObject das faces era. */
+		@Override
+		public boolean equals(Object o) {
+			return o instanceof Faces f && f.nulas == this.nulas && java.util.Arrays.deepEquals(f.uv, this.uv);
+		}
+
+		@Override
+		public int hashCode() {
+			return 31 * this.nulas + java.util.Arrays.deepHashCode(this.uv);
+		}
+	}
+
 	/** Um cubo do .bbmodel: o nome, os grupos (de fora para dentro), o de, o até, a rotação e o pivô, as faces e o uv_offset. */
-	public record Cubo(String nome, List<Grupo> grupos, float[] de, float[] ate, float[] rot, float[] pivo, JsonObject faces, float[] uv) {
+	public record Cubo(String nome, List<Grupo> grupos, float[] de, float[] ate, float[] rot, float[] pivo, Faces faces, float[] uv) {
 		public boolean em(String grupo) {
 			for (Grupo g : this.grupos) {
 				if (g.nome().equals(grupo)) {
@@ -117,8 +178,7 @@ public final class DesenhoDoModelo {
 		}
 
 		public boolean nula(String face) {
-			JsonObject f = this.faces.getAsJsonObject(face);
-			return f == null || f.has("texture") && f.get("texture").isJsonNull();
+			return this.faces.nula(face);
 		}
 
 		/** O ponto do cubo (px, o espaço do gerador) na conta do jogo: a rotação dele no pivô e a dos grupos, de dentro para fora. */
@@ -179,9 +239,10 @@ public final class DesenhoDoModelo {
 		return new float[] {pivo[0] - v.x, pivo[1] - v.y, pivo[2] + v.z};
 	}
 
-	private static final Map<TipoDeCarro, JsonObject> JSONS = new EnumMap<>(TipoDeCarro.class);
-	private static final Map<TipoDeCarro, List<Cubo>> CUBOS = new EnumMap<>(TipoDeCarro.class);
-	private static final Map<TipoDeCarro, Set<String>> FORMAS = new EnumMap<>(TipoDeCarro.class);
+	/** Os guardados de cada tipo (a revisão da B1: mapas concorrentes, porque as threads da geração os pedem juntas). */
+	private static final Map<TipoDeCarro, List<Cubo>> CUBOS = new ConcurrentHashMap<>();
+	private static final Map<TipoDeCarro, Set<String>> FORMAS = new ConcurrentHashMap<>();
+	private static final Map<TipoDeCarro, List<String>> EXTRAS = new ConcurrentHashMap<>();
 	/**
 	 * Os cubos com alguma face (pela identidade do cubo) e a forma do nome de cada grupo (FORMA: a zona e o número; NENHUMA), guardados.
 	 * ⛑ 10/10/2026, o perfil da queda na metrópole: o desenhado lia as 6 faces no JSON e casava o nome de cada grupo a cada desenho (~20%
@@ -202,29 +263,19 @@ public final class DesenhoDoModelo {
 	}
 
 	/**
-	 * O .bbmodel do tipo. Get, calcular fora, putIfAbsent; só os aviões ficam guardados (os 31 de antes são lidos uma vez, no teste
-	 * das variantes: guardar todos passaria da memória do processo dos testes, e os testes que vêm depois caíam).
+	 * O .bbmodel do tipo, lido agora e nunca guardado (a revisão da B1: guardado, o de cada avião pesava de 4 a 12 MB no heap; o que o desenho
+	 * usa fica nos guardados dele: os cubos, as formas, os pontos visíveis e os acessórios).
 	 */
 	public static JsonObject json(TipoDeCarro t) throws IOException {
-		JsonObject j = JSONS.get(t);
-		if (j == null) {
-			JsonObject novo;
-			try (InputStream in = abrir("models/carro/" + t.nome() + ".bbmodel")) {
-				novo = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
-			}
-			if (!t.aviao()) {
-				return novo;
-			}
-			JSONS.putIfAbsent(t, novo);
-			j = JSONS.get(t);
+		try (InputStream in = abrir("models/carro/" + t.nome() + ".bbmodel")) {
+			return JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
 		}
-		return j;
 	}
 
 	/** Solta os modelos guardados (o @AfterAll de quem leu: a classe fica carregada até o fim dos testes do mod). */
 	public static void soltar() {
-		JSONS.clear();
 		CUBOS.clear();
+		EXTRAS.clear();
 		FORMAS.clear();
 		VISIVEIS.clear();
 		COM_FACE.clear();
@@ -256,7 +307,7 @@ public final class DesenhoDoModelo {
 				JsonObject el = porUuid.get(f.getAsString());
 				saida.add(new Cubo(el.get("name").getAsString(), List.copyOf(estes), numeros(el, "from"), numeros(el, "to"),
 						el.has("rotation") ? numeros(el, "rotation") : null, el.has("origin") ? numeros(el, "origin") : new float[3],
-						el.getAsJsonObject("faces"), numeros(el, "uv_offset")));
+						Faces.de(el.getAsJsonObject("faces")), numeros(el, "uv_offset")));
 			} else {
 				percorrer(f.getAsJsonObject(), estes, porUuid, saida);
 			}
@@ -274,12 +325,17 @@ public final class DesenhoDoModelo {
 
 	/** Os nomes dos acessórios do tipo (os grupos extra_* de cima do modelo). */
 	public static List<String> extras(TipoDeCarro t) throws IOException {
+		List<String> guardados = EXTRAS.get(t);
+		if (guardados != null) {
+			return new ArrayList<>(guardados);
+		}
 		List<String> n = new ArrayList<>();
 		for (JsonElement g : json(t).getAsJsonArray("outliner").get(0).getAsJsonObject().getAsJsonArray("children")) {
 			if (g.isJsonObject() && g.getAsJsonObject().get("name").getAsString().startsWith("extra_")) {
 				n.add(g.getAsJsonObject().get("name").getAsString().substring(6));
 			}
 		}
+		EXTRAS.putIfAbsent(t, List.copyOf(n));
 		return n;
 	}
 
@@ -445,7 +501,7 @@ public final class DesenhoDoModelo {
 		};
 	}
 
-	private static final Map<TipoDeCarro, List<double[][]>> VISIVEIS = new EnumMap<>(TipoDeCarro.class);
+	private static final Map<TipoDeCarro, List<double[][]>> VISIVEIS = new ConcurrentHashMap<>();
 
 	/**
 	 * Os PONTOS VISÍVEIS de cada cubo do tipo, na ordem dos cubos (px, o espaço do gerador, antes das rotações: Cubo.conta leva ao

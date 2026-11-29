@@ -25,33 +25,47 @@ public final class PesoDosGuardados {
 	}
 
 	/**
-	 * A sinalização de uma cidade ou de uma rodovia: os objetos (cada um com os blocos dele), as pinturas, as tampas e os hidrantes, e as
-	 * listas por chunk de cada um (o HashMap com a chave Long e a lista do chunk: o que dobra o peso dos registros).
+	 * A sinalização de uma cidade ou de uma rodovia: os objetos (cada um com os blocos dele), as pinturas, as tampas e os hidrantes. A
+	 * pintura, a tampa e o hidrante levam também o que a cidade guarda por chunk e por rua junto deles (os mapas com a chave Long). Calibrado
+	 * no mapa do jogo (a revisão da B1, 29/11/2026): as cidades com a razão 1,03 e as rodovias (só objetos e blocos) com 1,24.
 	 */
 	public static long sinalizacao(Sinalizacao s) {
-		long n = 512 + 128L * s.pinturas().size() + 104L * s.tampas().size() + 80L * s.hidrantes().size();
+		long n = 256 + 200L * s.pinturas().size() + 160L * s.tampas().size() + 120L * s.hidrantes().size();
 		for (List<Sinalizacao.Objeto> l : List.of(s.objetos(), s.parte3(), s.parte2R())) {
 			for (Sinalizacao.Objeto o : l) {
-				n += 240 + 112L * o.blocos().size();
+				n += 120 + 56L * o.blocos().size();
 			}
 		}
 		return n;
 	}
 
-	/** Os bloqueios policiais de uma cidade: cada bloqueio com os blocos, os veículos e as reservas dele. */
+	/**
+	 * Os bloqueios de uma cidade: cada bloqueio com os blocos, os veículos e as reservas dele, e as barricadas dos moradores (a 3R: as peças,
+	 * os carros, os móveis e as reservas; a revisão da B1).
+	 */
 	public static long bloqueios(Bloqueios b) {
 		long n = 256;
 		for (Bloqueios.Bloqueio k : b.lista()) {
 			n += 256 + 56L * k.blocos().size() + 64L * k.veiculos().size() + 48L * k.reservas().size();
+		}
+		for (Bloqueios.Barricada k : b.barricadas()) {
+			n += 256 + 40L * k.pecas().size() + 64L * k.carros().size() + 40L * k.moveis().size() + 48L * k.reservas().size();
 		}
 		return n;
 	}
 
 	/**
 	 * A planta de uma cidade, de uma ruína ou de um posto: o peso por prédio (o prédio, o lote e a parte dele das ruas, das alturas e do chão
-	 * da planta; medido: ~460 bytes por prédio na metrópole e ~530 na vila, 28/11/2026).
+	 * da planta). A da metrópole e a da vila, ~480 bytes por prédio (a razão 1,1 no mapa do jogo, 29/11/2026); a da ruína e a do posto, que
+	 * não têm ruas nem alturas, ~150 (a revisão da B1: a conta de cidade pesava 5,8 vezes o medido nelas).
 	 */
 	public static long planta(Planta p) {
+		if (p instanceof com.devilsden.ruinas.cidade.PlantaDaRuina) {
+			return 200 + 150L * p.predios().size();
+		}
+		if (p instanceof com.devilsden.ruinas.cidade.PlantaDaRodovia) {
+			return 96 + 150L * p.predios().size();
+		}
 		return 2048 + 480L * p.predios().size();
 	}
 }

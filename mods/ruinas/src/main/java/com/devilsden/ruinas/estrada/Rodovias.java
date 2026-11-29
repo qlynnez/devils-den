@@ -66,6 +66,12 @@ public final class Rodovias {
 	/** As rodovias perto de cada quadrado deste tamanho ficam guardadas. */
 	static final int REGIAO = 256;
 
+	/**
+	 * O Rodovias de cada mundo aberto. ⛑ A B1 da rota nova (28/11/2026, a revisão): o mapa é fraco pelo ServerLevel, mas o valor lê a chave (o
+	 * chão do greide chama o getBaseHeight com o próprio mundo), então a entrada nunca saía sozinha: cada "salvar e sair para o título" deixava
+	 * o mundo de antes vivo, com o servidor integrado inteiro e os guardados deste Rodovias. Quem solta é o {@link #esquecerOsMundos()}, no
+	 * SERVER_STOPPED (o DevilsDenRuinas), quando nenhuma geração roda mais; a prova no jogo é o roteiro b1-mundos (o doc 05).
+	 */
 	private static final Map<ServerLevel, Rodovias> POR_MUNDO = new WeakHashMap<>();
 
 	private final Povoados povoados;
@@ -114,7 +120,11 @@ public final class Rodovias {
 	 * AS PLANTAS (a B1 da rota nova, 28/11/2026): guardadas pela semente da cidade, da ruína e da rodovia num LRU por bytes (o
 	 * GuardadoPorBytes; o peso pelo PesoDosGuardados.planta). Antes não tinham teto: o jogo guardava toda planta pedida até o fim da sessão.
 	 * O orçamento (PROPOSTA): as metrópoles ORCAMENTO_METROPOLES, as vilas ORCAMENTO_VILAS, as ruínas e os postos ORCAMENTO_RUINAS cada
-	 * (o doc 05, "A memória dos testes e os guardados por bytes").
+	 * (o doc 05, "A memória dos testes e os guardados por bytes"). No mapa do jogo (a J2), pelo peso que o LRU pesa, cabem ~390 a 420
+	 * metrópoles e ~1.400 a 1.550 vilas por mundo. ⚑ A planta refeita tem ruas NOVAS (o Trecho compara os double[] pela referência): os
+	 * orçamentos das metrópoles e das vilas só descem com as ruas comparadas pela semente em toda conta que guarda uma rua de planta e a
+	 * compara com outra (o Frota.cidade e o NaCalcada.bairro desde a revisão da B1, a prova no RuaVelhaDoBloqueioTest do Carros), e nunca
+	 * junto com os outros ORCAMENTO_*.
 	 */
 	private final GuardadoPorBytes<Long, PlantaDaVila> vilas = new GuardadoPorBytes<>("as plantas das vilas", ORCAMENTO_VILAS,
 			PesoDosGuardados::planta);
@@ -142,9 +152,8 @@ public final class Rodovias {
 	private final GuardadoPorBytes<Long, Volume> volumes = new GuardadoPorBytes<>("os volumes", ORCAMENTO_VOLUMES, PesoDosGuardados::volume);
 	public static final long ORCAMENTO_VOLUMES = 128L << 20;
 	/**
-	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois mapas, e o
-	 * de um nunca é pedido dentro do outro: um computeIfAbsent não pode chamar outro no mesmo mapa (o
-	 * ConcurrentHashMap lança "Recursive update").
+	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois guardados, e a conta de um nunca pede o
+	 * outro nem a si mesmo (o contrato das threads do GuardadoPorBytes: só as plantas, que não pedem nada de volta).
 	 */
 	private final GuardadoPorBytes<Long, Sinalizacao> sinaisDasCidades = new GuardadoPorBytes<>("as sinalizações das cidades",
 			ORCAMENTO_SINAIS_DAS_CIDADES, PesoDosGuardados::sinalizacao);
@@ -288,6 +297,21 @@ public final class Rodovias {
 	 */
 	static synchronized boolean jaNasceu(ServerLevel level) {
 		return POR_MUNDO.containsKey(level);
+	}
+
+	/**
+	 * Esquece os Rodovias de todos os mundos (a B1 da rota nova, 28/11/2026): o ServerLifecycleEvents.SERVER_STOPPED, depois que o servidor
+	 * descarregou e salvou os chunks e fechou os mundos (nada gera depois, nada recria a entrada). O mesmo cadeado do {@link #de} e do
+	 * {@link #jaNasceu}. O servidor seguinte cria ServerLevel novos, logo Rodovias novos, como já era ao reabrir o jogo.
+	 */
+	public static synchronized void esquecerOsMundos() {
+		POR_MUNDO.clear();
+	}
+
+	/** O mapa dos mundos abertos, cru (as provas do RodoviasDoMundoSoltoTest: a chave é qualquer objeto no lugar do ServerLevel). */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	static Map<Object, Rodovias> mundosAbertos() {
+		return (Map) POR_MUNDO;
 	}
 
 	/**
@@ -659,8 +683,8 @@ public final class Rodovias {
 
 	/**
 	 * A planta da metrópole (M3c3), feita uma vez e guardada. Desde o M4A2h (10/10/2026), com o sítio do aeroporto da cidade e as regras da
-	 * queda (a chave do mundo): o sítio e as rodovias são pedidos antes (um computeIfAbsent nunca chama outro no mesmo mapa: o "Recursive
-	 * update"), e a queda é calculada dentro da planta, sem tocar outro mapa.
+	 * queda (a chave do mundo): o sítio e as rodovias são pedidos antes, fora da conta, e a queda é calculada dentro da planta, sem tocar outro
+	 * guardado (o contrato das threads do GuardadoPorBytes: a conta de uma planta nunca pede outra planta).
 	 */
 	public PlantaDaMetropole plantaDaMetropole(Povoado metro) {
 		PlantaDaMetropole guardada = this.metropoles.get(metro.semente());
@@ -693,7 +717,7 @@ public final class Rodovias {
 
 	/**
 	 * O prédio desenhado inteiro, com o estrago (Arquiteto), feito uma vez e guardado. Desde o M4A2h-b (10/10/2026), com o que a queda de
-	 * avião dentro da metrópole fez nele (o corte, o fogo, o bairro queimado): achado AQUI, antes do computeIfAbsent (a crítica do M4A2h, o
+	 * avião dentro da metrópole fez nele (o corte, o fogo, o bairro queimado): achado AQUI, antes da conta guardada (a crítica do M4A2h, o
 	 * risco do "desenho decidido por quem pede primeiro"), e não passado por quem chama: as 13 chamadas (a Construcao, as vagas, as
 	 * paleteiras, os aviões, as máquinas, o dev) recebem o mesmo Volume, peça quem pedir primeiro. O guardado refeito depois de a lista
 	 * recomeçar sai igual.
@@ -703,24 +727,25 @@ public final class Rodovias {
 		if (guardado != null) {
 			return guardado;
 		}
-		// fora do computeIfAbsent dos volumes: a planta da metrópole é de outro mapa (um computeIfAbsent nunca chama outro no mesmo mapa)
+		// fora da conta dos volumes: a queda lê a planta da metrópole, que é outro guardado (a conta só faz o desenho, puro)
 		Arquiteto.NaQueda queda = this.naQueda(p);
 		return this.volumes.guardar(p.semente(), () -> this.comAParte3(() -> Arquiteto.projetar(p, explosoes, queda)));
+	}
+
+	/**
+	 * Os guardados por bytes deste mundo, na ordem em que se esvaziam sem soltar os de depois (os volumes e as sinalizações leem as plantas):
+	 * as medidas e as provas da B1 (o PesoDosGuardadosTest, o OrcamentoDosGuardadosTest, o RuaVelhaDoBloqueioTest). Para ler e para os
+	 * testes; o jogo nunca esvazia um guardado à mão.
+	 */
+	public List<GuardadoPorBytes<Long, ?>> guardadosPorBytes() {
+		return List.of(this.volumes, this.bloqueiosDasCidades, this.sinaisDasCidades, this.sinaisDasRodovias, this.vilas, this.ruinas,
+				this.postos, this.metropoles);
 	}
 
 	/**
 	 * O que a queda de avião dentro da metrópole faz no prédio (M4A2h-b), ou null: a metrópole cujo círculo tem o meio do lote, o dado "tem
 	 * queda" dela (o nível 0, sem pedir a planta), e só então a queda da planta (o queda(): null nas outras 19 de cada 20 e na sem lugar).
 	 */
-	/**
-	 * Os guardados por bytes deste mundo, na ordem em que se esvaziam sem soltar os de depois (os volumes e as sinalizações leem as plantas):
-	 * as medidas da B1 (o PesoDosGuardadosTest).
-	 */
-	List<GuardadoPorBytes<Long, ?>> guardadosPorBytes() {
-		return List.of(this.volumes, this.bloqueiosDasCidades, this.sinaisDasCidades, this.sinaisDasRodovias, this.vilas, this.ruinas,
-				this.postos, this.metropoles);
-	}
-
 	public Arquiteto.NaQueda naQueda(Predio p) {
 		int x = (p.x0() + p.x1()) / 2;
 		int z = (p.z0() + p.z1()) / 2;
@@ -758,7 +783,7 @@ public final class Rodovias {
 
 	/**
 	 * Os bloqueios policiais da vila ou da metrópole (M4A3, Bloqueios), feitos uma vez e guardados. A sinalização e a planta são pedidas
-	 * antes, fora do computeIfAbsent (um computeIfAbsent nunca chama outro no mesmo mapa).
+	 * antes, fora da conta (o get, a conta e o guardarSeNaoTem: duas threads podem fazer a mesma conta, e as duas recebem o que ficou).
 	 */
 	public Bloqueios bloqueios(Povoado cidade) {
 		if (!this.m4a3) {

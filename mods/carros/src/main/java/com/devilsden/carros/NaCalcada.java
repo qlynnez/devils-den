@@ -269,11 +269,11 @@ public final class NaCalcada {
 		int x = t.a().x();
 		int z = t.a().z();
 		for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
-			if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
+			if (p instanceof PlantaDaMetropole m && Frota.temARua(m.ruas(), t)) {
 				Sinalizacao sinais = rodovias.sinalizacao(m.metropole());
 				return BAIRROS.computeIfAbsent(m.metropole().semente(), k -> daMetropole(m, rodovias.rodoviasDaCidade(m.metropole()), sinais));
 			}
-			if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
+			if (p instanceof PlantaDaVila v && Frota.temARua(v.ruas(), t)) {
 				Sinalizacao sinais = rodovias.sinalizacao(v.vila());
 				return BAIRROS.computeIfAbsent(v.vila().semente(), k -> daVila(v, rodovias.rodoviasDaCidade(v.vila()), sinais));
 			}

@@ -77,6 +77,11 @@ public final class Frota {
 	public static final long ORCAMENTO_CARROS = 16L << 20;
 	public static final long ORCAMENTO_CIDADES = 1L << 20;
 
+	/** Os guardados por bytes da Frota (os testes: o PesoDaFrotaTest e a soma dos orçamentos, o OrcamentoDosGuardadosTest). */
+	public static List<GuardadoPorBytes<Long, ?>> guardados() {
+		return List.of(GUARDADAS, CIDADES);
+	}
+
 	/** A cidade dona da rua: a semente (a pintura do ônibus, a farda da polícia) e se é uma metrópole. */
 	public record Cidade(long semente, boolean metropole) {
 	}
@@ -130,7 +135,7 @@ public final class Frota {
 
 	/**
 	 * A cidade dona da rua (a vila ou a metrópole cuja planta tem a rua), achada uma vez e guardada; null na
-	 * rodovia. A planta guarda as próprias ruas: o mesmo Trecho.
+	 * rodovia. A rua se acha na planta pela semente (o temARua: a planta refeita tem ruas novas).
 	 */
 	public static Cidade cidade(Rodovias rodovias, Trecho t) {
 		if (!t.rua()) {
@@ -140,15 +145,31 @@ public final class Frota {
 			int x = t.a().x();
 			int z = t.a().z();
 			for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
-				if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
+				if (p instanceof PlantaDaMetropole m && temARua(m.ruas(), t)) {
 					return new Cidade(m.metropole().semente(), true);
 				}
-				if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
+				if (p instanceof PlantaDaVila v && temARua(v.ruas(), t)) {
 					return new Cidade(v.vila().semente(), false);
 				}
 			}
 			return new Cidade(t.semente(), false);
 		});
+	}
+
+	/**
+	 * A planta tem a rua? PELA SEMENTE (a revisão da B1, 28/11/2026): a planta que sai do guardado e volta refeita tem ruas NOVAS (o Trecho é
+	 * um registro com double[], e o equals compara a referência), e a rua velha que outro guardado ainda segura (o Bloqueio.t, o
+	 * Barricada.t, a fita da 4R) deixava de achar a cidade, e a resposta errada ficava no guardado pela semente (o RuaVelhaDoBloqueioTest).
+	 * Hoje toda rua da planta é o mesmo objeto, e a resposta pela semente é a mesma da identidade.
+	 */
+	static boolean temARua(List<Trecho> ruas, Trecho t) {
+		long semente = t.semente();
+		for (Trecho r : ruas) {
+			if (r == t || r.semente() == semente) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

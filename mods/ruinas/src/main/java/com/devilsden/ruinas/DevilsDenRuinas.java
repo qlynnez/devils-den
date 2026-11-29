@@ -8,6 +8,7 @@ import com.devilsden.terra.TerrenoReservado;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -84,6 +85,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		// o Rodovias, nas threads da geração, só lê o que ficou guardado (ChaveDaQuedaNaMetropole)
 		ServerWorldEvents.LOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.abrir(mundo));
 		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.fechar(mundo));
+		// o mundo de antes solto quando o servidor para (a B1 da rota nova, 28/11/2026): o Rodovias.POR_MUNDO é um mapa fraco cujo valor lê o
+		// próprio mundo; sem isto, cada "salvar e sair para o título" deixava o mundo de antes e o servidor integrado vivos até fechar o jogo
+		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> Rodovias.esquecerOsMundos());
 		// onde o jogador nasce no mundo novo, pela dificuldade (a frente J1 dos ajustes da Alpha, 26/11/2026): a escolha que a Terra chama no
 		// setInitialSpawn (o NascerDoMundo) e a virada do 1º olhar para o centro da cidade
 		com.devilsden.ruinas.nascer.NascerPelaDificuldade.registrar();

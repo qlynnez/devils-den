@@ -68,6 +68,47 @@ class PesoDoMobiliadoTest {
 		assertTrue(valores > 0 && razao >= 0.5 && razao <= 2, linha);
 	}
 
+	/**
+	 * Os baús dos prédios (a revisão da B1): o guardado de 2 MB cheio pelos prédios das mesmas cidades (a lista de cada um, vazia na maioria:
+	 * o peso é quase todo a entrada do guardado), contra o medido. A razão fica entre 0,5 e 2, com mais de 0,5 MB medido.
+	 */
+	@Test
+	void oPesoDosBausBateComOMedido() {
+		GuardadoPorBytes<Long, ?> g = Mobiliar.guardados().get(1);
+		g.esquecer();
+		Rodovias r = mundo();
+		Povoados p = r.povoados();
+		int n = 0;
+		for (int cx = 0; cx < 24 && n < 9000; cx++) {
+			for (int cz = 0; cz < 24 && n < 9000; cz++) {
+				Povoado c = p.metropoleDaCelula(cx, cz);
+				if (c == null) {
+					c = p.noDaCelula(cx, cz);
+				}
+				if (c == null || c.tipo() != Povoados.Tipo.METROPOLE && c.tipo() != Povoados.Tipo.VILA) {
+					continue;
+				}
+				Planta planta = c.tipo() == Povoados.Tipo.METROPOLE ? r.plantaDaMetropole(c) : r.planta(c);
+				for (Predio predio : planta.predios()) {
+					if (n++ >= 9000) {
+						break;
+					}
+					Mobiliar.guardadosDoPredio(r, planta, predio);
+				}
+			}
+		}
+		long cheio = usado();
+		long valores = g.tamanho();
+		long estimado = g.bytes();
+		g.esquecer();
+		long medido = cheio - usado();
+		double razao = (double) estimado / Math.max(1, medido);
+		String linha = String.format(Locale.ROOT, "%s: %d prédios, estimado %.2f MB, medido %.2f MB (razão %.2f; o orçamento %d MB)", g.nome(), valores,
+				estimado / 1048576.0, medido / 1048576.0, razao, g.orcamento() >> 20);
+		System.out.println("[medida] o peso dos baús, " + linha);
+		assertTrue(medido >= 512 << 10 && razao >= 0.5 && razao <= 2, linha);
+	}
+
 	/** O mundo de teste 11 no chão de ondas (o do LixoNasRuasTest.mundo, sem o guardar num campo estático). */
 	private static Rodovias mundo() {
 		long sal = 11;
