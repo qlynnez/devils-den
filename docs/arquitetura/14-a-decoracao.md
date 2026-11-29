@@ -1228,7 +1228,8 @@ cômodo, nenhum detalhe obrigatório em todos) e o que a complementaridade não 
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
-(guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
+(guardados pela semente do prédio, num LRU de 16 MB, ~3.600 prédios, desde a B1 da rota nova; esquecidos no LOAD do mundo; o doc 05, "A
+memória dos testes e os guardados por bytes") que caem no chunk. Cada um só entra se o mundo tem
 **ar** ali e o bloco de baixo tem a face de cima firme; nunca nas células dos veículos (o `veiculos`: os de antes do
 `Estacionar.veiculosDoChunk` e o avião e os jogados do `QuedasNaMetropole.perto`), porque a ordem dos ganchos do Fabric não é garantida.
 O de dois blocos entra inteiro ou não entra: o Interiores só o deixa dentro de um chunk, e o Mobiliar põe as duas metades juntas quando

@@ -1,0 +1,30 @@
+// A MEDIDA DA MEMÓRIA DE UM EXECUTOR DE TESTES (a B1 da rota nova, 28/11/2026; o doc 05, "A memória dos testes e os guardados por bytes").
+// Um init script do Gradle: não mexe no build.gradle. Uso, pela vaga (os argumentos extras vão ao gradlew):
+//   -I <worktree>/lab/memoria_do_executor/medida.gradle -Pmedida.modulo=carros -Pmedida.pasta=C:/<pasta de build>/medida-x [-Pmedida.jfr=nao]
+// Põe no executor dos testes do módulo:
+// - o log do GC de cada executor, <pasta>/gc-<pid>.log (o caminho vai RELATIVO à pasta do módulo: o ':' do 'C:' quebra a opção do -Xlog);
+// - salvo com -Pmedida.jfr=nao, o JFR só com os objetos velhos (o objetos_velhos.jfc, ao lado deste) e o caminho de cada um até a raiz,
+//   gravado na saída de cada executor em <pasta>/jfr/ (uma PASTA: o JDK 17 não troca o %p no nome do JFR).
+// O histograma a cada N s vem do amostra.sh, e a leitura, do raizes.py, do hist.py e do gc.py (todos nesta pasta).
+def props = gradle.startParameter.projectProperties
+def modulo = props['medida.modulo'] ?: 'carros'
+def pasta = props['medida.pasta']
+if (pasta == null) {
+	throw new GradleException('medida.gradle: falta -Pmedida.pasta=<a pasta da medida>')
+}
+def aqui = gradle.startParameter.initScripts.find { it.name == 'medida.gradle' }.parentFile
+def jfc = new File(aqui, 'objetos_velhos.jfc').absolutePath.replace('\\', '/')
+def dir = new File(pasta)
+new File(dir, 'jfr').mkdirs()
+allprojects { p ->
+	if (p.name == modulo) {
+		p.tasks.withType(Test).configureEach { t ->
+			def rel = p.projectDir.toPath().relativize(dir.toPath().toAbsolutePath()).toString().replace('\\', '/')
+			t.jvmArgs("-Xlog:gc:file=${rel}/gc-%p.log")
+			if (props['medida.jfr'] != 'nao') {
+				t.jvmArgs("-XX:StartFlightRecording=name=medida,settings=${jfc},path-to-gc-roots=true,dumponexit=true,filename=${dir.absolutePath.replace('\\', '/')}/jfr",
+						'-XX:FlightRecorderOptions=old-object-queue-size=1024')
+			}
+		}
+	}
+}
