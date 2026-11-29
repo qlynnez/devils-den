@@ -301,7 +301,9 @@ Todos são duros como pedra e pedem picareta:
   pescoço até a abraçadeira) ou sentada no alto do poste (a da praça).
 
 ### As vilas (PlantaDaVila, M3b)
-A planta de cada vila é feita uma vez e guardada (Rodovias.planta):
+A planta de cada vila é feita uma vez e guardada (Rodovias.planta; desde a B1 da rota nova, 28/11/2026, num LRU por bytes: a planta que sai
+volta refeita, igual em valor e com ruas NOVAS, então nenhuma conta compara ruas de planta pela referência, só pela semente; o doc 05, "A
+memória dos testes e os guardados por bytes"):
 - **As ruas** formam uma grade dentro do círculo da vila, alinhada ao mundo: a cruz principal pelo
   centro e ruas paralelas a cada 32 a 40 blocos (sorteado), algumas mais curtas. Cada trecho entre
   duas esquinas é uma rua de 5 blocos de asfalto e 2 de calçada de cada lado, meio bloco acima da

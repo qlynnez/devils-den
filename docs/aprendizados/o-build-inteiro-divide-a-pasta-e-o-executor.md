@@ -1,9 +1,9 @@
 ---
-title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
+title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático (ou num mapa fraco cujo valor segura a chave) vive até o fim da suíte
 atualizado: 28/11/2026
 forca: ÚTIL
 tema: build
-responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos" · "matei o daemon e o build seguinte deu Failed to remap 55 mods"
+responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos" · "matei o daemon e o build seguinte deu Failed to remap 55 mods" · "quem segura a memória do executor dos testes?" · "posso guardar isto num WeakHashMap pelo mundo?"
 ---
 
 ## A regra
@@ -13,6 +13,11 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - **O executor dos testes de um módulo é um só para a suíte inteira.** Um mundo guardado num campo estático de um teste (para os outros
   casos da classe) vive até o fim da suíte do módulo e soma com os das outras classes. Solte-o no `@AfterAll`, e não deixe mapas
   estáticos crescendo.
+- **Um mapa fraco só solta se o valor não segura a chave.** O `WeakHashMap` segura o VALOR forte: se o valor lê a chave (um campo, ou
+  uma lambda que a captura), a entrada nunca sai, e o mundo inteiro fica vivo até o fim da JVM. O que é de um mundo se guarda no próprio
+  mundo (o `sitioDaVariacao` do `Rodovias`).
+- **Quem segura se acha pela medida, não pela leitura:** o JFR só com o `jdk.OldObjectSample` e o caminho até a raiz mostra o campo
+  estático que segura cada objeto velho (o doc 05, "A memória dos testes e os guardados por bytes").
 - **O daemon morto no meio deixa a trava do Loom "disowned".** O build seguinte do mesmo projeto refaz o cache do Loom e, no Windows,
   falha se outra sessão tem o `mappings.jar` aberto ("Failed to remap 55 mods", "Failed to setup mappings"). O conserto, sem nenhum
   gradle vivo na pasta: apagar a trava do Loom (`~/.gradle/caches/fabric-loom/.<hash>.lock`) e o `loom-cache` da pasta de build do
@@ -51,11 +56,20 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   no 35º expresso (o `OutOfMemoryError` na classe `Material` do próprio jogo) depois de 136 min no `:carros:test`, com 3 classes sem rodar. Com o
   `forkEvery` de 20 e a mesma memória, o 35b passou: 384 casos em 69 min. O que cada classe deixa vivo nos guardados das Ruínas cresce
   com o mundo; quando o mundo cresce, a renovação mais frequente do executor vem antes de mais memória, porque o build inteiro roda os
-  executores dos módulos juntos.
+  executores dos módulos juntos. ⛑ Superada pela B1 (abaixo): o que crescia era um vazamento, achado e solto; sem ele, o vivo não cresce
+  de classe em classe, e o pico é de uma classe só, que o `forkEvery` não baixa.
 - **28/11/2026, a frente F6 da rota nova (o Loom):** o daemon do Gradle parado no meio de um build deixou a trava do Loom do projeto
   "disowned". O build seguinte refez o cache do Loom e caiu com o "Failed to remap 55 mods" e o "Failed to setup mappings", com o
   `mappings.jar` aberto por outra sessão. Passou depois de apagar a trava e o `loom-cache` da pasta de build
   (`docs/design/estudos/rota-nova/lista-f6.md`, a lição candidata).
+
+- **28/11/2026, a B1 da rota nova (quem segurava):** o JFR no fim de cada executor do Carros apontou o `IndustriasDoMundo.POR_MUNDO`
+  (64, 88, 72, 66, 56 e 70% das amostras dos 6 executores): um `WeakHashMap` pelo `Rodovias` cujo valor segurava a chave pelas lambdas
+  dos postos e da junção; e o campo estático do `ArticuladosNoMapaDoJogoTest` (31% no 1º executor). Com o `forkEvery` de 20 e 6.144 MB, o
+  vivo chegava a 3,4 GB, com até 29 `Rodovias` vivos. Os dois soltos, o executor do Carros desceu para 3.072 MB, um só para as 68 classes:
+  o pico (o `ArticuladosTest`, com os mundos 11 e 22 juntos) fica entre 45 e 51% do executor, e o tempo é o do 35b. O mesmo defeito
+  estava no jogo (o `Rodovias.POR_MUNDO`, pelo `ServerLevel`: o mundo de antes preso a cada troca de mundo) e no dev (o `PorMundo`): a
+  revisão da B1 (29/11/2026) os soltou, com o `RodoviasDoMundoSoltoTest` e o roteiro `b1-mundos`.
 
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).
@@ -64,9 +78,17 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - Nenhum gradle na pasta enquanto o build inteiro dela roda: o teste parcial vai para outra pasta, ou espera.
 - Teste que monta um mundo grande para vários casos: `@BeforeAll` para montar e `@AfterAll` para soltar, nunca um campo estático sem
   dono.
+- O que é de um mundo (os distritos, os sítios, as contas pela semente): guarde no próprio `Rodovias` (o `sitioDaVariacao`), nunca num
+  mapa estático, nem fraco.
+- O executor cresce de classe em classe: o `lab/memoria_do_executor/` (o log do GC, o JFR dos objetos velhos e o histograma) diz quem
+  segura antes de subir a memória. O executor cai com um vivo que NÃO cresce (o pico de uma classe): a alavanca é o `maxHeapSize`, ou um
+  mundo de teste menor, nunca o `forkEvery`; o gatilho para remedir é o pico perto de 2/3 do executor.
+- Conta pela semente num mapa estático só com teto (o `GuardadoPorBytes`) e esquecida no LOAD do mundo (o `DevilsDenCarros`).
 
 ## Os limites
-- A medida é de um módulo (as Ruínas, com o executor de memória maior). Os outros módulos têm executores menores e caem antes.
+- As medidas de 31/10 a 13/11/2026 são das Ruínas, e as de 28/11/2026 são do Carros (desde a B1, o Carros tem 3.072 MB e as Ruínas, a
+  decoração e o dev, 2.560 MB). Nas Ruínas e na decoração ainda há mundos em campos estáticos de teste (o doc 05, "O que ficou para
+  depois").
 
 ## De onde veio
 O `Frente3RTest` e o `Defensas` das Ruínas · o script da vaga (`vaga_de_build.sh`, em `C:\Users\pedro\.devilsden-build\integrador\`)

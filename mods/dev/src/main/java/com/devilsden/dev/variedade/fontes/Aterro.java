@@ -17,11 +17,10 @@ import com.devilsden.ruinas.residuos.PlantaDoAterroSanitario;
  * 512 por caminhada) e a faixa do censo são do medidor (Medicao.estruturas e Medicao.pontos, pelo AterrosSanitariosDoMundo.perto).
  */
 public final class Aterro implements Fonte {
-	static final PorMundo<AterrosSanitariosDoMundo> ATERROS = new PorMundo<>(AterrosSanitariosDoMundo::de);
 
 	/** Os aterros do mundo (o mesmo objeto para o medidor e a fonte). */
 	public static AterrosSanitariosDoMundo de(Rodovias r) {
-		return ATERROS.de(r);
+		return AterrosSanitariosDoMundo.de(r);
 	}
 
 	@Override

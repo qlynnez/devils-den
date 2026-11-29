@@ -903,11 +903,11 @@ class AvioesBaseTest {
 				if (c.nula(nome)) {
 					continue;
 				}
-				JsonArray uv = c.faces().getAsJsonObject(nome).getAsJsonArray("uv");
-				double u0 = Math.min(uv.get(0).getAsDouble(), uv.get(2).getAsDouble()) - c.uv()[0];
-				double v0 = Math.min(uv.get(1).getAsDouble(), uv.get(3).getAsDouble()) - c.uv()[1];
-				double lu = Math.abs(uv.get(2).getAsDouble() - uv.get(0).getAsDouble());
-				double lv = Math.abs(uv.get(3).getAsDouble() - uv.get(1).getAsDouble());
+				double[] uv = c.faces().uv(nome);
+				double u0 = Math.min(uv[0], uv[2]) - c.uv()[0];
+				double v0 = Math.min(uv[1], uv[3]) - c.uv()[1];
+				double lu = Math.abs(uv[2] - uv[0]);
+				double lv = Math.abs(uv[3] - uv[1]);
 				double[] r = regiaoDoJogo(mapa.apply(nome), w, h, d);
 				if (Math.abs(u0 - r[0]) > 1e-3 || Math.abs(v0 - r[1]) > 1e-3 || Math.abs(lu - r[2]) > 1e-3 || Math.abs(lv - r[3]) > 1e-3) {
 					p.add(t + "/" + c.nome() + "/" + nome + ": a região " + u0 + "," + v0 + " " + lu + "x" + lv + " e a do jogo " + Arrays.toString(r));
@@ -1717,10 +1717,10 @@ class AvioesBaseTest {
 		soCima.add("up", new JsonObject());
 		soCima.getAsJsonObject("up").addProperty("texture", 0);
 		Cubo fora = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
-				new float[] {-3, 31, 40}, new float[] {3, 32.5F, 44}, null, new float[3], soCima, new float[2]);
+				new float[] {-3, 31, 40}, new float[] {3, 32.5F, 44}, null, new float[3], DesenhoDoModelo.Faces.de(soCima), new float[2]);
 		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(fora), CASCAS.get("jato_medio")).isEmpty(), "a prova da cinta por fora");
 		Cubo deAntes = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
-				new float[] {-3, 30, 40}, new float[] {3, 31, 44}, null, new float[3], soCima, new float[2]);
+				new float[] {-3, 30, 40}, new float[] {3, 31, 44}, null, new float[3], DesenhoDoModelo.Faces.de(soCima), new float[2]);
 		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(deAntes), CASCAS.get("jato_medio")).isEmpty(), "a prova da cinta rasa");
 		// e a do turbo-hélice conferida com a casca do jato (31,5 px): a cinta dele, a 21,4 px do eixo, fica funda demais
 		assertFalse(cintas(TipoDeCarro.AVIAO_TR_TONEL_A, cubos(TipoDeCarro.AVIAO_TR_TONEL_A), CASCAS.get("jato_medio")).isEmpty(),
