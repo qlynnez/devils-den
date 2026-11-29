@@ -86,10 +86,13 @@ public final class Roteiro {
 			// o pacote 2 da E1 (20/11/2026)
 			entry("gravar", 2),
 			entry("gravar_som", 2),
-			entry("volume", 2));
+			entry("volume", 2),
+			// a B1 da rota nova (28/11/2026): o mundo de antes preso ao trocar de mundo (o Rodovias.POR_MUNDO)
+			entry("titulo", 0),
+			entry("histograma", 1));
 
 	/** Os passos que só fazem sentido com o mundo aberto: vêm depois de um "mundo" (a E1). */
-	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("medir_fps", "sobrevivencia", "andar", "correr", "olhar", "gravar",
+	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("titulo", "medir_fps", "sobrevivencia", "andar", "correr", "olhar", "gravar",
 			"gravar_som");
 
 	/** O limite de uma rodada: depois disso o executor fecha o jogo ("TEMPO ESGOTADO"). O passo "limite" troca (a E1). */
@@ -291,7 +294,13 @@ public final class Roteiro {
 						throw erro(passo, "o brilho vai de 0 a 1 (0.5 é o padrão do jogo)");
 					}
 				}
-				case "sobrevivencia" -> exatos(passo, 0);
+				case "sobrevivencia", "titulo" -> exatos(passo, 0);
+				case "histograma" -> {
+					exatos(passo, 1);
+					if (!passo.texto(0).matches("[A-Za-z0-9_.-]+")) {
+						throw erro(passo, "o nome do histograma vira arquivo em saida/: só letras, números, '_', '.' e '-'");
+					}
+				}
 				case "limite" -> {
 					exatos(passo, 1);
 					int min = passo.inteiro(0);
