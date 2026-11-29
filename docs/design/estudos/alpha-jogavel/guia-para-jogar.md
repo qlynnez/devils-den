@@ -1,17 +1,17 @@
 # Como jogar a Alpha: o guia do dono
 
-atualizado: 28/11/2026
+atualizado: 29/11/2026
 cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde estão os mods, como abrir, a 1ª abertura, o mundo novo, as 3 noites e as notas), escrito a pedido do dono em 22/11/2026, e o registro da instalação limpa feita nesse dia
 
 > O pedido do dono (22/11/2026): "me deixa um guia passo a passo que me mostra como é que eu faço para jogar. Onde é que estão os
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.3 (pronta em 28/11/2026)
+## ⚑ A versão mais recente: a 0.2.4 (pronta em 29/11/2026)
 
-- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.3.zip`, com o jar `devilsden-0.2.3+1.20.1.jar`
-  (MD5 `a64e2904767e928c3fa297dca9291efd`), provado no servidor em 28/11/2026 (os 214 GameTests passaram). Ela já traz tudo da 0.2.2,
-  que ficou pronta no mesmo dia e não chegou a ser instalada.
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.4.zip`, com o jar `devilsden-0.2.4+1.20.1.jar`
+  (MD5 `323e38cf9964807c56b6ee5f76020f40`), provado no servidor em 29/11/2026 (os 214 GameTests passaram). Ela já traz tudo da 0.2.2 e
+  da 0.2.3, que ficaram prontas em 28/11/2026 e não chegaram a ser instaladas.
 - **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Para importar sozinho: no app da
   CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create Custom Profile**), escolha o zip acima (se o app avisar do
   arquivo de fora da CurseForge, escolha **All Files**: é o nosso jar) e, no perfil novo, **Profile Options → Memory: 6.144 MB**.
@@ -36,6 +36,8 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
   - **O ônibus articulado acidentado (a F6 da rota nova, na 0.2.3):** cerca de 1 em cada 3 articulados aparece numa pose de acidente: o
     "canivete" (as duas partes dobradas em V, de 20 a 27°), a sanfona rasgada, as duas partes desengatadas ou a de trás tombada de lado.
     O carro que ficaria dentro dele sai do lugar.
+  - **Menos memória (a B1 da rota nova, na 0.2.4):** ao sair para o título e abrir outro mundo, o de antes não fica mais preso na
+    memória, e os modelos dos aviões passaram de ~409 MB para ~38 MB. Nada muda no que se vê.
 - **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, e as tochas postas antes não apagam.
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261126** (a 0.2.1, importada pelo agente em 27/11/2026, às 23:04, com
   os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a 0.2.0 e o seu "New World").
