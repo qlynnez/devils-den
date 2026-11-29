@@ -12,9 +12,13 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.4.zip`, com o jar `devilsden-0.2.4+1.20.1.jar`
   (MD5 `323e38cf9964807c56b6ee5f76020f40`), provado no servidor em 29/11/2026 (os 214 GameTests passaram). Ela já traz tudo da 0.2.2 e
   da 0.2.3, que ficaram prontas em 28/11/2026 e não chegaram a ser instaladas.
-- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Para importar sozinho: no app da
-  CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create Custom Profile**), escolha o zip acima (se o app avisar do
-  arquivo de fora da CurseForge, escolha **All Files**: é o nosso jar) e, no perfil novo, **Profile Options → Memory: 6.144 MB**.
+- **O perfil: Devils Den teste 20261129.** O agente o importou em 29/11/2026, às 13:02, com o seu sim, pelo controle do computador.
+  O app avisou do arquivo de fora da CurseForge (o nosso jar), e a escolha foi **All Files**. O perfil saiu com os 6 mods, o jar tem o
+  MD5 do pacote, e a memória do perfil foi para 6.144 MB pelas **Profile Options**. Para jogar: **Minecraft → My Modpacks**, o perfil
+  **Devils Den teste 20261129** e **Play**.
+- **Para importar de novo sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
+  acima (se o app avisar do arquivo de fora da CurseForge, marque a caixa "I understand..." e escolha **All Files**: é o nosso jar) e,
+  no perfil novo, **Profile Options → Custom RAM Allocation: 6.144 MB**.
 - **O que mudou desde a 0.2.1 (o seu perfil de 26/11):**
   - **Onde se nasce (a J1):** a dificuldade escolhida na tela de criar o mundo decide. No **Easy**, no **Normal** e no **Peaceful**, numa
     calçada do miolo da cidade grande mais perto; no **Hard**, na praça ou na calçada da vila mais perto; no **Hardcore**, no meio do
@@ -41,7 +45,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, e as tochas postas antes não apagam.
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261126** (a 0.2.1, importada pelo agente em 27/11/2026, às 23:04, com
   os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a 0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil.
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo **Devils Den teste 20261129**.
 
 ## Onde estão os mods
 
