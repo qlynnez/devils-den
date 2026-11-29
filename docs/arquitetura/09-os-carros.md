@@ -2372,8 +2372,11 @@ Os itens da parte B da autoauditoria que são do Carros, cada um com a medida e 
   encheu; o `DevilsDenCarros.esquecerOMundo` solta a maioria, e muitas classes não o chamam, e os planos dos aviões, das quedas e das pistas
   de terra (`Avioes`, `Quedas`, `NasPistasDeTerra`) ninguém soltava. A `EsquecerDepoisDaClasse` (uma extensão do JUnit registrada sozinha:
   o `junit-platform.properties` e o `META-INF/services` dos testes) solta tudo depois de cada classe. A memória do executor (6.144 MB) e o
-  `forkEvery` de 40 ficam como estavam: o histograma do build inteiro mostrou que o que cresce é o mundo das Ruínas preso por outros
-  guardados ([[05-ferramentas-de-teste]], "A memória dos testes").
+  `forkEvery` de 40 ficaram como estavam até a B1 da rota nova (28/11/2026), que achou quem prendia o mundo das Ruínas (o
+  `IndustriasDoMundo.POR_MUNDO`) e baixou o executor para 3.072 MB, um só para as 68 classes ([[05-ferramentas-de-teste]], "A memória dos
+  testes e os guardados por bytes"). Desde a revisão da B1 (29/11/2026), o `Frota.cidade` e o `NaCalcada.bairro` acham a rua na planta
+  pela SEMENTE (o `Frota.temARua`): a planta que sai do guardado por bytes volta refeita com ruas novas, e quem guarda uma rua de planta (o
+  `Bloqueio.t`, o `Barricada.t`) a compara com a nova; nenhuma conta nova compara ruas de planta pela referência.
 - **A regra de antes (`RegraDaAutoauditoria` do Carros).** O B.2, o B.3, o B.4 e o B.6 ficam atrás dela, no molde das regras das frentes,
   e o B.5 atrás dela e da `RegraDaAutoauditoria` das Ruínas: as provas de antes do Carros (as digitais dos militares, as frotas sem a queda,
   as rodovias de antes, as variações, o auto de linha e a fita) rodam nas duas, pela `NaRegraDeAntesDaAutoauditoria` (uma extensão do JUnit

@@ -196,6 +196,10 @@ public final class ExecutorRoteiro {
 	}
 
 	private void tick(Minecraft mc) {
+		// o "titulo" (a B1): o clearLevel roda os tiques do cliente até o servidor integrado parar; o roteiro não anda dentro dele
+		if (this.voltandoAoTitulo) {
+			return;
+		}
 		if (this.conferirEntrega >= 0) {
 			if (this.conferirEntrega-- == 0) {
 				this.conferirEntrada(mc);
@@ -273,6 +277,8 @@ public final class ExecutorRoteiro {
 	private void executar(Minecraft mc, Passo passo) {
 		switch (passo.acao()) {
 			case "mundo" -> this.mundo(mc, passo);
+			case "titulo" -> this.titulo(mc, passo);
+			case "histograma" -> this.histograma(passo);
 			case "esperar" -> {
 				this.espera = passo.inteiro(0);
 				this.avancar(passo);
@@ -331,6 +337,63 @@ public final class ExecutorRoteiro {
 			}
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}
+	}
+
+	/** O "titulo" está dentro do clearLevel (o servidor integrado parando): o tique do roteiro espera. */
+	private boolean voltandoAoTitulo;
+
+	/**
+	 * O passo "titulo" (a B1 da rota nova, 28/11/2026): salva e sai para o título sem fechar o jogo, como o botão "Salvar e sair" (o
+	 * PauseScreen: o disconnect, o clearLevel com a tela de salvar, que espera o servidor integrado parar, e o TitleScreen). O "mundo" seguinte
+	 * cria ou abre outro mundo na mesma JVM: a prova do mundo de antes preso (o roteiro b1-mundos, com o "histograma").
+	 */
+	private void titulo(Minecraft mc, Passo passo) {
+		this.avancar(passo);
+		this.mundoPedido = false;
+		if (mc.level == null) {
+			return;
+		}
+		this.registrar("salvando e saindo para o título (o servidor integrado para)");
+		this.voltandoAoTitulo = true;
+		try {
+			mc.level.disconnect();
+			mc.clearLevel(new GenericDirtMessageScreen(Component.translatable("menu.savingLevel")));
+			mc.setScreen(new TitleScreen());
+		} finally {
+			this.voltandoAoTitulo = false;
+		}
+		this.registrar("no título");
+		this.espera = 40;
+	}
+
+	/**
+	 * O passo "histograma NOME" (a B1): o histograma das classes da JVM inteira (o cliente e o servidor integrado), depois de um GC completo,
+	 * pelo mesmo comando do jcmd (o GC.class_histogram, pelo MBean DiagnosticCommand), em saida/NOME.txt; no roteiro.log, quantos objetos
+	 * vivos há das classes que dizem se o mundo de antes ficou preso.
+	 */
+	private void histograma(Passo passo) {
+		String nome = passo.texto(0);
+		try {
+			String h = (String) java.lang.management.ManagementFactory.getPlatformMBeanServer().invoke(
+					new javax.management.ObjectName("com.sun.management:type=DiagnosticCommand"), "gcClassHistogram",
+					new Object[] {new String[0]}, new String[] {String[].class.getName()});
+			Files.writeString(this.dir.resolve("saida").resolve(nome + ".txt"), h, StandardCharsets.UTF_8);
+			for (String classe : List.of("com.devilsden.ruinas.estrada.Rodovias", "com.devilsden.ruinas.povoado.Povoados",
+					"com.devilsden.ruinas.industria.IndustriasDoMundo", "net.minecraft.server.level.ServerLevel",
+					"net.minecraft.client.server.IntegratedServer")) {
+				long n = 0;
+				for (String l : h.split("\\R")) {
+					String[] p = l.trim().split("\\s+");
+					if (p.length >= 4 && p[3].equals(classe)) {
+						n = Long.parseLong(p[1]);
+					}
+				}
+				this.registrar("[histograma] " + nome + ": " + n + " " + classe);
+			}
+		} catch (Exception e) {
+			this.registrar("ERRO no histograma " + nome + ": " + e);
+		}
+		this.avancar(passo);
 	}
 
 	private void mundo(Minecraft mc, Passo passo) {

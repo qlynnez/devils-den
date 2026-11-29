@@ -1233,8 +1233,8 @@ class InternacionalTest {
 				if (c.nula(f)) {
 					continue;
 				}
-				JsonArray uv = c.faces().getAsJsonObject(f).getAsJsonArray("uv");
-				int[] r = {uv.get(0).getAsInt(), uv.get(1).getAsInt(), uv.get(2).getAsInt(), uv.get(3).getAsInt()};
+				double[] uv = c.faces().uv(f);
+				int[] r = {(int) uv[0], (int) uv[1], (int) uv[2], (int) uv[3]};
 				if (r[2] <= r[0] || r[3] <= r[1]) {
 					continue;
 				}
@@ -1396,7 +1396,8 @@ class InternacionalTest {
 		JsonObject faces = new JsonObject();
 		faces.add(face, new JsonObject());
 		faces.getAsJsonObject(face).addProperty("texture", 0);
-		return new Cubo(nome, List.of(new Grupo("carro", new float[3], null)), de, ate, null, new float[3], faces, new float[2]);
+		return new Cubo(nome, List.of(new Grupo("carro", new float[3], null)), de, ate, null, new float[3], DesenhoDoModelo.Faces.de(faces),
+				new float[2]);
 	}
 
 	/** O perfil do _jato_largo.py (a distância, o raio de fora, o centro do eixo; px): as tuplas de 'nome', com o R de lá. */

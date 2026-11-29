@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- a medida da memória de um executor (lab/memoria_do_executor, a B1 da rota nova, 28/11/2026): só o OldObjectSample (os objetos velhos vivos, com o caminho ate a raiz no fim de cada executor) -->
+<configuration version="2.0" label="b1" description="so o OldObjectSample">
+  <event name="jdk.OldObjectSample">
+    <setting name="enabled">true</setting>
+    <setting name="stackTrace">true</setting>
+    <setting name="cutoff">infinity</setting>
+  </event>
+</configuration>

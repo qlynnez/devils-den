@@ -44,7 +44,11 @@ loom {
 // ⛑ A junção 35 (28/11/2026): com a J2 (as cidades 30% maiores) e a F6 no mapa do jogo (o ArticuladosNoMapaDoJogoTest), o executor de
 // 6144 MB caiu sem memória no 35º expresso (o OutOfMemoryError em Material.java:12, depois de 136 min no :carros:test; 3 classes sem
 // rodar). O executor renova a cada 20 classes; a memória fica, porque o build inteiro roda os executores dos módulos juntos.
+// ⛑ A B1 da rota nova (28/11/2026): quem segurava era achado. O JFR (os objetos velhos com o caminho até a raiz) no fim de cada executor
+// apontou o IndustriasDoMundo.POR_MUNDO (64% das amostras no 1º executor, 88% no 2º: um WeakHashMap pelo Rodovias cujo valor segurava a
+// chave, e todo mundo que pediu os distritos ficava vivo até o fim da JVM) e o campo estático do ArticuladosNoMapaDoJogoTest (31% no 1º:
+// os mundos 11 e 22 do mapa do jogo). Os dois soltos, o vivo não cresce de classe em classe: um executor só, de 3.072 MB (o doc 05, "A
+// memória dos testes e os guardados por bytes": o vivo medido e a folga).
 test {
-	maxHeapSize = '6144m'
-	forkEvery = 20
+	maxHeapSize = '3072m'
 }
