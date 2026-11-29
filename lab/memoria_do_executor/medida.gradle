@@ -5,7 +5,7 @@
 // - o log do GC de cada executor, <pasta>/gc-<pid>.log (o caminho vai RELATIVO à pasta do módulo: o ':' do 'C:' quebra a opção do -Xlog);
 // - salvo com -Pmedida.jfr=nao, o JFR só com os objetos velhos (o objetos_velhos.jfc, ao lado deste) e o caminho de cada um até a raiz,
 //   gravado na saída de cada executor em <pasta>/jfr/ (uma PASTA: o JDK 17 não troca o %p no nome do JFR).
-// O histograma a cada N s vem do amostra.sh, e a leitura, do raizes.py, do hist.py e do gc.py (todos nesta pasta).
+// O histograma a cada N s vem do amostra.py, e a leitura, do raizes.py, do hist.py e do gc.py (todos nesta pasta).
 def props = gradle.startParameter.projectProperties
 def modulo = props['medida.modulo'] ?: 'carros'
 def pasta = props['medida.pasta']

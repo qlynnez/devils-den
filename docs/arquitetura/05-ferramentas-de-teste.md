@@ -2249,7 +2249,7 @@ instrumentos em `lab/memoria_do_executor/` ([[01-ambiente]]).
   - o JFR só com o `jdk.OldObjectSample` (o `objetos_velhos.jfc`), com o caminho até a raiz, gravado na saída de cada executor (o nome é uma
     PASTA: o JDK 17 não troca o `%p` no nome do JFR). Sem ele: `-Pmedida.jfr=nao`.
 
-  O histograma das classes a cada N s vem do `amostra.sh` (o `jcmd <pid> GC.class_histogram`, depois de um GC completo: ele força um GC
+  O histograma das classes a cada N s vem do `amostra.py` (o `jcmd <pid> GC.class_histogram`, depois de um GC completo: ele força um GC
   completo a cada amostra e muda o perfil do GC; para a folga, só o log do GC). As raízes: o `raizes.py` agrupa as amostras do JFR pelo
   campo estático que as segura (a linha "CAMPO : java.lang.Class Class Name: CLASSE" do caminho do `jfr print`) e diz quem alocou. ⚠ O JFR
   conta AMOSTRAS, não bytes: o que se aloca uma vez (os desenhos dos aviões) quase não aparece. No meio de um executor, o
