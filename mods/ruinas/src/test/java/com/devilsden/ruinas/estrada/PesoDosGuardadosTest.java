@@ -25,14 +25,16 @@ import org.junit.jupiter.api.Test;
 /**
  * O PESO DOS GUARDADOS DO RODOVIAS (a frente B1 da rota nova, 28/11/2026; a revisão, no mapa do jogo): o peso estimado de cada um dos 8
  * guardados por bytes (o PesoDosGuardados) contra o MEDIDO, o heap depois de um GC completo com o guardado cheio menos o heap com ele
- * esvaziado. O mundo é o do jogo (o Povoados.doJogo, a J2, o sal 11): as metrópoles das células até 10, as vilas até 40, as ruínas até 85,
+ * esvaziado. O mundo é o do jogo (o Povoados.doJogo, a J2, o sal 11): as metrópoles das células até 10, as vilas até 40, as ruínas até 120,
  * os volumes de até 60 prédios por cidade, as sinalizações, os bloqueios e as rodovias perto das cidades. Os guardados se esvaziam na ordem
  * do Rodovias.guardadosPorBytes (os volumes e as sinalizações antes das plantas que eles leem).
  * <p>
  * Cada guardado com mais de 1 MB medido tem a razão estimado ÷ medido entre 0,5 e 2 (a conta barata erra para os dois lados; o orçamento é
  * escrito em cima dela); os volumes, as sinalizações das cidades e as plantas das metrópoles, das vilas e das ruínas passam de 1 MB nesta
  * amostra. Os bloqueios, as sinalizações das rodovias e as plantas das rodovias (os postos), pequenos demais para o ruído, são medidos em
- * CÓPIAS feitas de novo pelas mesmas contas do Rodovias (20 ou 40 de cada), com a mesma faixa e o mesmo limiar. As capacidades (o orçamento ÷ o peso médio que o LRU pesa) saem no [medida]:
+ * CÓPIAS feitas de novo pelas mesmas contas do Rodovias (20 ou 100 de cada), com a mesma faixa e o mesmo limiar. ⛑ O 36º expresso
+ * (29/11/2026): uma prova perto do piso depende do que rodou antes; por isso cada amostra fica a mais de 2 vezes o limiar (as ruínas até a
+ * célula 120, os postos em 100 cópias). As capacidades (o orçamento ÷ o peso médio que o LRU pesa) saem no [medida]:
  * as do doc 05. Nenhuma checagem é de tempo nem de digital: só a memória.
  */
 class PesoDosGuardadosTest {
@@ -94,7 +96,7 @@ class PesoDosGuardadosTest {
 		}
 		linhas.add(copias("as sinalizações das rodovias", 20, sinais, v -> PesoDosGuardados.sinalizacao((Sinalizacao) v),
 				Rodovias.ORCAMENTO_SINAIS_DAS_RODOVIAS));
-		linhas.add(copias("as plantas das rodovias", 40, postos, v -> PesoDosGuardados.planta((Planta) v), Rodovias.ORCAMENTO_RUINAS));
+		linhas.add(copias("as plantas das rodovias", 100, postos, v -> PesoDosGuardados.planta((Planta) v), Rodovias.ORCAMENTO_RUINAS));
 		System.out.println("[medida] o peso dos guardados do Rodovias no mapa do jogo (sal 11): " + metropoles + " metrópoles, "
 				+ (cidades.size() - metropoles) + " vilas, " + rodovias.size() + " rodovias");
 		assertTrue(linhas.size() == 11, String.join("\n", linhas));
@@ -162,8 +164,8 @@ class PesoDosGuardadosTest {
 				}
 			}
 		}
-		for (int cx = 0; cx < 85; cx++) {
-			for (int cz = 0; cz < 85; cz++) {
+		for (int cx = 0; cx < 120; cx++) {
+			for (int cz = 0; cz < 120; cz++) {
 				Povoado ruina = p.ruinaDaCelula(cx, cz);
 				if (ruina != null) {
 					r.plantaDaRuina(ruina);
