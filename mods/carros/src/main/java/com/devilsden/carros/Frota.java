@@ -2,9 +2,7 @@ package com.devilsden.carros;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.SplittableRandom;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.DoubleBinaryOperator;
 
 import com.devilsden.ruinas.cidade.Planta;
@@ -13,6 +11,7 @@ import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.GuardadoPorBytes;
 import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Sinalizacao;
@@ -65,8 +64,23 @@ public final class Frota {
 		}
 		return PALETA[0];
 	}
-	private static final Map<Long, List<Carro>> GUARDADAS = new ConcurrentHashMap<>();
-	private static final Map<Long, Cidade> CIDADES = new ConcurrentHashMap<>();
+	/**
+	 * Os carros de cada trecho e a cidade dona de cada rua, pela semente do trecho. Desde a B1 da rota nova (28/11/2026), LRUs por bytes,
+	 * seguros entre threads (o GuardadoPorBytes das Ruínas): antes, cada mapa recomeçava inteiro ao passar de 8.192 trechos. O peso: o
+	 * carro, um registro de 104 bytes e a referência na lista; a cidade, o registro e a entrada do guardado. Os orçamentos (PROPOSTA):
+	 * ORCAMENTO_CARROS e ORCAMENTO_CIDADES; o doc 05, "A memória dos testes e os guardados por bytes".
+	 */
+	private static final GuardadoPorBytes<Long, List<Carro>> GUARDADAS = new GuardadoPorBytes<>("os carros de cada trecho",
+			Frota.ORCAMENTO_CARROS, l -> 96 + 112L * l.size());
+	private static final GuardadoPorBytes<Long, Cidade> CIDADES = new GuardadoPorBytes<>("a cidade de cada rua", Frota.ORCAMENTO_CIDADES,
+			c -> 96);
+	public static final long ORCAMENTO_CARROS = 16L << 20;
+	public static final long ORCAMENTO_CIDADES = 1L << 20;
+
+	/** Os guardados por bytes da Frota (os testes: o PesoDaFrotaTest e a soma dos orçamentos, o OrcamentoDosGuardadosTest). */
+	public static List<GuardadoPorBytes<Long, ?>> guardados() {
+		return List.of(GUARDADAS, CIDADES);
+	}
 
 	/** A cidade dona da rua: a semente (a pintura do ônibus, a farda da polícia) e se é uma metrópole. */
 	public record Cidade(long semente, boolean metropole) {
@@ -77,16 +91,13 @@ public final class Frota {
 
 	/** Esquece os carros e as cidades guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
 	static void esquecer() {
-		GUARDADAS.clear();
-		CIDADES.clear();
+		GUARDADAS.esquecer();
+		CIDADES.esquecer();
 	}
 
 	/** Os carros do trecho, sorteados uma vez e guardados. */
 	public static List<Carro> daEstrada(Rodovias rodovias, Trecho t) {
-		if (GUARDADAS.size() > 8192) {
-			GUARDADAS.clear();
-		}
-		return GUARDADAS.computeIfAbsent(t.semente(), k -> {
+		return GUARDADAS.guardar(t.semente(), () -> {
 			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 			List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
 			// os bloqueios policiais da rua (M4A3): as reservas deles somadas às do mobiliário; o carro sorteado ali é descartado (o sorteio
@@ -124,28 +135,41 @@ public final class Frota {
 
 	/**
 	 * A cidade dona da rua (a vila ou a metrópole cuja planta tem a rua), achada uma vez e guardada; null na
-	 * rodovia. A planta guarda as próprias ruas: o mesmo Trecho.
+	 * rodovia. A rua se acha na planta pela semente (o temARua: a planta refeita tem ruas novas).
 	 */
 	public static Cidade cidade(Rodovias rodovias, Trecho t) {
 		if (!t.rua()) {
 			return null;
 		}
-		if (CIDADES.size() > 8192) {
-			CIDADES.clear();
-		}
-		return CIDADES.computeIfAbsent(t.semente(), k -> {
+		return CIDADES.guardar(t.semente(), () -> {
 			int x = t.a().x();
 			int z = t.a().z();
 			for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
-				if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
+				if (p instanceof PlantaDaMetropole m && temARua(m.ruas(), t)) {
 					return new Cidade(m.metropole().semente(), true);
 				}
-				if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
+				if (p instanceof PlantaDaVila v && temARua(v.ruas(), t)) {
 					return new Cidade(v.vila().semente(), false);
 				}
 			}
 			return new Cidade(t.semente(), false);
 		});
+	}
+
+	/**
+	 * A planta tem a rua? PELA SEMENTE (a revisão da B1, 28/11/2026): a planta que sai do guardado e volta refeita tem ruas NOVAS (o Trecho é
+	 * um registro com double[], e o equals compara a referência), e a rua velha que outro guardado ainda segura (o Bloqueio.t, o
+	 * Barricada.t, a fita da 4R) deixava de achar a cidade, e a resposta errada ficava no guardado pela semente (o RuaVelhaDoBloqueioTest).
+	 * Hoje toda rua da planta é o mesmo objeto, e a resposta pela semente é a mesma da identidade.
+	 */
+	static boolean temARua(List<Trecho> ruas, Trecho t) {
+		long semente = t.semente();
+		for (Trecho r : ruas) {
+			if (r == t || r.semente() == semente) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 28/11/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g; desde 19/11/2026, a E1 da Alpha: os passos medir_fps, brilho, sobrevivencia, limite, andar, correr e olhar (o Roteiro e o ExecutorRoteiro, com o MedidorDeQuadros, a EntradaDoRoteiro, o Quadros e o Rumo), o jogador de teste (/dd teste jogador: o JogadorDeTeste) e os ganchos da E1 no cliente (o GanchosDaE1, chamado por uma linha do DevilsDenDevClient) e os roteiros e1-ensaio, e1-ensaio-b, e1-ensaio-limite e e1-fps-base; desde 20/11/2026, o pacote 2 da E1: os passos gravar, gravar_som e volume (o Gravador, o GravadorDeSom, o TrechoDeSom, o SomDoJogo, o FundoDaCaptura e o InterfaceEscondida, no cliente; o Wav e a Captura, no comum), o WAV do jogo pelo escritor wave do OpenAL Soft (o som_wav.sh do integrador), o lab/captura.py e o lab/analisa_som.py, a estação em lote (o estacao.py do integrador) e o roteiro e1p2-ensaio; desde 28/11/2026, o /dd aguas da B4 da rota nova (ComandosAguas e MapaAguas) e os roteiros rota-b4-antes, rota-b4 e rota-b4-controle; desde 28/11/2026, os roteiros rota-ar0b e rota-ar0b-dono da AR0b da rota nova (a área grande do /dd biomas em ladrilhos)
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase; desde 16/10/2026, IrNoComercio; desde 17/10/2026, a atualização de variação: IrNaColeta, IrNoAterroSanitario, IrNaEnergia, o foco do IrNaDecoracao e as variações, a coleta e a roda de avião do IrNasPecas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\; desde 17/10/2026, o medidor de repetição da atualização de variação (o pacote variedade: Caminhadas, Assinaturas, Fonte, Fontes, Medicao e Relatorio; o ComandosVariedade e o teste VariedadeTest; o roteiro variacao-pente-fino.txt); desde 25/10/2026, o conserto da onda 1 da decoração parte 3 (as buscas do IrNaDecoracao, do IrNaCidade, do IrNosVeiculos, do IrNaMineradora e do IrNaDecoracaoDeFora; o teste ConsertoDaOnda1Test; o roteiro d3-conserto.txt); desde 30/10/2026, a frente 2B da decoração parte 3 (IrNaCampanha, VitrineDaCampanha e VitrineDosFios; o teste CampanhaNasBuscasTest; o roteiro d3-2b.txt); desde 30/10/2026, a frente 2R da decoração parte 3 (IrNaRua2R; o teste Rua2RNasBuscasTest; o roteiro d3-2r.txt); desde 30/10/2026, a frente 2C da decoração parte 3 (IrNosVeiculos2C; o teste Veiculos2CNasBuscasTest; o roteiro d3-2c.txt); desde 31/10/2026, a frente 2S da decoração parte 3 (IrNaSaude2S; o teste Saude2SNasBuscasTest; os roteiros d3-2s.txt a d3-2s-f.txt); desde 31/10/2026, a frente 2A da decoração parte 3 (IrNosPublicos2A; o teste Publicos2ANasBuscasTest; os roteiros d3-2a.txt, d3-2a-b.txt e d3-2a-c.txt); desde 31/10/2026, a frente 3R da decoração parte 3 (IrNaRua3R e VitrineDa3R; o teste Rua3RNasBuscasTest; os roteiros d3-3r.txt a d3-3r_e.txt); desde 05/11/2026, o /dd decoracao3i (IrNa3I, VitrineDa3I), o Decoracao3INasBuscasTest e os roteiros d3-3i a d3-3i_j; desde 06/11/2026, o /dd decoracao3d (IrNa3D, VitrineDa3D), o Decoracao3DNasBuscasTest e os roteiros d3-3d a d3-3d_h; desde 06/11/2026, o /dd veiculos4c (IrNosVeiculos4C, VitrineDa4C: a vitrine de 39 itens e o onde), o Veiculos4CNasBuscasTest e os roteiros d3-4c a d3-4c_g; desde 10/11/2026, o /dd decoracao4a (IrNa4A, VitrineDa4A: a vitrine de 22 fileiras), o Decoracao4ANasBuscasTest e os roteiros d3-4a a d3-4a_l; desde 13/11/2026, o /dd decoracao4s (IrNa4S, VitrineDa4S: a vitrine de 34 fileiras), o Decoracao4SNasBuscasTest e os roteiros d3-4s a d3-4s_g; desde 19/11/2026, a E1 da Alpha: os passos medir_fps, brilho, sobrevivencia, limite, andar, correr e olhar (o Roteiro e o ExecutorRoteiro, com o MedidorDeQuadros, a EntradaDoRoteiro, o Quadros e o Rumo), o jogador de teste (/dd teste jogador: o JogadorDeTeste) e os ganchos da E1 no cliente (o GanchosDaE1, chamado por uma linha do DevilsDenDevClient) e os roteiros e1-ensaio, e1-ensaio-b, e1-ensaio-limite e e1-fps-base; desde 20/11/2026, o pacote 2 da E1: os passos gravar, gravar_som e volume (o Gravador, o GravadorDeSom, o TrechoDeSom, o SomDoJogo, o FundoDaCaptura e o InterfaceEscondida, no cliente; o Wav e a Captura, no comum), o WAV do jogo pelo escritor wave do OpenAL Soft (o som_wav.sh do integrador), o lab/captura.py e o lab/analisa_som.py, a estação em lote (o estacao.py do integrador) e o roteiro e1p2-ensaio; desde 28/11/2026, o /dd aguas da B4 da rota nova (ComandosAguas e MapaAguas) e os roteiros rota-b4-antes, rota-b4 e rota-b4-controle; desde 28/11/2026, os roteiros rota-ar0b e rota-ar0b-dono da AR0b da rota nova (a área grande do /dd biomas em ladrilhos); desde 28/11/2026, a memória dos testes da B1 da rota nova (como achar quem segura um executor: o log do GC, o JFR dos objetos velhos e o histograma; o executor do Carros de 3.072 MB) e os guardados por bytes (o GuardadoPorBytes, os pesos medidos e os orçamentos)
 ---
 
 # Ferramentas de teste
@@ -35,6 +35,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | chave NOME | (desde o M4A2h-e, 10/10/2026) liga uma chave do mundo de teste NOVO; vem ANTES do `mundo` (o `Roteiro` recusa a chave depois dele, sem ele ou com o nome errado). Hoje há uma: `queda_em_toda_metropole` (abaixo) |
 | sair | fecha o mundo e o jogo |
 | entregar | (desde 19/10/2026) termina o roteiro SEM fechar o jogo: o teclado e o mouse voltam ao dono, e o roteiro vira `roteiro.feito.txt`. Desde 21/11/2026 (a revisão independente da Alpha), desliga o jogador de teste como o `sair` (ligado, ele seguia tomando o teclado do dono) e confere no log, 2 s depois, que a entrada do jogador é o teclado do dono (o `KeyboardInput`); o brilho e os volumes ficam como o roteiro pôs (a noite do dono entrega com o `brilho 0.5` de propósito). É a rodada de jogo à mão: o `mods/dev/roteiros/jogar-a-mao.txt` cria um mundo novo, leva o jogador voando ao centro da metrópole mais perto (`dd metropole ir rotatoria 0 cima 0 6`) e entrega; o dono clica na janela para o mouse voltar a girar a câmera |
+| titulo | (desde a revisão da B1, 29/11/2026) salva e sai para o título sem fechar o jogo, como o botão "Salvar e sair": o servidor integrado para (o SERVER_STOPPED) e o "mundo" seguinte cria ou abre outro mundo na mesma JVM. Vem depois de um "mundo" |
+| histograma NOME | (desde a revisão da B1) o histograma das classes da JVM inteira, depois de um GC completo (o mesmo do `jcmd GC.class_histogram`), em `saida/NOME.txt`; no `roteiro.log`, os vivos do `Rodovias`, dos `Povoados`, do `IndustriasDoMundo`, do `ServerLevel` e do `IntegratedServer` (o roteiro `b1-mundos`: o mundo de antes preso ao trocar de mundo) |
 
 **A chave da queda em toda metrópole** (o passo `chave queda_em_toda_metropole`; o plano do M4A2h, 5.6, com a crítica, 9; a chave é das
 Ruínas, [[08-cidades-e-estradas]], "A queda de avião dentro da metrópole"): liga a `ChaveDaQuedaNaMetropole`, salva no mundo, e toda
@@ -811,7 +813,8 @@ O mesmo teste prova o posto da 2P ([[08-cidades-e-estradas]], "Os arranjos do po
 Desde 13/11/2026 (a frente 4S), o executor dos testes do dev tem 2 GB: com a 19ª classe de busca (o `Decoracao4SNasBuscasTest`), o de 1,5
 GB caiu sem memória no `VitrineDosAvioesTest` (o `Roteador`, na última leva do executor; no build inteiro de 13/11/2026, 03:33), e as 6
 classes depois dele ficaram sem XML; com 2 GB, as 24 classes passam (72 casos, 14 min). Quem segura memória entre as classes (as classes
-rodam no mesmo executor; o `Mobiliar` guarda até 1.500 prédios mobiliados, estáticos) fica para investigar, como no Carros.
+rodam no mesmo executor; o `Mobiliar` guardava até 1.500 prédios mobiliados, estáticos; desde a B1 da rota nova, até 16 MB, ~3.600 prédios) fica para investigar,
+como no Carros.
 **O que ele não vê** (ER §5): a luz, a textura e o modelo; o que o chunk recusa no mundo; o save reaberto. A palavra final é a foto.
 
 ### A autoauditoria final da decoração parte 3 (13/11/2026): o medidor cheio, as fotos de antes e de depois e a memória dos testes
@@ -951,7 +954,9 @@ GB em 13 min), e o que cresce é o mundo das Ruínas: 7 milhões de `double[]` (
 `Sinalizacao$Pintura`, 2,7 milhões de `Predio`, 1,8 milhão de `Trecho` e 1,2 milhão de `Povoado`, e os nós do JSON dos modelos. Os mundos de
 cada classe ficam presos por outros guardados estáticos (há 16 mapas estáticos que não são fracos no Carros e nas Ruínas, fora os que a
 extensão solta). Achar o dono pede um heap dump do executor perto do fim do fork e a análise das raízes (o caminho até o mapa): fica
-para depois; o `forkEvery` de 40 é o que segura o teto.
+para depois; o `forkEvery` de 40 é o que segura o teto. **O dono foi achado na B1 da rota nova (28/11/2026)**: o
+`IndustriasDoMundo.POR_MUNDO` (um mapa fraco pelo `Rodovias` cujo valor segurava a chave) e um campo estático de teste; consertados,
+o executor do Carros desceu para 3.072 MB, um só (a seção "A memória dos testes e os guardados por bytes", mais abaixo).
 
 ### Os comandos das estradas (desde o M3a)
 Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar sem gerar terreno.
@@ -2233,6 +2238,135 @@ A medida da oferta da Floresta Morta para as fazendas (o pedido em `docs/design/
   sai do clima do CSV pela regra do lab, que no resto difere do PNG só nos pontos exatamente no limite de uma caixa de bioma (o empate:
   ~0,01%). Ele mede onde cada porte cabe por dois critérios: o disco (o raio inscrito) e a cobertura da pegada quadrada (80, 90 e
   100% de Floresta). As provas: o `lab/test_analisa_biomas.py`.
+
+### A memória dos testes e os guardados por bytes (a B1 da rota nova, 28/11/2026; a revisão, 29/11/2026)
+O pedido em `docs/design/estudos/rota-nova/pedidos/B1.md`; a lista e as medidas em `docs/design/estudos/rota-nova/lista-b1.md`; os
+instrumentos em `lab/memoria_do_executor/` ([[01-ambiente]]).
+- **Como se mede quem segura a memória de um executor** (sem mexer no `build.gradle`): o init script `lab/memoria_do_executor/medida.gradle`,
+  passado à vaga com o módulo e a pasta da medida (`-Pmedida.modulo=carros`, `-Pmedida.pasta=...`), põe no executor dos testes:
+  - o log do GC de cada executor (`gc-<pid>.log`; o caminho vai relativo à pasta do módulo, porque o `:` do `C:` quebra a opção do
+    `-Xlog`);
+  - o JFR só com o `jdk.OldObjectSample` (o `objetos_velhos.jfc`), com o caminho até a raiz, gravado na saída de cada executor (o nome é uma
+    PASTA: o JDK 17 não troca o `%p` no nome do JFR). Sem ele: `-Pmedida.jfr=nao`.
+
+  O histograma das classes a cada N s vem do `amostra.py` (o `jcmd <pid> GC.class_histogram`, depois de um GC completo: ele força um GC
+  completo a cada amostra e muda o perfil do GC; para a folga, só o log do GC). As raízes: o `raizes.py` agrupa as amostras do JFR pelo
+  campo estático que as segura (a linha "CAMPO : java.lang.Class Class Name: CLASSE" do caminho do `jfr print`) e diz quem alocou. ⚠ O JFR
+  conta AMOSTRAS, não bytes: o que se aloca uma vez (os desenhos dos aviões) quase não aparece. No meio de um executor, o
+  `jcmd <pid> JFR.dump` com o caminho até a raiz leva ~4 s com 3,3 GB vivos. O Carros sozinho vai pela vaga1, com o `DD_TAREFAS` do `vaga_de_build.sh`.
+- **O antes (a M1, 28/11/2026, das 18:06 às 19:20, no main 67d7ce83):** o `:carros:test` sozinho, com o executor de 6.144 MB e o
+  `forkEvery` de 20: 68 classes, 384 casos, nenhuma falha, 72 min 16 s (o 35b, sem os instrumentos, 69 min 41 s). Foram 6 executores; o
+  vivo depois de um GC completo chegava a 3.405, 3.324, 1.040, 773, 1.359 e 851 MB, com 19, 29, 11, 7, 6 e 11 `Rodovias` vivos no fim
+  de cada um. No pico do 1º (aos 21 min): 5,3 milhões de `double[]`, 5,7 milhões de `Sinalizacao$Bloco`, 4,5 milhões de
+  `Sinalizacao$Pintura` e 1,8 milhão de `Predio`.
+- **Quem segurava** (o JFR no fim de cada executor):
+  - o `IndustriasDoMundo.POR_MUNDO`: 64, 88, 72, 66, 56 e 70% das amostras dos 6 executores. Era um `WeakHashMap` estático pelo `Rodovias`
+    cujo valor segurava a chave (as lambdas dos postos e da junção, `t -> r.plantaDaRodovia(t).predios()`): o mapa fraco nunca soltava, e
+    todo mundo de teste que pediu os distritos ficava vivo até o fim da JVM;
+  - o campo estático `mundos` do `ArticuladosNoMapaDoJogoTest` (31% no 1º executor): os mundos 11 e 22 do mapa do jogo;
+  - fixos: os desenhos dos aviões. O JFR os mostrava com ~3% das amostras, mas eram 409 MB: o `DesenhoDoModelo` guardava o `.bbmodel` de
+    cada avião inteiro (as árvores do gson), também no jogo, até fechar (a revisão, abaixo).
+- **O conserto:** o `IndustriasDoMundo` fica no próprio `Rodovias`, pelo `sitioDaVariacao` (o javadoc dele já dizia que um mapa fraco por
+  `Rodovias` o prenderia na memória); o `ArticuladosNoMapaDoJogoTest` solta os mundos no `@AfterAll`; o `PorMundo` do dev, o mesmo defeito
+  na medida da variedade, saiu (os `de(r)` já guardam no `Rodovias`). O `RodoviasDoMundoSoltoTest` das Ruínas reprova um mapa estático que
+  segure um `Rodovias` (a `WeakReference` e o GC num laço; o controle com o mapa fraco que lê a chave). O executor das Ruínas também
+  ganhou: nas 20 primeiras classes da suíte, o vivo no fim caiu de 1.090 para 698 MB (a medida da revisão).
+- **O depois (a M2, o build inteiro de 28/11/2026, com os instrumentos):** o executor do Carros com 3.072 MB, um só para as 68 classes. O
+  vivo amostrado (17 histogramas, a cada 300 s) ficou entre 77 e 1.396 MB e não cresce de classe em classe (830 MB no fim); o pico caiu no
+  `ArticuladosTest`, que segura os mundos 11 e 22 juntos (o GC completo aos 852 s, 16 s antes do fim dele). 1.764 casos, nenhuma falha, e
+  as 87 digitais iguais às da 0.2.3.
+- **O perfil do GC sem os instrumentos (a M3):** o G1 usa os 3.072 MB inteiros (o eden chega a ~1,8 GB) e marca ~20 vezes por minuto nas
+  classes pesadas (o `ArticuladosTest` e os da 4C); 144 dos 197 ciclos começaram por alocação humongous (206 começos, 62 desfeitos): com o
+  heap menor, a região do G1 caiu de 4 para 2 MB, e os `double[]` de 1 a 2 MB do `Roteador.rota` viraram humongous. O heap ocupado antes de
+  um GC não mede a folga (o maior, 2.784 MB no `Frente4CTest`, caiu para 963 MB): a folga se lê no piso depois das mistas ou num GC
+  completo. No `ArticuladosTest`, o piso depois das mistas fica entre 1.230 e 1.573 MB (até 51%). O custo: 65 s de pausas (55 s na M1 sem
+  os GC completos do histograma: +17%), 139 s de marcação em segundo plano, nenhum GC completo por falta de espaço.
+- **A folga e a regra:** o pico do vivo da classe mais pesada fica entre 45% (amostrado, M2) e 51% (o limite pelo log do GC, M3) do
+  executor. Sem vazamento entre as classes, o `forkEvery` não baixa o pico, que é de uma classe só: a alavanca é o `maxHeapSize` (ou um
+  mundo de teste menor). Antes de a megalópole entrar no mapa do jogo (o `Povoados.doJogo`, que o `ArticuladosNoMapaDoJogoTest` usa), remedir
+  com o `medida.gradle` (o log do GC, sem o histograma) o piso do `ArticuladosTest` e do `ArticuladosNoMapaDoJogoTest`; acima de ~2/3 do
+  executor, subir o `maxHeapSize`.
+- **O tempo:** o 35b refez só o Carros (as outras tarefas de teste estavam em dia); a M2 rodou as 4 suítes juntas (o build em 86 min 43 s,
+  o `:carros:test` em 85 min 51 s, o `:ruinas:test` em 84 min 58 s). O tempo limpo, como o do 35b (o build com só o `:carros:test`
+  refeito, sem os instrumentos), a M3, das 21:06 às 22:17: o build em 70 min 08 s e o `:carros:test` em 69 min 54 s (o 35b: 69 min 57 s e
+  69 min 41 s), as classes do Carros somando 69,8 min (69,5); 1.764 casos, nenhuma falha, as 87 digitais iguais. Com metade da memória e
+  um executor só, o tempo é o mesmo (+0,3%). O `QuedasNaMetropoleTest` subiu de 341 para 377 s sem linha de orçamento que o explique (o GC
+  explica ~3 s). O build inteiro da revisão (a M4, 29/11/2026, das 00:20 às 01:49, as 4 suítes juntas e sem os instrumentos): 88 min 31 s,
+  o `:carros:test` em 88 min 17 s e o `:ruinas:test` em 87 min 10 s (a M2, com os instrumentos: 86 min 43 s); 1.781 casos (17 novos),
+  nenhuma falha, e as 87 digitais iguais às da 0.2.3.
+- **Os guardados por bytes:** o `GuardadoPorBytes` das Ruínas é o `CacheBuilder` do Guava do jogo com o `maximumWeight` e o peso de cada
+  valor, num segmento só (o LRU do guardado inteiro; um valor cabe até o orçamento inteiro), seguro entre threads. O peso é uma conta
+  barata, pesada uma vez, ao guardar (o que o valor monta depois não entra). A saída pelo orçamento sai no log na 1ª, 2ª, 4ª, 8ª...
+  vez (as potências de 2, com a conta), e o `esquecer` recomeça a conta: cada mundo novo mostra a sua 1ª. O `GuardadoPorBytesTest` prova,
+  ACIMA do orçamento, que o LRU solta pelo peso, que o pedido por último fica e que o que sai volta igual em valor (os volumes reais do
+  mundo 11, célula a célula); um peso quebrado (o Guava pesando 1) reprova pela mesma conferência.
+- **O contrato das threads** (o javadoc do `GuardadoPorBytes`):
+  - no `guardar`, a conta roda uma vez por chave de cada vez: ela segura só o monitor da própria entrada, fora da trava do segmento, e a
+    segunda thread que pede a mesma chave espera a primeira, sem prazo;
+  - a conta NUNCA pede o mesmo guardado, nem outra chave dele: com o guardado cheio, o Guava copia a entrada em conta ao crescer ou ao
+    soltar, e a thread passa a esperar a própria conta para sempre (a revisão mediu ~46% de travas); e duas contas que se pedem em duas
+    threads travam as duas. Um guarda por thread reprova na hora, com `IllegalStateException`, a conta que pede o mesmo guardado, direto ou
+    por um ciclo entre guardados na mesma thread;
+  - a conta pode pedir outro guardado, se o grafo não tiver ciclo. Hoje: os carros de cada trecho pedem a cidade de cada rua, as
+    sinalizações e os bloqueios; a cidade de cada rua pede as plantas; as sinalizações pedem as plantas; as plantas e os volumes só fazem
+    contas puras;
+  - no `guardarSeNaoTem` (os bloqueios, o mobiliado, os baús, a indústria), a conta é feita fora e pode rodar em duas threads ao mesmo
+    tempo: só CPU, porque a conta é pura, e todas recebem o valor que ficou guardado;
+  - a exceção da conta sai sem o embrulho do Guava, e a conta que devolve null reprova. Tudo isso no `GuardadoPorBytesTest`.
+- **Os pesos e os orçamentos.** Os pesos medidos no MAPA DO JOGO (o `Povoados.doJogo`, o sal 11; a revisão): o heap depois de um GC
+  completo com o guardado cheio e vazio, no `PesoDosGuardadosTest` (os 8 do `Rodovias`; os pequenos em 20 ou 40 cópias feitas pelas mesmas
+  contas), no `PesoDoMobiliadoTest` (o mobiliado e os baús) e no `PesoDaFrotaTest` (os 2 da Frota). Cada um com mais de 0,5 ou 1 MB
+  medido e a razão estimado ÷ medido entre 0,5 e 2. As capacidades são o orçamento ÷ o peso médio que o LRU pesa.
+
+  | o guardado | antes | o orçamento (PROPOSTA) | o peso estimado por valor | a razão | cabem ~ | onde |
+  |---|---|---|---|---|---|---|
+  | os volumes | 4.000, esvaziava inteiro | 128 MB | 13,7 KB por prédio | 0,98 | 9.600 prédios | `Rodovias` |
+  | as sinalizações das cidades | 2.000 cidades, inteiro | 128 MB | 143 KB (a metrópole ~1,4 MB) | 1,03 | 917 (~90 metrópoles) | `Rodovias` |
+  | as sinalizações das rodovias | 2.000, inteiro | 8 MB | 2,5 KB | 0,68 | 3.200 | `Rodovias` |
+  | os bloqueios das cidades | 2.000, inteiro | 4 MB | 1,0 KB (com as barricadas) | 0,89 | 4.000 | `Rodovias` |
+  | as plantas das metrópoles | sem teto | 192 MB | 500 KB | 1,16 | 393 | `Rodovias` |
+  | as plantas das vilas | sem teto | 64 MB | 45 KB | 1,16 | 1.470 | `Rodovias` |
+  | as plantas das ruínas | sem teto | 8 MB | 0,5 KB | 1,03 | 16.100 | `Rodovias` |
+  | as plantas das rodovias (os postos) | sem teto | 8 MB | 0,2 KB | 1,66 | 38.000 | `Rodovias` |
+  | o mobiliado dos prédios (estático) | 1.500, inteiro | 16 MB | 4,5 KB por prédio | 0,99 | 3.600 | `Mobiliar` |
+  | os baús e os móveis da indústria (estáticos) | 1.500 cada, inteiros | 2 MB cada | 0,15 KB (a entrada e a lista) | 0,72 (os baús) | 14.000 | `Mobiliar` |
+  | os carros de cada trecho (estático) | 8.192 trechos, inteiro | 16 MB | 0,19 KB por trecho | 0,80 | 88.000 | `Frota` |
+  | a cidade de cada rua (estático) | 8.192 ruas, inteiro | 1 MB | 96 bytes | 0,84 | 10.900 | `Frota` |
+
+  A soma é 577 MB, e o `OrcamentoDosGuardadosTest` (a decoração) a confere contra o teto, lida das 13 instâncias: um orçamento maior ou um
+  guardado novo entra sozinho. Os desenhos dos aviões, fixos, somam 38,5 MB (o `PesoDosDesenhosTest`, o teto de 64 MB; eram 409 MB).
+  **O teto (PROPOSTA):** os guardados por bytes somam até 10% do heap do jogo; com 6 GB (a RAM que a P1 vai medir), 614 MB. Os do
+  `Rodovias` (540 MB) são POR MUNDO ABERTO; desde a revisão, o mundo de antes sai no `SERVER_STOPPED` (abaixo), então a conta vale para a
+  sessão inteira: um mundo aberto de cada vez, mais os estáticos (o `Mobiliar` e a `Frota`, 37 MB) e os aviões. Se a P1 der menos, os
+  orçamentos descem juntos, MENOS os das plantas das metrópoles e das vilas (o item seguinte).
+- **⚠ As plantas e a identidade das ruas.** A planta que sai do LRU e volta refeita tem ruas NOVAS (o `Trecho` é um registro com
+  `double[]`, comparados pela referência), e a rua velha que outro guardado ainda segura deixava de se achar: o `Frota.cidade` e o
+  `NaCalcada.bairro` procuravam a rua na lista das ruas da planta pelo equals do registro. Quem passa uma rua de planta a eles: o `Bloqueio.t` (o `NoBloqueio`, os
+  `Camburoes`, as `MotosDaPolicia`, o `CarroNaFita`), o `Barricada.t` e o `Interdicao.t` (o `Acrescimos3C`) e o `FitaDePregos.t` (o
+  `CarroNaFita`); só os bloqueios vivem mais que as plantas. O `ChaoDaMetropole` compara só as ruas da própria planta: não quebra. Desde a
+  revisão, as duas contas acham a rua pela semente (o `Frota.temARua`), e o `RuaVelhaDoBloqueioTest` do Carros prova no mapa do jogo, numa
+  metrópole e numa vila: com a planta, a sinalização e os volumes fora do guardado, os bloqueios guardados e o Carros esquecido, os chunks
+  dos bloqueios saem iguais aos do mundo sem a saída (com a conta pela identidade, as viaturas saíam com a pintura de outra cidade e a moto
+  da polícia sumia). **Os orçamentos das plantas das metrópoles e das vilas só descem depois de toda conta que compara ruas de planta ir
+  pela semente, e nunca junto com os outros.** O cenário que chega lá: um servidor dedicado com um pré-gerado grande (~1.500 vilas novas
+  numa sessão).
+- **O mundo de antes no jogo** (a revisão): o `Rodovias.POR_MUNDO` era um `WeakHashMap` pelo `ServerLevel` cujo valor lê o próprio mundo
+  (o chão do greide), e cada "salvar e sair para o título" deixava o mundo de antes vivo, com o servidor integrado inteiro. Desde a
+  revisão, o `SERVER_STOPPED` esquece os `Rodovias` e os `Povoados` dos mundos (o `Rodovias.esquecerOsMundos` e o
+  `SalDosPovoados.esquecerOsMundos`). A prova no jogo é o roteiro `b1-mundos` (o mundo A, o título, o mundo B e o passo `histograma`):
+  com o B aberto, antes 2 `Rodovias`, 2 `Povoados`, 2 `IndustriasDoMundo`, 6 `ServerLevel` e 2 `IntegratedServer` vivos; depois 1, 1, 1,
+  3 e 1. Sem o jogo, o `RodoviasDoMundoSoltoTest` (o mundo e o `Rodovias` saem depois do `esquecerOsMundos`).
+- **O que ficou para depois** (o dono e o gatilho):
+  - os outros guardados com teto por contagem (~23 nas Ruínas, ~61 no Carros e ~2 na decoração, pelo padrão "size() > N ... clear()",
+    29/11/2026): a frente que tocar cada arquivo; antes da megalópole, que mede o heap na 8.5g;
+  - os mundos de teste em campos estáticos das Ruínas e da decoração (688 MB vivos no fim das 20 classes medidas pela revisão: o
+    `MineradorasTest` 279 MB, o `EstacoesTest` 99, o `FerroviasTest` 81, o `MundoDaBase` 54, o `AterrosSanitariosTest` 48, o
+    `MundoDoPresidio` 44, o `AeroportosTest` 38, o `Rua2RTest` 24, o `HidrantesTest`, o `PlantaDoAeroportoTest` e o `PontosDeColetaTest`
+    ~7 cada; na decoração, o `LixoNasRuasTest`): o integrador, numa frente das Ruínas antes da megalópole (que faz esses mundos crescerem);
+    os divididos entre classes pedem uma extensão como o `EsquecerDepoisDaClasse`, nas Ruínas e na decoração (o `Mobiliar`);
+  - os mapas `DA_VITRINE` do `Garagens4C2`, dos `Helipontos4C2` e dos `PatinetesEncostados`: só a vitrine os enche, pequenos;
+  - o heap do jogo (a P1, a 8.5g e a 8.23), com uma troca de 3 mundos na mesma sessão;
+  - a tabela de memória do `vaga_leve.sh` (o Carros com 3 GB): o integrador.
 
 ## Onde quebra, e como se percebe
 

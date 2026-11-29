@@ -15,11 +15,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * (a rara, com o teto do aterro: até 0,12 por caminhada de 10 km, o MineradorasTest) é do medidor.
  */
 public final class Mineradora implements Fonte {
-	static final PorMundo<MineradorasDoMundo> MINAS = new PorMundo<>(MineradorasDoMundo::de);
 
 	/** As minas do mundo (o mesmo objeto para o medidor e a fonte). */
 	public static MineradorasDoMundo de(Rodovias r) {
-		return MINAS.de(r);
+		return MineradorasDoMundo.de(r);
 	}
 
 	@Override

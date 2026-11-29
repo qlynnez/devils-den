@@ -112,7 +112,8 @@ nenhum, a outra que couber. Os veículos do lote em cima dela saem. O marco `sub
   acesso ficava fora da reserva (41 colunas em 43 distritos do mundo 22).
 - Os ganchos nos arquivos centrais são três linhas (o `Estrada.place`, o `DevilsDenRuinas` e o `DevilsDenCarros`) e a do comando
   (`DevilsDenDev`): o `Rodovias`, o `Predio`, a `Construcao` e a `PlantaDaMetropole` não mudaram (o `IndustriasDoMundo` guarda um por
-  Rodovias, de fora).
+  Rodovias, de fora; desde a B1 da rota nova, 28/11/2026, dentro do próprio Rodovias, pelo `sitioDaVariacao`: o mapa fraco de fora segurava
+  todo mundo de teste até o fim da JVM, o doc 05, "A memória dos testes e os guardados por bytes").
 
 ## Os veículos (NaIndustria, no mod Carros)
 

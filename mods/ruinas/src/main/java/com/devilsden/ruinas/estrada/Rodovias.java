@@ -66,6 +66,12 @@ public final class Rodovias {
 	/** As rodovias perto de cada quadrado deste tamanho ficam guardadas. */
 	static final int REGIAO = 256;
 
+	/**
+	 * O Rodovias de cada mundo aberto. ⛑ A B1 da rota nova (28/11/2026, a revisão): o mapa é fraco pelo ServerLevel, mas o valor lê a chave (o
+	 * chão do greide chama o getBaseHeight com o próprio mundo), então a entrada nunca saía sozinha: cada "salvar e sair para o título" deixava
+	 * o mundo de antes vivo, com o servidor integrado inteiro e os guardados deste Rodovias. Quem solta é o {@link #esquecerOsMundos()}, no
+	 * SERVER_STOPPED (o DevilsDenRuinas), quando nenhuma geração roda mais; a prova no jogo é o roteiro b1-mundos (o doc 05).
+	 */
 	private static final Map<ServerLevel, Rodovias> POR_MUNDO = new WeakHashMap<>();
 
 	private final Povoados povoados;
@@ -110,10 +116,27 @@ public final class Rodovias {
 	private volatile com.devilsden.ruinas.presidio.PresidiosDoMundo presidios;
 	/** Os sítios da atualização de variação, pela classe (sitioDaVariacao). */
 	private final Map<Class<?>, Object> sitiosDaVariacao = new ConcurrentHashMap<>();
-	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
-	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
-	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
-	private final Map<Long, PlantaDaMetropole> metropoles = new ConcurrentHashMap<>();
+	/**
+	 * AS PLANTAS (a B1 da rota nova, 28/11/2026): guardadas pela semente da cidade, da ruína e da rodovia num LRU por bytes (o
+	 * GuardadoPorBytes; o peso pelo PesoDosGuardados.planta). Antes não tinham teto: o jogo guardava toda planta pedida até o fim da sessão.
+	 * O orçamento (PROPOSTA): as metrópoles ORCAMENTO_METROPOLES, as vilas ORCAMENTO_VILAS, as ruínas e os postos ORCAMENTO_RUINAS cada
+	 * (o doc 05, "A memória dos testes e os guardados por bytes"). No mapa do jogo (a J2), pelo peso que o LRU pesa, cabem ~390 a 420
+	 * metrópoles e ~1.400 a 1.550 vilas por mundo. ⚑ A planta refeita tem ruas NOVAS (o Trecho compara os double[] pela referência): os
+	 * orçamentos das metrópoles e das vilas só descem com as ruas comparadas pela semente em toda conta que guarda uma rua de planta e a
+	 * compara com outra (o Frota.cidade e o NaCalcada.bairro desde a revisão da B1, a prova no RuaVelhaDoBloqueioTest do Carros), e nunca
+	 * junto com os outros ORCAMENTO_*.
+	 */
+	private final GuardadoPorBytes<Long, PlantaDaVila> vilas = new GuardadoPorBytes<>("as plantas das vilas", ORCAMENTO_VILAS,
+			PesoDosGuardados::planta);
+	private final GuardadoPorBytes<Long, PlantaDaRuina> ruinas = new GuardadoPorBytes<>("as plantas das ruínas", ORCAMENTO_RUINAS,
+			PesoDosGuardados::planta);
+	private final GuardadoPorBytes<Long, PlantaDaRodovia> postos = new GuardadoPorBytes<>("as plantas das rodovias", ORCAMENTO_RUINAS,
+			PesoDosGuardados::planta);
+	private final GuardadoPorBytes<Long, PlantaDaMetropole> metropoles = new GuardadoPorBytes<>("as plantas das metrópoles",
+			ORCAMENTO_METROPOLES, PesoDosGuardados::planta);
+	public static final long ORCAMENTO_METROPOLES = 192L << 20;
+	public static final long ORCAMENTO_VILAS = 64L << 20;
+	public static final long ORCAMENTO_RUINAS = 8L << 20;
 	/**
 	 * O terminal de carga e as estações (M4A1b, nível 2), pela semente da metrópole e da vila, e a rua da cidade até o terminal
 	 * (E→J). "get, calcular fora, putIfAbsent": a planta fixa as alturas dos nós antes de qualquer rua sair dela.
@@ -121,25 +144,37 @@ public final class Rodovias {
 	private final Map<Long, Optional<PlantaDoTerminal>> terminais = new ConcurrentHashMap<>();
 	private final Map<Long, Optional<Trecho>> acessosDosTerminais = new ConcurrentHashMap<>();
 	private final Map<Long, Optional<PlantaDaEstacao>> estacoes = new ConcurrentHashMap<>();
-	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
-	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
-	private static final int VOLUMES = 4000;
 	/**
-	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois mapas, e o
-	 * de um nunca é pedido dentro do outro: um computeIfAbsent não pode chamar outro no mesmo mapa (o
-	 * ConcurrentHashMap lança "Recursive update").
+	 * Os prédios já desenhados (com o estrago), pela semente do prédio. Desde a B1 da rota nova (28/11/2026), um LRU por bytes (o peso pelo
+	 * PesoDosGuardados.volume): antes, a lista recomeçava inteira ao passar de 4.000 volumes, de ~15 KB (a casa) a ~1,9 MB (a torre de 55
+	 * andares). O orçamento (PROPOSTA): ORCAMENTO_VOLUMES.
 	 */
-	private final Map<Long, Sinalizacao> sinaisDasCidades = new ConcurrentHashMap<>();
-	private final Map<Long, Sinalizacao> sinaisDasRodovias = new ConcurrentHashMap<>();
+	private final GuardadoPorBytes<Long, Volume> volumes = new GuardadoPorBytes<>("os volumes", ORCAMENTO_VOLUMES, PesoDosGuardados::volume);
+	public static final long ORCAMENTO_VOLUMES = 128L << 20;
+	/**
+	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois guardados, e a conta de um nunca pede o
+	 * outro nem a si mesmo (o contrato das threads do GuardadoPorBytes: só as plantas, que não pedem nada de volta).
+	 */
+	private final GuardadoPorBytes<Long, Sinalizacao> sinaisDasCidades = new GuardadoPorBytes<>("as sinalizações das cidades",
+			ORCAMENTO_SINAIS_DAS_CIDADES, PesoDosGuardados::sinalizacao);
+	private final GuardadoPorBytes<Long, Sinalizacao> sinaisDasRodovias = new GuardadoPorBytes<>("as sinalizações das rodovias",
+			ORCAMENTO_SINAIS_DAS_RODOVIAS, PesoDosGuardados::sinalizacao);
 	/** Os bloqueios policiais de cada cidade (M4A3, Bloqueios): à parte da sinalização, que eles leem. */
-	private final Map<Long, Bloqueios> bloqueiosDasCidades = new ConcurrentHashMap<>();
+	private final GuardadoPorBytes<Long, Bloqueios> bloqueiosDasCidades = new GuardadoPorBytes<>("os bloqueios das cidades",
+			ORCAMENTO_BLOQUEIOS, PesoDosGuardados::bloqueios);
+	/**
+	 * Os orçamentos das sinalizações e dos bloqueios (a B1 da rota nova, 28/11/2026; PROPOSTA). Antes, cada mapa recomeçava inteiro ao passar
+	 * de 2.000 cidades ou rodovias.
+	 */
+	public static final long ORCAMENTO_SINAIS_DAS_CIDADES = 128L << 20;
+	public static final long ORCAMENTO_SINAIS_DAS_RODOVIAS = 8L << 20;
+	public static final long ORCAMENTO_BLOQUEIOS = 4L << 20;
 	/** O M4A3 ligado (o presídio, fora das cidades desde 16/10/2026, e os bloqueios); desligado só nas provas dos hashes de antes (semM4A3). */
 	private boolean m4a3 = true;
 	/** O comércio ligado (o banco, a oficina e a feira, 16/10/2026); desligado só nas provas dos hashes de antes (semComercio). */
 	private boolean comercio = true;
 	/** A parte 3 da cidade (a decoração parte 3, a frente 1R, 18/10/2026): desligada só nas provas dos hashes de antes (semParte3). */
 	private boolean parte3 = true;
-	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Trecho>> mais) {
@@ -262,6 +297,21 @@ public final class Rodovias {
 	 */
 	static synchronized boolean jaNasceu(ServerLevel level) {
 		return POR_MUNDO.containsKey(level);
+	}
+
+	/**
+	 * Esquece os Rodovias de todos os mundos (a B1 da rota nova, 28/11/2026): o ServerLifecycleEvents.SERVER_STOPPED, depois que o servidor
+	 * descarregou e salvou os chunks e fechou os mundos (nada gera depois, nada recria a entrada). O mesmo cadeado do {@link #de} e do
+	 * {@link #jaNasceu}. O servidor seguinte cria ServerLevel novos, logo Rodovias novos, como já era ao reabrir o jogo.
+	 */
+	public static synchronized void esquecerOsMundos() {
+		POR_MUNDO.clear();
+	}
+
+	/** O mapa dos mundos abertos, cru (as provas do RodoviasDoMundoSoltoTest: a chave é qualquer objeto no lugar do ServerLevel). */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	static Map<Object, Rodovias> mundosAbertos() {
+		return (Map) POR_MUNDO;
 	}
 
 	/**
@@ -627,14 +677,14 @@ public final class Rodovias {
 
 	/** A planta da vila, feita uma vez e guardada. */
 	public PlantaDaVila planta(Povoado vila) {
-		return this.vilas.computeIfAbsent(vila.semente(), chave -> this.comAParte3(() -> PlantaDaVila.de(vila, this.povoados, this.greide,
+		return this.vilas.guardar(vila.semente(), () -> this.comAParte3(() -> PlantaDaVila.de(vila, this.povoados, this.greide,
 				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z()), this.comercio)));
 	}
 
 	/**
 	 * A planta da metrópole (M3c3), feita uma vez e guardada. Desde o M4A2h (10/10/2026), com o sítio do aeroporto da cidade e as regras da
-	 * queda (a chave do mundo): o sítio e as rodovias são pedidos antes (um computeIfAbsent nunca chama outro no mesmo mapa: o "Recursive
-	 * update"), e a queda é calculada dentro da planta, sem tocar outro mapa.
+	 * queda (a chave do mundo): o sítio e as rodovias são pedidos antes, fora da conta, e a queda é calculada dentro da planta, sem tocar outro
+	 * guardado (o contrato das threads do GuardadoPorBytes: a conta de uma planta nunca pede outra planta).
 	 */
 	public PlantaDaMetropole plantaDaMetropole(Povoado metro) {
 		PlantaDaMetropole guardada = this.metropoles.get(metro.semente());
@@ -643,7 +693,7 @@ public final class Rodovias {
 		}
 		Aeroportos.Sitio sitio = this.aeroportos.aeroportos().sitio(metro);
 		List<Trecho> rodovias = this.rodoviasDaCidade(metro);
-		return this.metropoles.computeIfAbsent(metro.semente(), chave -> PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias,
+		return this.metropoles.guardar(metro.semente(), () -> PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias,
 				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda, this.comercio));
 	}
 
@@ -667,22 +717,29 @@ public final class Rodovias {
 
 	/**
 	 * O prédio desenhado inteiro, com o estrago (Arquiteto), feito uma vez e guardado. Desde o M4A2h-b (10/10/2026), com o que a queda de
-	 * avião dentro da metrópole fez nele (o corte, o fogo, o bairro queimado): achado AQUI, antes do computeIfAbsent (a crítica do M4A2h, o
+	 * avião dentro da metrópole fez nele (o corte, o fogo, o bairro queimado): achado AQUI, antes da conta guardada (a crítica do M4A2h, o
 	 * risco do "desenho decidido por quem pede primeiro"), e não passado por quem chama: as 13 chamadas (a Construcao, as vagas, as
 	 * paleteiras, os aviões, as máquinas, o dev) recebem o mesmo Volume, peça quem pedir primeiro. O guardado refeito depois de a lista
 	 * recomeçar sai igual.
 	 */
 	public Volume volume(Predio p, List<Explosao> explosoes) {
-		if (this.volumes.size() > VOLUMES) {
-			this.volumes.clear();
-		}
 		Volume guardado = this.volumes.get(p.semente());
 		if (guardado != null) {
 			return guardado;
 		}
-		// fora do computeIfAbsent dos volumes: a planta da metrópole é de outro mapa (um computeIfAbsent nunca chama outro no mesmo mapa)
+		// fora da conta dos volumes: a queda lê a planta da metrópole, que é outro guardado (a conta só faz o desenho, puro)
 		Arquiteto.NaQueda queda = this.naQueda(p);
-		return this.volumes.computeIfAbsent(p.semente(), chave -> this.comAParte3(() -> Arquiteto.projetar(p, explosoes, queda)));
+		return this.volumes.guardar(p.semente(), () -> this.comAParte3(() -> Arquiteto.projetar(p, explosoes, queda)));
+	}
+
+	/**
+	 * Os guardados por bytes deste mundo, na ordem em que se esvaziam sem soltar os de depois (os volumes e as sinalizações leem as plantas):
+	 * as medidas e as provas da B1 (o PesoDosGuardadosTest, o OrcamentoDosGuardadosTest, o RuaVelhaDoBloqueioTest). Para ler e para os
+	 * testes; o jogo nunca esvazia um guardado à mão.
+	 */
+	public List<GuardadoPorBytes<Long, ?>> guardadosPorBytes() {
+		return List.of(this.volumes, this.bloqueiosDasCidades, this.sinaisDasCidades, this.sinaisDasRodovias, this.vilas, this.ruinas,
+				this.postos, this.metropoles);
 	}
 
 	/**
@@ -705,7 +762,7 @@ public final class Rodovias {
 
 	/** A planta da ruína, feita uma vez e guardada. */
 	public PlantaDaRuina plantaDaRuina(Povoado ruina) {
-		return this.ruinas.computeIfAbsent(ruina.semente(), chave -> {
+		return this.ruinas.guardar(ruina.semente(), () -> {
 			int r = ruina.raio() + 32;
 			List<Trecho> rodovias = new ArrayList<>(this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0));
 			rodovias.addAll(this.aeroportos.acessosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0));
@@ -716,10 +773,7 @@ public final class Rodovias {
 
 	/** O mobiliário das ruas de uma vila ou metrópole (Sinalizacao), feito uma vez e guardado. */
 	public Sinalizacao sinalizacao(Povoado cidade) {
-		if (this.sinaisDasCidades.size() > SINAIS) {
-			this.sinaisDasCidades.clear();
-		}
-		return this.sinaisDasCidades.computeIfAbsent(cidade.semente(), chave -> {
+		return this.sinaisDasCidades.guardar(cidade.semente(), () -> {
 			List<Trecho> perto = this.rodoviasDaCidade(cidade);
 			return this.comAParte3(() -> cidade.tipo() == Povoados.Tipo.METROPOLE
 					? Sinalizacao.daMetropole(this.plantaDaMetropole(cidade), this.povoados, this.greide, this.desgaste, perto)
@@ -729,7 +783,7 @@ public final class Rodovias {
 
 	/**
 	 * Os bloqueios policiais da vila ou da metrópole (M4A3, Bloqueios), feitos uma vez e guardados. A sinalização e a planta são pedidas
-	 * antes, fora do computeIfAbsent (um computeIfAbsent nunca chama outro no mesmo mapa).
+	 * antes, fora da conta (o get, a conta e o guardarSeNaoTem: duas threads podem fazer a mesma conta, e as duas recebem o que ficou).
 	 */
 	public Bloqueios bloqueios(Povoado cidade) {
 		if (!this.m4a3) {
@@ -739,15 +793,11 @@ public final class Rodovias {
 		if (guardados != null) {
 			return guardados;
 		}
-		if (this.bloqueiosDasCidades.size() > SINAIS) {
-			this.bloqueiosDasCidades.clear();
-		}
 		Sinalizacao sinal = this.sinalizacao(cidade);
 		Bloqueios novos = cidade.tipo() == Povoados.Tipo.METROPOLE
 				? Bloqueios.daMetropole(this.plantaDaMetropole(cidade), sinal, this.povoados, this.greide, this.desgaste)
 				: Bloqueios.daVila(this.planta(cidade), sinal, this.povoados, this.greide, this.desgaste);
-		Bloqueios antes = this.bloqueiosDasCidades.putIfAbsent(cidade.semente(), novos);
-		return antes != null ? antes : novos;
+		return this.bloqueiosDasCidades.guardarSeNaoTem(cidade.semente(), novos);
 	}
 
 	/** Os bloqueios das vilas e metrópoles perto do retângulo (o círculo mais 24) com alguma peça nele. */
@@ -803,10 +853,7 @@ public final class Rodovias {
 	 * metrópole da ponta (seria calculada longe dela, a até 4 km): a PARE do fim da rodovia é da metrópole.
 	 */
 	public Sinalizacao sinalizacaoDaRodovia(Trecho rodovia) {
-		if (this.sinaisDasRodovias.size() > SINAIS) {
-			this.sinaisDasRodovias.clear();
-		}
-		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(), chave -> {
+		return this.sinaisDasRodovias.guardar(rodovia.semente(), () -> {
 			// as placas longe das passagens, e as reservas da cancela junto das do mobiliário (M4A1a: só geometria)
 			PassagensDaRodovia p = this.ferroviaNoChao.passagens(rodovia);
 			return Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios(), p.evitar(),
@@ -860,8 +907,8 @@ public final class Rodovias {
 
 	/** A planta da rodovia (os postos da beira dela), feita uma vez e guardada. */
 	public PlantaDaRodovia plantaDaRodovia(Trecho rodovia) {
-		return this.postos.computeIfAbsent(rodovia.semente(),
-				chave -> PlantaDaRodovia.de(rodovia, this.povoados, this.greide, this.desgaste, this.ferroviaNoChao.fonteDeTrilhos()));
+		return this.postos.guardar(rodovia.semente(),
+				() -> PlantaDaRodovia.de(rodovia, this.povoados, this.greide, this.desgaste, this.ferroviaNoChao.fonteDeTrilhos()));
 	}
 
 	/**

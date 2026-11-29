@@ -18,8 +18,6 @@ import com.devilsden.ruinas.povoado.Povoados;
  * estado com o giro). Guardadas por mundo (o de(Rodovias) das frentes).
  */
 public final class Rede implements Fonte {
-	static final PorMundo<SubestacoesDoMundo> SUBESTACOES = new PorMundo<>(SubestacoesDoMundo::de);
-	static final PorMundo<LinhasDoMundo> LINHAS = new PorMundo<>(LinhasDoMundo::de);
 
 	@Override
 	public String nome() {
@@ -29,7 +27,7 @@ public final class Rede implements Fonte {
 	@Override
 	public List<Coisa> coisas(Rodovias r, int x0, int z0, int x1, int z1) {
 		List<Coisa> l = new ArrayList<>();
-		for (SubestacoesDasCidades.Sitio s : SUBESTACOES.de(r).subestacoes(x0, z0, x1, z1)) {
+		for (SubestacoesDasCidades.Sitio s : SubestacoesDoMundo.de(r).subestacoes(x0, z0, x1, z1)) {
 			int[] q = s.retangulo();
 			double mx = (q[0] + q[2]) / 2.0;
 			double mz = (q[1] + q[3]) / 2.0;
@@ -39,7 +37,7 @@ public final class Rede implements Fonte {
 			String forma = s.desenho().forma();
 			l.add(new Coisa("subestacao", mx, mz, forma, Povoados.mistura(forma.hashCode())));
 		}
-		for (LinhasDoMundo.TorreNaLinha tl : LINHAS.de(r).torres(x0, z0, x1, z1)) {
+		for (LinhasDoMundo.TorreNaLinha tl : LinhasDoMundo.de(r).torres(x0, z0, x1, z1)) {
 			LinhasDeTransmissao.Torre t = tl.linha().torres().get(tl.indice());
 			if (t.x() < x0 || t.x() > x1 || t.z() < z0 || t.z() > z1) {
 				continue;

@@ -1,0 +1,11 @@
+# B1 da rota nova (28/11/2026): o mundo de antes preso ao trocar de mundo na mesma sessão (o Rodovias.POR_MUNDO, um mapa fraco pelo
+# ServerLevel cujo valor lê o próprio mundo). Cria o mundo A, sai para o título, cria o B e tira o histograma das classes (depois de um GC
+# completo) com o B aberto. Com o conserto: 1 Rodovias, 1 IntegratedServer e 3 ServerLevel vivos (os do B). Sem ele: 2, 2 e 6 (o A preso).
+# O resultado no saida/roteiro.log (as linhas "[histograma]") e o histograma inteiro em saida/b1-mundos.txt.
+mundo teste_b1_mundo_a 20261003
+esperar 200
+titulo
+mundo teste_b1_mundo_b 20261004
+esperar 200
+histograma b1-mundos
+sair
