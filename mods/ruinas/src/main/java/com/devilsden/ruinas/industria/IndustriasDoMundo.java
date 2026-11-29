@@ -30,7 +30,7 @@ import net.minecraft.server.level.ServerLevel;
  * objeto por Rodovias (o mundo), guardado no próprio Rodovias pelo sitioDaVariacao (o gancho que já existe; o Rodovias não muda).
  * ⛑ A B1 da rota nova (28/11/2026): até ali, o guardado ficava AQUI, num WeakHashMap estático pelo Rodovias, e o valor segurava a chave (os
  * postos e a altura da junção leem o Rodovias): o mapa fraco nunca soltava, e todo mundo que pediu os distritos ficava vivo até o fim da JVM
- * (61% das amostras do JFR no executor dos testes do Carros, o doc 05). No Rodovias, os distritos vivem e morrem com o mundo.
+ * (64 a 88% das amostras do JFR nos executores dos testes do Carros, o doc 05). No Rodovias, os distritos vivem e morrem com o mundo.
  * <p>
  * ⚑ A ordem de leitura: o sítio lê os povoados, a ferrovia, os sítios dos aeroportos, os das pistas de terra (o Pistas do Rodovias: a
  * caixa de cada uma), as QUEDAS de avião (o QuedasDoMundo do Rodovias: a caixa do chão de cada uma), os POSTOS das rodovias (a

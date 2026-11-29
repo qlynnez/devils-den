@@ -1,9 +1,9 @@
 ---
-title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático vive até o fim da suíte
+title: O build inteiro divide a pasta e o executor: parar o bash não para o gradle, e o mundo num campo estático (ou num mapa fraco cujo valor segura a chave) vive até o fim da suíte
 atualizado: 28/11/2026
 forca: ÚTIL
 tema: build
-responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos" · "matei o daemon e o build seguinte deu Failed to remap 55 mods"
+responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu sem memória nas últimas classes" · "como paro um build da vaga?" · "o teste guarda o mundo para os outros casos" · "matei o daemon e o build seguinte deu Failed to remap 55 mods" · "quem segura a memória do executor dos testes?" · "posso guardar isto num WeakHashMap pelo mundo?"
 ---
 
 ## A regra
@@ -13,6 +13,11 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - **O executor dos testes de um módulo é um só para a suíte inteira.** Um mundo guardado num campo estático de um teste (para os outros
   casos da classe) vive até o fim da suíte do módulo e soma com os das outras classes. Solte-o no `@AfterAll`, e não deixe mapas
   estáticos crescendo.
+- **Um mapa fraco só solta se o valor não segura a chave.** O `WeakHashMap` segura o VALOR forte: se o valor lê a chave (um campo, ou
+  uma lambda que a captura), a entrada nunca sai, e o mundo inteiro fica vivo até o fim da JVM. O que é de um mundo se guarda no próprio
+  mundo (o `sitioDaVariacao` do `Rodovias`).
+- **Quem segura se acha pela medida, não pela leitura:** o JFR só com o `jdk.OldObjectSample` e o caminho até a raiz mostra o campo
+  estático que segura cada objeto velho (o doc 05, "A memória dos testes e os guardados por bytes").
 - **O daemon morto no meio deixa a trava do Loom "disowned".** O build seguinte do mesmo projeto refaz o cache do Loom e, no Windows,
   falha se outra sessão tem o `mappings.jar` aberto ("Failed to remap 55 mods", "Failed to setup mappings"). O conserto, sem nenhum
   gradle vivo na pasta: apagar a trava do Loom (`~/.gradle/caches/fabric-loom/.<hash>.lock`) e o `loom-cache` da pasta de build do
@@ -57,6 +62,11 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
   `mappings.jar` aberto por outra sessão. Passou depois de apagar a trava e o `loom-cache` da pasta de build
   (`docs/design/estudos/rota-nova/lista-f6.md`, a lição candidata).
 
+- **28/11/2026, a B1 da rota nova (quem segurava):** o JFR no fim de cada executor do Carros apontou o `IndustriasDoMundo.POR_MUNDO`
+  (de 64 a 88% das amostras): um `WeakHashMap` pelo `Rodovias` cujo valor segurava a chave pelas lambdas dos postos e da junção; e o
+  campo estático do `ArticuladosNoMapaDoJogoTest` (31% no 1º executor). Com o `forkEvery` de 20 e 6.144 MB, o vivo chegava a 3,4 GB, com
+  até 29 `Rodovias` vivos. Os dois soltos, o executor do Carros desceu para 3.072 MB, um só para as 68 classes.
+
 ## Como usar
 - Para parar um build: TaskStop, depois os `java` da pasta e por fim a vaga (só a sua).
 - Se o build seguinte a um daemon parado no meio cair no Loom ("Failed to remap", "Failed to setup mappings"): apague a trava do Loom e o
@@ -64,6 +74,10 @@ responde: "matei o build e o seguinte deu NoClassDefFoundError" · "o build caiu
 - Nenhum gradle na pasta enquanto o build inteiro dela roda: o teste parcial vai para outra pasta, ou espera.
 - Teste que monta um mundo grande para vários casos: `@BeforeAll` para montar e `@AfterAll` para soltar, nunca um campo estático sem
   dono.
+- O que é de um mundo (os distritos, os sítios, as contas pela semente): guarde no próprio `Rodovias` (o `sitioDaVariacao`), nunca num
+  mapa estático, nem fraco.
+- O executor cresce de classe em classe: o init script de medida da B1 (o log do GC, o JFR e o histograma, na pasta de build) diz quem
+  segura antes de subir a memória.
 
 ## Os limites
 - A medida é de um módulo (as Ruínas, com o executor de memória maior). Os outros módulos têm executores menores e caem antes.
