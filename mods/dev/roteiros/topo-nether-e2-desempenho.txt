@@ -1,0 +1,71 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.3): O DESEMPENHO, a medida que fixa os tetos. No centro de uma metropole, a
+# distancia 12, o diretor pausado, o jogador no criativo (o piglin nao mira o criativo: a cena fica parada). Para N de 0, 12, 24 e 48
+# piglins: limpar, encher N, 10 s, e o tique do servidor por 60 s (o "dd criatura tique": o MedidorDoTique, saida/NOME/tique_resumo.csv,
+# a media, a mediana, o p95, o p99 e o pior; uma medida nova joga fora a em curso: a espera de 1.300 tiques). Depois 4 hoglins, 4 wither
+# skeletons e 3 ghasts. Por fim o diretor ligado por 2 min e o FPS (o medir_fps da E1). O custo do proprio diretor sai no log, a cada
+# 60 s ("[nether] o diretor: media ... pior ...").
+# A revisao de 02/12/2026: o "encher" tenta ate 4 N vezes para chegar a N (o "24" tinha dado 21); no fim, 12 piglins com o jogador em
+# SOBREVIVENCIA sendo cacado (a Resistencia V tira o dano, o piglin persegue e ataca): o custo da IA hostil (e2_piglins_12_caca).
+# A regua (PROPOSTA): o teto e' o maior N com a media <= a base + 3 ms e o p99 < 50 ms; o diretor com a media <= 0,2 ms; o FPS a <= 5%.
+limite 55
+distancia 12
+mundo teste_e2_desempenho 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd nether pausar on
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 600
+comando dd nether limpar
+esperar 200
+medir_fps 30 e2_fps_base
+comando dd criatura tique 60 e2_piglins_0
+esperar 1300
+comando dd nether encher piglin 12
+esperar 200
+comando dd criatura tique 60 e2_piglins_12
+esperar 1300
+comando dd nether limpar
+comando dd nether encher piglin 24
+esperar 200
+comando dd criatura tique 60 e2_piglins_24
+esperar 1300
+comando dd nether limpar
+comando dd nether encher piglin 48
+esperar 200
+comando dd criatura tique 60 e2_piglins_48
+esperar 1300
+comando dd nether contagem 64 e2_desempenho_48
+comando dd nether limpar
+comando dd nether encher hoglin 4
+comando dd nether encher wither 4
+comando dd nether encher ghast 3
+esperar 200
+comando dd criatura tique 60 e2_outros_11
+esperar 1300
+comando dd nether limpar
+comando dd nether pausar off
+esperar 1200
+comando dd criatura tique 120 e2_diretor_cheio
+esperar 2500
+medir_fps 30 e2_fps_diretor_cheio
+comando dd nether contagem 128 e2_desempenho_fim
+comando dd nether pausar on
+comando dd nether limpar
+comando effect give @s minecraft:resistance 100000 4 true
+comando gamemode survival
+comando dd nether encher piglin 12 10 16
+esperar 200
+comando dd nether contagem 32 e2_caca_10s
+comando dd criatura tique 60 e2_piglins_12_caca
+esperar 1300
+comando dd nether contagem 32 e2_caca_fim
+comando gamemode creative
+sair

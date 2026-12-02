@@ -21,6 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * biomas: phantom (insônia), patrulha de saqueadores, gato, cerco a vila e mercador ambulante. Os
  * cinco têm o mesmo {@code tick(ServerLevel, boolean, boolean)}; aqui ele não faz nada quando o mundo
  * é gerado com o NOSSO terreno. Em qualquer outro mundo (um mundo comum, o Nether) tudo segue normal.
+ * <p>
+ * Nenhum mob comum; os 4 do Nether (o piglin, o hoglin, o wither skeleton e o ghast) entram pelo DiretorDoNether das Ruínas, e não pelos
+ * biomas nem por estes geradores (o Topo do Nether, etapa 2, 02/12/2026).
  */
 @Mixin({PhantomSpawner.class, PatrolSpawner.class, CatSpawner.class, VillageSiege.class, WanderingTraderSpawner.class})
 public class SemMobsComunsMixin {

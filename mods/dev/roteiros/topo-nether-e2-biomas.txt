@@ -1,0 +1,43 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.2): OS OUTROS TRES POR BIOMA. Nos 5 biomas, a 300 ou mais da borda de toda
+# cidade (o /dd nether ir_longe), mais a borda do vulcao (vulcao_borda: fora dele, a 16 blocos): 1 min parado no chao (o criativo), a
+# contagem de 128. Passa se: hoglins nos 5 biomas e 0 dentro dos discos; ghasts no deserto >= 2x a media dos outros; wither skeleton so'
+# no vulcao e a ate 32 dele; nenhum outro mob do jogo (fora os 4) na contagem (o outros_mobs vazio).
+limite 40
+distancia 12
+mundo teste_e2_biomas 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd nether ir_longe floresta_morta 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_floresta_morta
+comando dd nether ir_longe leito_seco 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_leito_seco
+comando dd nether ir_longe deserto_queimado 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_deserto_queimado
+foto e2_bio_deserto_queimado
+comando dd nether ir_longe ermo_de_pedra 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_ermo_de_pedra
+comando dd nether ir_longe terras_vulcanicas 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_terras_vulcanicas
+foto e2_bio_terras_vulcanicas
+comando dd nether ir_longe vulcao_borda 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_bio_vulcao_borda
+sair

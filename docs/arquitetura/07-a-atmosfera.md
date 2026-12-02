@@ -158,6 +158,10 @@ com as decisões e as correções dos críticos, em `docs/design/estudos/topo-do
   às 23.000, 5,4 vezes, pelo amanhecer do próprio jogo (o `h` do céu já é 0,27), com só +6% da manhã (a régua de 1,3 às 23.000 fica para
   o dono: a especificação, a situação no topo).
 
+- **A etapa 2 (os mobs do Nether, 02/12/2026)** usa o mesmo sinal, o `ehTipoDoErmo`, mas não mexe no céu nem no ciclo: o diretor do
+  Nether põe os piglins, os hoglins, os wither skeletons e os ghasts a qualquer hora e com qualquer luz (o dono não deu regra; a noite é a
+  etapa 4). O como funciona está em [[21-as-criaturas]], seção 10.
+
 ### O comando /clima (operador)
 - `/clima evento <tipo> [segundos]`: começa agora. A erupção vai para o vulcão mais perto.
 - `/clima parar <tipo>`: encerra agora.

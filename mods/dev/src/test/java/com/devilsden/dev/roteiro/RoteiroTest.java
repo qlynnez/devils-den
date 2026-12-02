@@ -520,4 +520,14 @@ class RoteiroTest {
 		}
 		return false;
 	}
+
+	/** O passo "entidades NOME" (o Topo do Nether, etapa 2, a revisão de 02/12/2026): depois do mundo, um nome que vira arquivo em saida/. */
+	@Test
+	void oPassoEntidades() {
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_e2 20261003", "entidades e2_do_ponto", "sair"));
+		assertEquals("entidades", passos.get(1).acao());
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("entidades e2", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades a/b")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades")));
+	}
 }

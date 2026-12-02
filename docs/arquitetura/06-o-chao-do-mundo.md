@@ -63,6 +63,11 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
   reabriu sem o pedido de backup (o roteiro `topo-nether-e1`). O aviso de "experimental" da tela de criar não foi exercitado: o roteiro
   cria pelo `WorldOpenFlows.createFreshLevel`, que não chama o `confirmWorldCreation` (só a `CreateWorldScreen` chama); pelo código, a conta
   de estabilidade é a mesma da reabertura, e as entradas do datapack (o tipo novo) entram com o lifecycle do codec, estável. O `ehMundoDevilsDen` (pelo gerador, só no servidor) continua para quem já o usa.
+- **O `piglin_safe` ligado** (o Topo do Nether, etapa 2, 02/12/2026): o `ermo.json` é a cópia do overworld com UM campo diferente, o
+  `"piglin_safe": true` (o `tipo_de_dimensao()` do `lab/gera_terra.py`; o `ErmoTest` confere o resto igual ao overworld). No 1.20.1 ele só
+  é lido no `AbstractPiglin.isConverting` e no `Hoglin.isConverting`: o piglin e o hoglin do diretor do Nether não viram zumbi nem zoglin
+  ([[21-as-criaturas]], seção 10). Os saves de antes (o tipo `minecraft:overworld`) seguem com o `piglin_safe` falso, e o diretor não age
+  neles.
 - **A bedrock** é a do overworld comum (o `surface_rule` do `ermo.json` começa pelo `minecraft:bedrock_floor`: y = −64 sempre, de −63
   a −60 misturada). Medido em 02/12/2026 com o `/dd bedrock 512` ([[05-ferramentas-de-teste]]): 0 colunas sem bedrock em y = −64 em
   1.048.576 (4.096 chunks inteiros, com as cavernas, as features e as nossas obras).
@@ -135,6 +140,22 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
 - **O servidor dedicado:** a dificuldade e o hardcore do `server.properties` valem na criação do mundo. O `spawn-protection` (padrão
   16) impede quem não é operador de abrir os móveis com loot num quadrado de 33 × 33 em volta do ponto, agora no meio da cidade: o
   guia do servidor recomenda `spawn-protection=0`.
+
+#### A bolha dos 100 blocos, só ao criar o mundo (o Topo do Nether, etapa 2, 02/12/2026)
+
+O dono: "nenhum inimigo a menos de 100 blocos do ponto de nascer, só ao criar o mundo". A `ProtecaoDoInicio` (o mod Terra) é um
+`SavedData` (`devilsden_inicio`, no overworld) com a bolha `ativa` e o tique `ateODia`:
+- o `NascerPelaDificuldadeMixin` chama o `ProtecaoDoInicio.marcar` logo depois do `if (depuracao || !ehMundoDevilsDen) return;`, antes da
+  escolha: vale nos dois ramos (o ponto escolhido e o caminho do jogo). O `setInitialSpawn` só roda no mundo novo: um save existente nunca
+  ganha a bolha. Só no tipo do ermo;
+- o `bloqueia(level, pos)`: com a bolha ativa, a menos de 100 blocos (no plano) do `getSharedSpawnPos` (com o spawnRadius 0, o lugar exato
+  do 1º nascer). **Só os mobs do Nether** (a decisão 3 da especificação da etapa 2): os pesadelos da 1ª noite seguem as regras deles;
+- a vigia (`ProtecaoDoInicio.iniciar`, uma vez por segundo) desliga a bolha DE VEZ quando o primeiro jogador (fora o espectador) passa de
+  100 blocos do ponto, ou no primeiro amanhecer (o começo do dia seguinte ao da criação: o tique 24.000 no mundo novo), o que vier antes.
+  Daí em diante, renascer não protege. O mob que nasce fora e anda para dentro: o diretor do Nether nasce a 116 ou mais durante a bolha e
+  tira do mundo o marcado que entra nela fora da vista de todos (o desvio medido em 02/12/2026, [[21-as-criaturas]], 10.6).
+- a conta pura (`dentro`, `desliga`, `proximoAmanhecer`) no `ProtecaoDoInicioTest`; no jogo, o roteiro `topo-nether-e2-criacao`
+  ([[21-as-criaturas]], 10.6).
 
 ### Sem água comum
 - O terreno (`noise_settings/ermo.json`) tem o nível do mar em -64, o fluido padrão é o ar, e não
@@ -495,6 +516,9 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   quarto delas é toco.
 - **SemMobsComunsMixin:** desliga phantom, patrulha, gato, cerco e mercador nos mundos com este
   terreno ([[sem-mobs-comuns]]). Medido: 0 mobs nas rodadas M1d e M1e.
+- **Os 4 do Nether** (o Topo do Nether, etapa 2, 02/12/2026): o piglin, o hoglin, o wither skeleton e o ghast entram pelo
+  `DiretorDoNether` das Ruínas, não pelos biomas (os `spawners` seguem vazios) nem por estes geradores ([[21-as-criaturas]], seção 10). Os
+  outros mobs do jogo seguem fora: o `/dd nether contagem` lista os "outros mobs" ([[05-ferramentas-de-teste]]).
 - **SemArmadilhaDoRaioMixin** (21/11/2026, a revisão da Alpha): o 6º canal, que o de cima não cobria. Na
   trovoada com chuva, o raio natural do `ServerLevel.tickChunk` punha um cavalo-esqueleto armadilha (que
   vira 4 esqueletos montados com o jogador a 10 blocos) quando o `doMobSpawning` está ligado, e ele fica

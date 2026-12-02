@@ -11,6 +11,7 @@ import java.util.WeakHashMap;
 import com.devilsden.criaturas.entidade.CriaturaDoVirus;
 import com.devilsden.nucleo.som.Material;
 import com.devilsden.nucleo.som.SonsDosMateriais;
+import com.devilsden.terra.RegrasDoNether;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.core.BlockPos;
@@ -125,7 +126,7 @@ public final class OuvidoDaCriatura {
 			return;
 		}
 		Entity fonte = contexto.sourceEntity();
-		if (fonte instanceof CriaturaDoVirus || !valido(evento, contexto)) {
+		if (fonte instanceof CriaturaDoVirus || doNether(fonte) || !valido(evento, contexto)) {
 			return;
 		}
 		Player quem = responsavel(fonte);
@@ -156,6 +157,18 @@ public final class OuvidoDaCriatura {
 				c.ouviu(pos, tipo, quem, raio, d);
 			}
 		}
+	}
+
+	/**
+	 * O barulho é de um mob do Nether (a tag {@code #devilsden_terra:do_nether}), dele ou do projétil dele (a flecha do piglin, a bola de fogo
+	 * do ghast)? O Topo do Nether, etapa 2 (02/12/2026; a correção dos críticos): as cidades ficam cheias de piglins, e sem isto a caçada ao
+	 * jogador se perderia atrás do barulho deles. O ataque dos pesadelos aos mobs do Nether é da etapa 4 (eles miram pela mesma tag).
+	 */
+	public static boolean doNether(@Nullable Entity fonte) {
+		if (fonte instanceof Projectile projetil && projetil.getOwner() != null) {
+			fonte = projetil.getOwner();
+		}
+		return fonte != null && RegrasDoNether.doNether(fonte);
 	}
 
 	/** A regra do jogo para a vibração valer ({@code VibrationSystem.User.isValidVibration}, {@code :376-401}): agachado, o espectador, a lã. */

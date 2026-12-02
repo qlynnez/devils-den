@@ -1,0 +1,39 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.2): UM MUNDO DE ANTES (o tipo minecraft:overworld, como os saves da 0.2.4).
+# O save antigo_overworld_e2 (sem "teste_": o rodada_em.sh nao apaga) e' a copia do antigo_overworld da etapa 1 (o teste_nether_e1 com o
+# level.dat trocado so' no "type" do overworld para minecraft:overworld). Passa se: 0 mob do Nether depois de 1.200 tiques numa metropole
+# (o diretor so' age no tipo do ermo); e o piglin posto a mao (o /dd nether encher) com o jogador de ouro inteiro fica NEUTRO (o mixin nao
+# age: o jogador.csv sem dano), e vira zumbi como no jogo (o piglin_safe false do overworld). E o CONTROLE do ghast sem fogo: as
+# mesmas 3 bolas de fogo do topo-nether-e2-troca, aqui fora do tipo do ermo, quebram blocos e poem fogo (o fogo.json antes e depois).
+limite 20
+distancia 12
+mundo antigo_overworld_e2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_antigo_metropole
+sobrevivencia
+comando item replace entity @s armor.head with minecraft:golden_helmet
+comando item replace entity @s armor.chest with minecraft:golden_chestplate
+comando item replace entity @s armor.legs with minecraft:golden_leggings
+comando item replace entity @s armor.feet with minecraft:golden_boots
+comando dd nether encher piglin 1
+comando dd teste jogador parado 32 e2_antigo_ouro
+esperar 200
+comando dd teste jogador desligar
+comando dd nether contagem 32 e2_antigo_ouro
+esperar 300
+comando dd nether contagem 32 e2_antigo_zumbi
+comando gamemode creative
+comando dd nether fogo 12 e2_antigo_fogo_antes
+comando execute at @s run summon minecraft:fireball ~5 ~10 ~ {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+comando execute at @s run summon minecraft:fireball ~-5 ~10 ~2 {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+comando execute at @s run summon minecraft:fireball ~0 ~10 ~-5 {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+esperar 200
+comando dd nether fogo 12 e2_antigo_fogo_depois
+sair

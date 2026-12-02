@@ -9,7 +9,9 @@
 		"GarrafaNaoPotavelMixin",
 		"NetherDesligadoMixin",
 		"ServidorSemNetherMixin",
-		"NascerPelaDificuldadeMixin"
+		"NascerPelaDificuldadeMixin",
+		"PiglinSemTrocaMixin",
+		"GhastSemFogoMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
