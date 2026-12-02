@@ -37,7 +37,12 @@ import net.minecraft.world.item.Items;
  * <li>o {@code mobInteract} com o lingote na mão devolve PASS e não tira o lingote;</li>
  * <li>um porkchop no chão: o piglin pega (a comida segue como o jogo);</li>
  * <li>o controle, com a chave desligada: o piglin do jogo não ataca quem usa ouro;</li>
- * <li>o kit: com a espada (o tipo do ermo), 1 espada de madeira; sem, nenhuma; e o mundo plano não é do tipo do ermo.</li>
+ * <li>o kit: com a espada (o tipo do ermo), 1 espada de madeira; sem, nenhuma; e o mundo plano não é do tipo do ermo;</li>
+ * <li>(a revisão de 02/12/2026) o ouvido dos pesadelos: o {@code OuvidoDaCriatura.doNether} reconhece o piglin, a flecha com dono piglin
+ * e a bola de fogo com dono ghast, e não o zumbi, o jogador nem a flecha sem dono;</li>
+ * <li>(a revisão) a bola de fogo do ghast sem fogo no ermo: o piglin atingido perde vida, nenhum fogo e o chão inteiro;</li>
+ * <li>(a revisão, a MEDIDA de um buraco que vai ao dono) o piglin que pega uma armadura de ferro do chão a veste e vira persistente (o
+ * {@code Mob.equipItemIfPossible} do jogo): o teste prova o que acontece hoje, até a decisão.</li>
  * </ol>
  */
 public class GameTestsE2 implements FabricGameTest {
@@ -86,6 +91,26 @@ public class GameTestsE2 implements FabricGameTest {
 
 	@AfterBatch(batch = "e2_comida")
 	public void depoisComida(ServerLevel l) {
+		desligar(l);
+	}
+
+	@BeforeBatch(batch = "e2_bola")
+	public void antesBola(ServerLevel l) {
+		ligar(l);
+	}
+
+	@AfterBatch(batch = "e2_bola")
+	public void depoisBola(ServerLevel l) {
+		desligar(l);
+	}
+
+	@BeforeBatch(batch = "e2_persistente")
+	public void antesPersistente(ServerLevel l) {
+		ligar(l);
+	}
+
+	@AfterBatch(batch = "e2_persistente")
+	public void depoisPersistente(ServerLevel l) {
 		desligar(l);
 	}
 
@@ -196,5 +221,102 @@ public class GameTestsE2 implements FabricGameTest {
 		GameTestsV5.sair(ajudante, com);
 		GameTestsV5.sair(ajudante, sem);
 		ajudante.succeed();
+	}
+
+	/** 7: o ouvido dos pesadelos não segue o barulho dos 4 do Nether (nem dos projéteis deles), e segue o resto. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e2_ouvido")
+	public void oOuvidoIgnoraOsDoNether(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		Piglin piglin = piglin(ajudante, new BlockPos(1, 1, 1));
+		net.minecraft.world.entity.monster.Ghast ghast = net.minecraft.world.entity.EntityType.GHAST.create(level);
+		net.minecraft.world.entity.monster.Zombie zumbi = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+		ServerPlayer j = GameTestsV5.jogador(ajudante, new BlockPos(5, 1, 5));
+		net.minecraft.world.entity.projectile.Arrow flechaDoPiglin = new net.minecraft.world.entity.projectile.Arrow(level, piglin);
+		net.minecraft.world.entity.projectile.Arrow flechaDoJogador = new net.minecraft.world.entity.projectile.Arrow(level, j);
+		net.minecraft.world.entity.projectile.Arrow flechaSemDono = new net.minecraft.world.entity.projectile.Arrow(level, 0.0, 0.0, 0.0);
+		net.minecraft.world.entity.projectile.LargeFireball bola = new net.minecraft.world.entity.projectile.LargeFireball(level, ghast, 0.0, -1.0, 0.0, 1);
+		ajudante.assertTrue(com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(piglin), "o piglin");
+		ajudante.assertTrue(com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(ghast), "o ghast");
+		ajudante.assertTrue(com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(flechaDoPiglin), "a flecha do piglin");
+		ajudante.assertTrue(com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(bola), "a bola de fogo do ghast");
+		ajudante.assertTrue(!com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(zumbi), "o zumbi (o controle)");
+		ajudante.assertTrue(!com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(j), "o jogador (o controle)");
+		ajudante.assertTrue(!com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(flechaDoJogador), "a flecha do jogador");
+		ajudante.assertTrue(!com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(flechaSemDono), "a flecha sem dono");
+		ajudante.assertTrue(!com.devilsden.criaturas.percepcao.OuvidoDaCriatura.doNether(null), "nada");
+		GameTestsV0.tirar(ajudante, j, piglin);
+		ajudante.succeed();
+	}
+
+	/** 8: a bola de fogo do ghast no ermo: o dano no piglin atingido continua; nenhum fogo, nenhum bloco quebrado. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e2_bola", timeoutTicks = 100)
+	public void aBolaDoGhastFereSemFogo(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		Piglin alvo = piglin(ajudante, new BlockPos(3, 1, 3));
+		alvo.setNoAi(true);
+		float vidaAntes = alvo.getHealth();
+		int blocosAntes = blocos(ajudante);
+		net.minecraft.world.entity.monster.Ghast ghast = net.minecraft.world.entity.EntityType.GHAST.create(level);
+		net.minecraft.world.entity.projectile.LargeFireball bola = new net.minecraft.world.entity.projectile.LargeFireball(level, ghast, 0.0, -1.0, 0.0, 1);
+		BlockPos acima = ajudante.absolutePos(new BlockPos(3, 4, 3));
+		bola.moveTo(acima.getX() + 0.5, acima.getY(), acima.getZ() + 0.5, 0.0F, 0.0F);
+		bola.setDeltaMovement(0.0, -0.5, 0.0);
+		level.addFreshEntity(bola);
+		GameTestsV0.aoFim(ajudante, 100, alvo, bola);
+		ajudante.runAfterDelay(60, () -> {
+			ajudante.assertTrue(bola.isRemoved(), "a bola não explodiu");
+			ajudante.assertTrue(alvo.isRemoved() || alvo.getHealth() < vidaAntes, "o piglin atingido não perdeu vida: " + alvo.getHealth());
+			int fogo = 0;
+			for (int x = -2; x < 9; x++) {
+				for (int z = -2; z < 9; z++) {
+					for (int y = -2; y < 6; y++) {
+						if (ajudante.getBlockState(new BlockPos(x, y, z)).is(net.minecraft.world.level.block.Blocks.FIRE)) {
+							fogo++;
+						}
+					}
+				}
+			}
+			int chaoQuebrado = blocosAntes - blocos(ajudante);
+			ajudante.assertTrue(fogo == 0, "fogo no ermo: " + fogo);
+			ajudante.assertTrue(chaoQuebrado == 0, "o chão quebrado: " + chaoQuebrado);
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e2_bola] o piglin: a vida de {} para {} ({}), fogo {}, chão quebrado {}", vidaAntes,
+					alvo.getHealth(), alvo.isRemoved() ? "morto" : "vivo", fogo, chaoQuebrado);
+			GameTestsV0.tirar(ajudante, alvo);
+			ajudante.succeed();
+		});
+	}
+
+	/** Os blocos que não são ar nem fogo na caixa da bola (o chão do teste incluído). */
+	static int blocos(GameTestHelper ajudante) {
+		int n = 0;
+		for (int x = -2; x < 9; x++) {
+			for (int z = -2; z < 9; z++) {
+				for (int y = -2; y < 6; y++) {
+					net.minecraft.world.level.block.state.BlockState b = ajudante.getBlockState(new BlockPos(x, y, z));
+					if (!b.isAir() && !b.is(net.minecraft.world.level.block.Blocks.FIRE)) {
+						n++;
+					}
+				}
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * 9: a MEDIDA (a revisão de 02/12/2026): o piglin que pega uma armadura de ferro do chão a veste e vira persistente (o jogo:
+	 * {@code PiglinAi.pickUpItem} → {@code Mob.equipItemIfPossible} → {@code setItemSlotAndDropWhenKilled}). Vai ao dono; o despawn
+	 * desses é da etapa 4.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e2_persistente", timeoutTicks = 300)
+	public void oPiglinQueVesteFicaPersistente(GameTestHelper ajudante) {
+		Piglin piglin = piglin(ajudante, new BlockPos(1, 1, 1));
+		ajudante.assertTrue(!piglin.isPersistenceRequired(), "o piglin do diretor nasceu persistente");
+		ItemEntity peitoral = ajudante.spawnItem(Items.IRON_CHESTPLATE, new BlockPos(3, 1, 1));
+		GameTestsV0.aoFim(ajudante, 300, piglin, peitoral);
+		ajudante.succeedWhen(() -> {
+			ajudante.assertTrue(piglin.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE), "o piglin não vestiu o peitoral");
+			ajudante.assertTrue(piglin.isPersistenceRequired(), "vestiu e não ficou persistente");
+			GameTestsV0.tirar(ajudante, piglin);
+		});
 	}
 }

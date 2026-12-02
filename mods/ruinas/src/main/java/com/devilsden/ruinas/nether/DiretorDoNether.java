@@ -127,20 +127,33 @@ public final class DiretorDoNether {
 	/**
 	 * O AQUECIMENTO (medido em 02/12/2026: o 1º piglin da sessão custou 471 ms num tique só, a "busca das colunas", e nunca mais; o carregar
 	 * das classes e o cérebro do piglin na 1ª vez). No mundo do tipo do ermo, ao abrir o servidor (atrás da tela de carregar), cria e solta um
-	 * de cada um dos 4, sem pôr no mundo: o custo sai do jogo.
+	 * de cada um dos 4, sem pôr no mundo: o custo sai do jogo. Desde a revisão de 02/12/2026 (o pior do 1º minuto ainda a 48 ms), o
+	 * aquecimento passa também pelo resto do caminho do nascer: o {@code finalizeSpawn} e os ajustes, a regra do lugar ({@link
+	 * LugarDoNether#serve}), a linha de vista (o {@code clip}) e o bioma pelos dois caminhos (o chunk carregado e a conta do clima).
 	 */
 	static void aquecer(ServerLevel level) {
 		if (level == null || !DevilsDenTerra.ehTipoDoErmo(level)) {
 			return;
 		}
 		long t0 = System.nanoTime();
+		BlockPos ponto = level.getSharedSpawnPos();
 		for (Mob mob : Mob.values()) {
 			net.minecraft.world.entity.Mob e = LugarDoNether.tipo(mob).create(level);
 			if (e != null) {
-				e.moveTo(0.5, level.getMinBuildHeight() + 1, 0.5, 0.0F, 0.0F);
-				e.discard();
+				e.moveTo(ponto.getX() + 0.5, ponto.getY(), ponto.getZ() + 0.5, 0.0F, 0.0F);
+				try {
+					e.finalizeSpawn(level, level.getCurrentDifficultyAt(ponto), MobSpawnType.NATURAL, null, null);
+					ajustar(e, level.random);
+					LugarDoNether.serve(level, ponto, e.getType());
+					level.clip(new net.minecraft.world.level.ClipContext(e.getEyePosition(), e.position().add(8.0, 2.0, 8.0),
+							net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, e));
+				} finally {
+					e.discard();
+				}
 			}
 		}
+		LugarDoNether.biomas(level).em(ponto.getX(), ponto.getZ());
+		LugarDoNether.biomas(level).em(ponto.getX() + 100_000, ponto.getZ() + 100_000);
 		LugarDoNether.log(String.format(Locale.ROOT, "o aquecimento dos 4 em %.1f ms", (System.nanoTime() - t0) / 1e6));
 	}
 

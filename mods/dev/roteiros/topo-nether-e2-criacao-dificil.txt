@@ -10,6 +10,7 @@ comando weather clear
 esperar 1200
 comando dd nether contagem 200 e2_dificil_60s
 foto e2_dificil_60s
+entidades e2_ent_dificil_d12
 comando gamemode creative
 comando execute at @s run tp @s ~150 ~30 ~
 sincronizar 6000

@@ -5,7 +5,10 @@
 # (3) O drop: a tabela rolada 2.000 vezes aqui e no Nether real (o drops.json) e 200 piglins mortos de verdade (o mortes.json).
 # (4) O ghast sem fogo: 3 bolas de fogo do ghast (o fireball, a forca 1) caem perto, com o mobGriefing ligado: o fogo e os blocos num
 # cubo de 12, antes e depois (o fogo.json).
-limite 25
+# A revisao de 02/12/2026: o nether.json traz o inventario de quem chama e o equipamento dos piglins (onde foram as botas de ouro?); e
+# (5) a carne no chao entre piglins: 3 piglins, 1 morto (o kill) e 3 porkchops e 3 beefs (o controle, fora da piglin_food) postos onde
+# ele morreu: o que sobra 10 s depois (e2_troca_carnes_0 e _10s).
+limite 30
 distancia 12
 mundo teste_e2_troca 20261003 normal
 comando gamerule doDaylightCycle false
@@ -31,6 +34,20 @@ comando dd nether encher piglin 1
 comando execute at @s run summon minecraft:item ~4 ~ ~ {Item:{id:"minecraft:gold_ingot",Count:1b}}
 esperar 300
 comando dd nether contagem 32 e2_troca_lingote
+comando dd nether limpar
+comando dd nether encher piglin 3 8 12
+esperar 40
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:porkchop",Count:1b}}
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:porkchop",Count:1b}}
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:porkchop",Count:1b}}
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:beef",Count:1b}}
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:beef",Count:1b}}
+comando execute at @e[type=minecraft:piglin,limit=1,sort=nearest] run summon minecraft:item ~ ~0.5 ~ {Item:{id:"minecraft:beef",Count:1b}}
+comando kill @e[type=minecraft:piglin,limit=1,sort=nearest]
+esperar 5
+comando dd nether contagem 32 e2_troca_carnes_0
+esperar 200
+comando dd nether contagem 32 e2_troca_carnes_10s
 comando dd nether limpar
 comando dd nether drops 2000 e2_drops
 comando dd nether mortes 200 e2_mortes

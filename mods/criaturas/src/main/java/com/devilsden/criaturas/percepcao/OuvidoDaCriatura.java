@@ -164,7 +164,7 @@ public final class OuvidoDaCriatura {
 	 * do ghast)? O Topo do Nether, etapa 2 (02/12/2026; a correção dos críticos): as cidades ficam cheias de piglins, e sem isto a caçada ao
 	 * jogador se perderia atrás do barulho deles. O ataque dos pesadelos aos mobs do Nether é da etapa 4 (eles miram pela mesma tag).
 	 */
-	static boolean doNether(@Nullable Entity fonte) {
+	public static boolean doNether(@Nullable Entity fonte) {
 		if (fonte instanceof Projectile projetil && projetil.getOwner() != null) {
 			fonte = projetil.getOwner();
 		}

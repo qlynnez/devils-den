@@ -281,6 +281,7 @@ public final class ExecutorRoteiro {
 			case "titulo" -> this.titulo(mc, passo);
 			case "histograma" -> this.histograma(passo);
 			case "ceu" -> this.ceu(mc, passo);
+			case "entidades" -> this.entidades(mc, passo);
 			case "esperar" -> {
 				this.espera = passo.inteiro(0);
 				this.avancar(passo);
@@ -437,6 +438,52 @@ public final class ExecutorRoteiro {
 			this.registrar("[ceu] " + nome + ": " + linha.trim());
 		} catch (Exception e) {
 			this.registrar("ERRO no ceu " + nome + ": " + e);
+		}
+		this.avancar(passo);
+	}
+
+	/**
+	 * O passo "entidades NOME" (o Topo do Nether, etapa 2, a revisão de 02/12/2026: "a cidade se vê infestada do ponto?"): o que o CLIENTE
+	 * conhece e o que ele desenharia pela distância, por tipo, em saida/NOME.txt. A distância de desenho é a do jogo
+	 * ({@code Entity.shouldRender} da câmera: a caixa × 64 × o {@code viewScale}, {@code Entity.java:1516-1532}); o recorte da tela
+	 * (o frustum) fica fora: o número é o teto do que se veria girando a câmera. A 1ª linha: a distância de visão efetiva, o
+	 * {@code viewScale} e a "Distância das entidades"; depois, por tipo: as conhecidas, as desenháveis, a mais perto e a mais longe (da
+	 * câmera, em 3D) e o limite do desenho daquele tipo.
+	 */
+	private void entidades(Minecraft mc, Passo passo) {
+		String nome = passo.texto(0);
+		try {
+			Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
+			Map<String, double[]> porTipo = new java.util.TreeMap<>();
+			for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+				if (e == mc.player || !(e instanceof net.minecraft.world.entity.Mob)) {
+					continue;
+				}
+				String tipo = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+				double[] v = porTipo.computeIfAbsent(tipo, t -> new double[] {0, 0, Double.MAX_VALUE, 0, 0});
+				double d = Math.sqrt(e.distanceToSqr(cam));
+				v[0]++;
+				if (e.shouldRender(cam.x, cam.y, cam.z)) {
+					v[1]++;
+				}
+				v[2] = Math.min(v[2], d);
+				v[3] = Math.max(v[3], d);
+				double caixa = e.getBoundingBox().getSize();
+				v[4] = (Double.isNaN(caixa) ? 1.0 : caixa) * 64.0 * net.minecraft.world.entity.Entity.getViewScale();
+			}
+			StringBuilder b = new StringBuilder();
+			b.append(String.format(Locale.ROOT, "# distancia_efetiva=%d viewScale=%.3f entityDistanceScaling=%.2f camera=%.1f %.1f %.1f%n",
+					mc.options.getEffectiveRenderDistance(), net.minecraft.world.entity.Entity.getViewScale(),
+					mc.options.entityDistanceScaling().get(), cam.x, cam.y, cam.z));
+			b.append("tipo\tconhecidas\tdesenhaveis\tmais_perto\tmais_longe\tlimite_do_desenho\n");
+			for (Map.Entry<String, double[]> en : porTipo.entrySet()) {
+				double[] v = en.getValue();
+				b.append(String.format(Locale.ROOT, "%s\t%d\t%d\t%.1f\t%.1f\t%.1f%n", en.getKey(), (int) v[0], (int) v[1], v[2], v[3], v[4]));
+			}
+			Files.writeString(this.dir.resolve("saida").resolve(nome + ".txt"), b.toString(), StandardCharsets.UTF_8);
+			this.registrar("[entidades] " + nome + ": " + b.toString().replace('\n', ' ').replace('\t', ' '));
+		} catch (Exception e) {
+			this.registrar("ERRO nas entidades " + nome + ": " + e);
 		}
 		this.avancar(passo);
 	}

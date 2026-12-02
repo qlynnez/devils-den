@@ -58,9 +58,12 @@ import net.minecraft.world.phys.Vec3;
  * /dd nether contagem RAIO NOME   saida/NOME/nether.json: os mobs (todos) a até RAIO blocos (no plano) de quem chama, por tipo, por bioma, por
  *                                 povoado (o tipo, o centro e o raio) e "fora", por altura (a rua, o andar coberto, o telhado); os marcados do
  *                                 diretor, os persistentes, os bebês, os zombified_piglin e os zoglin; os inimigos a menos de 100 blocos do
- *                                 ponto de nascer e o estado da bolha (a ProtecaoDoInicio); os alvos de quem chama e o estado do diretor
- * /dd nether encher TIPO N        N do tipo (piglin, hoglin, wither, ghast) a 6 a 10 blocos de quem chama, pelo caminho do diretor (adulto e
- *                                 armado, a marca); para a medida do desempenho
+ *                                 ponto de nascer e o estado da bolha (a ProtecaoDoInicio); os alvos de quem chama e o estado do diretor;
+ *                                 desde a revisão de 02/12/2026: os piglins com o ATTACK_TARGET em quem chama, o equipamento e o inventário
+ *                                 dos piglins do Nether e o inventário de quem chama
+ * /dd nether encher TIPO N [PERTO LONGE]  N do tipo (piglin, hoglin, wither, ghast) a 6 a 10 blocos (ou PERTO a LONGE) de quem chama, pelo
+ *                                 caminho do diretor (adulto e armado, a marca); até 4 N tentativas para chegar a N postos (a revisão de
+ *                                 02/12/2026: o "24" tinha dado 21); para a medida do desempenho e do jogo
  * /dd nether limpar               tira do mundo os marcados do diretor (o discard)
  * /dd nether drops N NOME         rola a tabela entities/piglin N vezes no lugar de quem chama (um bioma do Devils Den) e N vezes no Nether real:
  *                                 saida/NOME/drops.json (os itens, as rolagens com carne, a obsidiana, as proporções)
@@ -84,7 +87,11 @@ final class ComandosNether {
 								.then(Commands.argument("nome", StringArgumentType.word()).executes(ComandosNether::contagem))))
 				.then(Commands.literal("encher")
 						.then(Commands.argument("tipo", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(TIPOS, b))
-								.then(Commands.argument("n", IntegerArgumentType.integer(1, 200)).executes(ComandosNether::encher))))
+								.then(Commands.argument("n", IntegerArgumentType.integer(1, 200)).executes(c -> encher(c, 6, 10))
+										.then(Commands.argument("perto", IntegerArgumentType.integer(2, 120))
+												.then(Commands.argument("longe", IntegerArgumentType.integer(2, 120))
+														.executes(c -> encher(c, IntegerArgumentType.getInteger(c, "perto"),
+																IntegerArgumentType.getInteger(c, "longe"))))))))
 				.then(Commands.literal("limpar").executes(ComandosNether::limpar))
 				.then(Commands.literal("drops")
 						.then(Commands.argument("n", IntegerArgumentType.integer(1, 100000))
@@ -143,6 +150,9 @@ final class ComandosNether {
 		int zoglins = 0;
 		int marcados = 0;
 		int doNether = 0;
+		int comAlvoEmQuemChama = 0;
+		JsonObject equipamentoDosPiglins = new JsonObject();
+		JsonObject inventarioDosPiglins = new JsonObject();
 		double r2 = (double) raio * raio;
 		for (Entity e : level.getEntities((Entity) null, caixa, e -> e instanceof net.minecraft.world.entity.Mob)) {
 			double dx = e.getX() - j.getX();
@@ -173,6 +183,23 @@ final class ComandosNether {
 			}
 			if (m.isBaby()) {
 				bebes++;
+			}
+			if (m instanceof Piglin pg) {
+				if (pg.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET).map(a -> a == j).orElse(false)) {
+					comAlvoEmQuemChama++;
+				}
+				for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+					ItemStack it = pg.getItemBySlot(slot);
+					if (!it.isEmpty()) {
+						mais(equipamentoDosPiglins, BuiltInRegistries.ITEM.getKey(it.getItem()).toString());
+					}
+				}
+				for (int k = 0; k < pg.getInventory().getContainerSize(); k++) {
+					ItemStack it = pg.getInventory().getItem(k);
+					if (!it.isEmpty()) {
+						mais(inventarioDosPiglins, BuiltInRegistries.ITEM.getKey(it.getItem()).toString());
+					}
+				}
 			}
 			BlockPos p = e.blockPosition();
 			mais(porBioma, level.getBiome(p).unwrapKey().map(k -> k.location().toString()).orElse("?") + " " + tipo);
@@ -248,6 +275,19 @@ final class ComandosNether {
 		o.add("povoados_perto", discos);
 		o.addProperty("diretor", DiretorDoNether.estado(level));
 		o.addProperty("inventario_espadas_de_madeira", j.getInventory().countItem(net.minecraft.world.item.Items.WOODEN_SWORD));
+		o.addProperty("piglins_com_alvo_em_quem_chama", comAlvoEmQuemChama);
+		o.add("equipamento_dos_piglins", equipamentoDosPiglins);
+		o.add("inventario_dos_piglins", inventarioDosPiglins);
+		JsonObject inventarioDeQuemChama = new JsonObject();
+		for (int k = 0; k < j.getInventory().getContainerSize(); k++) {
+			ItemStack it = j.getInventory().getItem(k);
+			if (!it.isEmpty()) {
+				inventarioDeQuemChama.addProperty(BuiltInRegistries.ITEM.getKey(it.getItem()).toString(),
+						(inventarioDeQuemChama.has(BuiltInRegistries.ITEM.getKey(it.getItem()).toString())
+								? inventarioDeQuemChama.get(BuiltInRegistries.ITEM.getKey(it.getItem()).toString()).getAsInt() : 0) + it.getCount());
+			}
+		}
+		o.add("inventario_de_quem_chama", inventarioDeQuemChama);
 		try {
 			gravar(pasta(ctx.getSource(), nome).resolve("nether.json"), o);
 		} catch (IOException e) {
@@ -256,7 +296,8 @@ final class ComandosNether {
 		}
 		return dizer(ctx, "[dd] nether contagem " + nome + ": " + porTipo + "; marcados " + marcados + "; do Nether " + doNether + "; zumbis "
 				+ zumbis + "; zoglins " + zoglins + "; persistentes " + persistentes + "; bebês " + bebes + "; inimigos a < 100 do ponto "
-				+ inimigosNoInicio + "; bolha " + ProtecaoDoInicio.de(level).ativa + "; alvos " + alvos + "; por altura " + porAltura);
+				+ inimigosNoInicio + "; bolha " + ProtecaoDoInicio.de(level).ativa + "; alvos " + alvos + "; por altura " + porAltura
+				+ "; piglins com o alvo em quem chama " + comAlvoEmQuemChama);
 	}
 
 	/** A altura do mob: "coberto" (um andar, um interior), "telhado" (a céu aberto, 4 ou mais acima do mais baixo em volta) ou "rua". */
@@ -283,7 +324,7 @@ final class ComandosNether {
 		};
 	}
 
-	static int encher(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+	static int encher(CommandContext<CommandSourceStack> ctx, int perto, int longe) throws CommandSyntaxException {
 		ServerPlayer j = ctx.getSource().getPlayerOrException();
 		ServerLevel level = j.serverLevel();
 		Mob mob = mob(StringArgumentType.getString(ctx, "tipo"));
@@ -292,10 +333,12 @@ final class ComandosNether {
 			return 0;
 		}
 		int n = IntegerArgumentType.getInteger(ctx, "n");
+		int a0 = Math.min(perto, longe);
+		int a1 = Math.max(perto, longe);
 		int postos = 0;
-		for (int i = 0; i < n; i++) {
+		for (int i = 0; i < 4 * n && postos < n; i++) {
 			double a = level.random.nextDouble() * Math.PI * 2.0;
-			double d = 6.0 + level.random.nextDouble() * 4.0;
+			double d = a0 + level.random.nextDouble() * (a1 - a0);
 			int x = (int) Math.floor(j.getX() + Math.cos(a) * d);
 			int z = (int) Math.floor(j.getZ() + Math.sin(a) * d);
 			int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
@@ -303,7 +346,7 @@ final class ComandosNether {
 				postos++;
 			}
 		}
-		return dizer(ctx, "[dd] nether encher: " + postos + " de " + n + " " + mob.name().toLowerCase(Locale.ROOT));
+		return dizer(ctx, "[dd] nether encher: " + postos + " de " + n + " " + mob.name().toLowerCase(Locale.ROOT) + " (a " + a0 + " a " + a1 + ")");
 	}
 
 	static int limpar(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

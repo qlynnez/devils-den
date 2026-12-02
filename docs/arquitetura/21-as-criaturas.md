@@ -2931,10 +2931,10 @@ As saídas em `C:\Users\pedro\.devilsden-build-topo-e2\run\saida\e2_*` (as rodad
   withers, pelo alvo de lá); desde então ele procura o miolo (as 4 amostras a 96 no bioma).
 - **O piglin sem troca** (`topo-nether-e2-troca`, o jogador de ouro inteiro e a Resistência II, 1 piglin a 6,78 blocos): o piglin foi até ele
   (a distância mínima 0,70) e o matou em 8 s (a vida de 20 a 0; a linha `[noite] morte ... por mob, de dia`). Um lingote no chão a 4 blocos
-  de outro piglin, 15 s depois, **seguia no chão** (e as peças de ouro que o jogador soltou ao morrer, também), com 0 zombified_piglin.
+  de outro piglin, 15 s depois, **seguia no chão**, com 0 zombified_piglin.
 - **O mundo de antes** (`topo-nether-e2-antigo`, o tipo `minecraft:overworld`): **0 mob do Nether** depois de 1 min na metrópole; o piglin
-  posto a mão ficou NEUTRO com o jogador de ouro (nunca chegou a menos de 10,67 blocos; a vida caiu só pela queda do voo, de 20 a 9 no tique
-  12, e subiu depois) e **virou zombified_piglin** em 15 s, como o jogo.
+  posto a mão ficou NEUTRO com o jogador de ouro (começou a 6,98 blocos e se afastou até 10,67 a 13,0, sem dano de piglin; a vida caiu só
+  pela queda do voo, de 20 a 9 no tique 12, e subiu depois) e **virou zombified_piglin** em 15 s, como o jogo.
 - **O drop** (o `/dd nether drops 2000` no leito seco e o `/dd nether mortes 200`): a carne em **2.000 de 2.000** rolagens; a carne por tipo
   30,3% / 24,5% / 19,0% / 15,1% / 11,1% (os pesos 30 / 25 / 20 / 15 / 10, todos a menos de 1,2 ponto); o carvão em 685 rolagens (34%), os
   gravetos 2.013; **0 obsidiana**. No Nether real, 2.000 rolagens vazias. Os 200 mortos de verdade: 200 com carne, 0 obsidiana.

@@ -542,6 +542,16 @@ que o `PiglinSemTrocaMixin` corta ([[21-as-criaturas]], seção 10).
 | 3, os gravetos | `stick` | de 0 a 2 |
 
 - **Sem `killed_by_player`:** a carne cai também quando o piglin morre para o hoglin, o wither skeleton ou, na etapa 4, o pesadelo.
+- **O corte é pelo BIOMA, não pelo tipo do ermo** (a revisão de 02/12/2026): os saves da 0.2.4 (o tipo `minecraft:overworld`) têm os
+  mesmos 5 biomas, e lá o piglin posto por ovo ou `/summon` (o diretor não põe nenhum: [[21-as-criaturas]], 10.6, o mundo de antes) e
+  morto antes de virar zombified_piglin (15 s) também solta a carne, o carvão e os gravetos. É a forma da seção 6 da especificação,
+  aceita e anotada; o corte pelo tipo não cabe nas condições de loot do 1.20.1 (pediria uma `LootItemCondition` própria registrada no
+  Terra), e fica para o dono pedir.
+- **A carne de porco no chão é comida de piglin** (a revisão de 02/12/2026; vai ao dono): o `porkchop` (o peso 30, o maior) está na tag
+  `minecraft:piglin_food`, e o piglin vizinho a pega e come (o `PiglinAi.pickUpItem` → `eat`; o `GameTestsE2.oPiglinPegaAComida` prova).
+  As outras 4 carnes não estão na tag. A medida no jogo (o roteiro `topo-nether-e2-troca`, `e2_troca_carnes_*`) está em
+  [[21-as-criaturas]], 10.6. A especificação manda a comida seguir como o jogo: trocar a porkchop do drop ou recusar a comida no
+  `PiglinSemTrocaMixin` é decisão do dono.
 - **Fora da tabela, como o jogo:** a arma e as peças de ouro (8,5% por peça, só morto pelo jogador), o inventário (o que ele pegou do chão);
   o hoglin dá de 2 a 4 porkchops e de 0 a 1 couro; o wither skeleton, o carvão, os ossos e o crânio; o ghast, a lágrima e a pólvora. Nada
   disso tem obsidiana.

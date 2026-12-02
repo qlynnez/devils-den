@@ -24,6 +24,13 @@ public final class ParametrosDoNether {
 	public static final double LONGE_DO_PONTO_DE_NASCER = 24.0;
 	/** O piglin: de cima (o heightmap) até tanto abaixo, todos os lugares válidos da coluna (o telhado, um andar, a rua, o metrô). */
 	public static final int DESCIDA_DO_PIGLIN = 48;
+	/**
+	 * O despawn do jogo é em 3D ({@code Mob.checkDespawn}: o {@code distanceToSqr} até o jogador mais perto, mais de 128 da categoria MONSTER,
+	 * na hora). O anel do diretor sorteia no plano até 128 e o pé do piglin desce até 48: o pé a mais disto em 3D do jogador mais perto é
+	 * recusado (os 128 menos uma folga de caminhada), senão o jogo o apagaria no tique seguinte (o achado da revisão de 02/12/2026: a
+	 * rotatividade de 84 postos para 12 vivos).
+	 */
+	public static final double LONGE_EM_3D = 120.0;
 
 	// ---------------------------------------------------------------- os piglins ("quanto maior a cidade, mais piglins")
 	/** O alvo com o círculo de presença todo dentro do disco: a metrópole 12, a vila metade (6; a decisão 2). */

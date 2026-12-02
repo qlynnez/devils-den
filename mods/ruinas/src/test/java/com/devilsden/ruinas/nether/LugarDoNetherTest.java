@@ -57,4 +57,14 @@ class LugarDoNetherTest {
 		assertTrue(PopulacaoDoNether.arredoresDoVulcao(n, 0, 20));
 		assertFalse(PopulacaoDoNether.arredoresDoVulcao(n, 0, 40));
 	}
+
+	/** O despawn do jogo é em 3D: 127 no plano com 16 de desnível passa dos 128; o diretor recusa o pé a mais de 120 em 3D. */
+	@Test
+	void oPeCabeNoDespawnEm3D() {
+		assertTrue(PopulacaoDoNether.cabeNoDespawn(120.0 * 120.0), "a 120");
+		assertFalse(PopulacaoDoNether.cabeNoDespawn(120.1 * 120.1), "a 120,1");
+		assertFalse(PopulacaoDoNether.cabeNoDespawn(127.0 * 127.0 + 16.5 * 16.5), "127 no plano e 16,5 de desnível: o jogo apagaria");
+		assertTrue(PopulacaoDoNether.cabeNoDespawn(116.0 * 116.0 + 30.0 * 30.0), "a bolha: 116 no plano e 30 de desnível ainda cabem");
+		assertFalse(PopulacaoDoNether.cabeNoDespawn(116.0 * 116.0 + 31.0 * 31.0), "116 no plano e 31 de desnível não");
+	}
 }

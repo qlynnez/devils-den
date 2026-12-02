@@ -200,4 +200,9 @@ public final class PopulacaoDoNether {
 	public static boolean zonaDoWither(Biomas biomas, int x, int z) {
 		return biomas.em(x, z) == Bioma.VULCAO || arredoresDoVulcao(biomas, x, z);
 	}
+
+	/** A conta pura: o pé a {@code d2} (ao quadrado, em 3D) do jogador mais perto fica a até {@link ParametrosDoNether#LONGE_EM_3D}? */
+	public static boolean cabeNoDespawn(double d2) {
+		return d2 <= ParametrosDoNether.LONGE_EM_3D * ParametrosDoNether.LONGE_EM_3D;
+	}
 }

@@ -168,6 +168,10 @@ public final class LugarDoNether {
 		if (level.getSharedSpawnPos().closerToCenterThan(centro, LONGE_DO_PONTO_DE_NASCER)) {
 			return null;
 		}
+		net.minecraft.world.entity.player.Player maisPerto = level.getNearestPlayer(centro.x, centro.y, centro.z, -1.0, false);
+		if (maisPerto == null || !PopulacaoDoNether.cabeNoDespawn(maisPerto.distanceToSqr(centro))) {
+			return null;
+		}
 		return foraDaVistaDeTodos(level, centro, tipo.getHeight()) ? pes : null;
 	}
 
