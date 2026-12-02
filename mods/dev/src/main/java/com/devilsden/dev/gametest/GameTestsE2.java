@@ -311,12 +311,17 @@ public class GameTestsE2 implements FabricGameTest {
 	public void oPiglinQueVesteFicaPersistente(GameTestHelper ajudante) {
 		Piglin piglin = piglin(ajudante, new BlockPos(1, 1, 1));
 		ajudante.assertTrue(!piglin.isPersistenceRequired(), "o piglin do diretor nasceu persistente");
-		ItemEntity peitoral = ajudante.spawnItem(Items.IRON_CHESTPLATE, new BlockPos(3, 1, 1));
+		ItemEntity peitoral = ajudante.spawnItem(Items.IRON_CHESTPLATE, new BlockPos(2, 1, 1));
 		GameTestsV0.aoFim(ajudante, 300, piglin, peitoral);
-		ajudante.succeedWhen(() -> {
-			ajudante.assertTrue(piglin.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE), "o piglin não vestiu o peitoral");
-			ajudante.assertTrue(piglin.isPersistenceRequired(), "vestiu e não ficou persistente");
+		ajudante.runAfterDelay(260, () -> {
+			String estado = "o peitoral no chão " + !peitoral.isRemoved() + ", o peito " + piglin.getItemBySlot(EquipmentSlot.CHEST) + ", a mão "
+					+ piglin.getMainHandItem() + ", persistente " + piglin.isPersistenceRequired() + ", pega item " + piglin.canPickUpLoot()
+					+ ", o inventário " + piglin.getInventory();
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e2_persistente] {}", estado);
+			ajudante.assertTrue(piglin.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE), "o piglin não vestiu o peitoral: " + estado);
+			ajudante.assertTrue(piglin.isPersistenceRequired(), "vestiu e não ficou persistente: " + estado);
 			GameTestsV0.tirar(ajudante, piglin);
+			ajudante.succeed();
 		});
 	}
 }
