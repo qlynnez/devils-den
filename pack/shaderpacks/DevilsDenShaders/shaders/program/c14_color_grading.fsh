@@ -44,7 +44,7 @@ uniform vec2 view_pixel_size;
 #include "/include/utility/color.glsl"
 
 // Devils Den Shaders: a Atmosfera e a noite (os numeros do quadro vem do vertice)
-#if defined WORLD_OVERWORLD && !defined DISTANT_HORIZONS && (defined DD_NEBLINA || defined DD_CEU_FECHADO || defined DD_NOITE || defined DD_BRILHO_DO_JOGO)
+#if defined WORLD_OVERWORLD && !defined DISTANT_HORIZONS && (defined DD_NEBLINA || defined DD_CEU_FECHADO || defined DD_NOITE || defined DD_BRILHO_DO_JOGO || defined DD_CEU_DO_NETHER)
 	#define DD_ATIVO
 #endif
 
@@ -78,8 +78,23 @@ vec3 dd_atmosfera(vec3 cor, vec2 coord, float depth, bool e_ceu) {
 		vec3 dir = normalize(cena);
 		float horizonte = dir.y > 0.0 ? smoothstep(0.0, dd_neblina.w, 16.0 / max(dir.y, 1e-3)) : 1.0;
 		vec3 fechado = mix(skyColor, dd_neblina_cor, horizonte);
+		#ifdef DD_CEU_DO_NETHER
+		srgb = fechado; // o Topo do Nether: o ceu e' exatamente o do jogo (a cor do bioma no alto, a neblina no horizonte)
+		#else
 		srgb = mix(srgb, fechado, 0.85 * dd_ceu.x);
+		#endif
 	}
+
+	#ifdef DD_CEU_DO_NETHER
+	// a neblina de borda do Photon (a do d4, desligada la' com o ceu do Nether), aqui na cor da neblina do jogo: o terreno longe some na
+	// mesma cor do horizonte, sem a faixa azul da atmosfera do Photon (a mesma conta do border_fog do simple_fog.glsl, com o far do jogo)
+	if (!e_ceu && depth >= hand_depth) {
+		vec3 dir_b = normalize(cena);
+		float borda = exp2(-8.0 * pow8(cubic_length(cena.xz) / dd_neblina.w));
+		      borda = mix(borda, 1.0, 0.75 * dampen(linear_step(0.0, 0.2, dir_b.y)));
+		srgb = mix(dd_neblina_cor, srgb, borda);
+	}
+	#endif
 
 	// a neblina da Atmosfera (a manha a 40 blocos, a poeira a 18, a areia a 9, as cinzas a 2,5)
 	float neblina = dd_neblina_do_jogo(d, dd_neblina.x, dd_neblina.y) * dd_neblina.z;

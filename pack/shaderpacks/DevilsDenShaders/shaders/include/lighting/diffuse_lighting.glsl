@@ -106,7 +106,15 @@ vec3 get_diffuse_lighting(
 
 	// Sunlight/moonlight
 
-#ifdef SHADOW
+#if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER
+	// Devils Den (o Topo do Nether, etapa 1, 02/12/2026; a correcao dos criticos): sem o sol, a luz direta vira difusa, a mesma energia
+	// (o light_color, com a curva do dia do Photon) sem direcao e sem sombra: o ceu fechado do Nether ilumina por igual. Pesa pela luz do
+	// ceu do bloco (o pow4 do caminho sem sombra do Photon), pela oclusao e pelo sombreado de cada face; DD_LUZ_DIFUSA calibra contra o
+	// Minimo (a luma da rua ao meio-dia a +-8%, a medida da etapa 1).
+	vec3 diffuse = vec3(DD_LUZ_DIFUSA * directional_lighting * ao * pow4(light_levels.y));
+
+	lighting += diffuse;
+#elif defined SHADOW
 	vec3 diffuse = vec3(lift(max0(NoL), 0.25 * rcp(SHADING_STRENGTH)) * (1.0 - 0.5 * material.sss_amount));
 	vec3 bounced = 0.033 * (1.0 - shadows) * (1.0 - 0.1 * max0(normal.y)) * pow1d5(ao + eps) * pow4(light_levels.y) * BOUNCED_LIGHT_I;
 	vec3 sss = sss_approx(material.albedo, material.sss_amount, material.sheen_amount, mix(sss_depth, 0.0, shadow_distance_fade), LoV, shadows.x);

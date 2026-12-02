@@ -1,7 +1,7 @@
 {
   "dimensions": {
     "minecraft:overworld": {
-      "type": "minecraft:overworld",
+      "type": "devilsden_terra:ermo",
       "generator": {
         "type": "minecraft:noise",
         "settings": "devilsden_terra:ermo",

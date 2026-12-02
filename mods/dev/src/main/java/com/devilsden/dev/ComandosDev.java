@@ -8,6 +8,7 @@ import java.util.function.Predicate;
 import com.devilsden.dev.mapa.AmostraBiomas;
 import com.devilsden.dev.mapa.MapaPlanta;
 import com.devilsden.dev.mapa.MapaPovoados;
+import com.devilsden.dev.mapa.TarefaBedrock;
 import com.devilsden.dev.mapa.TarefaMapa;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
@@ -85,6 +86,11 @@ public final class ComandosDev {
 						.then(Commands.argument("raio", IntegerArgumentType.integer(16, 2048))
 								.then(Commands.argument("nome", StringArgumentType.word())
 										.executes(ComandosDev::mapa))))
+				// o Topo do Nether, etapa 1 (02/12/2026): as colunas sem bedrock em y = −64 (o esperado é 0), em saida/NOME.txt
+				.then(Commands.literal("bedrock")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(16, 2048))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(ComandosDev::bedrock))))
 				.then(Commands.literal("ir")
 						.then(Commands.argument("x", IntegerArgumentType.integer())
 								.then(Commands.argument("z", IntegerArgumentType.integer())
@@ -383,6 +389,25 @@ public final class ComandosDev {
 				.then(Commands.argument("yaw", FloatArgumentType.floatArg(-360, 360))
 						.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
 								.executes(executar)));
+	}
+
+	/** O {@code /dd bedrock RAIO NOME} (o Topo do Nether, etapa 1): a TarefaBedrock, aos poucos, como o mapa. */
+	private static int bedrock(CommandContext<CommandSourceStack> ctx) {
+		CommandSourceStack fonte = ctx.getSource();
+		if (TarefaBedrock.emAndamento()) {
+			fonte.sendFailure(Component.literal("[dd] já tem uma contagem da bedrock em andamento"));
+			return 0;
+		}
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		String nome = StringArgumentType.getString(ctx, "nome");
+		try {
+			TarefaBedrock.iniciar(fonte, BlockPos.containing(fonte.getPosition()), raio, nome);
+		} catch (Exception e) {
+			fonte.sendFailure(Component.literal("[dd] não deu para começar a contagem da bedrock: " + e));
+			return 0;
+		}
+		fonte.sendSuccess(() -> Component.literal("[dd] bedrock '" + nome + "' começou (raio " + raio + ")"), false);
+		return 1;
 	}
 
 	private static int mapa(CommandContext<CommandSourceStack> ctx) {

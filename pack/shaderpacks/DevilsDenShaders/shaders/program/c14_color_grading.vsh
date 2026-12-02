@@ -17,7 +17,7 @@
 
 out vec2 uv;
 
-#if defined WORLD_OVERWORLD && !defined DISTANT_HORIZONS && (defined DD_NEBLINA || defined DD_CEU_FECHADO || defined DD_NOITE || defined DD_BRILHO_DO_JOGO)
+#if defined WORLD_OVERWORLD && !defined DISTANT_HORIZONS && (defined DD_NEBLINA || defined DD_CEU_FECHADO || defined DD_NOITE || defined DD_BRILHO_DO_JOGO || defined DD_CEU_DO_NETHER)
 	#define DD_ATIVO
 #endif
 
@@ -87,6 +87,9 @@ void main() {
 	#endif
 
 	dd_ceu = vec4(nublado, mul_mundo, mul_ceu, 0.0);
+	#ifdef DD_CEU_DO_NETHER
+	dd_ceu.x = 1.0; // o Topo do Nether: o ceu fechado sempre ligado (o ceu e' o do jogo); o nublado segue no f_agora acima
+	#endif
 #endif
 
 	gl_Position = vec4(gl_Vertex.xy * 2.0 - 1.0, 0.0, 1.0);

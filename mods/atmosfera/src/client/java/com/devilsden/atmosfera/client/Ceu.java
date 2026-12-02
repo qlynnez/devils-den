@@ -1,10 +1,12 @@
 package com.devilsden.atmosfera.client;
 
+import com.devilsden.atmosfera.CorDoCeu;
 import com.devilsden.atmosfera.NeblinaDaManha;
 import com.devilsden.atmosfera.ParticulasAtmosfera;
 import com.devilsden.atmosfera.SonsAtmosfera;
 import com.devilsden.atmosfera.TagsAtmosfera;
 import com.devilsden.atmosfera.evento.TipoDeEvento;
+import com.devilsden.terra.DevilsDenTerra;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -58,6 +60,8 @@ public final class Ceu {
 	static float cinzas;
 	static float tremor;
 	static float nublado;
+	/** O nível é do tipo do ermo (o Topo do Nether, etapa 1): as misturas mantêm a cor do bioma (CorDoCeu). */
+	static boolean ermo;
 	/** Ao ar livre (vê o céu) ou debaixo de teto. */
 	static boolean aoArLivre = true;
 	/** Debaixo de teto: a distância até o céu aberto mais perto, suavizada (onde a neblina começa). */
@@ -86,6 +90,7 @@ public final class Ceu {
 			return;
 		}
 		agoraNoCliente = level.getGameTime();
+		ermo = DevilsDenTerra.ehTipoDoErmo(level);
 		Vec3 olhos = jogador.getEyePosition();
 		BlockPos posOlhos = BlockPos.containing(olhos);
 		Holder<Biome> bioma = level.getBiome(posOlhos);
@@ -215,21 +220,12 @@ public final class Ceu {
 		return manha > 0.001F || areia > 0.001F || poeira > 0.001F || cinzas > 0.001F || nublado > 0.001F;
 	}
 
-	/** A cor da neblina: a do bioma, puxada para a areia, a poeira, as cinzas ou o céu fechado. */
+	/**
+	 * A cor da neblina: a do bioma, puxada para a areia, a poeira, as cinzas ou o céu fechado (as contas no CorDoCeu). No tipo do ermo, a
+	 * manhã e o céu fechado escalam a própria cor (o vermelho do bioma fica); fora dele, puxam para os cinzas de antes.
+	 */
 	public static float[] cor(float r, float g, float b) {
-		float[] cor = {r, g, b};
-		misturar(cor, 0.30F, 0.31F, 0.33F, nublado * 0.55F);
-		misturar(cor, 0.80F, 0.80F, 0.78F, manha * 0.25F);
-		misturar(cor, 0.55F, 0.55F, 0.52F, poeira * 0.85F);
-		misturar(cor, 0.79F, 0.63F, 0.45F, areia * 0.9F);
-		misturar(cor, 0.09F, 0.08F, 0.07F, cinzas * 0.95F);
-		return cor;
-	}
-
-	private static void misturar(float[] cor, float r, float g, float b, float quanto) {
-		cor[0] = Mth.lerp(quanto, cor[0], r);
-		cor[1] = Mth.lerp(quanto, cor[1], g);
-		cor[2] = Mth.lerp(quanto, cor[2], b);
+		return CorDoCeu.neblina(r, g, b, nublado, manha, poeira, areia, cinzas, ermo);
 	}
 
 	/** O tremor da câmera agora, de 0 a 1. */

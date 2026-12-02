@@ -5,10 +5,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.devilsden.atmosfera.CorDoCeu;
 import com.devilsden.atmosfera.client.Ceu;
+import com.devilsden.terra.DevilsDenTerra;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -18,6 +19,8 @@ import net.minecraft.world.phys.Vec3;
  * - as nuvens ficam mais escuras;
  * - o dia fica mais escuro (a luz do céu que ilumina os blocos cai até 25%).
  * A força vem do Ceu.nublado() (0 a 1, entra em ~5 s). O clarão de cada raio continua o do jogo.
+ * ⚑ No tipo do ermo (o Topo do Nether, etapa 1, 02/12/2026), o céu escurece para a própria cor × 0,45 em vez do cinza, com a mesma força:
+ * o vermelho do bioma fica (CorDoCeu.ceuFechado).
  */
 @Mixin(ClientLevel.class)
 public class CeuNubladoMixin {
@@ -28,9 +31,8 @@ public class CeuNubladoMixin {
 			return;
 		}
 		Vec3 cor = retorno.getReturnValue();
-		double cinza = (cor.x * 0.3 + cor.y * 0.59 + cor.z * 0.11) * 0.45;
-		double quanto = n * 0.75;
-		retorno.setReturnValue(new Vec3(Mth.lerp(quanto, cor.x, cinza), Mth.lerp(quanto, cor.y, cinza), Mth.lerp(quanto, cor.z, cinza * 1.05)));
+		double[] fechado = CorDoCeu.ceuFechado(cor.x, cor.y, cor.z, n, DevilsDenTerra.ehTipoDoErmo((ClientLevel) (Object) this));
+		retorno.setReturnValue(new Vec3(fechado[0], fechado[1], fechado[2]));
 	}
 
 	@Inject(method = "getCloudColor", at = @At("RETURN"), cancellable = true)

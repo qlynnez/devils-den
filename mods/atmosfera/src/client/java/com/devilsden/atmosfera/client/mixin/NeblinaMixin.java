@@ -7,6 +7,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.devilsden.atmosfera.client.Ceu;
+import com.devilsden.terra.DevilsDenTerra;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Camera;
@@ -22,6 +25,10 @@ import net.minecraft.world.level.material.FogType;
  * neblina, muda o começo e o fim dela e puxa a cor conforme o Ceu (manhã, tempestades, cinzas, céu
  * fechado). Debaixo de teto, a neblina começa na parede (Ceu.neblina). Debaixo d'água, na lava, na
  * neve em pó e com cegueira, o jogo decide sozinho.
+ * <p>
+ * ⚑ A chuva do jogo no tipo do ermo (o Topo do Nether, etapa 1, 02/12/2026; as correções dos críticos): o setupColor escurece o R e o G com
+ * (1 − 0,5·chuva) e o B só com (1 − 0,4·chuva), o que puxa a neblina para o azul-cinza e apaga o vermelho. No ermo, a constante 0,4 vira
+ * 0,5: os 3 canais escurecem por igual ({@code CorDoCeu.chuvaNaNeblina}). A trovoada do jogo já escurece os 3 por igual.
  */
 @Mixin(FogRenderer.class)
 public class NeblinaMixin {
@@ -52,6 +59,11 @@ public class NeblinaMixin {
 		fogGreen = cor[1];
 		fogBlue = cor[2];
 		RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0.0F);
+	}
+
+	@ModifyExpressionValue(method = "setupColor", at = @At(value = "CONSTANT", args = "floatValue=0.4F"))
+	private static float devilsden$chuvaPorIgual(float azul, @Local(argsOnly = true) ClientLevel level) {
+		return DevilsDenTerra.ehTipoDoErmo(level) ? 0.5F : azul;
 	}
 
 	private static boolean devilsden$podeMudar(Camera camera) {

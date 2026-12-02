@@ -492,7 +492,7 @@ void main() {
 
 	// Specular highlight
 
-#if (defined WORLD_OVERWORLD || defined WORLD_END) && !defined NO_NORMAL
+#if (defined WORLD_OVERWORLD || defined WORLD_END) && !defined NO_NORMAL && !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER) // Devils Den: sem o brilho do sol
 	fragment_color.rgb += get_specular_highlight(material, NoL, NoV, NoH, LoV, LoH) * light_color * shadows * cloud_shadows;
 #endif
 
