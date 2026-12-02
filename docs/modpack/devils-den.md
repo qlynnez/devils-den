@@ -1,6 +1,6 @@
 ---
 title: Ficha — Devils Den (o jar único com os nossos módulos)
-atualizado: 29/11/2026
+atualizado: 02/12/2026
 cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar), a versão, o lado, as dependências, o que ele mexe no jogo (os mixins), os conflitos conhecidos e por que está no pack
 ---
 
@@ -8,7 +8,7 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 
 - **Nome e origem:** o nosso código, `mods/` deste repositório; na CurseForge, o projeto de mod "Devils Den Core" (preparado em
   20/11/2026, ainda não enviado: [[../curseforge/03-o-projeto-de-mod]]). O id do jar é `devilsden`.
-- **Versão exata:** `devilsden-0.2.4+1.20.1.jar` (71,6 MB; o `mod_version=0.2.4` desde o 36º expresso, 29/11/2026: a versão de teste com a B1 da rota nova, o jogo com menos memória (o mundo de antes solto no fim do servidor, pelo evento `SERVER_STOPPED` da Fabric API, sem mixin; os aviões de 409 para 38 MB); a 0.2.3 veio do 35º, 28/11/2026, com a J2 da jogabilidade (os assentamentos 30% maiores na área) e as frentes F3 e F6 da rota nova; a 0.2.2 veio do 34º, 28/11/2026, com a J1, a J3, a J4, a F1 e a B4; a 0.2.1 do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
+- **Versão exata:** `devilsden-0.2.5+1.20.1.jar` (71,6 MB; o `mod_version=0.2.5` desde o 38º expresso, 02/12/2026: a versão de teste com a etapa 1 do topo do Nether, do 37º expresso (o tipo de dimensão `devilsden_terra:ermo`, só nos mundos novos; o céu vermelho por bioma; o ciclo 50/50 pela claridade; sem sol, lua, estrelas e nuvens), **com mixins novos** (abaixo); a 0.2.4 veio do 36º, 29/11/2026, com a B1 da rota nova, o jogo com menos memória (o mundo de antes solto no fim do servidor, pelo evento `SERVER_STOPPED` da Fabric API, sem mixin; os aviões de 409 para 38 MB); a 0.2.3 veio do 35º, 28/11/2026, com a J2 da jogabilidade (os assentamentos 30% maiores na área) e as frentes F3 e F6 da rota nova; a 0.2.2 veio do 34º, 28/11/2026, com a J1, a J3, a J4, a F1 e a B4; a 0.2.1 do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
   ([[../curseforge/01-o-pacote]]); Fabric, Minecraft 1.20.1.
 - **O que tem dentro:** os 8 módulos, cada um com o próprio `fabric.mod.json`: o `devilsden_nucleo`, o `devilsden_terra`, o
   `devilsden_atmosfera`, o `devilsden_ruinas`, o `devilsden_carros`, o `devilsden_decoracao`, o `devilsden_criaturas` e o
@@ -20,7 +20,15 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   phantom, da patrulha, do gato, do cerco e do mercador desligados; desde 28/11/2026 (a 0.2.2), o ponto de nascer do mundo novo pela
   dificuldade (o `MinecraftServer.setInitialSpawn`, um `@Inject` cancelável na cabeça, só no mundo do Devils Den; ele põe a regra
   `spawnRadius` em 0 quando ela está no padrão). Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
-  `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Nas Criaturas: o bloco posto, a
+  `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Desde 02/12/2026 (a 0.2.5, a etapa 1 do
+  topo do Nether), na Atmosfera: o `CicloMeioAMeioMixin` (o `LevelTimeAccess.getTimeOfDay`, um `@Inject` cancelável na cabeça: o
+  ciclo 50/50, só no tipo `devilsden_terra:ermo`), o único dos novos que roda no servidor; e, só no cliente, o `CeuDoErmoMixin` (o
+  `ClientLevel`: o brilho das estrelas e a cor do céu por bioma), o `SemAstrosMixin` (o `LevelRenderer.renderSky`, sem o sol e sem a
+  lua), o `EfeitosDoErmoMixin` (o `DimensionSpecialEffects`: sem a cor do nascer do sol e sem as nuvens) e o `NeblinaDaNoiteMixin`
+  (o `OverworldEffects.getBrightnessDependentFogColor`: a cor da neblina); o `CeuNubladoMixin` e o `NeblinaMixin` mudaram. **Os de cliente (o céu) só foram provados no cliente de desenvolvimento, não no jar
+  de produção:** a fumaça de 02/12/2026 sobe só o servidor, que não carrega o cliente. A conferir com outro mod: um que também mexa
+  na hora do dia, na cor do céu ou no desenho do sol e da lua (o Iris desenha o céu do jeito dele; a etapa 1 foi medida com e sem o
+  shader). Nas Criaturas: o bloco posto, a
   fogueira, o ouvido do mundo (o `ServerLevel.gameEvent`), a navegação da aranha, o rastreio da entidade e, desde 21/11/2026, o
   evento de nível do servidor (o `ServerLevel.levelEvent`: um `@Inject` cancelável na cabeça, a quebra calada da silenciosa, que só
   desvia o 2001 dentro da zona dela; fora dela, o jogo segue igual); e, desde 22/11/2026, a colisão e o olhar da porta e do alçapão (o
