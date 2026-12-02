@@ -1,7 +1,7 @@
 ---
 title: Topo do Nether, etapa 1 — a especificação (o céu, o ciclo 50/50, sem sol nem lua, a bedrock)
 atualizado: 02/12/2026
-cobre: a especificação da etapa 1 da mudança de rota, escrita pelo workflow wf_928c23e7-5ad (3 leitores, 1 desenhista, 2 críticos) e as decisões do agente sobre as críticas; o pedido é o 00-pedido.md
+cobre: a especificação da etapa 1 e, desde a implementação (02/12/2026, o ramo topo-e1), a situação medida no jogo; a especificação da etapa 1 da mudança de rota, escrita pelo workflow wf_928c23e7-5ad (3 leitores, 1 desenhista, 2 críticos) e as decisões do agente sobre as críticas; o pedido é o 00-pedido.md
 ---
 
 > **As decisões de 02/12/2026 (o agente, sobre o desenho e as críticas; o dono pode mudar qualquer uma):**
@@ -26,6 +26,31 @@ cobre: a especificação da etapa 1 da mudança de rota, escrita pelo workflow w
 >   brilho especular na água, o feixe da luz volumétrica) e passar a energia da luz direta para a luz difusa do céu; a luma da rua
 >   de dia fica dentro de ± 8% da de hoje (as fotos da G1 como base).
 
+
+> **A situação (02/12/2026, o implementador, no ramo `topo-e1`; nada no main):** a etapa 1 inteira está no código e foi medida no jogo
+> (o roteiro `topo-nether-e1`, o mundo novo `teste_nether_e1`, a semente 20261003; o como funciona em
+> [[../../../arquitetura/07-a-atmosfera]], [[../../../arquitetura/06-o-chao-do-mundo]] e [[../../../arquitetura/24-os-graficos]], seção 9):
+> - **o ciclo:** as 36 medidas (3 biomas × 12 horas) batem com a tabela 3.1 (a claridade ± 0,01, a luz exata); o tique 0 é dia;
+> - **o céu:** ao meio-dia, o `getSkyColor` é a cor do JSON (o ermo 140; 74; 63, o deserto 184; 150; 63, o vulcão 92; 46; 96); à
+>   meia-noite, 6% dela; o céu e a neblina passam nas regras da 2.1 a toda hora; nas 36 fotos sem o shader também;
+> - **sem o sol, a lua e as estrelas:** as estrelas 0, o nascer nulo e as nuvens NaN em todas as horas; nenhum disco nas fotos (+1,3 de
+>   luma no máximo, sem o shader; com o shader, o zênite ao meio-dia é 150,0 contra 150,0, e o shader de antes dava o disco a 214,8);
+> - **com o shader:** o céu a ± 2,3 por canal do Mínimo nas 21 fotos; a luz da rua no `DD_LUZ_DIFUSA` 0,60: 95,5 ao meio-dia e 22,4 à
+>   meia-noite, contra 97,0 e 21,6 do shader de antes;
+> - **a bedrock:** 0 colunas sem bedrock em 1.048.576 (o `/dd bedrock 512`); **o mundo reaberto** sem o pedido de backup.
+>
+> **O que não passou na régua e vai ao dono (a trava de coerência; nada calibrado em silêncio):**
+> 1. a neblina às 23.000 fica 5,4 vezes a da meia-noite (o ermo: a luma 27,2 contra 5,0). A causa é o amanhecer do próprio jogo (o `h` da
+>    cor do céu já é 0,27 às 23.000); a parte da manhã é só +6% (às 22.500, +4%, a 1,04 vez a meia-noite). A régua "≤ 1,3 × a
+>    meia-noite" às 23.000 pede apagar o começo do amanhecer, que não é da neblina da manhã;
+> 2. com o shader, o meio-dia da rua já ficava 15,6% acima do Mínimo antes (97,0 contra 83,9): a régua da 7.3 item 5 não passava nem
+>    antes; valeu a da correção dos críticos (± 8% do shader de hoje: −1,6%);
+> 3. com o shader, o terreno do horizonte segue azulado (a luz do céu azul do Photon, fora desta etapa, a seção 8): a faixa de 50-56% da
+>    foto fica +18 no G e +25 no B contra o Mínimo; a faixa azul da borda saiu;
+> 4. o deserto à meia-noite com o shader: B/G 0,51 contra o limite 0,50 (1 em 255; sem o shader passa).
+>
+> Não rodou: o Superplano (a claridade "hoje" fora do ermo: o roteiro só cria o mundo normal; a curva do jogo fica no `CicloTest` e nos
+> GameTests, que seguem no Superplano) e os 214 GameTests (a suíte inteira é do trem).
 
 # Topo do Nether, etapa 1: o céu, o ciclo 50/50, sem sol, sem lua e sem estrelas, a bedrock
 

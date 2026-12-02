@@ -109,8 +109,8 @@ vec3 get_diffuse_lighting(
 #if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER
 	// Devils Den (o Topo do Nether, etapa 1, 02/12/2026; a correcao dos criticos): sem o sol, a luz direta vira difusa, a mesma energia
 	// (o light_color, com a curva do dia do Photon) sem direcao e sem sombra: o ceu fechado do Nether ilumina por igual. Pesa pela luz do
-	// ceu do bloco (o pow4 do caminho sem sombra do Photon), pela oclusao e pelo sombreado de cada face; DD_LUZ_DIFUSA calibra contra o
-	// Minimo (a luma da rua ao meio-dia a +-8%, a medida da etapa 1).
+	// ceu do bloco (o pow4 do caminho sem sombra do Photon), pela oclusao e pelo sombreado de cada face. DD_LUZ_DIFUSA 0,60: medido em
+	// 02/12/2026 na rua da avenida da G1, a luma do meio-dia 95,5 contra 97,0 do shader de antes (-1,6%) e a da meia-noite 22,4 contra 21,6.
 	vec3 diffuse = vec3(DD_LUZ_DIFUSA * directional_lighting * ao * pow4(light_levels.y));
 
 	lighting += diffuse;

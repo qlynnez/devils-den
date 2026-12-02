@@ -1,6 +1,6 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 28/11/2026
+atualizado: 02/12/2026
 cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas); desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest); desde 28/11/2026, a oferta da Floresta Morta para as fazendas (a AR0b da rota nova: o --oferta do lab/analisa_biomas.py, o lab/test_analisa_biomas.py e a prancha ar0b-floresta-faixas.jpg)
 ---
 
@@ -52,6 +52,16 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
   `minecraft:normal`: o botão do tipo de mundo fica com um só (o Devils Den) e o Personalizar fica inativo (o tipo normal não tem
   editor). O preset flat CONTINUA existindo: o servidor de GameTest o pede pelo nome (o Superplano dele), e o `level-type` do
   `server.properties` ainda pode pedir outro tipo no servidor dedicado. O Baú bônus segue sem efeito (o `bonus_chest.json` é `no_op`).
+- **O tipo de dimensão do ermo** (o Topo do Nether, etapa 1, 02/12/2026): o preset põe o overworld no tipo
+  `devilsden_terra:ermo` (`data/devilsden_terra/dimension_type/ermo.json`, gerado pelo `tipo_de_dimensao()` do `lab/gera_terra.py` como
+  cópia EXATA do overworld do jogo: o `effects` segue `minecraft:overworld` e não há `fixed_time`). Ele é só o sinal "este é o mundo do
+  Devils Den", que existe no servidor e no cliente: `DevilsDenTerra.TIPO_ERMO` e `DevilsDenTerra.ehTipoDoErmo(level)`. O céu do Nether
+  e o ciclo 50/50 do mod Atmosfera só agem com ele ([[07-a-atmosfera]]). O `level.dat` guarda o tipo: **só os mundos criados desde a
+  etapa 1** o ganham. O `MundoEstavelMixin` segue valendo com o tipo novo: medido em 02/12/2026, o mundo `teste_nether_e1` reabriu sem
+  o pedido de backup (o roteiro `topo-nether-e1`). O `ehMundoDevilsDen` (pelo gerador, só no servidor) continua para quem já o usa.
+- **A bedrock** é a do overworld comum (o `surface_rule` do `ermo.json` começa pelo `minecraft:bedrock_floor`: y = −64 sempre, de −63
+  a −60 misturada). Medido em 02/12/2026 com o `/dd bedrock 512` ([[05-ferramentas-de-teste]]): 0 colunas sem bedrock em y = −64 em
+  1.048.576 (4.096 chunks inteiros, com as cavernas, as features e as nossas obras).
 
 ### Onde o jogador nasce (a J1 dos ajustes da Alpha, 26/11/2026)
 O pedido do dono, depois de jogar a Alpha 0.2.0 (22/11/2026, `docs/design/04-ajustes-da-alpha.md`): "eu praticamente fiquei andando
@@ -224,12 +234,17 @@ O Fácil vai para o centro da megalópole quando ela existir (a rota nova, em es
 
 | bioma | o chão (topo) | céu / neblina | extra | área (33×33 km, M1h) | pedido do dono |
 |---|---|---|---|---|---|
-| Leito Seco | lama seca, cascalho e areia (medido no M1h, com a argila: lama seca 66%, cascalho 19%, argila 6%, areia 4%). ⚑ Sem argila desde 07/10/2026, a pedido do dono ("quebram a paleta de cores"): as manchas dela viraram lama seca, cascalho ou areia, pelo ruído; as porcentagens novas, a medir | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis sem minério | 41,6% | 40% |
-| Deserto Queimado | areia queimada sobre arenito | alaranjado | arbustos mortos | 20,2% | 20% |
-| Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 18,8% | 20% |
-| Floresta Morta | terra grossa, terra com raízes, cascalho | cinza-esverdeado | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 14,3% | 15% |
-| Terras Vulcânicas | basalto 61%, pedra-negra 32%, magma, escória radioativa | vermelho-escuro | o VULCÃO (abaixo); magma radioativo 1/7, lava 1/30, cinza no ar, som do Nether | 5,1% | 5% |
+| Leito Seco | lama seca, cascalho e areia (medido no M1h, com a argila: lama seca 66%, cascalho 19%, argila 6%, areia 4%). ⚑ Sem argila desde 07/10/2026, a pedido do dono ("quebram a paleta de cores"): as manchas dela viraram lama seca, cascalho ou areia, pelo ruído; as porcentagens novas, a medir | vermelho (desde 02/12/2026: céu #9E5747, neblina #8F4F41; antes, bege) | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis sem minério | 41,6% | 40% |
+| Deserto Queimado | areia queimada sobre arenito | amarelado (desde 02/12/2026: céu #B8963F, neblina #A88A3C; antes, alaranjado) | arbustos mortos | 20,2% | 20% |
+| Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | vermelho (desde 02/12/2026: céu #8C4A3F, neblina #7D4238; antes, cinza pálido) | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 18,8% | 20% |
+| Floresta Morta | terra grossa, terra com raízes, cascalho | vermelho (desde 02/12/2026: céu #703A32, neblina #60322B; antes, cinza-esverdeado) | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 14,3% | 15% |
+| Terras Vulcânicas | basalto 61%, pedra-negra 32%, magma, escória radioativa | roxo, o mais carregado (desde 02/12/2026: céu #5C2E60, neblina #4B2650; antes, vermelho-escuro) | o VULCÃO (abaixo); magma radioativo 1/7, lava 1/30, cinza no ar, som do Nether | 5,1% | 5% |
 
+- **O céu do Topo do Nether** (a etapa 1, 02/12/2026; o dono é daltônico: as cores se conferem por número): a paleta da coluna acima,
+  no `biomas()` do `lab/gera_terra.py`, segue as regras da especificação (`docs/design/estudos/topo-do-nether/01-etapa1-especificacao.md`,
+  2.1), que o `PaletaDoCeuTest` confere no céu e na neblina: vermelho (R ≥ 1,6 G e R ≥ 1,6 B), amarelado no deserto (0,75 R ≤ G ≤
+  0,95 R e B ≤ 0,5 G) e roxo no vulcão (R e B ≥ 1,6 G, B/R de 0,8 a 1,25), com a luma do céu do vulcão (65,3) abaixo da dos outros 4. A
+  água dos biomas não mudou.
 - **Os quatro primeiros saem do clima**, calibrado pelo clima medido
   ([[../aprendizados/calibrar-biomas-pelo-clima-medido]]): leito seco abaixo de uma
   continentalidade; acima, deserto (quente), floresta (fria e úmida) ou ermo (fria e seca).

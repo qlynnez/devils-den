@@ -5,8 +5,10 @@ O dono e' daltonico: as cores se conferem por NUMERO, nunca a olho. Este script 
 - tira a media RGB da faixa de cima (os 15% de cima: so' o ceu, com a camera olhando acima do horizonte) e confere a regra do bioma
   (a secao 2.1): vermelho (R >= 1,6 G e R >= 1,6 B), amarelado (0,75 R <= G <= 0,95 R e B <= 0,5 G) ou roxo (R e B >= 1,6 G,
   0,8 <= B/R <= 1,25);
-- mede o DISCO (o sol ou a lua): o pixel mais claro da faixa contra a media da faixa, em luma (0,3 R + 0,59 G + 0,11 B). Sem disco, o
-  mais claro fica a no maximo 10 acima da media (hoje, o sol passa de 200);
+- mede o DISCO (o sol ou a lua): o pixel mais claro da faixa contra a media da faixa, em luma (0,3 R + 0,59 G + 0,11 B), depois de um
+  filtro de mediana 11 x 11, que apaga os pontos de ate' ~5 pixels (as cinzas no ar, as particulas) e deixa o disco (o sol, a lua: dezenas
+  de pixels). Sem disco, o mais claro fica a no maximo 10 acima da media (hoje, o sol passa de 200). A coluna "pontos" e' o mesmo sem o
+  filtro (as particulas contam);
 - com --faixa A-B (em % da altura), mede outra faixa (o horizonte com o terreno: 70-90);
 - com --contra OUTRA.png, compara a media da mesma faixa nas duas fotos (o shader contra o Minimo: +-8 por canal);
 - com --luma, so' a luma media da foto inteira (a rua).
@@ -24,7 +26,7 @@ try:
 except Exception:                                                      # noqa: BLE001
     pass
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 REGRA_DO_BIOMA = {"ermo_de_pedra": "vermelho", "leito_seco": "vermelho", "floresta_morta": "vermelho",
                   "deserto_queimado": "amarelado", "terras_vulcanicas": "roxo"}
@@ -64,8 +66,10 @@ def faixa(img, de, ate):
     r = sum(p[0] for p in px) / n
     g = sum(p[1] for p in px) / n
     b = sum(p[2] for p in px) / n
-    maior = max(luma(*p[:3]) for p in px)
-    return (r, g, b), maior, luma(r, g, b)
+    filtrado = list(recorte.filter(ImageFilter.MedianFilter(11)).getdata())
+    maior = max(luma(*p[:3]) for p in filtrado)
+    pontos = max(luma(*p[:3]) for p in px)
+    return (r, g, b), maior, luma(r, g, b), pontos
 
 
 def main(argv):
@@ -90,10 +94,10 @@ def main(argv):
     for f in fotos:
         img = Image.open(f).convert("RGB")
         if opc["luma"]:
-            (r, g, b), _, l = faixa(img, 0, 100)
+            (r, g, b), _, l, _ = faixa(img, 0, 100)
             print(f"{os.path.basename(f)}\tluma_media={l:.2f}\trgb=({r:.1f}, {g:.1f}, {b:.1f})")
             continue
-        (r, g, b), maior, l = faixa(img, de, ate)
+        (r, g, b), maior, l, pontos = faixa(img, de, ate)
         linha = (f"{os.path.basename(f)}\tfaixa={opc['faixa']}%\trgb=({r:.1f}, {g:.1f}, {b:.1f})\tR/G={r / max(g, 1e-9):.2f}"
                  f"\tR/B={r / max(b, 1e-9):.2f}\tB/G={b / max(g, 1e-9):.2f}\tluma={l:.1f}\tmais_claro={maior:.1f}"
                  f"\tdisco={'SIM' if maior - l > DISCO_MAXIMO else 'nao'}({maior - l:+.1f})")
@@ -105,7 +109,7 @@ def main(argv):
             linha += f"\t{nome}={'passa' if ok else 'FALHA'}"
             falhou |= not ok
         if opc["contra"]:
-            (r2, g2, b2), _, _ = faixa(Image.open(opc["contra"]).convert("RGB"), de, ate)
+            (r2, g2, b2), _, _, _ = faixa(Image.open(opc["contra"]).convert("RGB"), de, ate)
             d = (r - r2, g - g2, b - b2)
             ok = all(abs(x) <= TOLERANCIA_SHADER for x in d)
             linha += f"\tcontra={os.path.basename(opc['contra'])} d=({d[0]:+.1f}, {d[1]:+.1f}, {d[2]:+.1f}) {'passa' if ok else 'FALHA'}"

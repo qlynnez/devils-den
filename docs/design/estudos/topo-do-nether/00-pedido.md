@@ -1,13 +1,14 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
 atualizado: 02/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; nada implementado ainda
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) implementada no ramo topo-e1 em 02/12/2026, o resto não
 ---
 
 # Topo do Nether: o pedido
 
 > Fiel ao que o dono mandou em 02/12/2026. A lore está em `docs/lore/03-o-teto-do-nether.md`; a memória é a
-> [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo ainda** (o jogo de hoje é a 0.2.4).
+> [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo publicado** (o jogo de hoje é a 0.2.4). A etapa 1 (o céu, o ciclo 50/50, sem sol nem lua, a bedrock) está no
+> ramo `topo-e1` desde 02/12/2026, medida no jogo: [[01-etapa1-especificacao]] (a situação, no topo).
 
 ## O tamanho do pedido (o dono, 02/12/2026)
 
