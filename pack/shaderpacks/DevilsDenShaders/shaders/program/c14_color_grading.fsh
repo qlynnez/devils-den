@@ -34,6 +34,7 @@ uniform float darknessFactor;
 uniform float frameTimeCounter;
 
 uniform float biome_cave;
+uniform int isEyeInWater;
 uniform float time_noon;
 uniform float eye_skylight;
 
@@ -60,6 +61,13 @@ uniform vec3 skyColor;
 
 #include "/include/devilsden/atmosfera.glsl"
 
+#ifdef DD_CEU_DO_NETHER
+// a cegueira e a escuridao no ceu e na borda, como o FogRenderer do jogo escurece a neblina (o getModifiedVoidDarkness ao quadrado)
+float dd_escuro_dos_efeitos() {
+	return (1.0 - blindness) * sqr(1.0 - darknessFactor);
+}
+#endif
+
 // Na tela (linear, rec. 709): o ceu fechado nos pixels do ceu e a neblina do jogo por cima de tudo, misturados em sRGB como o jogo
 vec3 dd_atmosfera(vec3 cor, vec2 coord, float depth, bool e_ceu) {
 	if (dd_neblina.z <= 0.0 && dd_ceu.x <= 0.0) return cor;
@@ -79,7 +87,11 @@ vec3 dd_atmosfera(vec3 cor, vec2 coord, float depth, bool e_ceu) {
 		float horizonte = dir.y > 0.0 ? smoothstep(0.0, dd_neblina.w, 16.0 / max(dir.y, 1e-3)) : 1.0;
 		vec3 fechado = mix(skyColor, dd_neblina_cor, horizonte);
 		#ifdef DD_CEU_DO_NETHER
-		srgb = fechado; // o Topo do Nether: o ceu e' exatamente o do jogo (a cor do bioma no alto, a neblina no horizonte)
+		// o Topo do Nether: o ceu e' exatamente o do jogo (a cor do bioma no alto, a neblina no horizonte). Com a cegueira e a escuridao,
+		// o jogo nem desenha o ceu e a neblina dele escurece (o FogRenderer: a cegueira leva a 0, a escuridao a (1 - fator)^2): o mesmo
+		// fator aqui, porque a troca vem depois da vinheta e da neblina da cegueira do Photon (a revisao de 02/12/2026). Debaixo d'agua
+		// o ceu fica o do Photon (a neblina da agua)
+		if (isEyeInWater == 0) srgb = fechado * dd_escuro_dos_efeitos();
 		#else
 		srgb = mix(srgb, fechado, 0.85 * dd_ceu.x);
 		#endif
@@ -88,11 +100,12 @@ vec3 dd_atmosfera(vec3 cor, vec2 coord, float depth, bool e_ceu) {
 	#ifdef DD_CEU_DO_NETHER
 	// a neblina de borda do Photon (a do d4, desligada la' com o ceu do Nether), aqui na cor da neblina do jogo: o terreno longe some na
 	// mesma cor do horizonte, sem a faixa azul da atmosfera do Photon (a mesma conta do border_fog do simple_fog.glsl, com o far do jogo)
-	if (!e_ceu && depth >= hand_depth) {
+	if (!e_ceu && depth >= hand_depth && isEyeInWater == 0) {
 		vec3 dir_b = normalize(cena);
 		float borda = exp2(-8.0 * pow8(cubic_length(cena.xz) / dd_neblina.w));
 		      borda = mix(borda, 1.0, 0.75 * dampen(linear_step(0.0, 0.2, dir_b.y)));
-		srgb = mix(dd_neblina_cor, srgb, borda);
+		// o escurecimento das cavernas do d4 (o (1 - biome_cave) da cor da borda) e o dos efeitos (a cegueira, a escuridao)
+		srgb = mix(dd_neblina_cor * ((1.0 - biome_cave) * dd_escuro_dos_efeitos()), srgb, borda);
 	}
 	#endif
 

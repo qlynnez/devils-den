@@ -120,13 +120,23 @@ com as decisões e as correções dos críticos, em `docs/design/estudos/topo-do
 
 - **O sinal "este é o mundo do Devils Den"** é o tipo de dimensão `devilsden_terra:ermo` (o mod Terra, [[06-o-chao-do-mundo]], "O tipo
   de mundo"): `DevilsDenTerra.ehTipoDoErmo(level)`, que vale no servidor e no cliente desde o construtor do `Level`. **Todo o código
-  desta seção só age com ele.** Os mundos criados antes (o tipo `minecraft:overworld`), o Superplano dos GameTests, o Nether e o End
-  seguem o jogo. Com o shader, porém, o céu do Nether vale em todo overworld (o shader não sabe o tipo; a decisão 3 de 02/12/2026).
+  desta seção só age com ele.** Nos mundos criados antes (o tipo `minecraft:overworld`), no Superplano dos GameTests, no Nether e no End,
+  o ciclo, as misturas e os astros seguem o jogo. ⚑ **A paleta, não:** as cores moram nos JSON dos biomas, que o jogo relê do datapack a
+  cada carga (o `level.dat` guarda os biomas só pelo nome), então o mundo de antes também ganha o céu vermelho, amarelado e roxo, mas com
+  as misturas do jogo. Medido na revisão de 02/12/2026 (o roteiro `topo-nether-e1-antigo`, o save `antigo_overworld`: a cópia do mundo
+  novo com o `type` trocado para `minecraft:overworld`): o ermo 140; 74; 63 ao meio-dia e 0; 0; 0 à meia-noite; a neblina da noite
+  6,40; 3,38; 4,30 (R/B 1,49, azulada); a manhã cinza às 23.000 (83; 64; 60); as estrelas 0,5, o nascer, as nuvens a 192 e a lua (+227 de
+  luma); 7 das 15 fotos falham a regra do bioma. Vai ao dono (a especificação, decisão 3). Com o shader, além disso, o céu do Nether vale
+  em todo overworld (o shader não sabe o tipo).
 - **O ciclo 50/50** (`ciclo/Ciclo` e o `mixin/CicloMeioAMeioMixin`, um `@Inject` no método default `getTimeOfDay` da interface
   `LevelTimeAccess`, nos dois lados): `tod = frac(d − A·sin(2πd))`, com `d = frac(dayTime/24000 − 0,25)` e `A = 0,25 − acos(0,15)/(2π)
   = 0,0239637`. A claridade da tela (o `getSkyDarken`) passa de 0,6 exatamente nos tiques 0 e 12.000: o claro de 0 a 11.999 e o escuro
   de 12.000 a 23.999. O meio-dia e a meia-noite não mudam; os relógios do projeto (a noite das criaturas, a neblina da manhã, o vento, a
   música) leem o `dayTime` e não mudam. O `isDay` (a cama) vale de 12.313 a 23.687; no tique 0, onde a cama acorda, já é dia.
+  ⚑ **A exceção é a `Percepcao` das criaturas** ([[21-as-criaturas]]): ela lê a luz nos olhos pelo `getMaxLocalRawBrightness`, que desconta
+  o escuro do céu do servidor, e esse muda com a curva. No céu aberto, dentro da janela das criaturas, 394 tiques passam de "claro" (48 a
+  64 blocos de visão) para "penumbra" (16 a 24): de 12.991 a 13.187 e de 22.813 a 23.009; o alcance muda em 2.199 tiques (a luz cai até 2
+  pontos: às 22.500, de 6 para 4). Contado pelas fórmulas do `Ciclo` (a especificação, 3.3); a decisão é do dono.
 - **O céu e a neblina** de cada bioma são os do JSON (a paleta, [[06-o-chao-do-mundo]], "Os biomas"). **As misturas mantêm a cor do
   bioma** (o `CorDoCeu`, puro, usado pelo `Ceu.cor`, pelo `CeuNubladoMixin` e pelo `CeuDoErmoMixin`): o alvo de cada mistura é a própria
   cor escalada, com a força de antes. A manhã: a cor × 1,25 (cada canal até 1; não clareia a noite). Os raios secos: a neblina vai a
@@ -248,8 +258,9 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
 - **A música tocando de noite:** só fora do mundo de cima, no menu, nos créditos e debaixo d'água (de propósito); senão, o mixin não
   entrou (o log do Mixin) ou o relógio do dia está congelado de dia.
 
-- **O céu cinza ou azul num mundo novo do Devils Den:** o mundo foi criado antes da etapa 1 (o tipo `minecraft:overworld` no
-  `level.dat`), ou o preset perdeu o `"type": "devilsden_terra:ermo"`. O passo `ceu` do roteiro escreve o tipo (a coluna `tipo`).
+- **O céu preto à noite, a neblina azulada, a manhã cinza, o sol e as estrelas num mundo do Devils Den:** o mundo foi criado antes da
+  etapa 1 (o tipo `minecraft:overworld` no `level.dat`: a paleta nova chega, as misturas não), ou o preset perdeu o
+  `"type": "devilsden_terra:ermo"`. O passo `ceu` do roteiro escreve o tipo (a coluna `tipo`).
 - **O sol de volta:** o `SemAstrosMixin` não aplicou (o log do Mixin) ou outro mod mexeu na ordem dos `drawWithShader` do `renderSky`.
 
 ## O que conferir antes de mexer

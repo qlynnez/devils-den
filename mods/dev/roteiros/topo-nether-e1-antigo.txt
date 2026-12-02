@@ -1,0 +1,113 @@
+# O Topo do Nether, etapa 1, a revisão (02/12/2026; os achados "a paleta nova também chega aos mundos de antes"): um mundo do tipo
+# minecraft:overworld, como os criados no main antes da etapa, aberto com o mod novo. O save antigo_overworld (sem "teste_": o
+# rodada_em.sh não apaga) é a cópia do teste_nether_e1 com o level.dat trocado só no "type" do overworld (devilsden_terra:ermo ->
+# minecraft:overworld; o generator, com o settings devilsden_terra:ermo, fica como o do main). Os biomas o jogo relê do datapack do
+# mod a cada carga (o level.dat guarda só o nome deles): se o céu e a neblina saírem com a cor nova e as misturas do jogo (o preto
+# da noite, o azul da neblina da noite, as estrelas, o nascer), a paleta vaza para os mundos de antes. O passo "ceu" nos 3 biomas
+# às 0, 6.000, 12.600, 18.000 e 23.000, e a foto (o degrau mínimo, sem o shader).
+limite 40
+mundo antigo_overworld 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+comando clima parar terremoto
+comando ddc graficos degrau minimo
+distancia 12
+esperar 200
+comando dd ir 285 337 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 40
+ceu ea_ermo_de_pedra
+foto ea_ermo_de_pedra_0
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu ea_ermo_de_pedra
+foto ea_ermo_de_pedra_6000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu ea_ermo_de_pedra
+foto ea_ermo_de_pedra_12600
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu ea_ermo_de_pedra
+foto ea_ermo_de_pedra_18000
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu ea_ermo_de_pedra
+foto ea_ermo_de_pedra_23000
+comando dd ir 370 166 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 40
+ceu ea_deserto_queimado
+foto ea_deserto_queimado_0
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu ea_deserto_queimado
+foto ea_deserto_queimado_6000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu ea_deserto_queimado
+foto ea_deserto_queimado_12600
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu ea_deserto_queimado
+foto ea_deserto_queimado_18000
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu ea_deserto_queimado
+foto ea_deserto_queimado_23000
+comando dd ir -464 999 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 40
+ceu ea_terras_vulcanicas
+foto ea_terras_vulcanicas_0
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu ea_terras_vulcanicas
+foto ea_terras_vulcanicas_6000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu ea_terras_vulcanicas
+foto ea_terras_vulcanicas_12600
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu ea_terras_vulcanicas
+foto ea_terras_vulcanicas_18000
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu ea_terras_vulcanicas
+foto ea_terras_vulcanicas_23000
+# a lua e as estrelas olhando para o alto à meia-noite (o mundo de antes: o jogo as desenha)
+comando time set 18000
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 40
+ceu ea_astros
+foto ea_lua_18000_alto
+sair

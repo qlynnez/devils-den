@@ -55,9 +55,11 @@ class CeuDoNetherNoShaderTest {
 		String fsh = ler("program/c14_color_grading.fsh");
 		assertTrue(vsh.contains("|| defined DD_CEU_DO_NETHER)") && fsh.contains("|| defined DD_CEU_DO_NETHER)"), "o DD_ATIVO com o céu do Nether");
 		assertTrue(Pattern.compile("#ifdef DD_CEU_DO_NETHER\\s*\\n\\s*dd_ceu\\.x = 1\\.0;").matcher(vsh).find(), "o céu fechado sempre ligado");
-		assertTrue(Pattern.compile("#ifdef DD_CEU_DO_NETHER\\s*\\n\\s*srgb = fechado;").matcher(fsh).find(),
-				"os pixels do céu exatamente o skyColor e a neblina do jogo (o peso 1,0)");
-		assertTrue(fsh.contains("srgb = mix(dd_neblina_cor, srgb, borda);"), "a borda do terreno na cor da neblina do jogo");
+		assertTrue(fsh.contains("if (isEyeInWater == 0) srgb = fechado * dd_escuro_dos_efeitos();"),
+				"o céu é exatamente o do jogo, escurecido pela cegueira e pela escuridão como a neblina do jogo (a revisão de 02/12/2026)");
+		assertTrue(fsh.contains("return (1.0 - blindness) * sqr(1.0 - darknessFactor);"), "a conta do FogRenderer (o getModifiedVoidDarkness ao quadrado)");
+		assertTrue(fsh.contains("srgb = mix(dd_neblina_cor * ((1.0 - biome_cave) * dd_escuro_dos_efeitos()), srgb, borda);"),
+				"a borda do terreno na cor da neblina do jogo, escura nas cavernas como a do d4");
 		assertTrue(ler("program/d4_deferred_shading.fsh").contains("#if defined BORDER_FOG && " + GUARDA),
 				"a borda azul do Photon (a do d4) desligada com o céu do Nether");
 	}

@@ -57,8 +57,12 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
   cópia EXATA do overworld do jogo: o `effects` segue `minecraft:overworld` e não há `fixed_time`). Ele é só o sinal "este é o mundo do
   Devils Den", que existe no servidor e no cliente: `DevilsDenTerra.TIPO_ERMO` e `DevilsDenTerra.ehTipoDoErmo(level)`. O céu do Nether
   e o ciclo 50/50 do mod Atmosfera só agem com ele ([[07-a-atmosfera]]). O `level.dat` guarda o tipo: **só os mundos criados desde a
-  etapa 1** o ganham. O `MundoEstavelMixin` segue valendo com o tipo novo: medido em 02/12/2026, o mundo `teste_nether_e1` reabriu sem
-  o pedido de backup (o roteiro `topo-nether-e1`). O `ehMundoDevilsDen` (pelo gerador, só no servidor) continua para quem já o usa.
+  etapa 1** o ganham. ⚑ Os biomas, não: o `level.dat` os guarda só pelo nome e o jogo relê os JSON do datapack a cada carga, então a
+  paleta nova (o `sky_color` e o `fog_color`) chega também aos mundos de antes, com as misturas do jogo (medido na revisão de 02/12/2026,
+  [[07-a-atmosfera]]; vai ao dono). O `MundoEstavelMixin` segue valendo com o tipo novo: medido em 02/12/2026, o mundo `teste_nether_e1`
+  reabriu sem o pedido de backup (o roteiro `topo-nether-e1`). O aviso de "experimental" da tela de criar não foi exercitado: o roteiro
+  cria pelo `WorldOpenFlows.createFreshLevel`, que não chama o `confirmWorldCreation` (só a `CreateWorldScreen` chama); pelo código, a conta
+  de estabilidade é a mesma da reabertura, e as entradas do datapack (o tipo novo) entram com o lifecycle do codec, estável. O `ehMundoDevilsDen` (pelo gerador, só no servidor) continua para quem já o usa.
 - **A bedrock** é a do overworld comum (o `surface_rule` do `ermo.json` começa pelo `minecraft:bedrock_floor`: y = −64 sempre, de −63
   a −60 misturada). Medido em 02/12/2026 com o `/dd bedrock 512` ([[05-ferramentas-de-teste]]): 0 colunas sem bedrock em y = −64 em
   1.048.576 (4.096 chunks inteiros, com as cavernas, as features e as nossas obras).

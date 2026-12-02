@@ -10,11 +10,15 @@ O dono e' daltonico: as cores se conferem por NUMERO, nunca a olho. Este script 
   de pixels). Sem disco, o mais claro fica a no maximo 10 acima da media (hoje, o sol passa de 200). A coluna "pontos" e' o mesmo sem o
   filtro (as particulas contam);
 - com --faixa A-B (em % da altura), mede outra faixa (o horizonte com o terreno: 70-90);
+- com --disco A-B, mede o disco noutra faixa que a da cor; --disco auto escolhe pelo nome da foto: *_alto -> 0-100 (a foto inteira:
+  com o shader de antes, olhando para o alto, a lua das 18.000 cai perto da base da foto, em y ~450 de 480, e o sol em y ~436, fora
+  dos 15% de cima; a revisao de 02/12/2026), *_oeste -> 0-50 (o ceu acima do horizonte), o resto -> a faixa da cor. Na foto inteira,
+  uma particula quadrada perto da camera (~9 x 9 px, +15 a +28 de luma) passa pela mediana; o disco de verdade passa de +60;
 - com --contra OUTRA.png, compara a media da mesma faixa nas duas fotos (o shader contra o Minimo: +-8 por canal);
 - com --luma, so' a luma media da foto inteira (a rua).
 
 Uso (o Pillow):
-  python lab/cor_do_ceu.py FOTO [FOTO...] [--regra vermelho|amarelado|roxo|auto] [--faixa 0-15] [--contra OUTRA.png] [--luma]
+  python lab/cor_do_ceu.py FOTO [FOTO...] [--regra vermelho|amarelado|roxo|auto] [--faixa 0-15] [--disco A-B|auto] [--contra OUTRA.png] [--luma]
 O --regra auto tira o bioma do nome da foto (e1_ermo_de_pedra_*, e1_deserto_queimado_*, e1_terras_vulcanicas_*). Sai com 1 se alguma
 regra pedida falha.
 """
@@ -72,12 +76,26 @@ def faixa(img, de, ate):
     return (r, g, b), maior, luma(r, g, b), pontos
 
 
+def disco_da_foto(caminho, pedido, faixa_da_cor):
+    """A faixa onde se mede o disco: a pedida, ou pelo nome da foto com 'auto' (*_alto: a foto inteira; *_oeste: a metade de cima)."""
+    if not pedido:
+        return faixa_da_cor
+    if pedido != "auto":
+        return pedido
+    base = os.path.splitext(os.path.basename(caminho))[0]
+    if base.endswith("_alto"):
+        return "0-100"
+    if base.endswith("_oeste"):
+        return "0-50"
+    return faixa_da_cor
+
+
 def main(argv):
-    fotos, opc = [], {"regra": None, "faixa": "0-15", "contra": None, "luma": False}
+    fotos, opc = [], {"regra": None, "faixa": "0-15", "disco": None, "contra": None, "luma": False}
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--regra", "--faixa", "--contra"):
+        if a in ("--regra", "--faixa", "--disco", "--contra"):
             opc[a[2:]] = argv[i + 1]
             i += 2
             continue
@@ -98,9 +116,14 @@ def main(argv):
             print(f"{os.path.basename(f)}\tluma_media={l:.2f}\trgb=({r:.1f}, {g:.1f}, {b:.1f})")
             continue
         (r, g, b), maior, l, pontos = faixa(img, de, ate)
+        faixa_disco = disco_da_foto(f, opc["disco"], opc["faixa"])
+        l_disco = l
+        if faixa_disco != opc["faixa"]:
+            dd, da = (float(x) for x in faixa_disco.split("-"))
+            _, maior, l_disco, _ = faixa(img, dd, da)
         linha = (f"{os.path.basename(f)}\tfaixa={opc['faixa']}%\trgb=({r:.1f}, {g:.1f}, {b:.1f})\tR/G={r / max(g, 1e-9):.2f}"
                  f"\tR/B={r / max(b, 1e-9):.2f}\tB/G={b / max(g, 1e-9):.2f}\tluma={l:.1f}\tmais_claro={maior:.1f}"
-                 f"\tdisco={'SIM' if maior - l > DISCO_MAXIMO else 'nao'}({maior - l:+.1f})")
+                 f"\tdisco={'SIM' if maior - l_disco > DISCO_MAXIMO else 'nao'}({maior - l_disco:+.1f}; faixa {faixa_disco}%)")
         nome = opc["regra"]
         if nome == "auto":
             nome = regra_do_nome(f)
