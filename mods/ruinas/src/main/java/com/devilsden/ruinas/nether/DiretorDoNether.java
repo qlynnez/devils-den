@@ -19,6 +19,7 @@ import com.devilsden.ruinas.nether.PopulacaoDoNether.Biomas;
 import com.devilsden.ruinas.nether.PopulacaoDoNether.Mob;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.terra.DevilsDenTerra;
+import com.devilsden.terra.ProtecaoDoInicio;
 import com.devilsden.terra.RegrasDoNether;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -92,6 +93,7 @@ public final class DiretorDoNether {
 		final Map<Mob, Integer> postos = new EnumMap<>(Mob.class);
 		long nanos;
 		long pior;
+		int tiradosDaBolha;
 		int tiques;
 	}
 
@@ -115,10 +117,31 @@ public final class DiretorDoNether {
 			}
 		});
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDoNether::tique);
+		ServerLifecycleEvents.SERVER_STARTED.register(servidor -> aquecer(servidor.overworld()));
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
 			MUNDOS.clear();
 			pausado = false;
 		});
+	}
+
+	/**
+	 * O AQUECIMENTO (medido em 02/12/2026: o 1º piglin da sessão custou 471 ms num tique só, a "busca das colunas", e nunca mais; o carregar
+	 * das classes e o cérebro do piglin na 1ª vez). No mundo do tipo do ermo, ao abrir o servidor (atrás da tela de carregar), cria e solta um
+	 * de cada um dos 4, sem pôr no mundo: o custo sai do jogo.
+	 */
+	static void aquecer(ServerLevel level) {
+		if (level == null || !DevilsDenTerra.ehTipoDoErmo(level)) {
+			return;
+		}
+		long t0 = System.nanoTime();
+		for (Mob mob : Mob.values()) {
+			net.minecraft.world.entity.Mob e = LugarDoNether.tipo(mob).create(level);
+			if (e != null) {
+				e.moveTo(0.5, level.getMinBuildHeight() + 1, 0.5, 0.0F, 0.0F);
+				e.discard();
+			}
+		}
+		LugarDoNether.log(String.format(Locale.ROOT, "o aquecimento dos 4 em %.1f ms", (System.nanoTime() - t0) / 1e6));
 	}
 
 	static DoMundo mundo(ServerLevel level) {
@@ -160,10 +183,17 @@ public final class DiretorDoNether {
 		if (!pausado && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
 			for (ServerPlayer j : level.players()) {
 				if (!j.isSpectator() && j.isAlive() && Math.floorMod(level.getGameTime() + j.getUUID().hashCode(), (long) SEGUNDO) == 0) {
+					long a = System.nanoTime();
 					passoDoJogador(level, m, j);
+					lento(a, "o passo do jogador");
 				}
 			}
+			long b = System.nanoTime();
 			buscar(level, m);
+			lento(b, "a busca das colunas");
+			if (level.getGameTime() % SEGUNDO == 3) {
+				esvaziarABolha(level, m);
+			}
 		} else {
 			m.fila.clear();
 		}
@@ -179,6 +209,14 @@ public final class DiretorDoNether {
 		}
 	}
 
+	/** O tique lento (mais de 50 ms) vai ao log com a parte que o fez: a prova do custo (a régua do diretor, a especificação 7.3). */
+	static void lento(long desde, String parte) {
+		long dt = System.nanoTime() - desde;
+		if (dt > 50_000_000L) {
+			LugarDoNether.log(String.format(Locale.ROOT, "tique lento: %.1f ms em %s", dt / 1e6, parte));
+		}
+	}
+
 	/** A conta de um jogador, uma vez por segundo: os alvos, os vivos perto dele e os eventos. */
 	static void passoDoJogador(ServerLevel level, DoMundo m, ServerPlayer j) {
 		List<Povoado> discos = LugarDoNether.discosPerto(level, j.getBlockX(), j.getBlockZ());
@@ -191,6 +229,25 @@ public final class DiretorDoNether {
 				continue;
 			}
 			m.fila.add(new Evento(j.getUUID(), mob, discos));
+		}
+	}
+
+	/**
+	 * A BOLHA DO INÍCIO SEM INIMIGO (o desvio medido em 02/12/2026: o roteiro topo-nether-e2-criacao achou 1 ghast aos 20 s e 1 piglin aos 60 s a
+	 * menos de 100 blocos do ponto, que nasceram fora e entraram andando ou flutuando). Com a bolha ativa, uma vez por segundo, o marcado que
+	 * está dentro dela e fora da vista de todos sai do mundo (o despawn, como o do jogo longe do jogador): ninguém o vê sumir. O que está à
+	 * vista fica até sair dela.
+	 */
+	static void esvaziarABolha(ServerLevel level, DoMundo m) {
+		if (m.vivos.isEmpty() || !ProtecaoDoInicio.de(level).ativa) {
+			return;
+		}
+		for (net.minecraft.world.entity.Mob e : new ArrayList<>(m.vivos)) {
+			if (!e.isRemoved() && ProtecaoDoInicio.bloqueia(level, e.getX(), e.getZ())
+					&& LugarDoNether.foraDaVistaDeTodos(level, e.position(), e.getBbHeight())) {
+				e.discard();
+				m.tiradosDaBolha++;
+			}
 		}
 	}
 
@@ -314,8 +371,8 @@ public final class DiretorDoNether {
 	/** O texto do estado (o {@code /dd nether contagem}). */
 	public static String estado(ServerLevel level) {
 		DoMundo m = MUNDOS.get(level);
-		return m == null ? "o diretor ainda não rodou neste mundo" : String.format(Locale.ROOT, "%d vivos marcados, %d eventos na fila, pausado %s, postos %s",
-				m.vivos.size(), m.fila.size(), pausado, m.postos);
+		return m == null ? "o diretor ainda não rodou neste mundo" : String.format(Locale.ROOT, "%d vivos marcados, %d eventos na fila, pausado %s, postos %s, tirados da bolha %d",
+				m.vivos.size(), m.fila.size(), pausado, m.postos, m.tiradosDaBolha);
 	}
 
 	/** É um mob do diretor? (a marca) */

@@ -19,6 +19,8 @@ class ProtecaoDoInicioTest {
 		assertFalse(ProtecaoDoInicio.dentro(true, 100.0, 0.0), "a 100 libera");
 		assertFalse(ProtecaoDoInicio.dentro(true, 71.0, 71.0), "a 100,4 na diagonal");
 		assertFalse(ProtecaoDoInicio.dentro(false, 0.0, 0.0), "inativa não bloqueia");
+		assertTrue(ProtecaoDoInicio.dentro(true, 115.9, 0.0, 16.0), "a folga do diretor: até 116");
+		assertFalse(ProtecaoDoInicio.dentro(true, 116.0, 0.0, 16.0));
 	}
 
 	@Test

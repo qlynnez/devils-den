@@ -67,8 +67,8 @@ import net.minecraft.world.phys.Vec3;
  * /dd nether mortes N NOME        N piglins de verdade postos e mortos (o kill) no lugar de quem chama: o que caiu no chão, em saida/NOME/mortes.json
  * /dd nether fogo RAIO NOME       saida/NOME/fogo.json: o fogo e os blocos que não são ar num cubo de RAIO (a prova do ghast sem fogo)
  * /dd nether pausar on|off        pausa o diretor (a contagem e a vigia seguem)
- * /dd nether ir_longe BIOMA DIST  voa ao ponto mais perto (em espiral, de 64 em 64, até 12.000) do bioma (vulcao_borda: fora do vulcão, a 16
- *                                 blocos dele) a DIST ou mais da borda de toda cidade e ruína
+ * /dd nether ir_longe BIOMA DIST  voa ao ponto mais perto (em espiral, de 64 em 64, até 12.000) no miolo do bioma (ele e as 4 amostras a 96
+ *                                 blocos no bioma; vulcao_borda: fora do vulcão, a 16 blocos dele) a DIST ou mais da borda de toda cidade e ruína
  * </pre>
  */
 final class ComandosNether {
@@ -363,6 +363,7 @@ final class ComandosNether {
 			List<ItemStack> saiu = new ArrayList<>(tabela.getRandomItems(p));
 			boolean carne = false;
 			java.util.Set<String> nesta = new java.util.TreeSet<>();
+			saiu.removeIf(ItemStack::isEmpty);
 			for (ItemStack s : saiu) {
 				String id = BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
 				itens.merge(id, s.getCount(), Integer::sum);
@@ -500,7 +501,6 @@ final class ComandosNether {
 		ResourceLocation alvo = borda ? null : new ResourceLocation(bioma.contains(":") ? bioma : "devilsden_terra:" + bioma);
 		int x0 = j.getBlockX();
 		int z0 = j.getBlockZ();
-		int qy = net.minecraft.core.QuartPos.fromBlock(64);
 		for (int anel = 0; anel <= 12000; anel += 64) {
 			int passos = Math.max(1, (int) (2 * Math.PI * anel / 64));
 			for (int k = 0; k < passos; k++) {
@@ -513,8 +513,12 @@ final class ComandosNether {
 							|| biomas.em(x - 16, z) == PopulacaoDoNether.Bioma.VULCAO || biomas.em(x, z + 16) == PopulacaoDoNether.Bioma.VULCAO
 							|| biomas.em(x, z - 16) == PopulacaoDoNether.Bioma.VULCAO);
 				} else {
-					serve = level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(x), qy, net.minecraft.core.QuartPos.fromBlock(z)).unwrapKey()
-							.map(key -> key.location().equals(alvo)).orElse(false);
+					// o miolo do bioma (a 1ª rodada, 02/12/2026: sem isto, o ponto mais perto caía na borda e o círculo de 128 pegava pouco do
+					// bioma): o ponto e as 4 amostras a 96 blocos (N, S, L, O) no bioma
+					serve = true;
+					for (int[] d : new int[][] {{0, 0}, {96, 0}, {-96, 0}, {0, 96}, {0, -96}}) {
+						serve &= LugarDoNether.bioma(level, x + d[0], z + d[1]).unwrapKey().map(key -> key.location().equals(alvo)).orElse(false);
+					}
 				}
 				if (!serve) {
 					continue;

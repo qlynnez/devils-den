@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 28/11/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente)
+atualizado: 02/12/2026
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -2800,6 +2800,162 @@ evento 108). No cliente da vítima, a `SustoNaTela`:
 - **O que sobra da corrida da investida no escuro** (a folga e o "vendo-o" de agora cobrem a chegada): a linha do golpe que abre num tique
   ímpar (a esquina a menos de 7 blocos, no tique em que a percepção roda) e o flanco da luz, se ele apaga a tocha com ela a 7,6 a 8 blocos
   atrás; ali a investida ainda avisa (o 102) um tique antes do susto. Fechar de vez pede um portão na investida, fora desta revisão.
+## 10. Os mobs do Nether (o Topo do Nether, etapa 2, 02/12/2026)
+
+O pedido do dono, de 02/12/2026: `docs/design/estudos/topo-do-nether/00-pedido.md` ("Os mobs do Nether" e "O início"); a especificação, com
+as decisões do agente e as correções dos críticos no quadro do topo: `docs/design/estudos/topo-do-nether/02-etapa2-especificacao.md`. Tudo
+desta seção mora no ramo `topo-e2` (a base é o `topo-e1`) e **só age no tipo `devilsden_terra:ermo`** (os mundos criados desde a etapa 1,
+[[06-o-chao-do-mundo]], "O tipo de mundo"): nos saves da 0.2.4 o piglin viraria zumbi em 15 s, e lá nada muda. Todo número é PROPOSTA até a
+medida (o [[medido-no-jogo-vale]]); os medidos estão em 10.6.
+
+### 10.1 Onde mora cada peça
+
+| a peça | o arquivo |
+|---|---|
+| a chave "as regras valem aqui", a tag dos 4 e a marca do diretor | `mods/terra/.../RegrasDoNether.java` (`ativo`, `DO_NETHER`, `MARCA`, `forcarNosTestes`) e `data/devilsden_terra/tags/entity_types/do_nether.json` |
+| o piglin sempre hostil e sem troca | `mods/terra/.../mixin/PiglinSemTrocaMixin.java` (4 injeções no `PiglinAi`) |
+| o ghast sem fogo | `mods/terra/.../mixin/GhastSemFogoMixin.java` (o `LargeFireball.onHit`) |
+| a zumbificação desligada | o `"piglin_safe": true` do `ermo.json`, pelo `tipo_de_dimensao()` do `lab/gera_terra.py` |
+| a bolha dos 100 blocos | `mods/terra/.../ProtecaoDoInicio.java` ([[06-o-chao-do-mundo]], "Onde o jogador nasce") |
+| o diretor, os números, os alvos e o lugar | `mods/ruinas/.../nether/` (`DiretorDoNether`, `ParametrosDoNether`, `PopulacaoDoNether`, `LugarDoNether`, `RegraDaHora`) |
+| o drop do piglin | `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json` ([[22-o-loot]]) |
+| a espada de madeira do kit | `mods/criaturas/.../noite/KitDaPrimeiraNoite.java` (`comEspada`, `darSeFalta`) e o `KIT_ESPADAS` do `ParametrosDaNoite` |
+| os pesadelos surdos ao barulho dos 4 | `mods/criaturas/.../percepcao/OuvidoDaCriatura.java` (`doNether`) |
+| os comandos, os GameTests e os roteiros | `mods/dev`: `ComandosNether`, `gametest/GameTestsE2`, `roteiros/topo-nether-e2-*.txt` ([[05-ferramentas-de-teste]]) |
+
+O diretor mora nas Ruínas porque precisa do `Povoados` (o criaturas não depende das Ruínas). Ele lê só o `nosPerto(x, z, 1)` (as vilas e as
+metrópoles, cacheadas) e o `ruinaDaCelula` (um sorteio, sem planta): nunca o `trechosPerto` nem as plantas (refazer uma planta custa de 295 a
+752 ms, medido em 26/11/2026).
+
+### 10.2 O diretor (`DiretorDoNether`, no `END_WORLD_TICK`)
+
+- **A saída rápida:** fora do overworld do tipo do ermo, nada; com o `doMobSpawning` desligado ou o `/dd nether pausar on`, a fila se esvazia.
+- **Uma vez por segundo por jogador** (a fase pelo UUID, como a noite; o espectador fica fora): os alvos (10.3) e os vivos marcados a até 128
+  blocos dele (no plano). Para cada tipo abaixo do alvo, e se o teto global (60) deixar, 1 evento de nascer na fila (um por jogador e tipo).
+- **A cada tique, no máximo 6 colunas** (`LUGARES_POR_TIQUE`) entre os eventos, em rodízio; o evento desiste depois de 24 colunas
+  (`TENTATIVAS_POR_EVENTO`).
+- **Com o lugar** (`LugarDoNether.achar`), o `criar`: o `EntityType.create`, o `finalizeSpawn` do jogo (`MobSpawnType.NATURAL`: a besta ou a
+  espada de ouro do piglin, a espada de pedra do wither, o `initMemories`), o `ajustar` e a marca `devilsden_nether`, e o
+  `tryAddFreshEntityWithPassengers`. O hoglin nasce em grupo de 2 a 3 no mesmo lugar. Nunca `setPersistenceRequired`: o despawn é o do jogo
+  (a mais de 128 blocos sai na hora; depois de 32, ao acaso).
+- **O `ajustar`:** o piglin e o hoglin sempre adultos e o piglin sempre armado (a decisão 4). ⚑ O `setBaby(false)` ANTES do `finalizeSpawn`
+  (a correção do crítico) não basta: o `Piglin.finalizeSpawn` (linhas 211-216) sorteia os 20% de bebê DEPOIS dele, e o bebê sai sem arma.
+  Por isso o `ajustar` repete o `setBaby(false)` depois e, com a mão vazia, dá a arma do `createSpawnWeapon` (a besta ou a espada de ouro,
+  meio a meio). O wither skeleton fica com o `setCanPickUpLoot(false)`.
+- **O teto global por um contador:** o `ENTITY_LOAD` e o `ENTITY_UNLOAD` da Fabric mantêm o conjunto dos marcados carregados; a contagem
+  por jogador anda nesse conjunto (no máximo 60), sem `getEntities` e sem varrer o mundo.
+- **O gancho da noite** (a etapa 4): o `regraDaHora.podeNascer` (`RegraDaHora.SEMPRE`, hoje).
+- **A bolha do início:** com ela ativa, o nascer fica a 116 ou mais do ponto (a folga de 16 além dos 100), e uma vez por segundo o
+  `esvaziarABolha` tira do mundo o marcado que entrou nela andando ou flutuando, se ninguém o vê (o conserto medido, 10.6).
+- **O bioma sem esperar chunk:** o `LugarDoNether.bioma` lê o chunk inteiro carregado (`getChunkNow`) ou a conta do clima da fonte dos
+  biomas; nunca o `level.getNoiseBiome`, que faz o servidor esperar o chunk em geração (10.6).
+- **O aquecimento:** no SERVER_STARTED do mundo do tipo do ermo, o `aquecer` cria e solta um de cada um dos 4 (o carregar das classes fica
+  atrás da tela de carregar).
+- **O relógio:** o próprio custo (`System.nanoTime`) no log a cada 60 s: `[nether] o diretor: média X ms, pior Y ms em 1200 tiques; N vivos
+  marcados; postos {...}`; o tique acima de 50 ms sai na hora, com a parte (`[nether] tique lento: X ms em ...`).
+- **A hora, a luz e a dificuldade:** o diretor põe a qualquer hora e luz (o dono não deu regra; a do jogo esvaziaria a rua de dia). No
+  Pacífico, sem ghast e sem wither skeleton (o jogo os apaga lá); o piglin e o hoglin ficam (não ferem: o `Player.hurt` zera o dano).
+
+### 10.3 Os alvos (`PopulacaoDoNether`, conta pura)
+
+O círculo de presença tem 128 blocos (a correção dos críticos: a população conta até o despawn do jogo).
+
+| mob | onde | o alvo por jogador |
+|---|---|---|
+| piglin | nos discos de cidade: a metrópole, a vila e a ruína (a decisão 2: a ruína é cidade pequena) | `round(Σ fração × CHEIO)`, até 12; o CHEIO: a metrópole 12, a vila 6, a ruína 2 |
+| hoglin | fora dos discos mais 16, a céu aberto | 4 × a parte do círculo fora das cidades; em grupos de 2 a 3 |
+| wither skeleton | o vulcão (`terras_vulcanicas`) e os arredores (fora dele, com o vulcão numa das 4 amostras N, S, L, O a 32 blocos) | `round(4 × fração no vulcão + 2 × fração nos arredores)`, de 1 a 4 se houver algum |
+| ghast | todos os 5 biomas, as cidades incluídas | `round(3 × fração no deserto + 1 × o resto)` |
+
+- **A fração do piglin** é a área da lente (o círculo de presença com o disco) dividida pela MENOR das duas áreas: o círculo, na metrópole
+  (de 433 a 593 de raio) e na vila maior que 128; o disco, na ruína (de 16 a 39) e na vila aparada. Assim o miolo da metrópole dá 12, o da
+  vila 6 e a ruína inteira perto do jogador 2, e a borda, um valor entre os dois. A especificação contava 64 amostras do círculo; a lente
+  é o mesmo número no limite, exata, sem o serrilhado na ruína pequena (o desvio está no relatório da etapa).
+- **Os biomas** (o wither e o ghast) saem de 64 amostras fixas do círculo (o girassol), cada uma por um `getNoiseBiome` (o chunk não
+  carregado sai da conta do clima, sem carregar).
+- **Os mesmos tipos dentro dos 128 contam juntos:** dois jogadores perto dividem o alvo, não somam.
+
+### 10.4 O lugar (`LugarDoNether.achar`)
+
+Uma coluna por tentativa, por igual na área do anel de 24 a 128 blocos (a correção: "o anel do diretor vai até 128"); a zona pelo tipo (a
+conta pura); a bolha do início (`ProtecaoDoInicio.bloqueia`); o `isPositionEntityTicking` antes de ler bloco; e a altura:
+
+- **o piglin:** do heightmap `MOTION_BLOCKING_NO_LEAVES` até 48 abaixo, todos os lugares que servem (o `NaturalSpawner.isSpawnPositionOk`
+  ON_GROUND, a caixa do tipo livre, nunca em cima do `nether_wart_block`), um deles por igual: o telhado, um andar, a rua ou o metrô;
+- **o hoglin:** o topo da coluna, com o `canSeeSky`; **o wither skeleton** e **o ghast:** o topo, com a caixa do tipo livre (a do ghast,
+  4 × 4); o líquido e o fogo ficam fora pela regra do ON_GROUND;
+- **sempre:** a 24 ou mais do ponto de nascer do mundo e de todo jogador, e fora da tela de todos (o cone de 80° para cada lado do olhar
+  até 96 blocos, com a linha livre: a cópia pequena do `LugarDeNascer.foraDaVistaDeTodos`). Depois de 96 blocos, fora da vista.
+
+### 10.5 O piglin, o ghast, os pesadelos e o kit
+
+- **O `PiglinSemTrocaMixin`**, cada injeção só com o `RegrasDoNether.ativo`: o `isWearingGold` devolve falso (o sensor sempre acha o
+  jogador "sem ouro" e o piglin mira quem usa ouro); o `canAdmire` devolve falso (dar o lingote cai no PASS); o `wantsToPickup` recusa o
+  lingote e a tag `piglin_loved` (sem pegar o ouro, o "admirar", que vem antes da luta, não acontece; a comida e as armas seguem); o
+  `getBarterResponseItems` devolve a lista vazia (a obsidiana da troca nunca sai). O piglin bruto fica fora (só nasce por estrutura).
+- **A zumbificação some sem código:** no 1.20.1 o `piglinSafe()` só é lido no `AbstractPiglin.isConverting` e no `Hoglin.isConverting`.
+- **O `GhastSemFogoMixin`:** no tipo do ermo, a explosão da bola de fogo grande sai sem fogo e sem quebrar bloco
+  (`Level.ExplosionInteraction.NONE`); o dano nas entidades fica (a decisão 6).
+- **Os pesadelos não seguem o barulho dos 4** (a correção dos críticos): o `OuvidoDaCriatura.doNether` descarta o evento cuja fonte, ou o
+  dono do projétil, está na tag `#devilsden_terra:do_nether`. Sem isso a caçada ao jogador se perderia atrás dos piglins.
+- **A espada de madeira:** o `KitDaPrimeiraNoite.aoEntrar` calcula `comEspada` (o tipo do ermo) e o passa ao `darSeFalta`; o kit sai uma
+  vez por jogador por mundo, com 1 `wooden_sword` a mais e o texto `devilsden_criaturas.noite.kit_espada`. O amigo que entra depois ganha.
+- **A decisão 3:** a bolha dos 100 blocos vale SÓ para os mobs do Nether; os pesadelos da 1ª noite seguem as regras deles (o
+  `LugarDeNascer` não mudou, ao contrário do texto da seção 1.3 da especificação).
+
+### 10.6 O que o medido mostrou (02/12/2026, o ramo `topo-e2`, a semente 20261003, os roteiros `topo-nether-e2-*`)
+
+As saídas em `C:\Users\pedro\.devilsden-build-topo-e2\run\saida\e2_*` (as rodadas de antes do conserto da bolha e dos biomas em
+`saida-rodada1`, `saida-biomas-borda`, `saida-rodada2` e `saida-rodada3`, ao lado). Os 6 `GameTestsE2` e os 214 de antes: **220 verdes**
+(o `:dev:runGametest` pela vaga1, 18:06). Os testes de unidade da etapa: 19 casos verdes (o `ErmoTest` 1, o `ProtecaoDoInicioTest` 2, o
+`PiglinLootTest` 3, o `PopulacaoDoNetherTest` 5, o `LugarDoNetherTest` 3 e o `PaletaDoCeuTest` 5, de antes, de novo).
+
+- **O início no Normal** (`topo-nether-e2-criacao`, a metrópole (-2720, -4573), o ponto (-2771, 64, -4603)): aos 20 s, 9 piglins e 1
+  ghast; aos 60 s, 12 piglins e 1 ghast, **todos de 100 a 128 blocos do ponto** e **0 inimigos a menos de 100**, a bolha ativa, 1 espada
+  de madeira no inventário (a linha `[kit] ...: 4 tochas, 2 pães, 1 wooden_sword`). A 150 blocos, a bolha desliga no tique 1.307 a 1.347;
+  de volta ao ponto, 2 min depois, 10 inimigos a menos de 100. ⚑ **O conserto:** na 1ª rodada, sem ele, 1 ghast aos 20 s e 1 piglin aos
+  60 s estavam a menos de 100 (nasceram fora e entraram andando ou flutuando). Daí o `DiretorDoNether.esvaziarABolha` (com a bolha ativa,
+  o marcado dentro dela e fora da vista de todos sai do mundo, uma vez por segundo) e o nascer a 116 ou mais do ponto durante a bolha (a
+  folga de 16 do `LugarDoNether`). O que está à vista fica: não aconteceu nas 3 rodadas de depois.
+- **O início no Difícil** (`topo-nether-e2-criacao-dificil`, a vila (-615, -887) de raio 121, o ponto a 13 do centro): aos 60 s, **6
+  piglins, todos de 100 a 128 do ponto** (a borda da vila fica a ~134), 0 inimigos a menos de 100. É o número que vai ao dono (a pergunta 1):
+  a vila no Difícil se vê infestada só na borda dela.
+- **Os piglins por cidade** (`topo-nether-e2-cidades`, o criativo 3 blocos acima da rua, 1 min parado em cada): a metrópole ao meio-dia 11
+  (o alvo 12: 6 na rua, 4 cobertos, 1 no telhado) e à meia-noite 12; a vila (-1625, -5331), de raio 158, 6 (o alvo 6); a ruína (-1148,
+  -4768), de raio 30, 1 (o alvo 2; na 1ª rodada, 2); o ermo a 300 ou mais das cidades, 0 piglin e 6 hoglins. A metrópole > a vila > a
+  ruína > o ermo. **0 zombified_piglin, 0 zoglin, 0 persistentes, 0 bebês e 0 "outros mobs"** em todas as contagens.
+- **Os outros três por bioma** (`topo-nether-e2-biomas`, no miolo do bioma, a 300 ou mais das cidades): os hoglins 4, 5, 4, 4 e 5 na
+  floresta, no leito, no deserto, no ermo e no vulcão (o alvo 4; o grupo de 2 a 3 passa do alvo em 1 ou 2) e 0 dentro dos discos de vila e
+  metrópole; os ghasts **3 no deserto** e 1 em cada um dos outros 4 (3 vezes a média); os wither skeletons **4 no vulcão**, 2 na borda dele
+  (fora, a 16 do vulcão) e 0 nos outros. Na 1ª rodada o `/dd nether ir_longe` caía na borda do bioma (o deserto deu 1 ghast e o vulcão 2
+  withers, pelo alvo de lá); desde então ele procura o miolo (as 4 amostras a 96 no bioma).
+- **O piglin sem troca** (`topo-nether-e2-troca`, o jogador de ouro inteiro e a Resistência II, 1 piglin a 6,78 blocos): o piglin foi até ele
+  (a distância mínima 0,70) e o matou em 8 s (a vida de 20 a 0; a linha `[noite] morte ... por mob, de dia`). Um lingote no chão a 4 blocos
+  de outro piglin, 15 s depois, **seguia no chão** (e as peças de ouro que o jogador soltou ao morrer, também), com 0 zombified_piglin.
+- **O mundo de antes** (`topo-nether-e2-antigo`, o tipo `minecraft:overworld`): **0 mob do Nether** depois de 1 min na metrópole; o piglin
+  posto a mão ficou NEUTRO com o jogador de ouro (nunca chegou a menos de 10,67 blocos; a vida caiu só pela queda do voo, de 20 a 9 no tique
+  12, e subiu depois) e **virou zombified_piglin** em 15 s, como o jogo.
+- **O drop** (o `/dd nether drops 2000` no leito seco e o `/dd nether mortes 200`): a carne em **2.000 de 2.000** rolagens; a carne por tipo
+  30,3% / 24,5% / 19,0% / 15,1% / 11,1% (os pesos 30 / 25 / 20 / 15 / 10, todos a menos de 1,2 ponto); o carvão em 685 rolagens (34%), os
+  gravetos 2.013; **0 obsidiana**. No Nether real, 2.000 rolagens vazias. Os 200 mortos de verdade: 200 com carne, 0 obsidiana.
+- **O ghast sem fogo:** 3 bolas de fogo do ghast (a força 1) em volta do jogador, com o mobGriefing ligado: no tipo do ermo, o fogo 0 antes e
+  0 depois e os blocos 8.340 e 8.340; o controle no mundo de antes, o fogo 0 e **9** e os blocos 5.156 e 5.164 (o fogo conta como bloco).
+- **A jogabilidade** (`topo-nether-e2-jogo`, o jogador com o kit, a espada na mão, o jogador de teste "bater" a 24 por 3 min a 150 do ponto,
+  na metrópole, com 12 piglins e 2 ghasts no círculo): 150 tiques com um piglin a até 24, 8 golpes, **a vida 20 o tempo todo, 0 mortes**. Os
+  12 piglins num círculo de 128 se encontram pouco com quem fica parado: o ritmo (a densidade, a pergunta 2) vai ao dono com este número.
+- **O desempenho** (`topo-nether-e2-desempenho`, o centro da metrópole, a distância 12, o diretor pausado, o criativo; o `MedidorDoTique`,
+  60 s cada): o tique sem nenhum 2,454 ms (o p99 3,24); com **12 piglins 3,129** (+0,68; o p99 4,02), 24 3,552 (+1,10), 48 4,436 (+1,98; o
+  p99 5,75, o pior 7,4); 4 hoglins, 4 wither skeletons e 3 ghasts 2,930; o diretor ligado 2 min 3,071 (o pior 21,6). Todos dentro da régua
+  (a base + 3 ms, o p99 < 50): **o teto de 12 piglins passa com folga; 48 também**. O FPS: 65,2 sem nenhum e 64,9 com o diretor (-0,4%).
+  **O diretor:** de 0,011 a 0,037 ms de média por minuto (a régua, 0,2). ⚑ Os 2 consertos medidos: (1) o `level.getNoiseBiome` do jogo
+  ESPERA o chunk que está sendo gerado: depois de cada viagem, tiques de 250 a 810 ms (as 1ª rodadas); o `LugarDoNether.bioma` lê o chunk
+  carregado ou a conta do clima, e as viagens ficaram entre 1,2 e 22,9 ms de pior; (2) o 1º piglin da sessão custava 471 ms num tique (o
+  carregar das classes): o `aquecer` cria um de cada no SERVER_STARTED (176 ms atrás da tela de carregar), e o pior do 1º minuto caiu a 48 ms.
+- **A rotatividade:** o diretor pôs 84 piglins em 4 min para manter 12 vivos na metrópole: o que nasce perto dos 128 anda para fora e o jogo
+  o tira na hora (o despawn a mais de 128). O custo está no medido acima.
+- **A situação:** a etapa 2 está no código e medida, NÃO aprovada pelo dono; os números da seção 3 seguem PROPOSTA. Vão ao dono: a
+  densidade (a jogabilidade sem dano em 3 min), a vila do Difícil, a ruína com 1 a 2 piglins, a rotatividade.
+
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição

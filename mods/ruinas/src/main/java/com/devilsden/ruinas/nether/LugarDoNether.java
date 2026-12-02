@@ -59,14 +59,32 @@ public final class LugarDoNether {
 	/** A vista: o cone da tela da noite (80 graus para cada lado do olhar) até 96 blocos (a {@code Visao} das criaturas). */
 	static final double COS_DO_CONE = Math.cos(Math.toRadians(80.0));
 	static final double VISTA_QUADRADA = 96.0 * 96.0;
+	/** Com a bolha do início ativa, o nascer fica a tanto ALÉM dos 100 (o mob anda: o desvio medido em 02/12/2026). */
+	static final double FOLGA_DA_BOLHA = 16.0;
 
 	private LugarDoNether() {
 	}
 
-	/** O bioma do diretor em (x, z), pelo {@code getNoiseBiome} (uma leitura; o chunk não carregado sai da conta do clima, sem carregar). */
+	/** O bioma do diretor em (x, z) ({@link #bioma}). */
 	public static Biomas biomas(ServerLevel level) {
+		return (x, z) -> classe(bioma(level, x, z));
+	}
+
+	/**
+	 * O bioma em (x, z) SEM ESPERAR CHUNK (o conserto medido em 02/12/2026: o {@code level.getNoiseBiome} do jogo, no fio do servidor, pede o
+	 * chunk com o {@code getChunk(..., BIOMES, false)}, e o chunk que está sendo gerado faz o servidor ESPERAR a geração chegar aos biomas: o
+	 * diretor teve tiques de 250 a 810 ms logo depois de cada viagem nas rodadas). O chunk inteiro carregado ({@code getChunkNow}) dá o bioma
+	 * dele; o resto sai da conta do clima da fonte dos biomas, a mesma que o gerador usa, sem tocar em chunk.
+	 */
+	public static Holder<Biome> bioma(ServerLevel level, int x, int z) {
+		int qx = QuartPos.fromBlock(x);
 		int qy = QuartPos.fromBlock(ALTURA_DO_BIOMA);
-		return (x, z) -> classe(level.getNoiseBiome(QuartPos.fromBlock(x), qy, QuartPos.fromBlock(z)));
+		int qz = QuartPos.fromBlock(z);
+		net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+		if (chunk != null) {
+			return chunk.getNoiseBiome(qx, qy, qz);
+		}
+		return level.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(qx, qy, qz, level.getChunkSource().randomState().sampler());
 	}
 
 	public static Bioma classe(Holder<Biome> bioma) {
@@ -117,7 +135,7 @@ public final class LugarDoNether {
 			case WITHER -> PopulacaoDoNether.zonaDoWither(biomas, x, z);
 			case GHAST -> true;
 		};
-		if (!naZona || ProtecaoDoInicio.bloqueia(level, x + 0.5, z + 0.5)) {
+		if (!naZona || ProtecaoDoInicio.bloqueia(level, x + 0.5, z + 0.5, FOLGA_DA_BOLHA)) {
 			return null;
 		}
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, jogador.getBlockY(), z);
@@ -163,7 +181,7 @@ public final class LugarDoNether {
 	}
 
 	/** Fora da vista: a 24 ou mais de todo jogador e fora da tela de todos (o cone de 80 graus até 96 blocos, com a linha livre). */
-	static boolean foraDaVistaDeTodos(ServerLevel level, Vec3 pes, double altura) {
+	public static boolean foraDaVistaDeTodos(ServerLevel level, Vec3 pes, double altura) {
 		double min = (double) NASCER_PERTO * NASCER_PERTO;
 		for (ServerPlayer j : level.players()) {
 			if (j.isSpectator()) {

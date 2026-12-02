@@ -22,7 +22,9 @@ import net.minecraft.world.level.saveddata.SavedData;
  * diante, renascer não protege mais.</li>
  * </ul>
  * Na criação o mundo já está limpo de inimigos (o jogo não gera monstro no worldgen, os biomas não têm lista e as criaturas da noite não se
- * salvam no disco): não é preciso varrer nada. Fica fora: o mob que nasce fora dos 100 e anda para dentro.
+ * salvam no disco): não é preciso varrer nada. O mob que nasce fora dos 100 e anda para dentro: o DiretorDoNether (as Ruínas) nasce a 116
+ * ou mais durante a bolha ({@link #bloqueia(Level, double, double, double)}) e tira do mundo o marcado que entra nela fora da vista de todos
+ * (o desvio medido em 02/12/2026: 1 ghast e 1 piglin no 1º minuto, sem isso).
  */
 public final class ProtecaoDoInicio extends SavedData {
 	public static final String NOME = "devilsden_inicio";
@@ -75,17 +77,28 @@ public final class ProtecaoDoInicio extends SavedData {
 	}
 
 	public static boolean bloqueia(Level level, double x, double z) {
+		return bloqueia(level, x, z, 0.0);
+	}
+
+	/** A bolha com a folga além dos 100 (o diretor nasce longe da borda: o mob anda). */
+	public static boolean bloqueia(Level level, double x, double z, double folga) {
 		if (!(level instanceof ServerLevel sl) || !DevilsDenTerra.ehTipoDoErmo(level) || level.dimension() != Level.OVERWORLD) {
 			return false;
 		}
 		ProtecaoDoInicio p = de(sl);
 		BlockPos ponto = sl.getSharedSpawnPos();
-		return dentro(p.ativa, x - (ponto.getX() + 0.5), z - (ponto.getZ() + 0.5));
+		return dentro(p.ativa, x - (ponto.getX() + 0.5), z - (ponto.getZ() + 0.5), folga);
 	}
 
 	/** A conta pura: com a bolha ativa, (dx, dz) do ponto está a menos de 100 blocos? */
 	public static boolean dentro(boolean ativa, double dx, double dz) {
-		return ativa && dx * dx + dz * dz < RAIO_DO_INICIO * RAIO_DO_INICIO;
+		return dentro(ativa, dx, dz, 0.0);
+	}
+
+	/** A conta pura com a folga: a menos de 100 + folga. */
+	public static boolean dentro(boolean ativa, double dx, double dz, double folga) {
+		double r = RAIO_DO_INICIO + folga;
+		return ativa && dx * dx + dz * dz < r * r;
 	}
 
 	/** O primeiro amanhecer depois de {@code dayTime}: o começo do dia seguinte (o próximo múltiplo de 24.000). */

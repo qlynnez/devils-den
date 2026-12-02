@@ -1,6 +1,6 @@
 ---
 title: O loot da Alpha — as tabelas, os ids, o vasculhar comum e o censo dos baús (a frente L0 da Alpha jogável)
-atualizado: 21/11/2026
+atualizado: 02/12/2026
 cobre: lab/gera_loot.py (as 68 tabelas, as respostas do dono em uma linha, a conta das faixas, os alvos do LootTest), mod Ruínas (o pacote loot — TabelasDoLoot, Vasculhar —, o anexo vasculhados registrado no DevilsDenRuinas, a tag devilsden_ruinas:vasculhaveis, as tabelas em data/devilsden_ruinas/loot_tables/), mod Terra (as receitas e os avanços do baú fora, o baú bônus no_op), dev (o ComandosLoot: o /dd loot sobre todas as tabelas, o censo, o vasculhar, o chunk e o conferir), os testes LootTest, VasculharTest e SemBauTest e o roteiro alpha-l0; e a frente L3 (as Ruínas guardam: o pacote guardam das Ruínas — CandidatosDasRuinas, RuinasQueGuardam —, os 23 candidatos guarda ou não e por quê, o clique pelo UseBlockCallback, os grupos de vários blocos, o bloco posto pelo jogador marcado, a tag vasculhaveis das Ruínas, o /dd loot ruinas, o CandidatosDasRuinasTest, o GameTestsL3 e o roteiro alpha-l3)
 ---
 
@@ -524,6 +524,33 @@ L2-p2; 0 "Invalid rotation" e 0 "Failed to load model"):
   mundo), o pallet (0 de 1), a escada de embarque (0 de 3), o trator com a cabine (1 de 2). **O pátio da ferrovia não foi medido:** o
   `/dd ferrovia ir trem` não achou um pátio a até 6.000 blocos do aeroporto (o 2º medir repetiu o 1º); os trens estão provados na vitrine2
   e no GameTest.
+## O drop do piglin (o Topo do Nether, etapa 2, 02/12/2026)
+
+O pedido do dono (02/12/2026, `docs/design/estudos/topo-do-nether/00-pedido.md`): o piglin nunca dropa obsidiana; dropa "diferentes tipos de
+carne crua" (a principal fonte de comida), lampiões, carvão e gravetos. A tabela do jogo para o piglin é VAZIA; a obsidiana só vinha da troca,
+que o `PiglinSemTrocaMixin` corta ([[21-as-criaturas]], seção 10).
+
+- **O arquivo:** `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json`, escrito à mão como os `blocks/*.json`
+  do mesmo mod. **Não** passa pelo `lab/gera_loot.py` (o `rmtree` dele já apagou 244 tabelas em 20/11/2026).
+- **Os 3 pools** (PROPOSTA nos pesos e nas quantidades), cada um com a condição `minecraft:any_of` de `minecraft:location_check` nos 5
+  biomas do Devils Den: no Nether real o piglin segue com a tabela vazia.
+
+| pool | as entradas | a quantidade |
+|---|---|---|
+| 1, a carne crua | `porkchop` 30, `beef` 25, `mutton` 20, `chicken` 15, `rabbit` 10 | de 1 a 2, mais de 0 a 1 por nível de saque |
+| 2, o carvão | `coal` | uniforme de -1 a 1 (a forma do wither skeleton: cerca de 1 em 3 dá 1) |
+| 3, os gravetos | `stick` | de 0 a 2 |
+
+- **Sem `killed_by_player`:** a carne cai também quando o piglin morre para o hoglin, o wither skeleton ou, na etapa 4, o pesadelo.
+- **Fora da tabela, como o jogo:** a arma e as peças de ouro (8,5% por peça, só morto pelo jogador), o inventário (o que ele pegou do chão);
+  o hoglin dá de 2 a 4 porkchops e de 0 a 1 couro; o wither skeleton, o carvão, os ossos e o crânio; o ghast, a lágrima e a pólvora. Nada
+  disso tem obsidiana.
+- **O gancho da etapa 3 (o lampião):** um 4º pool quando o item existir (uma tabela que cita item inexistente falha ao carregar); o
+  `PiglinLootTest` lista os pools esperados (`POOLS`) e a etapa 3 acrescenta o 4º.
+- **A prova:** o `PiglinLootTest` (os 3 pools, nenhuma `obsidian`, os 5 biomas em toda pool, os itens no código do 1.20.1, os pesos da
+  carne somando 100) e, no jogo, o `/dd nether drops` e o `/dd nether mortes` do roteiro `topo-nether-e2-troca` (os números em
+  [[21-as-criaturas]], 10.6).
+
 
 Vizinhos: [[00-mapa]] · [[14-a-decoracao]] (os móveis que guardam, a L1) · [[09-os-carros]] (o loot nos veículos, a L2) ·
 [[08-cidades-e-estradas]] (os baús das Ruínas e o vasculhar) · [[06-o-chao-do-mundo]] (o mod Terra; as receitas do baú fora estão aqui,
