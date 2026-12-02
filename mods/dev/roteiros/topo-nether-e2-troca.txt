@@ -7,7 +7,8 @@
 # cubo de 12, antes e depois (o fogo.json).
 # A revisao de 02/12/2026: o nether.json traz o inventario de quem chama e o equipamento dos piglins (onde foram as botas de ouro?); e
 # (5) a carne no chao entre piglins: 3 piglins, 1 morto (o kill) e 3 porkchops e 3 beefs (o controle, fora da piglin_food) postos onde
-# ele morreu: o que sobra 10 s depois (e2_troca_carnes_0 e _10s).
+# ele morreu: o que sobra 10 s depois (e2_troca_carnes_0 e _10s, o itens_no_chao_quantidade). (6) As botas: o jogador de ouro inteiro
+# morre (o kill) com 1 piglin a 4 a 6 blocos e fica espectador (nao pega item) por 15 s: o que segue no chao e o que o piglin veste.
 limite 30
 distancia 12
 mundo teste_e2_troca 20261003 normal
@@ -28,6 +29,15 @@ comando dd teste jogador parado 32 e2_troca_ataque
 esperar 300
 comando dd teste jogador desligar
 comando dd nether contagem 32 e2_troca_ataque
+comando gamerule doImmediateRespawn true
+comando dd nether limpar
+comando dd nether encher piglin 1 4 6
+comando kill @s
+esperar 5
+comando gamemode spectator
+esperar 300
+comando dd nether contagem 32 e2_troca_morte_15s
+comando gamemode survival
 comando dd nether limpar
 comando gamemode creative
 comando dd nether encher piglin 1

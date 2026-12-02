@@ -214,8 +214,11 @@ final class ComandosNether {
 			mais(porFaixaDoPonto, (dp < 100 ? "0-100" : dp < 128 ? "100-128" : dp < 200 ? "128-200" : "200+") + " " + tipo);
 		}
 		JsonObject itensNoChao = new JsonObject();
+		JsonObject quantidadeNoChao = new JsonObject();
 		for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, caixa)) {
-			mais(itensNoChao, BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).toString());
+			String chave = BuiltInRegistries.ITEM.getKey(item.getItem().getItem()).toString();
+			mais(itensNoChao, chave);
+			quantidadeNoChao.addProperty(chave, (quantidadeNoChao.has(chave) ? quantidadeNoChao.get(chave).getAsInt() : 0) + item.getItem().getCount());
 		}
 		// os inimigos a menos de 100 blocos do ponto de nascer (os do Nether, os pesadelos, qualquer Enemy)
 		BlockPos ponto = level.getSharedSpawnPos();
@@ -247,6 +250,8 @@ final class ComandosNether {
 		o.add("por_altura", porAltura);
 		o.add("do_nether_por_distancia_do_ponto", porFaixaDoPonto);
 		o.add("itens_no_chao", itensNoChao);
+		// a revisão de 02/12/2026: o itens_no_chao conta as ENTIDADES (o jogo junta os itens iguais perto); esta conta os ITENS
+		o.add("itens_no_chao_quantidade", quantidadeNoChao);
 		o.addProperty("vida_do_jogador", j.getHealth());
 		o.addProperty("persistentes", persistentes);
 		o.addProperty("bebes", bebes);
