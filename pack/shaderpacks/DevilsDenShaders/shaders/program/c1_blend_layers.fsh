@@ -285,7 +285,9 @@ void main() {
 			float NoH = (NoL + NoV) * halfway_norm;
 			float LoH = LoV * halfway_norm + halfway_norm;
 
+			#if !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER) // Devils Den: sem o brilho do sol na agua (o Topo do Nether)
 			fragment_color.rgb += get_specular_highlight(water_material, NoL, NoV, NoH, LoV, LoH) * light_color;
+			#endif
 #endif
 
 			// Specular reflections

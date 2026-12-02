@@ -127,8 +127,14 @@ mat2x3 raymarch_air_fog(vec3 world_start_pos, vec3 world_end_pos, bool sky, floa
 
 		vec3 visible_scattering = step_transmitted_fraction * transmittance;
 
+#if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER
+		// Devils Den (o Topo do Nether): sem o sol, sem o feixe (a luz entra no ar sem a sombra)
+		light_sun[0] += visible_scattering * density.x;
+		light_sun[1] += visible_scattering * density.y;
+#else
 		light_sun[0] += visible_scattering * density.x * shadow;
 		light_sun[1] += visible_scattering * density.y * shadow;
+#endif
 		light_sky[0] += visible_scattering * density.x;
 		light_sky[1] += visible_scattering * density.y;
 
@@ -168,7 +174,11 @@ mat2x3 raymarch_air_fog(vec3 world_start_pos, vec3 world_end_pos, bool sky, floa
 	for (int i = 0; i < 4; ++i) {
 		float mie_phase = 0.7 * henyey_greenstein_phase(LoV, 0.5 * anisotropy) + 0.3 * henyey_greenstein_phase(LoV, -0.2 * anisotropy);
 
+#if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER
+		scattering += scatter_amount * (light_sun * vec2(isotropic_phase)) * light_color; // sem o lobo do sol (o brilho em volta dele)
+#else
 		scattering += scatter_amount * (light_sun * vec2(isotropic_phase, mie_phase)) * light_color;
+#endif
 
 		scatter_amount *= 0.5;
 		mie_phase = 0.7 * henyey_greenstein_phase(LoV, 0.5) + 0.3 * isotropic_phase;

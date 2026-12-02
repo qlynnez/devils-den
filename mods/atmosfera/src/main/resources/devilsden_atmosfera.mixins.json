@@ -3,7 +3,8 @@
 	"package": "com.devilsden.atmosfera.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"ChuvaNoChaoMixin"
+		"ChuvaNoChaoMixin",
+		"CicloMeioAMeioMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,0 +1,247 @@
+# O Topo do Nether, etapa 1 (02/12/2026; docs/design/estudos/topo-do-nether/01-etapa1-especificacao.md, 7.2): o ceu, o ciclo 50/50,
+# sem sol, lua e estrelas, e a bedrock, num mundo NOVO (o tipo devilsden_terra:ermo so' vale nos mundos criados desde a etapa).
+# Para cada um de 3 biomas, cada hora: o passo "ceu" (os numeros do cliente e do servidor em saida/e1_BIOMA.txt) e a foto
+# (a camera 90 blocos acima do chao, 30 graus para cima: os 15% de cima da foto sao so' o ceu; o lab/cor_do_ceu.py le a cor).
+# Depois: o lugar do sol (o alto ao meio-dia, o oeste ao entardecer) e da lua (o alto a meia-noite), a bedrock num quadrado de 512
+# blocos, e o mundo reaberto (o aviso de experimental e o pedido de backup nao podem aparecer: o roteiro travaria na tela).
+# Roda duas vezes pelo rodada_em.sh com -Pdevilsden.render=iris: sem o shader (o degrau minimo, o Sodium) e com (o degrau alto).
+# O 2o (topo-nether-e1-shader) e' este com o degrau alto e os lugares do 1o (o /dd ir nas coordenadas que o 1o escreveu no log).
+limite 85
+mundo teste_nether_e1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+comando clima parar terremoto
+comando ddc graficos degrau minimo
+distancia 12
+esperar 200
+# o bioma ermo_de_pedra
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 90 0 -30
+sincronizar 6000
+esperar 400
+comando time set 0
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_0
+comando time set 1000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_1000
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_6000
+comando time set 11700
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_11700
+comando time set 12000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_12000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_12600
+comando time set 13000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_13000
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_18000
+comando time set 22500
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_22500
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_23000
+comando time set 23459
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_23459
+comando time set 23800
+sincronizar 200
+esperar 40
+ceu e1_ermo_de_pedra
+foto e1_ermo_de_pedra_23800
+# o bioma deserto_queimado
+comando dd ir_bioma devilsden_terra:deserto_queimado 90 0 -30
+sincronizar 6000
+esperar 400
+comando time set 0
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_0
+comando time set 1000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_1000
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_6000
+comando time set 11700
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_11700
+comando time set 12000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_12000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_12600
+comando time set 13000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_13000
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_18000
+comando time set 22500
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_22500
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_23000
+comando time set 23459
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_23459
+comando time set 23800
+sincronizar 200
+esperar 40
+ceu e1_deserto_queimado
+foto e1_deserto_queimado_23800
+# o bioma terras_vulcanicas
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 90 0 -30
+sincronizar 6000
+esperar 400
+comando time set 0
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_0
+comando time set 1000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_1000
+comando time set 6000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_6000
+comando time set 11700
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_11700
+comando time set 12000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_12000
+comando time set 12600
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_12600
+comando time set 13000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_13000
+comando time set 18000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_18000
+comando time set 22500
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_22500
+comando time set 23000
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_23000
+comando time set 23459
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_23459
+comando time set 23800
+sincronizar 200
+esperar 40
+ceu e1_terras_vulcanicas
+foto e1_terras_vulcanicas_23800
+# o lugar do sol e da lua (o ultimo bioma): o alto ao meio-dia, o oeste (yaw 90) ao entardecer, o alto a meia-noite
+comando time set 6000
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+ceu e1_astros
+foto e1_sol_6000_alto
+comando time set 11700
+comando tp @s ~ ~ ~ 90 -8
+sincronizar 200
+esperar 60
+ceu e1_astros
+foto e1_sol_11700_oeste
+comando time set 18000
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+ceu e1_astros
+foto e1_lua_18000_alto
+comando time set 18000
+comando tp @s ~ ~ ~ 90 -8
+sincronizar 200
+esperar 60
+ceu e1_astros
+foto e1_lua_18000_oeste
+# a bedrock: as colunas sem bedrock em y = -64 num quadrado de 512 blocos (o esperado: 0)
+comando dd bedrock 512 e1_bedrock
+aguardar_arquivo saida/e1_bedrock.txt 48000
+# o mundo reaberto: sem o aviso de experimental nem o pedido de backup (o MundoEstavelMixin com o tipo novo)
+titulo
+mundo teste_nether_e1 20261003
+ceu e1_reaberto
+sair

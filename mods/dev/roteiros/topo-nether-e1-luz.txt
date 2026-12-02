@@ -1,0 +1,67 @@
+# O Topo do Nether, etapa 1 (02/12/2026; a correção dos críticos "a luz do dia com o shader não escurece" e a especificação, 7.3
+# itens 4 e 5): a luz da rua com o shader (o degrau alto), a calibração do DD_LUZ_DIFUSA. Roda com -Pdevilsden.render=iris e o
+# shaderpacks/DevilsDenShaders.zip.txt do run/ escrito à mão antes de cada rodada (fora do Git): o DD_CEU_DO_NETHER=false dá o shader
+# de HOJE (a base: a rua e o sol como eram); com ele ligado, o DD_LUZ_DIFUSA da rodada. A rua da avenida da G1 (a mesma câmera do
+# alpha-g1-fotos e do topo-nether-e1-shader), o horizonte do ermo e o lugar do sol e da lua no deserto (o deserto não tem a cinza no ar).
+limite 60
+mundo teste_nether_e1c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+comando clima parar terremoto
+distancia 12
+comando ddc graficos degrau alto
+esperar 600
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+comando time set 6000
+sincronizar 200
+esperar 100
+ceu e3_rua
+foto e3_rua_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+ceu e3_rua
+foto e3_rua_18000
+comando dd ir 285 337 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e3_ermo_de_pedra_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e3_ermo_de_pedra_horizonte_18000
+comando dd ir 370 166 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 6000
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+ceu e3_astros
+foto e3_sol_6000_alto
+comando time set 11700
+comando tp @s ~ ~ ~ 90 -8
+sincronizar 200
+esperar 60
+ceu e3_astros
+foto e3_sol_11700_oeste
+comando time set 18000
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+ceu e3_astros
+foto e3_lua_18000_alto
+sair

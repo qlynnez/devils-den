@@ -491,22 +491,27 @@ def features_do_ermo():
 
 
 def biomas():
+    # ⚑ 02/12/2026 (o Topo do Nether, etapa 1; docs/design/estudos/topo-do-nether/01-etapa1-especificacao.md, 2.2): o ceu imita o do
+    # Nether. A neblina (3o argumento) e o ceu (4o) por bioma, conferidos pelas regras da 2.1 no PaletaDoCeuTest (o dono e' daltonico:
+    # as cores se conferem por numero): vermelho (R >= 1,6 G e R >= 1,6 B) no ermo, no leito e na floresta; amarelado no deserto
+    # (0,75 R <= G <= 0,95 R e B <= 0,5 G); roxo e mais carregado no vulcao (R e B >= 1,6 G, B/R de 0,8 a 1,25, luma abaixo dos outros).
+    # Antes: ermo #9A9A92/#A7A9A6, deserto #C9A27E/#D9B48F, vulcao #5A3A33/#6B4038, leito #B8B0A0/#C2BCAE, floresta #7E7A6E/#8E8B80.
     return [
-        um_bioma("ermo_de_pedra", 0.9, 0x9A9A92, 0xA7A9A6,
+        um_bioma("ermo_de_pedra", 0.9, 0x7D4238, 0x8C4A3F,
                  {1: [lago_do_jogo("minecraft:lake_lava_surface"), f"{NS}:lago_magma_radioativo_ermo"],
                   9: [f"{NS}:arvore_morta_esparsa", "minecraft:patch_dead_bush"]},
                  particula="minecraft:white_ash", chance=0.004),
-        um_bioma("deserto_queimado", 2.0, 0xC9A27E, 0xD9B48F, {9: ["minecraft:patch_dead_bush_2"]}),
-        um_bioma("terras_vulcanicas", 2.0, 0x5A3A33, 0x6B4038,
+        um_bioma("deserto_queimado", 2.0, 0xA88A3C, 0xB8963F, {9: ["minecraft:patch_dead_bush_2"]}),
+        um_bioma("terras_vulcanicas", 2.0, 0x4B2650, 0x5C2E60,
                  {1: [f"{NS}:lago_magma_radioativo_vulcao", f"{NS}:lago_lava_vulcao"],
                   2: [f"{NS}:cratera_de_lava_vulcao", f"{NS}:caldeira", f"{NS}:foco_radioativo_vulcao"]},
                  particula="minecraft:white_ash", chance=0.05, som="minecraft:ambient.basalt_deltas.loop"),
-        um_bioma("leito_seco", 1.2, 0xB8B0A0, 0xC2BCAE,
+        um_bioma("leito_seco", 1.2, 0x8F4F41, 0x9E5747,
                  {2: [f"{NS}:cratera_leito", f"{NS}:espinho_leito"],
                   3: [f"{NS}:fossil_superior", f"{NS}:fossil_inferior"], 9: ["minecraft:patch_dead_bush"]},
                  cavadores=[f"{NS}:ravina_leito"]),
         # agua turva: e' a cor de quem mergulhar nas pocas (a neblina debaixo d'agua vem do bioma)
-        um_bioma("floresta_morta", 0.7, 0x7E7A6E, 0x8E8B80,
+        um_bioma("floresta_morta", 0.7, 0x60322B, 0x703A32,
                  {1: [f"{NS}:lago_contaminado_floresta", f"{NS}:lago_radioativo_floresta"],
                   9: [f"{NS}:arvore_morta_floresta", "minecraft:patch_dead_bush_badlands"]},
                  particula="minecraft:white_ash", chance=0.01, agua=(0x3E4A2A, 0x2A3320)),
@@ -532,12 +537,36 @@ def fonte_de_biomas():
             "biomes": [{"biome": f"{NS}:{b}", "parameters": p} for b, p in pontos]}
 
 
+# Os campos do tipo overworld do jogo (DimensionTypes.java:14-29), se o jar nao tiver o JSON.
+TIPO_OVERWORLD = {
+    "ultrawarm": False, "natural": True, "piglin_safe": False, "respawn_anchor_works": False, "bed_works": True, "has_raids": True,
+    "has_skylight": True, "has_ceiling": False, "coordinate_scale": 1.0, "ambient_light": 0.0, "logical_height": 384,
+    "effects": "minecraft:overworld", "infiniburn": "#minecraft:infiniburn_overworld", "min_y": -64, "height": 384,
+    "monster_spawn_light_level": {"type": "minecraft:uniform", "value": {"min_inclusive": 0, "max_inclusive": 7}},
+    "monster_spawn_block_light_limit": 0}
+
+
+def tipo_de_dimensao():
+    """⚑ 02/12/2026 (o Topo do Nether, etapa 1, secao 1): o tipo de dimensao do ermo, devilsden_terra:ermo, copia EXATA do overworld
+    do jogo. Serve so' de sinal "este e' o mundo do Devils Den", que existe no servidor e no cliente desde o construtor do Level
+    (Level.dimensionTypeId); o ceu do Nether e o ciclo 50/50 (o mod da atmosfera) so' agem com ele (DevilsDenTerra.ehTipoDoErmo).
+    O effects fica minecraft:overworld (o Iris e o jogo seguem tratando o mundo como overworld) e nada de fixed_time (a cama, o isDay
+    e o Caca.soNoCeuDeDia dependem do tempo correr). O piglin_safe fica false nesta etapa (a dos mobs do Nether liga)."""
+    try:
+        d = ler_vanilla("data/minecraft/dimension_type/overworld.json")
+    except KeyError:
+        d = dict(TIPO_OVERWORLD)
+    assert d.get("effects") == "minecraft:overworld" and "fixed_time" not in d, d
+    return escrever(f"data/{NS}/dimension_type/ermo.json", d)
+
+
 def tipo_de_mundo():
     """⚑ Sobrescreve o preset 'normal' do jogo: o mundo padrao (tela e servidor) vira o Devils Den.
-    O Nether e o End continuam os do jogo."""
+    O Nether e o End continuam os do jogo. Desde 02/12/2026, o overworld usa o tipo devilsden_terra:ermo (tipo_de_dimensao)."""
     d = ler_vanilla("data/minecraft/worldgen/world_preset/normal.json")
     d["dimensions"]["minecraft:overworld"]["generator"] = {
         "type": "minecraft:noise", "settings": f"{NS}:ermo", "biome_source": fonte_de_biomas()}
+    d["dimensions"]["minecraft:overworld"]["type"] = f"{NS}:ermo"
     return escrever("data/minecraft/worldgen/world_preset/normal.json", d)
 
 
@@ -587,7 +616,7 @@ if __name__ == "__main__":
     if not os.path.exists(JAR):
         print(f"  *** jar do Minecraft nao encontrado: {JAR} (rode um build do Loom antes)")
         sys.exit(1)
-    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_mundo()] + tags_da_tela()
+    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_dimensao(), tipo_de_mundo()] + tags_da_tela()
     erros = conferir_relevo(PENDENTES)
     if erros:
         print("  *** o relevo do jogo voltou (sem o piso do factor ou sem o achatamento); NADA foi gravado:")

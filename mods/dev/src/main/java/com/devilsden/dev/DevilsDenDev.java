@@ -1,6 +1,7 @@
 package com.devilsden.dev;
 
 import com.devilsden.dev.mapa.ComandosAguas;
+import com.devilsden.dev.mapa.TarefaBedrock;
 import com.devilsden.dev.mapa.TarefaMapa;
 
 import net.fabricmc.api.ModInitializer;
@@ -153,6 +154,7 @@ public class DevilsDenDev implements ModInitializer {
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);
 		ServerLifecycleEvents.SERVER_STARTED.register(ChaveDoRoteiro::aoComecar);
 		ServerTickEvents.END_SERVER_TICK.register(server -> TarefaMapa.tick());
+		ServerTickEvents.END_SERVER_TICK.register(server -> TarefaBedrock.tick());
 		LOGGER.info("[{}] carregado (ferramentas de teste)", MOD_ID);
 	}
 }

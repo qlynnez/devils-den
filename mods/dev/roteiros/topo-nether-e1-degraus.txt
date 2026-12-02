@@ -1,0 +1,101 @@
+# O Topo do Nether, etapa 1, a revisão (02/12/2026; os achados "o DD_LUZ_DIFUSA só foi calibrado no degrau alto" e "a escuridão e a
+# cegueira não escurecem o céu com o shader"): a luz da rua da avenida da G1 (a mesma câmera do topo-nether-e1-luz) nos degraus
+# BAIXO (o padrão do jogador, sem a sombra: o outro ramo do diffuse_lighting.glsl), MÉDIO e ULTRA, às 6.000 e às 18.000. Roda duas
+# vezes pelo rodada_em.sh com -Pdevilsden.render=iris: com o shaderpacks/DevilsDenShaders.zip.txt do run escrito à mão com
+# DD_CEU_DO_NETHER=false (o shader de antes, a base) e sem ele (o padrão do zip: o céu do Nether e o DD_LUZ_DIFUSA 0,60).
+# No fim, o céu do deserto ao meio-dia olhando para o alto no MÍNIMO e no ALTO, sem efeito, com a escuridão e com a cegueira
+# (o jogo leva a neblina, que é o céu de quem tem o efeito, a 0 com a cegueira e a (1 - fator)^2 com a escuridão).
+limite 60
+mundo teste_nether_e1d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+comando clima parar terremoto
+distancia 12
+esperar 400
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+# ---- o degrau baixo
+comando ddc graficos degrau baixo
+esperar 600
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+comando time set 6000
+sincronizar 200
+esperar 100
+foto e4_rua_baixo_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+foto e4_rua_baixo_18000
+# ---- o degrau medio
+comando ddc graficos degrau medio
+esperar 600
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+comando time set 6000
+sincronizar 200
+esperar 100
+foto e4_rua_medio_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+foto e4_rua_medio_18000
+# ---- o degrau ultra
+comando ddc graficos degrau ultra
+esperar 600
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+comando time set 6000
+sincronizar 200
+esperar 100
+foto e4_rua_ultra_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+foto e4_rua_ultra_18000
+# ---- o céu do deserto com os efeitos (o mínimo e o alto)
+comando dd ir 370 166 90 0 -90
+sincronizar 6000
+esperar 300
+comando time set 6000
+comando ddc graficos degrau minimo
+esperar 600
+comando effect clear @s
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+foto e4_efeito_minimo_nenhum
+comando effect give @s minecraft:darkness 60 0 true
+esperar 100
+foto e4_efeito_minimo_escuridao
+comando effect clear @s
+comando effect give @s minecraft:blindness 60 0 true
+esperar 100
+foto e4_efeito_minimo_cegueira
+comando effect clear @s
+esperar 60
+comando ddc graficos degrau alto
+esperar 600
+comando effect clear @s
+comando tp @s ~ ~ ~ 0 -90
+sincronizar 200
+esperar 60
+foto e4_efeito_alto_nenhum
+comando effect give @s minecraft:darkness 60 0 true
+esperar 100
+foto e4_efeito_alto_escuridao
+comando effect clear @s
+comando effect give @s minecraft:blindness 60 0 true
+esperar 100
+foto e4_efeito_alto_cegueira
+comando effect clear @s
+esperar 60
+# o sol olhando para o alto no alto: o disco prova qual shader rodou (o de antes tem, o do Nether não)
+foto e4_sol_6000_alto
+sair

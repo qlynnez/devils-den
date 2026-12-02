@@ -1,0 +1,356 @@
+# O Topo do Nether, etapa 1 (02/12/2026; a especificação, 7.2 e 7.3 itens 3 e 5): o céu COM o shader (o degrau alto) contra o
+# Mínimo, no MESMO mundo e nos MESMOS lugares: os 3 biomas nas coordenadas que o ir_bioma do topo-nether-e1 achou (o log de
+# 02/12/2026: o ermo em (285, 337), o deserto em (370, 166), o vulcão em (-464, 999)), o horizonte com o terreno e a rua da avenida
+# da G1 (a mesma câmera do alpha-g1-fotos). Uma volta inteira no degrau mínimo e outra no alto (a troca sem reiniciar, a G3).
+# Roda pelo rodada_em.sh com -Pdevilsden.render=iris. O lab/cor_do_ceu.py compara cada foto e2a_* (alto) com a e2m_* (mínimo).
+limite 85
+mundo teste_nether_e1b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando clima parar raios_secos
+comando clima parar grande_erupcao
+comando clima parar terremoto
+distancia 12
+# ---- o degrau minimo
+comando ddc graficos degrau minimo
+esperar 600
+comando dd ir 285 337 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2m_ermo_de_pedra
+foto e2m_ermo_de_pedra_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir 285 337 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2m_ermo_de_pedra_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2m_ermo_de_pedra_horizonte_18000
+comando dd ir 370 166 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2m_deserto_queimado
+foto e2m_deserto_queimado_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir 370 166 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2m_deserto_queimado_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2m_deserto_queimado_horizonte_18000
+comando dd ir -464 999 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2m_terras_vulcanicas
+foto e2m_terras_vulcanicas_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir -464 999 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2m_terras_vulcanicas_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2m_terras_vulcanicas_horizonte_18000
+# a rua da avenida da G1 (a mesma câmera), ao meio-dia e à meia-noite, no brilho 0,5
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+comando time set 6000
+sincronizar 200
+esperar 100
+ceu e2m_rua
+foto e2m_rua_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+ceu e2m_rua
+foto e2m_rua_18000
+# ---- o degrau alto
+comando ddc graficos degrau alto
+esperar 600
+comando dd ir 285 337 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2a_ermo_de_pedra
+foto e2a_ermo_de_pedra_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir 285 337 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2a_ermo_de_pedra_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2a_ermo_de_pedra_horizonte_18000
+comando dd ir 370 166 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2a_deserto_queimado
+foto e2a_deserto_queimado_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir 370 166 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2a_deserto_queimado_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2a_deserto_queimado_horizonte_18000
+comando dd ir -464 999 90 0 -30
+sincronizar 6000
+esperar 300
+comando time set 0
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_0
+comando time set 6000
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_6000
+comando time set 12000
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_12000
+comando time set 13000
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_13000
+comando time set 18000
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_18000
+comando time set 23000
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_23000
+comando time set 23800
+sincronizar 200
+esperar 60
+ceu e2a_terras_vulcanicas
+foto e2a_terras_vulcanicas_23800
+# o horizonte com o terreno (a câmera a 3 blocos do chão, olhando o horizonte)
+comando dd ir -464 999 3 0 2
+sincronizar 6000
+esperar 300
+comando time set 6000
+sincronizar 200
+esperar 60
+foto e2a_terras_vulcanicas_horizonte_6000
+comando time set 18000
+sincronizar 200
+esperar 60
+foto e2a_terras_vulcanicas_horizonte_18000
+# a rua da avenida da G1 (a mesma câmera), ao meio-dia e à meia-noite, no brilho 0,5
+comando dd ir -2716 -4624 4 135 14
+sincronizar 6000
+comando tp @s -2715.5 66.5 -4623.9 135.5 13.7
+sincronizar 200
+esperar 600
+comando time set 6000
+sincronizar 200
+esperar 100
+ceu e2a_rua
+foto e2a_rua_6000
+comando time set 18000
+sincronizar 200
+esperar 100
+ceu e2a_rua
+foto e2a_rua_18000
+sair

@@ -6,7 +6,11 @@
 		"NeblinaMixin",
 		"TremorMixin",
 		"CeuNubladoMixin",
-		"MusicaDaNoiteMixin"
+		"MusicaDaNoiteMixin",
+		"CeuDoErmoMixin",
+		"SemAstrosMixin",
+		"EfeitosDoErmoMixin",
+		"NeblinaDaNoiteMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

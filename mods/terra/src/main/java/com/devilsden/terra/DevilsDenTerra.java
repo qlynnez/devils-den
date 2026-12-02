@@ -16,6 +16,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 
@@ -34,6 +36,13 @@ public class DevilsDenTerra implements ModInitializer {
 
 	/** O terreno do Devils Den (data/devilsden_terra/worldgen/noise_settings/ermo.json). */
 	public static final ResourceKey<NoiseGeneratorSettings> TERRENO = ResourceKey.create(Registries.NOISE_SETTINGS, id("ermo"));
+
+	/**
+	 * O tipo de dimensão do ermo (data/devilsden_terra/dimension_type/ermo.json, cópia exata do overworld do jogo; o Topo do Nether,
+	 * etapa 1, 02/12/2026). O preset do Devils Den põe o overworld nele: é o sinal "este é o mundo do Devils Den" que existe nos dois
+	 * lados, porque o tipo chega ao cliente no pacote de login e no de renascer. O céu do Nether e o ciclo 50/50 só agem com ele.
+	 */
+	public static final ResourceKey<DimensionType> TIPO_ERMO = ResourceKey.create(Registries.DIMENSION_TYPE, id("ermo"));
 
 	/** As features feitas em código, usadas pelos JSON de data/devilsden_terra/worldgen/configured_feature/. */
 	public static final Feature<NoneFeatureConfiguration> ARVORE_MORTA = new ArvoreMorta(NoneFeatureConfiguration.CODEC);
@@ -64,6 +73,14 @@ public class DevilsDenTerra implements ModInitializer {
 	/** Este mundo foi gerado com o terreno do Devils Den? (os mundos comuns e o Nether, não) */
 	public static boolean ehMundoDevilsDen(ServerLevel level) {
 		return level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator gerador && gerador.stable(TERRENO);
+	}
+
+	/**
+	 * Este nível é do tipo do ermo (os mundos do Devils Den criados desde a etapa 1 do Topo do Nether)? Serve ao servidor e ao cliente;
+	 * os mundos de antes (tipo minecraft:overworld), o Superplano dos GameTests, o Nether e o End respondem não.
+	 */
+	public static boolean ehTipoDoErmo(Level level) {
+		return level != null && TIPO_ERMO.equals(level.dimensionTypeId());
 	}
 
 	public static ResourceLocation id(String caminho) {

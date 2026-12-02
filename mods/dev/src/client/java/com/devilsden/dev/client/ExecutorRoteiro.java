@@ -28,6 +28,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -279,6 +280,7 @@ public final class ExecutorRoteiro {
 			case "mundo" -> this.mundo(mc, passo);
 			case "titulo" -> this.titulo(mc, passo);
 			case "histograma" -> this.histograma(passo);
+			case "ceu" -> this.ceu(mc, passo);
 			case "esperar" -> {
 				this.espera = passo.inteiro(0);
 				this.avancar(passo);
@@ -392,6 +394,49 @@ public final class ExecutorRoteiro {
 			}
 		} catch (Exception e) {
 			this.registrar("ERRO no histograma " + nome + ": " + e);
+		}
+		this.avancar(passo);
+	}
+
+	/**
+	 * O passo "ceu NOME" (o Topo do Nether, etapa 1, 02/12/2026; a especificação, 7.1): uma linha em saida/NOME.txt com os números do céu e
+	 * do ciclo agora. Do cliente: o dayTime, o tod (getTimeOfDay), a claridade (getSkyDarken), a cor do céu na câmera (getSkyColor × 255), a
+	 * cor da neblina depois do FogRenderer (a do shader, × 255), as estrelas, o brilho do nascer (nulo?), a altura das nuvens, o tipo da
+	 * dimensão e o bioma nos olhos. Do servidor integrado: o escuro inteiro (getSkyDarken), o isDay e a luz do céu no bloco dos pés. A 1ª linha
+	 * do arquivo é o cabeçalho.
+	 */
+	private void ceu(Minecraft mc, Passo passo) {
+		String nome = passo.texto(0);
+		try {
+			ClientLevel nivel = mc.level;
+			Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
+			float tod = nivel.getTimeOfDay(1.0F);
+			Vec3 ceu = nivel.getSkyColor(camera, 1.0F);
+			float[] neblina = com.mojang.blaze3d.systems.RenderSystem.getShaderFogColor();
+			float[] nascer = nivel.effects().getSunriseColor(tod, 1.0F);
+			net.minecraft.core.BlockPos olhos = net.minecraft.core.BlockPos.containing(mc.player.getEyePosition());
+			String bioma = nivel.getBiome(olhos).unwrapKey().map(k -> k.location().toString()).orElse("?");
+			String servidor = "-\t-\t-";
+			net.minecraft.client.server.IntegratedServer integrado = mc.getSingleplayerServer();
+			if (integrado != null) {
+				net.minecraft.server.level.ServerLevel srv = integrado.overworld();
+				net.minecraft.core.BlockPos pes = mc.player.blockPosition();
+				int luz = Math.max(0, srv.getBrightness(net.minecraft.world.level.LightLayer.SKY, pes) - srv.getSkyDarken());
+				servidor = srv.getSkyDarken() + "\t" + srv.isDay() + "\t" + luz;
+			}
+			String linha = String.format(Locale.ROOT, "%d\t%.6f\t%.4f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.2f\t%.4f\t%s\t%s\t%s\t%s\t%s\t%s%n",
+					nivel.getDayTime(), tod, nivel.getSkyDarken(1.0F), ceu.x * 255, ceu.y * 255, ceu.z * 255, neblina[0] * 255, neblina[1] * 255,
+					neblina[2] * 255, nivel.getStarBrightness(1.0F), nascer == null ? "nulo" : "cor", nivel.effects().getCloudHeight(),
+					nivel.dimensionTypeId().location(), bioma, servidor, nivel.getRainLevel(1.0F) + "/" + nivel.getThunderLevel(1.0F));
+			Path arquivo = this.dir.resolve("saida").resolve(nome + ".txt");
+			if (!Files.exists(arquivo)) {
+				Files.writeString(arquivo, "dayTime\ttod\tclaridade\tceu_r\tceu_g\tceu_b\tneblina_r\tneblina_g\tneblina_b\testrelas\tnascer"
+						+ "\tnuvens\ttipo\tbioma\tescuro_srv\tisDay\tluz_ceu\tchuva/trovoada\n", StandardCharsets.UTF_8);
+			}
+			Files.writeString(arquivo, linha, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+			this.registrar("[ceu] " + nome + ": " + linha.trim());
+		} catch (Exception e) {
+			this.registrar("ERRO no ceu " + nome + ": " + e);
 		}
 		this.avancar(passo);
 	}

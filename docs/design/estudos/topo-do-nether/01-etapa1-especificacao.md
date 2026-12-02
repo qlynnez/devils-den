@@ -1,15 +1,23 @@
 ---
 title: Topo do Nether, etapa 1 — a especificação (o céu, o ciclo 50/50, sem sol nem lua, a bedrock)
 atualizado: 02/12/2026
-cobre: a especificação da etapa 1 da mudança de rota, escrita pelo workflow wf_928c23e7-5ad (3 leitores, 1 desenhista, 2 críticos) e as decisões do agente sobre as críticas; o pedido é o 00-pedido.md
+cobre: a especificação da etapa 1 e, desde a implementação (02/12/2026, o ramo topo-e1), a situação medida no jogo; a especificação da etapa 1 da mudança de rota, escrita pelo workflow wf_928c23e7-5ad (3 leitores, 1 desenhista, 2 críticos) e as decisões do agente sobre as críticas; o pedido é o 00-pedido.md
 ---
 
 > **As decisões de 02/12/2026 (o agente, sobre o desenho e as críticas; o dono pode mudar qualquer uma):**
 > 1. **O 50/50 vale pela claridade da tela** (a curva da seção 3, A = 0,0239637). A medida de hoje é 52% de dia, não 3/4: anotada
 >    para o dono (a regra "o número medido vale").
 > 2. **A noite:** o céu vai a um vermelho muito escuro, com o piso de 6% (seção 2.4).
-> 3. **Só os mundos novos** ganham o tipo `devilsden_terra:ermo` (o céu e o ciclo). Com o shader, o céu do Nether vale em todo
->    overworld (o shader não sabe o tipo): os mundos de antes, com o shader, também ficam vermelhos. Aceito e anotado.
+> 3. **Só os mundos novos** ganham o tipo `devilsden_terra:ermo` (o ciclo, as misturas, sem os astros). Com o shader, o céu do Nether
+>    vale em todo overworld (o shader não sabe o tipo): os mundos de antes, com o shader, também ficam vermelhos. Aceito e anotado.
+>    ⚑ **Corrigido na revisão de 02/12/2026 (medido): a PALETA vale em todo mundo, também nos de antes, sem o shader.** As cores
+>    moram nos JSON dos biomas, que o jogo relê do datapack do mod a cada carga (o `level.dat` guarda os biomas só pelo nome); só o
+>    tipo fica no save. Num mundo do tipo `minecraft:overworld` (o roteiro `topo-nether-e1-antigo`) o céu do ermo ao meio-dia é
+>    140; 74; 63, mas com as misturas do jogo: preto à meia-noite (0; 0; 0), a neblina da noite azulada (6,40; 3,38; 4,30: R/B 1,49),
+>    a manhã cinza às 23.000 (a neblina 83; 64; 60), as estrelas a 0,5, o brilho do nascer, as nuvens e a lua (+227 de luma na foto).
+>    Das 15 fotos, 7 falham a regra do bioma. **Vai ao dono (a trava de coerência):** (a) a paleta nova só no tipo do ermo (os JSON
+>    com as cores de antes e um mixin de cliente que troca a cor quando `ehTipoDoErmo`), ou (b) aceitar o céu vermelho nos mundos de
+>    antes e ligar neles as mesmas correções. Nada foi mudado no código por isso.
 > 4. **As tempestades** (a poeira, a areia, as cinzas) seguem como estão nesta etapa.
 > 5. **A paleta** é a da seção 2.2.
 >
@@ -26,6 +34,46 @@ cobre: a especificação da etapa 1 da mudança de rota, escrita pelo workflow w
 >   brilho especular na água, o feixe da luz volumétrica) e passar a energia da luz direta para a luz difusa do céu; a luma da rua
 >   de dia fica dentro de ± 8% da de hoje (as fotos da G1 como base).
 
+
+> **A situação (02/12/2026, o implementador, no ramo `topo-e1`; nada no main): a etapa 1 está NO CÓDIGO e medida no jogo, mas NÃO
+> APROVADA.** Pela régua da 7.3, os itens 1 (o Superplano não rodou), 2 (a neblina às 23.000), 3 (o deserto à meia-noite e o horizonte com
+> o shader) e 5 (a régua do Mínimo ao meio-dia) não passaram, e a revisão de 02/12/2026 achou mais 3 pontos (abaixo). **Nada vai ao main
+> antes da resposta do dono.** O como funciona em [[../../../arquitetura/07-a-atmosfera]], [[../../../arquitetura/06-o-chao-do-mundo]] e
+> [[../../../arquitetura/24-os-graficos]], seção 9. O que passou (o roteiro `topo-nether-e1`, o mundo novo `teste_nether_e1`, a semente
+> 20261003):
+> - **o ciclo:** as 36 medidas (3 biomas × 12 horas) batem com a tabela 3.1 (a claridade ± 0,01, a luz exata); o tique 0 é dia;
+> - **o céu:** ao meio-dia, o `getSkyColor` é a cor do JSON (o ermo 140; 74; 63, o deserto 184; 150; 63, o vulcão 92; 46; 96); à
+>   meia-noite, 6% dela; o céu e a neblina passam nas regras da 2.1 a toda hora; nas 36 fotos sem o shader também;
+> - **sem o sol, a lua e as estrelas:** as estrelas 0, o nascer nulo e as nuvens NaN em todas as horas. O disco medido onde ele aparece
+>   (o `lab/cor_do_ceu.py --disco auto`: a foto inteira olhando para o alto, a metade de cima olhando o oeste): o shader de antes dá o sol
+>   a +122,7 de luma, o sol do entardecer a +79,9 e a lua a +64,6; com o céu do Nether, +0,4, +1,7 e +0,6; sem o shader, no máximo +1,8.
+>   Na rodada do padrão (r3d), o sol ao meio-dia deu +15,0 por uma partícula quadrada de ~9 × 9 px perto da câmera (+15 a +28), não disco;
+> - **com o shader (o zip final, `DD_LUZ_DIFUSA` 0,60, a rodada r6-shader-060):** o céu a ± 2,3 por canal do Mínimo nas 21 fotos; a rua
+>   no degrau ALTO 95,5 ao meio-dia e 22,7 à meia-noite, contra 97,0 e 21,6 do shader de antes; a cegueira e a escuridão deixam o céu
+>   preto (0; 0; 0) no Mínimo e no Alto, como o jogo;
+> - **a bedrock:** 0 colunas sem bedrock em 1.048.576 (o `/dd bedrock 512`); **o mundo reaberto** sem o pedido de backup (o aviso de
+>   "experimental" da tela de criar não passou pela tela: o roteiro cria pelo `createFreshLevel`, que não o chama).
+>
+> **O que não passou na régua e vai ao dono (a trava de coerência; nada calibrado em silêncio):**
+> 1. a neblina às 23.000 fica 5,4 vezes a da meia-noite (o ermo: a luma 27,2 contra 5,0; a régua é 1,3). A causa é o amanhecer do próprio
+>    jogo (o `h` da cor do céu já é 0,27 às 23.000); a parte da manhã é só +6% (às 22.500, 1,04 vez a meia-noite);
+> 2. com o shader, o meio-dia da rua já ficava 15,6% acima do Mínimo antes (97,0 contra 83,9): a régua da 7.3 item 5 não passava nem
+>    antes; valeu a da correção dos críticos (± 8% do shader de hoje: −1,6% no ALTO);
+> 3. com o shader, o horizonte com terreno contra o Mínimo (a régua ± 8): a faixa de 70-90% fica +10,9; +10,0; +12,0 ao meio-dia e
+>    −6,5; −1,5; **−8,7** à meia-noite; a do terreno longe (50-56%), +0,5; +17,6; +24,8 ao meio-dia (azulado: a luz do céu azul do
+>    Photon, fora desta etapa, a seção 8). A faixa azul da borda saiu;
+> 4. o deserto à meia-noite com o shader: B/G 0,51 contra o limite 0,50 (12,4; 10,4; 5,3; 1 em 255; sem o shader passa);
+> 5. o Superplano (a claridade "hoje" fora do ermo) não rodou: o roteiro só cria o mundo normal; a curva do jogo fica no `CicloTest`;
+> 6. ⚑ (a revisão) **a paleta chega aos mundos de antes** sem as misturas (a decisão 3, no topo, com os números);
+> 7. ⚑ (a revisão) **o `DD_LUZ_DIFUSA` 0,60 foi calibrado no ALTO; o BAIXO, o degrau padrão do jogador, passa por outro ramo de luz (sem
+>    sombra) e cai fora da régua**: a rua 99,1 ao meio-dia e 20,5 à meia-noite contra 114,2 e 22,4 do shader de antes (−13,2% e −8,4%;
+>    a régua é ± 8%). O MÉDIO passa (95,8 e 22,3 contra 99,9 e 21,9: −4,2% e +2,2%) e o ULTRA também (96,5 e 23,2 contra 95,1 e 21,8:
+>    +1,4% e +6,5%). Um `DD_LUZ_DIFUSA` por perfil no `shaders.properties` é uma saída; a escolha é do dono;
+> 8. ⚑ (a revisão) **a visão das criaturas muda no crepúsculo** (a `Percepcao`, a 3.3): 394 tiques passam de "claro" para "penumbra".
+>
+> Não rodou: os 214 GameTests (a suíte inteira é do trem) e os mixins de cliente no jar de PRODUÇÃO (as provas usam o cliente de
+> desenvolvimento, nomes Mojmap; no jar remapeado, os alvos em intermediary foram conferidos só pelo bytecode, e a fumaça do trem sobe só
+> o servidor).
 
 # Topo do Nether, etapa 1: o céu, o ciclo 50/50, sem sol, sem lua e sem estrelas, a bedrock
 
@@ -78,9 +126,10 @@ A curva do tempo tem de valer igual no servidor e no cliente, e o `ClientLevel` 
    - O `MundoEstavelMixin` já devolve "estável" pelo gerador, antes de olhar o tipo (`WorldDimensions.isStableOverworld`, linhas
      123-131). O tipo novo não traz de volta o aviso de "experimental". Mesmo assim, isso se confere no jogo (seção 7.3).
 
-Custo: o `level.dat` guarda o tipo de cada dimensão. Só os mundos **criados depois** da versão ganham o céu e o ciclo novos; os
-mundos de teste de hoje (o perfil "Devils Den teste 20261129") continuam `minecraft:overworld`, com o céu e o ciclo de antes
-(pergunta 3). Os GameTests rodam no Superplano (o preset flat, tipo overworld) e ficam fora da curva, então os relógios fixados
+Custo: o `level.dat` guarda o tipo de cada dimensão. Só os mundos **criados depois** da versão ganham o ciclo, as misturas e o céu sem
+astros; os mundos de teste de hoje (o perfil "Devils Den teste 20261129") continuam `minecraft:overworld`, com o ciclo de antes
+(pergunta 3). ⚑ **Mas a paleta (o `sky_color` e o `fog_color` dos biomas) chega a eles também**, com as misturas do jogo (o preto da noite,
+a neblina azulada, o sol, a lua e as estrelas): medido na revisão de 02/12/2026 (a decisão 3, no topo), vai ao dono. Os GameTests rodam no Superplano (o preset flat, tipo overworld) e ficam fora da curva, então os relógios fixados
 neles continuam valendo.
 
 Todo o código novo desta etapa só age com `ehTipoDoErmo` verdadeiro. O Nether real (`minecraft:the_nether`) e o End nunca
@@ -196,7 +245,7 @@ nem o `Level`, nem o `ClientLevel`, nem o `ServerLevel` o sobrescrevem. Todos os
 - O `ClientLevel` chama o `updateSkyBrightness()` no construtor, e o tipo já está lá nesse momento: o `skyDarken` inteiro do
   cliente nasce certo.
 
-### 3.3 Os relógios do projeto: **nada muda**, e por quê
+### 3.3 Os relógios do projeto: **nada muda**, e por quê (com a exceção da `Percepcao`, no fim)
 
 Todos leem o `level.getDayTime()` módulo 24.000, nunca o `tod`. Basta que cada faixa continue no lado certo do escuro novo, e
 continua (números da tabela 3.1):
@@ -215,6 +264,15 @@ continua (números da tabela 3.1):
   relógios do `shaders.properties` também saem do `sunAngle`.
 - Os testes de unidade dos relógios (JanelaDaNoiteTest, NeblinaDaManhaTest, HoraEClimaDoVentoTest, QuedaDoVentoTest,
   MenteDaNoiteTest, MilNoitesTest, EscaladaEMemoriaTest) e os GameTests com `setDayTime` não mudam.
+- ⚑ **A exceção, achada na revisão de 02/12/2026 (não estava nesta lista): a `Percepcao` das criaturas.** Ela não lê o `dayTime`: lê a
+  luz nos olhos do jogador pelo `getMaxLocalRawBrightness`, que desconta o `skyDarken` do servidor, e esse desconto muda com a curva
+  50/50. Contado tique a tique com as fórmulas do `Ciclo` (o `escuroDoServidor`, a luz = 15 − ele), no céu aberto e sem chuva: dentro
+  da janela das criaturas (12.600 a 23.459), **394 tiques mudam de classe**, todos de "claro" (a luz ≥ 8, o `CLARO_DESDE`; o alcance
+  de 48 a 64 blocos) para "penumbra" (16 a 24 blocos): de **12.991 a 13.187** e de **22.813 a 23.009**. Com a penumbra que já era
+  penumbra, o alcance muda em **2.199 tiques** da janela (a luz cai até 2 pontos: às 13.500 e às 22.500, de 6 para 4, ou 21,3 para 16
+  blocos). Exemplos, a luz antes → agora: 13.000: 9 → 7; 13.100: 8 → 7; 18.000: 4 → 4; 22.500: 6 → 4; 23.000: 9 → 7. A mudança vai
+  na direção do pedido (a noite mais cedo e mais escura), mas os números da V5 foram calibrados com a curva antiga e os GameTests
+  rodam no Superplano, que não a pegam. **Fica para o dono** (nada mudou na `Percepcao`).
 
 ## 4. Sem sol, sem lua e sem estrelas, mantendo o disco do céu (a sonda do skybasic)
 
