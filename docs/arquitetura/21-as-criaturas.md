@@ -2850,7 +2850,8 @@ metrópoles, cacheadas) e o `ruinaDaCelula` (um sorteio, sem planta): nunca o `t
 - **O bioma sem esperar chunk:** o `LugarDoNether.bioma` lê o chunk inteiro carregado (`getChunkNow`) ou a conta do clima da fonte dos
   biomas; nunca o `level.getNoiseBiome`, que faz o servidor esperar o chunk em geração (10.6).
 - **O aquecimento:** no SERVER_STARTED do mundo do tipo do ermo, o `aquecer` cria e solta um de cada um dos 4 (o carregar das classes fica
-  atrás da tela de carregar).
+  atrás da tela de carregar); desde a revisão de 02/12/2026 passa também pelo `finalizeSpawn`, o `ajustar`, o `serve`, o `clip` e os dois
+  caminhos do bioma (de 204 a 314 ms nas sessões medidas).
 - **O relógio:** o próprio custo (`System.nanoTime`) no log a cada 60 s: `[nether] o diretor: média X ms, pior Y ms em 1200 tiques; N vivos
   marcados; postos {...}`; o tique acima de 50 ms sai na hora, com a parte (`[nether] tique lento: X ms em ...`).
 - **A hora, a luz e a dificuldade:** o diretor põe a qualquer hora e luz (o dono não deu regra; a do jogo esvaziaria a rua de dia). No
@@ -2884,6 +2885,9 @@ conta pura); a bolha do início (`ProtecaoDoInicio.bloqueia`); o `isPositionEnti
   ON_GROUND, a caixa do tipo livre, nunca em cima do `nether_wart_block`), um deles por igual: o telhado, um andar, a rua ou o metrô;
 - **o hoglin:** o topo da coluna, com o `canSeeSky`; **o wither skeleton** e **o ghast:** o topo, com a caixa do tipo livre (a do ghast,
   4 × 4); o líquido e o fogo ficam fora pela regra do ON_GROUND;
+- **o despawn em 3D** (a revisão de 02/12/2026): o `Mob.checkDespawn` do jogo mede em 3D até o jogador mais perto e apaga o MONSTER a
+  mais de 128 na hora; o anel sorteia no plano e o pé do piglin desce até 48, então o pé a mais de 120 em 3D
+  (`ParametrosDoNether.LONGE_EM_3D`, a conta `PopulacaoDoNether.cabeNoDespawn`) é recusado;
 - **sempre:** a 24 ou mais do ponto de nascer do mundo e de todo jogador, e fora da tela de todos (o cone de 80° para cada lado do olhar
   até 96 blocos, com a linha livre: a cópia pequena do `LugarDeNascer.foraDaVistaDeTodos`). Depois de 96 blocos, fora da vista.
 
@@ -2900,61 +2904,96 @@ conta pura); a bolha do início (`ProtecaoDoInicio.bloqueia`); o `isPositionEnti
   dono do projétil, está na tag `#devilsden_terra:do_nether`. Sem isso a caçada ao jogador se perderia atrás dos piglins.
 - **A espada de madeira:** o `KitDaPrimeiraNoite.aoEntrar` calcula `comEspada` (o tipo do ermo) e o passa ao `darSeFalta`; o kit sai uma
   vez por jogador por mundo, com 1 `wooden_sword` a mais e o texto `devilsden_criaturas.noite.kit_espada`. O amigo que entra depois ganha.
+- **A porta de madeira não segura o piglin** (a revisão de 02/12/2026; vai ao dono): o `AbstractPiglin` liga o `setCanOpenDoors(true)` no
+  construtor e o `PiglinAi` tem o `InteractWithDoor` no núcleo, e o diretor o põe a toda hora, inclusive dentro dos prédios. A criatura
+  da noite rói a porta (o `TempoDeRoer`); o piglin a abre. Nada mudou: a especificação não trata de porta, e a decisão é do dono.
+- **O piglin que veste fica persistente** (a revisão; vai ao dono): a arma ou a armadura que ele pega do chão (o que o jogador solta ao
+  morrer) passa pelo `Mob.equipItemIfPossible`, que liga o `persistenceRequired` (o `GameTestsE2.oPiglinQueVesteFicaPersistente` prova:
+  o peitoral de ferro vestido, persistente). Ele nunca sai pelo despawn; enquanto está carregado, conta no alvo daquela área (o teto de
+  12 segue valendo). O despawn desses é da etapa 4 (a especificação, linha 317).
 - **A decisão 3:** a bolha dos 100 blocos vale SÓ para os mobs do Nether; os pesadelos da 1ª noite seguem as regras deles (o
   `LugarDeNascer` não mudou, ao contrário do texto da seção 1.3 da especificação).
 
 ### 10.6 O que o medido mostrou (02/12/2026, o ramo `topo-e2`, a semente 20261003, os roteiros `topo-nether-e2-*`)
 
-As saídas em `C:\Users\pedro\.devilsden-build-topo-e2\run\saida\e2_*` (as rodadas de antes do conserto da bolha e dos biomas em
-`saida-rodada1`, `saida-biomas-borda`, `saida-rodada2` e `saida-rodada3`, ao lado). Os 6 `GameTestsE2` e os 214 de antes: **220 verdes**
-(o `:dev:runGametest` pela vaga1, 18:06). Os testes de unidade da etapa: 19 casos verdes (o `ErmoTest` 1, o `ProtecaoDoInicioTest` 2, o
-`PiglinLootTest` 3, o `PopulacaoDoNetherTest` 5, o `LugarDoNetherTest` 3 e o `PaletaDoCeuTest` 5, de antes, de novo).
+**Qual código cada prova mediu.** Tudo abaixo, fora o mundo de antes, foi medido de novo depois da revisão dos 3 revisores (02/12/2026),
+com o código dos commits `f0f45446` (o despawn em 3D, o aquecimento maior, as ferramentas), `d4beb506` (só um GameTest) e `89a9c2a9` (só a
+contagem e o roteiro `troca`), entre 18:33 e 19:43: `criacao`, `criacao-dificil`, `troca` (2 vezes), `jogo`, `desempenho` (2 vezes),
+`cidades` e `biomas`. O `topo-nether-e2-antigo` NÃO rodou de novo: o que a revisão mudou só age no tipo do ermo (o diretor e o `aquecer`
+saem antes no `minecraft:overworld`); o número dele é o da rodada das 17:20. As saídas em
+`C:\Users\pedro\.devilsden-build-topo-e2\run\saida\e2_*` (a 1ª do desempenho em `saida-desempenho-1`; as de antes da revisão em
+`saida-antes-revisao`, os logs em `logs-antes-revisao`). Os GameTests: **223 verdes** (os 214, os 6 `GameTestsE2` e os 3 da revisão), o
+`:dev:runGametest` pela vaga1 às 18:43. Os testes de unidade: o `LugarDoNetherTest` 4, o `PopulacaoDoNetherTest` 5, o `RoteiroTest` 25,
+o `:criaturas:test` 185 e o `:terra:test` 35, sem falha.
 
-- **O início no Normal** (`topo-nether-e2-criacao`, a metrópole (-2720, -4573), o ponto (-2771, 64, -4603)): aos 20 s, 9 piglins e 1
-  ghast; aos 60 s, 12 piglins e 1 ghast, **todos de 100 a 128 blocos do ponto** e **0 inimigos a menos de 100**, a bolha ativa, 1 espada
-  de madeira no inventário (a linha `[kit] ...: 4 tochas, 2 pães, 1 wooden_sword`). A 150 blocos, a bolha desliga no tique 1.307 a 1.347;
-  de volta ao ponto, 2 min depois, 10 inimigos a menos de 100. ⚑ **O conserto:** na 1ª rodada, sem ele, 1 ghast aos 20 s e 1 piglin aos
-  60 s estavam a menos de 100 (nasceram fora e entraram andando ou flutuando). Daí o `DiretorDoNether.esvaziarABolha` (com a bolha ativa,
-  o marcado dentro dela e fora da vista de todos sai do mundo, uma vez por segundo) e o nascer a 116 ou mais do ponto durante a bolha (a
-  folga de 16 do `LugarDoNether`). O que está à vista fica: não aconteceu nas 3 rodadas de depois.
-- **O início no Difícil** (`topo-nether-e2-criacao-dificil`, a vila (-615, -887) de raio 121, o ponto a 13 do centro): aos 60 s, **6
-  piglins, todos de 100 a 128 do ponto** (a borda da vila fica a ~134), 0 inimigos a menos de 100. É o número que vai ao dono (a pergunta 1):
-  a vila no Difícil se vê infestada só na borda dela.
-- **Os piglins por cidade** (`topo-nether-e2-cidades`, o criativo 3 blocos acima da rua, 1 min parado em cada): a metrópole ao meio-dia 11
-  (o alvo 12: 6 na rua, 4 cobertos, 1 no telhado) e à meia-noite 12; a vila (-1625, -5331), de raio 158, 6 (o alvo 6); a ruína (-1148,
-  -4768), de raio 30, 1 (o alvo 2; na 1ª rodada, 2); o ermo a 300 ou mais das cidades, 0 piglin e 6 hoglins. A metrópole > a vila > a
-  ruína > o ermo. **0 zombified_piglin, 0 zoglin, 0 persistentes, 0 bebês e 0 "outros mobs"** em todas as contagens.
-- **Os outros três por bioma** (`topo-nether-e2-biomas`, no miolo do bioma, a 300 ou mais das cidades): os hoglins 4, 5, 4, 4 e 5 na
-  floresta, no leito, no deserto, no ermo e no vulcão (o alvo 4; o grupo de 2 a 3 passa do alvo em 1 ou 2) e 0 dentro dos discos de vila e
-  metrópole; os ghasts **3 no deserto** e 1 em cada um dos outros 4 (3 vezes a média); os wither skeletons **4 no vulcão**, 2 na borda dele
-  (fora, a 16 do vulcão) e 0 nos outros. Na 1ª rodada o `/dd nether ir_longe` caía na borda do bioma (o deserto deu 1 ghast e o vulcão 2
-  withers, pelo alvo de lá); desde então ele procura o miolo (as 4 amostras a 96 no bioma).
-- **O piglin sem troca** (`topo-nether-e2-troca`, o jogador de ouro inteiro e a Resistência II, 1 piglin a 6,78 blocos): o piglin foi até ele
-  (a distância mínima 0,70) e o matou em 8 s (a vida de 20 a 0; a linha `[noite] morte ... por mob, de dia`). Um lingote no chão a 4 blocos
-  de outro piglin, 15 s depois, **seguia no chão**, com 0 zombified_piglin.
-- **O mundo de antes** (`topo-nether-e2-antigo`, o tipo `minecraft:overworld`): **0 mob do Nether** depois de 1 min na metrópole; o piglin
-  posto a mão ficou NEUTRO com o jogador de ouro (começou a 6,98 blocos e se afastou até 10,67 a 13,0, sem dano de piglin; a vida caiu só
-  pela queda do voo, de 20 a 9 no tique 12, e subiu depois) e **virou zombified_piglin** em 15 s, como o jogo.
-- **O drop** (o `/dd nether drops 2000` no leito seco e o `/dd nether mortes 200`): a carne em **2.000 de 2.000** rolagens; a carne por tipo
-  30,3% / 24,5% / 19,0% / 15,1% / 11,1% (os pesos 30 / 25 / 20 / 15 / 10, todos a menos de 1,2 ponto); o carvão em 685 rolagens (34%), os
-  gravetos 2.013; **0 obsidiana**. No Nether real, 2.000 rolagens vazias. Os 200 mortos de verdade: 200 com carne, 0 obsidiana.
-- **O ghast sem fogo:** 3 bolas de fogo do ghast (a força 1) em volta do jogador, com o mobGriefing ligado: no tipo do ermo, o fogo 0 antes e
-  0 depois e os blocos 8.340 e 8.340; o controle no mundo de antes, o fogo 0 e **9** e os blocos 5.156 e 5.164 (o fogo conta como bloco).
-- **A jogabilidade** (`topo-nether-e2-jogo`, o jogador com o kit, a espada na mão, o jogador de teste "bater" a 24 por 3 min a 150 do ponto,
-  na metrópole, com 12 piglins e 2 ghasts no círculo): 150 tiques com um piglin a até 24, 8 golpes, **a vida 20 o tempo todo, 0 mortes**. Os
-  12 piglins num círculo de 128 se encontram pouco com quem fica parado: o ritmo (a densidade, a pergunta 2) vai ao dono com este número.
-- **O desempenho** (`topo-nether-e2-desempenho`, o centro da metrópole, a distância 12, o diretor pausado, o criativo; o `MedidorDoTique`,
-  60 s cada): o tique sem nenhum 2,454 ms (o p99 3,24); com **12 piglins 3,129** (+0,68; o p99 4,02), 24 3,552 (+1,10), 48 4,436 (+1,98; o
-  p99 5,75, o pior 7,4); 4 hoglins, 4 wither skeletons e 3 ghasts 2,930; o diretor ligado 2 min 3,071 (o pior 21,6). Todos dentro da régua
-  (a base + 3 ms, o p99 < 50): **o teto de 12 piglins passa com folga; 48 também**. O FPS: 65,2 sem nenhum e 64,9 com o diretor (-0,4%).
-  **O diretor:** de 0,011 a 0,037 ms de média por minuto (a régua, 0,2). ⚑ Os 2 consertos medidos: (1) o `level.getNoiseBiome` do jogo
-  ESPERA o chunk que está sendo gerado: depois de cada viagem, tiques de 250 a 810 ms (as 1ª rodadas); o `LugarDoNether.bioma` lê o chunk
-  carregado ou a conta do clima, e as viagens ficaram entre 1,2 e 22,9 ms de pior; (2) o 1º piglin da sessão custava 471 ms num tique (o
-  carregar das classes): o `aquecer` cria um de cada no SERVER_STARTED (176 ms atrás da tela de carregar), e o pior do 1º minuto caiu a 48 ms.
-- **A rotatividade:** o diretor pôs 84 piglins em 4 min para manter 12 vivos na metrópole: o que nasce perto dos 128 anda para fora e o jogo
-  o tira na hora (o despawn a mais de 128). O custo está no medido acima.
-- **A situação:** a etapa 2 está no código e medida, NÃO aprovada pelo dono; os números da seção 3 seguem PROPOSTA. Vão ao dono: a
-  densidade (a jogabilidade sem dano em 3 min), a vila do Difícil, a ruína com 1 a 2 piglins, a rotatividade.
+- **O início no Normal** (`topo-nether-e2-criacao`, a metrópole (-2720, -4573), o ponto (-2771, 64, -4603)): aos 20 s, 12 piglins; aos
+  60 s, 12 piglins e 1 ghast, **todos de 100 a 128 do ponto**, **0 inimigos a menos de 100**, a bolha ativa, 1 espada de madeira. **A 1ª
+  noite** (o `time set 13000` com a bolha ativa e as criaturasDaNoite ligadas, 2 min parado no ponto, até o dayTime 15.402): **0 inimigos a
+  menos de 100**, 12 piglins de 100 a 128 (o `esvaziarABolha` tirou 4). São só 2 min da noite: a decisão 3 (a bolha não segura os
+  pesadelos) não foi posta à prova inteira. A 150 blocos a bolha desliga; de volta, 2 min depois, 10 piglins, 1 ghast e 1 criatura a
+  menos de 100.
+- ⚑ **A cidade NÃO se vê infestada do ponto** (o passo `entidades` aos 60 s; a trava de coerência, vai ao dono): o cliente desenha o piglin
+  até 1,05 × 64 × o `viewScale` blocos. Na distância 12 (o ALTO), **12 piglins conhecidos e 0 desenháveis** (o mais perto a 104,0; o limite
+  100,8); na 16 (o ULTRA), 10 conhecidos e **10 desenháveis** (o limite 134,4); na 6 (o MÍNIMO), **0 conhecidos** (o servidor nem os
+  manda); à noite, na 12, 12 e 0. O ghast (a caixa 4) se desenha até 384. No Difícil, na 12: 6 conhecidos e 0 desenháveis. A conta: a
+  bolha de 100 contra o desenho de ~67 (MÍNIMO e BAIXO), 84 (MÉDIO) e 101 (ALTO). Fora do ULTRA, ninguém vê um piglin do ponto de nascer
+  enquanto a bolha vale: o "infestada de piglins" e o "nenhum a menos de 100" do pedido só cabem juntos no ULTRA. O dono escolhe.
+- **O início no Difícil** (`topo-nether-e2-criacao-dificil`, a vila (-615, -887) de raio 121): aos 60 s, 6 piglins e 1 ghast, todos de 100
+  a 128, 0 inimigos a menos de 100.
+- **Os piglins por cidade** (`topo-nether-e2-cidades`): a metrópole ao meio-dia 12 (o alvo 12: 2 na rua, 10 cobertos) e à meia-noite 12; a
+  vila 6 (o alvo 6); a ruína 2 (o alvo 2); o ermo 0 piglin e 4 hoglins. 0 zombified_piglin, 0 zoglin, 0 persistentes, 0 bebês, 0 outros.
+- **Os outros três por bioma** (`topo-nether-e2-biomas`): os hoglins 4, 5, 5, 4 e 4 (a floresta, o leito, o deserto, o ermo, o vulcão; o
+  alvo 4); os ghasts 3 no deserto e 1 nos outros; os wither skeletons 4 no vulcão, 2 na borda dele, 0 nos outros.
+- **O piglin sem troca** (`topo-nether-e2-troca`, 2 rodadas): na 1ª, o piglin de besta deu 2,5 de dano em 15 s no jogador de ouro inteiro
+  com a Resistência II (a vida mínima 17,48, sem morte); na 2ª, o de espada o matou (a vida a 0, a distância mínima 0,61). O lingote no chão
+  ficou no chão nas 2. **As botas:** o jogador de ouro inteiro morto (o `kill`) com 1 piglin a 4 a 6 blocos e espectador por 15 s (não pega
+  item): **as 4 peças seguiam no chão**, as botas incluídas, e o piglin sem nenhuma delas. Na rodada da morte pelo piglin, o jogador que
+  renasceu ao lado pegou do chão o pão e as tochas: é o caminho mais provável das botas que faltavam antes (não provado para aquela rodada,
+  que não contava o inventário).
+- **A carne entre piglins** (a `troca`: 3 piglins, 1 morto no `kill` com 3 porkchops e 3 beefs postos aos pés dele): 5 tiques depois, 2
+  porkchops e 3 beefs no chão (ele pegou 1 porkchop antes de morrer); 10 s depois, os mesmos 2 e 3, com os outros 2 piglins a 8 a 24 blocos.
+  O piglin come a porkchop ao lado dele; os vizinhos a alguns blocos não vieram em 10 s. Vai ao dono com a [[22-o-loot]].
+- **O mundo de antes** (`topo-nether-e2-antigo`, a rodada das 17:20): 0 mob do Nether em 1 min na metrópole; o piglin posto à mão ficou
+  neutro com o jogador de ouro (começou a 6,98 blocos e se afastou até 10,67 a 13,0, sem dano de piglin; a vida caiu só pela queda do voo,
+  de 20 a 9 no tique 12) e virou zombified_piglin em 15 s.
+- **O drop e o ghast:** a carne em 2.000 de 2.000, 0 obsidiana, o Nether real vazio; no ermo, 0 fogo depois das 3 bolas; no mundo de
+  antes, 9. O `GameTestsE2.aBolaDoGhastFereSemFogo`: o piglin atingido de 16 para 10,0 e 10,48 de vida (2 rodadas), 0 fogo, nenhum bloco a
+  menos. O `GameTestsE2.oOuvidoIgnoraOsDoNether` prova o `OuvidoDaCriatura.doNether`.
+- **A jogabilidade** (`topo-nether-e2-jogo`): os 3 min "batendo" na metrópole deram **740 tiques com um piglin a até 24, a vida até 1,33,
+  0 mortes** (antes da revisão, 150 tiques e a vida 20: a variação entre rodadas é grande). Com 4 piglins postos a 10 a 16: o jogador
+  batendo 60 s matou 3 e caiu a 8 de vida (a distância mínima 0,73); o jogador parado 30 s, **0 dano e 0 piglins com o alvo nele**: o
+  `encher` os põe no topo da coluna (2 dos 4 nos telhados), e o piglin só acha o jogador que ele enxerga a até 16 blocos (o sensor do
+  jogo). O piglin ataca quem ele vê; quem fica parado na rua é pouco achado pelos que estão nos prédios. Vai ao dono (a densidade).
+- **O desempenho** (`topo-nether-e2-desempenho`, o centro da metrópole, a distância 12, o diretor pausado; 2 rodadas, 19:00 e 19:32; a
+  média do tique em ms, o p99 entre parênteses; o N é o das entidades medidas, não o rótulo):
+
+| a medida | a 1ª (19:00) | a 2ª (19:32) |
+|---|---|---|
+| sem nenhum | 2,521 (3,39) | 2,630 (3,40) |
+| "12" (10 a 13 medidos) | 3,855 (6,59) | 3,420 (5,08) |
+| "24" (22 a 24) | **5,568 (8,30): +3,05, fora da régua** | 3,684 (4,84) |
+| "48" (42 a 43) | 7,483 (10,92) | 4,613 (5,85) |
+| 12 caçando o jogador em sobrevivência (a Resistência V) | 3,821 (10,87; o pior 22,8) | 3,510 (8,10; o pior 37,2) |
+| 4 hoglins, 4 withers, 3 ghasts | 3,833 | 3,088 |
+| o diretor ligado 2 min | 4,301 (7,27; **o pior 57,2**) | 3,462 (5,52; o pior 21,6) |
+| o FPS sem e com o diretor | 67,7 e **53,7 (-21%)** | 62,9 e 74,9 |
+
+  A 1ª rodada saiu toda mais pesada e a 2ª volta aos números de antes da revisão: a máquina variou entre as rodadas. **O teto de 12
+  passa nas duas** (a régua: a base + 3 ms e o p99 < 50); o 24 passa numa e não na outra; o FPS não se decide por 2 medidas tão
+  diferentes. O tique de 57,2 ms da 1ª não veio do diretor (o pior dele naquele minuto, 4,3 ms; nenhum "tique lento" no log). Os 12
+  caçando: 10 a 12 com o alvo no jogador aos 10 s, a média como a dos 12 parados, o p99 mais alto (8 a 11 ms).
+- **O diretor** (o relógio no log, o 1º minuto de cada sessão, com o aquecimento novo, nas 9 sessões): a média de **0,033 a 0,092 ms** e
+  o pior de **12,2 a 27,5 ms** (a criação 0,088 e 23,7; o Difícil 0,066 e 13,9; a troca 0,033 e 16,2 / 0,046 e 27,5; o jogo 0,081 e 20,2;
+  o desempenho 0,043 e 17,4 / 0,039 e 18,2; as cidades 0,092 e 22,9; os biomas 0,065 e 12,2): **a régua de 0,2 ms passa em todas**, e
+  nenhum "tique lento" (> 50 ms) em nenhum log. Depois do 1º minuto, de 0,001 a 0,049 ms, o pior até 4,8 ms; **a viagem de 150 blocos no
+  Difícil deu 2,4 ms de pior** (antes da revisão, 52,5 ms naquele minuto, numa rodada sem o aquecimento). Antes da revisão, o 1º minuto
+  de 4 das 5 sessões medidas ficou em 0,45 a 0,48 ms, com o pior de 390 a 494 ms: o aquecimento de antes só existia na rodada das 18:01.
+- **A rotatividade** (o despawn em 3D, 10.4): na criação, 25 piglins postos no 1º minuto e 55 em 3 min para 12 a 13 vivos (antes, 38 e
+  84); nas cidades, 22 no 1º minuto (antes, 31). O resto é o despawn ao acaso do jogo (depois de 32 blocos, parado) e o piglin que sai.
+- **A situação:** a etapa 2 está no código e medida, NÃO aprovada pelo dono; os números da seção 3 seguem PROPOSTA. Vão ao dono: a cidade
+  que não se vê do ponto (a conta acima), a densidade e o piglin que não acha quem está parado, a porta de madeira, o piglin que veste e
+  fica persistente, a porkchop comida pelos piglins e o drop pelo bioma ([[22-o-loot]]), a 1ª noite (só 2 min medidos), a vila do
+  Difícil, a ruína com 2 piglins e o desempenho que variou entre as 2 rodadas.
 
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a

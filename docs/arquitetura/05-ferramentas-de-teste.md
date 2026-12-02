@@ -2378,8 +2378,8 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
 
 | comando | o que faz | a saída |
 |---|---|---|
-| `contagem RAIO NOME` | todos os mobs a até RAIO blocos (no plano) de quem chama: por tipo, por bioma, por povoado (o tipo, o centro e o raio) e "fora", por altura (`rua`, `coberto`, `telhado`: a céu aberto e 4 ou mais acima do mais baixo em volta), por distância do ponto de nascer (0-100, 100-128, 128-200, 200+); os marcados do diretor, os persistentes, os bebês, os `zombified_piglin` e os `zoglin`; os "outros mobs" (fora os 4); os itens no chão; os inimigos (`Enemy`) a menos de 100 do ponto e a bolha (a `ProtecaoDoInicio`); os alvos de quem chama, a vida dele e as espadas de madeira no inventário | `saida/NOME/nether.json` e a linha `[dd] nether contagem` no log |
-| `encher TIPO N` | N do tipo (`piglin`, `hoglin`, `wither`, `ghast`) a 6 a 10 blocos, pelo `DiretorDoNether.criar` (adulto, armado, a marca), fora das regras do lugar | a linha no log |
+| `contagem RAIO NOME` | todos os mobs a até RAIO blocos (no plano) de quem chama: por tipo, por bioma, por povoado (o tipo, o centro e o raio) e "fora", por altura (`rua`, `coberto`, `telhado`: a céu aberto e 4 ou mais acima do mais baixo em volta), por distância do ponto de nascer (0-100, 100-128, 128-200, 200+); os marcados do diretor, os persistentes, os bebês, os `zombified_piglin` e os `zoglin`; os "outros mobs" (fora os 4); os itens no chão; os inimigos (`Enemy`) a menos de 100 do ponto e a bolha (a `ProtecaoDoInicio`); os alvos de quem chama, a vida dele e as espadas de madeira no inventário; desde a revisão de 02/12/2026, os piglins com o `ATTACK_TARGET` em quem chama (`piglins_com_alvo_em_quem_chama`, a foto do instante), o equipamento e o inventário dos piglins, o inventário de quem chama (as armaduras incluídas) e o `itens_no_chao_quantidade` (os ITENS; o `itens_no_chao` conta as ENTIDADES, e o jogo junta os itens iguais perto) | `saida/NOME/nether.json` e a linha `[dd] nether contagem` no log |
+| `encher TIPO N [PERTO LONGE]` | N do tipo (`piglin`, `hoglin`, `wither`, `ghast`) a 6 a 10 blocos (ou de PERTO a LONGE), no topo da coluna (na metrópole, muitas vezes um telhado), pelo `DiretorDoNether.criar` (adulto, armado, a marca), fora das regras do lugar; desde a revisão, até 4 N tentativas para chegar a N | a linha no log (`N de N`) |
 | `limpar` | o `discard` dos marcados carregados | a linha no log |
 | `drops N NOME` | a tabela `entities/piglin` rolada N vezes no lugar de quem chama e N vezes no Nether real (o contexto de morte, sem matar) | `saida/NOME/drops.json` (os itens, as rolagens com carne, as vazias, a carne por tipo em %, a obsidiana) |
 | `mortes N NOME` | N piglins de verdade postos e mortos (o `kill`) a 3 blocos: o que caiu no chão (a tabela, o equipamento, o inventário) | `saida/NOME/mortes.json` |
@@ -2394,12 +2394,20 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `@BeforeBatch` e desligada no `@AfterBatch` (o controle, `e2_controle`, a desliga): o piglin mira o jogador de peitoral de ouro
   (`e2_ouro`), não pega o lingote (`e2_lingote`), o `mobInteract` com o lingote dá PASS (`e2_troca`), pega o porkchop (`e2_comida`), sem a
   chave não ataca quem usa ouro (`e2_controle`) e a espada do kit (`e2_kit`). O piglin dos testes com o `setImmuneToZombification(true)`.
+  Desde a revisão de 02/12/2026, mais 3: o `OuvidoDaCriatura.doNether` (`e2_ouvido`: o piglin, o ghast, a flecha do piglin e a bola do
+  ghast sim; o zumbi, o jogador, a flecha dele e a sem dono não), a bola de fogo do ghast no ermo (`e2_bola`: o piglin atingido perde vida,
+  0 fogo, nenhum bloco a menos) e a MEDIDA do piglin que veste uma armadura do chão e fica persistente (`e2_persistente`). São 223.
+- **O passo `entidades NOME`** (o `ExecutorRoteiro`, desde a revisão de 02/12/2026): o que o CLIENTE conhece e o que desenharia pela
+  distância (o `Entity.shouldRender` da câmera: a caixa × 64 × o `viewScale`, sem o recorte da tela), por tipo, em `saida/NOME.txt`: as
+  conhecidas, as desenháveis, a mais perto, a mais longe e o limite do desenho; a 1ª linha traz a distância efetiva e o `viewScale`.
 - **Os roteiros** (`mods/dev/roteiros/`): `topo-nether-e2-criacao` (o Normal) e `topo-nether-e2-criacao-dificil` (a bolha e a espada num
   mundo novo), `topo-nether-e2-cidades` (a metrópole de dia e de noite, a vila, a ruína e o ermo), `topo-nether-e2-biomas` (os 5 biomas e a
   borda do vulcão), `topo-nether-e2-troca` (o ataque com o ouro, o lingote no chão, o drop e o ghast sem fogo), `topo-nether-e2-antigo` (o
   mundo do tipo `minecraft:overworld`: o save `antigo_overworld_e2`, cópia do `antigo_overworld` da etapa 1), `topo-nether-e2-desempenho`
-  (o tique com 0, 12, 24 e 48 piglins, os outros 11 e o diretor ligado; o FPS) e `topo-nether-e2-jogo` (o jogador com o kit batendo por
-  3 min na metrópole). Rodam pelo `rodada_em.sh`; os números medidos estão em [[21-as-criaturas]], 10.6.
+  (o tique com 0, 12, 24 e 48 piglins, os outros 11 e o diretor ligado; o FPS; desde a revisão, 12 piglins caçando o jogador em
+  sobrevivência com a Resistência V) e `topo-nether-e2-jogo` (o jogador com o kit batendo por 3 min na metrópole; desde a revisão, 4
+  piglins postos a 10 a 16 com o jogador batendo 60 s e parado 30 s). Desde a revisão, o `criacao` mede as `entidades` no ponto nas
+  distâncias 6, 12 e 16 e a 1ª noite parada no ponto; o `troca`, a carne entre piglins e a morte do jogador de ouro com 1 piglin perto. Rodam pelo `rodada_em.sh`; os números medidos estão em [[21-as-criaturas]], 10.6.
 
 
 ## Onde quebra, e como se percebe
