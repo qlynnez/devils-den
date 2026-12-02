@@ -6,6 +6,10 @@ cobre: a ameaça da noite no Devils Den — o vírus mutante, as criaturas que e
 
 # O vírus noturno e o Dia Z
 
+> ⏳ **HISTÓRICO.** Em 02/12/2026 o dono mudou a rota: a lore que vale é a do [[03-o-teto-do-nether]]. Este texto fica
+> guardado como estava, a pedido dele.
+
+
 > ⚑ Intocável ([[00-canone]]). O texto abaixo segue o que o dono ditou em 22/10/2026, junto do pedido do Trailer 3, só com a
 > limpeza de erros de transcrição ("Lord Devils Den" é "lore de Devils Den"). Cada ponto é dele; nada foi acrescentado. As dúvidas
 > do agente foram respondidas pelo dono no mesmo dia (a última seção).

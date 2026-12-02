@@ -6,6 +6,10 @@ cobre: o universo Devils Den em linhas gerais — fonte única: o dono, por dita
 
 # Devils Den — o resumo do dono
 
+> ⏳ **HISTÓRICO.** Em 02/12/2026 o dono mudou a rota: a lore que vale é a do [[03-o-teto-do-nether]]. Este texto fica
+> guardado como estava, a pedido dele.
+
+
 > ⚑ Intocável ([[00-canone]]). O texto abaixo segue o que o dono ditou, só com a limpeza de
 > erros de transcrição. Cada ponto é dele; nada foi acrescentado.
 

@@ -3,8 +3,9 @@
 ## O que é este projeto (e o que não é)
 
 Devils Den é um universo literário do dono, um sonho de infância, que vira **mods e um modpack de
-Minecraft**. O mundo vem depois de um holocausto nuclear, a energia elétrica é a moeda, e Devils Den
-é a última cidade de pé. Plataforma fechada: **Fabric + Minecraft 1.20.1**. Nada está publicado
+Minecraft**. Desde 02/12/2026 (a mudança de rota do dono), o mundo é o teto do Nether de um MMORPG
+em realidade virtual: um inferno frio, o lixão dos desenvolvedores, de onde o jogador escapa por um
+portal (`docs/lore/03-o-teto-do-nether.md`). A lore anterior, a do holocausto nuclear, ficou como histórico. Plataforma fechada: **Fabric + Minecraft 1.20.1**. Nada está publicado
 ainda: não há servidor nem página.
 
 **Intocáveis:** a lore (`docs/lore/`) e a escolha Fabric 1.20.1. Só se alteram por pedido

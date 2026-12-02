@@ -1,0 +1,79 @@
+---
+title: Topo do Nether — o pedido do dono (a mudança de rota)
+atualizado: 02/12/2026
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; nada implementado ainda
+---
+
+# Topo do Nether: o pedido
+
+> Fiel ao que o dono mandou em 02/12/2026. A lore está em `docs/lore/03-o-teto-do-nether.md`; a memória é a
+> [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo ainda** (o jogo de hoje é a 0.2.4).
+
+## O tamanho do pedido (o dono, 02/12/2026)
+
+"O único esforço que eu quero que você faça agora é realmente tornar essa dimensão parecida com o Nether, considerando os pontos
+que foram tocados aqui." O planejamento em andamento (a rota nova) continua; esta mudança vem antes dele.
+
+## A dimensão e o portal
+
+- O jogador segue na dimensão do Devils Den, escolhida no tipo de mundo.
+- Os portais do Nether voltam a funcionar, mas **só acendem com a obsidiana dos bosses**. Completar o portal para o "mundo real" é
+  a vitória do modpack. Os bosses vêm depois.
+- Nada roda dentro do Nether real, para não pesar o modpack.
+
+## O céu e o ciclo
+
+- O dia e a noite ficam, com duração **50/50**.
+- O céu imita o do Nether: sempre fechado, nublado e poluído, **avermelhado** em todos os biomas; o deserto mais **amarelado**; o
+  vulcão mais carregado, em tons de **roxo**.
+- O dono é daltônico: as cores se definem pelos números da paleta e se conferem por medida.
+- O sol e a lua não aparecem: o dia e a noite só pela claridade.
+
+## O terreno e a água
+
+- Cavando para baixo, chega-se à bedrock e não se passa dela.
+- A água continua utilizável na dimensão.
+- O vulcão continua com a lava e o magma.
+
+## Os mobs do Nether
+
+| criatura | onde nasce |
+|---|---|
+| piglin | nas cidades; quanto maior a cidade, mais piglins |
+| hoglin | fora das cidades, em todos os 5 biomas |
+| wither skeleton | nos vulcões e arredores |
+| ghast | principalmente nos desertos |
+
+- Os esqueletos comuns e os outros mobs do jogo ficam de fora.
+- O piglin é sempre hostil: com ou sem armadura de ouro, mesmo com ouro oferecido. Sem troca.
+- O piglin nunca dropa obsidiana. Ele dropa **diferentes tipos de carne crua** (a principal fonte de comida), **lampiões**,
+  **carvão** e **gravetos**.
+- As tabelas de loot atuais ficam até a revisão do catálogo de itens.
+
+## O lampião
+
+- Dura pelo menos 5 vezes a tocha comum.
+- Apagado, reacende com o botão direito, com uma tocha acesa na mão, no lampião posto no bloco; a duração volta a 5 vezes.
+- Quebrado, pode ser usado na mão.
+- O item guarda o tempo já aceso ao ser posto e retirado.
+
+## A noite
+
+- As criaturas do Nether correm para os assentamentos, as cavernas ou qualquer abrigo, fugindo dos pesadelos. O jogador tem de
+  conseguir ver os piglins correndo assustados para dentro dos assentamentos.
+- Fora da render distance, à noite, elas despawnam.
+- Os pesadelos atacam qualquer criatura do Nether, só aparecem à noite, e a luz os afasta.
+
+## O início
+
+- O jogador nasce dentro de uma cidade, infestada de piglins.
+- Nenhum inimigo a menos de 100 blocos do ponto de nascer, **só ao criar o mundo**.
+- O jogador nasce com pelo menos uma espada de madeira, **só ao criar o mundo**.
+
+## Para depois (não agora)
+
+- A revisão do catálogo de itens.
+- Os bosses da obsidiana.
+- O redesenho das criaturas: as texturas novas dos piglins, dos ghasts e dos wither skeletons; os piglins em bando; as gárgulas,
+  as estátuas de anjo e os demônios.
+- O frio na mecânica de temperatura do jogador (essa mecânica ainda não existe no jogo).
