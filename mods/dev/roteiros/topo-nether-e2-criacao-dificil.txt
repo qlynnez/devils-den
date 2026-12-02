@@ -1,0 +1,18 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.2): o INICIO no Dificil (o nascer na vila, a ate 1/3 do raio do centro).
+# A mesma regra do topo-nether-e2-criacao: 0 inimigos a menos de 100 do ponto no 1o minuto. E o numero que vai ao dono (a pergunta 1):
+# quantos piglins a vila tem fora da bolha (o do_nether_por_distancia_do_ponto e o por_povoado, no raio 200).
+limite 20
+distancia 12
+mundo teste_e2_criacao_dificil 20261003 dificil
+sobrevivencia
+comando gamerule doWeatherCycle false
+comando weather clear
+esperar 1200
+comando dd nether contagem 200 e2_dificil_60s
+foto e2_dificil_60s
+comando gamemode creative
+comando execute at @s run tp @s ~150 ~30 ~
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 200 e2_dificil_fora
+sair

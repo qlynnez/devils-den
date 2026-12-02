@@ -114,6 +114,8 @@ public class DevilsDenRuinas implements ModInitializer {
 				.reservado(x0, z0, x1, z1));
 		// e o das mineradoras (o commit de reserva da onda 1 da decoração parte 3, 18/10/2026; a 1M), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.mineradora.MineradorasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		// os mobs do Nether (o Topo do Nether, etapa 2, 02/12/2026): o diretor que põe os 4 do Nether no tipo do ermo
+		com.devilsden.ruinas.nether.DiretorDoNether.iniciar();
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

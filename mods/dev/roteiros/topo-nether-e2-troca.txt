@@ -1,0 +1,44 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.2): O PIGLIN SEMPRE HOSTIL E SEM TROCA, O DROP E O GHAST SEM FOGO, num mundo
+# novo (o tipo do ermo), com o diretor pausado. (1) O jogador em sobrevivencia com a armadura de ouro inteira e 1 piglin a 6 a 10 blocos:
+# o jogador de teste parado (o jogador.csv: a vida cai); a Resistencia II segura a vida para a medida. (2) No criativo, outro piglin e um
+# lingote no chao a 4 blocos do jogador (longe da coleta dele): depois de 15 s o lingote segue no chao (o itens_no_chao) e 0 zombified_piglin (o piglin_safe).
+# (3) O drop: a tabela rolada 2.000 vezes aqui e no Nether real (o drops.json) e 200 piglins mortos de verdade (o mortes.json).
+# (4) O ghast sem fogo: 3 bolas de fogo do ghast (o fireball, a forca 1) caem perto, com o mobGriefing ligado: o fogo e os blocos num
+# cubo de 12, antes e depois (o fogo.json).
+limite 25
+distancia 12
+mundo teste_e2_troca 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando dd nether pausar on
+sobrevivencia
+comando item replace entity @s armor.head with minecraft:golden_helmet
+comando item replace entity @s armor.chest with minecraft:golden_chestplate
+comando item replace entity @s armor.legs with minecraft:golden_leggings
+comando item replace entity @s armor.feet with minecraft:golden_boots
+comando effect give @s minecraft:resistance 1000 1 true
+comando dd nether encher piglin 1
+comando dd teste jogador parado 32 e2_troca_ataque
+esperar 300
+comando dd teste jogador desligar
+comando dd nether contagem 32 e2_troca_ataque
+comando dd nether limpar
+comando gamemode creative
+comando dd nether encher piglin 1
+comando execute at @s run summon minecraft:item ~4 ~ ~ {Item:{id:"minecraft:gold_ingot",Count:1b}}
+esperar 300
+comando dd nether contagem 32 e2_troca_lingote
+comando dd nether limpar
+comando dd nether drops 2000 e2_drops
+comando dd nether mortes 200 e2_mortes
+comando dd nether fogo 12 e2_fogo_antes
+comando execute at @s run summon minecraft:fireball ~5 ~10 ~ {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+comando execute at @s run summon minecraft:fireball ~-5 ~10 ~2 {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+comando execute at @s run summon minecraft:fireball ~0 ~10 ~-5 {power:[0.0d,-0.1d,0.0d],Motion:[0.0d,-1.0d,0.0d],ExplosionPower:1b}
+esperar 200
+comando dd nether fogo 12 e2_fogo_depois
+foto e2_fogo_depois
+sair

@@ -1,0 +1,29 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a correcao dos criticos: "um roteiro do jogador com o kit na metropole por 2 a 5 minutos (a
+# vida, as mortes) antes de fixar o ritmo"). Um mundo novo no Normal, ao meio-dia: o kit da criacao (o nether.json do e2_jogo_kit: a
+# espada de madeira), 150 blocos para fora do ponto (a bolha desliga), 30 s para a cidade encher, e o jogador de teste "bater" por 3 min
+# (a entrada de uma pessoa: vai ate o inimigo mais perto a 24 e bate com o golpe carregado; o jogador.csv: a vida, os golpes, as mortes;
+# morto, renasce sozinho). A espada vai para a mao (o item replace no lugar da espada do kit, que sai do inventario).
+limite 20
+distancia 12
+mundo teste_e2_jogo 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+sobrevivencia
+esperar 100
+comando dd nether contagem 16 e2_jogo_kit
+comando gamemode creative
+comando execute at @s run tp @s ~150 ~30 ~
+sincronizar 6000
+esperar 600
+comando clear @s minecraft:wooden_sword
+comando item replace entity @s weapon.mainhand with minecraft:wooden_sword
+sobrevivencia
+comando dd nether contagem 128 e2_jogo_antes
+comando dd teste jogador bater 24 e2_jogo_bater
+esperar 3600
+comando dd teste jogador desligar
+comando dd nether contagem 128 e2_jogo_fim
+sair

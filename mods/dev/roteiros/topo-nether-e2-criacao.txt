@@ -1,0 +1,26 @@
+# O Topo do Nether, etapa 2 (02/12/2026; docs/design/estudos/topo-do-nether/02-etapa2-especificacao.md, 7.2): o INICIO num mundo novo
+# no Normal (o nascer na metropole). No 1o minuto parado no ponto: 0 inimigos a menos de 100 blocos (os do Nether e os pesadelos), a
+# bolha "ativa", a espada de madeira no inventario (o nether.json: inventario_espadas_de_madeira); os piglins que aparecem entre 100 e
+# 128 do ponto (a correcao dos criticos: a cidade se ve infestada do ponto) no do_nether_por_distancia_do_ponto. Depois, 150 blocos
+# fora: a bolha desliga; de volta ao ponto, 2 min: os piglins voltam a nascer perto dele.
+limite 30
+distancia 12
+mundo teste_e2_criacao 20261003 normal
+sobrevivencia
+comando gamerule doWeatherCycle false
+comando weather clear
+esperar 400
+comando dd nether contagem 128 e2_criacao_20s
+esperar 800
+comando dd nether contagem 128 e2_criacao_60s
+foto e2_criacao_60s
+comando gamemode creative
+comando execute at @s run tp @s ~150 ~30 ~
+sincronizar 6000
+esperar 300
+comando dd nether contagem 128 e2_criacao_fora
+comando execute at @s run tp @s ~-150 ~ ~
+sincronizar 6000
+esperar 2400
+comando dd nether contagem 128 e2_criacao_volta
+sair

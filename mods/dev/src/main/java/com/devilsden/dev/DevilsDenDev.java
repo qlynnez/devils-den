@@ -149,6 +149,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> RaizesDaAlpha.registrar(dispatcher));
 		// as águas secas (a B4 da rota nova, 28/11/2026): o /dd aguas mapa, perfis e ir
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosAguas.registrar(dispatcher));
+		// os mobs do Nether (o Topo do Nether, etapa 2, 02/12/2026): /dd nether contagem, encher, limpar, drops, mortes, pausar e ir_longe
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosNether.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);

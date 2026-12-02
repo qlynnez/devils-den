@@ -31,7 +31,8 @@
 			"com.devilsden.dev.gametest.GameTestsSusto",
 			"com.devilsden.dev.gametest.GameTestsV6",
 			"com.devilsden.dev.gametest.GameTestsJ1",
-			"com.devilsden.dev.gametest.GameTestsTochas"
+			"com.devilsden.dev.gametest.GameTestsTochas",
+			"com.devilsden.dev.gametest.GameTestsE2"
 		]
 	},
 	"depends": {

@@ -2,6 +2,7 @@ package com.devilsden.terra.mixin;
 
 import com.devilsden.terra.DevilsDenTerra;
 import com.devilsden.terra.NascerDoMundo;
+import com.devilsden.terra.ProtecaoDoInicio;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -37,6 +38,9 @@ public abstract class NascerPelaDificuldadeMixin {
 		if (depuracao || !DevilsDenTerra.ehMundoDevilsDen(level)) {
 			return;
 		}
+		// a bolha dos 100 blocos (o Topo do Nether, etapa 2): marcada aqui, antes da escolha, para valer nos dois ramos (o ponto escolhido e o
+		// caminho do jogo); o setInitialSpawn só roda no mundo novo, e o ci.cancel() abaixo impediria um TAIL
+		ProtecaoDoInicio.marcar(level);
 		NascerDoMundo.Escolha escolha = NascerDoMundo.escolha();
 		if (escolha == null) {
 			return;

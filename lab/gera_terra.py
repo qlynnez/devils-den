@@ -551,12 +551,17 @@ def tipo_de_dimensao():
     do jogo. Serve so' de sinal "este e' o mundo do Devils Den", que existe no servidor e no cliente desde o construtor do Level
     (Level.dimensionTypeId); o ceu do Nether e o ciclo 50/50 (o mod da atmosfera) so' agem com ele (DevilsDenTerra.ehTipoDoErmo).
     O effects fica minecraft:overworld (o Iris e o jogo seguem tratando o mundo como overworld) e nada de fixed_time (a cama, o isDay
-    e o Caca.soNoCeuDeDia dependem do tempo correr). O piglin_safe fica false nesta etapa (a dos mobs do Nether liga)."""
+    e o Caca.soNoCeuDeDia dependem do tempo correr).
+    ⚑ 02/12/2026 (a etapa 2, a dos mobs do Nether, secao 0.2 da especificacao): a etapa dos mobs liga o piglin_safe. No 1.20.1 ele so'
+    e' lido no AbstractPiglin.isConverting e no Hoglin.isConverting: com true, o piglin e o hoglin do diretor nao viram zumbi/zoglin.
+    E' o UNICO campo que difere do overworld."""
     try:
         d = ler_vanilla("data/minecraft/dimension_type/overworld.json")
     except KeyError:
         d = dict(TIPO_OVERWORLD)
     assert d.get("effects") == "minecraft:overworld" and "fixed_time" not in d, d
+    d = dict(d)
+    d["piglin_safe"] = True
     return escrever(f"data/{NS}/dimension_type/ermo.json", d)
 
 

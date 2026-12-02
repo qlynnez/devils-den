@@ -307,6 +307,8 @@ public final class ParametrosDaNoite {
 	// ---------------------------------------------------------------- o kit da 1ª noite e o que cai de noite
 	public static final int KIT_TOCHAS = 4;
 	public static final int KIT_PAES = 2;
+	/** A espada de madeira do início (o Topo do Nether, etapa 2: o dono, "pelo menos uma espada de madeira, só ao criar o mundo"). */
+	public static final int KIT_ESPADAS = 1;
 	/** Os itens que caíram agora (a idade até isto) são os da morte. */
 	public static final int ITEM_DA_MORTE_IDADE = 2;
 	public static final double ITEM_DA_MORTE_RAIO = 3.0;
