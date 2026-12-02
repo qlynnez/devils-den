@@ -1,7 +1,7 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
-atualizado: 21/11/2026
-cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede, vento e client, com o client.vento: o motor do vento que não se repete da Alpha, o comando de cliente ddc som; os mixins ChuvaNoChao, Neblina, Tremor, CeuNublado e MusicaDaNoite), lab/gera_sons.py (com lab/vento/: os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
+atualizado: 02/12/2026
+cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede, vento e client, com o client.vento: o motor do vento que não se repete da Alpha, o comando de cliente ddc som; os mixins ChuvaNoChao, Neblina, Tremor, CeuNublado e MusicaDaNoite; desde 02/12/2026, o céu do Topo do Nether: o CorDoCeu, o ciclo/Ciclo e os mixins CicloMeioAMeio, CeuDoErmo, SemAstros, EfeitosDoErmo e NeblinaDaNoite), lab/gera_sons.py (com lab/vento/: os OGG de sounds/vento/ e o manifesto) e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
 # A atmosfera (mod Atmosfera)
@@ -113,6 +113,51 @@ de 12 s, ~300 vezes por hora, no volume cheio também dentro de casa. Desde a S2
   O efeito entra e sai em ~5 s.
 - **Medido no jogo:** fotos antes, durante e depois no ermo, ao meio-dia (`m2-ajustes.txt`).
 
+### O céu do Topo do Nether: o céu por bioma, o ciclo 50/50, sem sol, lua e estrelas (a etapa 1, 02/12/2026)
+
+O pedido do dono está em `docs/design/estudos/topo-do-nether/00-pedido.md` (a lore nova, [[../lore/03-o-teto-do-nether]]); a especificação
+com as decisões e as correções dos críticos, em `docs/design/estudos/topo-do-nether/01-etapa1-especificacao.md`.
+
+- **O sinal "este é o mundo do Devils Den"** é o tipo de dimensão `devilsden_terra:ermo` (o mod Terra, [[06-o-chao-do-mundo]], "O tipo
+  de mundo"): `DevilsDenTerra.ehTipoDoErmo(level)`, que vale no servidor e no cliente desde o construtor do `Level`. **Todo o código
+  desta seção só age com ele.** Nos mundos criados antes (o tipo `minecraft:overworld`), no Superplano dos GameTests, no Nether e no End,
+  o ciclo, as misturas e os astros seguem o jogo. ⚑ **A paleta, não:** as cores moram nos JSON dos biomas, que o jogo relê do datapack a
+  cada carga (o `level.dat` guarda os biomas só pelo nome), então o mundo de antes também ganha o céu vermelho, amarelado e roxo, mas com
+  as misturas do jogo. Medido na revisão de 02/12/2026 (o roteiro `topo-nether-e1-antigo`, o save `antigo_overworld`: a cópia do mundo
+  novo com o `type` trocado para `minecraft:overworld`): o ermo 140; 74; 63 ao meio-dia e 0; 0; 0 à meia-noite; a neblina da noite
+  6,40; 3,38; 4,30 (R/B 1,49, azulada); a manhã cinza às 23.000 (83; 64; 60); as estrelas 0,5, o nascer, as nuvens a 192 e a lua (+227 de
+  luma); 7 das 15 fotos falham a regra do bioma. Vai ao dono (a especificação, decisão 3). Com o shader, além disso, o céu do Nether vale
+  em todo overworld (o shader não sabe o tipo).
+- **O ciclo 50/50** (`ciclo/Ciclo` e o `mixin/CicloMeioAMeioMixin`, um `@Inject` no método default `getTimeOfDay` da interface
+  `LevelTimeAccess`, nos dois lados): `tod = frac(d − A·sin(2πd))`, com `d = frac(dayTime/24000 − 0,25)` e `A = 0,25 − acos(0,15)/(2π)
+  = 0,0239637`. A claridade da tela (o `getSkyDarken`) passa de 0,6 exatamente nos tiques 0 e 12.000: o claro de 0 a 11.999 e o escuro
+  de 12.000 a 23.999. O meio-dia e a meia-noite não mudam; os relógios do projeto (a noite das criaturas, a neblina da manhã, o vento, a
+  música) leem o `dayTime` e não mudam. O `isDay` (a cama) vale de 12.313 a 23.687; no tique 0, onde a cama acorda, já é dia.
+  ⚑ **A exceção é a `Percepcao` das criaturas** ([[21-as-criaturas]]): ela lê a luz nos olhos pelo `getMaxLocalRawBrightness`, que desconta
+  o escuro do céu do servidor, e esse muda com a curva. No céu aberto, dentro da janela das criaturas, 394 tiques passam de "claro" (48 a
+  64 blocos de visão) para "penumbra" (16 a 24): de 12.991 a 13.187 e de 22.813 a 23.009; o alcance muda em 2.199 tiques (a luz cai até 2
+  pontos: às 22.500, de 6 para 4). Contado pelas fórmulas do `Ciclo` (a especificação, 3.3); a decisão é do dono.
+- **O céu e a neblina** de cada bioma são os do JSON (a paleta, [[06-o-chao-do-mundo]], "Os biomas"). **As misturas mantêm a cor do
+  bioma** (o `CorDoCeu`, puro, usado pelo `Ceu.cor`, pelo `CeuNubladoMixin` e pelo `CeuDoErmoMixin`): o alvo de cada mistura é a própria
+  cor escalada, com a força de antes. A manhã: a cor × 1,25 (cada canal até 1; não clareia a noite). Os raios secos: a neblina vai a
+  cor × (1 − 0,275 n) e o céu a cor × (1 − 0,4125 n). A chuva e a trovoada do jogo: no `getSkyColor`, entram como escala (× (1 − 0,3
+  chuva) e × (1 − 0,6 trovoada)) em vez do cinza; no `FogRenderer.setupColor`, o azul escurece igual aos outros (a constante 0,4 vira
+  0,5, no `NeblinaMixin`). A poeira, a areia e as cinzas seguem como eram (a decisão 4).
+- **A noite** (o `CeuDoErmoMixin` e o `NeblinaDaNoiteMixin`): o céu nunca fica abaixo de 6% da cor (o `Ciclo.PISO_DA_NOITE`, no único
+  `Mth.clamp` do `getSkyColor`); a neblina escurece os 3 canais por igual (o overworld puxava o azul e apagava o vermelho).
+- **Sem astros** (o `SemAstrosMixin`, o `CeuDoErmoMixin` e o `EfeitosDoErmoMixin`): o 2º e o 3º `BufferUploader.drawWithShader` do
+  `renderSky` (o sol e a lua) soltam o buffer sem desenhar; o `getStarBrightness` é 0; o `getSunriseColor` é nulo (sem o leque do nascer
+  e sem o laranja da neblina olhando para o sol); o `getCloudHeight` é NaN (sem as nuvens brancas do jogo). O disco do céu fica: a sonda
+  do shader lê a cor dele ([[24-os-graficos]], 7.3 e 9).
+- **Medido no jogo em 02/12/2026** (o roteiro `topo-nether-e1`, o mundo novo `teste_nether_e1`, a semente 20261003; os números no fim da
+  seção 9 de [[24-os-graficos]] e na especificação): as 36 linhas do passo `ceu` (3 biomas × 12 horas) batem com a tabela do ciclo
+  (a claridade ± 0,01, a luz exata) e passam nas regras de cor, no céu e na neblina; ao meio-dia o céu é a cor do JSON (o ermo 140, 74,
+  63) e à meia-noite 6% dela (8,4; 4,44; 3,78); as estrelas 0, o nascer nulo e as nuvens NaN em todas as horas; nas 36 fotos, a média
+  dos 15% de cima passa na regra do bioma (o `lab/cor_do_ceu.py`) e nenhuma foto tem disco (o pixel mais claro fica a no máximo 1,3 de
+  luma acima da média; a régua é 10). A neblina da manhã não clareia a noite: às 22.500, a luma da neblina é 1,04 vez a da meia-noite;
+  às 23.000, 5,4 vezes, pelo amanhecer do próprio jogo (o `h` do céu já é 0,27), com só +6% da manhã (a régua de 1,3 às 23.000 fica para
+  o dono: a especificação, a situação no topo).
+
 ### O comando /clima (operador)
 - `/clima evento <tipo> [segundos]`: começa agora. A erupção vai para o vulcão mais perto.
 - `/clima parar <tipo>`: encerra agora.
@@ -213,9 +258,16 @@ O roteiro m2-chuva faz certo (`/dd contar_em`, área limpa antes, espera o chunk
 - **A música tocando de noite:** só fora do mundo de cima, no menu, nos créditos e debaixo d'água (de propósito); senão, o mixin não
   entrou (o log do Mixin) ou o relógio do dia está congelado de dia.
 
+- **O céu preto à noite, a neblina azulada, a manhã cinza, o sol e as estrelas num mundo do Devils Den:** o mundo foi criado antes da
+  etapa 1 (o tipo `minecraft:overworld` no `level.dat`: a paleta nova chega, as misturas não), ou o preset perdeu o
+  `"type": "devilsden_terra:ermo"`. O passo `ceu` do roteiro escreve o tipo (a coluna `tipo`).
+- **O sol de volta:** o `SemAstrosMixin` não aplicou (o log do Mixin) ou outro mod mexeu na ordem dos `drawWithShader` do `renderSky`.
+
 ## O que conferir antes de mexer
 
 - **Tempos dos eventos:** TipoDeEvento (durações e intervalos). O AgendaTest confere as faixas.
+- **O ciclo e as cores do céu:** o `CicloTest` (o 50/50, o `isDay`, a tabela da especificação) e o `CorDoCeuTest` (as misturas mantêm
+  R/G, R/B e B/G nas 10 cores da paleta). A paleta é do `lab/gera_terra.py` (o `PaletaDoCeuTest` da Terra confere as regras).
 - **Até onde se vê com cada efeito:** as constantes VISAO_* do Ceu.
 - **Dano e ritmo da chuva:** ChuvaAcida (DANO, INTERVALO).
 - **Novo bioma com chuva ou tempestade:** basta pô-lo na tag; nenhum código muda.

@@ -40,6 +40,16 @@ class RoteiroTest {
 		assertEquals(5, passos.get(4).linha());
 	}
 
+	/** O passo "ceu NOME" (o Topo do Nether, etapa 1, 02/12/2026): depois do mundo, um nome que vira arquivo em saida/. */
+	@Test
+	void oCeuDepoisDoMundo() {
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_nether_e1 20261003", "ceu e1_ermo_de_pedra", "sair"));
+		assertEquals("e1_ermo_de_pedra", passos.get(1).texto(0));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("ceu e1", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "ceu a/b")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "ceu")));
+	}
+
 	@Test
 	void sincronizarPedeUmLimiteEmTicks() {
 		assertEquals(6000, Roteiro.ler(List.of("sincronizar 6000")).get(0).inteiro(0));

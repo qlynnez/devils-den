@@ -431,7 +431,7 @@ void main() {
 
 		// Specular highlight
 
-#if defined WORLD_OVERWORLD || defined WORLD_END
+#if (defined WORLD_OVERWORLD || defined WORLD_END) && !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER) // Devils Den: sem o brilho do sol
 		scene_color += get_specular_highlight(material, NoL, NoV, NoH, LoV, LoH) * light_color * shadows * cloud_shadows * ao;
 #endif
 
@@ -465,7 +465,7 @@ void main() {
 
 		float view_distance = length(view_pos);
 
-#ifdef BORDER_FOG
+#if defined BORDER_FOG && !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER) // Devils Den: com o ceu do Nether, a borda e' do c14 (a cor do jogo)
 	#ifdef WORLD_OVERWORLD
 		vec3 horizon_dir = normalize(vec3(world_dir.xz, min(world_dir.y, -0.1)).xzy);
 		vec3 horizon_color = texture(colortex4, project_sky(horizon_dir)).rgb;

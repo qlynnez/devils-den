@@ -1,7 +1,7 @@
 ---
 title: Os gráficos da Alpha — a base (a G0), o shader (a G1) e o menu "Qualidade gráfica" (a G3): a guarda do quadro com a sombra do Iris, o Sodium e o Iris no jogo de teste, o FPS, as regressões e o "Devils Den Shaders" e os 5 degraus do menu
-atualizado: 21/11/2026
-cobre: a base dos gráficos da Alpha jogável (a frente G0, 20/11/2026): o conserto da guarda do quadro das Ruínas (bloco/ContaDaGuarda, a conta pura, e client/GuardaDoQuadro, os eventos; o teste ContaDaGuardaTest) e a prova dele com a sombra do Iris (o roteiro alpha-g0-sombra, antes e depois); a chave -Pdevilsden.render do mods/dev/build.gradle (o Sodium 0.5.13 e o Iris 1.7.6 do cache local no runClient, as bibliotecas aninhadas do Iris, o run/ de cada configuração); o FPS das 3 cenas da E1 com cada um contra a base (o roteiro alpha-g0-fps, a trava maquina-sozinha); as regressões lado a lado (o roteiro alpha-g0-fotos: a luz da via, a variante do trilho, os translúcidos, as águas tingidas, a neblina da manhã, a tempestade de areia, o céu fechado, o tremor, os carros com a escala −1, a noite igual, a criatura); o como medir de novo e o que fica para a G1 (o shader) e a G3 (os degraus); e a G1 (21/11/2026, a parte 1): o "Devils Den Shaders" (o fork do Photon b7a374182227 em pack/shaderpacks/DevilsDenShaders, a licença e o viés da sombra), os perfis BAIXO a ULTRA, a Atmosfera debaixo do shader (a sonda da neblina no gbuffers_skybasic, a neblina e o céu fechado no c14, o mapa de luz do jogo), a noite pelo alvo medido no Mínimo, o FPS do BAIXO na 680M e o que fica para a parte 2; o menu "Qualidade gráfica" (a frente G3, 21/11/2026; a seção 8): o mod devilsden_graficos, os 5 degraus do Mínimo ao Ultra (o Degrau e o AplicaDegrau: as opções do jogo com o allChanged à mão, o Sodium e o Iris por pontes, o Desenho do núcleo; a simulação, as entidades e o brilho nunca), a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, a entrega do DevilsDenShaders.zip no preLaunch com o SHA-256 (o .zip.txt intocado), o iris.properties conferido, os padrões do YOSBR, o ddc graficos, o FPS dos degraus nas 3 cenas e as provas (a 1ª abertura numa pasta nova, a troca de versão)
+atualizado: 02/12/2026
+cobre: a base dos gráficos da Alpha jogável (a frente G0, 20/11/2026): o conserto da guarda do quadro das Ruínas (bloco/ContaDaGuarda, a conta pura, e client/GuardaDoQuadro, os eventos; o teste ContaDaGuardaTest) e a prova dele com a sombra do Iris (o roteiro alpha-g0-sombra, antes e depois); a chave -Pdevilsden.render do mods/dev/build.gradle (o Sodium 0.5.13 e o Iris 1.7.6 do cache local no runClient, as bibliotecas aninhadas do Iris, o run/ de cada configuração); o FPS das 3 cenas da E1 com cada um contra a base (o roteiro alpha-g0-fps, a trava maquina-sozinha); as regressões lado a lado (o roteiro alpha-g0-fotos: a luz da via, a variante do trilho, os translúcidos, as águas tingidas, a neblina da manhã, a tempestade de areia, o céu fechado, o tremor, os carros com a escala −1, a noite igual, a criatura); o como medir de novo e o que fica para a G1 (o shader) e a G3 (os degraus); e a G1 (21/11/2026, a parte 1): o "Devils Den Shaders" (o fork do Photon b7a374182227 em pack/shaderpacks/DevilsDenShaders, a licença e o viés da sombra), os perfis BAIXO a ULTRA, a Atmosfera debaixo do shader (a sonda da neblina no gbuffers_skybasic, a neblina e o céu fechado no c14, o mapa de luz do jogo), a noite pelo alvo medido no Mínimo, o FPS do BAIXO na 680M e o que fica para a parte 2; o menu "Qualidade gráfica" (a frente G3, 21/11/2026; a seção 8): o mod devilsden_graficos, os 5 degraus do Mínimo ao Ultra (o Degrau e o AplicaDegrau: as opções do jogo com o allChanged à mão, o Sodium e o Iris por pontes, o Desenho do núcleo; a simulação, as entidades e o brilho nunca), a tela e o botão nas opções, o Personalizado, a 1ª abertura com a sugestão pela placa e o use fones, a entrega do DevilsDenShaders.zip no preLaunch com o SHA-256 (o .zip.txt intocado), o iris.properties conferido, os padrões do YOSBR, o ddc graficos, o FPS dos degraus nas 3 cenas e as provas (a 1ª abertura numa pasta nova, a troca de versão); e o céu do Topo do Nether no shader (a etapa 1, 02/12/2026; a seção 9): o DD_CEU_DO_NETHER (sem o sol, as estrelas e a galáxia, o céu e a borda na cor do jogo, a luz direta difusa pelo DD_LUZ_DIFUSA, sem o especular e o feixe do sol) e as medidas
 ---
 
 # Os gráficos da Alpha: a base (a frente G0, 20/11/2026)
@@ -747,6 +747,77 @@ Windows com o `LockApp.exe` e um 2º monitor ligado; a G1, às 03:07, ainda teve
   o fps, a 3ª 1ª abertura (o `g3_primeira3.sh`) e o fps na janela do tamanho da tela (o `g3_fps_tela.sh`) numa vez só da máquina sozinha; o `g3_analise.py` faz a tabela, a luminância e a prancha.
 - **O FPS** (só com a máquina sozinha): `bash .../maquina_sozinha.sh G3 bash <BD>/g3_lote.sh <worktree> <BD> fps`. O roteiro
   `alpha-g3-degraus` aplica cada degrau pelo `ddc graficos degrau NOME` (sem reiniciar), do Ultra ao Mínimo em cada cena.
+
+## 9. O céu do Topo do Nether no shader (a etapa 1, 02/12/2026)
+
+O pedido e a especificação: `docs/design/estudos/topo-do-nether/01-etapa1-especificacao.md` (4.2 e as correções dos críticos); o lado do
+jogo (o tipo do ermo, a paleta, o ciclo, sem astros): [[07-a-atmosfera]].
+
+### 9.1 O que muda (tudo dentro de `#if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER`; o End não muda)
+
+- `settings.glsl`: o `DD_CEU_DO_NETHER` (ligado) e o `DD_LUZ_DIFUSA 0.60`, os dois na tela `[devilsden]` do `shaders.properties`. **O
+  shader não sabe o tipo da dimensão**: com ele, todo overworld fica com o céu do jogo, também os mundos de antes (a decisão 3).
+- `include/sky/sky.glsl`: sem a galáxia, as estrelas e o `draw_sun` (o disco do Photon). A lua já vinha do jogo, e o jogo não a desenha.
+- `program/c14_color_grading.vsh` e `.fsh`: o céu fechado sempre ligado (`dd_ceu.x = 1`) e com peso 1,0 (`srgb = fechado`): os pixels do
+  céu são exatamente o `skyColor` do jogo no alto e a cor da neblina da sonda no horizonte. A noite do céu é a do jogo (o piso de 6%);
+  o `DD_NOITE_CEU` deixa de agir nos pixels do céu. Desde a revisão de 02/12/2026: com a cegueira e a escuridão, o céu trocado leva o
+  mesmo fator que o jogo dá à neblina (o `dd_escuro_dos_efeitos()`: `(1 − blindness)·(1 − darknessFactor)²`, o `getModifiedVoidDarkness`
+  ao quadrado do `FogRenderer`), porque a troca vem depois da vinheta e da neblina da cegueira do Photon; debaixo d'água
+  (`isEyeInWater != 0`), o céu e a borda ficam os do Photon.
+- **A borda** (a correção dos críticos): a neblina de borda do Photon no `d4_deferred_shading` (a cor da atmosfera azul) sai com o céu do
+  Nether, e o c14 faz a mesma conta (o `border_fog` do `simple_fog.glsl`, com o `far` do jogo) nos pixels do terreno, na cor da neblina do
+  jogo (a sonda): o terreno longe some na cor do horizonte, sem a faixa azul. Como no d4, a cor da borda escurece nas cavernas
+  (`× (1 − biome_cave)`, a revisão de 02/12/2026) e com os efeitos acima.
+- **A luz do dia** (a correção dos críticos: não zerar o `light_color`): em `include/lighting/diffuse_lighting.glsl`, a luz direta vira
+  difusa (a mesma energia do `light_color`, com a curva do dia do Photon, sem direção e sem sombra), pesada pela luz do céu do bloco
+  (`pow4`), pela oclusão e pelo sombreado de cada face, × `DD_LUZ_DIFUSA`. Os sinais visíveis do sol saem: o especular no `d4`, nos
+  translúcidos e na água (`c1_blend_layers`), e o feixe da luz volumétrica (`air_fog_vl.glsl`: a luz do sol no ar sem a sombra e sem o
+  lobo do sol, só a fase isotrópica).
+- O `CeuDoNetherNoShaderTest` (o mod Gráficos) confere o texto; quem prova que compila é o log do Iris.
+
+### 9.2 Medido no jogo (02/12/2026; o Sodium 0.5.13 e o Iris 1.7.6 pelo `-Pdevilsden.render=iris`, o degrau Mínimo e o Alto pelo `ddc graficos`)
+
+As rodadas e os arquivos ficam fora do Git, em `C:/Users/pedro/.devilsden-build-topo-e1/provas/`: r1-minimo (o roteiro `topo-nether-e1`);
+r2-shader (o `topo-nether-e1-shader`: os mesmos lugares no Mínimo e no Alto); r3a-hoje, r3b-075, r3c-060 e r3d-padrao (o
+`topo-nether-e1-luz`: o shader de antes, o `DD_LUZ_DIFUSA` 0,75 e 0,60 pelo `shaderpacks/DevilsDenShaders.zip.txt` do run, e o padrão
+gravado no zip). Desde a revisão de 02/12/2026: r4-antigo (o `topo-nether-e1-antigo`, o mundo de antes), r5-degraus-agora e
+r7-degraus-antes (o `topo-nether-e1-degraus`: a rua nos degraus BAIXO, MÉDIO e ULTRA e o céu com a cegueira e a escuridão, com o shader do
+Nether e com o de antes) e r6-shader-060 (o `topo-nether-e1-shader` de novo, com o zip final). ⚑ A r2-shader rodou com o zip do commit
+`a8615086`, com o `DD_LUZ_DIFUSA` 1,00 (o latest.log: a entrega IGUAL, o SHA-256 `d853a5be4d62`), não com o 0,60 entregue; os números do
+céu abaixo são os da r6, que bateram com os da r2. As cópias `e1_*` que sobraram do run na r2-shader (idênticas byte a byte às da
+r1-minimo) foram para `r2-shader/copias-do-r1-minimo/`.
+
+- **O log do Iris:** `Using shaderpack: DevilsDenShaders.zip` em todas as rodadas com o shader; nenhum `Failed to create shader rendering
+  pipeline`.
+- **O céu com o shader contra o Mínimo** (os 15% de cima, os 3 biomas × 7 horas, o `lab/cor_do_ceu.py --contra`; a r6, o zip final): as 21
+  fotos a no máximo 2,3 por canal (a régua é 8); todas passam na regra do bioma, menos o deserto à meia-noite com o shader (12,4; 10,5; 5,3: o B/G 0,51 contra
+  o limite 0,50; no Mínimo, 11; 9; 4 passa). No escuro, 1 em 255 decide a regra.
+- **Sem o sol e a lua:** o disco medido onde ele aparece (o `lab/cor_do_ceu.py --disco auto`, com a mediana 11 × 11: a foto inteira
+  olhando para o alto, a metade de cima olhando o oeste). ⚑ A 1ª medida (os 15% de cima) não via a lua do shader de antes: com ele, olhando
+  para o alto, a lua das 18.000 cai em y ≈ 450 de 480 e o sol em y ≈ 436 (o "+5,6 antes" da lua era a faixa vazia). Medido de novo: o
+  shader de antes dá o sol ao meio-dia a +122,7, o sol do entardecer a +79,9 e a lua a +64,6 (r3a); com o céu do Nether, +0,4, +1,7 e +0,6
+  (r3c); sem o shader, no máximo +1,8 (r1). Na r3d (o padrão), o sol ao meio-dia deu +15,0 por uma partícula quadrada de ~9 × 9 px perto da
+  câmera (+15 a +28 de luma), não por um disco. As cinzas no ar (o ermo e o vulcão) aparecem como pontos claros de até ~13 px com o shader (o degrau Alto tem todas
+  as partículas): não são disco.
+- **A luz da rua** (a avenida da G1, a mesma câmera, a luma média da foto inteira): o shader de antes, 97,0 ao meio-dia e 21,6 à
+  meia-noite; com o `DD_LUZ_DIFUSA` 1,0, 113,5 e 26,0 (+17% e +20%); 0,75, 103,0 e 23,7; **0,60 (o padrão), 95,5 e 22,4 (−1,6% e
+  +3,8%)**. O Mínimo: 83,9 e 21,3. ⚑ O meio-dia com o shader já ficava 15,6% acima do Mínimo antes desta etapa (97,0 contra 83,9): a régua
+  da especificação (7.3 item 5, ± 8% do Mínimo) não passava nem antes; valeu a da correção dos críticos (± 8% do shader de hoje). Fica
+  para o dono.
+- **A rua nos outros degraus** (a revisão: o `DD_LUZ_DIFUSA` foi calibrado só no ALTO, e o BAIXO, o padrão do jogador, passa pelo ramo
+  sem sombra do `diffuse_lighting.glsl`; o `topo-nether-e1-degraus`, o céu do Nether contra o shader de antes, ao meio-dia e à meia-noite):
+  BAIXO 99,1 e 20,5 contra 114,2 e 22,4 (**−13,2% e −8,4%: fora da régua de ± 8%**); MÉDIO 95,8 e 22,3 contra 99,9 e 21,9 (−4,2% e +2,2%);
+  ULTRA 96,5 e 23,2 contra 95,1 e 21,8 (+1,4% e +6,5%). Vai ao dono (um `DD_LUZ_DIFUSA` por perfil é uma saída). O shader de antes ficou
+  provado pelo sol da mesma rodada (+122,9).
+- **A cegueira e a escuridão** (o céu do deserto ao meio-dia olhando para o alto, a foto inteira): com o céu do Nether, 0; 0; 0 com as duas,
+  no Mínimo e no Alto (sem efeito: 183; 149; 63 no Alto, 181; 148; 62 no Mínimo). O shader de antes deixava o céu claro com a escuridão
+  (113; 129; 157, com o sol) e preto com a cegueira.
+- **O horizonte com o terreno** (a câmera a 3 blocos do chão no ermo, o shader com o 0,60 contra o Mínimo): a faixa do céu (40-50% da
+  altura) passa (± 2,2); a do terreno longe (50-56%) fica +18 no G e +25 no B ao meio-dia (a do shader de antes: 128; 134; 144, azulada),
+  e a do chão perto (70-90%), +10,9; +10,0; +12,0 ao meio-dia e −6,5; −1,5; −8,7 à meia-noite (a r6, o zip final). **Não passa na régua de ± 8**: o terreno com o shader segue
+  iluminado pela luz do céu azul do Photon (fora desta etapa, a especificação, 8). A faixa azul da borda saiu; o azul que sobra é a luz do
+  terreno.
+
 
 Vizinhos: [[00-mapa]] · [[21-as-criaturas]] (a criatura com o Sodium e o Iris: a G0.18, a V1 e a vista de 96 blocos no Mínimo) ·
 [[10-a-ferrovia]] ("A guarda do quadro") · [[09-os-carros]] (as passadas com o Iris) ·

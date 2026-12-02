@@ -154,8 +154,10 @@ vec3 draw_sky(vec3 ray_dir, vec3 atmosphere) {
 	vec3 celestial_dir = ray_dir * rot;
 
 	// Galaxy
+	// Devils Den (o Topo do Nether, etapa 1, 02/12/2026): no overworld com o DD_CEU_DO_NETHER, sem a galaxia, as estrelas e o sol (o
+	// pedido do dono: o dia e a noite so pela claridade). O End (world1) segue com os dele.
 
-#ifdef GALAXY
+#if defined GALAXY && !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER)
 	float galaxy_luminance;
 	sky += draw_galaxy(celestial_dir, galaxy_luminance);
 #else
@@ -169,11 +171,13 @@ vec3 draw_sky(vec3 ray_dir, vec3 atmosphere) {
 	vec3 vanilla_sky_color = from_srgb(vanilla_sky.rgb);
 	uint vanilla_sky_id = uint(255.0 * vanilla_sky.a);
 
-#ifdef STARS
+#if defined STARS && !(defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER)
 	sky += draw_stars(celestial_dir, galaxy_luminance);
 #endif
 
-#ifdef VANILLA_SUN
+#if defined WORLD_OVERWORLD && defined DD_CEU_DO_NETHER
+	// sem o sol (o disco)
+#elif defined VANILLA_SUN
 	if (vanilla_sky_id == 2) {
 		const vec3 brightness_scale = sunlight_color * sun_luminance;
 		sky += vanilla_sky_color * brightness_scale * sun_color;

@@ -89,11 +89,13 @@ public final class Roteiro {
 			entry("volume", 2),
 			// a B1 da rota nova (28/11/2026): o mundo de antes preso ao trocar de mundo (o Rodovias.POR_MUNDO)
 			entry("titulo", 0),
-			entry("histograma", 1));
+			entry("histograma", 1),
+			// o Topo do Nether, etapa 1 (02/12/2026): os números do céu e do ciclo lidos no cliente e no servidor integrado
+			entry("ceu", 1));
 
 	/** Os passos que só fazem sentido com o mundo aberto: vêm depois de um "mundo" (a E1). */
 	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("titulo", "medir_fps", "sobrevivencia", "andar", "correr", "olhar", "gravar",
-			"gravar_som");
+			"gravar_som", "ceu");
 
 	/** O limite de uma rodada: depois disso o executor fecha o jogo ("TEMPO ESGOTADO"). O passo "limite" troca (a E1). */
 	public static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;
@@ -299,6 +301,12 @@ public final class Roteiro {
 					exatos(passo, 1);
 					if (!passo.texto(0).matches("[A-Za-z0-9_.-]+")) {
 						throw erro(passo, "o nome do histograma vira arquivo em saida/: só letras, números, '_', '.' e '-'");
+					}
+				}
+				case "ceu" -> {
+					exatos(passo, 1);
+					if (!passo.texto(0).matches("[A-Za-z0-9_.-]+")) {
+						throw erro(passo, "o nome do céu vira arquivo em saida/: só letras, números, '_', '.' e '-'");
 					}
 				}
 				case "limite" -> {
