@@ -1,7 +1,7 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
 atualizado: 02/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono), o resto não
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono)
 ---
 
 # Topo do Nether: o pedido
@@ -55,6 +55,10 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 - As tabelas de loot atuais ficam até a revisão do catálogo de itens.
 
 ## O lampião
+
+> A etapa 3 (02/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
+> [[03-etapa3-especificacao]]; o código no ramo `topo-e3` (o "como funciona" no [[../../../arquitetura/21-as-criaturas]], 4.16). NÃO
+> aprovada: as 8 perguntas da seção 13 da especificação esperam o dono.
 
 - Dura pelo menos 5 vezes a tocha comum.
 - Apagado, reacende com o botão direito, com uma tocha acesa na mão, no lampião posto no bloco; a duração volta a 5 vezes.

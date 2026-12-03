@@ -1350,6 +1350,107 @@ a chama baixa no 1º pulso e o apagar em 400 tiques (20,0 s), "pelo tempo". As p
 `docs/design/estudos/alpha-jogavel/ajustes-22-11/j4-*.jpg` e `j4s-*.jpg`: com o shader, a brasa da chama baixa brilha e a poça de luz
 encolhe, e o toco queimado fica escuro.
 
+### 4.16 O lampião (o Topo do Nether, etapa 3, 02/12/2026)
+
+O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md` (a seção O lampião): "dura pelo menos 5 vezes a tocha comum"; "apagado,
+reacende com o botão direito, com uma tocha acesa na mão, no lampião posto no bloco; a duração volta a 5 vezes"; "quebrado, pode ser usado
+na mão"; "o item guarda o tempo já aceso ao ser posto e retirado". A especificação, com as 8 decisões do agente e as correções dos
+críticos no quadro do topo: `docs/design/estudos/topo-do-nether/03-etapa3-especificacao.md`. Mora no ramo `topo-e3` (a base é o `topo-e2`);
+NADA disto está aprovado: as perguntas da seção 13 da especificação esperam o dono. Os números são PROPOSTA até ele mudar.
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/com/devilsden/criaturas/`) |
+|---|---|
+| os 2 blocos, os 2 itens, a função de loot, as constantes, o reacender | `lampiao/Lampiao.java` |
+| o aceso (a propriedade `baixa`, a forma, o `setPlacedBy`) e o apagado (o `use`) | `lampiao/BlocoDoLampiao.java`, `lampiao/BlocoDoLampiaoApagado.java` |
+| a barra e a dica do item | `lampiao/ItemDoLampiao.java` |
+| a etiqueta `tempo_aceso` e a conta pura | `lampiao/TempoDoLampiao.java` |
+| a função `devilsden_criaturas:tempo_do_lampiao` | `lampiao/TempoDoLampiaoNoLoot.java` |
+| o tipo, o pulso, a chama baixa, o apagar | `goals/abrigo/LuzesQueApagam.java` (o `Tipo.LAMPIAO`) |
+| a arte, os modelos, as tabelas dos blocos, os nomes | `lab/gera_tochas.py` (a seção do lampião; as cores no `lab/test_gera_tochas.py`) |
+| o drop | o 4º pool do `entities/piglin.json` ([[22-o-loot]]) |
+| a luz na mão com o shader | o `block.properties` e o `item.properties` do `DevilsDenShaders` ([[24-os-graficos]], 7.2) |
+| os comandos, os GameTests, os roteiros | `mods/dev`: `ComandosLampiao`, `gametest/GameTestsE3`, `roteiros/topo-nether-e3-*.txt` ([[05-ferramentas-de-teste]]) |
+
+- **Dois blocos e dois itens:** o `lampiao` (aceso; a luz 15, e 11 com `baixa=true`) e o `lampiao_apagado` (0). Dois porque a luz na mão
+  com o shader é a do ESTADO PADRÃO do bloco do item (a lição [[../aprendizados/o-iris-le-a-luz-na-mao-pelo-bloco-do-item]]). Do
+  `LanternBlock` do jogo, só o pendurar e o alagar; a forma, os 6 modelos (o pai é só o `block/block`) e as texturas são nossos
+  ([[arte-texturas-e-modelos]]): um lampião de vidro estreito com a vela dentro, o pé largo, a tampa, a chaminé e a alça de arame; pendurado,
+  o gancho até encostar no bloco de cima. As propriedades partem do zero (não da lanterna do jogo, que só cai com a picareta): quebra na mão
+  e volta inteiro. Sem receita; na aba de blocos funcionais do criativo.
+- **O tempo no item:** a etiqueta `tempo_aceso` (o tempo JÁ aceso, de 0 a 35.999 tiques; ausente é cheio). O 1.20.1 não tem os
+  componentes de item. A barra mostra o que resta (a cor fixa; o comprimento é o que se lê) e a dica diz "Resta N min de chama" e "A chama
+  só corre com o lampião posto".
+- **O pôr:** o `BlocoDoLampiao.setPlacedBy` (o `BlockItem.place`, depois do `placeBlock`) dá o relógio do anexo com o resto = 36.000 − o
+  tempo do item e a janela da chama baixa de 60 a 120 s; o `aoPor` (o sorteio das tochas) ignora o lampião. O do `setBlock` não ganha
+  relógio: fica aceso e volta cheio.
+- **O pulso** é o das tochas (a 4.15): 2 s, só em chunk que tica. Na janela, o mesmo bloco com `baixa=true` (a luz 15 → 11), a fumaça e o
+  aviso `chama_baixou` ("o lampião, a chama baixa"); depois, a fumaça e o estalo a cada pulso. A chuva não o apaga.
+- **O apagar:** o `lampiao_apagado` (pendurado continua pendurado), o som da vela (`CANDLE_EXTINGUISH`), a fumaça e o aviso
+  `tocha_apagou … o lampião, pelo tempo` com a idade.
+- **O tirar:** a tabela `blocks/lampiao.json` com a função `tempo_do_lampiao` grava no item o tempo já aceso (pelo relógio, que só sai no
+  próximo pulso); por qualquer caminho de quebra. Erro de até 40 tiques por vez (o pulso), até ~79 se o mesmo lugar é reocupado em menos
+  de 2 s (o jogo guarda um tique por lugar e bloco).
+- **O reacender** (`BlocoDoLampiaoApagado.use`): o clique direito com a tocha comum ou a das almas na mão no apagado posto: o aceso cheio
+  (o relógio de 36.000), o riscar, a chama e a linha `[abrigo] lampiao_aceso em X Y Z`; a tocha não se gasta e não vai ao bloco ao lado
+  (o `use` devolve o sucesso nos dois lados). A mão vazia e os outros itens: nada. Agachado, o jogo não chama o `use` do bloco (a tocha vai
+  ao lado, como em todo bloco que se usa).
+- **A luz na mão:** os pesadelos sentem o lampião aceso na mão (a `Percepcao.luzNaMao`: 15, mais que os 14 da tocha; o apagado, 0), com e
+  sem o shader, de qualquer jogador. A luz VISÍVEL na mão só com o shader, e só para quem segura. Na mão o tempo não corre: na mão, o
+  lampião é uma luz que não acaba (a decisão 3, que vai ao dono).
+- **O drop:** o 4º pool do piglin (8% mais 2% por Saque, o aceso e cheio; [[22-o-loot]]); o `LampiaoSoNoPiglinTest` prova que nenhuma
+  estrutura, móvel ou outra tabela o cita.
+
+**Como rodar:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.TempoDoLampiaoTest` (e o `LuzesQueApagamTest`, o
+`PiglinLootTest`, o `LampiaoSoNoPiglinTest`); `python -m pytest lab/test_gera_tochas.py -q -p no:cacheprovider`; os GameTests da
+`GameTestsE3` (o roteiro `topo-nether-e3-gametests`); no jogo, o `/dd lampiao` e os roteiros `topo-nether-e3-*`; as fotos com o
+`python lab/mede_lampiao.py <pasta> [e3|e3s]`.
+
+**O que o medido mostrou** (02/12/2026, o ramo `topo-e3`, a semente 20261003; as saídas em `C:\Users\pedro\.devilsden-build-topo-e3\run\saida\`
+e as fotos em `run\screenshots\`):
+
+- **Os testes de unidade (a vaga leve, 21:15):** o `:criaturas:build` verde, 193 testes e 0 falhas (o `TempoDoLampiaoTest` 4 de 4, o
+  `LuzesQueApagamTest` 4 de 4: o lampião 36.000 tiques, 5,0 × a tocha mais longa, a janela de 60 a 120 s; o `PiglinLootTest` 5 de 5, o
+  `LampiaoSoNoPiglinTest` 1 de 1, que pegou na 1ª rodada a tag da picareta, inofensiva e aceita); o `RoteiroTest` 26 de 26; o
+  `lab/test_gera_tochas.py` 6 de 6.
+- **Os GameTests no cliente** (o roteiro `topo-nether-e3-gametests`, 21:20): **11 de 11**. A 1ª rodada (21:15) deu 9 de 11, e os 2
+  defeitos eram dos TESTES: a luz do lugar no `apagaNoTempo` (7: a luz do lampião baixo do teste vizinho, a 4 blocos; a prova da luz ficou
+  no roteiro) e o controle da chuva (o lampião tem colisão e sobe o heightmap: o `isRainingAt` do próprio lugar é sempre falso; o controle
+  passou ao bloco de cima).
+- **A luz medida** (`/dd lampiao luz`, 3 lampiões sozinhos): o aceso 15, 14, 13 … 5 (−1 por bloco, de 0 a 10 blocos); a chama baixa 11,
+  10 … 1; o apagado 0 em todos.
+- **As fotos sem o shader** (o `lab/mede_lampiao.py`, a luma do recorte do meio, a chama): à meia-noite o aceso 72,9 (o máximo 242), a
+  chama baixa 61,1 (164,7), o apagado 46,2 (126,2), a lanterna do jogo 87,1: **o aceso é 1,58 × o apagado** (a régua: ≥ 1,5). De dia,
+  73,1 / 72,7 / 71,2 (o máximo do aceso 242, a chama; o dos outros, ~192, a cera).
+- **O tempo no item** (o roteiro `topo-nether-e3-tempo`, em sobrevivência, pelo passo `usar` e pela quebra do jogador): posto cheio, o
+  relógio 36.000; 6.000 tiques depois, **t1 = 30.000** (a régua: ± 40); quebrado e pego, **t2 = 6.000** na etiqueta; posto noutro lugar, o
+  relógio 30.000; mais 6.000, **t3 = 12.000** (± 80); 3 s depois, **t4 = 0 relógios** no raio de 32. Exatos.
+- **O reacender** (o roteiro `topo-nether-e3-reacender`, em sobrevivência): apagado pelo relógio de 3 s; com 4 tochas, o clique direito
+  (`SUCCESS`) deu o aceso com o resto **36.000**, as **4 tochas seguem 4**, 0 tochas nos 6 vizinhos e no raio de 8; a mão vazia e o
+  graveto deixaram o apagado; a tocha das almas reacendeu (36.000, as 2 seguem 2).
+- **O drop** (o roteiro `topo-nether-e3-drops`, no Leito Seco): o lampião em **144 de 2.000 rolagens (7,2%)** e numa 2ª série **167 de
+  2.000 (8,35%)** (a régua: 8% ± 1,5); 0 no Nether real (a tabela vazia); 0 obsidiana; a carne em 2.000 de 2.000; nas 200 mortes de
+  verdade, **12 lampiões (6%)**.
+- **A luz na mão SEM o shader** (o roteiro `topo-nether-e3-mao`, a sala fechada à meia-noite, o brilho 0,5): a luma média do chão com a
+  mão vazia 11,84; a tocha, o aceso, o apagado e o aceso na secundária, 11,80 todos. **Sem o shader nada aparece** (o FATO que vai ao
+  dono: a decisão 4).
+- **O desempenho** (o roteiro `topo-nether-e3-desempenho`, o tique do servidor por 60 s): sem lampião 2,476 ms (antes) e 2,126 ms
+  (depois); com **255 lampiões** acesos com relógio, **2,249 ms** de média, o p99 2,96 ms, o pior 12,6 ms (a régua: ≤ a base + 0,3 ms e o
+  p99 < 50 ms: passa).
+- **A duração lado a lado** (o roteiro `topo-nether-e3-duracao`, o lampião cheio e uma tocha comum postos pelo `usar` no mesmo instante,
+  o jogador parado a ~8 blocos, 21:55 a 22:25): a tocha `chama_baixou` com o resto 553 e **`tocha_apagou … a tocha, pelo tempo` com a
+  idade N_t = 4.960 tiques (4,1 min)** — a 1ª tocha natural medida do começo ao fim no jogo, dentro dos 3 a 6 min; o lampião com o resto
+  24.000 aos 10 min e 12.000 aos 20 min, `chama_baixou` com o resto 1.520 (a janela de 1.200 a 2.400) e **`tocha_apagou … o lampião, pelo
+  tempo` com N_l = 36.000 tiques (30,0 min)**: **N_l / N_t = 7,26** (e 5,0 × a tocha mais longa possível). O bloco terminou apagado.
+- **Com o shader** (o perfil ALTO; os roteiros `-shader`, com "Using shaderpack: DevilsDenShaders.zip" no log; a 1ª rodada, 22:25, saiu
+  SEM o shader porque o `iris.properties` sem degrau escolhido fica com o `enableShaders` false, e os roteiros passaram a escolher o ALTO
+  antes das fotos): à meia-noite o recorte da chama do aceso 104,9 contra o apagado 37,7 (**2,78 ×**), a chama baixa 59,6, a lanterna do
+  jogo 142,1. **A luz na mão** (a luma média do chão): a mão vazia 15,59, **a tocha 50,44, o lampião aceso 52,40 (≥ a tocha × 0,95 e ≥ 3 ×
+  a vazia: passa), o aceso na mão secundária 52,43, o apagado 15,59** (= a vazia). O critério "a armação do aceso não brilha" (o anel do
+  `lab/mede_lampiao.py`) não se mede assim: o anel em volta pega o chão iluminado pela própria chama (146,6 no aceso, 69,8 no apagado); as
+  pranchas lado a lado vão ao dono.
+- **As pranchas** para o dono (o "nada da Mojang" e o desenho são dele): `docs/design/estudos/topo-do-nether/e3-lampiao-sem-shader.jpg` e
+  `e3-lampiao-shader.jpg` (de dia e de noite, de perto o aceso e o apagado, os pendurados e o chão com o aceso na mão).
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
@@ -2818,7 +2919,7 @@ medida (o [[medido-no-jogo-vale]]); os medidos estão em 10.6.
 | a zumbificação desligada | o `"piglin_safe": true` do `ermo.json`, pelo `tipo_de_dimensao()` do `lab/gera_terra.py` |
 | a bolha dos 100 blocos | `mods/terra/.../ProtecaoDoInicio.java` ([[06-o-chao-do-mundo]], "Onde o jogador nasce") |
 | o diretor, os números, os alvos e o lugar | `mods/ruinas/.../nether/` (`DiretorDoNether`, `ParametrosDoNether`, `PopulacaoDoNether`, `LugarDoNether`, `RegraDaHora`) |
-| o drop do piglin | `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json` ([[22-o-loot]]) |
+| o drop do piglin | `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json` ([[22-o-loot]]); desde a etapa 3 (02/12/2026), o 4º pool, o lampião (a 4.16) |
 | a espada de madeira do kit | `mods/criaturas/.../noite/KitDaPrimeiraNoite.java` (`comEspada`, `darSeFalta`) e o `KIT_ESPADAS` do `ParametrosDaNoite` |
 | os pesadelos surdos ao barulho dos 4 | `mods/criaturas/.../percepcao/OuvidoDaCriatura.java` (`doNether`) |
 | os comandos, os GameTests e os roteiros | `mods/dev`: `ComandosNether`, `gametest/GameTestsE2`, `roteiros/topo-nether-e2-*.txt` ([[05-ferramentas-de-teste]]) |

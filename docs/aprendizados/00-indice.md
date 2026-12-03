@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 28/11/2026
+atualizado: 02/12/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **95 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **96 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -111,6 +111,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] | no 1.20.1, o `relativePos` do GameTest gira 180° a mais: com a rotação NONE, ir e voltar dá o espelho pela origem; o lugar absoluto vira relativo pela diferença da origem (`absolutePos(BlockPos.ZERO)`), conferida na volta | ÚTIL | build |
 | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] | o que o jogo só lê em chunk que tica (o céu atrás, as fontes de calor) depende do arranjo do servidor no GameTest: force todos os chunks da conta, até o fim da linha mais longa, e espere que tiquem antes do 1º passo | ÚTIL | build |
 | [[crescer-o-mundo-separa-os-leitores-do-tamanho]] | crescer um tamanho do mundo separa quem o lê: a geometria lê o novo, a proporção (os limiares) lê o de antes e a densidade multiplica pela área; o mundo de antes fica num construtor próprio, com o texto dos records igual | FORTE | jogo |
+| [[o-iris-le-a-luz-na-mao-pelo-bloco-do-item]] | com o shader, a luz na mão é a emissão do ESTADO PADRÃO do bloco do item (o aceso e o apagado são dois blocos com dois itens), e só o jogador local a vê; sem o shader, nada (as criaturas leem a mesma conta no servidor) | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft) · **video** (os vídeos: o Blender, o
@@ -218,5 +219,6 @@ render e a pós).
 | "a criatura do GameTest nasceu longe do lugar" / "converti o lugar absoluto com o relativePos" | [[o-relativepos-do-gametest-nao-desfaz-o-absolutepos]] |
 | "passa no ramo sozinho e falha no trem" / "a nota mudou entre dois passos sem nada mudar" | [[o-gametest-que-le-longe-forca-e-espera-o-chunk]] |
 | "vamos fazer as cidades (a megalópole, a vila grande, o sítio) maiores" / "o metrô foi para quase toda metrópole" / "pus um campo num record e as digitais mudaram" | [[crescer-o-mundo-separa-os-leitores-do-tamanho]] |
+| "o item novo vai iluminar na mão?" / "a lanterna apagada ilumina na mão" / "um bloco só com a propriedade aceso/apagado" / "o outro jogador vê a luz da minha mão?" | [[o-iris-le-a-luz-na-mao-pelo-bloco-do-item]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

@@ -53,6 +53,11 @@ cobre: a especificação da etapa 3 da mudança de rota (o lampião que o piglin
 > `[abrigo] lampiao_aceso` direto no log (sem um tipo novo no `AvisosDoAbrigo`); as constantes puras (a janela sorteada) ficam no
 > `TempoDoLampiao`, e o `Lampiao` guarda as de compilação (o teste de unidade não inicia a classe que registra os blocos).
 
+> **A situação (02/12/2026, 22:40):** implementado no ramo `topo-e3` e medido no jogo; todos os critérios da 7.3 que se medem por número
+> passaram (os números no [[../../../arquitetura/21-as-criaturas]], 4.16; as pranchas `e3-lampiao-sem-shader.jpg` e
+> `e3-lampiao-shader.jpg` nesta pasta). Sem o shader a luz na mão não aparece (o fato da decisão 4). NÃO aprovado: as perguntas da seção 13
+> esperam o dono. A suíte inteira, o dev e os GameTests no servidor do trem ficam para o integrador.
+
 # Topo do Nether, etapa 3: o lampião
 
 > Especificação para o implementador. Escrita em 02/12/2026 só com leitura; gravada pelo implementador com o quadro acima.
