@@ -1419,12 +1419,23 @@ e as fotos em `run\screenshots\`):
   `LuzesQueApagamTest` 4 de 4: o lampião 36.000 tiques, 5,0 × a tocha mais longa, a janela de 60 a 120 s; o `PiglinLootTest` 5 de 5, o
   `LampiaoSoNoPiglinTest` 1 de 1, que pegou na 1ª rodada a tag da picareta, inofensiva e aceita); o `RoteiroTest` 26 de 26; o
   `lab/test_gera_tochas.py` 6 de 6.
-- **Os GameTests no cliente** (o roteiro `topo-nether-e3-gametests`, 21:20): **11 de 11**. A 1ª rodada (21:15) deu 9 de 11, e os 2
-  defeitos eram dos TESTES: a luz do lugar no `apagaNoTempo` (7: a luz do lampião baixo do teste vizinho, a 4 blocos; a prova da luz ficou
-  no roteiro) e o controle da chuva (o lampião tem colisão e sobe o heightmap: o `isRainingAt` do próprio lugar é sempre falso; o controle
-  passou ao bloco de cima).
+- **Os GameTests no cliente** (o roteiro `topo-nether-e3-gametests`, 23:06): **13 de 13, 0 falhas** (os 11 da especificação e os 2 da
+  revisão). Antes: a 1ª rodada (21:15) deu 9 de 11, e os 2 defeitos eram dos TESTES: a luz do lugar no `apagaNoTempo` (7: a luz do lampião
+  baixo do teste vizinho, a 4 blocos; a prova da luz ficou no roteiro) e o controle da chuva (o lampião tem colisão e sobe o heightmap: o
+  `isRainingAt` do próprio lugar é sempre falso; o controle passou ao bloco de cima); a 2ª (21:20) deu 11 de 11; a 3ª, já com os 13
+  (22:55), deu 12 de 13: o `oAcesoEFogoEOApagadoNao` leu no apagado a **luz 6 que vinha de fora** da área dele. A fonte, medida na 4ª (o
+  log `[e3_fogo]`): o **farol** (`minecraft:beacon`, a luz 15) que o próprio GameTest põe em (−1, −1, −1) do bloco de estrutura de cada
+  teste que termina (o `ReportGameListener.spawnBeacon`); o do teste anterior (o `oBlocoComOModeloNosso`, no mesmo lugar) ficava a 9
+  blocos do pé: 15 − 9 = 6. O teste agora roda dentro de uma caixa fechada de pedra (o chão, as 4 paredes e o teto; a caixa do
+  `pertoDoFogo`, ±4 do pé, é toda dele), com a mesma asserção.
 - **A luz medida** (`/dd lampiao luz`, 3 lampiões sozinhos): o aceso 15, 14, 13 … 5 (−1 por bloco, de 0 a 10 blocos); a chama baixa 11,
   10 … 1; o apagado 0 em todos.
+- **A troca no mundo** (o roteiro `topo-nether-e3-troca`, 22:56 a 23:00, sem `setBlock`: o jogador em sobrevivência põe pelo `usar`; a
+  `luz_do_lugar` é a do motor de luz do mundo): o **A**, com o resto 2.500, nasceu **aceso (a luz do lugar 15; 15, 14 … 5 de 0 a 10
+  blocos a leste)**, `chama_baixou` com o resto 1.980 (a janela sorteada 1.998; o pulso de 2 s), aos 1.376 de idade **baixo (11; 11 … 1)**
+  com o resto 1.140, e `tocha_apagou … o lampião, pelo tempo` com a idade 2.520 (126 s): **apagado (0 em todos), sem relógio**. O **B**,
+  com o resto 200 (abaixo da menor janela), nasceu **JÁ com a chama baixa** (aos 7 tiques: a luz do lugar 11; 11 … 1; a janela 1.644) e
+  apagou com a idade 200 (10,0 s): **0 em todos**, sem relógio. A luz 15 do item no fim (a de antes da revisão) não apareceu.
 - **As fotos sem o shader** (o `lab/mede_lampiao.py`, a luma do recorte do meio, a chama; o arquivo
   `run\screenshots\mede_lampiao.json`, com o `e3` e o `e3s`, refeito na revisão de 02/12/2026 com as fotos de 21:47-21:48): à meia-noite o
   aceso 72,9 (o máximo 242,0), a chama baixa 60,4 (162,9), o apagado 46,4 (127,8), a lanterna do jogo 86,9: **o aceso é 1,57 × o

@@ -447,6 +447,14 @@ public class GameTestsE3 implements FabricGameTest {
 	 * {@code LugarDeNascer.ehFogo} e o {@code pertoDoFogo}, que a {@code Encenacao} e o {@code LugarDeNascer} usam): a chama inteira e a baixa
 	 * são fogo, o apagado não (a revisão de 02/12/2026: nada cobria essa troca). O {@code pertoDoFogo} a 3 blocos de cada um, um de cada vez
 	 * no mesmo lugar (a luz de um não engana o outro).
+	 * <p>
+	 * ⚑ DENTRO DE UMA CAIXA FECHADA DE PEDRA ({@link #caixaFechada}): a 2ª rodada no cliente (02/12/2026 22:55) falhou no apagado com a luz 6
+	 * no pé. A fonte, medida na 3ª (23:06, o log {@code [e3_fogo]}): o FAROL (o {@code minecraft:beacon}, a luz 15) que o
+	 * {@code ReportGameListener.spawnBeacon} põe em (−1, −1, −1) do bloco de estrutura de cada teste que termina; o do teste anterior do
+	 * roteiro (o {@code oBlocoComOModeloNosso}, no mesmo lugar) ficou a 12 blocos do pé novo, e a 9 do pé de antes (o 1, 1, 4): 15 − 9 = 6.
+	 * Com o chão, as 4 paredes e o teto de pedra, nenhuma luz de fora chega ao pé, a caixa do {@code pertoDoFogo} (±4 do pé) é toda nossa,
+	 * e a luz do lampião não sai para o teste vizinho. A asserção é a mesma (o apagado: nem fogo, nem luz). As fontes de luz em volta,
+	 * antes da caixa, seguem no log.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_fogo", timeoutTicks = 200)
 	public void oAcesoEFogoEOApagadoNao(GameTestHelper a) {
@@ -459,8 +467,11 @@ public class GameTestsE3 implements FabricGameTest {
 		a.assertTrue(LugarDeNascer.ehFogo(inteira), "o aceso não é fogo");
 		a.assertTrue(LugarDeNascer.ehFogo(baixa), "a chama baixa não é fogo");
 		a.assertTrue(!LugarDeNascer.ehFogo(apagado), "o apagado é fogo");
-		BlockPos lugar = a.absolutePos(new BlockPos(4, 1, 4));
-		BlockPos pe = a.absolutePos(new BlockPos(1, 1, 4));
+		BlockPos pe = a.absolutePos(new BlockPos(4, 1, 4));
+		BlockPos lugar = a.absolutePos(new BlockPos(4, 1, 7));
+		DevilsDenCriaturas.LOGGER.info("[e3_fogo] as fontes de luz até 15 blocos do pé {}, antes da caixa: {}", pe.toShortString(), fontesDeLuz(level,
+				pe, 15));
+		caixaFechada(a);
 		a.startSequence()
 				.thenExecute(() -> level.setBlockAndUpdate(lugar, inteira))
 				.thenWaitUntil(() -> a.assertTrue(LugarDeNascer.pertoDoFogo(level, pe), "a 3 blocos do aceso, não está perto do fogo (a luz "
@@ -472,6 +483,45 @@ public class GameTestsE3 implements FabricGameTest {
 						"a 3 blocos do apagado, ainda perto do fogo (a luz " + level.getBrightness(LightLayer.BLOCK, pe) + ")"))
 				.thenExecute(() -> tirarTudo(level, lugar))
 				.thenSucceed();
+	}
+
+	/**
+	 * A caixa fechada de pedra sobre o {@code chao} (x e z de 0 a 8): as paredes em x = 0, x = 8, z = 0 e z = 8 (y de 1 a 5) e o teto em
+	 * y = 6. A luz de bloco não atravessa a pedra: o de dentro fica isolado do de fora, nos dois sentidos.
+	 */
+	static void caixaFechada(GameTestHelper a) {
+		BlockState pedra = Blocks.STONE.defaultBlockState();
+		for (int x = 0; x <= 8; x++) {
+			for (int z = 0; z <= 8; z++) {
+				a.setBlock(new BlockPos(x, 6, z), pedra);
+				if (x == 0 || x == 8 || z == 0 || z == 8) {
+					for (int y = 1; y <= 5; y++) {
+						a.setBlock(new BlockPos(x, y, z), pedra);
+					}
+				}
+			}
+		}
+	}
+
+	/** Os blocos que emitem luz até {@code raio} de {@code centro} (o nome, o lugar e a distância), para o log. */
+	static String fontesDeLuz(ServerLevel level, BlockPos centro, int raio) {
+		StringBuilder sb = new StringBuilder();
+		int n = 0;
+		for (BlockPos q : BlockPos.betweenClosed(centro.offset(-raio, -raio, -raio), centro.offset(raio, raio, raio))) {
+			if (!level.isLoaded(q)) {
+				continue;
+			}
+			BlockState s = level.getBlockState(q);
+			int luz = s.getLightEmission();
+			if (luz > 0 && luz > centro.distManhattan(q)) {
+				if (n++ < 12) {
+					sb.append(sb.length() == 0 ? "" : "; ").append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()))
+							.append(" (luz ").append(luz).append(") em ").append(q.toShortString()).append(", a ").append(centro.distManhattan(q))
+							.append(" blocos");
+				}
+			}
+		}
+		return n == 0 ? "nenhuma" : n + ": " + sb;
 	}
 
 	// ---------------------------------------------------------------- 11. a forma é nossa

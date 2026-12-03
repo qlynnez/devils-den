@@ -2434,7 +2434,9 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `getLevel().destroyBlock(abs, true)`. ⚑ Nenhum teste deixa lampião aceso (o `tirarTudo` no fim): o trem põe os lotes lado a lado sem limpar
   a área entre eles, e a luz 15 chega a 12 blocos (os GameTestsSusto pedem o escuro). O `apagaNoTempo` mede a LUZ DO LUGAR: 15 aceso e, apagado,
   a luz que o lugar tinha antes do lampião. ⚑ O `aChuvaNaoApaga` não consegue falhar pela escolha da chuva: o lampião sobe o heightmap, e o
-  `isRainingAt` do lugar dele é sempre falso (quem guarda a decisão é o `LuzesQueApagamTest`).
+  `isRainingAt` do lugar dele é sempre falso (quem guarda a decisão é o `LuzesQueApagamTest`). ⚑ O `oAcesoEFogoEOApagadoNao` roda numa
+  caixa fechada de pedra: no cliente, o `/test run` põe um FAROL (a luz 15) em (−1, −1, −1) de cada teste que termina, e o do teste
+  anterior, no mesmo lugar, dava a luz 6 no pé (a rodada de 22:55).
 - **Os roteiros** (`mods/dev/roteiros/`): `topo-nether-e3-lampiao` e `-shader` (as fotos lado a lado com a lanterna do jogo, de dia e de
   noite, de perto; a luz medida de 3 lampiões sozinhos), `topo-nether-e3-tempo` (o item guarda o tempo: pôr, 5 min, quebrar, pegar, de
   novo), `topo-nether-e3-duracao` (o lampião e uma tocha postos no mesmo instante, ~30,7 min: as idades no log), `topo-nether-e3-reacender`
