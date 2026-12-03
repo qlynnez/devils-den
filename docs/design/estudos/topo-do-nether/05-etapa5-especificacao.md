@@ -8,7 +8,9 @@ cobre: a especificação da etapa 5 da mudança de rota (os portais do Nether vo
 > GameTest do abrigo no servidor de testes, entrou pelo merge da revisão, 03/12/2026), NÃO aprovado: as 16 perguntas da seção 13 esperam o dono
 > (a pergunta 0, "a vitória vem ao acender ou ao entrar?", é a primeira). Os números medidos estão no "como funciona"
 > ([[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos bosses"); a prancha (com a luma embaixo de cada recorte) é a
-> `e5-portal-prancha.jpg` desta pasta. **Os desvios medidos:** (1) o isqueiro usado no quadro do x 6 no save antigo não pôs o fogo
+> `e5-portal-prancha.jpg` desta pasta. **Os desvios medidos:** Na revisão (03/12/2026 04:38 a 04:42) o `-comum`, o `-antigo` e o `-vitoria` rodaram de novo: o comum, os cantos, o
+> misto e o comum do save antigo com `portais` 0 e `fogo` 1 (o fogo chegou ao servidor); o jogador da vitória com 3 pilhas e 11 itens antes
+> e depois; o `confere_portal.py --nomes e5_antes,e5_depois` PASSOU; a prancha com a tela nova ("You crossed the portal..."). (1) o isqueiro usado no quadro do x 6 no save antigo não pôs o fogo
 > (2 rodadas). A causa (achada na revisão, na fonte do 1.20.1): o olho do jogador em 0,5 201,62 0,5 e o centro do bloco 6 199 3 ficam a
 > 7,04 blocos, e o servidor descarta EM SILÊNCIO o uso a mais de 6 do olho ao centro do bloco (`ServerGamePacketListenerImpl
 > .handleUseItemOn`, l. 1086, `MAX_INTERACTION_DISTANCE`); o `SUCCESS` do cliente era só a previsão dele. Não é defeito do portal: o roteiro

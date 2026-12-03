@@ -678,12 +678,16 @@ as 16 perguntas ao dono: `docs/design/estudos/topo-do-nether/05-etapa5-especific
   de todo nível ao abrir) e TICA o nível do Nether vazio a cada tique (o tempo, o clima, os block ticks; só as entidades param depois de 300
   tiques vazio): a prova é "nenhum chunk gerado nem carregado", não "nenhuma pasta". Tirar o Nether do tipo de mundo é a pergunta 11.
 - **Medido (03/12/2026, a semente 20261003, os roteiros `topo-nether-e5-*`):** o quadro comum, o comum com os cantos e o misto: 0
-  blocos de portal; o dos bosses: 6; quebrado com a picareta de madeira: 0 e 1 item no chão; reposto pela mão e reaceso: 6; quebrado com
+  blocos de portal, cada um com 1 bloco de fogo de pé (o `fogo` do estado, desde a revisão: o isqueiro chegou ao servidor); o dos bosses: 6; quebrado com a picareta de madeira: 0 e 1 item no chão; reposto pela mão e reaceso: 6; quebrado com
   a mão vazia: nada cai. A vitória (sem e com o shader): o jogador andou até o meio do portal, a linha `[portal] vitoria: ... o Nether: 0
   chunks carregados`, a `TelaDaVitoria` aberta, o `fechar_tela` e o jogador vivo no ponto de renascer (17,5 70 187,5; com o shader, 25,5
-  69 193,5), a vida 20 e os mesmos 4 itens; o `lab/confere_portal.py` PASSOU nos dois (a `DIM-1` só com o `data/raids.dat` de 89 bytes).
-  O piglin e o hoglin, cada um no seu portal aceso por 400 tiques: vivos, no overworld, 0 piglins zumbis, o Nether com 0 chunks e 0
-  entidades. O save do tipo `minecraft:overworld`: o dos bosses 6 (e 6 depois de 200 tiques), o comum 0. O TIQUE do nível do Nether vazio:
+  69 193,5), a vida 20 e os mesmos itens (desde a revisão, 03/12/2026 04:42: 3 pilhas e 11 itens antes e depois, o isqueiro,
+  7 gravetos e 3 carvões; na 1ª rodada o isqueiro apagava os gravetos e eram 2 pilhas e 4 itens; o `-shader` não foi refeito); o
+  `lab/confere_portal.py --nomes e5_antes,e5_depois` PASSOU (e o de antes, sem o `--nomes`, no `-shader`) (a `DIM-1` só com o `data/raids.dat` de 89 bytes).
+  O piglin e o hoglin, cada um no seu portal aceso por 400 tiques: vivos, no overworld, o Nether com 0 chunks e 0 entidades (o "0
+  piglins zumbis" dali NÃO prova o `PortalSemPiglinZumbiMixin`: ~3,5 `randomTick` no portal, cada um com 1 em 2.000 por nível de
+  dificuldade; a prova é o GameTest com o controle, no trem). O save do tipo `minecraft:overworld`: o dos bosses 6 (e 6 depois de 200
+  tiques), o comum 0 com 1 bloco de fogo de pé. O TIQUE do nível do Nether vazio:
   de 0,005 a 0,06 ms em média (o máximo 0,018 ms numa medida de 205 tiques), contra 2,4 a 8 ms do overworld. Os 14 GameTestsE5 do
   mundo do Devils Den verdes no cliente (os 2 controles só valem no Superplano do trem). Na foto (a luma, o dono é daltônico): a
   obsidiana comum 9,0 de média e 0% de pixels ≥ 50; a dos bosses 29,3 e 14,7% (com o shader, 66,1 e 38,4%). A prancha:
