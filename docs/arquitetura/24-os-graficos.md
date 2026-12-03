@@ -301,6 +301,13 @@ medida da seção 7.5):
   noite mudou (o `DD_NOITE_CHAO` e o `DD_NOITE_CEU` vinham em 1,00, a noite do Photon cru); o resto já era o do `high`.
 - **A Q44 e a luz da mão:** sem shader a tocha na mão não ilumina (o LambDynamicLights ficou fora); com o shader, ilumina. É a única
   diferença de jogo que fica entre o Mínimo e os perfis à noite (o dono escolheu as duas coisas na Q44); a medida da noite é sem tocha.
+- **A luz na mão vem do bloco do item** (o Topo do Nether, etapa 3, 02/12/2026; a lição
+  [[../aprendizados/o-iris-le-a-luz-na-mao-pelo-bloco-do-item]]): o Iris 1.7.6 dá à mão a emissão do ESTADO PADRÃO do bloco do item (o
+  `IrisItemLightProvider` de todo `Item`: `BlockItem` → `getBlock().defaultBlockState().getLightEmission()`), e só a do jogador local. Por
+  isso o lampião aceso e o apagado são dois blocos com dois itens (15 e 0). No `block.properties`, o aceso no grupo da lanterna
+  (`block.10035`, `devilsden_criaturas:lampiao:baixa=false`) e a chama baixa no da tocha (`block.10036`, `devilsden_criaturas:lampiao:baixa=true`);
+  no `item.properties`, o `devilsden_criaturas:lampiao` no `item.10035`; o apagado em nenhum grupo de luz. Sem o shader, a luz na mão do
+  lampião não aparece, como a da tocha: o conflito com o pedido "pode ser usado na mão" vai ao dono ([[21-as-criaturas]], 4.16).
 
 ### 7.3 A Atmosfera debaixo do shader
 

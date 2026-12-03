@@ -19,12 +19,18 @@ import net.minecraft.world.entity.ai.goal.GoalSelector;
  * <p>
  * O SUSTO (a J3, 26/11/2026): a {@link MetaDoSusto} na prioridade 3, acima da investida (4) e abaixo do abrigo (1 e 2), na mesma do boiar (que
  * só usa o pulo, a flag JUMP: as duas nunca disputam). No escuro, ela toma o lugar do aviso, do bote e do golpe da investida.
+ * <p>
+ * A PRESA (o Topo do Nether, etapa 4, 02/12/2026): a {@link MetaDaPresa} na prioridade 3 ({@link #PRIORIDADE_PRESA}), com o MOVE e o LOOK:
+ * tira o rondar e a busca (4). Ela e o susto nunca rodam juntos: a presa exige nenhum jogador percebido e o susto, o jogador; e a presa larga
+ * sozinha no tique em que o jogador é percebido (o {@code WrappedGoal.canBeReplacedBy} só troca por prioridade ESTRITAMENTE menor).
  */
 public final class MetasDaCaca {
 	public static final int PRIORIDADE_BOIAR = 3;
 	/** O susto que mata no escuro (a J3): acima da investida, abaixo do abrigo. */
 	public static final int PRIORIDADE_SUSTO = 3;
 	public static final int PRIORIDADE_CACA = 4;
+	/** A caça à presa (a etapa 4 do topo do Nether): acima do rondar e da busca, na mesma do susto (os dois nunca juntos). */
+	public static final int PRIORIDADE_PRESA = 3;
 
 	private MetasDaCaca() {
 	}
@@ -33,6 +39,7 @@ public final class MetasDaCaca {
 	public static void registrar(CriaturaDoVirus criatura, GoalSelector metas, GoalSelector alvos) {
 		metas.addGoal(PRIORIDADE_BOIAR, new FloatGoal(criatura));
 		metas.addGoal(PRIORIDADE_SUSTO, new MetaDoSusto(criatura));
+		metas.addGoal(PRIORIDADE_PRESA, new MetaDaPresa(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaFuga(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaInvestida(criatura));
 		metas.addGoal(PRIORIDADE_CACA, new MetaDaBusca(criatura));

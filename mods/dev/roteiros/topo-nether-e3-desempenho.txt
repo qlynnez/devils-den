@@ -1,0 +1,34 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.3 e 8): O CUSTO DOS LAMPIOES ACESOS. Numa laje no alto, o diretor do Nether
+# pausado, o jogador no criativo. O tique do servidor por 60 s (o "dd criatura tique": saida/NOME/tique_resumo.csv) sem nenhum lampiao
+# (e3_base), depois com 256 lampioes acesos com o relogio cheio numa grade em volta (o "dd lampiao encher 256": cada um, 1 tique agendado a
+# cada 40 tiques). A regua (PROPOSTA): a media <= a base + 0,3 ms e o p99 < 50 ms. Se nao passar, os numeros vao ao dono (a trava).
+limite 20
+mundo teste_e3_desempenho 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+comando gamemode creative
+distancia 8
+comando tp @s 0.5 201 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -20 199 -20 20 199 20 minecraft:smooth_stone
+comando fill -20 200 -20 20 203 20 minecraft:air
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 300
+esperar 200
+comando dd criatura tique 60 e3_base
+esperar 1300
+comando dd lampiao encher 256
+esperar 200
+comando dd lampiao estado 40 e3_desempenho_256
+comando dd criatura tique 60 e3_lampioes_256
+esperar 1300
+comando fill -20 200 -20 20 200 20 minecraft:air
+esperar 100
+comando dd criatura tique 60 e3_base_depois
+esperar 1300
+sair

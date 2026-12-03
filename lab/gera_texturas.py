@@ -168,6 +168,53 @@ def rocha_destruida():
     return img
 
 
+def obsidiana_dos_bosses():
+    """A obsidiana dos bosses (o Topo do Nether, etapa 5, 03/12/2026; a especificacao 05-etapa5, 2.3): rocha vulcanica quase negra,
+    com fissuras de brasa apagada que dao a volta (o vermelho do ceu do ermo, 140,74,63, escurecido) e um miolo mais claro em poucos
+    pixels. A diferenca para a obsidiana do jogo e' a LUMINANCIA (o dono e' daltonico): fissuras claras sobre fundo escuro, nunca so'
+    o matiz. As regras por numero estao no lab/test_obsidiana_dos_bosses.py. Arte nossa, do zero (nada copiado da Mojang)."""
+    rng = np.random.default_rng(4011)
+    v = normalizar(0.45 * ruido(rng, 8) + 0.30 * ruido(rng, 4) + 0.25 * rng.random((N, N)))
+    img = paleta(v ** 1.25, ["#120D10", "#1A1216", "#21171B", "#2A1D20", "#332326"])
+    tons = [hexa("#5C2E28"), hexa("#7A3C33"), hexa("#96503F")]
+    miolo = hexa("#B8735A")
+    fissura = np.zeros((N, N), dtype=int)  # 0 fora; 1, 2, 3 o tom (o maior vence)
+    meios = []
+
+    def caminhar(x, y, dx, dy, passos):
+        trilha = []
+        for _ in range(passos):
+            trilha.append((x % N, y % N))
+            r = rng.random()
+            if r < 0.30:  # vira um pouco (o passo segue de 1 pixel, entre os 8 vizinhos)
+                dx, dy = (dx + int(rng.integers(-1, 2))), (dy + int(rng.integers(-1, 2)))
+                dx, dy = max(-1, min(1, dx)), max(-1, min(1, dy))
+                if dx == 0 and dy == 0:
+                    dx = 1
+            x, y = x + dx, y + dy
+        return trilha
+
+    for q in range(4):  # uma fissura por quarto do bloco (nada se amontoa num canto)
+        x, y = (q % 2) * 8 + int(rng.integers(1, 7)), (q // 2) * 8 + int(rng.integers(1, 7))
+        dx, dy = [(1, 0), (0, 1), (1, 1), (1, -1)][int(rng.integers(0, 4))]
+        trilha = caminhar(x, y, dx, dy, int(rng.integers(10, 15)))
+        n = len(trilha)
+        for i, (px, py) in enumerate(trilha):
+            meio = 1.0 - abs(i - (n - 1) / 2) / ((n - 1) / 2)  # 0 nas pontas, 1 no meio
+            fissura[py, px] = max(fissura[py, px], 1 + int(meio * 2.2))
+        meios.append(trilha[n // 2])
+        # o ramo: sai de um ponto do meio, para o lado
+        bx, by = trilha[int(rng.integers(n // 3, 2 * n // 3 + 1))]
+        ramo = caminhar(bx, by, int(rng.integers(-1, 2)) or 1, int(rng.integers(-1, 2)), int(rng.integers(3, 5)))
+        for i, (px, py) in enumerate(ramo):
+            fissura[py, px] = max(fissura[py, px], 2 if i == 0 else 1)
+    for t in (1, 2, 3):
+        img[fissura == t] = tons[t - 1]
+    for (px, py) in meios[:4]:
+        img[py, px] = miolo
+    return img
+
+
 # ------------------------------------------------------------------------- o magma radioativo
 def _magma_quadro(rng_base, tamanho, desloc_y, fase):
     """Um quadro do magma: ruido que da' a volta, deslocado (para correr) e pulsando (fase)."""
@@ -2743,6 +2790,7 @@ GERADORES = [
     ("devilsden_terra", "tronco_morto_topo", tronco_morto_topo),
     ("devilsden_terra", "tabuas_mortas", tabuas_mortas),
     ("devilsden_terra", "rocha_destruida", rocha_destruida),
+    ("devilsden_terra", "obsidiana_dos_bosses", obsidiana_dos_bosses),
     ("devilsden_terra", "escoria_radioativa", escoria_radioativa),
     ("devilsden_ruinas", "asfalto", asfalto),
     ("devilsden_ruinas", "asfalto_rachado", asfalto_rachado),

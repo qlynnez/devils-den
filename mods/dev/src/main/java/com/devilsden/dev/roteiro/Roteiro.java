@@ -47,6 +47,8 @@ import java.util.regex.Pattern;
  * gravar &lt;segundos&gt; &lt;nome&gt; [1|2|4|5|10|20] [interface] [fundo]   os quadros em saida/&lt;nome&gt;/quadros (20 por segundo sem dizer), e o
  *                                                       som do trecho quando o jogo grava o WAV; o lab/captura.py junta o vídeo
  * gravar_som &lt;segundos&gt; &lt;nome&gt; [fundo]                   o trecho do WAV do jogo em saida/&lt;nome&gt;/som.wav (o escritor wave)
+ * tela &lt;nome&gt;                                            a linha "tela NOME: classe" no log (a tela aberta, ou "nenhuma"; a etapa 5)
+ * fechar_tela                                            o onClose() da tela aberta, no fio do cliente (sem tela: ERRO no log; a etapa 5)
  * volume &lt;categoria&gt; &lt;0 a 1&gt;                              o volume de uma categoria de som; o sair devolve o de antes
  * </pre>
  *
@@ -93,11 +95,18 @@ public final class Roteiro {
 			// o Topo do Nether, etapa 1 (02/12/2026): os números do céu e do ciclo lidos no cliente e no servidor integrado
 			entry("ceu", 1),
 			// o Topo do Nether, etapa 2, a revisão (02/12/2026): o que o cliente conhece e desenha, por tipo
-			entry("entidades", 1));
+			entry("entidades", 1),
+			// o Topo do Nether, etapa 3 (02/12/2026): o clique direito de verdade, pelo cliente, num bloco
+			entry("usar", 4),
+			// o Topo do Nether, etapa 5 (03/12/2026): a tela aberta no cliente (a da vitória) e o fechar dela pelo caminho da própria tela
+			entry("tela", 1),
+			entry("fechar_tela", 0));
 
 	/** Os passos que só fazem sentido com o mundo aberto: vêm depois de um "mundo" (a E1). */
 	private static final Set<String> DEPOIS_DO_MUNDO = Set.of("titulo", "medir_fps", "sobrevivencia", "andar", "correr", "olhar", "gravar",
-			"gravar_som", "ceu", "entidades");
+			"gravar_som", "ceu", "entidades", "usar", "tela", "fechar_tela");
+	/** As faces do passo "usar" (os nomes do Direction do jogo). */
+	public static final List<String> FACES = List.of("down", "up", "north", "south", "west", "east");
 
 	/** O limite de uma rodada: depois disso o executor fecha o jogo ("TEMPO ESGOTADO"). O passo "limite" troca (a E1). */
 	public static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;
@@ -305,10 +314,25 @@ public final class Roteiro {
 						throw erro(passo, "o nome do histograma vira arquivo em saida/: só letras, números, '_', '.' e '-'");
 					}
 				}
-				case "ceu", "entidades" -> {
+				case "fechar_tela" -> exatos(passo, 0);
+				case "ceu", "entidades", "tela" -> {
 					exatos(passo, 1);
 					if (!passo.texto(0).matches("[A-Za-z0-9_.-]+")) {
 						throw erro(passo, "o nome do céu vira arquivo em saida/: só letras, números, '_', '.' e '-'");
+					}
+				}
+				case "usar" -> {
+					if (passo.args().size() != 4 && passo.args().size() != 5) {
+						throw erro(passo, "'usar X Y Z FACE [secundaria]'");
+					}
+					passo.coordenada(0);
+					passo.coordenada(1);
+					passo.coordenada(2);
+					if (!FACES.contains(passo.texto(3))) {
+						throw erro(passo, "face desconhecida '" + passo.texto(3) + "' (as faces: " + String.join(", ", FACES) + ")");
+					}
+					if (passo.args().size() == 5 && !passo.texto(4).equals("secundaria")) {
+						throw erro(passo, "o 5º argumento do 'usar' só pode ser 'secundaria' (a mão secundária)");
 					}
 				}
 				case "limite" -> {

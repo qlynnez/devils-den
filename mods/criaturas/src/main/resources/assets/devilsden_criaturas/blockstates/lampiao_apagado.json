@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "devilsden_criaturas:block/lampiao_apagado"
+    },
+    "hanging=true": {
+      "model": "devilsden_criaturas:block/lampiao_apagado_pendurado"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.3): "DURA PELO MENOS 5 VEZES A TOCHA COMUM" (o dono), MEDIDO no jogo lado a
+# lado. No mesmo instante, pela mao (o passo "usar": o caminho do BlockItem.place), um lampiao cheio (o z 3) e, a 2 blocos, uma tocha comum
+# (o z 3, o x 2: o relogio sorteado de 3 a 6 min, a J4). O jogador fica parado a ~8 blocos (o chunk tica) por 36.800 tiques (~30,7 min). O
+# log do jogo: a tocha "tocha_apagou ... a tocha, pelo tempo" com a idade N_t (a 1a medida de uma tocha natural do comeco ao fim); o
+# lampiao "chama_baixou" com o resto (de 1.200 a 2.400) e "tocha_apagou ... o lampiao, pelo tempo" com a idade N_l (de 36.000 a 36.040);
+# N_l / N_t >= 5. O "dd lampiao estado" a cada 10 min e no fim (o bloco termina apagado). No criativo (nada gasta a mao; o relogio nao
+# depende do modo); o diretor do Nether pausado; o tempo limpo (a chuva apagaria a tocha). Um mundo novo; a semente 20261003.
+limite 45
+mundo teste_e3_duracao 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -10 199 -10 10 199 10 minecraft:smooth_stone
+comando fill -10 200 -10 10 204 10 minecraft:air
+comando tp @s 1.5 200 0.5 0 30
+sincronizar 200
+esperar 40
+comando item replace entity @s weapon.offhand with minecraft:torch 1
+comando dd lampiao dar 0
+esperar 10
+usar 0 199 3 up
+usar 2 199 3 up secundaria
+esperar 20
+comando dd criatura abrigo tocha
+comando dd lampiao estado 8 e3_dur_0
+comando tp @s 1.5 200 -5.5 0 20
+esperar 12000
+comando dd lampiao estado 16 e3_dur_10min
+esperar 12000
+comando dd lampiao estado 16 e3_dur_20min
+esperar 12800
+comando dd lampiao estado 16 e3_dur_fim
+comando dd criatura abrigo tocha
+foto e3_dur_fim
+esperar 20
+sair

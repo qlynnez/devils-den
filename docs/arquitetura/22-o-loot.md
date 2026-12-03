@@ -540,6 +540,7 @@ que o `PiglinSemTrocaMixin` corta ([[21-as-criaturas]], seção 10).
 | 1, a carne crua | `porkchop` 30, `beef` 25, `mutton` 20, `chicken` 15, `rabbit` 10 | de 1 a 2, mais de 0 a 1 por nível de saque |
 | 2, o carvão | `coal` | uniforme de -1 a 1 (a forma do wither skeleton: cerca de 1 em 3 dá 1) |
 | 3, os gravetos | `stick` | de 0 a 2 |
+| 4, o lampião (a etapa 3, 02/12/2026) | `devilsden_criaturas:lampiao` (aceso e cheio, sem etiqueta: a decisão 1 do agente) | 1, com a chance na ENTRADA: `random_chance_with_looting` 0,08 e mais 0,02 por nível de Saque |
 
 - **Sem `killed_by_player`:** a carne cai também quando o piglin morre para o hoglin, o wither skeleton ou, na etapa 4, o pesadelo.
 - **O corte é pelo BIOMA, não pelo tipo do ermo** (a revisão de 02/12/2026): os saves da 0.2.4 (o tipo `minecraft:overworld`) têm os
@@ -555,9 +556,16 @@ que o `PiglinSemTrocaMixin` corta ([[21-as-criaturas]], seção 10).
 - **Fora da tabela, como o jogo:** a arma e as peças de ouro (8,5% por peça, só morto pelo jogador), o inventário (o que ele pegou do chão);
   o hoglin dá de 2 a 4 porkchops e de 0 a 1 couro; o wither skeleton, o carvão, os ossos e o crânio; o ghast, a lágrima e a pólvora. Nada
   disso tem obsidiana.
-- **O gancho da etapa 3 (o lampião):** um 4º pool quando o item existir (uma tabela que cita item inexistente falha ao carregar); o
-  `PiglinLootTest` lista os pools esperados (`POOLS`) e a etapa 3 acrescenta o 4º.
-- **A prova:** o `PiglinLootTest` (os 3 pools, nenhuma `obsidian`, os 5 biomas em toda pool, os itens no código do 1.20.1, os pesos da
+- **O 4º pool, o lampião (o Topo do Nether, etapa 3, 02/12/2026; [[21-as-criaturas]], 4.16):** a chance fica na condição da ENTRADA (o
+  pool segue só com o `any_of` dos biomas, como os outros 3); a `random_chance_with_looting` lê o Saque do `KILLER_ENTITY` (morto por outro
+  mob, o Saque 0: 8%). Em média 1 lampião a cada 12,5 piglins; com o Saque III, 14%. O drop é o ACESO e cheio (a regra "nada gerado aceso"
+  é da geração; o drop de um mob não é: a decisão 1 da `docs/design/estudos/topo-do-nether/03-etapa3-especificacao.md`); o apagado custa uma
+  linha. O `LampiaoSoNoPiglinTest` varre os `data` de todos os mods: o lampião só no `piglin.json` e nas tabelas dele.
+- **A tabela do bloco do lampião e a função `devilsden_criaturas:tempo_do_lampiao`** (gerada pelo `lab/gera_tochas.py`): o
+  `blocks/lampiao.json` dá o item com a função (a `TempoDoLampiaoNoLoot`), que lê o relógio do anexo no lugar quebrado e grava na
+  etiqueta `tempo_aceso` o tempo já aceso (sem relógio, o do `setBlock`, sai sem etiqueta: cheio); o `blocks/lampiao_apagado.json` dá o
+  apagado. Os dois com o `survives_explosion`; sem a `luz_inteira` da J4: o lampião sempre volta inteiro.
+- **A prova:** o `PiglinLootTest` (desde a etapa 3, os 4 pools, a chance do 4º na entrada e o modelo e a tabela de cada item nosso; os 3 pools, nenhuma `obsidian`, os 5 biomas em toda pool, os itens no código do 1.20.1, os pesos da
   carne somando 100) e, no jogo, o `/dd nether drops` e o `/dd nether mortes` do roteiro `topo-nether-e2-troca` (os números em
   [[21-as-criaturas]], 10.6).
 
@@ -566,3 +574,11 @@ Vizinhos: [[00-mapa]] · [[14-a-decoracao]] (os móveis que guardam, a L1) · [[
 [[08-cidades-e-estradas]] (os baús das Ruínas e o vasculhar) · [[06-o-chao-do-mundo]] (o mod Terra; as receitas do baú fora estão aqui,
 em "Nenhum baú do jogo") · [[05-ferramentas-de-teste]] (o mod dev; o censo está aqui, em "O censo e as medidas") · [[23-o-som]] (o som
 do vasculhar das Ruínas, o `RuinasQueGuardam.tocarSom`, e os auxiliares de som da S0)   Origem: [[pedido-alpha-jogavel]] · [[loot-overhaul-futuro]] · [[agua-nao-gerada]]
+
+## A obsidiana dos bosses sem loot (o Topo do Nether, etapa 5, 03/12/2026)
+
+O bloco `devilsden_terra:obsidiana_dos_bosses` (o portal dos bosses, [[06-o-chao-do-mundo]]) só cai dele mesmo, quebrado (a tabela
+`data/devilsden_terra/loot_tables/blocks/obsidiana_dos_bosses.json`, com o `survives_explosion`). NENHUMA outra tabela de loot dos mods o dá:
+o `ObsidianaDosBossesNosDadosTest` da Terra varre os `src/main/resources/data/*/loot_tables` de todos os mods e acha só a do bloco. O piglin
+segue sem obsidiana (o `PiglinLootTest`). A tabela de cada boss (quantos blocos, o `killed_by_player`, se o mesmo boss pode dar de novo) é da
+etapa dos bosses (a pergunta 12 da `05-etapa5-especificacao`), não desta: quando ela chegar, o teste passa a aceitar a tabela do boss.

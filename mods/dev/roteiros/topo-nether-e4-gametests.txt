@@ -1,0 +1,101 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 8.2): os 9 GameTests da GameTestsE4 (a noite) no cliente, no mundo
+# Devils Den, antes do trem (o resultado no log: o /test run de cada um). O jogador ESPECTADOR 30 blocos acima de cada teste, olhando o ceu
+# (o abrigo fica a 16 ou mais de todo jogador que nao e espectador; o rondar da criatura nao aparece na tela de ninguem). Cada teste num
+# lugar novo (o spreadplayers). Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado e os marcados
+# tirados (o relogio forcado dos testes vale no mundo todo).
+# A revisao de 03/12/2026: o 10o teste (o revide do hoglin passa dos 100 tiques; o acuado conta do abrigo).
+limite 45
+mundo teste_e4_gt 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+sincronizar 200
+comando dd nether limpar
+comando gamemode spectator
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.opiglinachaoabrigo
+comando tp @s ~ ~30 ~ 0 -90
+esperar 1850
+comando time set noon
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.fugindonaomiramasrevida
+comando tp @s ~ ~30 ~ 0 -90
+esperar 300
+comando time set noon
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.naorevidaopesadelo
+comando tp @s ~ ~30 ~ 0 -90
+esperar 140
+comando time set noon
+comando spreadplayers 1900 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.owithernaobriga
+comando tp @s ~ ~30 ~ 0 -90
+esperar 240
+comando time set noon
+comando spreadplayers 2200 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.odespawnsoltaoquepegou
+comando tp @s ~ ~30 ~ 0 -90
+esperar 80
+comando time set noon
+comando spreadplayers 2500 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.odiretornaopoeanoite
+comando tp @s ~ ~30 ~ 0 -90
+esperar 40
+comando time set noon
+comando spreadplayers 2800 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.apresaeojogadorprimeiro
+comando tp @s ~ ~30 ~ 0 -90
+esperar 520
+comando time set noon
+comando spreadplayers 3100 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.oghastsobe
+comando tp @s ~ ~30 ~ 0 -90
+esperar 380
+comando time set noon
+comando spreadplayers 3400 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.ocontrolededia
+comando tp @s ~ ~30 ~ 0 -90
+esperar 180
+comando time set noon
+comando spreadplayers 3700 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando dd nether limpar
+comando test run gametestse4.orevideduraeoacuadoedoabrigo
+comando tp @s ~ ~30 ~ 0 -90
+esperar 300
+comando time set noon
+comando dd nether noite relogio off
+esperar 40
+sair

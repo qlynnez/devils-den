@@ -19,12 +19,15 @@ import com.devilsden.ruinas.nether.PopulacaoDoNether.Biomas;
 import com.devilsden.ruinas.nether.PopulacaoDoNether.Mob;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.terra.DevilsDenTerra;
+import com.devilsden.terra.NoiteDoNether;
 import com.devilsden.terra.ProtecaoDoInicio;
 import com.devilsden.terra.RegrasDoNether;
+import com.devilsden.terra.mixin.MetasDoMobAcessor;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +37,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.hoglin.Hoglin;
 import net.minecraft.world.entity.monster.piglin.Piglin;
@@ -63,12 +67,20 @@ import org.jetbrains.annotations.Nullable;
  * <li>o teto global por um contador (o carregar e o descarregar das entidades marcadas), sem varrer o mundo;</li>
  * <li>o relógio: o próprio custo ({@code System.nanoTime}) no log a cada 60 s, a média e o pior.</li>
  * </ul>
+ * A NOITE (a etapa 4, 02/12/2026; a especificação 04-etapa4): na janela [12.000, 23.459] o diretor não põe ninguém (o
+ * {@link RegraDaHora#FORA_DA_NOITE}, o padrão provisório; a pergunta 5) e a fila se esvazia; o {@link FugaDoNether} conduz os marcados aos
+ * abrigos a cada tique e o {@link DespawnDaNoite} tira os que saem do alcance de rastreio; o wither e o ghast marcados ganham a
+ * {@link MetaDoAbrigoDoNether} no {@code ENTITY_LOAD}; o {@code ENTITY_UNLOAD} solta a reserva (todo motivo de remoção: a morte, o descarte,
+ * o chunk descarregado) e o {@code SERVER_STOPPED} limpa tudo. Nos GameTests (a chave {@link RegrasDoNether#forcarNosTestes}, num mundo que
+ * não é do tipo do ermo) só a noite roda, pelo relógio forçado ({@link NoiteDoNether#relogioDosTestes}).
  */
 public final class DiretorDoNether {
 	/** A pausa do {@code /dd nether pausar} (o mod dev; a medida do desempenho). */
 	public static volatile boolean pausado;
-	/** O gancho da noite (a etapa 4): hoje sempre pode. */
-	public static volatile RegraDaHora regraDaHora = RegraDaHora.SEMPRE;
+	/** O gancho da noite (a etapa 4, 02/12/2026): não nasce na janela da noite (o padrão provisório; os GameTests trocam). */
+	public static volatile RegraDaHora regraDaHora = RegraDaHora.FORA_DA_NOITE;
+	/** Os mobs que já ganharam a meta da noite (o wither e o ghast; o ENTITY_LOAD pode vir de novo para a mesma instância). */
+	private static final Set<net.minecraft.world.entity.Mob> COM_META = Collections.newSetFromMap(new WeakHashMap<>());
 
 	/** Um evento de nascer: o jogador, o tipo, os discos de perto (lidos no agendamento) e as colunas que restam. */
 	static final class Evento {
@@ -106,6 +118,10 @@ public final class DiretorDoNether {
 		ServerEntityEvents.ENTITY_LOAD.register((entidade, mundo) -> {
 			if (entidade instanceof net.minecraft.world.entity.Mob m && entidade.getTags().contains(RegrasDoNether.MARCA)) {
 				mundo(mundo).vivos.add(m);
+				FugaDoNether.esquecerACaca(m);
+				if ((m instanceof WitherSkeleton || m instanceof Ghast) && COM_META.add(m)) {
+					((MetasDoMobAcessor) m).devilsden$metas().addGoal(0, new MetaDoAbrigoDoNether(m));
+				}
 			}
 		});
 		ServerEntityEvents.ENTITY_UNLOAD.register((entidade, mundo) -> {
@@ -114,6 +130,20 @@ public final class DiretorDoNether {
 				if (dm != null) {
 					dm.vivos.remove(m);
 				}
+				FugaDoNether.saiu(mundo, m);
+				// a correção dos críticos: a reserva se solta em todo motivo de remoção (o chunk descarregado incluído)
+				NoiteDoNether.esquecer(m);
+			}
+		});
+		ServerLivingEntityEvents.AFTER_DEATH.register((entidade, fonte) -> {
+			if (entidade instanceof net.minecraft.world.entity.Mob m && RegrasDoNether.marcado(m)) {
+				FugaDoNether.morreu(m, fonte);
+			}
+			if (entidade instanceof net.minecraft.world.entity.Mob m && RegrasDoNether.marcado(m) && RegrasDoNether.pesadelo(fonte.getEntity())) {
+				NoiteDoNether.mortosPorPesadelo++;
+				if (NoiteDoNether.abrigado(m)) {
+					NoiteDoNether.mortosAbrigados++;
+				}
 			}
 		});
 		ServerTickEvents.END_WORLD_TICK.register(DiretorDoNether::tique);
@@ -121,6 +151,8 @@ public final class DiretorDoNether {
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
 			MUNDOS.clear();
 			pausado = false;
+			NoiteDoNether.limpar();
+			FugaDoNether.limpar();
 		});
 	}
 
@@ -188,13 +220,30 @@ public final class DiretorDoNether {
 	}
 
 	static void tique(ServerLevel level) {
-		if (level.dimension() != Level.OVERWORLD || !DevilsDenTerra.ehTipoDoErmo(level)) {
+		if (level.dimension() != Level.OVERWORLD) {
+			return;
+		}
+		boolean ermo = DevilsDenTerra.ehTipoDoErmo(level);
+		if (!ermo && !RegrasDoNether.forcarNosTestes) {
 			return;
 		}
 		long t0 = System.nanoTime();
 		DoMundo m = mundo(level);
+		if (!m.vivos.isEmpty()) {
+			// a noite (a etapa 4): a fuga, o abrigo e o despawn
+			FugaDoNether.tique(level, m.vivos);
+			lento(t0, "a noite");
+		}
+		if (!ermo) {
+			return;
+		}
+		boolean noite = NoiteDoNether.noite(NoiteDoNether.relogioDe(level));
+		if (noite) {
+			// à noite o diretor não põe (o padrão provisório; a pergunta 5): a fila se esvazia, nenhuma coluna gasta
+			m.fila.clear();
+		}
 		if (!pausado && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
-			for (ServerPlayer j : level.players()) {
+			for (ServerPlayer j : noite ? List.<ServerPlayer>of() : level.players()) {
 				if (!j.isSpectator() && j.isAlive() && Math.floorMod(level.getGameTime() + j.getUUID().hashCode(), (long) SEGUNDO) == 0) {
 					long a = System.nanoTime();
 					passoDoJogador(level, m, j);

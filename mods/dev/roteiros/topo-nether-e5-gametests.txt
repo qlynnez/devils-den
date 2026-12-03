@@ -1,0 +1,100 @@
+# O Topo do Nether, etapa 5 (03/12/2026; a especificacao 05-etapa5, 8.2): os GameTests da GameTestsE5 (o portal dos bosses) no cliente,
+# antes do trem (o resultado no log: o /test run de cada um). O jogador ESPECTADOR 30 blocos acima de cada teste. Cada teste num lugar
+# novo (o spreadplayers). Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado. ⚑ No mundo do Devils
+# Den a regra ja' vale sem a chave: os 2 controles (oControleForaDoDevilsDen e oControleDoPiglinZumbi) so' valem no trem (o Superplano).
+limite 30
+mundo teste_e5_gt 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+sincronizar 200
+comando gamemode spectator
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.ocomumnaoacende
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.osbossesacendem
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.oisqueiroacende
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 1900 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.oisqueiropelacoluna
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 2200 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.omistonaoacende
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 2500 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.oscantosnaocontam
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 2800 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.quebrarapagaecaium
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 3100 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.acomumnaosegura
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 3400 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.naosemovecompistao
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 3700 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.entrardaavitoria
+comando tp @s ~ ~30 ~ 0 -90
+esperar 260
+comando spreadplayers 4000 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.osetblocknaovence
+comando tp @s ~ ~30 ~ 0 -90
+esperar 260
+comando spreadplayers 4300 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.opiglinnaoviaja
+comando tp @s ~ ~30 ~ 0 -90
+esperar 320
+comando spreadplayers 4600 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.sempiglinzumbidoportal
+comando tp @s ~ ~30 ~ 0 -90
+esperar 120
+comando spreadplayers 4900 0 0 1 false @s
+sincronizar 600
+esperar 100
+comando test run gametestse5.foradomundonaoapanha
+comando tp @s ~ ~30 ~ 0 -90
+esperar 260
+sair

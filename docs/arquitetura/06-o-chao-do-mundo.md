@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 02/12/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas); desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest); desde 28/11/2026, a oferta da Floresta Morta para as fazendas (a AR0b da rota nova: o --oferta do lab/analisa_biomas.py, o lab/test_analisa_biomas.py e a prancha ar0b-floresta-faixas.jpg)
+atualizado: 03/12/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, SemArmadilhaDoRaio, GarrafaNaoPotavel e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py; desde 22/11/2026, o piso do factor do relevo (a B1 dos ajustes da Alpha), o RelevoDoErmoTest e lab/varre_flutuantes.py; desde 26/11/2026 (a J1 dos ajustes da Alpha), a tela de criar mundo só com o Devils Den (as tags world_preset) e onde o jogador nasce pela dificuldade (o NascerPelaDificuldadeMixin, o NascerDoMundo e o pacote nascer das Ruínas); desde 28/11/2026, as águas secas da B4 da rota nova (o pacote agua: Mar, Lagoas, Rios e AguasDoMundo; o ForaDaReserva e a RESERVAS_DA_ROTA_NOVA do TerrenoReservado; o ruído rios e o ruidos-do-jogo.json do lab/gera_terra.py; o AguasTest e o ReservaDosLagosTest); desde 28/11/2026, a oferta da Floresta Morta para as fazendas (a AR0b da rota nova: o --oferta do lab/analisa_biomas.py, o lab/test_analisa_biomas.py e a prancha ar0b-floresta-faixas.jpg); desde 03/12/2026 (o Topo do Nether, etapa 5, o ramo topo-e5), o portal dos bosses: o bloco obsidiana_dos_bosses, o PortalDosBosses, a VitoriaDoDevilsDen, o VitoriasDoMundo, as CoresDaVitoria, a TelaDaVitoria (cliente), os mixins PortalDosBosses, PortalPeloFogo, PortalSemPiglinZumbi, PortalDaVitoria, JogadorMudandoDeDimensaoAcessor e DedicadoSemNether (saiu o NetherDesligado), os testes MolduraDoPortalTest, VitoriaDoDevilsDenTest, ObsidianaDosBossesNosDadosTest e TelaDaVitoriaCoresTest, o lab/test_obsidiana_dos_bosses.py e o lab/confere_portal.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -18,10 +18,10 @@ O mod `devilsden_terra` troca o overworld inteiro pelo mundo do Devils Den:
 - o bioma vulcânico, o mais raro, tem um **vulcão** de 100 blocos no centro, com crateras de lava
   que entram em erupção.
 
-O End continua o do jogo (sem fortaleza, não há como chegar lá). **O Nether está desligado**
-(decisão do dono, 03/10/2026): nenhum portal acende (NetherDesligadoMixin) e o servidor diz que
-o Nether está fechado, como o allow-nether=false (ServidorSemNetherMixin). Medido no M2: um portal
-de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
+O End continua o do jogo (sem fortaleza, não há como chegar lá). **O Nether real segue fechado, e o portal acende só com a obsidiana
+dos bosses** (desde a etapa 5 do Topo do Nether, 03/12/2026, no ramo `topo-e5`, NÃO aprovada: a seção "O portal dos bosses" abaixo). De
+03/10/2026 a 03/12/2026 nenhum portal acendia (o NetherDesligadoMixin, que saiu; medido no M2: um portal de obsidiana com fogo dentro deu 0
+blocos de portal). O pedido do dono está em
 [[../design/01-capitulo-1-ambientacao]]; o plano, em [[../design/02-roteiro-capitulo-1]].
 
 ![O M1 aprovado pelo dono em 03/10/2026](../design/fotos/m1/prancha-m1.png)
@@ -641,6 +641,59 @@ mora no `TerrenoReservado.lagoForaDaReserva`, pura.
   uma reta cruza um rio a cada ~1,8 km, e a rodovia, a cada ~1,4 km (com o mar de −0,19, no censo). Com o CORTE em 0 eram 6,1% da área,
   32% do vale e um rio a cada ~0,9 km de reta. No mapa do jogo de 32 × 32 km, o corredor em 3,5% da área com o mar de −0,19.
 
+### O portal dos bosses (o Topo do Nether, etapa 5, 03/12/2026; o ramo `topo-e5`, NÃO aprovado)
+
+O pedido do dono (02/12/2026): "os portais do Nether voltam a funcionar, mas só acendem com a obsidiana dos bosses. Completar o portal para
+o 'mundo real' é a vitória do modpack. Os bosses vêm depois. Nada roda dentro do Nether real". A especificação, com as decisões do agente e
+as 16 perguntas ao dono: `docs/design/estudos/topo-do-nether/05-etapa5-especificacao.md`.
+
+- **O bloco** `devilsden_terra:obsidiana_dos_bosses` (`BlocosTerra.OBSIDIANA_DOS_BOSSES`): as propriedades da obsidiana do jogo (a dureza
+  50, a resistência 1.200, a ferramenta certa) mais o `PushReaction.BLOCK` (o pistão não a move: a obsidiana do jogo fica parada por uma
+  lista fixa do `PistonBaseBlock`, que não pega a nossa); quebra com QUALQUER picareta (a tag `mineable/pickaxe`, sem o
+  `needs_diamond_tool`: não há picareta de diamante no jogo hoje) e cai ela mesma; o item não queima (`fireResistant`). Fora das abas do
+  criativo. A textura é nossa (o `lab/gera_texturas.py`, a semente 4011), conferida por número no `lab/test_obsidiana_dos_bosses.py`.
+- **A moldura** (`PortalDosBosses`): o portal e a conta são os do jogo (o `NetherPortalBlock` e o `PortalShape`); o `PortalDosBossesMixin`
+  troca as 5 leituras do campo `FRAME` do `PortalShape` (`require = 5`, `allow = 5`) pela `MOLDURA`: a dos bosses serve SEMPRE; a comum só
+  onde a regra não vale. A regra vale no servidor pelo `ehMundoDevilsDen` (também nos mundos da 0.2.4) e no cliente pelo tipo do ermo; fora
+  do Devils Den, o portal é o do jogo. O quadro: os 10 blocos sem os cantos (2 × 3 por dentro; o jogo nunca olha os cantos), em qualquer
+  tamanho do jogo, sempre todo dos bosses: o quadro comum e o misto (9 dos bosses e 1 comum) não acendem; trocar 1 bloco por um comum
+  apaga o portal aceso.
+- **O acender** é o do jogo (o isqueiro, a carga de fogo, a lava, o fogo radioativo: o `BaseFireBlock.onPlace`). O `PortalPeloFogoMixin`
+  faz o `BaseFireBlock.isPortal` (que pergunta pela obsidiana do jogo direto) aceitar também a dos bosses: o isqueiro acende pela face de
+  dentro da coluna, como no jogo.
+- **Sem piglin zumbi:** o `PortalSemPiglinZumbiMixin` cancela o `NetherPortalBlock.randomTick` onde a regra vale (o ermo é natural).
+- **Entrar é a vitória** (a leitura do agente: a pergunta 0 ao dono é "ao acender ou ao entrar?"). O `PortalDaVitoriaMixin` troca a conta
+  do `Entity.handleNetherPortal` onde a regra vale: o jogador fora de veículo que fica o tempo do jogo dentro (80 tiques; 1 no criativo)
+  vence (`VitoriaDoDevilsDen.vencer`); NENHUMA outra entidade viaja (o tempo fica em 0). O `vencer` confere o quadro inteiro (o portal do
+  `/setblock` não vence), registra no `VitoriasDoMundo` (o `SavedData` `devilsden_vitorias`), escreve a linha `[portal] vitoria: NOME no dia
+  D (...); o Nether: C chunks carregados`, e tira o jogador do mundo como a saída do End: o `isChangingDimension` ligado (o acessor; o
+  `isInvulnerableTo` fica verdadeiro e o jogador fora do mundo não apanha do fogo, do veneno nem da fome enquanto o servidor segue), o
+  `clearFire`, o `unRide`, o `removePlayerImmediately` e o `wonGame`. O cliente recebe o pacote `devilsden_terra:vitoria` e abre a
+  `TelaDaVitoria` (a nossa, nunca o poema do End; os textos e as cores são PROPOSTA; o contraste medido pelas `CoresDaVitoria`); o botão
+  "Continuar" depois de 60 tiques manda o `PERFORM_RESPAWN` do jogo, e o servidor devolve o jogador com tudo no ponto de renascer dele. Sem
+  o nosso cliente, o `WIN_GAME` do jogo com 0 (o renascer na hora, sem tela).
+- **O Nether real segue fechado:** a vitória nunca chama o `changeDimension`, o `PortalForcer` nem o nível do Nether; o
+  `ServidorSemNetherMixin` (o servidor integrado) e, desde esta etapa, o `DedicadoSemNetherMixin` (o `DedicatedServer.isNetherEnabled` não
+  chama o super) são a segunda trava. ⚑ O jogo cria a `DIM-1/data/raids.dat` em todo mundo (o `ServerChunkCache` faz o `mkdirs` do `data`
+  de todo nível ao abrir) e TICA o nível do Nether vazio a cada tique (o tempo, o clima, os block ticks; só as entidades param depois de 300
+  tiques vazio): a prova é "nenhum chunk gerado nem carregado", não "nenhuma pasta". Tirar o Nether do tipo de mundo é a pergunta 11.
+- **Medido (03/12/2026, a semente 20261003, os roteiros `topo-nether-e5-*`):** o quadro comum, o comum com os cantos e o misto: 0
+  blocos de portal, cada um com 1 bloco de fogo de pé (o `fogo` do estado, desde a revisão: o isqueiro chegou ao servidor); o dos bosses: 6; quebrado com a picareta de madeira: 0 e 1 item no chão; reposto pela mão e reaceso: 6; quebrado com
+  a mão vazia: nada cai. A vitória (sem e com o shader): o jogador andou até o meio do portal, a linha `[portal] vitoria: ... o Nether: 0
+  chunks carregados`, a `TelaDaVitoria` aberta, o `fechar_tela` e o jogador vivo no ponto de renascer (17,5 70 187,5; com o shader, 25,5
+  69 193,5), a vida 20 e os mesmos itens (desde a revisão, 03/12/2026 04:42: 3 pilhas e 11 itens antes e depois, o isqueiro,
+  7 gravetos e 3 carvões; na 1ª rodada o isqueiro apagava os gravetos e eram 2 pilhas e 4 itens; o `-shader` não foi refeito); o
+  `lab/confere_portal.py --nomes e5_antes,e5_depois` PASSOU (e o de antes, sem o `--nomes`, no `-shader`) (a `DIM-1` só com o `data/raids.dat` de 89 bytes).
+  O piglin e o hoglin, cada um no seu portal aceso por 400 tiques: vivos, no overworld, o Nether com 0 chunks e 0 entidades (o "0
+  piglins zumbis" dali NÃO prova o `PortalSemPiglinZumbiMixin`: ~3,5 `randomTick` no portal, cada um com 1 em 2.000 por nível de
+  dificuldade; a prova é o GameTest com o controle, no trem). O save do tipo `minecraft:overworld`: o dos bosses 6 (e 6 depois de 200
+  tiques), o comum 0 com 1 bloco de fogo de pé. O TIQUE do nível do Nether vazio:
+  de 0,005 a 0,06 ms em média (o máximo 0,018 ms numa medida de 205 tiques), contra 2,4 a 8 ms do overworld. Os 14 GameTestsE5 do
+  mundo do Devils Den verdes no cliente (os 2 controles só valem no Superplano do trem). Na foto (a luma, o dono é daltônico): a
+  obsidiana comum 9,0 de média e 0% de pixels ≥ 50; a dos bosses 29,3 e 14,7% (com o shader, 66,1 e 38,4%). A prancha:
+  `docs/design/estudos/topo-do-nether/e5-portal-prancha.jpg`.
+- **As ferramentas:** o `/dd portal` do dev ([[05-ferramentas-de-teste]]) e o `lab/confere_portal.py` ([[01-ambiente]]).
+
 ## Onde quebra, e como se percebe
 
 - **Aviso experimental ou backup ao abrir:** o terreno deixou de ser o `devilsden_terra:ermo`.
@@ -670,6 +723,10 @@ mora no `TerrenoReservado.lagoForaDaReserva`, pura.
   mundo não é o do Devils Den. O save antigo nunca muda de lugar.
 - **Nasceu dentro de uma laje, no telhado ou espalhado:** alguém pôs a regra `spawnRadius` de volta (o jogo espalha o jogador por ela
   e o põe no bloco mais alto de cada coluna).
+- **O portal acende com a obsidiana comum, ou o jogo não abre com um erro do `PortalDosBossesMixin`:** uma versão do jogo (ou outro mod)
+  mudou as leituras do `FRAME` do `PortalShape` (o `require = 5`); o `ObsidianaDosBossesNosDadosTest` confere os mixins no json.
+- **Um piglin ou um item some no portal, ou a `DIM-1` ganha `region/`:** o `PortalDaVitoriaMixin` deixou de aplicar; o
+  `/dd portal estado` diz os chunks do Nether e o `lab/confere_portal.py` confere a pasta.
 
 ## O que conferir antes de mexer
 

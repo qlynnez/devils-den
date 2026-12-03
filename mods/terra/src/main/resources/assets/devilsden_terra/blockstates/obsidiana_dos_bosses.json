@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_terra:block/obsidiana_dos_bosses"
+      },
+      {
+        "model": "devilsden_terra:block/obsidiana_dos_bosses",
+        "y": 90
+      },
+      {
+        "model": "devilsden_terra:block/obsidiana_dos_bosses",
+        "y": 180
+      },
+      {
+        "model": "devilsden_terra:block/obsidiana_dos_bosses",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 7 e 8.4): O DESEMPENHO NO ANOITECER. O centro de uma metropole, a
+# distancia 12, o diretor pausado, 60 marcados postos (48 piglins, 4 hoglins, 4 wither skeletons e 3 ghasts, de 10 a 60 blocos), as
+# criaturas desligadas, o jogador no criativo. O tique do servidor por 60 s ao meio-dia (a base) e de 11.950 a 13.150 com o ciclo ligado (o
+# pico); o custo do condutor no log ("[nether] a noite: media ..."). Repetido 2 vezes (a maquina varia entre rodadas). A regua (PROPOSTA):
+# no pico, a media <= a base + 3 ms e o p99 < 50 ms; o condutor com a media <= 0,3 ms.
+# A 1a rodada (03/12/2026, 00:27; os 60 de 10 a 60 blocos): o despawn do jogo ao acaso (a mais de 32, 1 em 800 por tique) levou 54 a 20
+# antes do pico; agora todos a ate 30 blocos (o jogo zera o noActionTime a menos de 32) e o despawn ao acaso fica fora da fuga (o mixin).
+# A 3a rodada (a revisao de 03/12/2026; os criticos: a medida de antes desligou os pesadelos e chegou ao pico com metade dos mobs da base):
+# agora a base e o pico comecam do mesmo jeito (o dd nether limpar e os 59 postos 2 s antes de medir: as brigas do dia nao tem tempo de
+# tirar ninguem), e o pico tem os pesadelos LIGADOS (o degrau 5, como o roteiro dos pesadelos: o jogador em sobrevivencia, fechado numa
+# caixa de pedra 30 acima da rua, a resistencia). O estado em 12.100, 12.200 e no fim (a fila e os BUSCANDO de verdade). A base: 30 s ao
+# meio-dia; o pico: 60 s de 11.950 em diante. Repetido 2 vezes.
+# A 4a (a mesma revisao): na 3a o pico teve 0 criaturas (o plano da noite poe a 1a cacadora em ~16.240: no anoitecer do jogo nao ha
+# pesadelos); agora, depois do pico, a TARDE da noite: os 59 postos de novo em 16.150 (ja em fuga) e o tique por 60 s com as criaturas do
+# diretor no mundo (a presa e o caminho da MetaDaPresa entram na medida).
+limite 60
+distancia 12
+mundo teste_e4_desempenho 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd nether pausar on
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 400
+comando effect give @s minecraft:resistance 1000000 4 true
+comando effect give @s minecraft:saturation 1000000 1 true
+comando fill ~-1 ~-1 ~-1 ~1 ~2 ~1 minecraft:stone hollow
+comando gamemode creative
+comando gamerule criaturasDaNoite false
+comando kill @e[type=devilsden_criaturas:criatura]
+comando dd nether limpar
+comando time set 6000
+comando gamerule doDaylightCycle false
+esperar 100
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des1_base_estado
+comando dd criatura tique 30 e4_desempenho1_base
+esperar 640
+comando dd nether limpar
+comando time set 11880
+esperar 20
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des1_pico_antes
+sobrevivencia
+comando dd criatura noite 5
+comando gamerule criaturasDaNoite true
+comando time set 11950
+comando gamerule doDaylightCycle true
+comando dd criatura tique 60 e4_desempenho1_pico
+esperar 150
+comando dd nether noite estado 96 e4_des1_pico_12100
+esperar 100
+comando dd nether noite estado 96 e4_des1_pico_12200
+esperar 950
+comando dd nether noite estado 96 e4_des1_pico_estado
+comando gamerule doDaylightCycle false
+esperar 40
+comando dd nether limpar
+comando time set 16150
+esperar 20
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des1_tarde_antes
+comando gamerule doDaylightCycle true
+comando dd criatura tique 60 e4_desempenho1_tarde
+esperar 600
+comando dd nether noite estado 96 e4_des1_tarde_30s
+esperar 640
+comando dd nether noite estado 96 e4_des1_tarde_estado
+comando gamerule doDaylightCycle false
+esperar 40
+comando gamemode creative
+comando gamerule criaturasDaNoite false
+comando kill @e[type=devilsden_criaturas:criatura]
+comando dd nether limpar
+comando time set 6000
+comando gamerule doDaylightCycle false
+esperar 100
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des2_base_estado
+comando dd criatura tique 30 e4_desempenho2_base
+esperar 640
+comando dd nether limpar
+comando time set 11880
+esperar 20
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des2_pico_antes
+sobrevivencia
+comando dd criatura noite 5
+comando gamerule criaturasDaNoite true
+comando time set 11950
+comando gamerule doDaylightCycle true
+comando dd criatura tique 60 e4_desempenho2_pico
+esperar 150
+comando dd nether noite estado 96 e4_des2_pico_12100
+esperar 100
+comando dd nether noite estado 96 e4_des2_pico_12200
+esperar 950
+comando dd nether noite estado 96 e4_des2_pico_estado
+comando gamerule doDaylightCycle false
+esperar 40
+comando dd nether limpar
+comando time set 16150
+esperar 20
+comando dd nether encher piglin 48 8 30
+comando dd nether encher hoglin 4 8 30
+comando dd nether encher wither 4 8 30
+comando dd nether encher ghast 3 8 30
+esperar 40
+comando dd nether noite estado 96 e4_des2_tarde_antes
+comando gamerule doDaylightCycle true
+comando dd criatura tique 60 e4_desempenho2_tarde
+esperar 600
+comando dd nether noite estado 96 e4_des2_tarde_30s
+esperar 640
+comando dd nether noite estado 96 e4_des2_tarde_estado
+comando gamerule doDaylightCycle false
+esperar 40
+sair

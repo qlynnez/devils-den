@@ -57,6 +57,80 @@ public final class ParametrosDoNether {
 	/** O teto de todos os 4 juntos, no mundo (o contador pelos eventos de carregar e descarregar, sem varrer o mundo). */
 	public static final int TETO_GLOBAL = 60;
 
+	// ---------------------------------------------------------------- a noite (a etapa 4, 02/12/2026; a especificação 04-etapa4, seções 3, 5 e 7)
+	/** O abrigo: a luz do CÉU no lugar até tanto (PROPOSTA: pelo menos 3 blocos de corredor coberto até o céu aberto). */
+	public static final int ABRIGO_CEU_MAX = 12;
+	/** O abrigo a mais disto de todo jogador (PROPOSTA: não a base nem o cômodo dele). */
+	public static final double ABRIGO_LONGE_DO_JOGADOR = 16.0;
+	/** Dois abrigos reservados a pelo menos tanto. */
+	public static final double ABRIGO_ENTRE = 2.0;
+	/** As colunas da busca num disco deste raio (o FOLLOW_RANGE 16: o caminho de 256 nós). */
+	public static final int ABRIGO_RAIO = 16;
+	/**
+	 * O passo da GRADE da busca (a revisão da busca, 03/12/2026; PROPOSTA): as colunas a cada 5 blocos, numa fase sorteada, da mais perto à
+	 * mais longe; 30 a 34 colunas no disco de 16 (antes, 12 colunas sorteadas, o ABRIGO_COLUNAS). Todo cômodo de 5 x 5 inteiro no disco tem
+	 * uma coluna da grade (o {@link AbrigoDoNether#grade}).
+	 */
+	public static final int ABRIGO_PASSO = 5;
+	/**
+	 * As PISTAS (a revisão da busca, 03/12/2026; PROPOSTA): os lugares que os vizinhos acharam nesta noite. Cada busca olha antes da grade as
+	 * colunas em volta das {@code PISTAS_POR_BUSCA} mais perto (a até {@link #ABRIGO_RAIO}); achou ali, a busca conclui sem a grade (o prédio
+	 * do vizinho serve). O SEM_ABRIGO anda para a pista mais perto a até {@code PISTA_LONGE} (aos pedaços de 16) antes de andar ao acaso.
+	 * O mundo guarda as {@code PISTAS_GUARDADAS} mais novas.
+	 */
+	public static final int PISTAS_POR_BUSCA = 2;
+	/**
+	 * As candidatas guardadas por busca (a revisão da busca, 03/12/2026; PROPOSTA): na conclusão, a melhor com o caminho que chega (o
+	 * {@code canReach}), uma conferência por candidata, do orçamento das {@link #CONFERENCIAS_POR_TIQUE}.
+	 */
+	public static final int CANDIDATAS_POR_BUSCA = 3;
+	/** As conferências de caminho por tique, entre todas as buscas (a revisão da busca, 03/12/2026; PROPOSTA). */
+	public static final int CONFERENCIAS_POR_TIQUE = 2;
+	public static final double PISTA_LONGE = 48.0;
+	public static final int PISTAS_GUARDADAS = 64;
+	/** Cada coluna de pés + 8 a pés - 8 (no máximo 17 células: a correção dos críticos). */
+	public static final int ABRIGO_FAIXA = 8;
+	/** As células lidas por tique, entre todas as buscas (8 colunas de 17). */
+	public static final int ABRIGO_CELULAS_POR_TIQUE = 136;
+	/** Os destinos NOVOS por tique (o caminho se faz no tique seguinte; o repor do mesmo destino não conta). */
+	public static final int CAMINHOS_POR_TIQUE = 4;
+	/** Desiste do abrigo depois disto sem chegar. */
+	public static final int FUGA_TETO = 30 * SEGUNDO;
+	/** Desiste do abrigo com o caminho sem alcance (o CANT_REACH_WALK_TARGET_SINCE) há tanto. */
+	public static final int SEM_ALCANCE = 5 * SEGUNDO;
+	/**
+	 * Preso: sem andar 0,5 bloco em tanto tempo, a corrida desiste do lugar (a 3ª rodada do topo-nether-e4-panico, 03/12/2026: em 13.000, 3
+	 * dos 22 seguiam FUGINDO parados, a velocidade 0, o caminho "achado" mas sem passagem).
+	 */
+	public static final int PRESO = 3 * SEGUNDO;
+	/** Buscas seguidas sem lugar até o SEM_ABRIGO; e a nova busca dele. */
+	public static final int BUSCAS_ATE_SEM_ABRIGO = 3;
+	/** O preso que troca de abrigo tantas vezes sem sair do lugar vira SEM_ABRIGO (a revisão de 03/12/2026; PROPOSTA). */
+	public static final int PRESO_TROCAS = 3;
+	/** O "mesmo lugar" do preso: a até tanto de onde a 1ª troca o achou. */
+	public static final double PRESO_MESMO_LUGAR = 2.0;
+	/** A nova busca do SEM_ABRIGO, enquanto anda (a revisão da busca, 03/12/2026: era 5 s; PROPOSTA). */
+	public static final int SEM_ABRIGO_REBUSCA = 2 * SEGUNDO;
+	/** A velocidade da corrida, sorteada por mob pelo UUID (a correção: nada com cara de padrão); a de andar quieto. */
+	public static final double VELOCIDADE_MIN = 1.15;
+	public static final double VELOCIDADE_MAX = 1.40;
+	public static final float VELOCIDADE_QUIETO = 0.6F;
+	/** A parte dos mobs que tocam o som do recuo (pelo UUID). */
+	public static final int SOM_EM_CEM = 70;
+	/** A saída: o céu aberto a até tanto; vira DIA ao chegar ou depois disto. */
+	public static final int SAIDA_RAIO = 16;
+	public static final int SAIDA_TETO = 20 * SEGUNDO;
+	/** O hoglin sem abrigo corre para o povoado a até tanto. */
+	public static final double POVOADO_DO_HOGLIN = 96.0;
+	/** Sem abrigo, foge do pesadelo a até tanto, para tanto longe. */
+	public static final double LONGE_DO_PESADELO = 24.0;
+	public static final int FUGA_DO_PESADELO = 16;
+	/** O ghast sobe de 24 a 40 acima do chão e vai 32 mais longe do jogador mais perto; um ponto novo a cada 3 s. */
+	public static final int GHAST_SUBIDA_MIN = 24;
+	public static final int GHAST_SUBIDA_MAX = 40;
+	public static final double GHAST_LONGE = 32.0;
+	public static final int GHAST_A_CADA = 3 * SEGUNDO;
+
 	// ---------------------------------------------------------------- o relógio
 	/** O diretor escreve no log a média e o pior do próprio tique a cada tanto. */
 	public static final int RELOGIO_A_CADA = 60 * SEGUNDO;

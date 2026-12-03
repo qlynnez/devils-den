@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "devilsden_criaturas:lanterna_apagada"
+    "devilsden_criaturas:lanterna_apagada",
+    "devilsden_criaturas:lampiao",
+    "devilsden_criaturas:lampiao_apagado"
   ]
 }

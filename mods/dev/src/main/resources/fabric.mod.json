@@ -32,7 +32,10 @@
 			"com.devilsden.dev.gametest.GameTestsV6",
 			"com.devilsden.dev.gametest.GameTestsJ1",
 			"com.devilsden.dev.gametest.GameTestsTochas",
-			"com.devilsden.dev.gametest.GameTestsE2"
+			"com.devilsden.dev.gametest.GameTestsE2",
+			"com.devilsden.dev.gametest.GameTestsE3",
+			"com.devilsden.dev.gametest.GameTestsE4",
+			"com.devilsden.dev.gametest.GameTestsE5"
 		]
 	},
 	"depends": {

@@ -1,0 +1,55 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.3): O ITEM GUARDA O TEMPO JA ACESO AO SER POSTO E RETIRADO (o dono). O jogador
+# em SOBREVIVENCIA (a Resistencia V: nada o mata), numa laje no alto (o y 199), o diretor do Nether pausado. Com o lampiao cheio na mao
+# (o "dd lampiao dar 0"), o passo "usar" (o clique direito de verdade, pelo cliente) o poe no chao; 6.000 tiques (5 min) depois, o relogio
+# (t1: o resto 30.000 +- 40); o jogador o quebra (o "dd lampiao quebrar": a quebra de sobrevivencia dele, com o loot), pisa no item e o pega
+# (t2: o tempo_aceso 6.000 +- 40). Poe de novo noutro lugar, mais 6.000 tiques, quebra e pega (t3: 12.000 +- 80). 3 s depois, nenhum
+# relogio sobra no raio (t4: o relogio da luz que saiu cai no proximo pulso). Um mundo novo; a semente 20261003; as criaturas desligadas.
+limite 25
+mundo teste_e3_tempo 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 6 199 6 minecraft:smooth_stone
+comando fill -6 200 -6 6 204 6 minecraft:air
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando effect give @s minecraft:saturation 100000 0 true
+comando clear @s
+comando dd lampiao dar 0
+esperar 10
+usar 0 199 3 up
+esperar 20
+comando dd lampiao inventario e3_t0
+comando dd lampiao estado 8 e3_t0
+esperar 6000
+comando dd lampiao estado 8 e3_t1
+comando dd lampiao quebrar 0 200 3
+esperar 5
+comando tp @s 0.5 200 3.5 0 30
+esperar 60
+comando dd lampiao inventario e3_t2
+comando tp @s 0.5 200 0.5 90 30
+esperar 20
+usar 3 199 0 up
+esperar 20
+comando dd lampiao estado 8 e3_t2b
+esperar 6000
+comando dd lampiao quebrar 3 200 0
+esperar 5
+comando tp @s 3.5 200 0.5 0 30
+esperar 60
+comando dd lampiao inventario e3_t3
+esperar 60
+comando dd lampiao estado 32 e3_t4
+esperar 20
+sair
