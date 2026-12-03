@@ -6,6 +6,10 @@
 # ate abrigar <= 20 s; a velocidade medida (o vel_bps) anotada.
 # A 2a rodada (03/12/2026, 00:43): so 5 marcados a ate 96 (1 a ate 64) em 12.000, pouco para a regua; desde entao mais 20 piglins postos
 # pelo caminho do diretor (o dd nether encher, com a marca) a 16 a 64 blocos, 15 s antes da noite.
+# A revisao de 03/12/2026: a coorte se segue pelo UUID (o noite.json tem o uuid e os removidos, com o motivo e a causa). A 6a rodada levou o
+# jogador ao ponto A (a 21 blocos do bairro dos abrigos) em 12.000: um telhado na frente tapou a rua, e o jogador a 71 blocos do lugar de
+# sempre tirou 6 da coorte pelo despawn do jogo dos 128 blocos (a medida nao vale para a regua). A 7a: o jogador fica no lugar de sempre e
+# so a camera gira para o abrigo mais perto da 5a rodada (-2686 66 -4560, ~40 blocos), ao meio-dia (a vista_d) e na gravacao da noite.
 limite 30
 distancia 12
 mundo teste_e4_panico 20261003 normal
@@ -25,11 +29,15 @@ comando dd nether encher piglin 20 16 64
 esperar 100
 comando dd nether contagem 128 e4_pan_antes
 comando dd nether noite estado 96 e4_pan_dia
+olhar 0 -2686 66 -4560
+esperar 20
+foto e4_pan_vista_d
 olhar 1 0 55
 comando time set 11950
 comando gamerule doDaylightCycle true
 esperar 50
 comando dd nether noite estado 96 e4_pan_12000
+olhar 0 -2686 66 -4560
 gravar 50 e4_panico 5 fundo
 esperar 100
 comando dd nether noite estado 96 e4_pan_12100

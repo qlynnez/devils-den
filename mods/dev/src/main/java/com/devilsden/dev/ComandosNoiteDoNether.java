@@ -131,6 +131,7 @@ final class ComandosNoiteDoNether {
 				}
 			}
 			JsonObject x = new JsonObject();
+			x.addProperty("uuid", m.getUUID().toString());
 			x.addProperty("tipo", BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath());
 			x.addProperty("estado", e.name());
 			x.addProperty("dist", Math.round(dist * 10) / 10.0);
@@ -188,6 +189,23 @@ final class ComandosNoiteDoNether {
 		r.addProperty("mortos_por_pesadelo", NoiteDoNether.mortosPorPesadelo);
 		r.addProperty("mortos_abrigados", NoiteDoNether.mortosAbrigados);
 		o.add("resumo", r);
+		// a revisão de 03/12/2026: o destino de cada marcado que saiu do mundo à noite (o motivo do jogo, a causa da morte, onde, a distância
+		// ao jogador mais perto), para a coorte se seguir pelo UUID
+		JsonArray rem = new JsonArray();
+		for (FugaDoNether.Removido q : FugaDoNether.removidos()) {
+			JsonObject y = new JsonObject();
+			y.addProperty("uuid", q.uuid().toString());
+			y.addProperty("tipo", q.tipo());
+			y.addProperty("motivo", q.motivo());
+			y.addProperty("causa", q.causa());
+			y.addProperty("x", Math.round(q.x() * 10) / 10.0);
+			y.addProperty("y", Math.round(q.y() * 10) / 10.0);
+			y.addProperty("z", Math.round(q.z() * 10) / 10.0);
+			y.addProperty("tique", q.tique());
+			y.addProperty("dist_jogador", Math.round(q.distJogador() * 10) / 10.0);
+			rem.add(y);
+		}
+		o.add("removidos", rem);
 		o.add("mobs", mobs);
 		try {
 			Path p = ComandosNether.pasta(ctx.getSource(), nome);

@@ -85,6 +85,10 @@ public final class ParametrosDoNether {
 	public static final int PRESO = 3 * SEGUNDO;
 	/** Buscas seguidas sem lugar até o SEM_ABRIGO; e a nova busca dele. */
 	public static final int BUSCAS_ATE_SEM_ABRIGO = 3;
+	/** O preso que troca de abrigo tantas vezes sem sair do lugar vira SEM_ABRIGO (a revisão de 03/12/2026; PROPOSTA). */
+	public static final int PRESO_TROCAS = 3;
+	/** O "mesmo lugar" do preso: a até tanto de onde a 1ª troca o achou. */
+	public static final double PRESO_MESMO_LUGAR = 2.0;
 	public static final int SEM_ABRIGO_REBUSCA = 5 * SEGUNDO;
 	/** A velocidade da corrida, sorteada por mob pelo UUID (a correção: nada com cara de padrão); a de andar quieto. */
 	public static final double VELOCIDADE_MIN = 1.15;

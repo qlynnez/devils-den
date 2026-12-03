@@ -4,18 +4,27 @@ atualizado: 02/12/2026
 cobre: a especificação da etapa 4 da mudança de rota (à noite os 4 mobs do Nether fogem dos pesadelos para os abrigos: os prédios dos assentamentos, as cavernas, qualquer lugar coberto; o jogador vê os piglins correndo para dentro; fora do alcance de rastreio eles somem; os pesadelos atacam qualquer mob do Nether e seguem só de noite e afastados pela luz), escrita só com leitura e gravada pelo implementador com as decisões do agente e as correções dos críticos; o pedido é o 00-pedido.md (a seção A noite); a base é o ramo topo-e3; a implementação está no ramo topo-e4
 ---
 
-> **A situação (03/12/2026):** o código no ramo `topo-e4` (a base `topo-e3`), NÃO aprovado: as 15 perguntas da seção 11 esperam o dono, e
-> a régua do pânico (8.4) NÃO passou: dos 20 piglins a até 64 blocos, 40% abrigados em 12.600 e 61% em 13.000 (a régua: 80%), 2 a céu
-> aberto fora os SEM_ABRIGO em 13.000 (a régua: 0); a mediana até abrigar 9,3 s passou. Os 9 GameTests passaram no cliente; o despawn, o
-> amanhecer e o desempenho passaram; a caça à presa não foi vista matar no jogo. O "como funciona" e todos os números estão no
-> [[../../../arquitetura/21-as-criaturas]], a seção 11 (11.7).
+> **A situação (03/12/2026, depois da revisão dos 3 críticos):** o código no ramo `topo-e4` (a base `topo-e3`), NÃO aprovado: as 15
+> perguntas da seção 11 esperam o dono, e a régua do pânico (8.4) NÃO passou. Contada pela COORTE de 12.000 (os UUIDs; a revisão corrigiu
+> o "61%" de antes, que usava a contagem do momento: o certo era 11 de 20, 55%), a 7ª rodada: dos 21 piglins a até 64 blocos, 61,9%
+> abrigados em 12.600 e 71,4% em 13.000 (a régua: 80%), 3 fora do abrigo pelo estado fora os SEM_ABRIGO em 13.000 (a régua: 0), nenhum
+> da coorte saiu do mundo; a mediana até abrigar 5,55 s passou. O "jogador VÊ os piglins entrando" NÃO está provado por imagem. Os 10
+> GameTests passaram no cliente; o despawn e o amanhecer passaram; o desempenho passou na régua com os 59 vivos na base e na noite e com
+> as criaturas (a tarde da noite), mas com 1 tique acima de 50 ms em 2 de 4 medidas, fora do condutor (vai ao dono); a caça à presa não foi
+> vista matar no jogo. O "como funciona" e todos os números estão no [[../../../arquitetura/21-as-criaturas]], a seção 11 (11.7).
 > **Os desvios do texto abaixo, medidos no jogo (03/12/2026):** (1) o despawn do jogo ao acaso (o `Mob.checkDespawn`, 1 em 800 por tique a
 > mais de 32 blocos) esvaziava o bairro à noite DENTRO da distância de renderização (8 → 1 em 1.000 tiques): na fuga ele não roda (o
 > `NoiteSemDespawnAoAcasoMixin`), e quem tira é só o despawn da noite (o texto da seção 5 dizia "o despawn do jogo continua"); (2) o piglin
 > SEM_ABRIGO dentro da cidade anda 16 blocos para outro lado e busca de novo (o centro do povoado era a própria praça aberta, a 3.6); (3)
 > o FUGINDO sem andar 0,5 bloco em 3 s desiste do lugar (o preso; a 3.1 só tinha os 30 s e o caminho sem alcance); (4) as injeções em
 > dois mixins (o `NoiteDoNetherPiglinMixin` e o `NoiteDoNetherHoglinMixin`, um por classe alvo), não um `NoiteDoNetherMixin`; (5) o
-> GameTest 5 com o capacete de ferro (o encaixe vazio garante a troca), não a espada.
+> GameTest 5 com o capacete de ferro (o encaixe vazio garante a troca), não a espada. **Da revisão de 03/12/2026:** (6) o despawn do jogo segue,
+> menos o SORTEIO (o mixin troca só o `nextInt(800)` do `Mob.checkDespawn`; o Pacífico e os 128 blocos ficam como no jogo: no lugar do
+> "quem tira é só o despawn da noite" do desvio 1); (7) o ACUADO (a 3.2) conta do jogador ao LUGAR reservado, não ao mob; (8) o revide ao
+> jogador vale por uma janela de 200 tiques desde o golpe (o `getLastHurtByMob` do jogo some em 100 e cortava o revide do hoglin, do
+> wither e do ghast); (9) o preso que troca de lugar 3 vezes sem sair de 2 blocos vira SEM_ABRIGO; (10) o ghast só aceita o ponto com a
+> linha reta livre (senão os desvios e a subida reta); (11) cada busca leva uma geração (nunca duas do mesmo mob na fila); (12) o piglin
+> com a caça da noite ganha uma tag que vai ao disco (o `HUNTED_RECENTLY` sai no `ENTITY_LOAD` se o estado se perdeu).
 
 > **As decisões de 02/12/2026 (o agente, com o padrão de cada pergunta; o dono pode mudar qualquer uma; as perguntas vão a ele, seção 11):**
 > 1. **O ghast sobe e se afasta** ao anoitecer (24 a 40 blocos acima do chão, 32 mais longe do jogador mais perto) e some quando sai do

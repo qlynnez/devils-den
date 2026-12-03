@@ -6,6 +6,7 @@ import com.devilsden.terra.NoiteDoNether;
 import com.devilsden.terra.RegrasDoNether;
 
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinAi;
 
@@ -43,6 +44,10 @@ public abstract class NoiteDoNetherPiglinMixin {
 		if (RegrasDoNether.pesadelo(atacante) && RegrasDoNether.marcado(piglin) && RegrasDoNether.ativo(piglin.level())) {
 			NoiteDoNether.feridoPorPesadelo(piglin, atacante);
 			ci.cancel();
+		}
+		if (atacante instanceof Player jogador && RegrasDoNether.marcado(piglin) && RegrasDoNether.ativo(piglin.level())) {
+			// a revisão de 03/12/2026: o revide pela janela própria (o getLastHurtByMob some em 100 tiques)
+			NoiteDoNether.feridoPorJogador(piglin, jogador);
 		}
 	}
 }

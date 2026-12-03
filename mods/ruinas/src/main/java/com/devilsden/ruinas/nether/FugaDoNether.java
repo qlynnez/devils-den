@@ -66,6 +66,8 @@ public final class FugaDoNether {
 		final Mob mob;
 		final Info info;
 		final List<Povoado> discos;
+		/** A geração do Info no pedido (a revisão de 03/12/2026): outra no Info, a busca é velha e sai da fila. */
+		final int geracao;
 		int colunas;
 		@Nullable
 		Candidato melhor;
@@ -74,6 +76,7 @@ public final class FugaDoNether {
 			this.mob = mob;
 			this.info = info;
 			this.discos = discos;
+			this.geracao = info.geracao;
 		}
 	}
 
@@ -87,6 +90,8 @@ public final class FugaDoNether {
 	}
 
 	private static final Map<ServerLevel, DoMundo> MUNDOS = new WeakHashMap<>();
+	/** A tag do piglin com o {@code HUNTED_RECENTLY} posto pela noite (vai ao disco; o {@link #esquecerACaca} a lê no ENTITY_LOAD). */
+	public static final String CACA_DA_NOITE = "devilsden_caca_da_noite";
 
 	private FugaDoNether() {
 	}
@@ -97,6 +102,8 @@ public final class FugaDoNether {
 
 	static void limpar() {
 		MUNDOS.clear();
+		REMOVIDOS.clear();
+		CAUSAS.clear();
 		DespawnDaNoite.limpar();
 	}
 
@@ -210,11 +217,13 @@ public final class FugaDoNether {
 		if (novo == Estado.SAINDO) {
 			// a correção: por qualquer caminho, a reserva solta e a memória da noite apagada
 			i.soltar();
+			i.geracao++;
 			i.emBusca = false;
 			if (i.cacaPresa && mob instanceof Piglin p) {
 				p.getBrain().eraseMemory(MemoryModuleType.HUNTED_RECENTLY);
 			}
 			i.cacaPresa = false;
+			mob.removeTag(CACA_DA_NOITE);
 			i.destino = ceuAbertoPerto(level, mob);
 			if (temCerebro(mob)) {
 				mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
@@ -226,6 +235,7 @@ public final class FugaDoNether {
 			i.panicoEm = t;
 			i.abrigouEm = -1;
 			i.buscasSemLugar = 0;
+			i.presoTrocas = 0;
 			i.recusados.clear();
 			i.velocidade = velocidade(hash);
 			i.proximaBusca = t;
@@ -265,6 +275,8 @@ public final class FugaDoNether {
 				long ate = Math.max(SEGUNDO, NoiteDoNether.SAIDA_INICIO + NoiteDoNether.SAIDA_RAMPA - NoiteDoNether.relogio(dia));
 				b.setMemoryWithExpiry(MemoryModuleType.HUNTED_RECENTLY, true, ate);
 				i.cacaPresa = true;
+				// a revisão de 03/12/2026: a memória vai ao disco com o piglin (o Codec.BOOL), o Info não; a tag lembra quem a pôs
+				mob.addTag(CACA_DA_NOITE);
 			}
 		} else if (mob.getTarget() != null && !NoiteDoNether.alvoPermitido(mob, mob.getTarget())) {
 			mob.setTarget(null);
@@ -283,11 +295,13 @@ public final class FugaDoNether {
 			if (alvo != null && !NoiteDoNether.alvoPermitido(mob, alvo)) {
 				mob.setTarget(null);
 			}
-			// o wither e o ghast não têm o wasHurtBy do cérebro: o golpe do pesadelo se lê aqui
+			// o wither e o ghast não têm o wasHurtBy do cérebro: o golpe do pesadelo e o do jogador se leem aqui
 			LivingEntity quem = mob.getLastHurtByMob();
-			if (quem != null && RegrasDoNether.pesadelo(quem) && mob.getLastHurtByMobTimestamp() != i.golpeVisto) {
+			if (quem != null && mob.getLastHurtByMobTimestamp() != i.golpeVisto) {
 				i.golpeVisto = mob.getLastHurtByMobTimestamp();
-				if (!(mob instanceof Ghast)) {
+				if (quem instanceof Player jogador) {
+					NoiteDoNether.feridoPorJogador(mob, jogador);
+				} else if (RegrasDoNether.pesadelo(quem) && !(mob instanceof Ghast)) {
 					NoiteDoNether.feridoPorPesadelo(mob, quem);
 				}
 			}
@@ -336,6 +350,14 @@ public final class FugaDoNether {
 			i.progressoEm = t;
 		}
 		boolean preso = t - i.progressoEm > PRESO;
+		if (preso && presoSemSair(i, mob)) {
+			// a revisão de 03/12/2026 (o roteiro do pânico: o piglin no telhado a y 130 trocou de abrigo 3 vezes em 50 s sem sair do bloco): o
+			// lugar não tem caminho daqui; sem abrigo, sem pedir outro a cada 3 s
+			recusar(mob, i, t);
+			i.estado = Estado.SEM_ABRIGO;
+			i.proximaBusca = t + SEM_ABRIGO_REBUSCA;
+			return;
+		}
 		if (t - i.desde > FUGA_TETO || semAlcance || preso) {
 			recusar(mob, i, t);
 			return;
@@ -343,6 +365,23 @@ public final class FugaDoNether {
 		if (!temLutaPermitida(mob)) {
 			andar(m, mob, i, i.abrigo, i.velocidade);
 		}
+	}
+
+	/**
+	 * O preso de agora soma uma troca: a troca conta se ele está a até {@link ParametrosDoNether#PRESO_MESMO_LUGAR} de onde a 1ª troca o achou
+	 * (senão, a conta recomeça ali). Devolve se as trocas chegaram a {@link ParametrosDoNether#PRESO_TROCAS}.
+	 */
+	static boolean presoSemSair(Info i, Mob mob) {
+		double dx = mob.getX() - i.presoX;
+		double dz = mob.getZ() - i.presoZ;
+		if (i.presoTrocas == 0 || dx * dx + dz * dz > PRESO_MESMO_LUGAR * PRESO_MESMO_LUGAR) {
+			i.presoTrocas = 1;
+			i.presoX = mob.getX();
+			i.presoZ = mob.getZ();
+		} else {
+			i.presoTrocas++;
+		}
+		return i.presoTrocas >= PRESO_TROCAS;
 	}
 
 	static void abrigado(ServerLevel level, DoMundo m, Mob mob, Info i, long t, boolean porSegundo) {
@@ -372,6 +411,7 @@ public final class FugaDoNether {
 		i.estado = Estado.BUSCANDO;
 		i.desde = t;
 		i.proximaBusca = t;
+		i.geracao++;
 		i.emBusca = false;
 		if (temCerebro(mob)) {
 			mob.getBrain().eraseMemory(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
@@ -529,6 +569,11 @@ public final class FugaDoNether {
 		RandomSource r = level.random;
 		while (celulas[0] < ABRIGO_CELULAS_POR_TIQUE && !m.fila.isEmpty()) {
 			Busca b = m.fila.peek();
+			if (b.geracao != b.info.geracao) {
+				// a busca velha (o golpe do pesadelo, a recusa, a saída): a nova é de outra geração e é ela que segura o emBusca
+				m.fila.poll();
+				continue;
+			}
 			if (b.mob.isRemoved() || !b.mob.isAlive() || (b.info.estado != Estado.BUSCANDO && b.info.estado != Estado.SEM_ABRIGO)) {
 				m.fila.poll();
 				b.info.emBusca = false;
@@ -578,6 +623,55 @@ public final class FugaDoNether {
 			i.estado = Estado.BUSCANDO;
 			i.proximaBusca = t + SEGUNDO;
 		}
+	}
+
+	/**
+	 * O piglin carregado do disco com a caça da noite (a revisão de 03/12/2026: descarregado à noite, de volta de dia, o Info se perdeu e a
+	 * memória não): a memória e a tag saem. Se ainda for noite, o condutor as põe de novo ao entrar no pânico.
+	 */
+	static void esquecerACaca(Mob mob) {
+		if (mob.getTags().contains(CACA_DA_NOITE) && NoiteDoNether.infoSeHouver(mob) == null) {
+			mob.removeTag(CACA_DA_NOITE);
+			if (mob instanceof Piglin p) {
+				p.getBrain().eraseMemory(MemoryModuleType.HUNTED_RECENTLY);
+			}
+		}
+	}
+
+	/** Um marcado que saiu do mundo à noite (a revisão de 03/12/2026: o destino de cada um da coorte, pelo UUID). */
+	public record Removido(java.util.UUID uuid, String tipo, String motivo, String causa, double x, double y, double z, long tique,
+			double distJogador) {
+	}
+
+	private static final ArrayDeque<Removido> REMOVIDOS = new ArrayDeque<>();
+	private static final Map<Mob, String> CAUSAS = new WeakHashMap<>();
+
+	/** A morte de um marcado (o AFTER_DEATH): a causa espera o ENTITY_UNLOAD. */
+	static void morreu(Mob mob, net.minecraft.world.damagesource.DamageSource fonte) {
+		Entity quem = fonte.getEntity();
+		CAUSAS.put(mob, fonte.getMsgId() + (quem == null ? "" : "/" + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
+				quem.getType()).getPath()));
+	}
+
+	/** O ENTITY_UNLOAD de um marcado: à noite (a janela), o destino vai para a lista (no máximo 512). */
+	static void saiu(ServerLevel level, Mob mob) {
+		if (!RegrasDoNether.marcado(mob) || !NoiteDoNether.noite(NoiteDoNether.relogioDe(level))) {
+			return;
+		}
+		Entity.RemovalReason r = mob.getRemovalReason();
+		Player j = level.getNearestPlayer(mob, -1.0);
+		String causa = CAUSAS.remove(mob);
+		REMOVIDOS.addLast(new Removido(mob.getUUID(), net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).getPath(),
+				r == null ? "?" : r.name(), causa == null ? "" : causa, mob.getX(), mob.getY(), mob.getZ(), level.getGameTime(),
+				j == null ? -1.0 : Math.sqrt(j.distanceToSqr(mob))));
+		while (REMOVIDOS.size() > 512) {
+			REMOVIDOS.pollFirst();
+		}
+	}
+
+	/** Os removidos à noite desde o começo do servidor (a cópia; o {@code /dd nether noite estado}). */
+	public static List<Removido> removidos() {
+		return new ArrayList<>(REMOVIDOS);
 	}
 
 	/** Os da fila agora (o {@code /dd nether noite estado}). */

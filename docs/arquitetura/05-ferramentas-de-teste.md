@@ -2454,15 +2454,17 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `ate_abrigar_s`, `a_ceu_aberto`, `vel_bps` (a velocidade de agora), persistente, nomeado, `rastreadores` (a conta do despawn) e o alvo; o
   `resumo`: os estados, os abrigados (e os a até 64), os a céu aberto (e fora os SEM_ABRIGO), a mediana e o p90 até abrigar, os descartados,
   os soltos no chão, as presas escolhidas, os mortos por pesadelo e os abrigados entre eles. `/dd nether noite relogio N|off` (o relógio
-  forçado da noite, o dos GameTests) e `/dd nether noite despawn on|off`.
-- **Os GameTestsE4** (9, um lote por teste: o abrigo, o revide na fuga, o pesadelo sem revide, o wither, o despawn que solta o que pegou,
-  a regra da hora, a presa, o ghast que sobe e o controle de dia). Cada lote liga a chave dos testes, o relógio forçado e DESLIGA o despawn
+  forçado da noite, o dos GameTests) e `/dd nether noite despawn on|off`. Desde 03/12/2026 (a revisão): o `uuid` de cada mob e a lista `removidos` (cada marcado que saiu do mundo na janela da noite desde o começo do servidor, até 512: o `uuid`, o tipo, o motivo do jogo (`DISCARDED`, `KILLED`, `UNLOADED_TO_CHUNK`...), a causa da morte (o `msgId` e o tipo de quem matou), onde, o tique e a distância ao jogador mais perto).
+- **Os GameTestsE4** (10, um lote por teste: o abrigo, o revide na fuga, o pesadelo sem revide, o wither, o despawn que solta o que pegou,
+  a regra da hora, a presa, o ghast que sobe, o controle de dia e, desde a revisão de 03/12/2026, o revide que dura 200 tiques e o acuado contado do abrigo). Cada lote liga a chave dos testes, o relógio forçado e DESLIGA o despawn
   (o servidor dos testes não tem jogador).
-- **Os roteiros** (`mods/dev/roteiros/`): `topo-nether-e4-gametests` (os 9 no cliente; o jogador espectador 30 acima de cada teste,
-  olhando o céu), `-panico` (a fuga na metrópole de 11.950 a 13.000: o `noite.json` a cada 5 s, 3 fotos e a gravação de 50 s),
+- **Os roteiros** (`mods/dev/roteiros/`): `topo-nether-e4-gametests` (os 10 no cliente; o jogador espectador 30 acima de cada teste,
+  olhando o céu), `-panico` (a fuga na metrópole de 11.950 a 13.000: o `noite.json` a cada 5 s, 3 fotos e a gravação de 50 s; desde a revisão, a câmera
+  gira para o abrigo mais perto, a ~40 blocos, sem mover o jogador),
   `-pesadelos` (as criaturas ligadas no degrau 5, 12 piglins na rua, 3 min), `-despawn` (a distância 12, o jogador a 160 e de volta, a
-  distância 5; um piglin nomeado e um persistente com o capacete de queda garantida), `-amanhecer` (de 22.700 a 600), `-desempenho` (60
-  marcados: o tique ao meio-dia e no anoitecer, 2 vezes) e `-antigo` (o save `antigo_overworld_e4`, o tipo `minecraft:overworld`: nada
+  distância 5; um piglin nomeado e um persistente com o capacete de queda garantida), `-amanhecer` (de 22.700 a 600), `-desempenho` (59
+  marcados postos 2 s antes de cada medida: o tique ao meio-dia, no anoitecer e, desde a revisão de 03/12/2026, na tarde da noite com as
+  criaturas do diretor, o jogador em sobrevivência numa caixa de pedra; 2 vezes) e `-antigo` (o save `antigo_overworld_e4`, o tipo `minecraft:overworld`: nada
   muda). A série se junta com o `lab/mede_noite_nether.py`. Os números medidos estão em [[21-as-criaturas]], 11.7.
 
 

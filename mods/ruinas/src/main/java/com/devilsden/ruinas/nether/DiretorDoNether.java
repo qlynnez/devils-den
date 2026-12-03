@@ -118,6 +118,7 @@ public final class DiretorDoNether {
 		ServerEntityEvents.ENTITY_LOAD.register((entidade, mundo) -> {
 			if (entidade instanceof net.minecraft.world.entity.Mob m && entidade.getTags().contains(RegrasDoNether.MARCA)) {
 				mundo(mundo).vivos.add(m);
+				FugaDoNether.esquecerACaca(m);
 				if ((m instanceof WitherSkeleton || m instanceof Ghast) && COM_META.add(m)) {
 					((MetasDoMobAcessor) m).devilsden$metas().addGoal(0, new MetaDoAbrigoDoNether(m));
 				}
@@ -129,11 +130,15 @@ public final class DiretorDoNether {
 				if (dm != null) {
 					dm.vivos.remove(m);
 				}
+				FugaDoNether.saiu(mundo, m);
 				// a correção dos críticos: a reserva se solta em todo motivo de remoção (o chunk descarregado incluído)
 				NoiteDoNether.esquecer(m);
 			}
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entidade, fonte) -> {
+			if (entidade instanceof net.minecraft.world.entity.Mob m && RegrasDoNether.marcado(m)) {
+				FugaDoNether.morreu(m, fonte);
+			}
 			if (entidade instanceof net.minecraft.world.entity.Mob m && RegrasDoNether.marcado(m) && RegrasDoNether.pesadelo(fonte.getEntity())) {
 				NoiteDoNether.mortosPorPesadelo++;
 				if (NoiteDoNether.abrigado(m)) {

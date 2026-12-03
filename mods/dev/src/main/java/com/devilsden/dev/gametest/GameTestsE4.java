@@ -284,6 +284,42 @@ public class GameTestsE4 implements FabricGameTest {
 				.thenSucceed();
 	}
 
+	// ---------------------------------------------------------------- 10
+
+	/**
+	 * 10 (a revisão de 03/12/2026): o revide do hoglin passa dos 100 tiques do {@code getLastHurtByMob} (a janela própria de 200), e o acuado
+	 * conta do jogador ao LUGAR reservado, não ao mob.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_fuga", timeoutTicks = 260)
+	public void oRevideDuraEOAcuadoEDoAbrigo(GameTestHelper ajudante) {
+		Hoglin hoglin = (Hoglin) mob(ajudante, Mob.HOGLIN, new BlockPos(1, 1, 1));
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(1, 1, 8));
+		ServerPlayer j = GameTestsV5.jogador(ajudante, new BlockPos(5, 1, 4));
+		GameTestsV0.aoFim(ajudante, 260, j, hoglin, piglin);
+		hoglin.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		piglin.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		forcar(hoglin, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
+		try {
+			// o acuado: o jogador a ~5 do piglin, o abrigo a ~32 do jogador: não é alvo; o abrigo nos pés do piglin: é
+			forcar(piglin, Estado.ABRIGADO, ajudante.absolutePos(new BlockPos(1, 1, 36)));
+			ajudante.assertTrue(!NoiteDoNether.alvoPermitido(piglin, j), "o jogador longe do abrigo virou alvo do abrigado");
+			forcar(piglin, Estado.ABRIGADO, piglin.blockPosition());
+			ajudante.assertTrue(NoiteDoNether.alvoPermitido(piglin, j), "o jogador a até 6 do abrigo não virou alvo");
+		} catch (RuntimeException e) {
+			GameTestsV0.tirar(ajudante, j, hoglin, piglin);
+			throw e;
+		}
+		forcar(piglin, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
+		hoglin.hurt(ajudante.getLevel().damageSources().playerAttack(j), 1.0F);
+		ajudante.runAfterDelay(150, () -> {
+			ajudante.assertTrue(hoglin.getLastHurtByMob() == null, "o getLastHurtByMob ainda vale em 150 (o teste perde o sentido)");
+			ajudante.assertTrue(hoglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).map(a -> a == j).orElse(false),
+					"150 tiques depois do golpe, o hoglin largou o revide: " + hoglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET));
+			GameTestsV0.tirar(ajudante, j, hoglin, piglin);
+			ajudante.succeed();
+		});
+	}
+
 	// ---------------------------------------------------------------- 3
 
 	/** 3: o pesadelo fere o piglin abrigado e o hoglin: nenhum revide; o piglin busca outro abrigo. */

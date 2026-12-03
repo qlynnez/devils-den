@@ -17,6 +17,8 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A META DA NOITE DO WITHER SKELETON E DO GHAST (o Topo do Nether, etapa 4, 02/12/2026; a especificação 04-etapa4, 3.4 e 3.7). Os dois são de
@@ -110,7 +112,13 @@ public final class MetaDoAbrigoDoNether extends Goal {
 		}
 	}
 
-	/** O ghast: sobe e se afasta do jogador mais perto. */
+	/**
+	 * O ghast: sobe e se afasta do jogador mais perto. A revisão de 03/12/2026 (o roteiro do pânico: na metrópole o ghast subiu 8,5 blocos e
+	 * ficou parado no ar 900 tiques, no SUBINDO): o {@code GhastMoveControl} (l. 204-231) anda em linha reta e, se a caixa dele bate em algo no
+	 * caminho, passa a WAIT e para. Agora o ponto só vale se a linha reta estiver livre (a mesma conta do jogo, {@link #livre}); senão, os
+	 * desvios de 45 em 45 graus, depois a subida reta, e por fim subidas menores. O chão é o mais alto da linha (a cada 4 blocos), não só o
+	 * das duas pontas.
+	 */
 	private void subir() {
 		Player j = this.mob.level().getNearestPlayer(this.mob, -1.0);
 		double dx;
@@ -128,12 +136,59 @@ public final class MetaDoAbrigoDoNether extends Goal {
 			dz = 0.0;
 			d = 1.0;
 		}
-		double x = this.mob.getX() + dx / d * GHAST_LONGE;
-		double z = this.mob.getZ() + dz / d * GHAST_LONGE;
-		int chao = Math.max(this.mob.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(this.mob.getX()), Mth.floor(this.mob.getZ())),
-				this.mob.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)));
+		double ang = Math.atan2(dz / d, dx / d);
 		int subida = GHAST_SUBIDA_MIN + Math.floorMod(this.mob.getUUID().hashCode(), GHAST_SUBIDA_MAX - GHAST_SUBIDA_MIN + 1);
-		double y = Math.min(this.mob.level().getMaxBuildHeight() - 8, chao + subida);
-		this.mob.getMoveControl().setWantedPosition(x, y, z, 1.0);
+		int teto = this.mob.level().getMaxBuildHeight() - 8;
+		double[] desvios = {0.0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2, 3 * Math.PI / 4, -3 * Math.PI / 4};
+		for (double dv : desvios) {
+			double x = this.mob.getX() + Math.cos(ang + dv) * GHAST_LONGE;
+			double z = this.mob.getZ() + Math.sin(ang + dv) * GHAST_LONGE;
+			double y = Math.min(teto, this.chaoDaLinha(x, z) + subida);
+			if (this.livre(x, y, z)) {
+				this.mob.getMoveControl().setWantedPosition(x, y, z, 1.0);
+				return;
+			}
+		}
+		// a subida reta, de cima para baixo
+		int chao = this.chaoDaLinha(this.mob.getX(), this.mob.getZ());
+		for (double y = Math.min(teto, chao + subida); y > this.mob.getY() + 2.0; y -= 4.0) {
+			if (this.livre(this.mob.getX(), y, this.mob.getZ())) {
+				this.mob.getMoveControl().setWantedPosition(this.mob.getX(), y, this.mob.getZ(), 1.0);
+				return;
+			}
+		}
+		// nada livre (debaixo de um teto): o 1º ponto, como antes
+		double x = this.mob.getX() + Math.cos(ang) * GHAST_LONGE;
+		double z = this.mob.getZ() + Math.sin(ang) * GHAST_LONGE;
+		this.mob.getMoveControl().setWantedPosition(x, Math.min(teto, this.chaoDaLinha(x, z) + subida), z, 1.0);
+	}
+
+	/** O chão mais alto (o MOTION_BLOCKING) na linha do ghast até (x, z), a cada 4 blocos. */
+	private int chaoDaLinha(double x, double z) {
+		double dx = x - this.mob.getX();
+		double dz = z - this.mob.getZ();
+		int passos = Math.max(1, Mth.ceil(Math.sqrt(dx * dx + dz * dz) / 4.0));
+		int chao = this.mob.level().getMinBuildHeight();
+		for (int k = 0; k <= passos; k++) {
+			double f = (double) k / passos;
+			chao = Math.max(chao, this.mob.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(this.mob.getX() + dx * f),
+					Mth.floor(this.mob.getZ() + dz * f)));
+		}
+		return chao;
+	}
+
+	/** A linha reta até o ponto está livre para a caixa do ghast (a conta do {@code GhastMoveControl.canReach}, l. 220-231)? */
+	boolean livre(double x, double y, double z) {
+		Vec3 v = new Vec3(x - this.mob.getX(), y - this.mob.getY(), z - this.mob.getZ());
+		int n = Mth.ceil(v.length());
+		Vec3 u = v.normalize();
+		AABB caixa = this.mob.getBoundingBox();
+		for (int k = 1; k < n; k++) {
+			caixa = caixa.move(u);
+			if (!this.mob.level().noCollision(this.mob, caixa)) {
+				return false;
+			}
+		}
+		return true;
 	}
 }

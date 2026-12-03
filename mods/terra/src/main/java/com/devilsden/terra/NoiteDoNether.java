@@ -42,6 +42,12 @@ public final class NoiteDoNether {
 	public static final int SAIDA_RAMPA = DIA - SAIDA_INICIO;
 	/** O acuado: o jogador a até tanto do mob abrigado é alvo (PROPOSTA). */
 	public static final double ACUADO = 6.0;
+	/**
+	 * A janela do revide (a revisão de 03/12/2026): o jogador que feriu o mob segue alvo por tanto, contado do golpe. São os 200 tiques que o
+	 * {@code HoglinAi.wasHurtBy} (l. 218) dá ao {@code ATTACK_TARGET}; o {@code getLastHurtByMob} do jogo some em 100 (o {@code LivingEntity},
+	 * l. 432-433) e o hoglin não tem o {@code ANGRY_AT}.
+	 */
+	public static final int REVIDE = 200;
 	/** Os pés a até tanto do lugar: abrigado (pela POSIÇÃO, a correção dos críticos). */
 	public static final double CHEGOU = 1.5;
 
@@ -80,6 +86,19 @@ public final class NoiteDoNether {
 		public long progressoEm;
 		/** O último golpe do pesadelo já visto (o wither e o ghast, pelo {@code getLastHurtByMobTimestamp}). */
 		public int golpeVisto = Integer.MIN_VALUE;
+		/** O último jogador que feriu o mob e até que tique (o jogo) o revide vale (a {@link NoiteDoNether#REVIDE}). */
+		@Nullable
+		public UUID revideDe;
+		public long revideAte = Long.MIN_VALUE;
+		/**
+		 * A geração das buscas (a revisão de 03/12/2026): sobe a cada busca largada no meio (o golpe do pesadelo, a recusa, a saída); a busca da
+		 * fila com outra geração se descarta (nunca duas do mesmo mob concluindo).
+		 */
+		public int geracao;
+		/** O preso que troca de lugar sem sair do bloco (a revisão de 03/12/2026): quantas vezes e onde. */
+		public int presoTrocas;
+		public double presoX;
+		public double presoZ;
 		public long desde;
 		public long buscandoDesde;
 		public long abrigouEm = -1;
@@ -245,8 +264,10 @@ public final class NoiteDoNether {
 
 	/**
 	 * O alvo é permitido à noite (a seção 3.2, com a correção "sempre hostil")? Fora da fuga, tudo. Na fuga, só o JOGADOR: o do revide (o
-	 * {@code ANGRY_AT} do piglin, o último que o feriu) e, abrigado, o que chega a até {@link #ACUADO}. O nemesis, o hoglin da caça e o jogador
-	 * novo, não.
+	 * {@code ANGRY_AT} do piglin, o último que o feriu, e a janela própria de {@link #REVIDE} tiques) e, no estado ABRIGADO, o que está a até
+	 * {@link #ACUADO} do LUGAR reservado (a revisão de 03/12/2026: a conta é do jogador ao abrigo, não ao mob; o mob que saiu atrás dele larga o
+	 * alvo quando o jogador se afasta do abrigo, e o condutor o puxa de volta; o jogador cruzado na rua longe do abrigo não é alvo). O nemesis,
+	 * o hoglin da caça e o jogador novo, não.
 	 */
 	public static boolean alvoPermitido(Mob mob, @Nullable LivingEntity alvo) {
 		if (alvo == null || !mob.getTags().contains(RegrasDoNether.MARCA)) {
@@ -262,12 +283,27 @@ public final class NoiteDoNether {
 		if (alvo == mob.getLastHurtByMob()) {
 			return true;
 		}
+		Info i = INFOS.get(mob);
+		if (i != null && i.revideDe != null && i.revideDe.equals(alvo.getUUID()) && mob.level().getGameTime() <= i.revideAte) {
+			return true;
+		}
 		// o getMemoryInternal: null no mob sem a memória registrada (o wither e o ghast; o getMemory lançaria)
 		java.util.Optional<UUID> raiva = mob.getBrain().getMemoryInternal(MemoryModuleType.ANGRY_AT);
 		if (raiva != null && raiva.isPresent() && raiva.get().equals(alvo.getUUID())) {
 			return true;
 		}
-		return e == Estado.ABRIGADO && mob.distanceToSqr(alvo) <= ACUADO * ACUADO;
+		return e == Estado.ABRIGADO && i != null && i.abrigo != null
+				&& alvo.distanceToSqr(i.abrigo.getX() + 0.5, i.abrigo.getY(), i.abrigo.getZ() + 0.5) <= ACUADO * ACUADO;
+	}
+
+	/** Um jogador feriu o mob marcado (o {@code wasHurtBy} do cérebro; o condutor para o wither e o ghast): o revide vale por {@link #REVIDE}. */
+	public static void feridoPorJogador(Mob mob, Player jogador) {
+		Info i = INFOS.get(mob);
+		if (i == null || !i.estado.daFuga()) {
+			return;
+		}
+		i.revideDe = jogador.getUUID();
+		i.revideAte = mob.level().getGameTime() + REVIDE;
 	}
 
 	/** Um pesadelo feriu o mob (a injeção do {@code wasHurtBy}): ele busca de novo, longe do pesadelo. */
@@ -278,6 +314,9 @@ public final class NoiteDoNether {
 			i.estado = Estado.BUSCANDO;
 			i.recusados.add(i.abrigo == null ? mob.blockPosition() : i.abrigo);
 			i.soltar();
+			// a revisão de 03/12/2026: a busca que estava na fila (o SEM_ABRIGO e o BUSCANDO a pedem) fica velha pela geração; a nova não
+			// convive com ela
+			i.geracao++;
 			i.emBusca = false;
 		}
 	}
