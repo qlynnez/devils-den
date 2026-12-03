@@ -45,8 +45,8 @@ import net.minecraft.world.phys.AABB;
  * {@link DespawnDaNoite} (o servidor dos testes não tem jogador: tudo estaria fora do alcance); o {@code @AfterBatch} desfaz (roda também
  * quando o teste falha). O relógio 12.300: todas as rampas (0 a 299) já passaram.
  * <ol>
- * <li>o piglin acha o abrigo (um cômodo de pedra com a entrada aberta a 10 blocos): ABRIGADO, os pés debaixo do teto, e fica a até 2 blocos
- * do lugar por 200 tiques (a correção: o passeio do ocioso não o tira);</li>
+ * <li>o piglin acha o abrigo (um cômodo de pedra com a entrada aberta a 10 blocos, ou outro lugar com teto do chão do mundo): ABRIGADO, os pés
+ * debaixo do teto, e fica a até 2 blocos do lugar por 200 tiques (a correção: o passeio do ocioso não o tira);</li>
  * <li>fugindo, ele não mira o jogador novo a 5 blocos (60 tiques); ferido pelo jogador, revida (a correção: "sempre hostil");</li>
  * <li>a criatura fere o piglin e o hoglin: nenhum ANGRY_AT nem ATTACK_TARGET nela; o piglin abrigado volta a BUSCANDO;</li>
  * <li>o wither fugindo, com o piglin ao lado: o alvo nulo; ferido pela criatura, continua nulo;</li>
@@ -192,8 +192,17 @@ public class GameTestsE4 implements FabricGameTest {
 	// ---------------------------------------------------------------- 1
 
 	/** 1: o piglin acha o abrigo e fica nele. */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_abrigo", timeoutTicks = 1000)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_abrigo", timeoutTicks = 1800)
 	public void oPiglinAchaOAbrigo(GameTestHelper ajudante) {
+		// o chão limpo (no cliente o teste roda no chão de verdade do mundo)
+		for (int x = -2; x <= 16; x++) {
+			for (int z = -2; z <= 6; z++) {
+				ajudante.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+				for (int y = 1; y <= 5; y++) {
+					ajudante.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+				}
+			}
+		}
 		// o cômodo de pedra: o miolo x 10..14, z 0..4, y 1..2; as paredes e o teto (y 3); a entrada aberta em x 9, z 2
 		for (int x = 8; x <= 15; x++) {
 			for (int z = -1; z <= 5; z++) {
@@ -207,7 +216,7 @@ public class GameTestsE4 implements FabricGameTest {
 			}
 		}
 		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(0, 1, 2));
-		GameTestsV0.aoFim(ajudante, 1000, piglin);
+		GameTestsV0.aoFim(ajudante, 1800, piglin);
 		long[] abrigou = {-1L};
 		int[] porta = {0};
 		ajudante.onEachTick(() -> {
@@ -240,10 +249,12 @@ public class GameTestsE4 implements FabricGameTest {
 				ajudante.succeed();
 			}
 		});
-		ajudante.runAfterDelay(800, () -> {
+		// no cliente os testes rodam no chão de verdade do mundo (a 2ª rodada de 03/12/2026, 00:09: o piglin escolheu um vão natural a 19
+		// blocos, o caminho não chegou e o teto de 30 s o mandou buscar de novo): vale qualquer abrigo com teto, em até 1.500 tiques
+		ajudante.runAfterDelay(1500, () -> {
 			if (abrigou[0] < 0) {
 				Info i = NoiteDoNether.infoSeHouver(piglin);
-				ajudante.fail("o piglin não se abrigou em 800 tiques: o estado " + (i == null ? "nenhum" : i.estado + ", o abrigo " + i.abrigo
+				ajudante.fail("o piglin não se abrigou em 1.500 tiques: o estado " + (i == null ? "nenhum" : i.estado + ", o abrigo " + i.abrigo
 						+ ", as buscas sem lugar " + i.buscasSemLugar));
 			}
 		});
@@ -382,25 +393,58 @@ public class GameTestsE4 implements FabricGameTest {
 
 	// ---------------------------------------------------------------- 7
 
-	/** 7: a presa é o piglin da rua (não o abrigado, mais perto); o jogador à vista dela: a presa cai em até 4 tiques. */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_presa", timeoutTicks = 400)
+	/** 7: a presa é o piglin da rua (não o abrigado no túnel, mais perto e à vista); o jogador à vista dela: a presa cai em até 4 tiques. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_presa", timeoutTicks = 460)
 	public void aPresaEOJogadorPrimeiro(GameTestHelper ajudante) {
 		ServerLevel level = ajudante.getLevel();
 		level.setDayTime(18_000L);
-		Piglin rua = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(9, 1, 1));
-		Piglin abrigado = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(4, 1, 1));
+		// o túnel de pedra (x 4..8, aberto em x 3, de frente para a criatura): o abrigado 4 blocos para dentro (o céu 11, o teto em cima) e
+		// à vista dela pela boca; a 1ª rodada (03/12/2026, 00:04) forçava o ABRIGADO sem teto, e o condutor o tirava no segundo seguinte
+		// o chão (no cliente o teste roda no chão de verdade do mundo, desigual: o pé do piglin caía e o lugar ficava 1 acima)
+		for (int x = -1; x <= 10; x++) {
+			for (int z = -1; z <= 9; z++) {
+				ajudante.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+				for (int y = 1; y <= 4; y++) {
+					ajudante.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+				}
+			}
+		}
+		for (int x = 4; x <= 9; x++) {
+			for (int z = 0; z <= 2; z++) {
+				ajudante.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+				boolean parede = z != 1 || x == 9;
+				if (parede) {
+					ajudante.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+					ajudante.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+				}
+			}
+		}
+		Piglin rua = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(6, 1, 7));
+		Piglin abrigado = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(7, 1, 1));
 		rua.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
 		abrigado.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
-		BlockPos lugar = abrigado.blockPosition();
-		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 1), 4403L);
-		c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		BlockPos lugar = ajudante.absolutePos(new BlockPos(7, 1, 1));
+		// abrigado ANTES de a criatura existir (a 2ª rodada, 03/12/2026 00:10: a criatura olhou no 1º tique, antes do estado posto)
+		forcar(abrigado, Estado.ABRIGADO, lugar);
+		// a criatura só depois de 40 tiques: a luz do túnel assentada e o abrigado no lugar
+		CriaturaDoVirus[] cc = {null};
 		ServerPlayer[] j = {null};
 		long[] apareceu = {-1L};
-		GameTestsV0.aoFim(ajudante, 400, rua, abrigado, c);
+		GameTestsV0.aoFim(ajudante, 440, rua, abrigado);
+		ajudante.runAfterDelay(40, () -> {
+			ajudante.assertTrue(NoiteDoNether.abrigado(abrigado), "o do túnel não está abrigado: " + NoiteDoNether.estado(abrigado) + " a "
+					+ abrigado.blockPosition() + ", o lugar " + lugar);
+			cc[0] = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 1), 4403L);
+			cc[0].getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+			GameTestsV0.aoFim(ajudante, 400, cc[0]);
+		});
 		ajudante.onEachTick(() -> {
-			// o abrigado: forçado a cada tique (no mundo plano não há teto; o condutor o tiraria do ABRIGADO)
-			forcar(abrigado, Estado.ABRIGADO, lugar);
-			if (rua.isRemoved() || c.isRemoved()) {
+			CriaturaDoVirus c = cc[0];
+			// o abrigado no túnel: o estado posto a cada tique (o lugar tem teto e o céu 11: o condutor o mantém)
+			if (NoiteDoNether.estado(abrigado) != Estado.ABRIGADO) {
+				forcar(abrigado, Estado.ABRIGADO, lugar);
+			}
+			if (c == null || rua.isRemoved() || c.isRemoved()) {
 				return;
 			}
 			// a rua: nunca abrigado
@@ -430,8 +474,9 @@ public class GameTestsE4 implements FabricGameTest {
 				ajudante.fail("a presa não caiu em 4 (+1) tiques com o jogador à vista (a fase " + c.fase() + ", o alvo visto " + c.caca().alvoVisto() + ")");
 			}
 		});
-		ajudante.runAfterDelay(360, () -> {
+		ajudante.runAfterDelay(400, () -> {
 			if (j[0] == null) {
+				CriaturaDoVirus c = cc[0];
 				ajudante.fail("a criatura não escolheu presa em 360 tiques (a fase " + c.fase() + ", a presa " + c.caca().presa() + ")");
 			}
 		});

@@ -1,0 +1,44 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 8.4): O DESPAWN DA NOITE. O centro de uma metropole, a cidade cheia
+# ao meio-dia; a noite (13.000, o ciclo parado); o jogador no criativo. (1) A distancia 12 (o alcance de rastreio 128): 2 piglins postos a
+# 100 a 118 blocos, um NOMEADO (persistente, como a etiqueta de nome faz: o NameTagItem liga a persistencia) e outro PERSISTENTE com o capacete de ferro de queda garantida (o data merge); o noite.json de 256. (2) O
+# jogador a 160 blocos e de volta: o noite.json (os marcados fora do alcance de todos: 0; os descartados). (3) A distancia 5 (o alcance 80):
+# 2 s depois, o noite.json: 0 marcados a mais de 80 fora o nomeado; o persistente saiu e o capacete ficou no chao (os soltos).
+limite 30
+distancia 12
+mundo teste_e4_despawn 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether noite estado 256 e4_des_dia
+comando time set 13000
+esperar 100
+comando dd nether noite estado 256 e4_des_noite
+comando dd nether encher piglin 2 100 118
+esperar 5
+comando execute as @e[type=minecraft:piglin,tag=devilsden_nether,distance=95..125,limit=1,sort=nearest] run data merge entity @s {CustomName:'"Ze"',PersistenceRequired:1b}
+comando execute as @e[type=minecraft:piglin,tag=devilsden_nether,distance=95..125,limit=1,sort=furthest] run data merge entity @s {PersistenceRequired:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}],ArmorDropChances:[0.085f,0.085f,0.085f,2.0f]}
+esperar 40
+comando dd nether noite estado 256 e4_des_postos
+comando execute at @s run tp @s ~160 ~ ~
+sincronizar 2000
+esperar 60
+comando dd nether noite estado 512 e4_des_longe
+comando execute at @s run tp @s ~-160 ~ ~
+sincronizar 2000
+esperar 60
+comando dd nether noite estado 256 e4_des_volta
+distancia 5
+esperar 60
+comando dd nether noite estado 256 e4_des_dist5
+comando dd nether contagem 128 e4_des_dist5_contagem
+distancia 12
+sair

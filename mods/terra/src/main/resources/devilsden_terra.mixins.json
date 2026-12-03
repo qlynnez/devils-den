@@ -15,7 +15,8 @@
 		"NoiteDoNetherPiglinMixin",
 		"NoiteDoNetherHoglinMixin",
 		"MetasDoMobAcessor",
-		"QuedaDoQueFoiPegoInvoker"
+		"QuedaDoQueFoiPegoInvoker",
+		"NoiteSemDespawnAoAcasoMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

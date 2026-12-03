@@ -1,0 +1,62 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 8.4): OS PESADELOS CONTRA OS MOBS DO NETHER. O centro de uma
+# metropole; 12 piglins postos na rua a 8 a 20 blocos (perto do jogador: os abrigos a menos de 16 dele nao valem, e quase todos ficam
+# SEM_ABRIGO, na rua); o jogador em SOBREVIVENCIA com a Resistencia V, FECHADO numa caixa de pedra escura no chao (a criatura nao o ve:
+# a presa so vale sem o jogador percebido); as criaturas do DIRETOR (a correcao dos criticos): o degrau 5, o relogio em 15.500 (a
+# espreitadora do plano N5 nasce em ~15.770) e a cacada encenada (o dd criatura encenar caca: a CACADORA). 5 min; o noite.json a cada 30 s
+# (as presas escolhidas, os mortos por pesadelo e os abrigados entre eles) e a contagem no fim (a carne no chao).
+# A 1a rodada (03/12/2026, 00:20, o jogador no alto e o relogio em 12.550): o plano N5 so punha a espreitadora em 15.770 e a cacadora em
+# 18.260, fora dos 3 min: 0 presas.
+# Passa se: os mortos de piglin pelo pesadelo > 0 e 0 abrigados entre eles; a carne no chao contada.
+limite 35
+distancia 12
+mundo teste_e4_pesadelos 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether encher piglin 12 8 20
+esperar 40
+comando dd nether contagem 64 e4_pes_antes
+comando execute at @s positioned over world_surface run tp @s ~ ~ ~
+esperar 20
+sobrevivencia
+comando effect give @s minecraft:resistance 1000000 4 true
+comando fill ~-1 ~-1 ~-1 ~1 ~2 ~1 minecraft:stone hollow
+comando effect give @s minecraft:saturation 1000000 1 true
+comando dd criatura noite 5
+comando gamerule criaturasDaNoite true
+comando time set 15500
+comando dd criatura encenar caca
+comando gamerule doDaylightCycle true
+esperar 600
+comando dd nether noite estado 128 e4_pes_30s
+esperar 600
+comando dd nether noite estado 128 e4_pes_60s
+esperar 600
+comando dd nether noite estado 128 e4_pes_90s
+esperar 600
+comando dd nether noite estado 128 e4_pes_120s
+esperar 600
+comando dd nether noite estado 128 e4_pes_150s
+esperar 600
+comando dd nether noite estado 128 e4_pes_180s
+esperar 600
+comando dd nether noite estado 128 e4_pes_210s
+esperar 600
+comando dd nether noite estado 128 e4_pes_240s
+esperar 600
+comando dd nether noite estado 128 e4_pes_270s
+esperar 600
+comando dd nether noite estado 128 e4_pes_300s
+comando dd criatura diretor
+comando dd nether contagem 64 e4_pes_fim
+comando gamerule doDaylightCycle false
+sair

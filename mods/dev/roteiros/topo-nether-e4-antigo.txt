@@ -1,0 +1,29 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 8.4): O MUNDO DE ANTES (o tipo minecraft:overworld, o molde do
+# topo-nether-e2-antigo), a noite: nada muda. 4 piglins e 1 hoglin postos a mao (o summon, sem a marca) e 2 pelo dd nether encher (com a
+# marca), as criaturas ligadas, o relogio em 18.000 por 1 min: nenhum estado da noite, nenhum descarte, nenhuma presa.
+# O save antigo_overworld_e4 (sem "teste_": o rodada_em.sh nao apaga) e' a copia do antigo_overworld_e2 da etapa 2.
+limite 15
+distancia 12
+mundo antigo_overworld_e4 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 200
+comando dd nether encher piglin 2 8 16
+comando summon minecraft:piglin ~6 ~-25 ~6 {IsImmuneToZombification:1b}
+comando summon minecraft:piglin ~-6 ~-25 ~6 {IsImmuneToZombification:1b}
+comando summon minecraft:hoglin ~6 ~-25 ~-6 {IsImmuneToZombification:1b}
+comando time set 18000
+comando gamerule criaturasDaNoite true
+comando dd nether noite estado 64 e4_antigo_0
+esperar 1200
+comando dd nether noite estado 64 e4_antigo_60s
+comando dd nether contagem 64 e4_antigo_60s_contagem
+comando gamerule criaturasDaNoite false
+comando time set 6000
+sair
