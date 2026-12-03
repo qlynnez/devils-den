@@ -7,25 +7,33 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.5 (pronta em 02/12/2026)
+## ⚑ A versão mais recente: a 0.2.6 (pronta em 02/12/2026)
 
-- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.5.zip`, com o jar `devilsden-0.2.5+1.20.1.jar`
-  (MD5 `b2a1c1273351269175091d89c33c5a3c`), provado no servidor em 02/12/2026 (os 214 GameTests passaram). Ela já traz tudo da 0.2.4.
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.6.zip`, com o jar `devilsden-0.2.6+1.20.1.jar`
+  (MD5 `df67addba105ca3783a39b68f7b20cd2`), provado no servidor em 02/12/2026 (os 223 GameTests passaram). Ela já traz tudo da 0.2.4 e
+  da 0.2.5, que ficou pronta mais cedo no mesmo dia e não chegou a ser instalada.
 - **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. O perfil novo ainda não existe.
-- **O que muda na 0.2.5 (a etapa 1 do topo do Nether):**
+- **O que muda na 0.2.6 (as etapas 1 e 2 do topo do Nether):**
   - **O céu vermelho:** o céu fica vermelho, com o tom do bioma: amarelado nos desertos e roxo nos vulcões.
   - **Sem sol nem lua:** não há sol, lua, estrelas nem nuvens.
   - **O dia e a noite pela claridade:** metade do tempo é dia e metade é noite (o ciclo 50/50); a noite chega porque escurece, não
     porque a lua aparece. Vale com o shader ligado e desligado.
-  - **Só num mundo novo:** o céu sem sol e o ciclo 50/50 só aparecem num mundo criado na 0.2.5. Os mundos de antes pegam a cor nova
-    dos biomas, mas continuam com o sol, a lua e a noite preta.
-  - **O que não muda ainda:** os mobs do Nether (os piglins nas cidades, os hoglins, os wither skeletons e os ghasts) são a etapa 2,
-    em andamento; na 0.2.5 eles ainda não aparecem.
+  - **Os piglins nas cidades (a etapa 2):** sempre hostis, com ou sem ouro; não aceitam troca e não viram zumbi. Perto do senhor, cerca
+    de 12 numa metrópole, 6 numa vila e 2 numa ruína.
+  - **A comida:** matar o piglin é a comida principal: ele deixa carne crua (cozinhe antes de comer), carvão e gravetos; nunca obsidiana.
+  - **Os outros mobs do Nether:** os hoglins fora das cidades, os wither skeletons no vulcão e em volta dele, e os ghasts sobretudo no
+    deserto. A bola do ghast machuca, mas não põe fogo nem quebra bloco.
+  - **O começo:** nenhum mob do Nether a menos de 100 blocos de onde se nasce, e uma espada de madeira no kit.
+  - **O aviso medido:** do ponto de nascer, com a distância de visão 12, os piglins (entre 100 e 128 blocos) ainda não aparecem na tela;
+    andando um pouco, eles aparecem. O piglin abre porta de madeira: só a porta de ferro segura.
+  - **Só num mundo novo:** o céu sem sol, o ciclo 50/50 e os mobs do Nether só aparecem num mundo novo. Os mundos de antes pegam a cor
+    nova dos biomas, mas continuam com o sol, a lua, a noite preta e sem os mobs do Nether.
+  - **O que ainda não vem:** o lampião é a etapa 3, em andamento.
 - **O perfil de agora: Devils Den teste 20261129 (a 0.2.4).** O agente o importou em 29/11/2026, às 13:02, com o seu sim, pelo
   controle do computador. O app avisou do arquivo de fora da CurseForge (o nosso jar), e a escolha foi **All Files**. O perfil saiu com
   os 6 mods, o jar tem o MD5 do pacote, e a memória do perfil foi para 6.144 MB pelas **Profile Options**. Para jogar a 0.2.4:
   **Minecraft → My Modpacks**, o perfil **Devils Den teste 20261129** e **Play**.
-- **Para importar a 0.2.5 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
+- **Para importar a 0.2.6 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
   acima (se o app avisar do arquivo de fora da CurseForge, marque a caixa "I understand..." e escolha **All Files**: é o nosso jar) e,
   no perfil novo, **Profile Options → Custom RAM Allocation: 6.144 MB**.
 - **O que mudou da 0.2.1 (o seu perfil de 26/11) até a 0.2.4:**
@@ -52,11 +60,11 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
   - **Menos memória (a B1 da rota nova, na 0.2.4):** ao sair para o título e abrir outro mundo, o de antes não fica mais preso na
     memória, e os modelos dos aviões passaram de ~409 MB para ~38 MB. Nada muda no que se vê.
 - **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, as tochas postas antes não apagam
-  e o céu continua com o sol e a lua.
+  e o céu continua com o sol e a lua, sem os mobs do Nether.
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261129** (a 0.2.4), o **Devils Den teste 20261126** (a 0.2.1,
   importada pelo agente em 27/11/2026, às 23:04, com os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a
   0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.5, quando ele existir (até
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.6, quando ele existir (até
   lá, o **Devils Den teste 20261129**).
 
 ## Onde estão os mods

@@ -25,7 +25,7 @@ manifesto da CurseForge (a seção abaixo): o pack da Alpha é da P1, ainda não
 
 | mod | versão | lado | depende de | conflitos conhecidos | ficha |
 |---|---|---|---|---|---|
-| Devils Den (o jar único: núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos) | 0.2.5+1.20.1 | ambos (o gráficos só no cliente) | Fabric API | nenhum medido; o Sodium e o Iris na frente dos gráficos | [[devils-den]] |
+| Devils Den (o jar único: núcleo, terra, atmosfera, ruínas, carros, decoração, criaturas e gráficos) | 0.2.6+1.20.1 | ambos (o gráficos só no cliente) | Fabric API | nenhum medido; o Sodium e o Iris na frente dos gráficos | [[devils-den]] |
 | Fabric API | 0.92.12+1.20.1 (CurseForge 306612, arquivo 8784061) | ambos | Fabric Loader | nenhum | [[fabric-api]] |
 
 ## Os mods de fora da Alpha jogável (desde 20/11/2026)
