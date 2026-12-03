@@ -54,7 +54,8 @@ import org.jetbrains.annotations.Nullable;
  * (1,15 a 1,40 pelo UUID); desiste em 30 s ou com o caminho sem alcance;</li>
  * <li>ABRIGADO: o destino REPOSTO A CADA TIQUE (a correção: o passeio do ocioso o levaria para fora), salvo com a luta permitida (o acuado,
  * o revide); o lugar conferido uma vez por segundo;</li>
- * <li>SEM_ABRIGO: o piglin ao centro do povoado, o hoglin ao povoado a até 96 ou longe do pesadelo, o wither longe do pesadelo;</li>
+ * <li>SEM_ABRIGO: foge do pesadelo; anda para a PISTA mais perto (o lugar que um vizinho achou, a até 48); o piglin na cidade anda 16 para
+ * outro lado, o de fora e o hoglin ao povoado; busca de novo a cada 2 s, enquanto anda;</li>
  * <li>o alvo do wither e do ghast filtrado ({@link NoiteDoNether#alvoPermitido}): sem briga entre os 4, sem o pesadelo, com o revide;</li>
  * <li>uma vez por segundo, na janela, o {@link DespawnDaNoite}.</li>
  * </ul>
@@ -69,8 +70,19 @@ public final class FugaDoNether {
 		/** A geração do Info no pedido (a revisão de 03/12/2026): outra no Info, a busca é velha e sai da fila. */
 		final int geracao;
 		int colunas;
+		/**
+		 * O plano das colunas (a revisão da busca, 03/12/2026), feito na 1ª coluna lida: {x, z} juntos; a própria coluna, as em volta das
+		 * pistas, a grade. Achou até {@code fimDasPistas} (as pistas lidas), conclui sem a grade.
+		 */
 		@Nullable
-		Candidato melhor;
+		int[] plano;
+		int fimDasPistas;
+		/** As pistas olhadas (a busca sem lugar as recusa: o SEM_ABRIGO não volta a andar para elas). */
+		final List<BlockPos> pistasOlhadas = new ArrayList<>();
+		/** As melhores candidatas (no máximo {@link ParametrosDoNether#CANDIDATAS_POR_BUSCA}), pela nota. */
+		final List<Candidato> melhores = new ArrayList<>();
+		/** As colunas acabaram; falta concluir (a conferência do caminho espera o orçamento do tique). */
+		boolean pronta;
 
 		Busca(Mob mob, Info info, List<Povoado> discos) {
 			this.mob = mob;
@@ -80,9 +92,24 @@ public final class FugaDoNether {
 		}
 	}
 
+	/** Um lugar que um mob achou nesta noite (a revisão da busca, 03/12/2026): a pista para os vizinhos do mesmo tipo. */
+	record Pista(BlockPos pes, net.minecraft.world.entity.EntityType<?> tipo, long noite) {
+	}
+
 	/** O estado do condutor num mundo. */
 	static final class DoMundo {
 		final ArrayDeque<Busca> fila = new ArrayDeque<>();
+		/** As pistas, das mais velhas às mais novas (no máximo {@link ParametrosDoNether#PISTAS_GUARDADAS}). */
+		final ArrayDeque<Pista> pistas = new ArrayDeque<>();
+		/** As buscas concluídas e as que acharam pela pista (o log de 60 s). */
+		int buscas;
+		int pelaPista;
+		int colunasLidas;
+		/** Os caminhos conferidos na conclusão e os que não chegavam (o log de 60 s). */
+		int conferidos;
+		int semCaminho;
+		/** As conferências de caminho que ainda cabem neste tique. */
+		int conferencias;
 		long nanos;
 		long pior;
 		int tiques;
@@ -151,13 +178,19 @@ public final class FugaDoNether {
 					n[NoiteDoNether.estado(mob).ordinal()]++;
 				}
 				LugarDoNether.log(String.format(Locale.ROOT, "a noite: média %.4f ms, pior %.3f ms; abrigados %d de %d; buscando %d; fugindo %d; sem"
-						+ " abrigo %d; subindo %d; descartados %s; soltos %d", m.nanos / 1e6 / m.tiques, m.pior / 1e6, n[Estado.ABRIGADO.ordinal()],
-						vivos.size(), n[Estado.BUSCANDO.ordinal()], n[Estado.FUGINDO.ordinal()], n[Estado.SEM_ABRIGO.ordinal()],
-						n[Estado.SUBINDO.ordinal()], DespawnDaNoite.descartados(), DespawnDaNoite.soltos()));
+						+ " abrigo %d; subindo %d; descartados %s; soltos %d; buscas %d (pela pista %d), colunas %d, pistas %d, caminhos conferidos %d (sem chegar %d)", m.nanos / 1e6 / m.tiques,
+						m.pior / 1e6, n[Estado.ABRIGADO.ordinal()], vivos.size(), n[Estado.BUSCANDO.ordinal()], n[Estado.FUGINDO.ordinal()],
+						n[Estado.SEM_ABRIGO.ordinal()], n[Estado.SUBINDO.ordinal()], DespawnDaNoite.descartados(), DespawnDaNoite.soltos(), m.buscas,
+						m.pelaPista, m.colunasLidas, m.pistas.size(), m.conferidos, m.semCaminho));
 			}
 			m.nanos = 0;
 			m.pior = 0;
 			m.tiques = 0;
+			m.buscas = 0;
+			m.pelaPista = 0;
+			m.colunasLidas = 0;
+			m.conferidos = 0;
+			m.semCaminho = 0;
 		}
 	}
 
@@ -422,6 +455,26 @@ public final class FugaDoNether {
 		if (fugirDoPesadelo(level, m, mob, i)) {
 			return;
 		}
+		// a revisão da busca (03/12/2026): o lugar que um vizinho achou a até 48 puxa o sem abrigo (aos pedaços de 16; a busca de 2 em 2 s,
+		// em volta de onde ele estiver, olha as colunas da pista quando ela chega a 16)
+		Pista pista = pistaMaisPerto(m, mob, i, NoiteDoNether.numero(NoiteDoNether.relogioDe(level)), PISTA_LONGE);
+		if (pista != null) {
+			BlockPos alvo = pista.pes();
+			double dx = alvo.getX() + 0.5 - mob.getX();
+			double dz = alvo.getZ() + 0.5 - mob.getZ();
+			double d = Math.sqrt(dx * dx + dz * dz);
+			if (d > ABRIGO_RAIO) {
+				int x = Mth.floor(mob.getX() + dx / d * ABRIGO_RAIO);
+				int z = Mth.floor(mob.getZ() + dz / d * ABRIGO_RAIO);
+				if (level.isPositionEntityTicking(new BlockPos(x, mob.getBlockY(), z))) {
+					alvo = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+				}
+			}
+			boolean chegouOuParou = i.destino == null || NoiteDoNether.pertoDoLugar(mob, i.destino)
+					|| mob instanceof PathfinderMob pm && pm.getNavigation().isDone();
+			andar(m, mob, i, chegouOuParou ? alvo : i.destino, (float) i.velocidade);
+			return;
+		}
 		if (mob instanceof Piglin && mob instanceof PathfinderMob pm && PopulacaoDoNether.cidadeEm(mob.getX(), mob.getZ(),
 				LugarDoNether.discosPerto(level, mob.getBlockX(), mob.getBlockZ())) != null) {
 			// dentro da cidade e sem abrigo a 16 (a praça aberta: a 3ª rodada do pânico, 03/12/2026, 6 piglins parados no meio dela): anda 16
@@ -481,6 +534,26 @@ public final class FugaDoNether {
 			return true;
 		}
 		return false;
+	}
+
+	/** A pista mais perto deste mob (o mesmo tipo, esta noite, fora dos recusados dele), a até {@code ate} no plano, ou null. */
+	@Nullable
+	static Pista pistaMaisPerto(DoMundo m, Mob mob, Info i, long noite, double ate) {
+		Pista melhor = null;
+		double d = ate * ate;
+		for (Pista p : m.pistas) {
+			if (p.noite() != noite || p.tipo() != mob.getType() || AbrigoDoNether.recusado(i.recusados, p.pes())) {
+				continue;
+			}
+			double dx = p.pes().getX() + 0.5 - mob.getX();
+			double dz = p.pes().getZ() + 0.5 - mob.getZ();
+			double dd = dx * dx + dz * dz;
+			if (dd < d) {
+				d = dd;
+				melhor = p;
+			}
+		}
+		return melhor;
 	}
 
 	@Nullable
@@ -563,10 +636,16 @@ public final class FugaDoNether {
 		m.fila.add(new Busca(mob, i, LugarDoNether.discosPerto(level, mob.getBlockX(), mob.getBlockZ())));
 	}
 
-	/** As colunas do tique, até o orçamento de células, uma busca por vez (12 colunas cada). */
+	/**
+	 * As colunas do tique, até o orçamento de células, uma busca por vez. A revisão da busca (03/12/2026): o plano da busca é a coluna do
+	 * mob, as colunas em volta das pistas mais perto e a GRADE de passo 5 numa fase sorteada, do perto para o longe (o
+	 * {@link AbrigoDoNether#grade}); antes, 12 colunas sorteadas no disco.
+	 */
 	static void buscar(ServerLevel level, DoMundo m, long t) {
 		int[] celulas = {0};
 		RandomSource r = level.random;
+		long noite = NoiteDoNether.numero(NoiteDoNether.relogioDe(level));
+		m.conferencias = CONFERENCIAS_POR_TIQUE;
 		while (celulas[0] < ABRIGO_CELULAS_POR_TIQUE && !m.fila.isEmpty()) {
 			Busca b = m.fila.peek();
 			if (b.geracao != b.info.geracao) {
@@ -579,43 +658,187 @@ public final class FugaDoNether {
 				b.info.emBusca = false;
 				continue;
 			}
-			int x;
-			int z;
-			if (b.colunas == 0) {
-				// a 1ª coluna é a dele: o mob que já está debaixo de um teto fica
-				x = b.mob.getBlockX();
-				z = b.mob.getBlockZ();
-			} else {
-				double a = r.nextDouble() * Math.PI * 2.0;
-				double d = Math.sqrt(r.nextDouble()) * ABRIGO_RAIO;
-				x = Mth.floor(b.mob.getX() + Math.cos(a) * d);
-				z = Mth.floor(b.mob.getZ() + Math.sin(a) * d);
+			if (b.pronta) {
+				// as colunas acabaram num tique sem conferência de caminho: conclui agora (ou espera o próximo tique)
+				int fim = concluir(level, m, b, t, noite, !acabouOPlano(b));
+				if (fim == ESPERA) {
+					return;
+				}
+				if (fim == CONCLUIU) {
+					m.fila.poll();
+				} else {
+					b.pronta = false;
+				}
+				continue;
 			}
+			if (b.plano == null) {
+				// o plano, na hora da 1ª coluna (a busca pode ter esperado na fila: o mob andou)
+				b.plano = plano(m, b.mob, b.info, noite, r.nextInt(ABRIGO_PASSO), r.nextInt(ABRIGO_PASSO), b.pistasOlhadas);
+				b.fimDasPistas = b.plano[0];
+			}
+			int k = 1 + 2 * b.colunas;
+			int x = b.plano[k];
+			int z = b.plano[k + 1];
+			int antes = celulas[0];
 			Candidato c = AbrigoDoNether.melhorDaColuna(level, b.mob, x, z, b.discos, b.info.recusados, celulas);
+			m.colunasLidas++;
 			b.colunas++;
-			if (c != null && (b.melhor == null || c.nota() < b.melhor.nota())) {
-				b.melhor = c;
+			if (celulas[0] == antes) {
+				celulas[0]++;
 			}
-			if (b.colunas >= ABRIGO_COLUNAS) {
-				m.fila.poll();
-				concluir(level, b, t);
+			if (c != null) {
+				guardar(b.melhores, c);
+			}
+			boolean acabou = acabouOPlano(b);
+			boolean pelaPista = b.colunas == b.fimDasPistas && b.colunas > 1 && !b.melhores.isEmpty();
+			if (acabou || pelaPista) {
+				b.pronta = true;
+				if (pelaPista) {
+					m.pelaPista++;
+				}
+				int fim = concluir(level, m, b, t, noite, !acabou);
+				if (fim == ESPERA) {
+					return;
+				}
+				if (fim == CONCLUIU) {
+					m.fila.poll();
+				} else {
+					// as candidatas das pistas não tinham caminho: a grade segue
+					b.pronta = false;
+					m.pelaPista--;
+				}
 			}
 		}
 	}
 
-	static void concluir(ServerLevel level, Busca b, long t) {
+	/**
+	 * O plano de uma busca: {n, x0, z0, x1, z1, ...}, com n = as colunas até o fim das pistas (a própria e as em volta das pistas). A própria
+	 * coluna primeiro (o mob que já está debaixo de um teto fica); depois as {@link ParametrosDoNether#PISTAS_POR_BUSCA} pistas mais perto
+	 * (o mesmo tipo, esta noite, a até {@link ParametrosDoNether#ABRIGO_RAIO}, a 4 ou mais uma da outra); depois a grade.
+	 */
+	static int[] plano(DoMundo m, Mob mob, Info i, long noite, int fx, int fz, List<BlockPos> olhadas) {
+		int bx = mob.getBlockX();
+		int bz = mob.getBlockZ();
+		List<Pista> perto = new ArrayList<>();
+		double r2 = (double) ABRIGO_RAIO * ABRIGO_RAIO;
+		for (Pista p : m.pistas) {
+			if (p.noite() != noite || p.tipo() != mob.getType() || AbrigoDoNether.recusado(i.recusados, p.pes())) {
+				continue;
+			}
+			double dx = p.pes().getX() - bx;
+			double dz = p.pes().getZ() - bz;
+			if (dx * dx + dz * dz <= r2) {
+				perto.add(p);
+			}
+		}
+		perto.sort(java.util.Comparator.comparingDouble(p -> {
+			double dx = p.pes().getX() - bx;
+			double dz = p.pes().getZ() - bz;
+			return dx * dx + dz * dz;
+		}));
+		List<int[]> escolhidas = new ArrayList<>();
+		for (Pista p : perto) {
+			if (escolhidas.size() >= PISTAS_POR_BUSCA) {
+				break;
+			}
+			boolean junto = false;
+			for (int[] e : escolhidas) {
+				int dx = e[0] - p.pes().getX();
+				int dz = e[1] - p.pes().getZ();
+				junto |= dx * dx + dz * dz < 16;
+			}
+			if (!junto) {
+				escolhidas.add(new int[] {p.pes().getX(), p.pes().getZ()});
+				olhadas.add(p.pes());
+			}
+		}
+		int[] grade = AbrigoDoNether.grade(bx, bz, fx, fz);
+		int[] plano = new int[1 + 2 + 2 * escolhidas.size() * AbrigoDoNether.EM_VOLTA_DA_PISTA.length + grade.length];
+		int n = 1;
+		plano[n++] = bx;
+		plano[n++] = bz;
+		for (int[] e : escolhidas) {
+			for (int[] o : AbrigoDoNether.EM_VOLTA_DA_PISTA) {
+				plano[n++] = e[0] + o[0];
+				plano[n++] = e[1] + o[1];
+			}
+		}
+		plano[0] = (n - 1) / 2;
+		System.arraycopy(grade, 0, plano, n, grade.length);
+		return plano;
+	}
+
+	/** Guarda a candidata entre as melhores (a nota menor primeiro; no máximo {@link ParametrosDoNether#CANDIDATAS_POR_BUSCA}). */
+	static void guardar(List<Candidato> melhores, Candidato c) {
+		int k = 0;
+		while (k < melhores.size() && melhores.get(k).nota() <= c.nota()) {
+			k++;
+		}
+		if (k < CANDIDATAS_POR_BUSCA) {
+			melhores.add(k, c);
+			while (melhores.size() > CANDIDATAS_POR_BUSCA) {
+				melhores.remove(melhores.size() - 1);
+			}
+		}
+	}
+
+	/**
+	 * A busca acabou. A revisão da busca (03/12/2026): a candidata só vale com o CAMINHO que chega (o {@code createPath} do próprio mob e o
+	 * {@code canReach}; a 9ª rodada do pânico: com a busca nova, os SEM_ABRIGO caíram e os FUGINDO que não chegavam subiram: o lugar achado
+	 * do outro lado da parede, no andar sem escada). Cada caminho conferido gasta 1 das {@link ParametrosDoNether#CONFERENCIAS_POR_TIQUE};
+	 * sem orçamento no tique, devolve ESPERA e a busca espera na cabeça da fila (as candidatas já recusadas saem da lista). A que não chega vai
+	 * aos recusados; a que chega vira PISTA para os vizinhos. Nenhuma chegou e o plano tem mais colunas (a parada pelas pistas): SEGUE.
+	 */
+	static final int CONCLUIU = 0;
+	static final int ESPERA = 1;
+	static final int SEGUE = 2;
+
+	static boolean acabouOPlano(Busca b) {
+		return b.plano != null && 1 + 2 * b.colunas >= b.plano.length;
+	}
+
+	static int concluir(ServerLevel level, DoMundo m, Busca b, long t, long noite, boolean podeSeguir) {
 		Info i = b.info;
-		i.emBusca = false;
-		if (b.melhor != null && !NoiteDoNether.abrigoOcupadoPerto(level, b.melhor.pes(), ABRIGO_ENTRE, b.mob)) {
-			i.abrigo = b.melhor.pes();
-			i.ceuDoAbrigo = b.melhor.ceu();
-			i.blocoDoAbrigo = b.melhor.bloco();
+		while (!b.melhores.isEmpty()) {
+			Candidato c = b.melhores.get(0);
+			if (NoiteDoNether.abrigoOcupadoPerto(level, c.pes(), ABRIGO_ENTRE, b.mob)) {
+				b.melhores.remove(0);
+				continue;
+			}
+			if (m.conferencias <= 0) {
+				return ESPERA;
+			}
+			m.conferencias--;
+			m.conferidos++;
+			net.minecraft.world.level.pathfinder.Path caminho = b.mob.getNavigation().createPath(c.pes(), 0);
+			b.melhores.remove(0);
+			if (caminho == null || !caminho.canReach()) {
+				m.semCaminho++;
+				i.recusados.add(c.pes());
+				continue;
+			}
+			i.emBusca = false;
+			m.buscas++;
+			m.pistas.addLast(new Pista(c.pes(), b.mob.getType(), noite));
+			while (m.pistas.size() > PISTAS_GUARDADAS) {
+				m.pistas.pollFirst();
+			}
+			i.abrigo = c.pes();
+			i.ceuDoAbrigo = c.ceu();
+			i.blocoDoAbrigo = c.bloco();
 			i.estado = Estado.FUGINDO;
 			i.desde = t;
 			i.buscasSemLugar = 0;
-			return;
+			return CONCLUIU;
 		}
+		if (podeSeguir) {
+			return SEGUE;
+		}
+		i.emBusca = false;
+		m.buscas++;
 		i.buscasSemLugar++;
+		// as pistas olhadas não deram (cheias, longe do caminho): o sem abrigo não volta a andar para elas nesta noite
+		i.recusados.addAll(b.pistasOlhadas);
 		if (i.buscasSemLugar >= BUSCAS_ATE_SEM_ABRIGO) {
 			i.estado = Estado.SEM_ABRIGO;
 			i.proximaBusca = t + SEM_ABRIGO_REBUSCA;
@@ -623,6 +846,7 @@ public final class FugaDoNether {
 			i.estado = Estado.BUSCANDO;
 			i.proximaBusca = t + SEGUNDO;
 		}
+		return CONCLUIU;
 	}
 
 	/**
