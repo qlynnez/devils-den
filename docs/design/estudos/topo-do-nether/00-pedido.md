@@ -1,17 +1,19 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
 atualizado: 03/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono); a etapa 4 (a noite) no ramo topo-e4 em 02/12/2026, NÃO aprovada (as perguntas da 04-etapa4-especificacao esperam o dono); a etapa 5 (o portal) no ramo topo-e5 em 03/12/2026, NÃO aprovada (as perguntas da 05-etapa5-especificacao esperam o dono)
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; as 5 etapas no main desde 03/12/2026 e na versão de teste 0.2.7 (a 1 entrou na 0.2.5 e a 2 na 0.2.6, em 02/12/2026; a 3, a 4 e a 5 na 0.2.7, o 42º expresso), a importação da 0.2.7 esperando o sim do dono; NENHUMA aprovada: a etapa 1 (o céu, o ciclo, a bedrock) com critérios da 7.3 esperando o dono; a 2 (os mobs do Nether, o início) com as decisões do agente que foram a ele; a 3 (o lampião), a 4 (a noite) e a 5 (o portal) com as perguntas das especificações 03, 04 e 05 esperando o dono
 ---
 
 # Topo do Nether: o pedido
 
 > Fiel ao que o dono mandou em 02/12/2026. A lore está em `docs/lore/03-o-teto-do-nether.md`; a memória é a
-> [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo publicado** (o jogo de hoje é a 0.2.4). A etapa 1 (o céu, o ciclo 50/50, sem sol nem lua, a bedrock) está no
-> ramo `topo-e1` desde 02/12/2026, medida no jogo, **mas não aprovada**: 5 critérios da seção 7.3 não passaram (o Superplano não rodou, a
+> [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo publicado** (o perfil de jogo de hoje é a 0.2.4). **As 5 etapas estão no main desde 03/12/2026** (o merge
+> `5d626bc2`, o 42º expresso) e na versão de teste 0.2.7, cuja importação espera o sim do dono ([[../alpha-jogavel/guia-para-jogar]]): a
+> etapa 1 entrou na 0.2.5 e a 2 na 0.2.6 (02/12/2026), a 3, a 4 e a 5 na 0.2.7 (03/12/2026). **Nenhuma está aprovada.** A etapa 1 (o
+> céu, o ciclo 50/50, sem sol nem lua, a bedrock), medida no jogo no ramo `topo-e1` em 02/12/2026, **não foi aprovada**: 5 critérios da seção 7.3 não passaram (o Superplano não rodou, a
 > neblina às 23.000, o deserto à meia-noite com o shader, o horizonte com o shader, a régua do Mínimo ao meio-dia) e a revisão de 02/12/2026
-> achou mais 3 pontos para o dono (a paleta nos mundos de antes, a luz do degrau BAIXO, a visão das criaturas no crepúsculo). Nada vai ao
-> main antes da resposta dele: [[01-etapa1-especificacao]] (a situação, no topo).
+> achou mais 3 pontos para o dono (a paleta nos mundos de antes, a luz do degrau BAIXO, a visão das criaturas no crepúsculo). Tudo isso
+> espera a resposta dele: [[01-etapa1-especificacao]] (a situação, no topo).
 
 ## O tamanho do pedido (o dono, 02/12/2026)
 
@@ -21,7 +23,7 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 ## A dimensão e o portal
 
 > A etapa 5 (03/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
-> [[05-etapa5-especificacao]]; o código no ramo `topo-e5` (o "como funciona" no [[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos
+> [[05-etapa5-especificacao]]; o código no main desde 03/12/2026, na 0.2.7 (o ramo `topo-e5`; o "como funciona" no [[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos
 > bosses"). NÃO aprovada: as 16 perguntas da seção 13 da especificação esperam o dono (a primeira: a vitória vem ao acender ou ao entrar?).
 
 - O jogador segue na dimensão do Devils Den, escolhida no tipo de mundo.
@@ -61,7 +63,7 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 ## O lampião
 
 > A etapa 3 (02/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
-> [[03-etapa3-especificacao]]; o código no ramo `topo-e3` (o "como funciona" no [[../../../arquitetura/21-as-criaturas]], 4.16). NÃO
+> [[03-etapa3-especificacao]]; o código no main desde 03/12/2026, na 0.2.7 (o ramo `topo-e3`; o "como funciona" no [[../../../arquitetura/21-as-criaturas]], 4.16). NÃO
 > aprovada: as 8 perguntas da seção 13 da especificação esperam o dono.
 
 - Dura pelo menos 5 vezes a tocha comum.
@@ -72,7 +74,7 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 ## A noite
 
 > A etapa 4 (02/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
-> [[04-etapa4-especificacao]]; o código no ramo `topo-e4` (o "como funciona" no [[../../../arquitetura/21-as-criaturas]], seção 11). NÃO
+> [[04-etapa4-especificacao]]; o código no main desde 03/12/2026, na 0.2.7 (o ramo `topo-e4`; o "como funciona" no [[../../../arquitetura/21-as-criaturas]], seção 11). NÃO
 > aprovada: as 15 perguntas da seção 11 da especificação esperam o dono.
 
 - As criaturas do Nether correm para os assentamentos, as cavernas ou qualquer abrigo, fugindo dos pesadelos. O jogador tem de

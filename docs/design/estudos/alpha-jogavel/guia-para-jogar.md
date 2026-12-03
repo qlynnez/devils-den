@@ -1,19 +1,19 @@
 # Como jogar a Alpha: o guia do dono
 
-atualizado: 02/12/2026
+atualizado: 03/12/2026
 cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde estão os mods, como abrir, a 1ª abertura, o mundo novo, as 3 noites e as notas), escrito a pedido do dono em 22/11/2026, e o registro da instalação limpa feita nesse dia
 
 > O pedido do dono (22/11/2026): "me deixa um guia passo a passo que me mostra como é que eu faço para jogar. Onde é que estão os
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.6 (pronta em 02/12/2026)
+## ⚑ A versão mais recente: a 0.2.7 (pronta em 03/12/2026)
 
-- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.6.zip`, com o jar `devilsden-0.2.6+1.20.1.jar`
-  (MD5 `df67addba105ca3783a39b68f7b20cd2`), provado no servidor em 02/12/2026 (os 223 GameTests passaram). Ela já traz tudo da 0.2.4 e
-  da 0.2.5, que ficou pronta mais cedo no mesmo dia e não chegou a ser instalada.
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.7.zip`, com o jar `devilsden-0.2.7+1.20.1.jar`
+  (MD5 `543724ab2a5c47633223117853858ae6`), provado no servidor em 03/12/2026 (os 262 GameTests passaram). Ela já traz tudo da 0.2.4, da
+  0.2.5 e da 0.2.6, que ficaram prontas em 02/12/2026 e não chegaram a ser instaladas, e as 5 etapas do topo do Nether.
 - **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. O perfil novo ainda não existe.
-- **O que muda na 0.2.6 (as etapas 1 e 2 do topo do Nether):**
+- **O que muda na 0.2.7 (as 5 etapas do topo do Nether):**
   - **O céu vermelho:** o céu fica vermelho, com o tom do bioma: amarelado nos desertos e roxo nos vulcões.
   - **Sem sol nem lua:** não há sol, lua, estrelas nem nuvens.
   - **O dia e a noite pela claridade:** metade do tempo é dia e metade é noite (o ciclo 50/50); a noite chega porque escurece, não
@@ -26,14 +26,22 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
   - **O começo:** nenhum mob do Nether a menos de 100 blocos de onde se nasce, e uma espada de madeira no kit.
   - **O aviso medido:** do ponto de nascer, com a distância de visão 12, os piglins (entre 100 e 128 blocos) ainda não aparecem na tela;
     andando um pouco, eles aparecem. O piglin abre porta de madeira: só a porta de ferro segura.
-  - **Só num mundo novo:** o céu sem sol, o ciclo 50/50 e os mobs do Nether só aparecem num mundo novo. Os mundos de antes pegam a cor
-    nova dos biomas, mas continuam com o sol, a lua, a noite preta e sem os mobs do Nether.
-  - **O que ainda não vem:** o lampião é a etapa 3, em andamento.
+  - **O lampião (a etapa 3):** alguns piglins (cerca de 8%) deixam um lampião, já aceso. Posto, ele dura 30 min, fica mais fraco perto
+    do fim e apaga; apagado, reacende com o botão direito segurando uma tocha acesa. Tirado e posto de novo, ele guarda o tempo que já
+    queimou. Na mão, ele só ilumina com os gráficos realistas (o shader) ligados; sem eles, a luz na mão não aparece (é uma pergunta ao
+    senhor).
+  - **A noite (a etapa 4):** ao anoitecer, os piglins e os outros mobs do Nether correm para dentro dos prédios e de qualquer abrigo
+    (medido: de 61 a 68% abrigados, a metade em menos de 2 s); os pesadelos os caçam; os ghasts sobem e vão embora. Longe do senhor
+    (fora da distância de visão), eles somem à noite. Ao amanhecer, eles voltam.
+  - **O portal (a etapa 5):** a obsidiana comum não acende mais o portal; só a obsidiana dos bosses acende, e entrar nele é a vitória
+    (a nossa tela, sem ir ao Nether). A obsidiana dos bosses ainda não se consegue jogando, porque os bosses vêm depois.
+  - **Só num mundo novo:** o céu sem sol, o ciclo 50/50, os mobs do Nether, o lampião e a noite deles só aparecem num mundo novo. Os
+    mundos de antes pegam a cor nova dos biomas, mas continuam com o sol, a lua, a noite preta e sem os mobs do Nether.
 - **O perfil de agora: Devils Den teste 20261129 (a 0.2.4).** O agente o importou em 29/11/2026, às 13:02, com o seu sim, pelo
   controle do computador. O app avisou do arquivo de fora da CurseForge (o nosso jar), e a escolha foi **All Files**. O perfil saiu com
   os 6 mods, o jar tem o MD5 do pacote, e a memória do perfil foi para 6.144 MB pelas **Profile Options**. Para jogar a 0.2.4:
   **Minecraft → My Modpacks**, o perfil **Devils Den teste 20261129** e **Play**.
-- **Para importar a 0.2.6 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
+- **Para importar a 0.2.7 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
   acima (se o app avisar do arquivo de fora da CurseForge, marque a caixa "I understand..." e escolha **All Files**: é o nosso jar) e,
   no perfil novo, **Profile Options → Custom RAM Allocation: 6.144 MB**.
 - **O que mudou da 0.2.1 (o seu perfil de 26/11) até a 0.2.4:**
@@ -64,7 +72,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261129** (a 0.2.4), o **Devils Den teste 20261126** (a 0.2.1,
   importada pelo agente em 27/11/2026, às 23:04, com os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a
   0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.6, quando ele existir (até
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.7, quando ele existir (até
   lá, o **Devils Den teste 20261129**).
 
 ## Onde estão os mods

@@ -1,6 +1,6 @@
 ---
 title: Ficha — Devils Den (o jar único com os nossos módulos)
-atualizado: 02/12/2026
+atualizado: 03/12/2026
 cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar), a versão, o lado, as dependências, o que ele mexe no jogo (os mixins), os conflitos conhecidos e por que está no pack
 ---
 
@@ -8,7 +8,7 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 
 - **Nome e origem:** o nosso código, `mods/` deste repositório; na CurseForge, o projeto de mod "Devils Den Core" (preparado em
   20/11/2026, ainda não enviado: [[../curseforge/03-o-projeto-de-mod]]). O id do jar é `devilsden`.
-- **Versão exata:** `devilsden-0.2.6+1.20.1.jar` (71,7 MB; o `mod_version=0.2.6` desde o 39º expresso, 02/12/2026: a versão de teste com a etapa 2 do topo do Nether (os mobs do Nether pelo diretor próprio das Ruínas: os piglins nas cidades, os hoglins fora delas, os wither skeletons no vulcão e os ghasts sobretudo no deserto; o piglin sempre hostil, sem troca e sem virar zumbi, pelo `piglin_safe` do tipo do ermo; o drop do piglin com as carnes cruas, o carvão e os gravetos, nunca obsidiana; a bolha de 100 blocos sem mob do Nether e a espada de madeira só na criação; o ghast sem fogo e sem quebrar bloco), **com mixins novos** (abaixo); a 0.2.5 veio do 38º, 02/12/2026, com a etapa 1 do topo do Nether, do 37º expresso (o tipo de dimensão `devilsden_terra:ermo`, só nos mundos novos; o céu vermelho por bioma; o ciclo 50/50 pela claridade; sem sol, lua, estrelas e nuvens), **com mixins novos** (abaixo); a 0.2.4 veio do 36º, 29/11/2026, com a B1 da rota nova, o jogo com menos memória (o mundo de antes solto no fim do servidor, pelo evento `SERVER_STOPPED` da Fabric API, sem mixin; os aviões de 409 para 38 MB); a 0.2.3 veio do 35º, 28/11/2026, com a J2 da jogabilidade (os assentamentos 30% maiores na área) e as frentes F3 e F6 da rota nova; a 0.2.2 veio do 34º, 28/11/2026, com a J1, a J3, a J4, a F1 e a B4; a 0.2.1 do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
+- **Versão exata:** `devilsden-0.2.7+1.20.1.jar` (71,7 MB; o `mod_version=0.2.7` desde o 42º expresso, 03/12/2026: a versão de teste com as etapas 3, 4 e 5 do topo do Nether (o lampião: 30 min fixos, a luz 15, 11 na chama baixa e 0 apagado, reacende com a tocha acesa na mão, guarda o tempo ao pôr e tirar e cai de ~8% dos piglins, aceso; a noite: os mobs do Nether fogem para os abrigos, somem fora da distância, os pesadelos os caçam e os ghasts sobem e saem; o portal: só a obsidiana dos bosses o acende, entrar dá a vitória e o Nether real não carrega), **com mixins novos** (abaixo); o 40º e o 41º expressos caíram cada um num GameTest, consertados isolando os testes ([[../arquitetura/21-as-criaturas]], 4.16 e 11.7); a 0.2.6 veio do 39º, 02/12/2026, com a etapa 2 do topo do Nether (os mobs do Nether pelo diretor próprio das Ruínas: os piglins nas cidades, os hoglins fora delas, os wither skeletons no vulcão e os ghasts sobretudo no deserto; o piglin sempre hostil, sem troca e sem virar zumbi, pelo `piglin_safe` do tipo do ermo; o drop do piglin com as carnes cruas, o carvão e os gravetos, nunca obsidiana; a bolha de 100 blocos sem mob do Nether e a espada de madeira só na criação; o ghast sem fogo e sem quebrar bloco), **com mixins novos** (abaixo); a 0.2.5 veio do 38º, 02/12/2026, com a etapa 1 do topo do Nether, do 37º expresso (o tipo de dimensão `devilsden_terra:ermo`, só nos mundos novos; o céu vermelho por bioma; o ciclo 50/50 pela claridade; sem sol, lua, estrelas e nuvens), **com mixins novos** (abaixo); a 0.2.4 veio do 36º, 29/11/2026, com a B1 da rota nova, o jogo com menos memória (o mundo de antes solto no fim do servidor, pelo evento `SERVER_STOPPED` da Fabric API, sem mixin; os aviões de 409 para 38 MB); a 0.2.3 veio do 35º, 28/11/2026, com a J2 da jogabilidade (os assentamentos 30% maiores na área) e as frentes F3 e F6 da rota nova; a 0.2.2 veio do 34º, 28/11/2026, com a J1, a J3, a J4, a F1 e a B4; a 0.2.1 do 33º, 26/11/2026, e a 0.2.0 do 25º, 22/11/2026), montado pelo `lab/monta_modpack.py` do build verde do trem
   ([[../curseforge/01-o-pacote]]); Fabric, Minecraft 1.20.1.
 - **O que tem dentro:** os 8 módulos, cada um com o próprio `fabric.mod.json`: o `devilsden_nucleo`, o `devilsden_terra`, o
   `devilsden_atmosfera`, o `devilsden_ruinas`, o `devilsden_carros`, o `devilsden_decoracao`, o `devilsden_criaturas` e o
@@ -17,8 +17,12 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 - **Depende de:** o Fabric Loader 0.19.5 ou mais novo, o Minecraft 1.20.1, o Java 17 e o Fabric API ([[fabric-api]]).
 - **O que ele mexe:** registros novos (blocos, itens, entidades, biomas, sons, estruturas) e mixins em classes do jogo. Na Terra:
   o servidor sem o Nether (também o dedicado, desde 03/12/2026), o portal que só acende com a obsidiana dos bosses e a vitória ao entrar
-  nele (desde 03/12/2026, a etapa 5 do Topo do Nether, no ramo `topo-e5`: o `PortalShape`, o `BaseFireBlock.isPortal`, o
-  `NetherPortalBlock.randomTick`, o `Entity.handleNetherPortal` e o `DedicatedServer.isNetherEnabled`; antes, o portal não acendia), o frasco que não enche nas águas contaminada e radioativa, os spawners do
+  nele (desde 03/12/2026, a 0.2.7, a etapa 5 do Topo do Nether: o `PortalDosBossesMixin`, no `PortalShape`, um `@ModifyExpressionValue`
+  nas 5 leituras do `FRAME`, com o `require = 5` como trava; o `PortalPeloFogoMixin`, um `@WrapOperation` no `BaseFireBlock.isPortal`; o
+  `PortalSemPiglinZumbiMixin`, no `NetherPortalBlock.randomTick`, e o `PortalDaVitoriaMixin`, no `Entity.handleNetherPortal`, os dois um
+  `@Inject` cancelável na cabeça; o `DedicadoSemNetherMixin`, no `DedicatedServer.isNetherEnabled`, a segunda trava no servidor
+  dedicado; e o acessor `JogadorMudandoDeDimensaoAcessor`, do `ServerPlayer`; o `NetherDesligadoMixin` saiu, e antes dele o portal não
+  acendia), o frasco que não enche nas águas contaminada e radioativa, os spawners do
   phantom, da patrulha, do gato, do cerco e do mercador desligados; desde 28/11/2026 (a 0.2.2), o ponto de nascer do mundo novo pela
   dificuldade (o `MinecraftServer.setInitialSpawn`, um `@Inject` cancelável na cabeça, só no mundo do Devils Den; ele põe a regra
   `spawnRadius` em 0 quando ela está no padrão); desde 02/12/2026 (a 0.2.6, a etapa 2 do topo do Nether), só no tipo
@@ -27,7 +31,15 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
   `LargeFireball.onHit`, um `@WrapOperation` no `Level.explode`: a explosão sem fogo e sem quebrar bloco; o dano fica como o jogo); o
   `NascerPelaDificuldadeMixin` passou a marcar a bolha dos 100 blocos. Os três rodam no servidor e passaram na fumaça do jar de produção
   de 02/12/2026 (os 223 GameTests). A conferir com outro mod: um que também mexa no `PiglinAi` (a troca, o ouro) ou na explosão da
-  bola de fogo. Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
+  bola de fogo. Desde 03/12/2026 (a 0.2.7, a etapa 4 do topo do Nether, a noite), só no tipo do ermo e no mob marcado pelo diretor: o
+  `NoiteDoNetherPiglinMixin` e o `NoiteDoNetherHoglinMixin` (o `PiglinAi` e o `HoglinAi`: o `findNearestValidAttackTarget`, um `@Inject`
+  cancelável no retorno, e o `wasHurtBy`, cancelável na cabeça: na fuga só fica o alvo permitido, e o pesadelo não é revidado), o
+  `NoiteSemDespawnAoAcasoMixin` (o `Mob.checkDespawn`, um `@Redirect` no `RandomSource.nextInt`: o sorteio do despawn do jogo fica fora
+  da fuga; o Pacífico e os 128 blocos ficam como no jogo) e os acessores `MetasDoMobAcessor` (as metas do `Mob`) e
+  `QuedaDoQueFoiPegoInvoker` (o `Mob.dropCustomDeathLoot`). O lampião da etapa 3 é bloco e item nossos, sem mixin. Os da noite e os do
+  portal rodam no servidor e passaram na fumaça do jar de produção de 03/12/2026 (os 262 GameTests). A conferir com outro mod: um que
+  também mexa na IA do piglin ou do hoglin, no despawn do `Mob`, no `PortalShape` (se as 5 leituras mudarem, o jogo não abre) ou no
+  portal do Nether. Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o
   `GameRenderer`), o céu nublado (o `ClientLevel`) e a música da noite (o `Minecraft`). Desde 02/12/2026 (a 0.2.5, a etapa 1 do
   topo do Nether), na Atmosfera: o `CicloMeioAMeioMixin` (o `LevelTimeAccess.getTimeOfDay`, um `@Inject` cancelável na cabeça: o
   ciclo 50/50, só no tipo `devilsden_terra:ermo`), o único dos novos que roda no servidor; e, só no cliente, o `CeuDoErmoMixin` (o
