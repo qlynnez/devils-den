@@ -582,30 +582,49 @@ public class GameTestsE4 implements FabricGameTest {
 
 	// ---------------------------------------------------------------- 8
 
-	/** 8: o ghast sobe. */
-	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_ghast", timeoutTicks = 340)
+	/**
+	 * 8: o ghast sobe. A altura da subida é sorteada pelo UUID (24 a 40 acima do chão) e a velocidade varia: a 1ª rodada do trem do 41º
+	 * expresso subiu 14,9 em 300 tiques, as seguintes 28,9 e 28,6. Por isso a prova é "chega a 16 blocos acima, SUBINDO e sem alvo, em
+	 * até 600 tiques" (03/12/2026), e não a altura num tique fixo; a trilha vai ao log se falhar.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_ghast", timeoutTicks = 640)
 	public void oGhastSobe(GameTestHelper ajudante) {
 		Ghast ghast = (Ghast) mob(ajudante, Mob.GHAST, new BlockPos(1, 2, 1));
 		double y0 = ghast.getY();
-		GameTestsV0.aoFim(ajudante, 340, ghast);
+		GameTestsV0.aoFim(ajudante, 640, ghast);
 		StringBuilder trilha = new StringBuilder();
-		for (int t = 30; t < 300; t += 30) {
+		for (int t = 30; t < 600; t += 30) {
 			int tique = t;
 			ajudante.runAfterDelay(t, () -> trilha.append(String.format(" t%d: %.1f %.1f %.1f (o ponto %.1f %.1f %.1f; o jogador mais perto %s);", tique,
 					ghast.getX(), ghast.getY(), ghast.getZ(), ghast.getMoveControl().getWantedX(), ghast.getMoveControl().getWantedY(),
 					ghast.getMoveControl().getWantedZ(), ajudante.getLevel().getNearestPlayer(ghast, -1.0) == null ? "nenhum"
 							: String.format("a %.1f", ajudante.getLevel().getNearestPlayer(ghast, -1.0).distanceTo(ghast)))));
 		}
-		ajudante.runAfterDelay(300, () -> {
+		boolean[] feito = {false};
+		ajudante.onEachTick(() -> {
+			if (feito[0]) {
+				return;
+			}
 			double subiu = ghast.getY() - y0;
-			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] subiu {} blocos em 300 tiques (o estado {}, o alvo {}); de {} {} {}:{}", String.format(
-					"%.1f", subiu), NoiteDoNether.estado(ghast), ghast.getTarget(), String.format("%.1f", ghast.getX()), String.format("%.1f", y0),
-					String.format("%.1f", ghast.getZ()), trilha);
-			ajudante.assertTrue(NoiteDoNether.estado(ghast) == Estado.SUBINDO, "o ghast não está SUBINDO: " + NoiteDoNether.estado(ghast));
-			ajudante.assertTrue(subiu >= 16.0, String.format("o ghast subiu só %.1f blocos", subiu));
-			ajudante.assertTrue(ghast.getTarget() == null, "o ghast com alvo");
-			GameTestsV0.tirar(ajudante, ghast);
-			ajudante.succeed();
+			if (subiu >= 16.0 && NoiteDoNether.estado(ghast) == Estado.SUBINDO && ghast.getTarget() == null) {
+				feito[0] = true;
+				com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] subiu {} blocos em {} tiques (o estado {}); de {} {} {}", String.format("%.1f",
+						subiu), ajudante.getTick(), NoiteDoNether.estado(ghast), String.format("%.1f", ghast.getX()), String.format("%.1f", y0),
+						String.format("%.1f", ghast.getZ()));
+				GameTestsV0.tirar(ajudante, ghast);
+				ajudante.succeed();
+			}
+		});
+		ajudante.runAfterDelay(600, () -> {
+			if (feito[0]) {
+				return;
+			}
+			double subiu = ghast.getY() - y0;
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] FALHA: subiu {} blocos em 600 tiques (o estado {}, o alvo {}); de {} {} {}:{}",
+					String.format("%.1f", subiu), NoiteDoNether.estado(ghast), ghast.getTarget(), String.format("%.1f", ghast.getX()),
+					String.format("%.1f", y0), String.format("%.1f", ghast.getZ()), trilha);
+			ajudante.fail(String.format("o ghast não chegou a 16 blocos acima, SUBINDO e sem alvo, em 600 tiques: subiu %.1f (o estado %s, o alvo %s)",
+					subiu, NoiteDoNether.estado(ghast), ghast.getTarget()));
 		});
 	}
 
