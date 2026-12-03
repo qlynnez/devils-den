@@ -438,8 +438,15 @@ public class GameTestsE4 implements FabricGameTest {
 		Piglin nomeado = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(6, 1, 1));
 		GameTestsV0.aoFim(ajudante, 60, piglin, nomeado);
 		try {
+			// o encaixe vazio (03/12/2026, como o GameTestsE2.oPiglinQueVesteFicaPersistente): o piglin nasce com o capacete de ouro em ~10% das
+			// vezes (o equipamento sorteado do jogo, pelo random do mundo), e o Piglin.canReplaceCurrentItem não troca o ouro (o que ele ama) pelo
+			// ferro: o equipItemIfPossible não veste. A medida é a do despawn que solta o que pegou: sem capacete antes.
+			net.minecraft.world.item.ItemStack nasceuCom = piglin.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_despawn] a cabeça do piglin ao nascer: {}", nasceuCom);
+			piglin.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, ItemStack.EMPTY);
 			piglin.equipItemIfPossible(new ItemStack(Items.IRON_HELMET));
-			ajudante.assertTrue(piglin.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "o piglin não vestiu");
+			ajudante.assertTrue(piglin.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "o piglin não vestiu: "
+					+ piglin.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD) + " (nasceu com " + nasceuCom + ")");
 			ajudante.assertTrue(piglin.isPersistenceRequired(), "o piglin que pegou não ficou persistente");
 			ajudante.assertTrue(DespawnDaNoite.podeSair(piglin), "o persistente por item não pode sair");
 			nomeado.setCustomName(Component.literal("Zé"));
@@ -581,10 +588,19 @@ public class GameTestsE4 implements FabricGameTest {
 		Ghast ghast = (Ghast) mob(ajudante, Mob.GHAST, new BlockPos(1, 2, 1));
 		double y0 = ghast.getY();
 		GameTestsV0.aoFim(ajudante, 340, ghast);
+		StringBuilder trilha = new StringBuilder();
+		for (int t = 30; t < 300; t += 30) {
+			int tique = t;
+			ajudante.runAfterDelay(t, () -> trilha.append(String.format(" t%d: %.1f %.1f %.1f (o ponto %.1f %.1f %.1f; o jogador mais perto %s);", tique,
+					ghast.getX(), ghast.getY(), ghast.getZ(), ghast.getMoveControl().getWantedX(), ghast.getMoveControl().getWantedY(),
+					ghast.getMoveControl().getWantedZ(), ajudante.getLevel().getNearestPlayer(ghast, -1.0) == null ? "nenhum"
+							: String.format("a %.1f", ajudante.getLevel().getNearestPlayer(ghast, -1.0).distanceTo(ghast)))));
+		}
 		ajudante.runAfterDelay(300, () -> {
 			double subiu = ghast.getY() - y0;
-			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] subiu {} blocos em 300 tiques (o estado {}, o alvo {})", String.format("%.1f", subiu),
-					NoiteDoNether.estado(ghast), ghast.getTarget());
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] subiu {} blocos em 300 tiques (o estado {}, o alvo {}); de {} {} {}:{}", String.format(
+					"%.1f", subiu), NoiteDoNether.estado(ghast), ghast.getTarget(), String.format("%.1f", ghast.getX()), String.format("%.1f", y0),
+					String.format("%.1f", ghast.getZ()), trilha);
 			ajudante.assertTrue(NoiteDoNether.estado(ghast) == Estado.SUBINDO, "o ghast não está SUBINDO: " + NoiteDoNether.estado(ghast));
 			ajudante.assertTrue(subiu >= 16.0, String.format("o ghast subiu só %.1f blocos", subiu));
 			ajudante.assertTrue(ghast.getTarget() == null, "o ghast com alvo");

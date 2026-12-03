@@ -1428,6 +1428,17 @@ e as fotos em `run\screenshots\`):
   teste que termina (o `ReportGameListener.spawnBeacon`); o do teste anterior (o `oBlocoComOModeloNosso`, no mesmo lugar) ficava a 9
   blocos do pé: 15 − 9 = 6. O teste agora roda dentro de uma caixa fechada de pedra (o chão, as 4 paredes e o teto; a caixa do
   `pertoDoFogo`, ±4 do pé, é toda dele), com a mesma asserção.
+- **Os GameTests no servidor de testes (o `:dev:runGametest`, 03/12/2026, o ramo `topo-e5` com o `topo-e4`): 262 de 262 em 2 rodadas**
+  (06:18 e 06:19, a vaga1). No trem do 41º expresso (06:11, 262 testes) o `apagaNoTempo` falhou: "a luz do lugar não caiu ao apagar: 7
+  (antes do lampião, 3)"; no do 40º passara com o antes 7 e o apagado 7. A fonte, medida pelo log `[e3_apaga]` (as fontes até 15
+  blocos do lugar): um **farol** (`minecraft:beacon`, a luz 15, o que o `ReportGameListener.spawnBeacon` põe no canto (−1, −1, −1) de
+  um bloco de estrutura) em (11, −61, −1), já lá no começo do teste, a **8 blocos** do lugar (14, −59, 2): 15 − 8 = 7. Com os testes
+  das etapas 4 e 5 a ordem dos lotes mudou (o `e3_apaga` passou a ser o 2º lote, logo depois do `e3_baixa`; no trem do 40º era o 4º);
+  o "antes" (3) era lido enquanto a luz do farol ainda se espalhava. Agora o teste
+  roda na mesma caixa fechada de pedra do `oAcesoEFogoEOApagadoNao`, espera o lugar ficar escuro, lê o "antes" (0) e só então põe os
+  lampiões; a asserção é a mesma. Medido nas 2 rodadas: o antes 0, o aceso 15, o apagado 0 (o farol segue lá, a 8 blocos, de fora da
+  caixa). O `oItemNoFimPoeComAChamaBaixa`, que também lê a luz do lugar (e pede o 11 exato), entrou na caixa pelo mesmo motivo (o log
+  `[e3_item_baixa]`: um farol a 12 blocos). Os outros GameTestsE3 leem a emissão do estado, não a luz do lugar.
 - **A luz medida** (`/dd lampiao luz`, 3 lampiões sozinhos): o aceso 15, 14, 13 … 5 (−1 por bloco, de 0 a 10 blocos); a chama baixa 11,
   10 … 1; o apagado 0 em todos.
 - **A troca no mundo** (o roteiro `topo-nether-e3-troca`, 22:56 a 23:00, sem `setBlock`: o jogador em sobrevivência põe pelo `usar`; a
@@ -3372,7 +3383,12 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
   jogo pelo random do mundo, que a busca nova também gasta; o de ferro ficou no chão); o conserto é do TESTE (o encaixe do peito vazio
   antes, como o GameTest 5 da etapa 4; a medida não muda). Depois: **246 de 246 em 2 rodadas** (04:52 e 04:53; o piglin do
   `oPiglinAchaOAbrigo` abrigado em 54 e 70 tiques). O tique lento do condutor no servidor de testes (63 a 79 ms, 2 vivos) já existia
-  antes da revisão (os logs das 03:39, 04:00 e 04:01).
+  antes da revisão (os logs das 03:39, 04:00 e 04:01). Na 1ª rodada do `topo-e5` com o `topo-e4` (03/12/2026 06:16, 260 de 262), o
+  `GameTestsE4.oDespawnSoltaOQuePegou` caiu no mesmo sorteio, na cabeça: o piglin nasceu de capacete de OURO (o log `[e4_despawn]`:
+  `1 golden_helmet`; o `Piglin.canReplaceCurrentItem` não troca o ouro pelo ferro); o conserto é do teste (o encaixe da cabeça vazio
+  antes). Na mesma rodada o `oGhastSobe` subiu 14,9 blocos em 300 tiques (pede 16); nas 2 seguintes, 28,9 e 28,6. A subida do ghast é
+  sorteada pelo UUID (24 a 40 acima do chão), e o teste ganhou a trilha no log `[e4_ghast]` (a posição e o ponto a cada 30 tiques) para
+  a próxima falha; a asserção não mudou.
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição

@@ -135,12 +135,20 @@ public class GameTestsE3 implements FabricGameTest {
 	/**
 	 * O item com o resto 100 (o {@code tempo_aceso} DURACAO − 100, abaixo da menor janela): o lampião posto JÁ tem a chama baixa (a luz 11) e
 	 * a luz do lugar nunca passa de 11 (a revisão de 02/12/2026: antes, a luz 15 por até 2 s, até o 1º pulso). Os pulsos seguintes o apagam.
+	 * <p>
+	 * ⚑ DENTRO DE UMA CAIXA FECHADA DE PEDRA ({@link #caixaFechada}): a asserção lê a luz do lugar e pede o 11 EXATO, e a luz de fora (o farol
+	 * de um teste vizinho, o lampião de outro) entra nessa conta, como no {@link #apagaNoTempo}; e a luz 11 do nosso não sai para o vizinho.
+	 * As fontes em volta, antes da caixa, seguem no log {@code [e3_item_baixa]}.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_item_baixa", timeoutTicks = 300)
 	public void oItemNoFimPoeComAChamaBaixa(GameTestHelper a) {
 		ServerLevel level = a.getLevel();
 		GameTestsTochas.tempoLimpo(level);
 		GameTestsTochas.chao(a);
+		BlockPos centro = a.absolutePos(new BlockPos(4, 1, 4));
+		DevilsDenCriaturas.LOGGER.info("[e3_item_baixa] as fontes de luz até 15 blocos do lugar {}, antes da caixa: {}", centro.toShortString(),
+				fontesDeLuz(level, centro, 15));
+		caixaFechada(a);
 		ServerPlayer p = GameTestsV0.jogadorEmSobrevivencia(a);
 		BlockPos perto = a.absolutePos(new BlockPos(1, 1, 1));
 		p.moveTo(perto.getX() + 0.5, perto.getY(), perto.getZ() + 0.5, 0.0F, 0.0F);
@@ -189,33 +197,55 @@ public class GameTestsE3 implements FabricGameTest {
 	 * Com o resto 40, no chão e pendurado: em até 80 tiques o lampião apagado, a luz 0, o pendurado mantido, o relógio fora. E a LUZ DO
 	 * LUGAR (o motor de luz do mundo, não só a emissão do estado): acesa, 15 no do chão; apagado, volta à luz que o lugar tinha antes do
 	 * lampião (0 com os vizinhos limpos; a revisão de 02/12/2026 devolveu a prova, que a 1ª rodada tirou por ler o lampião de outro teste).
+	 * <p>
+	 * ⚑ DENTRO DE UMA CAIXA FECHADA DE PEDRA ({@link #caixaFechada}), como o {@link #oAcesoEFogoEOApagadoNao}: no servidor de testes do trem
+	 * do 41º expresso (03/12/2026, 262 testes) falhou com "a luz do lugar não caiu ao apagar: 7 (antes do lampião, 3)", e no do 40º passou
+	 * com o antes 7 e o apagado 7: a luz do lugar vinha de FORA do teste (a ordem dos lotes muda com os testes novos, e com ela a
+	 * vizinhança; as fontes em volta seguem no log {@code [e3_apaga]}, no começo e no fim). Com a caixa, o lugar espera ficar escuro (a luz
+	 * de fora sai), o "antes" é lido aí e os lampiões são postos depois; a asserção é a mesma (o apagado volta à luz de antes).
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_apaga", timeoutTicks = 200)
 	public void apagaNoTempo(GameTestHelper a) {
 		ServerLevel level = a.getLevel();
 		GameTestsTochas.tempoLimpo(level);
 		GameTestsTochas.chao(a);
+		BlockPos lugar = a.absolutePos(new BlockPos(2, 1, 2));
+		DevilsDenCriaturas.LOGGER.info("[e3_apaga] as fontes de luz até 15 blocos do lugar {}, antes da caixa (a luz de bloco ali {}): {}",
+				lugar.toShortString(), level.getBrightness(LightLayer.BLOCK, lugar), fontesDeLuz(level, lugar, 15));
+		caixaFechada(a);
 		a.setBlock(new BlockPos(6, 4, 6), Blocks.STONE.defaultBlockState());
-		int antes = level.getBrightness(LightLayer.BLOCK, a.absolutePos(new BlockPos(2, 1, 2)));
-		BlockPos chao = acesoComRelogio(a, new BlockPos(2, 1, 2), false);
-		BlockPos pendurado = acesoComRelogio(a, new BlockPos(6, 3, 6), true);
-		for (BlockPos p : List.of(chao, pendurado)) {
-			LuzesQueApagam.definirResto(level, p, 40);
-		}
+		int[] antes = {-1};
 		int[] acesa = {-1};
-		a.runAfterDelay(10, () -> acesa[0] = level.getBrightness(LightLayer.BLOCK, chao));
-		a.succeedWhen(() -> {
-			BlockState c = level.getBlockState(chao);
-			BlockState pe = level.getBlockState(pendurado);
-			a.assertTrue(c.is(Lampiao.LAMPIAO_APAGADO) && !c.getValue(LanternBlock.HANGING), "o do chão: " + c);
-			a.assertTrue(pe.is(Lampiao.LAMPIAO_APAGADO) && pe.getValue(LanternBlock.HANGING), "o pendurado: " + pe);
-			a.assertTrue(c.getLightEmission() == 0 && pe.getLightEmission() == 0, "o apagado ainda dá luz");
-			a.assertTrue(LuzesQueApagam.relogio(level, chao) == null && LuzesQueApagam.relogio(level, pendurado) == null, "o relógio ficou no apagado");
-			a.assertTrue(acesa[0] == Lampiao.LUZ, "a luz do lugar com o lampião aceso: " + acesa[0] + " (pede 15)");
-			int depois = level.getBrightness(LightLayer.BLOCK, chao);
-			a.assertTrue(depois <= antes, "a luz do lugar não caiu ao apagar: " + depois + " (antes do lampião, " + antes + ")");
-			DevilsDenCriaturas.LOGGER.info("[medida] e3 apagaNoTempo: a luz de bloco no lugar antes {}, aceso {}, apagado {}", antes, acesa[0], depois);
-		});
+		BlockPos[] chao = new BlockPos[1];
+		BlockPos[] pendurado = new BlockPos[1];
+		a.startSequence()
+				.thenWaitUntil(() -> a.assertTrue(level.getBrightness(LightLayer.BLOCK, lugar) == 0, "a luz de fora ainda chega dentro da caixa: "
+						+ level.getBrightness(LightLayer.BLOCK, lugar)))
+				.thenExecute(() -> {
+					antes[0] = level.getBrightness(LightLayer.BLOCK, lugar);
+					chao[0] = acesoComRelogio(a, new BlockPos(2, 1, 2), false);
+					pendurado[0] = acesoComRelogio(a, new BlockPos(6, 3, 6), true);
+					for (BlockPos p : List.of(chao[0], pendurado[0])) {
+						LuzesQueApagam.definirResto(level, p, 40);
+					}
+				})
+				.thenExecuteAfter(10, () -> acesa[0] = level.getBrightness(LightLayer.BLOCK, chao[0]))
+				.thenWaitUntil(() -> {
+					BlockState c = level.getBlockState(chao[0]);
+					BlockState pe = level.getBlockState(pendurado[0]);
+					a.assertTrue(c.is(Lampiao.LAMPIAO_APAGADO) && !c.getValue(LanternBlock.HANGING), "o do chão: " + c);
+					a.assertTrue(pe.is(Lampiao.LAMPIAO_APAGADO) && pe.getValue(LanternBlock.HANGING), "o pendurado: " + pe);
+					a.assertTrue(c.getLightEmission() == 0 && pe.getLightEmission() == 0, "o apagado ainda dá luz");
+					a.assertTrue(LuzesQueApagam.relogio(level, chao[0]) == null && LuzesQueApagam.relogio(level, pendurado[0]) == null,
+							"o relógio ficou no apagado");
+					a.assertTrue(acesa[0] == Lampiao.LUZ, "a luz do lugar com o lampião aceso: " + acesa[0] + " (pede 15)");
+					int depois = level.getBrightness(LightLayer.BLOCK, chao[0]);
+					a.assertTrue(depois <= antes[0], "a luz do lugar não caiu ao apagar: " + depois + " (antes do lampião, " + antes[0] + ")");
+				})
+				.thenExecute(() -> DevilsDenCriaturas.LOGGER.info(
+						"[medida] e3 apagaNoTempo: a luz de bloco no lugar antes {}, aceso {}, apagado {}; [e3_apaga] as fontes até 15 blocos no fim: {}",
+						antes[0], acesa[0], level.getBrightness(LightLayer.BLOCK, chao[0]), fontesDeLuz(level, lugar, 15)))
+				.thenSucceed();
 	}
 
 	// ---------------------------------------------------------------- 4. reacende com a tocha
