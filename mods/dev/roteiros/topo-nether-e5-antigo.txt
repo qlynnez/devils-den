@@ -1,0 +1,41 @@
+# O Topo do Nether, etapa 5 (03/12/2026; a especificacao 05-etapa5, 9): O MUNDO DE ANTES (o tipo minecraft:overworld, a 0.2.4) tambem
+# ganha a regra (a decisao 8: o mesmo teste do Nether desligado de antes). O save antigo_overworld_e5 (sem "teste_": o rodada_em.sh nao o
+# apaga) e' a copia do antigo_overworld_e4. Em SOBREVIVENCIA: o quadro comum (0 200 3) e o dos bosses (6 200 3), o isqueiro de verdade em
+# cada; 200 tiques; o estado de novo (o dos bosses segue aceso) e a foto dos dois lado a lado.
+limite 15
+distancia 8
+mundo antigo_overworld_e5 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 10 199 10 minecraft:smooth_stone
+comando fill -6 200 -6 10 206 10 minecraft:air
+comando tp @s 0.5 200 0.5 0 20
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando clear @s
+comando dd portal quadro 0 200 3 x comum
+comando dd portal quadro 6 200 3 x bosses
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 20
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 6 199 3 up
+esperar 40
+comando dd portal estado 12 e5_antigo
+esperar 200
+comando dd portal estado 12 e5_antigo_200
+comando tp @s 3.5 200 -2.5 0 10
+esperar 40
+foto e5_antigo
+sair

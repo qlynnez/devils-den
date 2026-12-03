@@ -1,0 +1,47 @@
+# O Topo do Nether, etapa 5 (03/12/2026; a especificacao 05-etapa5, 9): A OBSIDIANA COMUM NAO ACENDE no mundo do Devils Den. Em
+# SOBREVIVENCIA numa laje no alto: o quadro 2 x 3 por dentro (o canto de baixo a esquerda por dentro em 0 200 3, o eixo x) da obsidiana
+# comum, o isqueiro de verdade pelo cliente (o "usar" na face de cima do bloco de baixo); depois o mesmo com os 4 cantos e o misto (9 dos
+# bosses e 1 comum em cima). O "dd portal estado" de cada um: 0 blocos de portal. O diretor do Nether pausado; as criaturas desligadas.
+limite 15
+mundo teste_e5_comum 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 10 199 10 minecraft:smooth_stone
+comando fill -6 200 -6 10 206 10 minecraft:air
+comando tp @s 0.5 200 0.5 0 20
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando clear @s
+comando dd portal quadro 0 200 3 x comum
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_comum
+foto e5_comum_apagado
+comando fill -1 199 3 2 203 3 minecraft:air
+comando dd portal quadro 0 200 3 x comum cantos
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_comum_cantos
+comando fill -1 199 3 2 203 3 minecraft:air
+comando dd portal quadro 0 200 3 x misto
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_misto
+foto e5_misto_apagado
+sair

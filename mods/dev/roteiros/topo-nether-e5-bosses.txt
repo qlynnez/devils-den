@@ -1,0 +1,61 @@
+# O Topo do Nether, etapa 5 (03/12/2026; a especificacao 05-etapa5, 9): A OBSIDIANA DOS BOSSES ACENDE, QUEBRA E SE RECOLOCA. Em
+# SOBREVIVENCIA numa laje no alto: o "dd portal dar 10"; o quadro dos bosses em 0 200 3 (o eixo x); o isqueiro de verdade pelo cliente; o
+# estado (6 blocos de portal) e a foto de perto. A quebra de sobrevivencia com a PICARETA DE MADEIRA (o "dd lampiao quebrar", o
+# ServerPlayerGameMode.destroyBlock: a ferramenta certa e o loot) do bloco de cima: o portal some (0) e cai 1 item. Reposto pela mao (o
+# "usar" na face oeste do outro bloco de cima, com 1 obsidiana dos bosses do inventario) e reaceso: 6 de novo. A quebra com a MAO VAZIA
+# do outro bloco de cima: o bloco sai sem cair nada (a ferramenta certa). O diretor do Nether pausado; as criaturas desligadas.
+limite 15
+mundo teste_e5_bosses 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 10 199 10 minecraft:smooth_stone
+comando fill -6 200 -6 10 206 10 minecraft:air
+comando tp @s 0.5 200 0.5 0 20
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando clear @s
+comando dd portal dar 10
+comando dd portal quadro 0 200 3 x bosses
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_bosses_aceso
+foto e5_bosses_aceso
+comando tp @s 1.0 201 1.2 0 10
+esperar 40
+foto e5_bosses_perto
+comando tp @s 0.5 200 0.5 0 20
+esperar 20
+comando item replace entity @s weapon.mainhand with minecraft:wooden_pickaxe
+esperar 10
+comando dd lampiao quebrar 0 203 3
+esperar 40
+comando dd portal estado 8 e5_bosses_quebrado
+foto e5_bosses_quebrado
+comando item replace entity @s weapon.mainhand with devilsden_terra:obsidiana_dos_bosses 1
+esperar 10
+usar 1 203 3 west
+esperar 20
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_bosses_reaceso
+foto e5_bosses_reaceso
+comando item replace entity @s weapon.mainhand with minecraft:air
+esperar 10
+comando dd lampiao quebrar 1 203 3
+esperar 40
+comando dd portal estado 8 e5_bosses_mao_vazia
+sair

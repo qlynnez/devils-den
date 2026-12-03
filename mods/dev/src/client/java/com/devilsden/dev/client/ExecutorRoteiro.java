@@ -283,6 +283,22 @@ public final class ExecutorRoteiro {
 			case "ceu" -> this.ceu(mc, passo);
 			case "entidades" -> this.entidades(mc, passo);
 			case "usar" -> this.usar(mc, passo);
+			case "tela" -> {
+				// o Topo do Nether, etapa 5 (03/12/2026): a tela aberta agora (a da vitória), pela classe
+				this.registrar("tela " + passo.texto(0) + ": " + (mc.screen == null ? "nenhuma" : mc.screen.getClass().getName()));
+				this.avancar(passo);
+			}
+			case "fechar_tela" -> {
+				// o fechar pelo caminho da própria tela (o onClose: a da vitória pede o renascer ao servidor)
+				if (mc.screen == null) {
+					this.registrar("ERRO fechar_tela: nenhuma tela aberta");
+				} else {
+					String classe = mc.screen.getClass().getName();
+					mc.screen.onClose();
+					this.registrar("fechar_tela: " + classe + " fechada; agora " + (mc.screen == null ? "nenhuma" : mc.screen.getClass().getName()));
+				}
+				this.avancar(passo);
+			}
 			case "esperar" -> {
 				this.espera = passo.inteiro(0);
 				this.avancar(passo);

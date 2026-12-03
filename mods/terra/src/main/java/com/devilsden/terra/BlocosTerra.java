@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Os blocos de base do mundo do Devils Den. O comportamento vem das tags (data/minecraft/tags):
@@ -42,14 +43,31 @@ public final class BlocosTerra {
 	public static final Block TABUAS_MORTAS = registrar("tabuas_mortas", new Block(
 			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
 
+	/**
+	 * A OBSIDIANA DOS BOSSES (o Topo do Nether, etapa 5, 03/12/2026; a especificação 05-etapa5, 2.1): a única moldura que acende o portal
+	 * do Nether num mundo do Devils Den (o {@link PortalDosBosses}). As propriedades da obsidiana do jogo ({@code Blocks.OBSIDIAN}: o preto
+	 * do mapa, o bumbo, a ferramenta certa, a dureza 50 e a resistência 1.200) mais o {@code PushReaction.BLOCK}: a do jogo não se move por
+	 * uma lista FIXA do {@code PistonBaseBlock.isPushable}, que não pega a nossa. Quebra com qualquer picareta (a tag mineable/pickaxe, sem
+	 * o needs_diamond_tool: não existe picareta de diamante no jogo hoje) e cai ela mesma. O item não queima na lava nem no fogo. Sem luz.
+	 * Fora das abas do criativo: a fonte de jogo é o boss (os bosses vêm depois); os testes usam o /dd portal dar ou o /give.
+	 */
+	public static final Block OBSIDIANA_DOS_BOSSES = registrarComItem("obsidiana_dos_bosses", new Block(
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.BASEDRUM)
+					.requiresCorrectToolForDrops().strength(50.0F, 1200.0F).pushReaction(PushReaction.BLOCK)),
+			new Item.Properties().fireResistant());
+
 	private BlocosTerra() {
 	}
 
-	private static Block registrar(String nome, Block bloco) {
+	private static Block registrarComItem(String nome, Block bloco, Item.Properties propriedadesDoItem) {
 		ResourceLocation id = DevilsDenTerra.id(nome);
 		Registry.register(BuiltInRegistries.BLOCK, id, bloco);
-		Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(bloco, new Item.Properties()));
+		Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(bloco, propriedadesDoItem));
 		return bloco;
+	}
+
+	private static Block registrar(String nome, Block bloco) {
+		return registrarComItem(nome, bloco, new Item.Properties());
 	}
 
 	/** Chamado no início do mod: carrega a classe (registrando os blocos) e liga o resto. */

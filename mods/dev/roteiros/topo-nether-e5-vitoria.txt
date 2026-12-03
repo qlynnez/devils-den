@@ -1,0 +1,46 @@
+# O Topo do Nether, etapa 5 (03/12/2026; a especificacao 05-etapa5, 9): ENTRAR NO PORTAL DOS BOSSES ACESO E' A VITORIA.
+# Em SOBREVIVENCIA, com 7 gravetos e 3 carvoes no inventario: o quadro dos bosses aceso pelo isqueiro; o estado antes; o jogador ANDA ate
+# o meio do portal (o caminho inteiro: o entityInside do jogo, o PortalDaVitoriaMixin, os 80 tiques); a tela (a linha "tela" no log), a
+# gravacao de 2 s com a interface; o "fechar_tela" (o onClose: o pedido de renascer); o estado depois (o jogador vivo no overworld, o
+# inventario, 1 vitoria; o Nether com 0 chunks). Depois do "sair": python lab/confere_portal.py <save> <log> (a pasta DIM-1 no disco).
+limite 15
+mundo teste_e5_vitoria 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 10 199 10 minecraft:smooth_stone
+comando fill -6 200 -6 10 206 10 minecraft:air
+comando tp @s 0.5 200 0.5 0 20
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando clear @s
+comando give @s minecraft:stick 7
+comando give @s minecraft:coal 3
+comando dd portal quadro 0 200 3 x bosses
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
+esperar 10
+usar 0 199 3 up
+esperar 40
+comando dd portal estado 8 e5_antes
+foto e5_portal_antes
+andar 3 1 3.5
+esperar 120
+tela e5_tela
+gravar 2 e5_tela 1 interface
+esperar 40
+tela e5_tela_botao
+fechar_tela
+esperar 100
+tela e5_depois
+comando dd portal estado 8 e5_depois
+esperar 20
+sair

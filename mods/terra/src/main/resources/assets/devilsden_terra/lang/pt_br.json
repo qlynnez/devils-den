@@ -19,5 +19,10 @@
 	"block.devilsden_terra.escoria_radioativa": "Escória Radioativa",
 	"block.devilsden_terra.respiradouro": "Respiradouro Vulcânico",
 	"block.devilsden_terra.bomba_de_lava": "Bomba de Lava",
-	"block.devilsden_terra.lava_passageira": "Lava Passageira"
+	"block.devilsden_terra.lava_passageira": "Lava Passageira",
+	"block.devilsden_terra.obsidiana_dos_bosses": "Obsidiana dos Bosses",
+	"devilsden_terra.vitoria.titulo": "Vitória",
+	"devilsden_terra.vitoria.subtitulo": "Você acendeu o portal para o mundo real.",
+	"devilsden_terra.vitoria.dia": "Dia %s no Devils Den.",
+	"devilsden_terra.vitoria.continuar": "Continuar"
 }

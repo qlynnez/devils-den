@@ -7,7 +7,6 @@
 		"SemMobsComunsMixin",
 		"SemArmadilhaDoRaioMixin",
 		"GarrafaNaoPotavelMixin",
-		"NetherDesligadoMixin",
 		"ServidorSemNetherMixin",
 		"NascerPelaDificuldadeMixin",
 		"PiglinSemTrocaMixin",
@@ -16,7 +15,13 @@
 		"NoiteDoNetherHoglinMixin",
 		"MetasDoMobAcessor",
 		"QuedaDoQueFoiPegoInvoker",
-		"NoiteSemDespawnAoAcasoMixin"
+		"NoiteSemDespawnAoAcasoMixin",
+		"PortalDosBossesMixin",
+		"PortalPeloFogoMixin",
+		"PortalSemPiglinZumbiMixin",
+		"PortalDaVitoriaMixin",
+		"JogadorMudandoDeDimensaoAcessor",
+		"DedicadoSemNetherMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
