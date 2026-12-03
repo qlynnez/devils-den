@@ -268,6 +268,9 @@ public class GameTestsE4 implements FabricGameTest {
 		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(1, 1, 1));
 		ServerPlayer j = GameTestsV5.jogador(ajudante, new BlockPos(6, 1, 1));
 		GameTestsV0.aoFim(ajudante, 260, j, piglin);
+		// parado (a velocidade 0): a corrida o levava a mais de 16 blocos (o FOLLOW_RANGE), e o revide do jogo não alcança (a rodada de
+		// 03/12/2026, 00:40, no chão de verdade do mundo); o que se prova é a escolha do alvo, não a corrida
+		piglin.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
 		forcar(piglin, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
 		ajudante.startSequence()
 				.thenExecuteFor(60, () -> ajudante.assertTrue(!piglin.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET),

@@ -74,6 +74,10 @@ public final class NoiteDoNether {
 		/** A luz do céu e a de bloco do abrigo (o {@code /dd nether noite estado}). */
 		public int ceuDoAbrigo = -1;
 		public int blocoDoAbrigo = -1;
+		/** O progresso da corrida (o preso no caminho: a 3ª rodada do pânico, 03/12/2026). */
+		public double ultimoX;
+		public double ultimoZ;
+		public long progressoEm;
 		/** O último golpe do pesadelo já visto (o wither e o ghast, pelo {@code getLastHurtByMobTimestamp}). */
 		public int golpeVisto = Integer.MIN_VALUE;
 		public long desde;

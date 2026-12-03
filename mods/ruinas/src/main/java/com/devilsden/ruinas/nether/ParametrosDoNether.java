@@ -78,6 +78,11 @@ public final class ParametrosDoNether {
 	public static final int FUGA_TETO = 30 * SEGUNDO;
 	/** Desiste do abrigo com o caminho sem alcance (o CANT_REACH_WALK_TARGET_SINCE) há tanto. */
 	public static final int SEM_ALCANCE = 5 * SEGUNDO;
+	/**
+	 * Preso: sem andar 0,5 bloco em tanto tempo, a corrida desiste do lugar (a 3ª rodada do topo-nether-e4-panico, 03/12/2026: em 13.000, 3
+	 * dos 22 seguiam FUGINDO parados, a velocidade 0, o caminho "achado" mas sem passagem).
+	 */
+	public static final int PRESO = 3 * SEGUNDO;
 	/** Buscas seguidas sem lugar até o SEM_ABRIGO; e a nova busca dele. */
 	public static final int BUSCAS_ATE_SEM_ABRIGO = 3;
 	public static final int SEM_ABRIGO_REBUSCA = 5 * SEGUNDO;

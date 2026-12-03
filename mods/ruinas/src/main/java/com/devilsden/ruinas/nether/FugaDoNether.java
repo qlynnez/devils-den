@@ -327,7 +327,16 @@ public final class FugaDoNether {
 			Optional<Long> desde = mob.getBrain().getMemoryInternal(MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE);
 			semAlcance = desde != null && desde.isPresent() && t - desde.get() > SEM_ALCANCE;
 		}
-		if (t - i.desde > FUGA_TETO || semAlcance) {
+		// preso: sem andar 0,5 bloco em 3 s (a luta permitida não conta: ela segura o mob de propósito)
+		double dx = mob.getX() - i.ultimoX;
+		double dz = mob.getZ() - i.ultimoZ;
+		if (dx * dx + dz * dz > 0.25 || i.progressoEm < i.desde || temLutaPermitida(mob)) {
+			i.ultimoX = mob.getX();
+			i.ultimoZ = mob.getZ();
+			i.progressoEm = t;
+		}
+		boolean preso = t - i.progressoEm > PRESO;
+		if (t - i.desde > FUGA_TETO || semAlcance || preso) {
 			recusar(mob, i, t);
 			return;
 		}
@@ -371,6 +380,17 @@ public final class FugaDoNether {
 
 	static void semAbrigo(ServerLevel level, DoMundo m, Mob mob, Info i) {
 		if (fugirDoPesadelo(level, m, mob, i)) {
+			return;
+		}
+		if (mob instanceof Piglin && mob instanceof PathfinderMob pm && PopulacaoDoNether.cidadeEm(mob.getX(), mob.getZ(),
+				LugarDoNether.discosPerto(level, mob.getBlockX(), mob.getBlockZ())) != null) {
+			// dentro da cidade e sem abrigo a 16 (a praça aberta: a 3ª rodada do pânico, 03/12/2026, 6 piglins parados no meio dela): anda 16
+			// blocos para outro lado e busca de novo (a busca seguinte é em volta de onde ele estiver)
+			Vec3 outro = i.destino == null || NoiteDoNether.pertoDoLugar(mob, i.destino) || mob.getNavigation().isDone()
+					? DefaultRandomPos.getPos(pm, ABRIGO_RAIO, 7) : null;
+			if (outro != null) {
+				andar(m, mob, i, BlockPos.containing(outro), (float) i.velocidade);
+			}
 			return;
 		}
 		if (mob instanceof Piglin || mob instanceof Hoglin) {

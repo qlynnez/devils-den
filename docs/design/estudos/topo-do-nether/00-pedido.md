@@ -1,7 +1,7 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
 atualizado: 02/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono)
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono); a etapa 4 (a noite) no ramo topo-e4 em 02/12/2026, NÃO aprovada (as perguntas da 04-etapa4-especificacao esperam o dono)
 ---
 
 # Topo do Nether: o pedido
@@ -66,6 +66,10 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 - O item guarda o tempo já aceso ao ser posto e retirado.
 
 ## A noite
+
+> A etapa 4 (02/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
+> [[04-etapa4-especificacao]]; o código no ramo `topo-e4` (o "como funciona" no [[../../../arquitetura/21-as-criaturas]], seção 11). NÃO
+> aprovada: as 15 perguntas da seção 11 da especificação esperam o dono.
 
 - As criaturas do Nether correm para os assentamentos, as cavernas ou qualquer abrigo, fugindo dos pesadelos. O jogador tem de
   conseguir ver os piglins correndo assustados para dentro dos assentamentos.

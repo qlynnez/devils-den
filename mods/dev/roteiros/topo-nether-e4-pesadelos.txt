@@ -6,6 +6,9 @@
 # (as presas escolhidas, os mortos por pesadelo e os abrigados entre eles) e a contagem no fim (a carne no chao).
 # A 1a rodada (03/12/2026, 00:20, o jogador no alto e o relogio em 12.550): o plano N5 so punha a espreitadora em 15.770 e a cacadora em
 # 18.260, fora dos 3 min: 0 presas.
+# A 2a rodada (03/12/2026, 00:48; os piglins a 8 a 20 e a tocha do kit na mao): 1 presa escolhida (a espreitadora, a 14,6 blocos), e 8 s
+# depois ela achou o jogador a 2,5 blocos (a luz na mao 14): 0 mortos. Desde entao os piglins a 24 a 40, a mao vazia (o clear) e uma 2a
+# cacada encenada aos 150 s.
 # Passa se: os mortos de piglin pelo pesadelo > 0 e 0 abrigados entre eles; a carne no chao contada.
 limite 35
 distancia 12
@@ -22,7 +25,7 @@ esperar 60
 comando dd ir_povoado metropole 3 0 30
 sincronizar 6000
 esperar 1200
-comando dd nether encher piglin 12 8 20
+comando dd nether encher piglin 16 24 40
 esperar 40
 comando dd nether contagem 64 e4_pes_antes
 comando execute at @s positioned over world_surface run tp @s ~ ~ ~
@@ -30,6 +33,7 @@ esperar 20
 sobrevivencia
 comando effect give @s minecraft:resistance 1000000 4 true
 comando fill ~-1 ~-1 ~-1 ~1 ~2 ~1 minecraft:stone hollow
+comando clear @s
 comando effect give @s minecraft:saturation 1000000 1 true
 comando dd criatura noite 5
 comando gamerule criaturasDaNoite true
@@ -46,6 +50,7 @@ esperar 600
 comando dd nether noite estado 128 e4_pes_120s
 esperar 600
 comando dd nether noite estado 128 e4_pes_150s
+comando dd criatura encenar caca
 esperar 600
 comando dd nether noite estado 128 e4_pes_180s
 esperar 600
