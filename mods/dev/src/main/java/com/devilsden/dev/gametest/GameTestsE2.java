@@ -311,6 +311,10 @@ public class GameTestsE2 implements FabricGameTest {
 	public void oPiglinQueVesteFicaPersistente(GameTestHelper ajudante) {
 		Piglin piglin = piglin(ajudante, new BlockPos(1, 1, 1));
 		ajudante.assertTrue(!piglin.isPersistenceRequired(), "o piglin do diretor nasceu persistente");
+		// o encaixe vazio (a revisão da busca, 03/12/2026): o piglin nasce com o peitoral de ouro em ~10% das vezes (o equipamento sorteado
+		// do jogo, pelo random do mundo); a busca nova gasta outros sorteios do mesmo random e o servidor de testes passou a cair nele nas
+		// 2 rodadas (o peito golden_chestplate, o de ferro no chão). A medida é a do pegar e vestir: sem peitoral, como o GameTest 5 da etapa 4.
+		piglin.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
 		ItemEntity peitoral = ajudante.spawnItem(Items.IRON_CHESTPLATE, new BlockPos(2, 1, 1));
 		GameTestsV0.aoFim(ajudante, 300, piglin, peitoral);
 		ajudante.runAfterDelay(260, () -> {

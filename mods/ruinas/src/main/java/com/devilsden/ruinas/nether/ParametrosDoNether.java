@@ -66,8 +66,28 @@ public final class ParametrosDoNether {
 	public static final double ABRIGO_ENTRE = 2.0;
 	/** As colunas da busca num disco deste raio (o FOLLOW_RANGE 16: o caminho de 256 nós). */
 	public static final int ABRIGO_RAIO = 16;
-	/** As colunas de uma busca. */
-	public static final int ABRIGO_COLUNAS = 12;
+	/**
+	 * O passo da GRADE da busca (a revisão da busca, 03/12/2026; PROPOSTA): as colunas a cada 5 blocos, numa fase sorteada, da mais perto à
+	 * mais longe; 30 a 34 colunas no disco de 16 (antes, 12 colunas sorteadas, o ABRIGO_COLUNAS). Todo cômodo de 5 x 5 inteiro no disco tem
+	 * uma coluna da grade (o {@link AbrigoDoNether#grade}).
+	 */
+	public static final int ABRIGO_PASSO = 5;
+	/**
+	 * As PISTAS (a revisão da busca, 03/12/2026; PROPOSTA): os lugares que os vizinhos acharam nesta noite. Cada busca olha antes da grade as
+	 * colunas em volta das {@code PISTAS_POR_BUSCA} mais perto (a até {@link #ABRIGO_RAIO}); achou ali, a busca conclui sem a grade (o prédio
+	 * do vizinho serve). O SEM_ABRIGO anda para a pista mais perto a até {@code PISTA_LONGE} (aos pedaços de 16) antes de andar ao acaso.
+	 * O mundo guarda as {@code PISTAS_GUARDADAS} mais novas.
+	 */
+	public static final int PISTAS_POR_BUSCA = 2;
+	/**
+	 * As candidatas guardadas por busca (a revisão da busca, 03/12/2026; PROPOSTA): na conclusão, a melhor com o caminho que chega (o
+	 * {@code canReach}), uma conferência por candidata, do orçamento das {@link #CONFERENCIAS_POR_TIQUE}.
+	 */
+	public static final int CANDIDATAS_POR_BUSCA = 3;
+	/** As conferências de caminho por tique, entre todas as buscas (a revisão da busca, 03/12/2026; PROPOSTA). */
+	public static final int CONFERENCIAS_POR_TIQUE = 2;
+	public static final double PISTA_LONGE = 48.0;
+	public static final int PISTAS_GUARDADAS = 64;
 	/** Cada coluna de pés + 8 a pés - 8 (no máximo 17 células: a correção dos críticos). */
 	public static final int ABRIGO_FAIXA = 8;
 	/** As células lidas por tique, entre todas as buscas (8 colunas de 17). */
@@ -89,7 +109,8 @@ public final class ParametrosDoNether {
 	public static final int PRESO_TROCAS = 3;
 	/** O "mesmo lugar" do preso: a até tanto de onde a 1ª troca o achou. */
 	public static final double PRESO_MESMO_LUGAR = 2.0;
-	public static final int SEM_ABRIGO_REBUSCA = 5 * SEGUNDO;
+	/** A nova busca do SEM_ABRIGO, enquanto anda (a revisão da busca, 03/12/2026: era 5 s; PROPOSTA). */
+	public static final int SEM_ABRIGO_REBUSCA = 2 * SEGUNDO;
 	/** A velocidade da corrida, sorteada por mob pelo UUID (a correção: nada com cara de padrão); a de andar quieto. */
 	public static final double VELOCIDADE_MIN = 1.15;
 	public static final double VELOCIDADE_MAX = 1.40;

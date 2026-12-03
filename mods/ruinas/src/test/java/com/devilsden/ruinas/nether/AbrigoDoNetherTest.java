@@ -67,6 +67,132 @@ class AbrigoDoNetherTest {
 		}
 	}
 
+	// ---------------------------------------------------------------- a busca (a revisão da busca, 03/12/2026)
+
+	/** A busca de antes: a coluna do mob e 11 sorteadas num disco de 16 (o {@code FugaDoNether.buscar} até 03/12/2026). */
+	private static boolean buscaDeAntesAcha(java.util.Random r, double mx, double mz, int cx, int cz) {
+		if (dentro(Mth_floor(mx), Mth_floor(mz), cx, cz)) {
+			return true;
+		}
+		for (int k = 1; k < 12; k++) {
+			double a = r.nextDouble() * Math.PI * 2.0;
+			double d = Math.sqrt(r.nextDouble()) * 16;
+			if (dentro(Mth_floor(mx + Math.cos(a) * d), Mth_floor(mz + Math.sin(a) * d), cx, cz)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** A busca de agora: a coluna do mob e a grade de passo 5 numa fase sorteada (sem pistas). */
+	private static boolean buscaDeAgoraAcha(java.util.Random r, double mx, double mz, int cx, int cz) {
+		int bx = Mth_floor(mx);
+		int bz = Mth_floor(mz);
+		if (dentro(bx, bz, cx, cz)) {
+			return true;
+		}
+		int[] g = AbrigoDoNether.grade(bx, bz, r.nextInt(5), r.nextInt(5));
+		for (int k = 0; k < g.length; k += 2) {
+			if (dentro(g[k], g[k + 1], cx, cz)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean dentro(int x, int z, int cx, int cz) {
+		return Math.abs(x - cx) <= 2 && Math.abs(z - cz) <= 2;
+	}
+
+	private static int Mth_floor(double v) {
+		return (int) Math.floor(v);
+	}
+
+	/**
+	 * A chance de uma busca achar o miolo de um cômodo de 5 x 5 (as 25 colunas servem) com o centro a {@code dist} blocos do mob, num rumo e
+	 * numa posição sorteados: {uma busca, alguma de 3 seguidas}, antes e agora.
+	 */
+	private static double[] chance(double dist, long semente) {
+		java.util.Random r = new java.util.Random(semente);
+		int n = 40_000;
+		int antes1 = 0;
+		int antes3 = 0;
+		int agora1 = 0;
+		int agora3 = 0;
+		for (int k = 0; k < n; k++) {
+			double mx = r.nextDouble() * 100;
+			double mz = r.nextDouble() * 100;
+			double a = r.nextDouble() * Math.PI * 2.0;
+			int cx = Mth_floor(mx + Math.cos(a) * dist);
+			int cz = Mth_floor(mz + Math.sin(a) * dist);
+			boolean b1 = buscaDeAntesAcha(r, mx, mz, cx, cz);
+			antes1 += b1 ? 1 : 0;
+			antes3 += b1 || buscaDeAntesAcha(r, mx, mz, cx, cz) || buscaDeAntesAcha(r, mx, mz, cx, cz) ? 1 : 0;
+			boolean g1 = buscaDeAgoraAcha(r, mx, mz, cx, cz);
+			agora1 += g1 ? 1 : 0;
+			agora3 += g1 || buscaDeAgoraAcha(r, mx, mz, cx, cz) || buscaDeAgoraAcha(r, mx, mz, cx, cz) ? 1 : 0;
+		}
+		return new double[] {antes1 / (double) n, antes3 / (double) n, agora1 / (double) n, agora3 / (double) n};
+	}
+
+	@Test
+	void aBuscaAchaOComodo5x5() {
+		double[] a10 = chance(10.0, 20261203L);
+		double[] a16 = chance(16.0, 20261204L);
+		String conta = String.format(java.util.Locale.ROOT,
+				"o cômodo 5 x 5 a 10 blocos: antes %.1f%% numa busca, %.1f%% em 3 (erra as 3: %.1f%%); agora %.1f%% numa, %.1f%% em 3. "
+						+ "A 16 blocos: antes %.1f%% numa, %.1f%% em 3; agora %.1f%% numa, %.1f%% em 3",
+				100 * a10[0], 100 * a10[1], 100 * (1 - a10[1]), 100 * a10[2], 100 * a10[3], 100 * a16[0], 100 * a16[1], 100 * a16[2],
+				100 * a16[3]);
+		System.out.println("[busca] " + conta);
+		// antes (o medido do agente de 03/12/2026: ~35% erravam as 3 primeiras)
+		assertTrue(a10[0] > 0.2 && a10[0] < 0.4, conta);
+		assertTrue(1 - a10[1] > 0.25 && 1 - a10[1] < 0.45, conta);
+		// agora: o cômodo inteiro no disco nunca escapa; a 16, metade dele fica fora do disco (o caminho de 256 nós não passa dos 16) e a
+		// metade de dentro tem ~12 colunas: a grade de 1 em 25 acha em ~46% (o teto dessa densidade é 12/25), o triplo de antes
+		assertEquals(1.0, a10[2], 1e-9, conta);
+		assertEquals(1.0, a10[3], 1e-9, conta);
+		assertTrue(a16[2] > 0.4 && a16[3] > 0.8, conta);
+		assertTrue(a16[2] > 2.5 * a16[0] && a16[3] > 2 * a16[1], conta);
+	}
+
+	@Test
+	void aGradeDoPerto() {
+		for (int fx = 0; fx < 5; fx++) {
+			for (int fz = 0; fz < 5; fz++) {
+				int[] g = AbrigoDoNether.grade(7, -3, fx, fz);
+				int n = g.length / 2;
+				assertTrue(n >= 29 && n <= 36, "as colunas da grade: " + n);
+				int antes = -1;
+				for (int k = 0; k < g.length; k += 2) {
+					int dx = g[k] - 7;
+					int dz = g[k + 1] + 3;
+					int d2 = dx * dx + dz * dz;
+					assertTrue(d2 > 0 && d2 <= 256, "dentro do disco de 16, sem a própria");
+					assertTrue(d2 >= antes, "do perto para o longe");
+					antes = d2;
+					assertEquals(fx, Math.floorMod(g[k], 5));
+					assertEquals(fz, Math.floorMod(g[k + 1], 5));
+				}
+			}
+		}
+	}
+
+	@Test
+	void aPistaDoVizinhoCaiNoComodo() {
+		// de qualquer coluna de um cômodo 5 x 5 (a reserva do vizinho), alguma das 8 em volta, a 2 ou mais dela, cai dentro
+		for (int px = -2; px <= 2; px++) {
+			for (int pz = -2; pz <= 2; pz++) {
+				boolean alguma = false;
+				for (int[] o : AbrigoDoNether.EM_VOLTA_DA_PISTA) {
+					boolean longeDaReserva = o[0] * o[0] + o[1] * o[1] >= 4;
+					alguma |= longeDaReserva && dentro(px + o[0], pz + o[1], 0, 0);
+				}
+				assertTrue(alguma, "a reserva em " + px + ", " + pz);
+			}
+		}
+	}
+
 	@Test
 	void aVelocidadeEOSomPorMob() {
 		int tocam = 0;

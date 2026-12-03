@@ -83,6 +83,50 @@ public final class AbrigoDoNether {
 		return new int[] {de, ate};
 	}
 
+	// ---------------------------------------------------------------- as colunas de uma busca (a revisão da busca, 03/12/2026)
+
+	/**
+	 * A GRADE da busca: as colunas (x, z) com {@code x ≡ fx} e {@code z ≡ fz} (mód. {@link ParametrosDoNether#ABRIGO_PASSO}) a até
+	 * {@link ParametrosDoNether#ABRIGO_RAIO} de (bx, bz), da mais perto à mais longe, sem a própria (bx, bz). Devolve os pares juntos: {x0, z0,
+	 * x1, z1, ...}. Com o passo 5, todo quadrado de 5 x 5 colunas tem exatamente uma coluna de cada fase: o cômodo de 5 x 5 inteiro dentro do
+	 * disco nunca escapa (antes, 12 colunas sorteadas: a chance de errar o miolo de 5 x 5 a 10 blocos era de ~70% por busca). A fase muda a
+	 * cada busca (sorteada), e buscas seguidas olham colunas diferentes.
+	 */
+	public static int[] grade(int bx, int bz, int fx, int fz) {
+		int passo = ABRIGO_PASSO;
+		int r = ABRIGO_RAIO;
+		int x0 = bx - r + Math.floorMod(fx - (bx - r), passo);
+		int z0 = bz - r + Math.floorMod(fz - (bz - r), passo);
+		int n = 0;
+		long[] chaves = new long[(2 * r / passo + 2) * (2 * r / passo + 2)];
+		for (int x = x0; x <= bx + r; x += passo) {
+			for (int z = z0; z <= bz + r; z += passo) {
+				int dx = x - bx;
+				int dz = z - bz;
+				int d2 = dx * dx + dz * dz;
+				if (d2 == 0 || d2 > r * r) {
+					continue;
+				}
+				// a chave ordena pela distância; o índice (dx, dz) vai nos bits de baixo
+				chaves[n++] = ((long) d2 << 32) | ((long) (dx + 512) << 16) | (dz + 512);
+			}
+		}
+		java.util.Arrays.sort(chaves, 0, n);
+		int[] xz = new int[2 * n];
+		for (int k = 0; k < n; k++) {
+			xz[2 * k] = bx + (int) ((chaves[k] >>> 16) & 0xFFFF) - 512;
+			xz[2 * k + 1] = bz + (int) (chaves[k] & 0xFFFF) - 512;
+		}
+		return xz;
+	}
+
+	/**
+	 * As colunas em volta de uma PISTA (o lugar que um vizinho achou): o próprio lugar (a reserva pode ter soltado) e as 8 a 2 blocos (o
+	 * vizinho reservado fica a 2 ou mais: {@link ParametrosDoNether#ABRIGO_ENTRE}). Num cômodo de 5 x 5, de qualquer coluna dele, pelo menos
+	 * uma das 8 cai dentro (em cada eixo, o +2 ou o -2 fica no cômodo).
+	 */
+	public static final int[][] EM_VOLTA_DA_PISTA = {{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}, {2, 2}, {-2, -2}, {2, -2}, {-2, 2}};
+
 	// ---------------------------------------------------------------- no mundo
 
 	/**

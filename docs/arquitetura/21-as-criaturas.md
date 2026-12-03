@@ -3158,8 +3158,13 @@ o `:criaturas:test` 185 e o `:terra:test` 35, sem falha.
   saem; o piglin ganha o `HUNTED_RECENTLY` até o fim da noite (não caça o hoglin) e a tag `devilsden_caca_da_noite` (a revisão de
   03/12/2026: a memória vai ao disco com o piglin e o estado não; no `ENTITY_LOAD`, o piglin com a tag e sem estado perde a memória e a tag,
   o descarregado à noite e carregado de dia volta a caçar).
-- **`BUSCANDO`:** pede a busca à fila. A fila lê no máximo 136 células por tique entre todas as buscas; cada busca é de 12 colunas (a 1ª é a
-  do próprio mob; as outras, sorteadas num disco de 16), cada coluna de pés + 8 a pés − 8 abaixo do mapa de alturas (no máximo 17 células).
+- **`BUSCANDO`:** pede a busca à fila. A fila lê no máximo 136 células por tique entre todas as buscas; cada coluna de pés + 8 a pés − 8
+  abaixo do mapa de alturas (no máximo 17 células). O PLANO da busca (a revisão da busca, 03/12/2026; antes, 12 colunas: a do mob e 11
+  sorteadas num disco de 16): a coluna do próprio mob; as 9 colunas em volta de cada uma das 2 PISTAS mais perto (o lugar que um vizinho do
+  mesmo tipo achou nesta noite, a até 16: o próprio lugar e as 8 a 2 blocos; achou ali, a busca conclui sem a grade); a GRADE de passo 5
+  numa fase sorteada, do perto para o longe (30 a 34 colunas no disco de 16; todo cômodo de 5 × 5 inteiro no disco tem uma coluna dela). Na
+  conclusão, das 3 melhores candidatas vale a 1ª com o CAMINHO que chega (o `createPath` do mob e o `canReach`; 2 conferências por tique
+  entre todas as buscas; sem orçamento, a busca espera na cabeça da fila); a que não chega vai aos recusados, a que chega vira pista.
   Achou → `FUGINDO`; 3 buscas sem lugar → `SEM_ABRIGO`. Cada busca leva a GERAÇÃO do estado do mob; a busca largada no meio (o golpe do
   pesadelo, a recusa, a saída) sobe a geração, e a da fila com outra geração sai sem concluir (a revisão de 03/12/2026: nunca duas buscas
   do mesmo mob na fila).
@@ -3174,7 +3179,9 @@ o `:criaturas:test` 185 e o `:terra:test` 35, sem falha.
   se confere (o teto e o céu): o jogador quebrou o teto → `BUSCANDO`.
 - **`SEM_ABRIGO`:** foge do pesadelo mais perto (o que o feriu ou o que está a até 24; o `DefaultRandomPos.getPosAway`, 16 blocos); sem
   pesadelo, o piglin DENTRO da cidade anda 16 blocos para outro lado (a praça aberta: a 11.7) e o de fora vai ao povoado mais perto; o
-  hoglin ao povoado a até 96, aos pedaços de 16; nova busca a cada 5 s, em volta de onde ele estiver.
+  hoglin ao povoado a até 96, aos pedaços de 16; antes disso tudo (fora a fuga do pesadelo), a PISTA mais perto do mesmo tipo a até 48
+  puxa, aos pedaços de 16 (a revisão da busca, 03/12/2026); nova busca a cada 2 s (era 5 s), em volta de onde ele estiver; a pista olhada
+  numa busca sem lugar vai aos recusados dele.
 - **O alvo do wither e do ghast** se filtra a cada tique (`alvoPermitido`); o golpe do pesadelo e o do jogador neles se leem pelo
   `getLastHurtByMob`.
 - **O revide** ao jogador vale por uma janela própria de 200 tiques desde o golpe (`NoiteDoNether.REVIDE`; o `wasHurtBy` do piglin e do
@@ -3221,7 +3228,8 @@ O mob do Nether não revida o pesadelo (as injeções); o pesadelo não morre: e
 
 - `/dd nether noite estado RAIO NOME` (o `noite.json`), `/dd nether noite relogio N|off`, `/dd nether noite despawn on|off`
   ([[05-ferramentas-de-teste]]); o `lab/mede_noite_nether.py` junta a série ([[01-ambiente]]).
-- Os testes de unidade: `NoiteDoNetherTest` (terra, 6), `AbrigoDoNetherTest` (6), `DespawnDaNoiteTest` (3), `RegraDaHoraTest` (1) (as Ruínas),
+- Os testes de unidade: `NoiteDoNetherTest` (terra, 6), `AbrigoDoNetherTest` (9; os 3 da revisão da busca: a chance de
+  achar o cômodo de 5 × 5, a grade e a pista), `DespawnDaNoiteTest` (3), `RegraDaHoraTest` (1) (as Ruínas),
   `PresaTest` (3) e `AsDuasNoitesTest` (1) (o criaturas). Os 10 `GameTestsE4` (o dev; o 10º, da revisão de 03/12/2026: o revide do hoglin
   passa dos 100 tiques e o acuado conta do abrigo) e os roteiros `topo-nether-e4-*`.
 - O `noite.json` traz o `uuid` de cada mob e os `removidos` (cada marcado que saiu do mundo na janela: o motivo do jogo, a causa da morte,
@@ -3230,7 +3238,7 @@ O mob do Nether não revida o pesadelo (as injeções); o pesadelo não morre: e
 ### 11.7 O que o medido mostrou
 
 Medido em 03/12/2026 (o ramo `topo-e4`, a semente 20261003, os roteiros `topo-nether-e4-*`; as saídas em
-`C:/Users/pedro/.devilsden-build-topo-e4/run/saida/e4_*` e as cópias das rodadas em `rodada2-saida` a `rodada8-saida` ao lado).
+`C:/Users/pedro/.devilsden-build-topo-e4/run/saida/e4_*` e as cópias das rodadas em `rodada2-saida` a `rodada11-saida` ao lado).
 **NÃO aprovado: a régua do pânico não passou** (a trava de coerência: os números vão ao dono). A revisão de 03/12/2026 (os 3 críticos) está
 no fim desta seção; ela corrige números de cima (marcados com ⚑).
 
@@ -3316,6 +3324,55 @@ que vira SEM_ABRIGO, o ghast com a linha livre, o despawn do jogo só sem o sort
   rodadas. ⚑ Mas há 1 tique acima de 50 ms em 2 das 4 medidas da noite (61,0 no pico, 64,3 na tarde), e no mesmo minuto o pior do
   condutor foi < 0,6 ms: o custo veio de fora dele (sem o perfil do servidor, a causa não foi achada; a hipótese é o caminho do cérebro, o
   `MoveToTargetSink`, a partir dos `WALK_TARGET` repostos). Vai ao dono junto da régua.
+
+**A revisão da busca (03/12/2026, 04:00 a 05:00; o ramo `topo-e4`)**: o pedido "um piglin perto de um abrigo válido quase sempre o acha",
+sem mudar o critério do lugar (a 11.3). O código: a GRADE de passo 5, as PISTAS dos vizinhos, o SEM_ABRIGO que busca a cada 2 s e anda
+para a pista, e a conferência do CAMINHO na conclusão (a 11.2; os números novos são PROPOSTA no `ParametrosDoNether`). As rodadas: a 9ª
+(a grade e as pistas, sem a conferência), a 10ª e a 11ª (o código final); as cópias em `rodada9-saida` a `rodada11-saida`. O critério e a
+conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_nether.py`).
+
+- **A conta da busca** (o `AbrigoDoNetherTest.aBuscaAchaOComodo5x5`, 40.000 sorteios do rumo e da posição; as 25 colunas do miolo servem):
+  o cômodo de 5 × 5 com o centro a **10 blocos**: antes **29,3%** numa busca e 64,7% em 3 (erra as 3 em **35,3%**); agora **100%** numa
+  (a grade de passo 5 tem uma coluna em todo quadrado de 5 × 5). A **16 blocos** (metade do cômodo fora do disco: o caminho de 256 nós não
+  passa dos 16): antes **15,3%** numa e 38,7% em 3; agora **46,4%** numa e **83,7%** em 3 (o teto dessa densidade é ~12 colunas de 25).
+  A busca lê de 30 a 34 colunas da grade (antes 12), mais 9 por pista.
+- **A 9ª rodada mostrou o defeito seguinte**: dos **18** da coorte, abrigados **8 (44,4%) em 12.600** e **10 (55,6%) em 13.000**; fora do
+  abrigo pelo estado 4; SEM_ABRIGO 2; ausentes 2 (1 descartado, 1 morto de queda). Os SEM_ABRIGO por não achar caíram (antes 3 piglins
+  com 3 a 9 buscas sem lugar; agora só o do telhado a y 143, sem lugar a ±8 de altura), mas os FUGINDO que nunca chegavam subiram: 3
+  parados 50 s no mesmo bloco com o lugar a 6 a 14 blocos. Um deles, lido no save: o PEITORIL de uma janela quebrada (o reboco em y 65 e
+  as vidraças em y 66 e 67, em -2742 -4601): o piglin sobe no peitoril a caminho de um lugar do outro lado da parede e fica. No desempenho
+  da 9ª, os FUGINDO foram de 4 a 12 para 18 a 30 e o tique do servidor subiu (a tarde 7,92 e **8,35 ms** contra a base 6,66 e 5,20: a
+  2ª passa da régua de base + 3); o condutor ficou em 0,07 a 0,15 ms de média: o custo veio dos caminhos do cérebro.
+- **Por isso a conferência do caminho** (o `createPath` e o `canReach` das 3 melhores, 2 por tique): na 10ª e na 11ª, de 254 e 315
+  caminhos conferidos, **199 e 260 (78% e 83%) não chegavam**: o lugar com teto e céu ≤ 12 achado a até 16 blocos quase sempre fica do
+  outro lado de uma parede ou num andar sem escada.
+- **O pânico com o código final**, contra a 7ª rodada (antes: **21** da coorte, **61,9%** em 12.600, **71,4%** em 13.000, fora do abrigo
+  pelo estado 3, SEM_ABRIGO 3, 0 ausentes, a mediana 5,55 s, o p90 22,3 s):
+
+  | rodada | coorte | abrigados em 12.600 | em 13.000 | fora pelo estado (13.000) | SEM_ABRIGO | ausentes | mediana | p90 |
+  |---|---|---|---|---|---|---|---|---|
+  | 7ª (antes) | 21 | 13 (61,9%) | 15 (71,4%) | 3 | 3 | 0 | 5,55 s | 22,3 s |
+  | 10ª (agora) | 19 | 13 (68,4%) | 13 (68,4%) | **0** | 2 | 4 | 1,8 s | 7,3 s |
+  | 11ª (agora) | 23 | 13 (56,5%) | 14 (60,9%) | 1 | 5 | 3 | 1,68 s | 14,3 s |
+
+  **A régua (80%) NÃO passa** em nenhuma; a de 0 fora do abrigo passa na 10ª e não na 11ª. A mediana e o p90 caíram (o lugar conferido
+  chega). O que segura a régua agora não é a busca: (1) os **ausentes** (4 e 3): todos DESCARTADOS (o motivo do jogo), de 38 a 69 blocos do
+  jogador, com o relógio entre 12.010 e 12.210, vistos pela última vez em DIA (dentro da rampa de até 300 tiques: o sorteio do despawn do
+  jogo, 1 em 800 por tique, no mob parado antes de a fuga dele começar; o mixin só vale num estado da fuga; na 7ª foram 0); fora deles, 13 de 15 (86,7%) e 14 de 20 (70%); (2) os SEM_ABRIGO sem lugar que
+  chegue: os do telhado (y 106 e 153) e os da rua parados 20 s ou mais (5 na 10ª, 7 na 11ª). Vai ao dono: o despawn do mob de DIA no
+  crepúsculo e o telhado sem descida.
+- **O desempenho com o código final** (a 10ª, o mesmo roteiro da 4ª de cima): a base 5,99 e 5,21 ms; o pico do anoitecer **5,51 e 5,54**
+  (p99 7,8 e 7,6; o pior 25,4 e 50,3); a tarde **6,14 e 5,76** (p99 19,1 e 8,7; o pior 50,0 e 11,7). A régua (a média ≤ a base + 3, o p99
+  < 50) passa; 1 tique de 50,0 e 1 de 50,3 ms (antes 61,0 e 64,3). Os abrigados no minuto: 13, 18, 28 e 31 de 48 a 56 (antes 12, 12, 7 e
+  25 de 49 a 58). **O condutor ficou mais caro**: a média 0,12 a 0,33 ms (antes 0,04 a 0,08), o pior **5,8 ms** no 1º minuto (antes 7,5)
+  e **2,2 a 2,6 ms** depois (antes 0,29 a 0,54): as conferências de caminho, no máximo 2 por tique. No pânico, o pior do condutor no 1º
+  minuto: **9,6 e 10,8 ms** (antes 7,6), a média 0,14 e 0,16 ms.
+- **Os testes**: o nether das Ruínas 22 de 22 na vaga leve (o `AbrigoDoNetherTest` 9). O `:dev:runGametest` (a vaga1): na 1ª e na 2ª
+  rodada, 245 de 246: o `GameTestsE2.oPiglinQueVesteFicaPersistente` com o piglin nascido de peitoral de OURO (o equipamento sorteado do
+  jogo pelo random do mundo, que a busca nova também gasta; o de ferro ficou no chão); o conserto é do TESTE (o encaixe do peito vazio
+  antes, como o GameTest 5 da etapa 4; a medida não muda). Depois: **246 de 246 em 2 rodadas** (04:52 e 04:53; o piglin do
+  `oPiglinAchaOAbrigo` abrigado em 54 e 70 tiques). O tique lento do condutor no servidor de testes (63 a 79 ms, 2 vivos) já existia
+  antes da revisão (os logs das 03:39, 04:00 e 04:01).
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição

@@ -1,6 +1,6 @@
 ---
 title: Topo do Nether, etapa 4 — a especificação (a noite: a fuga para os abrigos, o despawn fora da vista, os pesadelos contra os mobs do Nether)
-atualizado: 02/12/2026
+atualizado: 03/12/2026
 cobre: a especificação da etapa 4 da mudança de rota (à noite os 4 mobs do Nether fogem dos pesadelos para os abrigos: os prédios dos assentamentos, as cavernas, qualquer lugar coberto; o jogador vê os piglins correndo para dentro; fora do alcance de rastreio eles somem; os pesadelos atacam qualquer mob do Nether e seguem só de noite e afastados pela luz), escrita só com leitura e gravada pelo implementador com as decisões do agente e as correções dos críticos; o pedido é o 00-pedido.md (a seção A noite); a base é o ramo topo-e3; a implementação está no ramo topo-e4
 ---
 
@@ -25,6 +25,16 @@ cobre: a especificação da etapa 4 da mudança de rota (à noite os 4 mobs do N
 > wither e do ghast); (9) o preso que troca de lugar 3 vezes sem sair de 2 blocos vira SEM_ABRIGO; (10) o ghast só aceita o ponto com a
 > linha reta livre (senão os desvios e a subida reta); (11) cada busca leva uma geração (nunca duas do mesmo mob na fila); (12) o piglin
 > com a caça da noite ganha uma tag que vai ao disco (o `HUNTED_RECENTLY` sai no `ENTITY_LOAD` se o estado se perdeu).
+> **Da revisão da busca (03/12/2026, a situação de agora):** (13) a busca não sorteia mais 12 colunas: a coluna do mob, as colunas em volta
+> das 2 PISTAS mais perto (o lugar que um vizinho achou) e a GRADE de passo 5 do perto para o longe (30 a 34 colunas; o cômodo de 5 × 5 a
+> 10 blocos: achado em 100% das buscas, antes 29,3%; a 16 blocos, 46,4%, antes 15,3%); (14) na conclusão, vale a melhor candidata com o
+> CAMINHO que chega (o `canReach`, 2 conferências por tique): 78% e 83% das candidatas não chegavam; (15) o SEM_ABRIGO busca a cada 2 s
+> (era 5 s, a 3.6) e anda para a pista mais perto a até 48. A régua do pânico **ainda NÃO passa** (a coorte de 12.000: 68,4% em 12.600 e
+> em 13.000 na 10ª rodada, 56,5% e 60,9% na 11ª, contra 61,9% e 71,4% na 7ª; fora do abrigo pelo estado 0 e 1); o que a segura agora são
+> os piglins da coorte DESCARTADOS pelo sorteio do jogo antes da fuga deles começar (4 e 3) e os SEM_ABRIGO sem lugar que chegue (o
+> telhado sem descida). A mediana até abrigar caiu para 1,8 e 1,7 s. O condutor ficou mais caro (a média 0,12 a 0,33 ms, o pior 2,2 a 2,6
+> ms depois do 1º minuto; no 1º minuto 5,8 a 10,8 ms); o desempenho passa na régua. Os números em [[../../../arquitetura/21-as-criaturas]],
+> a 11.7 ("A revisão da busca").
 
 > **As decisões de 02/12/2026 (o agente, com o padrão de cada pergunta; o dono pode mudar qualquer uma; as perguntas vão a ele, seção 11):**
 > 1. **O ghast sobe e se afasta** ao anoitecer (24 a 40 blocos acima do chão, 32 mais longe do jogador mais perto) e some quando sai do
@@ -213,7 +223,8 @@ Cada injeção só com `RegrasDoNether.ativo(level)` e o mob marcado:
 **A busca:** colunas sorteadas num disco de `ABRIGO_RAIO` = **16** blocos (PROPOSTA = o `FOLLOW_RANGE` 16 do piglin, do hoglin e do wither:
 o `PathNavigation`, l. 59, limita o caminho a 16 × 16 = 256 nós). Em cada coluna, de pés + 8 a pés − 8 (a correção: no máximo 17 células),
 abaixo do mapa de alturas `MOTION_BLOCKING`; o teste barato (a luz do céu e o teto) primeiro, o `isSpawnPositionOk` e o `noCollision` só
-na candidata. Por busca, no máximo `ABRIGO_COLUNAS` = **12** colunas (PROPOSTA), espalhadas pelos tiques (seção 7).
+na candidata. Por busca, no máximo `ABRIGO_COLUNAS` = **12** colunas (PROPOSTA), espalhadas pelos tiques (seção 7). ⚑ Mudado na revisão
+da busca (03/12/2026; o desvio 13 do topo): a grade de passo 5, as pistas e a conferência do caminho no lugar das 12 sorteadas.
 
 **Quem cabe onde** (as caixas do `EntityType`, conferidas):
 
@@ -250,7 +261,7 @@ na candidata. Por busca, no máximo `ABRIGO_COLUNAS` = **12** colunas (PROPOSTA)
 
 | mob | o recurso (PROPOSTA) |
 |---|---|
-| piglin | anda para o centro do disco do povoado mais perto (já está dentro de um quase sempre), buscando de novo a cada 5 s |
+| piglin | anda para o centro do disco do povoado mais perto (já está dentro de um quase sempre), buscando de novo a cada 5 s (⚑ os desvios 2 e 15 do topo: 16 blocos para outro lado, a pista dos vizinhos, a busca a cada 2 s) |
 | hoglin | o povoado mais perto a até 96 blocos (`LugarDoNether.discosPerto`, sem planta): corre para ele, buscando no caminho; sem povoado, para longe do PESADELO mais perto (`DefaultRandomPos.getPosAway`, 16 blocos), até sair do alcance e sumir (seção 5) |
 | wither skeleton | para longe do PESADELO mais perto, buscando no caminho; sem pesadelo perto, fica |
 
