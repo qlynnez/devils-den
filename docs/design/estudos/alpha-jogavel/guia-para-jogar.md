@@ -12,7 +12,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.7.zip`, com o jar `devilsden-0.2.7+1.20.1.jar`
   (MD5 `543724ab2a5c47633223117853858ae6`), provado no servidor em 03/12/2026 (os 262 GameTests passaram). Ela já traz tudo da 0.2.4, da
   0.2.5 e da 0.2.6, que ficaram prontas em 02/12/2026 e não chegaram a ser instaladas, e as 5 etapas do topo do Nether.
-- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. O perfil novo ainda não existe.
+- **O perfil: Devils Den teste 20261203.** O agente o importou em 03/12/2026, às 08:45, com o seu sim ("pode parar essa frente de trabalho e importar essa nova versão"), pelo controle do computador: All Files com a caixa marcada; os 6 mods; o jar com o MD5 `543724ab…` do pacote provado; a memória do perfil em 6.144 MB (Custom RAM Allocation). O lampião fica como a tocha: na mão, só ilumina com os gráficos realistas (o dono, 03/12/2026). Para jogar: **Minecraft → My Modpacks**, o perfil **Devils Den teste 20261203**, **Play**, e crie um **mundo novo**.
 - **O que muda na 0.2.7 (as 5 etapas do topo do Nether):**
   - **O céu vermelho:** o céu fica vermelho, com o tom do bioma: amarelado nos desertos e roxo nos vulcões.
   - **Sem sol nem lua:** não há sol, lua, estrelas nem nuvens.
