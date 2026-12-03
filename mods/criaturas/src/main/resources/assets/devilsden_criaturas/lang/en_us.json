@@ -1,4 +1,9 @@
 {
+	"block.devilsden_criaturas.lampiao": "Hurricane Lamp",
+	"block.devilsden_criaturas.lampiao_apagado": "Burnt-Out Hurricane Lamp",
+	"item.devilsden_criaturas.lampiao.resta": "%s min of flame left",
+	"item.devilsden_criaturas.lampiao.parada": "The flame only burns while the lamp is placed",
+	"item.devilsden_criaturas.lampiao_apagado.dica": "Place it and relight it with a torch",
 	"block.devilsden_criaturas.tocha_baixa": "Dying Torch",
 	"block.devilsden_criaturas.tocha_baixa_almas": "Dying Soul Torch",
 	"block.devilsden_criaturas.tocha_queimada": "Burnt Torch",

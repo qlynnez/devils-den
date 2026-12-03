@@ -530,4 +530,17 @@ class RoteiroTest {
 		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades a/b")));
 		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades")));
 	}
+
+	/** O passo "usar X Y Z FACE [secundaria]" (o Topo do Nether, etapa 3, 02/12/2026): depois do mundo; a face do jogo; a mão secundária. */
+	@Test
+	void oPassoUsar() {
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_e3 20261003", "usar 3 200 4 up", "usar ~1 ~-1 ~ north secundaria", "sair"));
+		assertEquals("usar", passos.get(1).acao());
+		assertEquals(5, passos.get(2).args().size());
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("usar 1 2 3 up", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 3 cima")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 up")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 3 up esquerda")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar x 2 3 up")));
+	}
 }

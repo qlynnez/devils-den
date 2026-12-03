@@ -1,0 +1,46 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.3 e 10): "QUEBRADO, PODE SER USADO NA MAO" (o dono): A LUZ NA MAO, sem o shader [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris; as fotos e3s_*]
+# (a copia topo-nether-e3-mao-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos e3s_mao_*). Uma sala fechada de pedra (9 x 9 x 4
+# por dentro, no alto: o y 200), a meia-noite, o brilho padrao (0,5). O jogador no meio, olhando o chao a 3 blocos; uma foto com cada coisa
+# na mao: nada, a tocha, o lampiao aceso, o lampiao apagado e o aceso na mao SECUNDARIA. O lab/mede_lampiao.py mede a luma media do chao
+# (o recorte de baixo). Sem o shader: os 5 iguais a mao vazia (a Q44 deixou fora o mod de luz na mao: e' o FATO que vai ao dono). Com o
+# shader: o aceso >= a tocha x 0,95 e >= 3 x a mao vazia; o apagado igual a mao vazia +- 2. Os numeros, nunca a olho.
+limite 15
+mundo teste_e3s_mao 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set midnight
+comando dd nether pausar on
+distancia 8
+brilho 0.5
+comando tp @s 0.5 201 0.5 0 40
+sincronizar 2000
+esperar 100
+comando fill -5 199 -5 5 205 5 minecraft:stone
+comando fill -4 200 -4 4 203 4 minecraft:air
+comando tp @s 0.5 200 0.5 0 40
+sincronizar 300
+esperar 100
+olhar 0 0.5 200 3.5
+comando item replace entity @s weapon.offhand with minecraft:air
+comando item replace entity @s weapon.mainhand with minecraft:air
+esperar 60
+foto e3s_mao_vazia
+comando item replace entity @s weapon.mainhand with minecraft:torch
+esperar 60
+foto e3s_mao_tocha
+comando item replace entity @s weapon.mainhand with devilsden_criaturas:lampiao
+esperar 60
+foto e3s_mao_aceso
+comando item replace entity @s weapon.mainhand with devilsden_criaturas:lampiao_apagado
+esperar 60
+foto e3s_mao_apagado
+comando item replace entity @s weapon.mainhand with minecraft:air
+comando item replace entity @s weapon.offhand with devilsden_criaturas:lampiao
+esperar 60
+foto e3s_mao_secundaria
+comando item replace entity @s weapon.offhand with minecraft:air
+esperar 60
+foto e3s_mao_vazia_fim
+sair

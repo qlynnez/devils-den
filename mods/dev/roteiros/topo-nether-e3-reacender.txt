@@ -1,0 +1,62 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.3): "APAGADO, REACENDE COM O BOTAO DIREITO, COM UMA TOCHA ACESA NA MAO, NO
+# LAMPIAO POSTO NO BLOCO; A DURACAO VOLTA A 5 VEZES" (o dono). Em SOBREVIVENCIA, numa laje no alto: o lampiao posto pela mao (o "usar") e
+# apagado pelo "dd criatura abrigo tocha relogio 3" (o relogio de 3 s: a chama baixa no 1o pulso, o apagar no 2o). Com 4 tochas na mao,
+# o clique direito de verdade no lampiao (o "usar" na face norte dele): r1, o estado (o aceso com o resto 36.000 +- 40, nenhuma tocha nos 6
+# vizinhos e no raio) e o inventario (as 4 tochas seguem 4). Apaga de novo: a mao vazia (r2) e o graveto (r3) nao mudam nada; a tocha das
+# almas (r4) reacende. Agachado o jogo nao chama o use do bloco (a tocha iria ao lado): o "usar" nao agacha. O diretor do Nether pausado.
+limite 15
+mundo teste_e3_reacender 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 6 199 6 minecraft:smooth_stone
+comando fill -6 200 -6 6 204 6 minecraft:air
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 200
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando clear @s
+comando dd lampiao dar 0
+esperar 10
+usar 0 199 3 up
+esperar 20
+comando dd criatura abrigo tocha relogio 3
+esperar 160
+comando dd lampiao estado 8 e3_r0
+foto e3_r0_apagado
+comando item replace entity @s weapon.mainhand with minecraft:torch 4
+esperar 10
+usar 0 200 3 north
+esperar 20
+comando dd lampiao estado 8 e3_r1
+comando dd lampiao inventario e3_r1
+foto e3_r1_reaceso
+comando dd criatura abrigo tocha relogio 3
+esperar 160
+comando item replace entity @s weapon.mainhand with minecraft:air
+esperar 10
+usar 0 200 3 north
+esperar 20
+comando dd lampiao estado 8 e3_r2
+comando item replace entity @s weapon.mainhand with minecraft:stick 1
+esperar 10
+usar 0 200 3 north
+esperar 20
+comando dd lampiao estado 8 e3_r3
+comando item replace entity @s weapon.mainhand with minecraft:soul_torch 2
+esperar 10
+usar 0 200 3 north
+esperar 20
+comando dd lampiao estado 8 e3_r4
+comando dd lampiao inventario e3_r4
+foto e3_r4_reaceso_almas
+esperar 20
+sair

@@ -1,0 +1,423 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_criaturas:block/lampiao_apagado",
+    "lampiao": "devilsden_criaturas:block/lampiao_apagado"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lampiao"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#lampiao"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            1
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        12,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            13,
+            7
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            13,
+            7
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            13,
+            7
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            13,
+            7
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        5,
+        7
+      ],
+      "to": [
+        9,
+        8,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            8,
+            2,
+            10
+          ],
+          "texture": "#lampiao"
+        },
+        "north": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            2,
+            11
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lampiao"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ],
+          "texture": "#lampiao"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        13,
+        6.5
+      ],
+      "to": [
+        9.5,
+        14.5,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ],
+          "texture": "#lampiao"
+        },
+        "north": {
+          "uv": [
+            0,
+            1,
+            3,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            3,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            3,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            0,
+            1,
+            3,
+            2.5
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        7.75,
+        14.5,
+        7.75
+      ],
+      "to": [
+        8.25,
+        16,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            1.5,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            1.5,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            1,
+            1,
+            1.5,
+            2.5
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            1,
+            1,
+            1.5,
+            2.5
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    },
+    {
+      "from": [
+        7.75,
+        8,
+        7.75
+      ],
+      "to": [
+        8.25,
+        8.75,
+        8.25
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "texture": "#lampiao"
+        },
+        "north": {
+          "uv": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "texture": "#lampiao"
+        },
+        "south": {
+          "uv": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "texture": "#lampiao"
+        },
+        "east": {
+          "uv": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "texture": "#lampiao"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "texture": "#lampiao"
+        }
+      }
+    }
+  ]
+}

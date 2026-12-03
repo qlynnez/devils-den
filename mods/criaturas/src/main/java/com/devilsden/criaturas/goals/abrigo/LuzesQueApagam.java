@@ -7,6 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.blocos.BlocosDasLuzes;
+import com.devilsden.criaturas.lampiao.BlocoDoLampiao;
+import com.devilsden.criaturas.lampiao.Lampiao;
+import com.devilsden.criaturas.lampiao.TempoDoLampiao;
 import com.devilsden.criaturas.noite.LugarDeNascer;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -59,6 +62,11 @@ import net.minecraft.world.phys.Vec3;
  * <li><b>o pilar que afunda</b> leva o relógio junto ({@link #mover}, no {@code RoerOAbrigo}).</li>
  * </ul>
  * Ela nunca apaga nada (a Q12): quem apaga é o tempo e a chuva. Os números são PROPOSTA (o padrão do integrador, 26/11/2026).
+ * <p>
+ * Desde o Topo do Nether, etapa 3 (02/12/2026), o LAMPIÃO ({@link Lampiao}) é mais um tipo: o relógio vem do item (o
+ * {@code BlocoDoLampiao.setPlacedBy}, não o sorteio do {@link #aoPor}), a chama baixa é a propriedade {@code baixa} do próprio bloco (a luz
+ * 15 cai para 11, na janela de 60 a 120 s), a chuva não o apaga, o apagar vira o {@code lampiao_apagado} com o som da vela, e o tempo volta
+ * ao item no loot (a função {@code tempo_do_lampiao}).
  */
 public final class LuzesQueApagam {
 	/** O anexo do chunk: devilsden_criaturas:relogios. Registrado no onInitialize (antes do 1º chunk lido do disco). */
@@ -92,7 +100,9 @@ public final class LuzesQueApagam {
 		/** a lanterna e a das almas (no chão e penduradas) */
 		LANTERNA(false),
 		/** a abóbora acesa */
-		ABOBORA(false);
+		ABOBORA(false),
+		/** o lampião aceso (a chama inteira ou baixa; o Topo do Nether, etapa 3): a vela atrás do vidro, a chuva não o apaga */
+		LAMPIAO(false);
 
 		/** A chuva a apaga (a chama exposta); a da lanterna e a da abóbora ficam dentro. */
 		public final boolean apagaNaChuva;
@@ -117,6 +127,7 @@ public final class LuzesQueApagam {
 		}
 		iniciada = true;
 		BlocosDasLuzes.registrar();
+		Lampiao.registrar();
 		Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, LuzInteira.ID, LuzInteira.TIPO);
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> LugarDeNascer.zerarMedida());
 	}
@@ -133,17 +144,23 @@ public final class LuzesQueApagam {
 		if (b == Blocks.JACK_O_LANTERN) {
 			return Tipo.ABOBORA;
 		}
+		if (Lampiao.aceso(b)) {
+			return Tipo.LAMPIAO;
+		}
 		return BlocosDasLuzes.baixa(b) ? Tipo.TOCHA_BAIXA : null;
 	}
 
-	/** A chama acesa que conta como FOGO na encenação (a D8 (1) da Q50 b): a tocha (acesa ou baixa) e a lanterna; a abóbora não. */
+	/** A chama acesa que conta como FOGO na encenação (a D8 (1) da Q50 b): a tocha (acesa ou baixa), a lanterna e o lampião; a abóbora não. */
 	public static boolean chamaAcesa(Block b) {
 		Tipo t = tipo(b);
-		return t == Tipo.TOCHA || t == Tipo.TOCHA_BAIXA || t == Tipo.LANTERNA;
+		return t == Tipo.TOCHA || t == Tipo.TOCHA_BAIXA || t == Tipo.LANTERNA || t == Tipo.LAMPIAO;
 	}
 
-	/** A duração sorteada de uma luz nova (a tocha de 3 a 6 min; a lanterna e a abóbora de 10 a 15). */
+	/** A duração sorteada de uma luz nova (a tocha de 3 a 6 min; a lanterna e a abóbora de 10 a 15; o lampião cheio, fixo). */
 	public static int duracao(Tipo t, RandomSource r) {
+		if (t == Tipo.LAMPIAO) {
+			return Lampiao.DURACAO;
+		}
 		return t == Tipo.TOCHA || t == Tipo.TOCHA_BAIXA ? sortear(r, TOCHA_MIN, TOCHA_MAX) : sortear(r, LANTERNA_MIN, LANTERNA_MAX);
 	}
 
@@ -172,7 +189,8 @@ public final class LuzesQueApagam {
 			return;
 		}
 		Tipo t = tipo(estado.getBlock());
-		if (t == null || t == Tipo.TOCHA_BAIXA) {
+		// o lampião ganha o relógio do item (o BlocoDoLampiao.setPlacedBy): uma só fonte, sem o sorteio
+		if (t == null || t == Tipo.TOCHA_BAIXA || t == Tipo.LAMPIAO) {
 			return;
 		}
 		darRelogio(servidor, pos, estado, duracao(t, servidor.random));
@@ -183,6 +201,11 @@ public final class LuzesQueApagam {
 	 * o {@code /dd criatura abrigo tocha relogio}). Devolve se deu (a luz que queima, no chunk carregado).
 	 */
 	public static boolean darRelogio(ServerLevel level, BlockPos lugar, BlockState estado, int resto) {
+		return darRelogio(level, lugar, estado, resto, Lampiao.aceso(estado.getBlock()) ? TempoDoLampiao.janela(level.random) : janela(level.random));
+	}
+
+	/** O mesmo, com a janela do aviso dada (o lampião: de 60 a 120 s). */
+	public static boolean darRelogio(ServerLevel level, BlockPos lugar, BlockState estado, int resto, int janela) {
 		// o tique agendado guarda a posição: a mutável do betweenClosed (o /dd) mudaria depois
 		BlockPos pos = lugar.immutable();
 		LevelChunk chunk = MarcaDoPosto.chunk(level, pos);
@@ -193,7 +216,7 @@ public final class LuzesQueApagam {
 		if (m == null) {
 			m = new RelogiosDoChunk();
 		}
-		m.por(pos.asLong(), Math.max(1, resto), janela(level.random), level.getGameTime());
+		m.por(pos.asLong(), Math.max(1, resto), janela, level.getGameTime());
 		salvar(chunk, m);
 		level.scheduleTick(pos, estado.getBlock(), PULSO);
 		return true;
@@ -265,7 +288,7 @@ public final class LuzesQueApagam {
 	}
 
 	/** As luzes com relógio a ≤ {@code raio} blocos (o /dd), com o estado delas. */
-	static List<BlockPos> comRelogioPerto(ServerLevel level, BlockPos centro, int raio) {
+	public static List<BlockPos> comRelogioPerto(ServerLevel level, BlockPos centro, int raio) {
 		List<BlockPos> achadas = new ArrayList<>();
 		for (int cx = (centro.getX() - raio) >> 4; cx <= (centro.getX() + raio) >> 4; cx++) {
 			for (int cz = (centro.getZ() - raio) >> 4; cz <= (centro.getZ() + raio) >> 4; cz++) {
@@ -341,7 +364,13 @@ public final class LuzesQueApagam {
 				fumaca(level, pos, baixa, 4);
 				proximo = baixa.getBlock();
 				AvisosDoAbrigo.avisar(null, AvisosDoAbrigo.Tipo.CHAMA_BAIXOU, pos, r.resto, nome(estado) + ", a chama baixa");
-			} else if (t == Tipo.LANTERNA || t == Tipo.ABOBORA) {
+			} else if (t == Tipo.LAMPIAO && !estado.getValue(BlocoDoLampiao.BAIXA)) {
+				// o lampião: a chama baixa no próprio bloco (a luz 15 cai para 11), o mesmo bloco no próximo tique
+				BlockState baixa = estado.setValue(BlocoDoLampiao.BAIXA, true);
+				trocar(level, pos, estado, baixa);
+				fumaca(level, pos, baixa, 4);
+				AvisosDoAbrigo.avisar(null, AvisosDoAbrigo.Tipo.CHAMA_BAIXOU, pos, r.resto, nome(estado) + ", a chama baixa");
+			} else if (t == Tipo.LANTERNA || t == Tipo.ABOBORA || t == Tipo.LAMPIAO) {
 				fumaca(level, pos, estado, 3);
 				level.playSound(null, pos, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.6F, 0.8F + level.random.nextFloat() * 0.3F);
 			}
@@ -353,14 +382,19 @@ public final class LuzesQueApagam {
 	static void apagar(ServerLevel level, BlockPos pos, BlockState estado, RelogiosDoChunk.Relogio r, String causa) {
 		tirar(level, pos);
 		trocar(level, pos, estado, apagada(estado));
-		SonsDoAbrigo.tocador().apagar(level, pos);
+		if (Lampiao.aceso(estado.getBlock())) {
+			// a vela do dono: o som da vela que se apaga
+			level.playSound(null, pos, SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+		} else {
+			SonsDoAbrigo.tocador().apagar(level, pos);
+		}
 		fumaca(level, pos, estado, 10);
 		long idade = Math.max(0L, level.getGameTime() - r.postaEm);
 		AvisosDoAbrigo.avisar(null, AvisosDoAbrigo.Tipo.TOCHA_APAGOU, pos, (int) Math.min(Integer.MAX_VALUE, idade), nome(estado) + ", " + causa);
 	}
 
 	/** Troca a luz pelo bloco novo; a marca do posto passa a ele (a luz posta continua posta). */
-	static void trocar(ServerLevel level, BlockPos pos, BlockState de, BlockState para) {
+	public static void trocar(ServerLevel level, BlockPos pos, BlockState de, BlockState para) {
 		boolean posta = MarcaDoPosto.posto(level, pos, de);
 		level.setBlock(pos, para, Block.UPDATE_ALL);
 		if (posta) {
@@ -390,6 +424,9 @@ public final class LuzesQueApagam {
 			return BlocosDasLuzes.LANTERNA_APAGADA.defaultBlockState().setValue(LanternBlock.HANGING, s.getValue(LanternBlock.HANGING)).setValue(
 					LanternBlock.WATERLOGGED, s.getValue(LanternBlock.WATERLOGGED));
 		}
+		if (Lampiao.aceso(b)) {
+			return Lampiao.apagadoComo(s);
+		}
 		if (b == Blocks.JACK_O_LANTERN) {
 			return Blocks.CARVED_PUMPKIN.defaultBlockState().setValue(CarvedPumpkinBlock.FACING, s.getValue(CarvedPumpkinBlock.FACING));
 		}
@@ -403,6 +440,9 @@ public final class LuzesQueApagam {
 			return "a tocha das almas";
 		}
 		Tipo t = tipo(b);
+		if (t == Tipo.LAMPIAO) {
+			return "o lampião";
+		}
 		if (t == Tipo.LANTERNA) {
 			return b == Blocks.SOUL_LANTERN ? "a lanterna das almas" : "a lanterna";
 		}
@@ -423,6 +463,9 @@ public final class LuzesQueApagam {
 			return new Vec3(pos.getX() + 0.5 + 0.27 * fora.getStepX(), pos.getY() + 0.9, pos.getZ() + 0.5 + 0.27 * fora.getStepZ());
 		}
 		Tipo t = tipo(b);
+		if (t == Tipo.LAMPIAO) {
+			return Lampiao.ponta(pos, s);
+		}
 		if (t == Tipo.LANTERNA) {
 			return new Vec3(pos.getX() + 0.5, pos.getY() + (s.getValue(LanternBlock.HANGING) ? 0.5 : 0.4), pos.getZ() + 0.5);
 		}

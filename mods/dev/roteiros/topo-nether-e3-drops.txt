@@ -1,0 +1,23 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 6 e 7.3): O LAMPIAO NO DROP DO PIGLIN (o 4o pool do entities/piglin.json: 8% por
+# piglin, mais 2% por nivel de Saque; aceso e cheio, a decisao 1 do agente). A tabela rolada 2.000 vezes aqui (um bioma do Devils Den) e no
+# Nether real (o drops.json: o lampiao em 8% +- 1,5 pontos; 0 no Nether real; 0 obsidiana; a carne em 100%) e 200 piglins mortos de
+# verdade (o mortes.json: pelo menos 1 lampiao; a morte pelo /kill: o Saque 0). Um mundo novo (o tipo do ermo); o diretor pausado.
+limite 15
+distancia 8
+mundo teste_e3_drops 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando dd nether pausar on
+comando gamemode creative
+sincronizar 2000
+esperar 200
+comando dd nether drops 2000 e3_drops
+esperar 40
+comando dd nether mortes 200 e3_mortes
+esperar 100
+comando dd nether drops 2000 e3_drops_b
+esperar 40
+sair

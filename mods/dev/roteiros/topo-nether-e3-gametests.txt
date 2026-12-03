@@ -1,0 +1,51 @@
+# O Topo do Nether, etapa 3 (02/12/2026; a especificacao, 7.1): os 11 GameTests da GameTestsE3 (o lampiao) no cliente, no mundo Devils
+# Den, antes do trem (o resultado no log: o /test run de cada um). Cada grupo longe do outro (o spreadplayers). O da chuva roda no bioma com
+# chuva mais perto (o /dd criatura chuva: a Floresta Morta ou o Leito Seco), como o da J4. Um mundo novo; a semente 20261003; as criaturas
+# desligadas; o diretor do Nether pausado (os piglins nao entram nas estruturas dos testes).
+limite 30
+mundo teste_e3_gt 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+sincronizar 200
+comando spreadplayers 1000 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestse3.oitempoecomotempo
+esperar 100
+comando test run gametestse3.achamabaixanajanela
+esperar 250
+comando test run gametestse3.apaganotempo
+esperar 250
+comando spreadplayers 1300 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestse3.reacendecomatocha
+esperar 100
+comando test run gametestse3.naoreacendesemtocha
+esperar 100
+comando test run gametestse3.quebradoguardaotempo
+esperar 250
+comando spreadplayers 1600 0 0 1 false @s
+sincronizar 600
+esperar 200
+comando test run gametestse3.dosetblockvoltacheio
+esperar 100
+comando test run gametestse3.aluznamao
+esperar 60
+comando test run gametestse3.opilarlevaorelogio
+esperar 300
+comando test run gametestse3.oblococomomodelonosso
+esperar 60
+comando dd criatura chuva
+sincronizar 1200
+esperar 200
+comando test run gametestse3.achuvanaoapaga
+esperar 700
+comando weather clear
+esperar 40
+sair

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "baixa=false,hanging=false": {
+      "model": "devilsden_criaturas:block/lampiao"
+    },
+    "baixa=true,hanging=false": {
+      "model": "devilsden_criaturas:block/lampiao_baixa"
+    },
+    "baixa=false,hanging=true": {
+      "model": "devilsden_criaturas:block/lampiao_pendurado"
+    },
+    "baixa=true,hanging=true": {
+      "model": "devilsden_criaturas:block/lampiao_baixa_pendurado"
+    }
+  }
+}
