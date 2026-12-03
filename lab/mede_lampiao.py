@@ -27,7 +27,8 @@ def luma_media(img, caixa):
     soma = 0.0
     maior = 0.0
     n = 0
-    for r, g, b in rec.getdata():
+    dados = rec.tobytes()
+    for r, g, b in zip(dados[0::3], dados[1::3], dados[2::3]):
         v = 0.2126 * r + 0.7152 * g + 0.0722 * b
         soma += v
         maior = max(maior, v)

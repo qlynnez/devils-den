@@ -13,6 +13,10 @@ comando weather clear
 comando time set midnight
 comando dd nether pausar on
 distancia 8
+# o shader so' liga com um degrau escolhido (sem ele, o iris.properties fica com o enableShaders false: a 1a rodada, 02/12/2026 22:25,
+# saiu SEM o shader; a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso): o ALTO, o padrao do pacote
+comando ddc graficos degrau alto
+esperar 600
 brilho 0.5
 comando tp @s 0.5 201 0.5 0 40
 sincronizar 2000

@@ -4,7 +4,7 @@
 # do jogo (o x 2), o lampiao aceso (5), a chama baixa (8) e o apagado (11); pendurados (o z 2, no teto de pedra do y 203), os mesmos 4.
 # Tudo por setblock (sem relogio): nada muda durante as fotos. De dia e de noite, de longe e de perto (uma foto de cada um, a 2 blocos,
 # olhando para a chama: o lab/mede_lampiao.py mede a luma do recorte do meio).
-# A cena B (a luz): 3 lampioes a 40 blocos um do outro (o x 200; os z 0, 40 e 80: o aceso, a chama baixa e o apagado), cada um sozinho; o
+# A cena B (a luz): 3 lampioes a 40 blocos um do outro (o x 65, dentro da distancia 8 do ponto da cena A: a 1a rodada, no x 200, caiu fora dos chunks carregados e o setblock nao pos nada; os z 0, 40 e 80: o aceso, a chama baixa e o apagado), cada um sozinho; o
 # "dd lampiao luz" de cada um: a luz de bloco de 0 a 10 blocos a leste (o aceso 15, 14, 13...; a baixa 11...; o apagado 0).
 # Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
 limite 30
@@ -33,11 +33,11 @@ comando setblock 5 202 2 devilsden_criaturas:lampiao[hanging=true]
 comando setblock 8 202 2 devilsden_criaturas:lampiao[hanging=true,baixa=true]
 comando setblock 11 202 2 devilsden_criaturas:lampiao_apagado[hanging=true]
 # ---------------------------------------------------------------- B: os 3 sozinhos, para a luz
-comando fill 195 199 -5 215 199 85 minecraft:smooth_stone
-comando fill 195 200 -5 215 204 85 minecraft:air
-comando setblock 200 200 0 devilsden_criaturas:lampiao
-comando setblock 200 200 40 devilsden_criaturas:lampiao[baixa=true]
-comando setblock 200 200 80 devilsden_criaturas:lampiao_apagado
+comando fill 60 199 -5 80 199 85 minecraft:smooth_stone
+comando fill 60 200 -5 80 204 85 minecraft:air
+comando setblock 65 200 0 devilsden_criaturas:lampiao
+comando setblock 65 200 40 devilsden_criaturas:lampiao[baixa=true]
+comando setblock 65 200 80 devilsden_criaturas:lampiao_apagado
 sincronizar 300
 esperar 60
 # ---------------------------------------------------------------- de dia
@@ -102,15 +102,15 @@ olhar 0 6.5 202.5 2.5
 esperar 30
 foto e3_noite_pendurados
 # ---------------------------------------------------------------- B: a luz medida
-comando tp @s 203.5 200 2.5 0 10
+comando tp @s 68.5 200 2.5 0 10
 sincronizar 300
 esperar 60
 comando dd lampiao luz e3_luz_aceso
-comando tp @s 203.5 200 42.5 0 10
+comando tp @s 68.5 200 42.5 0 10
 sincronizar 300
 esperar 60
 comando dd lampiao luz e3_luz_baixa
-comando tp @s 203.5 200 82.5 0 10
+comando tp @s 68.5 200 82.5 0 10
 sincronizar 300
 esperar 60
 comando dd lampiao luz e3_luz_apagado
