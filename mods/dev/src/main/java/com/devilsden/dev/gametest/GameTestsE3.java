@@ -2,6 +2,7 @@ package com.devilsden.dev.gametest;
 
 import java.util.List;
 
+import com.devilsden.criaturas.DevilsDenCriaturas;
 import com.devilsden.criaturas.goals.abrigo.LuzesQueApagam;
 import com.devilsden.criaturas.goals.abrigo.MarcaDoPosto;
 import com.devilsden.criaturas.goals.abrigo.RelogiosDoChunk;
@@ -9,6 +10,7 @@ import com.devilsden.criaturas.goals.abrigo.TesteDasLuzes;
 import com.devilsden.criaturas.lampiao.BlocoDoLampiao;
 import com.devilsden.criaturas.lampiao.Lampiao;
 import com.devilsden.criaturas.lampiao.TempoDoLampiao;
+import com.devilsden.criaturas.noite.LugarDeNascer;
 import com.devilsden.criaturas.percepcao.Percepcao;
 
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -26,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,6 +51,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * <p>
  * ⚑ O {@code GameTestHelper.destroyBlock} NÃO solta o item (o drop false, {@code GameTestHelper.java:260-262}): a quebra com o loot é o
  * {@code getLevel().destroyBlock(abs, true)} (a correção do crítico), e os testes conferem que caiu EXATAMENTE 1 item.
+ * <p>
+ * ⚑ Nenhum teste deixa um lampião aceso (a revisão de 02/12/2026): o que acende tira o bloco e o relógio no fim ({@link #tirarTudo}). A
+ * luz 15 de um teste chega a 12 blocos, e o trem põe os lotes lado a lado sem limpar a área entre eles (o {@code GameTestBatchRunner}): a
+ * 1ª rodada leu a luz 7 do vizinho no apagaNoTempo, e os GameTestsSusto e a medida do fogo dos GameTestsTochas pedem o escuro.
  */
 public class GameTestsE3 implements FabricGameTest {
 	// ---------------------------------------------------------------- os ajudantes
@@ -76,6 +83,14 @@ public class GameTestsE3 implements FabricGameTest {
 
 	static void limpar(ServerLevel level, BlockPos pos) {
 		level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3.0)).forEach(ItemEntity::discard);
+	}
+
+	/** O fim do teste que acendeu: cada lugar vira ar e perde o relógio (nenhuma luz sobra para o teste vizinho). */
+	static void tirarTudo(ServerLevel level, BlockPos... lugares) {
+		for (BlockPos p : lugares) {
+			LuzesQueApagam.tirar(level, p);
+			level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		}
 	}
 
 	/** O lampião aceso posto por {@code setBlock} em {@code rel}, com o relógio cheio pelo {@code darRelogio} (o mesmo do pôr pelo item). */
@@ -109,8 +124,42 @@ public class GameTestsE3 implements FabricGameTest {
 		a.assertTrue(LuzesQueApagam.comRelogioPerto(level, posto, 8).size() == 1, "mais de um relógio (o sorteio da tocha também?)");
 		a.assertTrue(pilha.getCount() == 1, "o item não se gastou no pôr: " + pilha.getCount());
 		a.assertTrue(MarcaDoPosto.posto(level, posto), "o lampião posto não ficou marcado como posto");
+		a.assertTrue(!level.getBlockState(posto).getValue(BlocoDoLampiao.BAIXA), "o lampião com 30.000 de resto nasceu com a chama baixa");
 		GameTestsV0.remover(a, p);
+		tirarTudo(level, posto);
 		a.succeed();
+	}
+
+	// ---------------------------------------------------------------- 1b. o item no fim põe já com a chama baixa
+
+	/**
+	 * O item com o resto 100 (o {@code tempo_aceso} DURACAO − 100, abaixo da menor janela): o lampião posto JÁ tem a chama baixa (a luz 11) e
+	 * a luz do lugar nunca passa de 11 (a revisão de 02/12/2026: antes, a luz 15 por até 2 s, até o 1º pulso). Os pulsos seguintes o apagam.
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_item_baixa", timeoutTicks = 300)
+	public void oItemNoFimPoeComAChamaBaixa(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		GameTestsTochas.tempoLimpo(level);
+		GameTestsTochas.chao(a);
+		ServerPlayer p = GameTestsV0.jogadorEmSobrevivencia(a);
+		BlockPos perto = a.absolutePos(new BlockPos(1, 1, 1));
+		p.moveTo(perto.getX() + 0.5, perto.getY(), perto.getZ() + 0.5, 0.0F, 0.0F);
+		BlockPos posto = porComAPilha(a, p, lampiao(Lampiao.DURACAO - 100), new BlockPos(4, 0, 4), Direction.UP);
+		BlockState s = level.getBlockState(posto);
+		a.assertTrue(s.is(Lampiao.LAMPIAO) && s.getValue(BlocoDoLampiao.BAIXA), "o lampião no fim nasceu com a chama inteira: " + s);
+		a.assertTrue(s.getLightEmission() == Lampiao.LUZ_DA_BAIXA, "a luz do que nasceu: " + s.getLightEmission());
+		RelogiosDoChunk.Relogio r = LuzesQueApagam.relogio(level, posto);
+		a.assertTrue(r != null && r.resto() == 100, "o relógio: " + (r == null ? "nenhum" : r.resto()) + " (pede 100)");
+		GameTestsV0.remover(a, p);
+		int[] maior = {0};
+		a.startSequence()
+				.thenExecuteFor(60, () -> maior[0] = Math.max(maior[0], level.getBrightness(LightLayer.BLOCK, posto)))
+				.thenExecute(() -> a.assertTrue(maior[0] == Lampiao.LUZ_DA_BAIXA, "a luz do lugar nos 3 primeiros segundos: " + maior[0]
+						+ " (pede 11, nunca 15)"))
+				.thenWaitUntil(() -> a.assertTrue(level.getBlockState(posto).is(Lampiao.LAMPIAO_APAGADO), "não apagou: " + level.getBlockState(
+						posto)))
+				.thenExecute(() -> tirarTudo(level, posto))
+				.thenSucceed();
 	}
 
 	// ---------------------------------------------------------------- 2. a chama baixa na janela
@@ -130,23 +179,31 @@ public class GameTestsE3 implements FabricGameTest {
 			a.assertTrue(s.is(Lampiao.LAMPIAO) && s.getValue(BlocoDoLampiao.BAIXA), "a chama não baixou: " + s);
 			a.assertTrue(s.getLightEmission() == Lampiao.LUZ_DA_BAIXA, "a luz da chama baixa: " + s.getLightEmission());
 			a.assertTrue(LuzesQueApagam.relogio(level, p) != null, "o relógio saiu na chama baixa");
+			tirarTudo(level, p);
 		});
 	}
 
 	// ---------------------------------------------------------------- 3. apaga no tempo
 
-	/** Com o resto 40, no chão e pendurado: em até 80 tiques o lampião apagado, a luz 0, o pendurado mantido, o relógio fora. */
+	/**
+	 * Com o resto 40, no chão e pendurado: em até 80 tiques o lampião apagado, a luz 0, o pendurado mantido, o relógio fora. E a LUZ DO
+	 * LUGAR (o motor de luz do mundo, não só a emissão do estado): acesa, 15 no do chão; apagado, volta à luz que o lugar tinha antes do
+	 * lampião (0 com os vizinhos limpos; a revisão de 02/12/2026 devolveu a prova, que a 1ª rodada tirou por ler o lampião de outro teste).
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_apaga", timeoutTicks = 200)
 	public void apagaNoTempo(GameTestHelper a) {
 		ServerLevel level = a.getLevel();
 		GameTestsTochas.tempoLimpo(level);
 		GameTestsTochas.chao(a);
 		a.setBlock(new BlockPos(6, 4, 6), Blocks.STONE.defaultBlockState());
+		int antes = level.getBrightness(LightLayer.BLOCK, a.absolutePos(new BlockPos(2, 1, 2)));
 		BlockPos chao = acesoComRelogio(a, new BlockPos(2, 1, 2), false);
 		BlockPos pendurado = acesoComRelogio(a, new BlockPos(6, 3, 6), true);
 		for (BlockPos p : List.of(chao, pendurado)) {
 			LuzesQueApagam.definirResto(level, p, 40);
 		}
+		int[] acesa = {-1};
+		a.runAfterDelay(10, () -> acesa[0] = level.getBrightness(LightLayer.BLOCK, chao));
 		a.succeedWhen(() -> {
 			BlockState c = level.getBlockState(chao);
 			BlockState pe = level.getBlockState(pendurado);
@@ -154,6 +211,10 @@ public class GameTestsE3 implements FabricGameTest {
 			a.assertTrue(pe.is(Lampiao.LAMPIAO_APAGADO) && pe.getValue(LanternBlock.HANGING), "o pendurado: " + pe);
 			a.assertTrue(c.getLightEmission() == 0 && pe.getLightEmission() == 0, "o apagado ainda dá luz");
 			a.assertTrue(LuzesQueApagam.relogio(level, chao) == null && LuzesQueApagam.relogio(level, pendurado) == null, "o relógio ficou no apagado");
+			a.assertTrue(acesa[0] == Lampiao.LUZ, "a luz do lugar com o lampião aceso: " + acesa[0] + " (pede 15)");
+			int depois = level.getBrightness(LightLayer.BLOCK, chao);
+			a.assertTrue(depois <= antes, "a luz do lugar não caiu ao apagar: " + depois + " (antes do lampião, " + antes + ")");
+			DevilsDenCriaturas.LOGGER.info("[medida] e3 apagaNoTempo: a luz de bloco no lugar antes {}, aceso {}, apagado {}", antes, acesa[0], depois);
 		});
 	}
 
@@ -196,6 +257,7 @@ public class GameTestsE3 implements FabricGameTest {
 			}
 		}
 		GameTestsV0.remover(a, p);
+		tirarTudo(level, a.absolutePos(chaoRel), a.absolutePos(pendRel));
 		a.succeed();
 	}
 
@@ -296,6 +358,11 @@ public class GameTestsE3 implements FabricGameTest {
 	 * Exposto, com chuva por 400 tiques (20 pulsos; a tocha exposta apaga em ~5 s): segue aceso. O controle: chove no bloco de CIMA (o
 	 * lampião tem colisão e sobe o heightmap MOTION_BLOCKING: o {@code isRainingAt} do próprio lugar dele é sempre falso; a 1ª rodada,
 	 * 02/12/2026, falhou no controle por isso). A coluna acima se limpa (a copa da Floresta Morta tiraria o céu).
+	 * <p>
+	 * ⚑ ESTE TESTE NÃO PROVA A DECISÃO 6 (a revisão de 02/12/2026): como o {@code pulso} pergunta o {@code isRainingAt(pos)} do próprio
+	 * lugar, que é sempre falso para o lampião, ele seguiria aceso mesmo com o {@code Tipo.LAMPIAO(true)}. O lampião bloqueia o próprio céu:
+	 * a chuva não chegaria a ele de qualquer jeito. Quem guarda a escolha é o {@code LuzesQueApagamTest} ({@code !LAMPIAO.apagaNaChuva});
+	 * aqui só se confere que ele segue aceso, com o relógio correndo, debaixo da chuva de verdade.
 	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_chuva", timeoutTicks = 600)
 	public void aChuvaNaoApaga(GameTestHelper a) {
@@ -316,6 +383,7 @@ public class GameTestsE3 implements FabricGameTest {
 			RelogiosDoChunk.Relogio r = LuzesQueApagam.relogio(level, p);
 			a.assertTrue(r != null && r.resto() < Lampiao.DURACAO, "o relógio não correu na chuva: " + (r == null ? "nenhum" : r.resto()));
 			GameTestsTochas.tempoLimpo(level);
+			tirarTudo(level, p);
 			a.succeed();
 		});
 	}
@@ -370,6 +438,40 @@ public class GameTestsE3 implements FabricGameTest {
 					.getBlockState(depois));
 			GameTestsTochas.tirar(a, p);
 		});
+	}
+
+	// ---------------------------------------------------------------- 10b. o aceso é fogo para os pesadelos
+
+	/**
+	 * O lampião aceso conta como FOGO na encenação e no nascer (o {@code LuzesQueApagam.chamaAcesa} com o {@code Tipo.LAMPIAO}: o
+	 * {@code LugarDeNascer.ehFogo} e o {@code pertoDoFogo}, que a {@code Encenacao} e o {@code LugarDeNascer} usam): a chama inteira e a baixa
+	 * são fogo, o apagado não (a revisão de 02/12/2026: nada cobria essa troca). O {@code pertoDoFogo} a 3 blocos de cada um, um de cada vez
+	 * no mesmo lugar (a luz de um não engana o outro).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e3_fogo", timeoutTicks = 200)
+	public void oAcesoEFogoEOApagadoNao(GameTestHelper a) {
+		ServerLevel level = a.getLevel();
+		GameTestsTochas.tempoLimpo(level);
+		GameTestsTochas.chao(a);
+		BlockState inteira = Lampiao.LAMPIAO.defaultBlockState();
+		BlockState baixa = inteira.setValue(BlocoDoLampiao.BAIXA, true);
+		BlockState apagado = Lampiao.LAMPIAO_APAGADO.defaultBlockState();
+		a.assertTrue(LugarDeNascer.ehFogo(inteira), "o aceso não é fogo");
+		a.assertTrue(LugarDeNascer.ehFogo(baixa), "a chama baixa não é fogo");
+		a.assertTrue(!LugarDeNascer.ehFogo(apagado), "o apagado é fogo");
+		BlockPos lugar = a.absolutePos(new BlockPos(4, 1, 4));
+		BlockPos pe = a.absolutePos(new BlockPos(1, 1, 4));
+		a.startSequence()
+				.thenExecute(() -> level.setBlockAndUpdate(lugar, inteira))
+				.thenWaitUntil(() -> a.assertTrue(LugarDeNascer.pertoDoFogo(level, pe), "a 3 blocos do aceso, não está perto do fogo (a luz "
+						+ level.getBrightness(LightLayer.BLOCK, pe) + ")"))
+				.thenExecute(() -> level.setBlockAndUpdate(lugar, baixa))
+				.thenWaitUntil(() -> a.assertTrue(LugarDeNascer.pertoDoFogo(level, pe), "a 3 blocos da chama baixa, não está perto do fogo"))
+				.thenExecute(() -> level.setBlockAndUpdate(lugar, apagado))
+				.thenWaitUntil(() -> a.assertTrue(!LugarDeNascer.pertoDoFogo(level, pe) && level.getBrightness(LightLayer.BLOCK, pe) == 0,
+						"a 3 blocos do apagado, ainda perto do fogo (a luz " + level.getBrightness(LightLayer.BLOCK, pe) + ")"))
+				.thenExecute(() -> tirarTudo(level, lugar))
+				.thenSucceed();
 	}
 
 	// ---------------------------------------------------------------- 11. a forma é nossa

@@ -57,12 +57,23 @@ public class BlocoDoLampiao extends LanternBlock {
 		return estado.getValue(HANGING) ? PENDURADO : NO_CHAO;
 	}
 
-	/** O pôr pelo item (o {@code BlockItem.place}, depois do {@code placeBlock}): o tempo do item vai ao relógio, com a janela do lampião. */
+	/**
+	 * O pôr pelo item (o {@code BlockItem.place}, depois do {@code placeBlock}): o tempo do item vai ao relógio, com a janela do lampião
+	 * sorteada aqui. O item que já está na janela (o resto ≤ a janela) volta JÁ com a chama baixa (a luz 11): sem isso, o
+	 * {@code getStateForPlacement} põe o estado padrão (a luz 15) e a chama só baixava no 1º pulso, 2 s depois (a revisão de 02/12/2026).
+	 */
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState estado, @Nullable LivingEntity quem, ItemStack pilha) {
 		super.setPlacedBy(level, pos, estado, quem, pilha);
 		if (level instanceof ServerLevel servidor) {
-			LuzesQueApagam.darRelogio(servidor, pos, estado, TempoDoLampiao.resto(TempoDoLampiao.tempoAceso(pilha.getTag())));
+			int resto = TempoDoLampiao.resto(TempoDoLampiao.tempoAceso(pilha.getTag()));
+			int janela = TempoDoLampiao.janela(servidor.random);
+			BlockState posto = estado;
+			if (TempoDoLampiao.jaNaJanela(resto, janela) && !estado.getValue(BAIXA)) {
+				posto = estado.setValue(BAIXA, true);
+				LuzesQueApagam.trocar(servidor, pos, estado, posto);
+			}
+			LuzesQueApagam.darRelogio(servidor, pos, posto, resto, janela);
 		}
 	}
 }

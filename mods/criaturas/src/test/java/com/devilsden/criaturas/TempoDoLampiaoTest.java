@@ -73,4 +73,13 @@ class TempoDoLampiaoTest {
 		assertEquals(2, TempoDoLampiao.minutos(1201));
 		assertEquals(0, TempoDoLampiao.minutos(0));
 	}
+
+	/** O item já na janela nasce com a chama baixa (a revisão de 02/12/2026: antes, a luz 15 por até 2 s antes de baixar). */
+	@Test
+	void oItemNoFimNasceComAChamaBaixa() {
+		assertTrue(TempoDoLampiao.jaNaJanela(Lampiao.JANELA_MIN, Lampiao.JANELA_MIN), "o resto igual à janela já é a chama baixa (o corte do pulso)");
+		assertTrue(TempoDoLampiao.jaNaJanela(TempoDoLampiao.resto(Lampiao.DURACAO - 100), Lampiao.JANELA_MIN), "o resto 100");
+		assertTrue(!TempoDoLampiao.jaNaJanela(TempoDoLampiao.resto(0), Lampiao.JANELA_MAX), "o cheio nunca nasce baixo");
+		assertTrue(!TempoDoLampiao.jaNaJanela(Lampiao.JANELA_MAX + 1, Lampiao.JANELA_MAX), "um tique fora da maior janela");
+	}
 }

@@ -10,7 +10,7 @@ Rec. 709 media de um recorte), nunca a olho.
   largura), com cada coisa na mao (nada, a tocha, o aceso, o apagado, o aceso na secundaria).
 
     python lab/mede_lampiao.py <pasta das fotos> [prefixo ...]     (o prefixo: e3 ou e3s; sem ele, os dois)
-escreve <pasta>/mede_lampiao.json e imprime a tabela.
+escreve <pasta>/mede_lampiao.json (junta: o prefixo medido substitui o seu, os outros ficam) e imprime a tabela.
 """
 import json
 import os
@@ -80,8 +80,18 @@ def main():
     prefixos = sys.argv[2:] or ["e3", "e3s"]
     o = medir(pasta, prefixos)
     destino = os.path.join(pasta, "mede_lampiao.json")
+    # junta com o que ja estava (a revisao de 02/12/2026: a rodada so com o e3s apagava o e3 do arquivo); cada prefixo medido agora
+    # substitui o seu, os outros ficam
+    tudo = {}
+    if os.path.isfile(destino):
+        try:
+            with open(destino, encoding="utf-8") as f:
+                tudo = json.load(f)
+        except (OSError, ValueError):
+            tudo = {}
+    tudo.update(o)
     with open(destino, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(o, f, ensure_ascii=False, indent=2)
+        json.dump(tudo, f, ensure_ascii=False, indent=2)
     for pre, d in o.items():
         print(f"== {pre}")
         for k, v in d["perto"].items():

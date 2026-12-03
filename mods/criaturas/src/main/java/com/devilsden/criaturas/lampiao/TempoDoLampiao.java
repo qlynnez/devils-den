@@ -78,6 +78,11 @@ public final class TempoDoLampiao {
 		return (Math.max(0, resto) + MINUTO - 1) / MINUTO;
 	}
 
+	/** O lampião posto com este resto já nasce com a chama baixa (o mesmo corte do pulso: o resto ≤ a janela)? */
+	public static boolean jaNaJanela(int resto, int janela) {
+		return resto <= janela;
+	}
+
 	/** A janela da chama baixa sorteada (de {@link Lampiao#JANELA_MIN} a {@link Lampiao#JANELA_MAX}). */
 	public static int janela(RandomSource r) {
 		return Lampiao.JANELA_MIN + r.nextInt(Lampiao.JANELA_MAX - Lampiao.JANELA_MIN + 1);

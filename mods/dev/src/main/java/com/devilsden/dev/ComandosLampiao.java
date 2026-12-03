@@ -106,6 +106,8 @@ final class ComandosLampiao {
 			o.addProperty("estado", nomeDoEstado(s));
 			o.addProperty("pendurado", s.getValue(LanternBlock.HANGING));
 			o.addProperty("luz", s.getLightEmission());
+			// a luz do LUGAR (o motor de luz do mundo), não a emissão do estado (a revisão de 02/12/2026)
+			o.addProperty("luz_do_lugar", level.getBrightness(LightLayer.BLOCK, p));
 			RelogiosDoChunk.Relogio r = LuzesQueApagam.relogio(level, p);
 			o.addProperty("relogio", r != null);
 			if (r != null) {
