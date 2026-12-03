@@ -124,3 +124,20 @@ Os ajustes que o dono listou:
 6. **Texturas próprias** para os piglins, os hoglins (ditado "goblins", provável erro de transcrição) e os wither skeletons; e as
    nossas próprias criaturas e bichos no jogo.
 7. **A estrutura dos bosses** que é preciso derrotar para voltar para casa.
+
+## O pedido da retexturização das criaturas (03/12/2026, depois das 17:00)
+
+> Fiel ao que o dono ditou. Ele aceitou as 3 propostas do agente para o medo (menos carvão no drop do piglin; a luz na mão que
+> gasta: o lampião gasta o tempo na mão e a tocha segurada queima e apaga; as criaturas que, perto, insistem em chegar e têm a chance
+> de apagar a luz da mão) e pediu para **começar pela retexturização das criaturas**, antes dos outros pontos. Ainda não começou: o
+> agente levou a estimativa ao dono primeiro ([[estimar-custo-antes]]).
+
+- Nada da textura padrão do jogo: texturas mais assustadoras.
+- **Os piglins:** mais dentes, diversas expressões faciais, machucados no rosto e pelo corpo; uma característica mais horrenda,
+  bizarra, que coloque medo; sons diversos da criatura; texturas e modelagens diferentes, realmente distintas; mudar um pouco as
+  roupas também.
+- **Os ghasts** (ditado "Guest", provável erro de transcrição): mais dentes, buracos horrendos e cores distintas; ghasts pretos,
+  vermelhos, cores variadas da paleta do Nether.
+- **Os hoglins e os wither skeletons:** a mesma coisa.
+- O motivo, nas palavras do dono: os elementos de terror da retexturização ajudam a ambientação, junto dos outros itens já
+  comentados.
