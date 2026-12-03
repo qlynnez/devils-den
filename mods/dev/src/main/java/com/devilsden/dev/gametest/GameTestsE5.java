@@ -669,7 +669,8 @@ public class GameTestsE5 implements FabricGameTest {
 				j.doTick();
 			}
 			a.assertTrue(j.getHealth() == vida, "fora do mundo, a vida caiu: " + vida + " -> " + j.getHealth());
-			a.assertTrue(j.isAlive(), "fora do mundo, o jogador morreu");
+			// o isAlive() é falso para quem saiu do mundo (o isRemoved); a vida é a prova
+			a.assertTrue(j.getHealth() > 0.0F && !j.isDeadOrDying(), "fora do mundo, o jogador morreu");
 			mesmosChunks(a, chunks);
 			ServerPlayer novo = renascer(level, j);
 			level.getServer().getPlayerList().remove(novo);

@@ -227,7 +227,7 @@ o `CatalogoNoCliente`). A lógica pura fica no pacote `vento/` do `src/main` (o 
 
 | pedido | medida |
 |---|---|
-| o Nether desligado | portal de obsidiana com fogo dentro: 0 blocos de portal |
+| o Nether desligado | portal de obsidiana com fogo dentro: 0 blocos de portal (histórico: desde a etapa 5 do Topo do Nether, 03/12/2026, o portal acende com a obsidiana dos bosses: [[06-o-chao-do-mundo]]) |
 | neblina só de manhã | densa às 5h30, dissipando às 8h30 e 10h30, só a névoa normal de distância às 14h; no deserto, na cor do bioma |
 | a chuva fere | vida 19 → 14 em 10 s de chuva (1 a cada 2 s), no modo sobrevivência e sem regeneração natural |
 | a chuva destrói a plantação | 141 → 47 trigos em 3,7 min (67%); 47 → 15 em mais 4 min (68%) |

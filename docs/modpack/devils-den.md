@@ -16,7 +16,9 @@ cobre: a ficha do nosso mod no pack: o jar único com os 8 módulos (jar-in-jar)
 - **Lado:** ambos (cliente e servidor).
 - **Depende de:** o Fabric Loader 0.19.5 ou mais novo, o Minecraft 1.20.1, o Java 17 e o Fabric API ([[fabric-api]]).
 - **O que ele mexe:** registros novos (blocos, itens, entidades, biomas, sons, estruturas) e mixins em classes do jogo. Na Terra:
-  o servidor sem o Nether, o portal que não acende, o frasco que não enche nas águas contaminada e radioativa, os spawners do
+  o servidor sem o Nether (também o dedicado, desde 03/12/2026), o portal que só acende com a obsidiana dos bosses e a vitória ao entrar
+  nele (desde 03/12/2026, a etapa 5 do Topo do Nether, no ramo `topo-e5`: o `PortalShape`, o `BaseFireBlock.isPortal`, o
+  `NetherPortalBlock.randomTick`, o `Entity.handleNetherPortal` e o `DedicatedServer.isNetherEnabled`; antes, o portal não acendia), o frasco que não enche nas águas contaminada e radioativa, os spawners do
   phantom, da patrulha, do gato, do cerco e do mercador desligados; desde 28/11/2026 (a 0.2.2), o ponto de nascer do mundo novo pela
   dificuldade (o `MinecraftServer.setInitialSpawn`, um `@Inject` cancelável na cabeça, só no mundo do Devils Den; ele põe a regra
   `spawnRadius` em 0 quando ela está no padrão). Na Atmosfera: a chuva no chão; no cliente, a neblina (o `FogRenderer`), o tremor (o

@@ -574,3 +574,11 @@ Vizinhos: [[00-mapa]] · [[14-a-decoracao]] (os móveis que guardam, a L1) · [[
 [[08-cidades-e-estradas]] (os baús das Ruínas e o vasculhar) · [[06-o-chao-do-mundo]] (o mod Terra; as receitas do baú fora estão aqui,
 em "Nenhum baú do jogo") · [[05-ferramentas-de-teste]] (o mod dev; o censo está aqui, em "O censo e as medidas") · [[23-o-som]] (o som
 do vasculhar das Ruínas, o `RuinasQueGuardam.tocarSom`, e os auxiliares de som da S0)   Origem: [[pedido-alpha-jogavel]] · [[loot-overhaul-futuro]] · [[agua-nao-gerada]]
+
+## A obsidiana dos bosses sem loot (o Topo do Nether, etapa 5, 03/12/2026)
+
+O bloco `devilsden_terra:obsidiana_dos_bosses` (o portal dos bosses, [[06-o-chao-do-mundo]]) só cai dele mesmo, quebrado (a tabela
+`data/devilsden_terra/loot_tables/blocks/obsidiana_dos_bosses.json`, com o `survives_explosion`). NENHUMA outra tabela de loot dos mods o dá:
+o `ObsidianaDosBossesNosDadosTest` da Terra varre os `src/main/resources/data/*/loot_tables` de todos os mods e acha só a do bloco. O piglin
+segue sem obsidiana (o `PiglinLootTest`). A tabela de cada boss (quantos blocos, o `killed_by_player`, se o mesmo boss pode dar de novo) é da
+etapa dos bosses (a pergunta 12 da `05-etapa5-especificacao`), não desta: quando ela chegar, o teste passa a aceitar a tabela do boss.

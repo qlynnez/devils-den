@@ -6,7 +6,11 @@ cobre: a especificação da etapa 5 da mudança de rota (os portais do Nether vo
 
 > **A situação (03/12/2026):** o código no ramo `topo-e5` (a base `topo-e4`), NÃO aprovado: as 16 perguntas da seção 13 esperam o dono
 > (a pergunta 0, "a vitória vem ao acender ou ao entrar?", é a primeira). Os números medidos estão no "como funciona"
-> ([[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos bosses") e no relatório da entrega.
+> ([[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos bosses"); a prancha (com a luma embaixo de cada recorte) é a
+> `e5-portal-prancha.jpg` desta pasta. **Os desvios medidos:** (1) o isqueiro usado a 6 blocos do jogador no save antigo não pôs o fogo
+> (2 rodadas; a causa não foi achada; de perto, acende): o roteiro `-antigo` usa o isqueiro de perto; (2) na 1ª rodada do `-mobs` o
+> piglin caçou o hoglin na mesma cerca (o Nether seguiu com 0 chunks e 0 entidades): cada um no seu portal; (3) os 2 controles dos
+> GameTests (`oControleForaDoDevilsDen`, `oControleDoPiglinZumbi`) não rodam no mundo do Devils Den: ficam para o trem.
 
 > **As decisões do agente (03/12/2026; o padrão de cada pergunta; o dono pode mudar qualquer uma; as perguntas estão na seção 13):**
 > 0. **A vitória vem ao ENTRAR no portal aceso** (e ficar dentro o tempo do jogo: 80 tiques, 4 s; 1 tique no criativo), não ao acender.

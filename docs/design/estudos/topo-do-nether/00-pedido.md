@@ -1,7 +1,7 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
-atualizado: 02/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono); a etapa 4 (a noite) no ramo topo-e4 em 02/12/2026, NÃO aprovada (as perguntas da 04-etapa4-especificacao esperam o dono)
+atualizado: 03/12/2026
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; a etapa 1 (o céu, o ciclo, a bedrock) no código do ramo topo-e1 em 02/12/2026, NÃO aprovada (critérios da 7.3 esperam o dono); a etapa 3 (o lampião) no ramo topo-e3 em 02/12/2026, NÃO aprovada (as perguntas da 03-etapa3-especificacao esperam o dono); a etapa 4 (a noite) no ramo topo-e4 em 02/12/2026, NÃO aprovada (as perguntas da 04-etapa4-especificacao esperam o dono); a etapa 5 (o portal) no ramo topo-e5 em 03/12/2026, NÃO aprovada (as perguntas da 05-etapa5-especificacao esperam o dono)
 ---
 
 # Topo do Nether: o pedido
@@ -19,6 +19,10 @@ cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether
 que foram tocados aqui." O planejamento em andamento (a rota nova) continua; esta mudança vem antes dele.
 
 ## A dimensão e o portal
+
+> A etapa 5 (03/12/2026): a especificação, com as decisões do agente e as correções dos críticos no quadro do topo, em
+> [[05-etapa5-especificacao]]; o código no ramo `topo-e5` (o "como funciona" no [[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos
+> bosses"). NÃO aprovada: as 16 perguntas da seção 13 da especificação esperam o dono (a primeira: a vitória vem ao acender ou ao entrar?).
 
 - O jogador segue na dimensão do Devils Den, escolhida no tipo de mundo.
 - Os portais do Nether voltam a funcionar, mas **só acendem com a obsidiana dos bosses**. Completar o portal para o "mundo real" é

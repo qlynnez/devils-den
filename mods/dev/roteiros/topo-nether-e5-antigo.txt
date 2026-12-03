@@ -19,19 +19,35 @@ comando fill -6 200 -6 10 206 10 minecraft:air
 comando tp @s 0.5 200 0.5 0 20
 sincronizar 200
 esperar 40
+# a 1a rodada (03/12/2026 03:55): o usar logo depois do tp no save antigo (o jogador nasce a ~5 km, os chunks da origem chegam
+# tarde: "no ar (cai)") nao acendeu nada; o servidor ignora o uso enquanto espera o cliente confirmar o tp. A espera longa antes.
+esperar 300
+comando tp @s 0.5 200 0.5 0 20
+sincronizar 200
+esperar 100
 sobrevivencia
 comando effect give @s minecraft:resistance 100000 4 true
 comando clear @s
-comando dd portal quadro 0 200 3 x comum
-comando dd portal quadro 6 200 3 x bosses
+# a 2a rodada (04:03): o isqueiro a 6 blocos do jogador (o quadro do x 6) nao pos o fogo; cada isqueiro agora de perto (o jogador vai
+# ate' o quadro), e o dos bosses primeiro.
+comando dd portal quadro 0 200 3 x bosses
+comando dd portal quadro 6 200 3 x comum
 comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
 esperar 10
 usar 0 199 3 up
-esperar 20
+esperar 40
+comando dd portal estado 4 e5_antigo_bosses
+comando tp @s 6.5 200 0.5 0 20
+sincronizar 200
+esperar 40
 comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
 esperar 10
 usar 6 199 3 up
 esperar 40
+comando dd portal estado 4 e5_antigo_comum
+comando tp @s 3.5 200 0.5 0 20
+sincronizar 200
+esperar 20
 comando dd portal estado 12 e5_antigo
 esperar 200
 comando dd portal estado 12 e5_antigo_200
