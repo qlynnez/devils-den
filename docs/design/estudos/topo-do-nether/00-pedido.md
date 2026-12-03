@@ -95,3 +95,32 @@ que foram tocados aqui." O planejamento em andamento (a rota nova) continua; est
 - O redesenho das criaturas: as texturas novas dos piglins, dos ghasts e dos wither skeletons; os piglins em bando; as gárgulas,
   as estátuas de anjo e os demônios.
 - O frio na mecânica de temperatura do jogador (essa mecânica ainda não existe no jogo).
+
+## A avaliação do dono da 0.2.7 (03/12/2026, ~09:55)
+
+> Fiel ao que o dono ditou depois de jogar das 09:00 às 09:54 no perfil "Devils Den teste 20261203". O dono disse "por enquanto, é
+> só conversa": **nada daqui começou**. O plano principal (as megalópoles, os mares, as cidades portuárias) continua valendo; estes
+> pontos de jogabilidade vêm em cima dele.
+
+- **"Tá super aprovado."** O tédio e a frustração estão em zero ("passou 1 hora e nem vi"; começar na cidade dá o que fazer e o
+  suspense de "o que será que eu vou encontrar aqui?"). Os mais inimigos foram "a atacada certa": difícil na medida certa ("eu não
+  tenho um segundo de paz", que é o que ele queria explorar).
+- **O medo está um pouco impactado**, embora a noite mude a atmosfera. É o único ponto para voltar a atenção agora.
+- O que o dono fez: achou árvores sem folhas no meio da rodovia principal da cidade, fez a crafting table, a picareta, as
+  ferramentas, a fornalha; achou dois baldes d'água em geladeiras e fez uma fonte infinita.
+
+Os ajustes que o dono listou:
+
+1. **Tirar o balde d'água** do alcance do jogador (vira fonte infinita). Nas geladeiras, no lugar dele, garrafas/garrafinhas de água
+   para beber.
+2. **O revamp da jogabilidade** (provavelmente o trabalho mais complexo): o jogador para de quebrar blocos; mais animações; um sistema
+   de crafting do zero, sem a crafting table; as armas principais são escopeta e armas de fogo, não a espada; rever a tabela de loot;
+   entre outras questões.
+3. **O medo:** os piglins dropam carvão; com madeira e crafting table ele andava de tocha, "literalmente sem medo". O dono pergunta o
+   que fazer para enaltecer o medo.
+4. Pergunta do dono: a tocha na mão tem chance de apagar do nada? O lampião gasta o tempo enquanto está na mão?
+5. **As criaturas** teriam uma pequena chance de, bem perto do jogador, apagar a tocha ou o lampião que ele segura. A luz deixou uma
+   "zona de conforto muito prejudicial": a criatura deve ficar mais lenta perto da luz, mas fazer o máximo para apagá-la.
+6. **Texturas próprias** para os piglins, os hoglins (ditado "goblins", provável erro de transcrição) e os wither skeletons; e as
+   nossas próprias criaturas e bichos no jogo.
+7. **A estrutura dos bosses** que é preciso derrotar para voltar para casa.
