@@ -1,0 +1,475 @@
+package com.devilsden.dev.gametest;
+
+import java.util.List;
+
+import com.devilsden.criaturas.entidade.CriaturaDoVirus;
+import com.devilsden.criaturas.entidade.Fase;
+import com.devilsden.criaturas.noite.DanoDaCriatura;
+import com.devilsden.ruinas.nether.DespawnDaNoite;
+import com.devilsden.ruinas.nether.DiretorDoNether;
+import com.devilsden.ruinas.nether.PopulacaoDoNether.Mob;
+import com.devilsden.ruinas.nether.RegraDaHora;
+import com.devilsden.terra.NoiteDoNether;
+import com.devilsden.terra.NoiteDoNether.Estado;
+import com.devilsden.terra.NoiteDoNether.Info;
+import com.devilsden.terra.RegrasDoNether;
+
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.BeforeBatch;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.WitherSkeleton;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * OS GAMETESTS DA ETAPA 4 DO TOPO DO NETHER (a noite, 02/12/2026; a especificação 04-etapa4, a seção 8.2, com as correções dos críticos). Cada
+ * teste num lote só dele: o {@code @BeforeBatch} liga a chave {@link RegrasDoNether#forcarNosTestes}, o relógio forçado
+ * {@link NoiteDoNether#relogioDosTestes} (o mundo dos testes não é do tipo do ermo, e o relógio forçado não anda) e DESLIGA o
+ * {@link DespawnDaNoite} (o servidor dos testes não tem jogador: tudo estaria fora do alcance); o {@code @AfterBatch} desfaz (roda também
+ * quando o teste falha). O relógio 12.300: todas as rampas (0 a 299) já passaram.
+ * <ol>
+ * <li>o piglin acha o abrigo (um cômodo de pedra com a entrada aberta a 10 blocos): ABRIGADO, os pés debaixo do teto, e fica a até 2 blocos
+ * do lugar por 200 tiques (a correção: o passeio do ocioso não o tira);</li>
+ * <li>fugindo, ele não mira o jogador novo a 5 blocos (60 tiques); ferido pelo jogador, revida (a correção: "sempre hostil");</li>
+ * <li>a criatura fere o piglin e o hoglin: nenhum ANGRY_AT nem ATTACK_TARGET nela; o piglin abrigado volta a BUSCANDO;</li>
+ * <li>o wither fugindo, com o piglin ao lado: o alvo nulo; ferido pela criatura, continua nulo;</li>
+ * <li>o despawn solta o que pegou: o piglin persistente com o capacete de ferro que pegou sai e cai EXATAMENTE 1 capacete; o nomeado não sai;</li>
+ * <li>o diretor não põe à noite: o {@link RegraDaHora#FORA_DA_NOITE} recusa em 18.000 e deixa em 23.500;</li>
+ * <li>a presa: a criatura rondando escolhe o piglin da rua, não o abrigado mais perto; o jogador à vista dela: a presa cai em até 4 tiques
+ * (a correção);</li>
+ * <li>o ghast sobe 16 blocos ou mais em 300 tiques, sem alvo;</li>
+ * <li>o controle: com o relógio em 6.000, o piglin marcado mira o jogador a 5 (nada da noite age).</li>
+ * </ol>
+ */
+public class GameTestsE4 implements FabricGameTest {
+	static final long NOITE = 12_300L;
+
+	static void ligar(long relogio) {
+		RegrasDoNether.forcarNosTestes = true;
+		NoiteDoNether.relogioDosTestes = relogio;
+		DespawnDaNoite.ligado = false;
+	}
+
+	static void desligar() {
+		RegrasDoNether.forcarNosTestes = false;
+		NoiteDoNether.relogioDosTestes = null;
+		DespawnDaNoite.ligado = true;
+	}
+
+	@BeforeBatch(batch = "e4_abrigo")
+	public void antesAbrigo(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_abrigo")
+	public void depoisAbrigo(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_fuga")
+	public void antesFuga(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_fuga")
+	public void depoisFuga(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_pesadelo")
+	public void antesPesadelo(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_pesadelo")
+	public void depoisPesadelo(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_wither")
+	public void antesWither(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_wither")
+	public void depoisWither(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_despawn")
+	public void antesDespawn(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_despawn")
+	public void depoisDespawn(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_regra")
+	public void antesRegra(ServerLevel l) {
+		ligar(18_000L);
+	}
+
+	@AfterBatch(batch = "e4_regra")
+	public void depoisRegra(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_presa")
+	public void antesPresa(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_presa")
+	public void depoisPresa(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_ghast")
+	public void antesGhast(ServerLevel l) {
+		ligar(NOITE);
+	}
+
+	@AfterBatch(batch = "e4_ghast")
+	public void depoisGhast(ServerLevel l) {
+		desligar();
+	}
+
+	@BeforeBatch(batch = "e4_controle")
+	public void antesControle(ServerLevel l) {
+		ligar(6_000L);
+	}
+
+	@AfterBatch(batch = "e4_controle")
+	public void depoisControle(ServerLevel l) {
+		desligar();
+	}
+
+	/** Um mob do Nether pelo caminho do diretor (a marca), que não vira zumbi no mundo plano dos testes. */
+	static net.minecraft.world.entity.Mob mob(GameTestHelper ajudante, Mob tipo, BlockPos relativo) {
+		net.minecraft.world.entity.Mob m = DiretorDoNether.criar(ajudante.getLevel(), tipo, ajudante.absolutePos(relativo), 0.0, 0.0,
+				MobSpawnType.COMMAND);
+		ajudante.assertTrue(m != null, "o " + tipo + " não nasceu");
+		if (m instanceof Piglin p) {
+			p.setImmuneToZombification(true);
+		} else if (m instanceof Hoglin h) {
+			h.setImmuneToZombification(true);
+		}
+		return m;
+	}
+
+	/** Força o estado (o abrigo nos pés de agora, ou longe). */
+	static Info forcar(net.minecraft.world.entity.Mob m, Estado e, BlockPos abrigoAbsoluto) {
+		Info i = NoiteDoNether.info(m);
+		i.estado = e;
+		i.abrigo = abrigoAbsoluto;
+		i.destino = abrigoAbsoluto;
+		i.desde = m.level().getGameTime();
+		i.panicoEm = m.level().getGameTime();
+		i.velocidade = 1.2;
+		i.velocidadeAgora = 1.2;
+		return i;
+	}
+
+	// ---------------------------------------------------------------- 1
+
+	/** 1: o piglin acha o abrigo e fica nele. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_abrigo", timeoutTicks = 1000)
+	public void oPiglinAchaOAbrigo(GameTestHelper ajudante) {
+		// o cômodo de pedra: o miolo x 10..14, z 0..4, y 1..2; as paredes e o teto (y 3); a entrada aberta em x 9, z 2
+		for (int x = 8; x <= 15; x++) {
+			for (int z = -1; z <= 5; z++) {
+				ajudante.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+				ajudante.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+				boolean parede = x == 9 || x == 15 || z == -1 || z == 5;
+				if (x >= 9 && parede && !(x == 9 && z == 2)) {
+					ajudante.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+					ajudante.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+				}
+			}
+		}
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(0, 1, 2));
+		GameTestsV0.aoFim(ajudante, 1000, piglin);
+		long[] abrigou = {-1L};
+		int[] porta = {0};
+		ajudante.onEachTick(() -> {
+			if (piglin.isRemoved()) {
+				return;
+			}
+			Info i = NoiteDoNether.infoSeHouver(piglin);
+			long t = ajudante.getTick();
+			if (abrigou[0] < 0) {
+				if (NoiteDoNether.abrigado(piglin)) {
+					abrigou[0] = t;
+					BlockPos a = i.abrigo;
+					int mapa = ajudante.getLevel().getHeight(Heightmap.Types.MOTION_BLOCKING, a.getX(), a.getZ());
+					ajudante.assertTrue(mapa > a.getY() + 2, "o abrigo sem teto: o mapa " + mapa + " nos pés " + a.getY());
+					com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_abrigo] abrigou em {} tiques, o lugar {} (o céu {})", t, a, i.ceuDoAbrigo);
+				}
+				return;
+			}
+			if (i == null || i.abrigo == null) {
+				ajudante.fail("o abrigado perdeu o lugar no tique " + t);
+				return;
+			}
+			double d = Math.sqrt(piglin.distanceToSqr(i.abrigo.getX() + 0.5, i.abrigo.getY(), i.abrigo.getZ() + 0.5));
+			if (d > 2.0) {
+				ajudante.fail(String.format("o abrigado saiu a %.2f blocos do lugar no tique %d (%d depois de abrigar)", d, t, t - abrigou[0]));
+				return;
+			}
+			if (t - abrigou[0] >= 200) {
+				GameTestsV0.tirar(ajudante, piglin);
+				ajudante.succeed();
+			}
+		});
+		ajudante.runAfterDelay(800, () -> {
+			if (abrigou[0] < 0) {
+				Info i = NoiteDoNether.infoSeHouver(piglin);
+				ajudante.fail("o piglin não se abrigou em 800 tiques: o estado " + (i == null ? "nenhum" : i.estado + ", o abrigo " + i.abrigo
+						+ ", as buscas sem lugar " + i.buscasSemLugar));
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------- 2
+
+	/** 2: fugindo não mira o jogador novo; ferido por ele, revida. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_fuga", timeoutTicks = 260)
+	public void fugindoNaoMiraMasRevida(GameTestHelper ajudante) {
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(1, 1, 1));
+		ServerPlayer j = GameTestsV5.jogador(ajudante, new BlockPos(6, 1, 1));
+		GameTestsV0.aoFim(ajudante, 260, j, piglin);
+		forcar(piglin, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
+		ajudante.startSequence()
+				.thenExecuteFor(60, () -> ajudante.assertTrue(!piglin.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET),
+						"fugindo, o piglin mirou: " + piglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET)))
+				.thenExecute(() -> {
+					piglin.hurt(ajudante.getLevel().damageSources().playerAttack(j), 1.0F);
+				})
+				.thenWaitUntil(() -> ajudante.assertTrue(piglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).map(a -> a == j).orElse(false),
+						"ferido pelo jogador, o piglin em fuga não revidou"))
+				.thenExecute(() -> GameTestsV0.tirar(ajudante, j, piglin))
+				.thenSucceed();
+	}
+
+	// ---------------------------------------------------------------- 3
+
+	/** 3: o pesadelo fere o piglin abrigado e o hoglin: nenhum revide; o piglin busca outro abrigo. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_pesadelo", timeoutTicks = 100)
+	public void naoRevidaOPesadelo(GameTestHelper ajudante) {
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(1, 1, 1));
+		Hoglin hoglin = (Hoglin) mob(ajudante, Mob.HOGLIN, new BlockPos(1, 1, 6));
+		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(4, 1, 3), 4401L);
+		GameTestsV0.aoFim(ajudante, 100, piglin, hoglin, c);
+		try {
+			ajudante.assertTrue(RegrasDoNether.pesadelo(c), "a criatura fora da tag #devilsden_terra:pesadelos");
+			forcar(piglin, Estado.ABRIGADO, piglin.blockPosition());
+			forcar(hoglin, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
+			piglin.hurt(ajudante.getLevel().damageSources().source(DanoDaCriatura.CHAVE, c), 1.0F);
+			hoglin.hurt(ajudante.getLevel().damageSources().source(DanoDaCriatura.CHAVE, c), 1.0F);
+			ajudante.assertTrue(!piglin.getBrain().hasMemoryValue(MemoryModuleType.ANGRY_AT), "o piglin ficou com raiva do pesadelo");
+			ajudante.assertTrue(NoiteDoNether.estado(piglin) == Estado.BUSCANDO, "o piglin ferido não voltou a buscar: " + NoiteDoNether.estado(piglin));
+			ajudante.assertTrue(!hoglin.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_TARGET), "o hoglin mirou o pesadelo");
+		} catch (RuntimeException e) {
+			GameTestsV0.tirar(ajudante, piglin, hoglin, c);
+			throw e;
+		}
+		ajudante.runAfterDelay(40, () -> {
+			ajudante.assertTrue(piglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).map(a -> a != c).orElse(true), "o piglin atacou o pesadelo");
+			ajudante.assertTrue(hoglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).map(a -> a != c).orElse(true), "o hoglin atacou o pesadelo");
+			GameTestsV0.tirar(ajudante, piglin, hoglin, c);
+			ajudante.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- 4
+
+	/** 4: o wither fugindo não mira o piglin ao lado; ferido pelo pesadelo, não o mira. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_wither", timeoutTicks = 200)
+	public void oWitherNaoBriga(GameTestHelper ajudante) {
+		WitherSkeleton wither = (WitherSkeleton) mob(ajudante, Mob.WITHER, new BlockPos(1, 1, 1));
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(3, 1, 1));
+		piglin.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		CriaturaDoVirus[] c = {null};
+		GameTestsV0.aoFim(ajudante, 200, wither, piglin);
+		forcar(wither, Estado.FUGINDO, ajudante.absolutePos(new BlockPos(1, 1, 40)));
+		forcar(piglin, Estado.ABRIGADO, piglin.blockPosition());
+		ajudante.startSequence()
+				.thenExecuteFor(60, () -> ajudante.assertTrue(wither.getTarget() == null, "o wither fugindo mirou " + wither.getTarget()))
+				.thenExecute(() -> {
+					c[0] = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 4), 4402L);
+					wither.hurt(ajudante.getLevel().damageSources().source(DanoDaCriatura.CHAVE, c[0]), 1.0F);
+				})
+				.thenExecuteFor(20, () -> ajudante.assertTrue(wither.getTarget() == null || wither.getTarget() != c[0], "o wither mirou o pesadelo"))
+				.thenExecute(() -> {
+					ajudante.assertTrue(wither.getTarget() == null, "o wither com alvo: " + wither.getTarget());
+					GameTestsV0.tirar(ajudante, wither, piglin, c[0]);
+				})
+				.thenSucceed();
+	}
+
+	// ---------------------------------------------------------------- 5
+
+	/** 5: o despawn solta o que pegou (o capacete de ferro, a queda garantida); o nomeado fica. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_despawn", timeoutTicks = 60)
+	public void oDespawnSoltaOQuePegou(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(1, 1, 1));
+		Piglin nomeado = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(6, 1, 1));
+		GameTestsV0.aoFim(ajudante, 60, piglin, nomeado);
+		try {
+			piglin.equipItemIfPossible(new ItemStack(Items.IRON_HELMET));
+			ajudante.assertTrue(piglin.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(Items.IRON_HELMET), "o piglin não vestiu");
+			ajudante.assertTrue(piglin.isPersistenceRequired(), "o piglin que pegou não ficou persistente");
+			ajudante.assertTrue(DespawnDaNoite.podeSair(piglin), "o persistente por item não pode sair");
+			nomeado.setCustomName(Component.literal("Zé"));
+			ajudante.assertTrue(!DespawnDaNoite.podeSair(nomeado), "o nomeado pode sair");
+			AABB caixa = piglin.getBoundingBox().inflate(3.0);
+			int antes = level.getEntitiesOfClass(ItemEntity.class, caixa).size();
+			int caidos = DespawnDaNoite.sair(level, piglin);
+			ajudante.assertTrue(piglin.isRemoved(), "o piglin não saiu");
+			List<ItemEntity> itens = level.getEntitiesOfClass(ItemEntity.class, caixa);
+			int capacetes = 0;
+			int todos = 0;
+			for (ItemEntity i : itens) {
+				todos += i.getItem().getCount();
+				if (i.getItem().is(Items.IRON_HELMET)) {
+					capacetes += i.getItem().getCount();
+				}
+			}
+			ajudante.assertTrue(antes == 0, "havia itens antes: " + antes);
+			ajudante.assertTrue(capacetes == 1 && todos == 1 && caidos == 1, "caíram " + todos + " itens (" + capacetes + " capacetes; a conta "
+					+ caidos + ")");
+			itens.forEach(ItemEntity::discard);
+		} finally {
+			GameTestsV0.tirar(ajudante, piglin, nomeado);
+		}
+		ajudante.succeed();
+	}
+
+	// ---------------------------------------------------------------- 6
+
+	/** 6: o diretor não põe à noite. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_regra", timeoutTicks = 20)
+	public void oDiretorNaoPoeANoite(GameTestHelper ajudante) {
+		ajudante.assertTrue(DiretorDoNether.regraDaHora == RegraDaHora.FORA_DA_NOITE, "a regra do diretor não é a da noite");
+		NoiteDoNether.relogioDosTestes = 18_000L;
+		ajudante.assertTrue(!RegraDaHora.FORA_DA_NOITE.podeNascer(ajudante.getLevel(), EntityType.PIGLIN), "pode nascer às 18.000");
+		NoiteDoNether.relogioDosTestes = 23_500L;
+		ajudante.assertTrue(RegraDaHora.FORA_DA_NOITE.podeNascer(ajudante.getLevel(), EntityType.PIGLIN), "não pode nascer às 23.500");
+		NoiteDoNether.relogioDosTestes = 11_999L;
+		ajudante.assertTrue(RegraDaHora.FORA_DA_NOITE.podeNascer(ajudante.getLevel(), EntityType.PIGLIN), "não pode nascer às 11.999");
+		ajudante.succeed();
+	}
+
+	// ---------------------------------------------------------------- 7
+
+	/** 7: a presa é o piglin da rua (não o abrigado, mais perto); o jogador à vista dela: a presa cai em até 4 tiques. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_presa", timeoutTicks = 400)
+	public void aPresaEOJogadorPrimeiro(GameTestHelper ajudante) {
+		ServerLevel level = ajudante.getLevel();
+		level.setDayTime(18_000L);
+		Piglin rua = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(9, 1, 1));
+		Piglin abrigado = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(4, 1, 1));
+		rua.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		abrigado.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		BlockPos lugar = abrigado.blockPosition();
+		CriaturaDoVirus c = GameTestsV0.criatura(ajudante, new BlockPos(1, 1, 1), 4403L);
+		c.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+		ServerPlayer[] j = {null};
+		long[] apareceu = {-1L};
+		GameTestsV0.aoFim(ajudante, 400, rua, abrigado, c);
+		ajudante.onEachTick(() -> {
+			// o abrigado: forçado a cada tique (no mundo plano não há teto; o condutor o tiraria do ABRIGADO)
+			forcar(abrigado, Estado.ABRIGADO, lugar);
+			if (rua.isRemoved() || c.isRemoved()) {
+				return;
+			}
+			// a rua: nunca abrigado
+			NoiteDoNether.Info i = NoiteDoNether.infoSeHouver(rua);
+			if (i != null && i.estado == Estado.ABRIGADO) {
+				i.estado = Estado.SEM_ABRIGO;
+			}
+			net.minecraft.world.entity.Mob p = c.caca().presa();
+			if (j[0] == null) {
+				ajudante.assertTrue(p != abrigado, "a presa é o abrigado");
+				if (p == rua) {
+					com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_presa] a presa no tique {}: o piglin da rua (a fase {})", ajudante.getTick(), c.fase());
+					j[0] = GameTestsV5.jogador(ajudante, new BlockPos(2, 1, 1));
+					GameTestsV5.resistente(j[0]);
+					apareceu[0] = ajudante.getTick();
+				}
+				return;
+			}
+			long dt = ajudante.getTick() - apareceu[0];
+			if (p == null) {
+				com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_presa] a presa caiu {} tiques depois do jogador (a fase {})", dt, c.fase());
+				// a cadência da percepção do jogador (4) mais 1 tique do observador (o teste olha antes do tique do mundo)
+				ajudante.assertTrue(dt <= 5, "a presa caiu só " + dt + " tiques depois do jogador");
+				GameTestsV0.tirar(ajudante, rua, abrigado, c, j[0]);
+				ajudante.succeed();
+			} else if (dt > 5) {
+				ajudante.fail("a presa não caiu em 4 (+1) tiques com o jogador à vista (a fase " + c.fase() + ", o alvo visto " + c.caca().alvoVisto() + ")");
+			}
+		});
+		ajudante.runAfterDelay(360, () -> {
+			if (j[0] == null) {
+				ajudante.fail("a criatura não escolheu presa em 360 tiques (a fase " + c.fase() + ", a presa " + c.caca().presa() + ")");
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------- 8
+
+	/** 8: o ghast sobe. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_ghast", timeoutTicks = 340)
+	public void oGhastSobe(GameTestHelper ajudante) {
+		Ghast ghast = (Ghast) mob(ajudante, Mob.GHAST, new BlockPos(1, 2, 1));
+		double y0 = ghast.getY();
+		GameTestsV0.aoFim(ajudante, 340, ghast);
+		ajudante.runAfterDelay(300, () -> {
+			double subiu = ghast.getY() - y0;
+			com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_ghast] subiu {} blocos em 300 tiques (o estado {}, o alvo {})", String.format("%.1f", subiu),
+					NoiteDoNether.estado(ghast), ghast.getTarget());
+			ajudante.assertTrue(NoiteDoNether.estado(ghast) == Estado.SUBINDO, "o ghast não está SUBINDO: " + NoiteDoNether.estado(ghast));
+			ajudante.assertTrue(subiu >= 16.0, String.format("o ghast subiu só %.1f blocos", subiu));
+			ajudante.assertTrue(ghast.getTarget() == null, "o ghast com alvo");
+			GameTestsV0.tirar(ajudante, ghast);
+			ajudante.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- 9
+
+	/** 9: o controle (o relógio de dia): o piglin marcado mira o jogador a 5. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "e4_controle", timeoutTicks = 140)
+	public void oControleDeDia(GameTestHelper ajudante) {
+		ServerPlayer j = GameTestsV5.jogador(ajudante, new BlockPos(1, 1, 1));
+		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(6, 1, 1));
+		GameTestsV0.aoFim(ajudante, 140, j, piglin);
+		ajudante.succeedWhen(() -> {
+			ajudante.assertTrue(NoiteDoNether.estado(piglin) == Estado.DIA, "de dia com estado " + NoiteDoNether.estado(piglin));
+			ajudante.assertTrue(piglin.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).map(a -> a == j).orElse(false),
+					"de dia, o piglin não mirou o jogador");
+			GameTestsV0.tirar(ajudante, j, piglin);
+		});
+	}
+}

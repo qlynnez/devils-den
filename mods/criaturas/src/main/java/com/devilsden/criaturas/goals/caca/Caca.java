@@ -23,6 +23,8 @@ import com.devilsden.criaturas.noite.DiretorDaNoite;
 import com.devilsden.criaturas.noite.JanelaDaNoite;
 import com.devilsden.criaturas.percepcao.Percepcao;
 import com.devilsden.criaturas.percepcao.RaiosDaEscuta;
+import com.devilsden.terra.NoiteDoNether;
+import com.devilsden.terra.RegrasDoNether;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -31,6 +33,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
@@ -155,6 +158,11 @@ public final class Caca {
 	private long esperaAte = -1;
 	// o tique do mundo de agora (o relógio da caça)
 	private long agora;
+	// a presa (o Topo do Nether, etapa 4: o mob do Nether fora do abrigo; a {@link Presa}, a {@link MetaDaPresa})
+	@Nullable
+	private java.lang.ref.WeakReference<Mob> presa;
+	private long presaDesde;
+	private long presaLivreEm = -1;
 
 	public Caca(CriaturaDoVirus criatura) {
 		this.c = criatura;
@@ -208,12 +216,14 @@ public final class Caca {
 			this.presenca = 0;
 			this.emBote = false;
 			this.posDoAlvoAntes = null;
+			this.presa = null;
 			return;
 		}
 		this.seguirOAlvo();
 		if ((this.agora + this.c.getId()) % PERCEBE_A_CADA == 0) {
 			this.perceber(f);
 		}
+		this.pensarNaPresa(f);
 		if (f == Fase.CACA && this.jeito() == JeitoDaCaca.BARULHENTA && this.c.getTarget() != null && this.agora >= this.proximoGrito) {
 			this.gritar();
 		}
@@ -253,6 +263,10 @@ public final class Caca {
 			}
 		}
 		this.alvoVisto = ve;
+		if (ve && this.presa != null) {
+			// o jogador vem primeiro (a escolha 5 da especificação 04-etapa4)
+			this.largarAPresa();
+		}
 		if (ve) {
 			this.ultimoVisto = this.agora;
 			this.ultimaPosicao = alvo.position();
@@ -292,6 +306,78 @@ public final class Caca {
 				this.c.ordenar(Ordem.PROCURAR);
 				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] perdeu %s a %.1f blocos: procura (semente %d)",
 						alvo.getName().getString(), alvo.distanceTo(this.c), this.c.getSemente()));
+			}
+		}
+	}
+
+	// ---------------------------------------------------------------- a presa (o Topo do Nether, etapa 4, 02/12/2026)
+
+	/** A presa de agora (o mob do Nether), ou null. */
+	@Nullable
+	public Mob presa() {
+		Mob p = this.presa == null ? null : this.presa.get();
+		return p == null || p.isRemoved() ? null : p;
+	}
+
+	/**
+	 * A presa vale AGORA (o {@code canContinueToUse} da {@link MetaDaPresa}, a cada tique; a correção dos críticos: ela cai no tique em que o
+	 * jogador é percebido)? A fase, o jogador percebido, a presa viva e fora do abrigo (pela posição), o teto de 15 s e, na ESPREITA, ela fora
+	 * da tela de todos.
+	 */
+	public boolean presaVale() {
+		Mob p = this.presa();
+		if (p == null) {
+			return false;
+		}
+		Fase f = this.c.fase();
+		return Presa.continua(f, this.alvoVisto, p.isAlive() && p.level() == this.c.level(), NoiteDoNether.abrigado(p),
+				this.c.level().getGameTime() - this.presaDesde, f == Fase.ESPREITA && this.elaNaTela());
+	}
+
+	private void largarAPresa() {
+		this.presa = null;
+		this.presaLivreEm = this.agora + Presa.PRESA_ESPERA;
+	}
+
+	/** Ela pode estar na tela de algum jogador (os pés e a altura dos olhos, o cone largo de 80°: a regra da V5)? */
+	private boolean elaNaTela() {
+		return MetaDeRondar.vistoPorAlguem(this.c.level(), this.c.position())
+				|| MetaDeRondar.vistoPorAlguem(this.c.level(), this.c.getEyePosition().subtract(0.0, 0.6, 0.0));
+	}
+
+	/** A presa, a cada tique: larga a que não vale; a cada 20 tiques, sem presa e sem jogador percebido, escolhe a mais perto que ela vê. */
+	private void pensarNaPresa(Fase f) {
+		if (this.presa != null) {
+			if (!this.presaVale()) {
+				this.largarAPresa();
+			}
+			return;
+		}
+		if (this.agora < this.presaLivreEm || (this.agora + this.c.getId()) % Presa.OLHA_A_CADA != 0) {
+			return;
+		}
+		if (!Presa.podeCacar(f, this.alvoVisto, ContextoDaNoite.encenada(this.c), ContextoDaNoite.contida(this.c), ContextoDaNoite.papel(this.c))
+				|| !RegrasDoNether.ativo(this.c.level())) {
+			return;
+		}
+		boolean espreita = f == Fase.ESPREITA;
+		if (espreita && this.elaNaTela()) {
+			return;
+		}
+		boolean elaNaFogueira = this.noRaioDaFogueira(this.c.position());
+		List<Mob> perto = this.c.level().getEntitiesOfClass(Mob.class, this.c.getBoundingBox().inflate(Presa.CAIXA), RegrasDoNether::doNether);
+		perto.sort(java.util.Comparator.comparingDouble(m -> m.distanceToSqr(this.c)));
+		for (Mob m : perto) {
+			boolean naTela = espreita && (MetaDeRondar.vistoPorAlguem(this.c.level(), m.position())
+					|| MetaDeRondar.vistoPorAlguem(this.c.level(), m.getEyePosition().subtract(0.0, 0.6, 0.0)));
+			if (Presa.candidata(f, true, m.isAlive(), NoiteDoNether.abrigado(m), Percepcao.veMob(this.c, m), naTela,
+					elaNaFogueira || this.noRaioDaFogueira(m.position()))) {
+				this.presa = new java.lang.ref.WeakReference<>(m);
+				this.presaDesde = this.agora;
+				NoiteDoNether.presasEscolhidas++;
+				DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[caca] presa: %s a %.1f blocos (%s): semente %d",
+						m.getType().toShortString(), m.distanceTo(this.c), f, this.c.getSemente()));
+				return;
 			}
 		}
 	}

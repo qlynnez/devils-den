@@ -11,7 +11,11 @@
 		"ServidorSemNetherMixin",
 		"NascerPelaDificuldadeMixin",
 		"PiglinSemTrocaMixin",
-		"GhastSemFogoMixin"
+		"GhastSemFogoMixin",
+		"NoiteDoNetherPiglinMixin",
+		"NoiteDoNetherHoglinMixin",
+		"MetasDoMobAcessor",
+		"QuedaDoQueFoiPegoInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

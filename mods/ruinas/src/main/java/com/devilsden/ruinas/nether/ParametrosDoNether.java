@@ -57,6 +57,50 @@ public final class ParametrosDoNether {
 	/** O teto de todos os 4 juntos, no mundo (o contador pelos eventos de carregar e descarregar, sem varrer o mundo). */
 	public static final int TETO_GLOBAL = 60;
 
+	// ---------------------------------------------------------------- a noite (a etapa 4, 02/12/2026; a especificação 04-etapa4, seções 3, 5 e 7)
+	/** O abrigo: a luz do CÉU no lugar até tanto (PROPOSTA: pelo menos 3 blocos de corredor coberto até o céu aberto). */
+	public static final int ABRIGO_CEU_MAX = 12;
+	/** O abrigo a mais disto de todo jogador (PROPOSTA: não a base nem o cômodo dele). */
+	public static final double ABRIGO_LONGE_DO_JOGADOR = 16.0;
+	/** Dois abrigos reservados a pelo menos tanto. */
+	public static final double ABRIGO_ENTRE = 2.0;
+	/** As colunas da busca num disco deste raio (o FOLLOW_RANGE 16: o caminho de 256 nós). */
+	public static final int ABRIGO_RAIO = 16;
+	/** As colunas de uma busca. */
+	public static final int ABRIGO_COLUNAS = 12;
+	/** Cada coluna de pés + 8 a pés - 8 (no máximo 17 células: a correção dos críticos). */
+	public static final int ABRIGO_FAIXA = 8;
+	/** As células lidas por tique, entre todas as buscas (8 colunas de 17). */
+	public static final int ABRIGO_CELULAS_POR_TIQUE = 136;
+	/** Os destinos NOVOS por tique (o caminho se faz no tique seguinte; o repor do mesmo destino não conta). */
+	public static final int CAMINHOS_POR_TIQUE = 4;
+	/** Desiste do abrigo depois disto sem chegar. */
+	public static final int FUGA_TETO = 30 * SEGUNDO;
+	/** Desiste do abrigo com o caminho sem alcance (o CANT_REACH_WALK_TARGET_SINCE) há tanto. */
+	public static final int SEM_ALCANCE = 5 * SEGUNDO;
+	/** Buscas seguidas sem lugar até o SEM_ABRIGO; e a nova busca dele. */
+	public static final int BUSCAS_ATE_SEM_ABRIGO = 3;
+	public static final int SEM_ABRIGO_REBUSCA = 5 * SEGUNDO;
+	/** A velocidade da corrida, sorteada por mob pelo UUID (a correção: nada com cara de padrão); a de andar quieto. */
+	public static final double VELOCIDADE_MIN = 1.15;
+	public static final double VELOCIDADE_MAX = 1.40;
+	public static final float VELOCIDADE_QUIETO = 0.6F;
+	/** A parte dos mobs que tocam o som do recuo (pelo UUID). */
+	public static final int SOM_EM_CEM = 70;
+	/** A saída: o céu aberto a até tanto; vira DIA ao chegar ou depois disto. */
+	public static final int SAIDA_RAIO = 16;
+	public static final int SAIDA_TETO = 20 * SEGUNDO;
+	/** O hoglin sem abrigo corre para o povoado a até tanto. */
+	public static final double POVOADO_DO_HOGLIN = 96.0;
+	/** Sem abrigo, foge do pesadelo a até tanto, para tanto longe. */
+	public static final double LONGE_DO_PESADELO = 24.0;
+	public static final int FUGA_DO_PESADELO = 16;
+	/** O ghast sobe de 24 a 40 acima do chão e vai 32 mais longe do jogador mais perto; um ponto novo a cada 3 s. */
+	public static final int GHAST_SUBIDA_MIN = 24;
+	public static final int GHAST_SUBIDA_MAX = 40;
+	public static final double GHAST_LONGE = 32.0;
+	public static final int GHAST_A_CADA = 3 * SEGUNDO;
+
 	// ---------------------------------------------------------------- o relógio
 	/** O diretor escreve no log a média e o pior do próprio tique a cada tanto. */
 	public static final int RELOGIO_A_CADA = 60 * SEGUNDO;

@@ -21,6 +21,11 @@ public final class RegrasDoNether {
 	public static final TagKey<EntityType<?>> DO_NETHER = TagKey.create(Registries.ENTITY_TYPE, DevilsDenTerra.id("do_nether"));
 	/** A marca (a tag de comando, {@code Entity.addTag}) de todo mob posto pelo DiretorDoNether: a contagem e a etapa 4 leem por ela. */
 	public static final String MARCA = "devilsden_nether";
+	/**
+	 * A tag dos pesadelos (data/devilsden_terra/tags/entity_types/pesadelos.json: a criatura do mod criaturas, opcional). A etapa 4 (a noite):
+	 * o mob do Nether não revida quem está nela, e foge dela.
+	 */
+	public static final TagKey<EntityType<?>> PESADELOS = TagKey.create(Registries.ENTITY_TYPE, DevilsDenTerra.id("pesadelos"));
 
 	/** A chave dos GameTests (o mod dev): liga as regras num mundo que não é do tipo do ermo. */
 	public static volatile boolean forcarNosTestes;
@@ -31,6 +36,16 @@ public final class RegrasDoNether {
 	/** As regras dos mobs do Nether valem neste nível? (o tipo do ermo, ou a chave dos GameTests) */
 	public static boolean ativo(Level level) {
 		return forcarNosTestes || DevilsDenTerra.ehTipoDoErmo(level);
+	}
+
+	/** A entidade é um pesadelo (pela tag)? */
+	public static boolean pesadelo(Entity entidade) {
+		return entidade != null && entidade.getType().is(PESADELOS);
+	}
+
+	/** A entidade é um mob marcado pelo diretor do Nether? */
+	public static boolean marcado(Entity entidade) {
+		return entidade != null && entidade.getTags().contains(MARCA);
 	}
 
 	/** A entidade é um dos 4 do Nether (pela tag)? */
