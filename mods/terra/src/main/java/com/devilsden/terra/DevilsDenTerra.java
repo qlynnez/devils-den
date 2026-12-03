@@ -67,6 +67,8 @@ public class DevilsDenTerra implements ModInitializer {
 		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("vulcao"), DensidadeVulcao.CODEC.codec());
 		// O filtro dos lugares dos lagos na reserva da rota nova (a B4, 28/11/2026): TerrenoReservado.RESERVAS_DA_ROTA_NOVA, vazia hoje.
 		Registry.register(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, id("fora_da_reserva"), ForaDaReserva.TIPO);
+		// a bolha dos 100 blocos do mundo novo (o Topo do Nether, etapa 2, 02/12/2026): a vigia que a desliga
+		ProtecaoDoInicio.iniciar();
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

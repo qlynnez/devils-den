@@ -1,0 +1,40 @@
+# O Topo do Nether, etapa 2 (02/12/2026; a especificacao, 7.2): os PIGLINS POR CIDADE. No centro da metropole (ao meio-dia e a meia-noite),
+# de uma vila, de uma ruina e no ermo a mais de 300 da borda de toda cidade: 1 min parado (o jogador no criativo, 3 blocos acima da rua:
+# o piglin nao mira o criativo, e a contagem fica parada), a contagem de 128. Passa se: metropole > vila > ruina; no ermo, 0 piglin; a
+# media dos piglins na metropole a +-2 do alvo (12); a rua tem piglins de dia; 0 zombified_piglin e 0 zoglin; os persistentes contados.
+# Antes, 200 blocos para fora do ponto (a bolha do inicio desliga). As criaturas da noite desligadas (a meia-noite mede so' os do Nether).
+limite 40
+distancia 12
+mundo teste_e2_cidades 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_cid_metropole_dia
+foto e2_cid_metropole_dia
+comando time set 18000
+esperar 1200
+comando dd nether contagem 128 e2_cid_metropole_noite
+comando time set 6000
+comando dd ir_povoado vila 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_cid_vila
+foto e2_cid_vila
+comando dd ir_povoado ruina 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_cid_ruina
+comando dd nether ir_longe ermo_de_pedra 300
+sincronizar 6000
+esperar 1200
+comando dd nether contagem 128 e2_cid_ermo
+sair
