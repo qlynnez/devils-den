@@ -1,16 +1,23 @@
 ---
 title: Topo do Nether, etapa 5 — a especificação (o portal: a obsidiana dos bosses, a regra do quadro, o acender, a vitória sem o Nether real)
 atualizado: 03/12/2026
-cobre: a especificação da etapa 5 da mudança de rota (os portais do Nether voltam a acender, mas só com a obsidiana dos bosses; entrar no portal aceso é a vitória do modpack, na leitura do agente; nada do Nether real é gerado nem carregado; a obsidiana comum não acende), escrita só com leitura e gravada pelo implementador com as decisões do agente e as correções dos críticos; o pedido é o 00-pedido.md (a seção A dimensão e o portal) e a lore docs/lore/03-o-teto-do-nether.md (O objetivo); a base é o ramo topo-e4; a implementação está no ramo topo-e5
+cobre: a especificação da etapa 5 da mudança de rota (os portais do Nether voltam a acender, mas só com a obsidiana dos bosses; entrar no portal aceso é a vitória do modpack, na leitura do agente; nada do Nether real é gerado nem carregado; a obsidiana comum não acende), escrita só com leitura e gravada pelo implementador com as decisões do agente e as correções dos críticos; o pedido é o 00-pedido.md (a seção A dimensão e o portal) e a lore docs/lore/03-o-teto-do-nether.md (O objetivo); a base é o ramo topo-e4 no aa942243, com o merge do topo-e4 atual (o 4af38834, o GameTest do abrigo) em 03/12/2026; a implementação está no ramo topo-e5
 ---
 
-> **A situação (03/12/2026):** o código no ramo `topo-e5` (a base `topo-e4`), NÃO aprovado: as 16 perguntas da seção 13 esperam o dono
+> **A situação (03/12/2026):** o código no ramo `topo-e5` (saiu do `topo-e4` no `aa942243`; o `4af38834`, o
+> GameTest do abrigo no servidor de testes, entrou pelo merge da revisão, 03/12/2026), NÃO aprovado: as 16 perguntas da seção 13 esperam o dono
 > (a pergunta 0, "a vitória vem ao acender ou ao entrar?", é a primeira). Os números medidos estão no "como funciona"
 > ([[../../../arquitetura/06-o-chao-do-mundo]], "O portal dos bosses"); a prancha (com a luma embaixo de cada recorte) é a
-> `e5-portal-prancha.jpg` desta pasta. **Os desvios medidos:** (1) o isqueiro usado a 6 blocos do jogador no save antigo não pôs o fogo
-> (2 rodadas; a causa não foi achada; de perto, acende): o roteiro `-antigo` usa o isqueiro de perto; (2) na 1ª rodada do `-mobs` o
+> `e5-portal-prancha.jpg` desta pasta. **Os desvios medidos:** (1) o isqueiro usado no quadro do x 6 no save antigo não pôs o fogo
+> (2 rodadas). A causa (achada na revisão, na fonte do 1.20.1): o olho do jogador em 0,5 201,62 0,5 e o centro do bloco 6 199 3 ficam a
+> 7,04 blocos, e o servidor descarta EM SILÊNCIO o uso a mais de 6 do olho ao centro do bloco (`ServerGamePacketListenerImpl
+> .handleUseItemOn`, l. 1086, `MAX_INTERACTION_DISTANCE`); o `SUCCESS` do cliente era só a previsão dele. Não é defeito do portal: o roteiro
+> `-antigo` usa o isqueiro de perto e o passo `usar` agora registra ERRO e não usa fora desse alcance; (2) na 1ª rodada do `-mobs` o
 > piglin caçou o hoglin na mesma cerca (o Nether seguiu com 0 chunks e 0 entidades): cada um no seu portal; (3) os 2 controles dos
-> GameTests (`oControleForaDoDevilsDen`, `oControleDoPiglinZumbi`) não rodam no mundo do Devils Den: ficam para o trem.
+> GameTests (`oControleForaDoDevilsDen`, `oControleDoPiglinZumbi`) não rodam no mundo do Devils Den: ficam para o trem. ⚑ Por isso o
+> "sem piglin zumbi" (o `PortalSemPiglinZumbiMixin`) NÃO está provado: o `-mobs` não prova (12 blocos de portal por 400 tiques dão ~3,5
+> `randomTick` no portal, cada um com 1 em 2.000 por nível de dificuldade: o 0 sairia sem o mixin), e o `semPiglinZumbiDoPortal` só vale
+> com o controle verde no trem.
 
 > **As decisões do agente (03/12/2026; o padrão de cada pergunta; o dono pode mudar qualquer uma; as perguntas estão na seção 13):**
 > 0. **A vitória vem ao ENTRAR no portal aceso** (e ficar dentro o tempo do jogo: 80 tiques, 4 s; 1 tique no criativo), não ao acender.
@@ -235,7 +242,7 @@ Ao vencer, o `setPortalCooldown()` antes do `vencer` (como o jogo, l. 2018). For
 ### 5.3 A tela (`TelaDaVitoria`; PROPOSTA inteira, à espera do texto do dono)
 
 O fundo `(12, 8, 8)`, o título com escala 2 em `(236, 226, 220)`, as linhas em `(200, 188, 180)` (`CoresDaVitoria`; o contraste WCAG medido:
-15,6:1 e 10,7:1, a régua ≥ 10:1). Os textos PROVISÓRIOS: "Vitória"; "Você acendeu o portal para o mundo real."; "Dia %s no Devils Den.";
+15,6:1 e 10,7:1, a régua ≥ 10:1). Os textos PROVISÓRIOS: "Vitória"; "Você atravessou o portal para o mundo real." (até a revisão, "acendeu": contradizia a decisão 0); "Dia %s no Devils Den.";
 "Continuar" (e os do `en_us`). O botão depois de 60 tiques; o Esc só depois dele. O `onClose` manda o `PERFORM_RESPAWN`. `isPauseScreen` o
 padrão (o servidor integrado pausa; o cliente também não fecha a tela pelo "dentro do portal" do `LocalPlayer`). Sem som (pergunta 15).
 
@@ -280,7 +287,7 @@ ligado, o DIFÍCIL, 4.000 `randomTick`: 0) e 12c `oControleDoPiglinZumbi` (sem a
 ### 8.3 A ferramenta nova (`ComandosPortal`, no dev; nunca entra no pack)
 
 `/dd portal dar [N]`, `/dd portal quadro X Y Z EIXO TIPO [cantos]`, `/dd portal estado RAIO NOME` (o `saida/NOME/portal.json`: os portais, a
-regra, as vitórias, o jogador, os piglins zumbis e as obsidianas no chão, os piglins e hoglins no raio, o nível do Nether com os chunks, as
+fogo (a tag `minecraft:fire` no raio), a regra, as vitórias, o jogador, os piglins zumbis e as obsidianas no chão, os piglins e hoglins no raio, o nível do Nether com os chunks, as
 entidades e o TIQUE medido, e a pasta `DIM-1`) e `/dd portal forcar on|off`. O `lab/confere_portal.py SAVE [LOG]` (a pasta `DIM-1` no disco
 depois do `sair`, os `portal.json` da rodada, a linha da vitória no log; o `--foto` e o `--prancha` com os números da luma embaixo de cada
 recorte). Os passos novos do roteiro: `tela NOME` e `fechar_tela`.
@@ -289,11 +296,11 @@ recorte). Os passos novos do roteiro: `tela NOME` e `fechar_tela`.
 
 | roteiro | passa se (PROPOSTA) |
 |---|---|
-| `topo-nether-e5-comum` | 0 blocos de portal no comum, no comum com os cantos e no misto |
+| `topo-nether-e5-comum` | 0 blocos de portal no comum, no comum com os cantos e no misto, cada um com o `fogo` ≥ 1 (o isqueiro chegou ao servidor) |
 | `topo-nether-e5-bosses` | 6 acesos; quebrado com a picareta de madeira, 0 e 1 item no chão; reposto pela mão e reaceso, 6; quebrado com a mão vazia, nada cai |
-| `topo-nether-e5-vitoria` (e o `-shader`, com `-Pdevilsden.render=iris`) | a linha `tela ...: ...TelaDaVitoria`; o `[portal] vitoria ... o Nether: 0 chunks`; depois, o jogador vivo no overworld com os 10 itens; o `confere_portal.py` PASSOU |
-| `topo-nether-e5-mobs` | o piglin e o hoglin vivos a até 2 blocos do portal depois de 400 tiques; 0 piglins zumbis; o Nether com 0 chunks |
-| `topo-nether-e5-antigo` | no save do tipo `minecraft:overworld`: o comum 0; o dos bosses 6, e 6 depois de 200 tiques |
+| `topo-nether-e5-vitoria` (e o `-shader`, com `-Pdevilsden.render=iris`) | a linha `tela ...: ...TelaDaVitoria`; o `[portal] vitoria ... o Nether: 0 chunks`; depois, o jogador vivo no overworld com as 3 pilhas e os 11 itens (o isqueiro, 7 gravetos e 3 carvões); o `confere_portal.py --nomes` PASSOU |
+| `topo-nether-e5-mobs` | o piglin e o hoglin vivos a até 2 blocos do portal depois de 400 tiques; o Nether com 0 chunks (o "0 piglins zumbis" daqui não prova a regra: a prova é o GameTest com o controle, no trem) |
+| `topo-nether-e5-antigo` | no save do tipo `minecraft:overworld`: o comum 0 com o `fogo` ≥ 1; o dos bosses 6, e 6 depois de 200 tiques |
 | `topo-nether-e5-gametests` | os GameTests (menos os 2 controles, que só valem no Superplano do trem) verdes no cliente |
 
 A régua do dono é a foto (o portal aceso, o apagado, a tela, com e sem o shader) com os números embaixo de cada recorte.
@@ -329,7 +336,7 @@ tela (pergunta 15); a dica no item da obsidiana comum; qualquer mudança no End.
    move com pistão; o item não queima na lava. As alternativas: inquebrável depois de posta, ou só com picareta de diamante.
 4. O item no chão some em 5 minutos como todo item (o padrão) ou nunca some?
 5. A obsidiana comum continua existindo (a lava com a água do balde)? O padrão: sim; ela só não acende, nem misturada.
-6. O que aparece ao entrar? O padrão: uma tela NOSSA, escura, com "Vitória", "Você acendeu o portal para o mundo real." e "Dia N no Devils
+6. O que aparece ao entrar? O padrão: uma tela NOSSA, escura, com "Vitória", "Você atravessou o portal para o mundo real." e "Dia N no Devils
    Den." (textos provisórios; o texto final é seu) e o botão "Continuar" depois de 3 s. As alternativas: os créditos do jogo com o poema do
    End (de outra história), ou só os créditos.
 7. Depois da tela: no padrão o jogador RENASCE com tudo na cama ou no ponto de nascer do mundo, ou seja, VOLTA ao teto do Nether (de onde a

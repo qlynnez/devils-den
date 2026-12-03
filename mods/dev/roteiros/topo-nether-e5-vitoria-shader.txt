@@ -2,7 +2,7 @@
 # Em SOBREVIVENCIA, com 7 gravetos e 3 carvoes no inventario: o quadro dos bosses aceso pelo isqueiro; o estado antes; o jogador ANDA ate
 # o meio do portal (o caminho inteiro: o entityInside do jogo, o PortalDaVitoriaMixin, os 80 tiques); a tela (a linha "tela" no log), a
 # gravacao de 2 s com a interface; o "fechar_tela" (o onClose: o pedido de renascer); o estado depois (o jogador vivo no overworld, o
-# inventario, 1 vitoria; o Nether com 0 chunks). Depois do "sair": python lab/confere_portal.py <save> <log> (a pasta DIM-1 no disco).
+# inventario, 1 vitoria; o Nether com 0 chunks). Depois do "sair": python lab/confere_portal.py <save> <log> --nomes <antes>,<depois> (a pasta DIM-1 no disco).
 limite 15
 mundo teste_e5s_vitoria 20261003
 comando gamerule doDaylightCycle false
@@ -25,10 +25,12 @@ esperar 40
 sobrevivencia
 comando effect give @s minecraft:resistance 100000 4 true
 comando clear @s
+comando dd portal quadro 0 200 3 x bosses
+# o isqueiro ANTES dos gravetos e dos carvoes (a revisao da etapa 5, 03/12/2026: o "item replace ... weapon.mainhand" depois do give
+# apagava os 7 gravetos do slot 0, e a prova do inventario ficava em 2 pilhas e 4 itens); agora 3 pilhas e 11 itens.
+comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
 comando give @s minecraft:stick 7
 comando give @s minecraft:coal 3
-comando dd portal quadro 0 200 3 x bosses
-comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel
 esperar 10
 usar 0 199 3 up
 esperar 40

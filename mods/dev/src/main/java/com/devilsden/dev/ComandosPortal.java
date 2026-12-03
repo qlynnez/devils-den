@@ -46,7 +46,7 @@ import net.minecraft.world.phys.AABB;
  * /dd portal quadro X Y Z EIXO TIPO [cantos]   o quadro 2 × 3 por dentro com o canto de baixo à esquerda POR DENTRO em X Y Z, no eixo x ou z;
  *                                              TIPO: bosses, comum ou misto (9 dos bosses e a comum no 1º de cima); cantos: os 4 cantos do
  *                                              mesmo tipo (sem a palavra, ar); o miolo limpo
- * /dd portal estado RAIO NOME                  saida/NOME/portal.json: os blocos de portal a até RAIO, a regra, as vitórias, o jogador (a
+ * /dd portal estado RAIO NOME                  saida/NOME/portal.json: os blocos de portal e os de fogo a até RAIO, a regra, as vitórias, o jogador (a
  *                                              dimensão, a posição, o wonGame, a vida, os itens), os piglins zumbis e os itens da obsidiana no
  *                                              chão no raio, o nível do Nether (existe, os chunks carregados, as entidades, o tique médio
  *                                              medido desde o último estado) e a pasta DIM-1 do mundo (a lista com os tamanhos)
@@ -130,6 +130,20 @@ public final class ComandosPortal {
 		return n;
 	}
 
+	/**
+	 * Os blocos com a tag {@code minecraft:fire} no cubo de raio {@code raio} em volta de {@code c} (a revisão da etapa 5, 03/12/2026): o
+	 * "portais: 0" da obsidiana comum só prova alguma coisa com o fogo de pé no miolo (o isqueiro chegou ao servidor e o portal não nasceu).
+	 */
+	public static int fogoPerto(ServerLevel level, BlockPos c, int raio) {
+		int n = 0;
+		for (BlockPos p : BlockPos.betweenClosed(c.offset(-raio, -raio, -raio), c.offset(raio, raio, raio))) {
+			if (level.getBlockState(p).is(net.minecraft.tags.BlockTags.FIRE)) {
+				n++;
+			}
+		}
+		return n;
+	}
+
 	public static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("portal")
 				.then(Commands.literal("dar").executes(c -> dar(c, 10))
@@ -200,6 +214,7 @@ public final class ComandosPortal {
 		o.addProperty("regra_ativa", PortalDosBosses.ativo(level));
 		o.addProperty("forcar", PortalDosBosses.forcarNosTestes);
 		o.addProperty("portais", portaisPerto(level, c, raio));
+		o.addProperty("fogo", fogoPerto(level, c, raio));
 		AABB caixa = new AABB(c).inflate(raio);
 		o.addProperty("piglins_zumbis", level.getEntities(EntityType.ZOMBIFIED_PIGLIN, caixa, e -> true).size());
 		int itens = 0;

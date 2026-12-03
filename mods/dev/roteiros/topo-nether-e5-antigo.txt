@@ -28,8 +28,10 @@ esperar 100
 sobrevivencia
 comando effect give @s minecraft:resistance 100000 4 true
 comando clear @s
-# a 2a rodada (04:03): o isqueiro a 6 blocos do jogador (o quadro do x 6) nao pos o fogo; cada isqueiro agora de perto (o jogador vai
-# ate' o quadro), e o dos bosses primeiro.
+# a 2a rodada (04:03): o isqueiro no quadro do x 6 nao pos o fogo. A causa (a revisao, 03/12/2026): o olho em 0,5 201,62 0,5 e o centro
+# do bloco 6 199 3 em 6,5 199,5 3,5 dao 7,04 blocos, e o servidor descarta em silencio o uso a mais de 6 do olho ao centro do bloco
+# (ServerGamePacketListenerImpl.handleUseItemOn, l. 1086 do 1.20.1); o SUCCESS do cliente era so' a previsao dele. O passo "usar" agora
+# registra ERRO e nao usa fora desse alcance. Cada isqueiro de perto (o jogador vai ate' o quadro), e o dos bosses primeiro.
 comando dd portal quadro 0 200 3 x bosses
 comando dd portal quadro 6 200 3 x comum
 comando item replace entity @s weapon.mainhand with minecraft:flint_and_steel

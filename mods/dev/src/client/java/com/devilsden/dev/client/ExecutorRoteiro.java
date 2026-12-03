@@ -732,6 +732,9 @@ public final class ExecutorRoteiro {
 	 * O usar (o Topo do Nether, etapa 3, 02/12/2026): o clique direito de verdade, pelo cliente ({@code MultiPlayerGameMode.useItemOn}, o
 	 * pacote ao servidor), no centro da FACE do bloco X Y Z, com a mão principal (ou a secundária), olhando para o ponto; o balanço do braço
 	 * quando o jogo o pede. Sem agachar (agachado, o jogo pula o {@code use} do bloco). A linha no log: o resultado e o item antes e depois.
+	 * O alcance (a revisão da etapa 5, 03/12/2026): o servidor descarta EM SILÊNCIO o pacote quando a distância do olho ao CENTRO do bloco
+	 * passa de 6 ({@code ServerGamePacketListenerImpl.handleUseItemOn}, l. 1086 do 1.20.1: {@code MAX_INTERACTION_DISTANCE = 6²}), e o
+	 * {@code SUCCESS} do cliente é só a previsão dele; o passo então não usa e registra ERRO com a distância medida.
 	 */
 	private void usar(Minecraft mc, Passo passo) {
 		LocalPlayer j = mc.player;
@@ -746,6 +749,13 @@ public final class ExecutorRoteiro {
 		j.setXRot(Rumo.pitchValido(Rumo.pitchPara(ponto.x - olho.x, ponto.y - olho.y, ponto.z - olho.z)));
 		j.setShiftKeyDown(false);
 		String antes = j.getItemInHand(mao).toString();
+		double alcance = olho.distanceToSqr(Vec3.atCenterOf(pos));
+		if (alcance > 36.0) {
+			this.registrar(String.format(Locale.ROOT, "ERRO usar %d %d %d %s: fora do alcance do servidor (%.2f blocos do olho ao centro do bloco, "
+					+ "o limite é 6; o servidor descartaria o uso)", pos.getX(), pos.getY(), pos.getZ(), face.getName(), Math.sqrt(alcance)));
+			this.avancar(passo);
+			return;
+		}
 		net.minecraft.world.InteractionResult r = mc.gameMode.useItemOn(j, mao, new net.minecraft.world.phys.BlockHitResult(ponto, face, pos,
 				false));
 		if (r.shouldSwing()) {

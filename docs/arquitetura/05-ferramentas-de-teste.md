@@ -2416,6 +2416,10 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `MultiPlayerGameMode.useItemOn` (o pacote ao servidor, o mesmo caminho do mouse), com a mão principal ou a secundária, mais o balanço do
   braço quando o jogo o pede. As coordenadas aceitam o `~`. Não agacha (agachado, o jogo pula o `use` do bloco). No log: o resultado e o
   item na mão antes e depois. É o que prova o pôr pelo item (o `setPlacedBy`) e o reacender sem a tocha ir ao bloco ao lado.
+  ⚑ O alcance (desde a revisão da etapa 5 do Topo do Nether, 03/12/2026): o servidor descarta EM SILÊNCIO o uso quando a distância do
+  olho ao CENTRO do bloco passa de 6 (`ServerGamePacketListenerImpl.handleUseItemOn`, l. 1086 do 1.20.1, `MAX_INTERACTION_DISTANCE`), e o
+  resultado do cliente (`SUCCESS`) é só a previsão dele. Fora desse alcance o passo não usa e escreve `ERRO usar X Y Z FACE: fora do
+  alcance do servidor (D blocos ...)`. Foi a causa do isqueiro que "não pôs o fogo" a 7,04 blocos no `topo-nether-e5-antigo`.
 - **O `ComandosLampiao`** (registrado no `DevilsDenDev`), debaixo de `/dd lampiao` ([[21-as-criaturas]], 4.16):
   - `estado RAIO NOME`: `saida/NOME/lampiao.json`, cada lampião a até RAIO blocos (o estado aceso, baixa ou apagado; pendurado; a `luz`,
     que é a EMISSÃO do estado, e, desde a revisão de 02/12/2026, a `luz_do_lugar`, a luz de bloco que o motor de luz do mundo tem ali;
@@ -2475,7 +2479,7 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
 |---|---|---|
 | `dar [N]` | N (10 sem dizer) obsidianas dos bosses no inventário de quem chama | a linha no log |
 | `quadro X Y Z EIXO TIPO [cantos]` | o quadro 2 × 3 por dentro, com o canto de baixo à esquerda POR DENTRO em X Y Z, no eixo `x` ou `z`; `TIPO`: `bosses`, `comum` ou `misto` (9 dos bosses e a comum no 1º de cima); `cantos`: os 4 cantos do mesmo tipo (sem a palavra, ar); o miolo limpo | a linha no log |
-| `estado RAIO NOME` | os blocos de portal a até RAIO, a regra (`regra_ativa`, `forcar`), os piglins zumbis e as obsidianas dos bosses no chão no raio, os piglins e os hoglins no raio (a posição, vivo, o nível), as vitórias do `VitoriasDoMundo`, o jogador (o nível, a posição, o `won_game`, removido, vivo, a vida, as pilhas e os itens), o nível do Nether (`existe`, `chunks_carregados`, `entidades` e o TIQUE: `tique_medio_ms`, `tique_maximo_ms` e o do overworld, medidos pelo `START_WORLD_TICK`/`END_WORLD_TICK` desde o estado anterior) e a pasta `DIM-1` do mundo (a lista com os tamanhos) | `saida/NOME/portal.json` e a linha `[dd] portal estado` |
+| `estado RAIO NOME` | os blocos de portal a até RAIO, o `fogo` (desde a revisão, 03/12/2026: os blocos com a tag `minecraft:fire` no mesmo cubo; o "portais 0" da obsidiana comum só prova com o fogo de pé no miolo), a regra (`regra_ativa`, `forcar`), os piglins zumbis e as obsidianas dos bosses no chão no raio, os piglins e os hoglins no raio (a posição, vivo, o nível), as vitórias do `VitoriasDoMundo`, o jogador (o nível, a posição, o `won_game`, removido, vivo, a vida, as pilhas e os itens), o nível do Nether (`existe`, `chunks_carregados`, `entidades` e o TIQUE: `tique_medio_ms`, `tique_maximo_ms` e o do overworld, medidos pelo `START_WORLD_TICK`/`END_WORLD_TICK` desde o estado anterior) e a pasta `DIM-1` do mundo (a lista com os tamanhos) | `saida/NOME/portal.json` e a linha `[dd] portal estado` |
 | `forcar on\|off` | a chave `PortalDosBosses.forcarNosTestes` num mundo que não é do Devils Den | a linha no log |
 
 - **Os passos `tela NOME` e `fechar_tela`** (o `Roteiro`, o `ExecutorRoteiro` e o `RoteiroTest.osPassosDaTela`; depois do `mundo`): o `tela`
@@ -2490,7 +2494,10 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   quebra com a picareta de madeira e a mão vazia, o repor pela mão), `-vitoria` e `-vitoria-shader` (o jogador anda até o portal; a tela,
   a gravação, o `fechar_tela`, o estado depois), `-mobs` (o piglin e o hoglin no portal, numa cerca de vidro, 400 tiques), `-antigo` (o save
   `antigo_overworld_e5`, a cópia do `antigo_overworld_e4`) e `-gametests` (no cliente, sem os 2 controles). Depois do `sair`,
-  `python lab/confere_portal.py <save> <log>` ([[01-ambiente]]).
+  `python lab/confere_portal.py <save> <log> --nomes <antes>,<depois>` ([[01-ambiente]]; o `--nomes` só lê os `portal.json` da rodada).
+  ⚑ O `-mobs` NÃO prova o "sem piglin zumbi": 12 blocos de portal por 400 tiques no `randomTickSpeed` 3 dão ~3,5 `randomTick` no portal,
+  e cada um põe o zumbi com a chance de 1 em 2.000 por nível de dificuldade: o 0 sairia mesmo sem o mixin. A prova é o GameTest
+  `semPiglinZumbiDoPortal` (4.000 `randomTick` no Difícil) com o controle `oControleDoPiglinZumbi`, que só roda no trem (o Superplano).
 
 
 ## Onde quebra, e como se percebe
