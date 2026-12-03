@@ -1381,10 +1381,16 @@ NADA disto está aprovado: as perguntas da seção 13 da especificação esperam
   componentes de item. A barra mostra o que resta (a cor fixa; o comprimento é o que se lê) e a dica diz "Resta N min de chama" e "A chama
   só corre com o lampião posto".
 - **O pôr:** o `BlocoDoLampiao.setPlacedBy` (o `BlockItem.place`, depois do `placeBlock`) dá o relógio do anexo com o resto = 36.000 − o
-  tempo do item e a janela da chama baixa de 60 a 120 s; o `aoPor` (o sorteio das tochas) ignora o lampião. O do `setBlock` não ganha
-  relógio: fica aceso e volta cheio.
+  tempo do item e a janela da chama baixa de 60 a 120 s, sorteada ali; o item que já está na janela (o resto ≤ a janela) nasce JÁ com
+  `baixa=true` (a luz 11; a revisão de 02/12/2026: antes, o `getStateForPlacement` punha a luz 15 e a chama só baixava no 1º pulso, 2 s
+  depois). O `aoPor` (o sorteio das tochas) ignora o lampião. O do `setBlock` não ganha relógio: fica aceso e volta cheio.
 - **O pulso** é o das tochas (a 4.15): 2 s, só em chunk que tica. Na janela, o mesmo bloco com `baixa=true` (a luz 15 → 11), a fumaça e o
-  aviso `chama_baixou` ("o lampião, a chama baixa"); depois, a fumaça e o estalo a cada pulso. A chuva não o apaga.
+  aviso `chama_baixou` ("o lampião, a chama baixa"); depois, a fumaça e o estalo a cada pulso. A chuva não o apaga (o `Tipo.LAMPIAO(false)`); e nem chegaria a ele: o lampião tem colisão e
+  sobe o heightmap MOTION_BLOCKING, e o pulso pergunta o `isRainingAt` do próprio lugar, sempre falso para ele. O GameTest da chuva só
+  confere que ele segue aceso; quem guarda a escolha é o `LuzesQueApagamTest`.
+- **O fogo:** o aceso (a chama inteira e a baixa) é FOGO para a encenação e o nascer (o `chamaAcesa` com o `Tipo.LAMPIAO`, lido pelo
+  `LugarDeNascer.ehFogo` e o `pertoDoFogo`): os pesadelos recuam do lampião posto como da tocha. O apagado não é fogo (o GameTest
+  `oAcesoEFogoEOApagadoNao`, desde a revisão).
 - **O apagar:** o `lampiao_apagado` (pendurado continua pendurado), o som da vela (`CANDLE_EXTINGUISH`), a fumaça e o aviso
   `tocha_apagou … o lampião, pelo tempo` com a idade.
 - **O tirar:** a tabela `blocks/lampiao.json` com a função `tempo_do_lampiao` grava no item o tempo já aceso (pelo relógio, que só sai no
@@ -1395,7 +1401,8 @@ NADA disto está aprovado: as perguntas da seção 13 da especificação esperam
   (o `use` devolve o sucesso nos dois lados). A mão vazia e os outros itens: nada. Agachado, o jogo não chama o `use` do bloco (a tocha vai
   ao lado, como em todo bloco que se usa).
 - **A luz na mão:** os pesadelos sentem o lampião aceso na mão (a `Percepcao.luzNaMao`: 15, mais que os 14 da tocha; o apagado, 0), com e
-  sem o shader, de qualquer jogador. A luz VISÍVEL na mão só com o shader, e só para quem segura. Na mão o tempo não corre: na mão, o
+  sem o shader, de qualquer jogador. A luz VISÍVEL na mão só com o shader, e só para quem segura: ⚑ SEM o shader, a frase do pedido
+  "quebrado, pode ser usado na mão" NÃO se cumpre como luz que o jogador veja (a medida abaixo); não conta como feita até o dono responder. Na mão o tempo não corre: na mão, o
   lampião é uma luz que não acaba (a decisão 3, que vai ao dono).
 - **O drop:** o 4º pool do piglin (8% mais 2% por Saque, o aceso e cheio; [[22-o-loot]]); o `LampiaoSoNoPiglinTest` prova que nenhuma
   estrutura, móvel ou outra tabela o cita.
@@ -1418,9 +1425,12 @@ e as fotos em `run\screenshots\`):
   passou ao bloco de cima).
 - **A luz medida** (`/dd lampiao luz`, 3 lampiões sozinhos): o aceso 15, 14, 13 … 5 (−1 por bloco, de 0 a 10 blocos); a chama baixa 11,
   10 … 1; o apagado 0 em todos.
-- **As fotos sem o shader** (o `lab/mede_lampiao.py`, a luma do recorte do meio, a chama): à meia-noite o aceso 72,9 (o máximo 242), a
-  chama baixa 61,1 (164,7), o apagado 46,2 (126,2), a lanterna do jogo 87,1: **o aceso é 1,58 × o apagado** (a régua: ≥ 1,5). De dia,
-  73,1 / 72,7 / 71,2 (o máximo do aceso 242, a chama; o dos outros, ~192, a cera).
+- **As fotos sem o shader** (o `lab/mede_lampiao.py`, a luma do recorte do meio, a chama; o arquivo
+  `run\screenshots\mede_lampiao.json`, com o `e3` e o `e3s`, refeito na revisão de 02/12/2026 com as fotos de 21:47-21:48): à meia-noite o
+  aceso 72,9 (o máximo 242,0), a chama baixa 60,4 (162,9), o apagado 46,4 (127,8), a lanterna do jogo 86,9: **o aceso é 1,57 × o
+  apagado** (a régua: ≥ 1,5). De dia, 73,1 / 72,7 / 71,2 (o máximo do aceso 242, a chama; o dos outros, ~192, a cera). ⚑ Os números da 1ª
+  escrita (a baixa 61,1, o apagado 46,2, a lanterna 87,1, a razão 1,58) não se reproduziam: a rodada com o shader tinha escrito por cima
+  do `e3` no JSON (o script agora junta os prefixos).
 - **O tempo no item** (o roteiro `topo-nether-e3-tempo`, em sobrevivência, pelo passo `usar` e pela quebra do jogador): posto cheio, o
   relógio 36.000; 6.000 tiques depois, **t1 = 30.000** (a régua: ± 40); quebrado e pego, **t2 = 6.000** na etiqueta; posto noutro lugar, o
   relógio 30.000; mais 6.000, **t3 = 12.000** (± 80); 3 s depois, **t4 = 0 relógios** no raio de 32. Exatos.
@@ -1431,8 +1441,8 @@ e as fotos em `run\screenshots\`):
   2.000 (8,35%)** (a régua: 8% ± 1,5); 0 no Nether real (a tabela vazia); 0 obsidiana; a carne em 2.000 de 2.000; nas 200 mortes de
   verdade, **12 lampiões (6%)**.
 - **A luz na mão SEM o shader** (o roteiro `topo-nether-e3-mao`, a sala fechada à meia-noite, o brilho 0,5): a luma média do chão com a
-  mão vazia 11,84; a tocha, o aceso, o apagado e o aceso na secundária, 11,80 todos. **Sem o shader nada aparece** (o FATO que vai ao
-  dono: a decisão 4).
+  mão vazia 11,84; a tocha, o aceso, o apagado e o aceso na secundária, 11,80 todos (o máximo 14,0 em todos). **Sem o shader nada
+  aparece** (o FATO que vai ao dono: a decisão 4): a frase "quebrado, pode ser usado na mão" NÃO está cumprida sem o shader.
 - **O desempenho** (o roteiro `topo-nether-e3-desempenho`, o tique do servidor por 60 s): sem lampião 2,476 ms (antes) e 2,126 ms
   (depois); com **255 lampiões** acesos com relógio, **2,249 ms** de média, o p99 2,96 ms, o pior 12,6 ms (a régua: ≤ a base + 0,3 ms e o
   p99 < 50 ms: passa).
@@ -1440,7 +1450,9 @@ e as fotos em `run\screenshots\`):
   o jogador parado a ~8 blocos, 21:55 a 22:25): a tocha `chama_baixou` com o resto 553 e **`tocha_apagou … a tocha, pelo tempo` com a
   idade N_t = 4.960 tiques (4,1 min)** — a 1ª tocha natural medida do começo ao fim no jogo, dentro dos 3 a 6 min; o lampião com o resto
   24.000 aos 10 min e 12.000 aos 20 min, `chama_baixou` com o resto 1.520 (a janela de 1.200 a 2.400) e **`tocha_apagou … o lampião, pelo
-  tempo` com N_l = 36.000 tiques (30,0 min)**: **N_l / N_t = 7,26** (e 5,0 × a tocha mais longa possível). O bloco terminou apagado.
+  tempo` com N_l = 36.000 tiques (30,0 min)**. A GARANTIA é **5,0 × a tocha mais longa possível** (36.000 = 5 × 7.200), exata e sem
+  folga; o N_l / N_t = 7,26 desta rodada é o de UMA tocha sorteada. Se a chama baixa contar como "apagando", o pior caso é 4,94 × (o
+  lampião 36.000 − 2.400 contra a tocha 7.200 − 400): vai ao dono (a pergunta 2). O bloco terminou apagado.
 - **Com o shader** (o perfil ALTO; os roteiros `-shader`, com "Using shaderpack: DevilsDenShaders.zip" no log; a 1ª rodada, 22:25, saiu
   SEM o shader porque o `iris.properties` sem degrau escolhido fica com o `enableShaders` false, e os roteiros passaram a escolher o ALTO
   antes das fotos): à meia-noite o recorte da chama do aceso 104,9 contra o apagado 37,7 (**2,78 ×**), a chama baixa 59,6, a lanterna do

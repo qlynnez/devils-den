@@ -11,8 +11,13 @@ cobre: a especificação da etapa 3 da mudança de rota (o lampião que o piglin
 >    ([[sem-restricoes-inventadas]]) e atrapalharia o pedido ("quebrado, pode ser usado na mão"). A alternativa (o drop apagado, para o
 >    jogador acender com a tocha feita do carvão e dos gravetos do mesmo piglin) custa UMA linha no `piglin.json`: o teste
 >    `LampiaoSoNoPiglinTest` aceita os dois ids no `piglin.json` (e só nele).
-> 2. **A duração é fixa: 36.000 tiques (30 min)** = 5 × o máximo da tocha do projeto (a J4 sorteia de 3.600 a 7.200). A alternativa: de
->    18.000 a 36.000 sorteados (5 × a faixa).
+> 2. **A duração é fixa: 36.000 tiques (30 min)** = 5 × o máximo da tocha do projeto (a J4 sorteia de 3.600 a 7.200). A garantia é
+>    5,0 × EXATAS contra a tocha mais longa, sem folga (o 7,26 medido é o de UMA tocha sorteada, 4.960 tiques). ⚑ Se a chama baixa contar
+>    como "apagando" (a luz cheia contra a luz cheia), o pior caso fica ABAIXO de 5: o lampião 36.000 − 2.400 (a maior janela) = 33.600
+>    contra a tocha 7.200 − 400 (o menor aviso) = 6.800, ou 4,94 ×; a folga custa subir a duração a 5 × 7.200 + 2.400 = 38.400 (32 min).
+>    A alternativa sorteada que cumpre o "pelo menos 5 vezes" é de 36.000 PARA CIMA (por exemplo, de 36.000 a 54.000). ⚑ A revisão de
+>    02/12/2026: a alternativa escrita antes (de 18.000 a 36.000, "5 × a faixa") quebrava o pedido: um lampião de 15 min ao lado de uma
+>    tocha de 6 min dura 2,5 vezes a tocha. Saiu.
 > 3. **O tempo só corre com o lampião POSTO, num chunk que tica.** Na mão e no inventário ele fica parado (como a tocha na mão, que também
 >    não apaga). E posto, só gasta com o chunk dentro da distância de simulação (o pulso é o tique agendado do jogo: `ServerLevel.java:184`,
 >    o `blockTicks` com o `isPositionTickingWithEntitiesLoaded`); o lampião deixado na base longe do jogador fica parado. A dica do item diz
@@ -27,7 +32,11 @@ cobre: a especificação da etapa 3 da mudança de rota (o lampião que o piglin
 > 5. **Só o lampião apagado reacende**, com a tocha comum ou a das almas na mão; a tocha não se gasta. Agachado com a tocha na mão o jogo
 >    não chama o `use` do bloco (`ServerPlayerGameMode.useItemOn`, linhas 320-323): a tocha vai ao bloco vizinho, como em todo bloco que se
 >    usa (o mesmo da porta e do baú).
-> 6. **A chuva não apaga o lampião** (a chama atrás do vidro, como a lanterna da J4).
+> 6. **A chuva não apaga o lampião** (a chama atrás do vidro, como a lanterna da J4). ⚑ A revisão de 02/12/2026: a chuva não chegaria a
+>    ele de qualquer jeito. O lampião tem colisão (`forceSolidOn`) e sobe o heightmap MOTION_BLOCKING, e o pulso pergunta o
+>    `isRainingAt` do PRÓPRIO lugar, que para ele é sempre falso: o lampião bloqueia o próprio céu. O GameTest `aChuvaNaoApaga` só confere
+>    que ele segue aceso debaixo da chuva; quem guarda a escolha é o `LuzesQueApagamTest` (`!LAMPIAO.apagaNaChuva`). Se o dono quiser que a
+>    chuva apague, o pulso tem de perguntar o bloco de cima, não só trocar o `false`.
 > 7. **A chance no drop: 8% por piglin, mais 2% por nível de Saque** (cerca de 1 a cada 12 piglins, a infestação de uma metrópole).
 > 8. **A luz: 15 aceso (a da lanterna), 11 na chama baixa (os últimos 60 a 120 s), 0 apagado.**
 >
@@ -57,6 +66,15 @@ cobre: a especificação da etapa 3 da mudança de rota (o lampião que o piglin
 > passaram (os números no [[../../../arquitetura/21-as-criaturas]], 4.16; as pranchas `e3-lampiao-sem-shader.jpg` e
 > `e3-lampiao-shader.jpg` nesta pasta). Sem o shader a luz na mão não aparece (o fato da decisão 4). NÃO aprovado: as perguntas da seção 13
 > esperam o dono. A suíte inteira, o dev e os GameTests no servidor do trem ficam para o integrador.
+>
+> **A revisão (02/12/2026, ~23:00; os 9 achados de 3 revisores):** ⚑ **A frase do pedido "quebrado, pode ser usado na mão" NÃO está
+> cumprida SEM o shader** até o dono responder à pergunta 4: medido, o chão da sala com o lampião aceso na mão é 11,80, igual ao da tocha,
+> ao do apagado e ao da mão vazia (11,84); só com o shader o aceso dá 52,40 (a vazia 15,59), e só quem segura vê. Não conta como item feito.
+> As fotos sem o shader, medidas de novo pelo `lab/mede_lampiao.py` (que agora junta o `e3` e o `e3s` no mesmo JSON; antes a rodada com o
+> shader apagava o `e3`): à meia-noite o aceso 72,9, a chama baixa 60,4 (o máximo 162,9), o apagado 46,4 (127,8), a lanterna 86,9; o aceso
+> é **1,57 ×** o apagado (a régua: ≥ 1,5). Os números de antes (61,1, 46,2, 87,1 e 1,58) não se reproduziam com as fotos que ficaram.
+> A duração garantida é 5,0 × a tocha mais longa (a decisão 2; o 7,26 é de um sorteio). O código: o lampião do item já na janela nasce com
+> a chama baixa; os GameTests não deixam lampião aceso; a luz do lugar ao apagar voltou à prova; o fogo do lampião ganhou teste.
 
 # Topo do Nether, etapa 3: o lampião
 
@@ -355,13 +373,15 @@ noite da etapa 4 (o lampião entra nela sem nada novo: a luz já afasta).
 ## 13. As perguntas ao dono
 
 1. O lampião que o piglin dropa nasce aceso e cheio (o padrão agora) ou apagado (o senhor o acende com uma tocha)? A troca custa uma linha.
-2. A duração: 30 min fixos (5 × o máximo da tocha), ou de 15 a 30 min sorteados?
+2. A duração: 30 min fixos (5 × o máximo da tocha: a garantia é de 5,0 vezes exatas contra a tocha mais longa)? Se a chama baixa do fim
+   (os últimos 1 a 2 min) contar como "apagando", o pior caso fica em 4,94 vezes; para ter folga, 32 min. Sorteado, só de 30 min para cima
+   (por exemplo, de 30 a 45 min): abaixo de 30 o lampião pode durar menos de 5 tochas.
 3. Na mão o lampião não gasta (o padrão): na mão ele é uma luz que não acaba contra os pesadelos (15, mais que a tocha). E posto, só gasta
    com o senhor por perto (o chunk que tica), como a tocha e a fogueira. Mantém, ou gasta na mão (a seção 9) e/ou longe?
 4. ⚑ O conflito: a Q44 deixou fora o mod de luz na mão (para a tocha); o pedido do lampião diz "pode ser usado na mão". Sem o shader a luz
    na mão não aparece; com o shader, só quem segura a vê. Os pesadelos sentem sempre. Mantém assim, ou o lampião ganha uma exceção?
 5. Reacender: só o apagado, com a tocha comum ou a das almas, sem gastar a tocha (agachado não reacende). Quer completar o da chama baixa,
    e que a tocha se gaste?
-6. A chuva não apaga o lampião. Confirma?
+6. A chuva não apaga o lampião (ele cobre o próprio céu, então a chuva não o alcança). Confirma?
 7. A chance: 8% por piglin (mais 2% por Saque), ~1 a cada 12 piglins. Mais ou menos?
 8. A luz: 15 aceso, 11 na chama baixa (os últimos 1 a 2 min), 0 apagado. Confirma?

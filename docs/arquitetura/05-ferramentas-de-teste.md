@@ -2417,7 +2417,8 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   braço quando o jogo o pede. As coordenadas aceitam o `~`. Não agacha (agachado, o jogo pula o `use` do bloco). No log: o resultado e o
   item na mão antes e depois. É o que prova o pôr pelo item (o `setPlacedBy`) e o reacender sem a tocha ir ao bloco ao lado.
 - **O `ComandosLampiao`** (registrado no `DevilsDenDev`), debaixo de `/dd lampiao` ([[21-as-criaturas]], 4.16):
-  - `estado RAIO NOME`: `saida/NOME/lampiao.json`, cada lampião a até RAIO blocos (o estado aceso, baixa ou apagado; pendurado; a luz;
+  - `estado RAIO NOME`: `saida/NOME/lampiao.json`, cada lampião a até RAIO blocos (o estado aceso, baixa ou apagado; pendurado; a `luz`,
+    que é a EMISSÃO do estado, e, desde a revisão de 02/12/2026, a `luz_do_lugar`, a luz de bloco que o motor de luz do mundo tem ali;
     o resto, a janela e a idade do relógio; as tochas nos 6 vizinhos), os relógios do anexo no raio e as tochas no raio;
   - `luz NOME`: `saida/NOME/luz.json`, a luz de bloco (`getBrightness(LightLayer.BLOCK)`) de 0 a 10 blocos a leste de cada lampião a até
     16 blocos;
@@ -2427,14 +2428,21 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   - `encher N`: N lampiões acesos com o relógio cheio numa grade em volta (só para o desempenho).
 - **Os GameTestsE3** (`mods/dev/.../gametest/GameTestsE3.java`, a família dev-gt-e3, um lote por teste `e3_*`): os 11 da especificação,
   7.1 (o item põe com o tempo, a chama baixa, o apagar no chão e pendurado, o reacender com a comum e a das almas, sem tocha nada, o quebrado
-  guarda o tempo, o do `setBlock` volta cheio, a chuva não apaga, a luz na mão, o pilar, a forma própria). ⚑ O `GameTestHelper.destroyBlock`
-  não solta o item: a quebra com o loot é o `getLevel().destroyBlock(abs, true)`.
+  guarda o tempo, o do `setBlock` volta cheio, a chuva não apaga, a luz na mão, o pilar, a forma própria) e 2 da revisão de 02/12/2026 (o
+  item no fim põe JÁ com a chama baixa, `oItemNoFimPoeComAChamaBaixa`; o aceso, inteiro ou baixo, é fogo para o `LugarDeNascer.ehFogo` e o
+  `pertoDoFogo`, o apagado não, `oAcesoEFogoEOApagadoNao`). ⚑ O `GameTestHelper.destroyBlock` não solta o item: a quebra com o loot é o
+  `getLevel().destroyBlock(abs, true)`. ⚑ Nenhum teste deixa lampião aceso (o `tirarTudo` no fim): o trem põe os lotes lado a lado sem limpar
+  a área entre eles, e a luz 15 chega a 12 blocos (os GameTestsSusto pedem o escuro). O `apagaNoTempo` mede a LUZ DO LUGAR: 15 aceso e, apagado,
+  a luz que o lugar tinha antes do lampião. ⚑ O `aChuvaNaoApaga` não consegue falhar pela escolha da chuva: o lampião sobe o heightmap, e o
+  `isRainingAt` do lugar dele é sempre falso (quem guarda a decisão é o `LuzesQueApagamTest`).
 - **Os roteiros** (`mods/dev/roteiros/`): `topo-nether-e3-lampiao` e `-shader` (as fotos lado a lado com a lanterna do jogo, de dia e de
   noite, de perto; a luz medida de 3 lampiões sozinhos), `topo-nether-e3-tempo` (o item guarda o tempo: pôr, 5 min, quebrar, pegar, de
   novo), `topo-nether-e3-duracao` (o lampião e uma tocha postos no mesmo instante, ~30,7 min: as idades no log), `topo-nether-e3-reacender`
   (as 4 tochas seguem 4; a mão vazia e o graveto não reacendem; a das almas sim), `topo-nether-e3-mao` e `-shader` (a sala fechada à
   meia-noite: o chão com cada coisa na mão), `topo-nether-e3-drops` (as 2.000 rolagens e as 200 mortes), `topo-nether-e3-desempenho` (o
-  tique com 256 lampiões) e `topo-nether-e3-gametests` (os 11 no cliente). As fotos se medem com o `lab/mede_lampiao.py` (a luma dos
+  tique com 256 lampiões) `topo-nether-e3-gametests` (os 13 no cliente) e, desde a revisão de 02/12/2026, `topo-nether-e3-troca` (a troca no mundo, sem
+  `setBlock`: dois lampiões postos pelo `usar`, um com o resto 2.500, que nasce inteiro, baixa e apaga, e um com o resto 200, que nasce JÁ
+  baixo e apaga; a `luz_do_lugar` e o `dd lampiao luz` em cada passo). As fotos se medem com o `lab/mede_lampiao.py` (a luma dos
   recortes: o dono é daltônico). Os números medidos estão em [[21-as-criaturas]], 4.16.
 
 
