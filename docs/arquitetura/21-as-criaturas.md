@@ -3278,6 +3278,16 @@ que vira SEM_ABRIGO, o ghast com a linha livre, o despawn do jogo só sem o sort
 - **Os GameTests no cliente: 10 de 10** (01:46 a 01:51). O 10º novo: 150 tiques depois do golpe (o `getLastHurtByMob` já nulo) o hoglin
   em fuga segue com o jogador no `ATTACK_TARGET`; o jogador a ~5,7 do piglin ABRIGADO mas a ~32 do lugar dele não é alvo, e a até 6 do
   lugar é. O piglin se abrigou em 349 tiques; o ghast subiu 30,9 blocos; a presa caiu 4 tiques depois do jogador.
+- **Os GameTests no servidor de testes (o `:dev:runGametest`, 03/12/2026): 246 de 246, em 2 rodadas** (04:00 e 04:01, a vaga1; o
+  piglin abrigado em 805 e 28 tiques). No trem do 40º expresso (03:34) o `oPiglinAchaOAbrigo` falhou (245 de 246: SEM_ABRIGO, 17 buscas sem
+  lugar) e a falha se repetiu numa rodada do ramo (03:49). A causa, medida: o critério estava certo (as 25 colunas do miolo do cômodo davam
+  candidata, a luz do céu de 6 a 12, nenhum jogador, nenhuma reserva); o piglin errou as 3 primeiras buscas (12 colunas ao acaso num disco
+  de 16: a chance de nenhuma cair no miolo de 5 x 5 a 10 blocos é de ~35%, contada por sorteio) e, SEM_ABRIGO, andou de 16 em 16 blocos
+  para o povoado mais perto do mundo dos testes (a semente 0): a 18 blocos em 100 tiques, a 64 em 1.500. No cliente o mundo de verdade tem
+  teto por perto. O conserto é do TESTE: um cercado de paredes de 2 sem teto em volta do chão limpo (o piglin fica a até ~17 do cômodo;
+  cada busca de 5 em 5 s acha o miolo com 24% ou mais, do pior canto); o que ele prova não muda. ⚑ Fica para o dono: o piglin a 10 blocos
+  de um abrigo erra as 3 buscas em ~35% das vezes e desiste para o povoado (os 12 e os 3 do `ParametrosDoNether` são PROPOSTA; a régua
+  do pânico não passou).
 - **O pânico, a 7ª rodada** (o jogador no lugar de sempre; a coorte pelo UUID: os **21** piglins a até 64 em 12.000): abrigados **13 de
   21 (61,9%) em 12.600** e **15 de 21 (71,4%) em 13.000** (a régua: 80%, **não passa**); fora do abrigo pelo ESTADO, fora os SEM_ABRIGO,
   em 13.000: **3** (a régua: 0, **não passa**); SEM_ABRIGO 3; **0 ausentes**: nenhum da coorte saiu do mundo (os 2 removidos à noite
