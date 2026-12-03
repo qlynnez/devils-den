@@ -45,7 +45,8 @@ import net.minecraft.world.phys.AABB;
  * {@link DespawnDaNoite} (o servidor dos testes não tem jogador: tudo estaria fora do alcance); o {@code @AfterBatch} desfaz (roda também
  * quando o teste falha). O relógio 12.300: todas as rampas (0 a 299) já passaram.
  * <ol>
- * <li>o piglin acha o abrigo (um cômodo de pedra com a entrada aberta a 10 blocos, ou outro lugar com teto do chão do mundo): ABRIGADO, os pés
+ * <li>o piglin acha o abrigo (um cômodo de pedra com a entrada aberta a 10 blocos, num cercado sem teto, ou outro lugar com teto do chão do
+ * mundo): ABRIGADO, os pés
  * debaixo do teto, e fica a até 2 blocos do lugar por 200 tiques (a correção: o passeio do ocioso não o tira);</li>
  * <li>fugindo, ele não mira o jogador novo a 5 blocos (60 tiques); ferido pelo jogador, revida (a correção: "sempre hostil");</li>
  * <li>a criatura fere o piglin e o hoglin: nenhum ANGRY_AT nem ATTACK_TARGET nela; o piglin abrigado volta a BUSCANDO;</li>
@@ -215,6 +216,20 @@ public class GameTestsE4 implements FabricGameTest {
 				}
 			}
 		}
+		// o cercado (03/12/2026, a falha do trem do 40º expresso): sem ele, o piglin que errou as 3 primeiras buscas (12 colunas ao acaso num
+		// disco de 16: a chance de nenhuma cair no miolo de 5 x 5 a 10 blocos é de ~35%) vira SEM_ABRIGO e anda, de 16 em 16 blocos, para o
+		// povoado mais perto do mundo dos testes (a semente 0 do GameTestServer): no servidor dos testes ele saiu a 18 blocos em 100 tiques e
+		// a 64 em 1.500, e nenhuma busca alcançou mais o cômodo. Paredes de 2 sem teto (a luz do céu fora do cômodo continua 15): ele fica a
+		// até ~17 blocos do cômodo e as buscas de 5 em 5 s o acham (cada uma com 24% ou mais, do pior canto)
+		for (int x = -3; x <= 17; x++) {
+			for (int z = -3; z <= 7; z++) {
+				if (x == -3 || x == 17 || z == -3 || z == 7) {
+					ajudante.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+					ajudante.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+					ajudante.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+				}
+			}
+		}
 		Piglin piglin = (Piglin) mob(ajudante, Mob.PIGLIN, new BlockPos(0, 1, 2));
 		GameTestsV0.aoFim(ajudante, 1800, piglin);
 		long[] abrigou = {-1L};
@@ -254,10 +269,47 @@ public class GameTestsE4 implements FabricGameTest {
 		ajudante.runAfterDelay(1500, () -> {
 			if (abrigou[0] < 0) {
 				Info i = NoiteDoNether.infoSeHouver(piglin);
+				com.devilsden.dev.DevilsDenDev.LOGGER.info("[e4_abrigo] o diagnóstico da falha: {}", diagnosticoDoComodo(ajudante, piglin));
 				ajudante.fail("o piglin não se abrigou em 1.500 tiques: o estado " + (i == null ? "nenhum" : i.estado + ", o abrigo " + i.abrigo
 						+ ", as buscas sem lugar " + i.buscasSemLugar));
 			}
 		});
+	}
+
+	/**
+	 * O diagnóstico da falha do teste 1 (03/12/2026): onde o piglin está, os jogadores e, em cada coluna do miolo do cômodo e da entrada, cada parte
+	 * do critério do {@code AbrigoDoNether} (o chunk, o teto, a luz do céu e a de bloco, a reserva, o chão do jogo, a caixa) e a candidata da
+	 * coluna.
+	 */
+	static String diagnosticoDoComodo(GameTestHelper ajudante, Piglin piglin) {
+		ServerLevel level = ajudante.getLevel();
+		StringBuilder sb = new StringBuilder();
+		sb.append("o piglin em ").append(piglin.blockPosition()).append(", a origem ").append(ajudante.absolutePos(BlockPos.ZERO));
+		sb.append(", os jogadores ").append(level.players().size());
+		for (ServerPlayer j : level.players()) {
+			sb.append(" [").append(j.getGameProfile().getName()).append(" em ").append(j.blockPosition()).append(" removido ").append(j.isRemoved())
+					.append("]");
+		}
+		sb.append("; a borda ").append(level.getWorldBorder().getSize());
+		for (int x = 7; x <= 14; x++) {
+			for (int z = 0; z <= 4; z++) {
+				if (x < 10 && z != 2) {
+					continue;
+				}
+				BlockPos p = ajudante.absolutePos(new BlockPos(x, 1, z));
+				int mapa = level.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getX(), p.getZ());
+				int[] cel = {0};
+				var c = com.devilsden.ruinas.nether.AbrigoDoNether.melhorDaColuna(level, piglin, p.getX(), p.getZ(), List.of(), List.of(), cel);
+				sb.append(String.format(java.util.Locale.ROOT, "%n  (%d,%d) tica %s mapa-pes %d ceu %d bloco %d ocupado %s spawnOk %s livre %s chao %s -> %s",
+						x, z, level.isPositionEntityTicking(p), mapa - p.getY(), level.getBrightness(net.minecraft.world.level.LightLayer.SKY, p.above()),
+						level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p), NoiteDoNether.abrigoOcupadoPerto(level, p, 2.0, piglin),
+						net.minecraft.world.level.NaturalSpawner.isSpawnPositionOk(net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND, level, p,
+								piglin.getType()),
+						level.noCollision(piglin.getType().getAABB(p.getX() + 0.5, p.getY(), p.getZ() + 0.5)), level.getBlockState(p.below()).getBlock(),
+						c == null ? "null" : c.pes() + " nota " + c.nota()));
+			}
+		}
+		return sb.toString();
 	}
 
 	// ---------------------------------------------------------------- 2
