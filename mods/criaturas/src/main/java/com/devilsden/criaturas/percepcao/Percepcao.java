@@ -161,6 +161,27 @@ public final class Percepcao {
 				|| linhaLivre(criatura, olho, jogador.position().add(0.0, jogador.getBbHeight() * 0.5, 0.0));
 	}
 
+	/**
+	 * Ela vê o MOB (o Topo do Nether, etapa 4, a presa)? A mesma regra do jogador, pela luz nos olhos DELE e sem a luz na mão: a até 3 blocos
+	 * o faro; além, dentro do alcance pela luz ({@link #alcance(int, int, boolean)}: 8 no escuro coberto, 16 a 24 na penumbra) e com a linha
+	 * VISUAL do olho dela ao olho ou ao meio do corpo dele.
+	 */
+	public static boolean veMob(Entity criatura, Entity mob) {
+		if (mob == null || !mob.isAlive() || mob.level() != criatura.level()) {
+			return false;
+		}
+		Vec3 olho = criatura.getEyePosition();
+		double perto = olho.distanceToSqr(mob.getEyePosition());
+		if (perto <= FARO * FARO) {
+			return true;
+		}
+		double alcance = alcance(luzNosOlhos(mob.level(), mob), 0, false);
+		if (perto > alcance * alcance) {
+			return false;
+		}
+		return linhaLivre(criatura, olho, mob.getEyePosition()) || linhaLivre(criatura, olho, mob.position().add(0.0, mob.getBbHeight() * 0.5, 0.0));
+	}
+
 	/** Nenhum bloco no caminho (a forma VISUAL: o vidro deixa ver). */
 	public static boolean linhaLivre(Entity quem, Vec3 de, Vec3 ate) {
 		return quem.level().clip(new ClipContext(de, ate, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, quem)).getType() == HitResult.Type.MISS;

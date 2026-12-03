@@ -1,0 +1,59 @@
+# O Topo do Nether, etapa 3, a revisao (02/12/2026; docs/design/estudos/topo-do-nether/03-etapa3-especificacao.md, 7.3): A TROCA NO MUNDO,
+# do aceso ao apagado pelo tempo, com a LUZ DO LUGAR medida (o "dd lampiao luz": a luz de bloco de 0 a 10 blocos a leste; o "dd lampiao
+# estado": o "luz_do_lugar", o motor de luz do mundo, e nao so a emissao do estado). Sem setblock: o jogador em SOBREVIVENCIA poe os dois
+# pelo passo "usar" (o clique direito de verdade). O A (o x 0, o z 3): o item com o tempo_aceso 33.500 (o resto 2.500, acima da maior
+# janela): nasce com a chama inteira (15), baixa (11) e apaga (0). O B (o z 40): o tempo_aceso 35.800 (o resto 200, abaixo da menor
+# janela): nasce JA com a chama baixa (11; antes da revisao, 15 por ate 2 s) e apaga em ~10 s. Um mundo novo; a semente 20261003; as
+# criaturas desligadas; o diretor do Nether pausado.
+limite 15
+mundo teste_e3_troca 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 2000
+esperar 100
+comando fill -6 199 -6 6 199 46 minecraft:smooth_stone
+comando fill -6 200 -6 6 204 46 minecraft:air
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 300
+esperar 40
+sobrevivencia
+comando effect give @s minecraft:resistance 100000 4 true
+comando effect give @s minecraft:saturation 100000 0 true
+comando clear @s
+# ---------------------------------------------------------------- o A: a chama inteira
+comando dd lampiao dar 33500
+esperar 10
+usar 0 199 3 up
+esperar 20
+comando dd lampiao estado 8 e3_tr_a0
+comando dd lampiao luz e3_tr_a0
+# ---------------------------------------------------------------- o B: nasce baixo e apaga
+comando tp @s 0.5 200 37.5 0 30
+sincronizar 200
+esperar 20
+comando dd lampiao dar 35800
+esperar 10
+usar 0 199 40 up
+esperar 5
+comando dd lampiao estado 8 e3_tr_b0
+comando dd lampiao luz e3_tr_b0
+esperar 300
+comando dd lampiao estado 8 e3_tr_b1
+comando dd lampiao luz e3_tr_b1
+# ---------------------------------------------------------------- o A: a chama baixa (o resto < 1.200, a menor janela) e o apagado
+comando tp @s 0.5 200 0.5 0 30
+sincronizar 200
+esperar 1000
+comando dd lampiao estado 8 e3_tr_a1
+comando dd lampiao luz e3_tr_a1
+esperar 1300
+comando dd lampiao estado 8 e3_tr_a2
+comando dd lampiao luz e3_tr_a2
+esperar 20
+sair

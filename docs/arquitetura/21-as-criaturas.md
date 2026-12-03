@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 02/12/2026
+atualizado: 03/12/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido)
 ---
 
@@ -1350,6 +1350,141 @@ a chama baixa no 1º pulso e o apagar em 400 tiques (20,0 s), "pelo tempo". As p
 `docs/design/estudos/alpha-jogavel/ajustes-22-11/j4-*.jpg` e `j4s-*.jpg`: com o shader, a brasa da chama baixa brilha e a poça de luz
 encolhe, e o toco queimado fica escuro.
 
+### 4.16 O lampião (o Topo do Nether, etapa 3, 02/12/2026)
+
+O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md` (a seção O lampião): "dura pelo menos 5 vezes a tocha comum"; "apagado,
+reacende com o botão direito, com uma tocha acesa na mão, no lampião posto no bloco; a duração volta a 5 vezes"; "quebrado, pode ser usado
+na mão"; "o item guarda o tempo já aceso ao ser posto e retirado". A especificação, com as 8 decisões do agente e as correções dos
+críticos no quadro do topo: `docs/design/estudos/topo-do-nether/03-etapa3-especificacao.md`. Mora no ramo `topo-e3` (a base é o `topo-e2`);
+NADA disto está aprovado: as perguntas da seção 13 da especificação esperam o dono. Os números são PROPOSTA até ele mudar.
+
+| a peça | o arquivo (em `mods/criaturas/src/main/java/com/devilsden/criaturas/`) |
+|---|---|
+| os 2 blocos, os 2 itens, a função de loot, as constantes, o reacender | `lampiao/Lampiao.java` |
+| o aceso (a propriedade `baixa`, a forma, o `setPlacedBy`) e o apagado (o `use`) | `lampiao/BlocoDoLampiao.java`, `lampiao/BlocoDoLampiaoApagado.java` |
+| a barra e a dica do item | `lampiao/ItemDoLampiao.java` |
+| a etiqueta `tempo_aceso` e a conta pura | `lampiao/TempoDoLampiao.java` |
+| a função `devilsden_criaturas:tempo_do_lampiao` | `lampiao/TempoDoLampiaoNoLoot.java` |
+| o tipo, o pulso, a chama baixa, o apagar | `goals/abrigo/LuzesQueApagam.java` (o `Tipo.LAMPIAO`) |
+| a arte, os modelos, as tabelas dos blocos, os nomes | `lab/gera_tochas.py` (a seção do lampião; as cores no `lab/test_gera_tochas.py`) |
+| o drop | o 4º pool do `entities/piglin.json` ([[22-o-loot]]) |
+| a luz na mão com o shader | o `block.properties` e o `item.properties` do `DevilsDenShaders` ([[24-os-graficos]], 7.2) |
+| os comandos, os GameTests, os roteiros | `mods/dev`: `ComandosLampiao`, `gametest/GameTestsE3`, `roteiros/topo-nether-e3-*.txt` ([[05-ferramentas-de-teste]]) |
+
+- **Dois blocos e dois itens:** o `lampiao` (aceso; a luz 15, e 11 com `baixa=true`) e o `lampiao_apagado` (0). Dois porque a luz na mão
+  com o shader é a do ESTADO PADRÃO do bloco do item (a lição [[../aprendizados/o-iris-le-a-luz-na-mao-pelo-bloco-do-item]]). Do
+  `LanternBlock` do jogo, só o pendurar e o alagar; a forma, os 6 modelos (o pai é só o `block/block`) e as texturas são nossos
+  ([[arte-texturas-e-modelos]]): um lampião de vidro estreito com a vela dentro, o pé largo, a tampa, a chaminé e a alça de arame; pendurado,
+  o gancho até encostar no bloco de cima. As propriedades partem do zero (não da lanterna do jogo, que só cai com a picareta): quebra na mão
+  e volta inteiro. Sem receita; na aba de blocos funcionais do criativo.
+- **O tempo no item:** a etiqueta `tempo_aceso` (o tempo JÁ aceso, de 0 a 35.999 tiques; ausente é cheio). O 1.20.1 não tem os
+  componentes de item. A barra mostra o que resta (a cor fixa; o comprimento é o que se lê) e a dica diz "Resta N min de chama" e "A chama
+  só corre com o lampião posto".
+- **O pôr:** o `BlocoDoLampiao.setPlacedBy` (o `BlockItem.place`, depois do `placeBlock`) dá o relógio do anexo com o resto = 36.000 − o
+  tempo do item e a janela da chama baixa de 60 a 120 s, sorteada ali; o item que já está na janela (o resto ≤ a janela) nasce JÁ com
+  `baixa=true` (a luz 11; a revisão de 02/12/2026: antes, o `getStateForPlacement` punha a luz 15 e a chama só baixava no 1º pulso, 2 s
+  depois). O `aoPor` (o sorteio das tochas) ignora o lampião. O do `setBlock` não ganha relógio: fica aceso e volta cheio.
+- **O pulso** é o das tochas (a 4.15): 2 s, só em chunk que tica. Na janela, o mesmo bloco com `baixa=true` (a luz 15 → 11), a fumaça e o
+  aviso `chama_baixou` ("o lampião, a chama baixa"); depois, a fumaça e o estalo a cada pulso. A chuva não o apaga (o `Tipo.LAMPIAO(false)`); e nem chegaria a ele: o lampião tem colisão e
+  sobe o heightmap MOTION_BLOCKING, e o pulso pergunta o `isRainingAt` do próprio lugar, sempre falso para ele. O GameTest da chuva só
+  confere que ele segue aceso; quem guarda a escolha é o `LuzesQueApagamTest`.
+- **O fogo:** o aceso (a chama inteira e a baixa) é FOGO para a encenação e o nascer (o `chamaAcesa` com o `Tipo.LAMPIAO`, lido pelo
+  `LugarDeNascer.ehFogo` e o `pertoDoFogo`): os pesadelos recuam do lampião posto como da tocha. O apagado não é fogo (o GameTest
+  `oAcesoEFogoEOApagadoNao`, desde a revisão).
+- **O apagar:** o `lampiao_apagado` (pendurado continua pendurado), o som da vela (`CANDLE_EXTINGUISH`), a fumaça e o aviso
+  `tocha_apagou … o lampião, pelo tempo` com a idade.
+- **O tirar:** a tabela `blocks/lampiao.json` com a função `tempo_do_lampiao` grava no item o tempo já aceso (pelo relógio, que só sai no
+  próximo pulso); por qualquer caminho de quebra. Erro de até 40 tiques por vez (o pulso), até ~79 se o mesmo lugar é reocupado em menos
+  de 2 s (o jogo guarda um tique por lugar e bloco).
+- **O reacender** (`BlocoDoLampiaoApagado.use`): o clique direito com a tocha comum ou a das almas na mão no apagado posto: o aceso cheio
+  (o relógio de 36.000), o riscar, a chama e a linha `[abrigo] lampiao_aceso em X Y Z`; a tocha não se gasta e não vai ao bloco ao lado
+  (o `use` devolve o sucesso nos dois lados). A mão vazia e os outros itens: nada. Agachado, o jogo não chama o `use` do bloco (a tocha vai
+  ao lado, como em todo bloco que se usa).
+- **A luz na mão:** os pesadelos sentem o lampião aceso na mão (a `Percepcao.luzNaMao`: 15, mais que os 14 da tocha; o apagado, 0), com e
+  sem o shader, de qualquer jogador. A luz VISÍVEL na mão só com o shader, e só para quem segura: ⚑ SEM o shader, a frase do pedido
+  "quebrado, pode ser usado na mão" NÃO se cumpre como luz que o jogador veja (a medida abaixo); não conta como feita até o dono responder. Na mão o tempo não corre: na mão, o
+  lampião é uma luz que não acaba (a decisão 3, que vai ao dono).
+- **O drop:** o 4º pool do piglin (8% mais 2% por Saque, o aceso e cheio; [[22-o-loot]]); o `LampiaoSoNoPiglinTest` prova que nenhuma
+  estrutura, móvel ou outra tabela o cita.
+
+**Como rodar:** `gradlew.bat :criaturas:test --tests com.devilsden.criaturas.TempoDoLampiaoTest` (e o `LuzesQueApagamTest`, o
+`PiglinLootTest`, o `LampiaoSoNoPiglinTest`); `python -m pytest lab/test_gera_tochas.py -q -p no:cacheprovider`; os GameTests da
+`GameTestsE3` (o roteiro `topo-nether-e3-gametests`); no jogo, o `/dd lampiao` e os roteiros `topo-nether-e3-*`; as fotos com o
+`python lab/mede_lampiao.py <pasta> [e3|e3s]`.
+
+**O que o medido mostrou** (02/12/2026, o ramo `topo-e3`, a semente 20261003; as saídas em `C:\Users\pedro\.devilsden-build-topo-e3\run\saida\`
+e as fotos em `run\screenshots\`):
+
+- **Os testes de unidade (a vaga leve, 21:15):** o `:criaturas:build` verde, 193 testes e 0 falhas (o `TempoDoLampiaoTest` 4 de 4, o
+  `LuzesQueApagamTest` 4 de 4: o lampião 36.000 tiques, 5,0 × a tocha mais longa, a janela de 60 a 120 s; o `PiglinLootTest` 5 de 5, o
+  `LampiaoSoNoPiglinTest` 1 de 1, que pegou na 1ª rodada a tag da picareta, inofensiva e aceita); o `RoteiroTest` 26 de 26; o
+  `lab/test_gera_tochas.py` 6 de 6.
+- **Os GameTests no cliente** (o roteiro `topo-nether-e3-gametests`, 23:06): **13 de 13, 0 falhas** (os 11 da especificação e os 2 da
+  revisão). Antes: a 1ª rodada (21:15) deu 9 de 11, e os 2 defeitos eram dos TESTES: a luz do lugar no `apagaNoTempo` (7: a luz do lampião
+  baixo do teste vizinho, a 4 blocos; a prova da luz ficou no roteiro) e o controle da chuva (o lampião tem colisão e sobe o heightmap: o
+  `isRainingAt` do próprio lugar é sempre falso; o controle passou ao bloco de cima); a 2ª (21:20) deu 11 de 11; a 3ª, já com os 13
+  (22:55), deu 12 de 13: o `oAcesoEFogoEOApagadoNao` leu no apagado a **luz 6 que vinha de fora** da área dele. A fonte, medida na 4ª (o
+  log `[e3_fogo]`): o **farol** (`minecraft:beacon`, a luz 15) que o próprio GameTest põe em (−1, −1, −1) do bloco de estrutura de cada
+  teste que termina (o `ReportGameListener.spawnBeacon`); o do teste anterior (o `oBlocoComOModeloNosso`, no mesmo lugar) ficava a 9
+  blocos do pé: 15 − 9 = 6. O teste agora roda dentro de uma caixa fechada de pedra (o chão, as 4 paredes e o teto; a caixa do
+  `pertoDoFogo`, ±4 do pé, é toda dele), com a mesma asserção.
+- **Os GameTests no servidor de testes (o `:dev:runGametest`, 03/12/2026, o ramo `topo-e5` com o `topo-e4`): 262 de 262 em 2 rodadas**
+  (06:18 e 06:19, a vaga1). No trem do 41º expresso (06:11, 262 testes) o `apagaNoTempo` falhou: "a luz do lugar não caiu ao apagar: 7
+  (antes do lampião, 3)"; no do 40º passara com o antes 7 e o apagado 7. A fonte, medida pelo log `[e3_apaga]` (as fontes até 15
+  blocos do lugar): um **farol** (`minecraft:beacon`, a luz 15, o que o `ReportGameListener.spawnBeacon` põe no canto (−1, −1, −1) de
+  um bloco de estrutura) em (11, −61, −1), já lá no começo do teste, a **8 blocos** do lugar (14, −59, 2): 15 − 8 = 7. Com os testes
+  das etapas 4 e 5 a ordem dos lotes mudou (o `e3_apaga` passou a ser o 2º lote, logo depois do `e3_baixa`; no trem do 40º era o 4º);
+  o "antes" (3) era lido enquanto a luz do farol ainda se espalhava. Agora o teste
+  roda na mesma caixa fechada de pedra do `oAcesoEFogoEOApagadoNao`, espera o lugar ficar escuro, lê o "antes" (0) e só então põe os
+  lampiões; a asserção é a mesma. Medido nas 2 rodadas: o antes 0, o aceso 15, o apagado 0 (o farol segue lá, a 8 blocos, de fora da
+  caixa). O `oItemNoFimPoeComAChamaBaixa`, que também lê a luz do lugar (e pede o 11 exato), entrou na caixa pelo mesmo motivo (o log
+  `[e3_item_baixa]`: um farol a 12 blocos). Os outros GameTestsE3 leem a emissão do estado, não a luz do lugar.
+- **A luz medida** (`/dd lampiao luz`, 3 lampiões sozinhos): o aceso 15, 14, 13 … 5 (−1 por bloco, de 0 a 10 blocos); a chama baixa 11,
+  10 … 1; o apagado 0 em todos.
+- **A troca no mundo** (o roteiro `topo-nether-e3-troca`, 22:56 a 23:00, sem `setBlock`: o jogador em sobrevivência põe pelo `usar`; a
+  `luz_do_lugar` é a do motor de luz do mundo): o **A**, com o resto 2.500, nasceu **aceso (a luz do lugar 15; 15, 14 … 5 de 0 a 10
+  blocos a leste)**, `chama_baixou` com o resto 1.980 (a janela sorteada 1.998; o pulso de 2 s), aos 1.376 de idade **baixo (11; 11 … 1)**
+  com o resto 1.140, e `tocha_apagou … o lampião, pelo tempo` com a idade 2.520 (126 s): **apagado (0 em todos), sem relógio**. O **B**,
+  com o resto 200 (abaixo da menor janela), nasceu **JÁ com a chama baixa** (aos 7 tiques: a luz do lugar 11; 11 … 1; a janela 1.644) e
+  apagou com a idade 200 (10,0 s): **0 em todos**, sem relógio. A luz 15 do item no fim (a de antes da revisão) não apareceu.
+- **As fotos sem o shader** (o `lab/mede_lampiao.py`, a luma do recorte do meio, a chama; o arquivo
+  `run\screenshots\mede_lampiao.json`, com o `e3` e o `e3s`, refeito na revisão de 02/12/2026 com as fotos de 21:47-21:48): à meia-noite o
+  aceso 72,9 (o máximo 242,0), a chama baixa 60,4 (162,9), o apagado 46,4 (127,8), a lanterna do jogo 86,9: **o aceso é 1,57 × o
+  apagado** (a régua: ≥ 1,5). De dia, 73,1 / 72,7 / 71,2 (o máximo do aceso 242, a chama; o dos outros, ~192, a cera). ⚑ Os números da 1ª
+  escrita (a baixa 61,1, o apagado 46,2, a lanterna 87,1, a razão 1,58) não se reproduziam: a rodada com o shader tinha escrito por cima
+  do `e3` no JSON (o script agora junta os prefixos).
+- **O tempo no item** (o roteiro `topo-nether-e3-tempo`, em sobrevivência, pelo passo `usar` e pela quebra do jogador): posto cheio, o
+  relógio 36.000; 6.000 tiques depois, **t1 = 30.000** (a régua: ± 40); quebrado e pego, **t2 = 6.000** na etiqueta; posto noutro lugar, o
+  relógio 30.000; mais 6.000, **t3 = 12.000** (± 80); 3 s depois, **t4 = 0 relógios** no raio de 32. Exatos.
+- **O reacender** (o roteiro `topo-nether-e3-reacender`, em sobrevivência): apagado pelo relógio de 3 s; com 4 tochas, o clique direito
+  (`SUCCESS`) deu o aceso com o resto **36.000**, as **4 tochas seguem 4**, 0 tochas nos 6 vizinhos e no raio de 8; a mão vazia e o
+  graveto deixaram o apagado; a tocha das almas reacendeu (36.000, as 2 seguem 2).
+- **O drop** (o roteiro `topo-nether-e3-drops`, no Leito Seco): o lampião em **144 de 2.000 rolagens (7,2%)** e numa 2ª série **167 de
+  2.000 (8,35%)** (a régua: 8% ± 1,5); 0 no Nether real (a tabela vazia); 0 obsidiana; a carne em 2.000 de 2.000; nas 200 mortes de
+  verdade, **12 lampiões (6%)**.
+- **A luz na mão SEM o shader** (o roteiro `topo-nether-e3-mao`, a sala fechada à meia-noite, o brilho 0,5): a luma média do chão com a
+  mão vazia 11,84; a tocha, o aceso, o apagado e o aceso na secundária, 11,80 todos (o máximo 14,0 em todos). **Sem o shader nada
+  aparece** (o FATO que vai ao dono: a decisão 4): a frase "quebrado, pode ser usado na mão" NÃO está cumprida sem o shader.
+- **O desempenho** (o roteiro `topo-nether-e3-desempenho`, o tique do servidor por 60 s): sem lampião 2,476 ms (antes) e 2,126 ms
+  (depois); com **255 lampiões** acesos com relógio, **2,249 ms** de média, o p99 2,96 ms, o pior 12,6 ms (a régua: ≤ a base + 0,3 ms e o
+  p99 < 50 ms: passa).
+- **A duração lado a lado** (o roteiro `topo-nether-e3-duracao`, o lampião cheio e uma tocha comum postos pelo `usar` no mesmo instante,
+  o jogador parado a ~8 blocos, 21:55 a 22:25): a tocha `chama_baixou` com o resto 553 e **`tocha_apagou … a tocha, pelo tempo` com a
+  idade N_t = 4.960 tiques (4,1 min)** — a 1ª tocha natural medida do começo ao fim no jogo, dentro dos 3 a 6 min; o lampião com o resto
+  24.000 aos 10 min e 12.000 aos 20 min, `chama_baixou` com o resto 1.520 (a janela de 1.200 a 2.400) e **`tocha_apagou … o lampião, pelo
+  tempo` com N_l = 36.000 tiques (30,0 min)**. A GARANTIA é **5,0 × a tocha mais longa possível** (36.000 = 5 × 7.200), exata e sem
+  folga; o N_l / N_t = 7,26 desta rodada é o de UMA tocha sorteada. Se a chama baixa contar como "apagando", o pior caso é 4,94 × (o
+  lampião 36.000 − 2.400 contra a tocha 7.200 − 400): vai ao dono (a pergunta 2). O bloco terminou apagado.
+- **Com o shader** (o perfil ALTO; os roteiros `-shader`, com "Using shaderpack: DevilsDenShaders.zip" no log; a 1ª rodada, 22:25, saiu
+  SEM o shader porque o `iris.properties` sem degrau escolhido fica com o `enableShaders` false, e os roteiros passaram a escolher o ALTO
+  antes das fotos): à meia-noite o recorte da chama do aceso 104,9 contra o apagado 37,7 (**2,78 ×**), a chama baixa 59,6, a lanterna do
+  jogo 142,1. **A luz na mão** (a luma média do chão): a mão vazia 15,59, **a tocha 50,44, o lampião aceso 52,40 (≥ a tocha × 0,95 e ≥ 3 ×
+  a vazia: passa), o aceso na mão secundária 52,43, o apagado 15,59** (= a vazia). O critério "a armação do aceso não brilha" (o anel do
+  `lab/mede_lampiao.py`) não se mede assim: o anel em volta pega o chão iluminado pela própria chama (146,6 no aceso, 69,8 no apagado); as
+  pranchas lado a lado vão ao dono.
+- **As pranchas** para o dono (o "nada da Mojang" e o desenho são dele): `docs/design/estudos/topo-do-nether/e3-lampiao-sem-shader.jpg` e
+  `e3-lampiao-shader.jpg` (de dia e de noite, de perto o aceso e o apagado, os pendurados e o chão com o aceso na mão).
+
 ## 5. A caça (a V4, pacote 1)
 
 O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V4.md` (o pacote 1); a lista: `docs/design/estudos/alpha-jogavel/lista-v4p1.md`. As
@@ -1405,6 +1540,9 @@ abrigo (o roer, as portas, a fogueira, as trapaças, a navegação) é o pacote 
 
 ### 5.3 As metas (a prioridade 4; o boiar na 3; o abrigo usa 1 e 2)
 
+- ⚑ **A presa** (o Topo do Nether, etapa 4, 02/12/2026; a 11.5): a `MetaDaPresa` na prioridade 3 (o MOVE e o LOOK), acima do rondar e
+  da busca: sem jogador percebido, na ESPREITA ou na PROCURA, ela caça o mob do Nether que vê fora do abrigo. Nunca junto do susto (um exige
+  o jogador, o outro nenhum); a presa larga no tique em que o jogador é percebido.
 - ⚑ **O susto** (a J3, 26/11/2026; a seção 9): no escuro, sem luz nenhuma, a `MetaDoSusto` (na prioridade 3, acima da investida) toma o
   lugar do aviso, do bote e do golpe: o aviso do susto, o bote ao rosto, o susto (o evento 108) e a morte. Com luz (na mão ou nos olhos),
   a investida abaixo, como sempre.
@@ -2818,7 +2956,7 @@ medida (o [[medido-no-jogo-vale]]); os medidos estão em 10.6.
 | a zumbificação desligada | o `"piglin_safe": true` do `ermo.json`, pelo `tipo_de_dimensao()` do `lab/gera_terra.py` |
 | a bolha dos 100 blocos | `mods/terra/.../ProtecaoDoInicio.java` ([[06-o-chao-do-mundo]], "Onde o jogador nasce") |
 | o diretor, os números, os alvos e o lugar | `mods/ruinas/.../nether/` (`DiretorDoNether`, `ParametrosDoNether`, `PopulacaoDoNether`, `LugarDoNether`, `RegraDaHora`) |
-| o drop do piglin | `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json` ([[22-o-loot]]) |
+| o drop do piglin | `mods/criaturas/src/main/resources/data/minecraft/loot_tables/entities/piglin.json` ([[22-o-loot]]); desde a etapa 3 (02/12/2026), o 4º pool, o lampião (a 4.16) |
 | a espada de madeira do kit | `mods/criaturas/.../noite/KitDaPrimeiraNoite.java` (`comEspada`, `darSeFalta`) e o `KIT_ESPADAS` do `ParametrosDaNoite` |
 | os pesadelos surdos ao barulho dos 4 | `mods/criaturas/.../percepcao/OuvidoDaCriatura.java` (`doNether`) |
 | os comandos, os GameTests e os roteiros | `mods/dev`: `ComandosNether`, `gametest/GameTestsE2`, `roteiros/topo-nether-e2-*.txt` ([[05-ferramentas-de-teste]]) |
@@ -2830,6 +2968,9 @@ metrópoles, cacheadas) e o `ruinaDaCelula` (um sorteio, sem planta): nunca o `t
 ### 10.2 O diretor (`DiretorDoNether`, no `END_WORLD_TICK`)
 
 - **A saída rápida:** fora do overworld do tipo do ermo, nada; com o `doMobSpawning` desligado ou o `/dd nether pausar on`, a fila se esvazia.
+- **À noite** (a etapa 4, 02/12/2026; a seção 11): na janela de 12.000 a 23.459 o diretor NÃO põe (o `RegraDaHora.FORA_DA_NOITE`, o padrão
+  provisório; a pergunta 5 da `docs/design/estudos/topo-do-nether/04-etapa4-especificacao.md`) e a fila se esvazia; o `FugaDoNether` conduz
+  os marcados a cada tique (também nos GameTests, pela chave dos testes).
 - **Uma vez por segundo por jogador** (a fase pelo UUID, como a noite; o espectador fica fora): os alvos (10.3) e os vivos marcados a até 128
   blocos dele (no plano). Para cada tipo abaixo do alvo, e se o teto global (60) deixar, 1 evento de nascer na fila (um por jogador e tipo).
 - **A cada tique, no máximo 6 colunas** (`LUGARES_POR_TIQUE`) entre os eventos, em rodízio; o evento desiste depois de 24 colunas
@@ -2995,6 +3136,259 @@ o `:criaturas:test` 185 e o `:terra:test` 35, sem falha.
   fica persistente, a porkchop comida pelos piglins e o drop pelo bioma ([[22-o-loot]]), a 1ª noite (só 2 min medidos), a vila do
   Difícil, a ruína com 2 piglins e o desempenho que variou entre as 2 rodadas.
 
+## 11. A noite dos mobs do Nether (o Topo do Nether, etapa 4, 02/12/2026)
+
+> O pedido do dono (`docs/design/estudos/topo-do-nether/00-pedido.md`, "A noite"): os mobs do Nether correm para os abrigos fugindo dos
+> pesadelos, o jogador vê os piglins correndo para dentro dos assentamentos, fora da render distance eles somem, os pesadelos atacam
+> qualquer criatura do Nether. A especificação com as decisões do agente, as correções dos críticos e as 15 perguntas ao dono:
+> `docs/design/estudos/topo-do-nether/04-etapa4-especificacao.md`. **No ramo `topo-e4`, NÃO aprovado.** Tudo só no tipo do ermo
+> (`RegrasDoNether.ativo`) e só nos mobs MARCADOS pelo diretor (a fuga e o despawn); a presa vale para a tag `#devilsden_terra:do_nether`.
+
+### 11.1 Onde mora cada peça
+
+| peça | mod | faz |
+|---|---|---|
+| `NoiteDoNether` | terra | a janela pelo relógio (12.000 a 23.459; a rampa de 0 a 299 tiques e a saída de 0 a 539 pelo UUID: `emPanico(hash, dayTime)`), a máquina pela hora (`pelaHora`), o `Info` de cada mob só na memória (o estado, o abrigo reservado, o destino, a velocidade), o `abrigado(mob)` pela POSIÇÃO (os pés a até 1,5 do lugar), o `abrigoOcupadoPerto`, o `alvoPermitido` e as contagens da noite. O relógio forçado dos GameTests (`relogioDosTestes`); fora do tipo do ermo, sem ele, o relógio é o meio-dia (nada da noite age) |
+| `NoiteDoNetherPiglinMixin`, `NoiteDoNetherHoglinMixin` | terra | o `findNearestValidAttackTarget` no RETORNO: na fuga só fica o alvo permitido (o jogador do revide, o `ANGRY_AT`; abrigado, o jogador a até 6); o `wasHurtBy` no HEAD: o atacante na tag `#devilsden_terra:pesadelos` não é revidado (nem os vizinhos chamados), e o mob busca outro abrigo longe dele |
+| `NoiteSemDespawnAoAcasoMixin` | terra | o `Mob.checkDespawn` não roda no marcado em estado da fuga (o despawn do jogo ao acaso esvaziava o bairro à noite dentro da distância de renderização: a 11.7) |
+| `MetasDoMobAcessor`, `QuedaDoQueFoiPegoInvoker` | terra | o `goalSelector` do `Mob` (a meta da noite do wither e do ghast) e o `dropCustomDeathLoot` (o despawn solta o que ele pegou) |
+| `FugaDoNether` | ruinas | o condutor, a cada tique, para cada marcado carregado (os `vivos` do diretor, no máximo 60) |
+| `AbrigoDoNether` | ruinas | o critério do lugar e a melhor candidata de uma coluna |
+| `MetaDoAbrigoDoNether` | ruinas | a prioridade 0 do wither (anda ao destino) e do ghast (sobe e se afasta; o ponto só vale com a linha reta livre para a caixa dele, a conta do `GhastMoveControl.canReach`: senão os desvios de 45 em 45 graus, a subida reta e subidas menores; a revisão de 03/12/2026) |
+| `DespawnDaNoite` | ruinas | uma vez por segundo, na janela: o marcado fora do alcance de rastreio de todo jogador sai, soltando o que pegou |
+| `RegraDaHora.FORA_DA_NOITE` | ruinas | o diretor não põe na janela (o padrão provisório; a pergunta 5) e a fila se esvazia |
+| `Presa`, `MetaDaPresa`, a presa no `Caca`, o `Percepcao.veMob` | criaturas | o pesadelo que não percebe jogador caça o mob do Nether que vê fora do abrigo |
+
+### 11.2 A fuga, tique a tique (`FugaDoNether`)
+
+- **A hora:** a rampa do mob chegou → `BUSCANDO` (o ghast, `SUBINDO`); o relógio saiu da janela dele por QUALQUER caminho (o fim, o sono, o
+  `/time set`) → `SAINDO` na hora: a reserva solta, o `HUNTED_RECENTLY` da noite apagado, o destino é o céu aberto mais perto (até 16
+  blocos, até 6 de altura); chegou ou 20 s → o estado some (o `DIA`).
+- **O começo da noite dele:** a velocidade sorteada pelo UUID (1,15 a 1,40), o som do recuo do jogo (`PIGLIN_RETREAT`/`HOGLIN_RETREAT`) em
+  70% dos mobs (pelo UUID), uma vez por noite; sem luta nova: o `WALK_TARGET`, o `AVOID_TARGET`, o alvo e a raiva que não são de jogador
+  saem; o piglin ganha o `HUNTED_RECENTLY` até o fim da noite (não caça o hoglin) e a tag `devilsden_caca_da_noite` (a revisão de
+  03/12/2026: a memória vai ao disco com o piglin e o estado não; no `ENTITY_LOAD`, o piglin com a tag e sem estado perde a memória e a tag,
+  o descarregado à noite e carregado de dia volta a caçar).
+- **`BUSCANDO`:** pede a busca à fila. A fila lê no máximo 136 células por tique entre todas as buscas; cada coluna de pés + 8 a pés − 8
+  abaixo do mapa de alturas (no máximo 17 células). O PLANO da busca (a revisão da busca, 03/12/2026; antes, 12 colunas: a do mob e 11
+  sorteadas num disco de 16): a coluna do próprio mob; as 9 colunas em volta de cada uma das 2 PISTAS mais perto (o lugar que um vizinho do
+  mesmo tipo achou nesta noite, a até 16: o próprio lugar e as 8 a 2 blocos; achou ali, a busca conclui sem a grade); a GRADE de passo 5
+  numa fase sorteada, do perto para o longe (30 a 34 colunas no disco de 16; todo cômodo de 5 × 5 inteiro no disco tem uma coluna dela). Na
+  conclusão, das 3 melhores candidatas vale a 1ª com o CAMINHO que chega (o `createPath` do mob e o `canReach`; 2 conferências por tique
+  entre todas as buscas; sem orçamento, a busca espera na cabeça da fila); a que não chega vai aos recusados, a que chega vira pista.
+  Achou → `FUGINDO`; 3 buscas sem lugar → `SEM_ABRIGO`. Cada busca leva a GERAÇÃO do estado do mob; a busca largada no meio (o golpe do
+  pesadelo, a recusa, a saída) sobe a geração, e a da fila com outra geração sai sem concluir (a revisão de 03/12/2026: nunca duas buscas
+  do mesmo mob na fila).
+- **`FUGINDO`:** o `WALK_TARGET` (o piglin e o hoglin) ou o destino da meta (o wither), na velocidade dele; os pés a até 1,5 do lugar →
+  `ABRIGADO`; 30 s sem chegar, o caminho sem alcance há 5 s (`CANT_REACH_WALK_TARGET_SINCE`) ou preso (sem andar 0,5 bloco em 3 s) → o
+  lugar recusado nesta noite, `BUSCANDO`. O preso que troca de lugar 3 vezes sem sair de 2 blocos de onde a 1ª troca o achou (o telhado sem
+  descida, o vão sem passagem) → `SEM_ABRIGO` (a revisão de 03/12/2026: antes trocava de abrigo a noite toda sem sair do bloco).
+- **`ABRIGADO`:** o destino REPOSTO A CADA TIQUE (o `MoveToTargetSink` apaga o `WALK_TARGET` ao chegar e o passeio do ocioso põe outro no
+  tique seguinte: sem o repor, o piglin sai pela porta); com a luta permitida (o acuado, o revide), nada o puxa. O ACUADO conta do jogador ao
+  LUGAR reservado (até 6), não ao mob (a revisão de 03/12/2026): o mob que saiu atrás do jogador larga o alvo quando o jogador se afasta do
+  abrigo, e o condutor o puxa de volta; o jogador cruzado na rua longe do abrigo não é alvo. Uma vez por segundo o lugar
+  se confere (o teto e o céu): o jogador quebrou o teto → `BUSCANDO`.
+- **`SEM_ABRIGO`:** foge do pesadelo mais perto (o que o feriu ou o que está a até 24; o `DefaultRandomPos.getPosAway`, 16 blocos); sem
+  pesadelo, o piglin DENTRO da cidade anda 16 blocos para outro lado (a praça aberta: a 11.7) e o de fora vai ao povoado mais perto; o
+  hoglin ao povoado a até 96, aos pedaços de 16; antes disso tudo (fora a fuga do pesadelo), a PISTA mais perto do mesmo tipo a até 48
+  puxa, aos pedaços de 16 (a revisão da busca, 03/12/2026); nova busca a cada 2 s (era 5 s), em volta de onde ele estiver; a pista olhada
+  numa busca sem lugar vai aos recusados dele.
+- **O alvo do wither e do ghast** se filtra a cada tique (`alvoPermitido`); o golpe do pesadelo e o do jogador neles se leem pelo
+  `getLastHurtByMob`.
+- **O revide** ao jogador vale por uma janela própria de 200 tiques desde o golpe (`NoiteDoNether.REVIDE`; o `wasHurtBy` do piglin e do
+  hoglin a grava no HEAD; o wither e o ghast, pelo condutor): o `getLastHurtByMob` do jogo some em 100 tiques (`LivingEntity`, l. 432-433) e
+  o hoglin não tem o `ANGRY_AT`; antes, o condutor apagava em 5 s o `ATTACK_TARGET` de 200 tiques que o `HoglinAi.wasHurtBy` grava.
+- **Um destino NOVO por tique** gasta 1 de 4 (`CAMINHOS_POR_TIQUE`); repor o mesmo, não.
+- O custo vai ao log a cada 60 s, na janela: `[nether] a noite: média X ms, pior Y ms; abrigados A de N; ...`; o tique acima de 50 ms, na hora.
+
+### 11.3 O abrigo (`AbrigoDoNether`)
+
+O lugar serve: o chunk tica; o TETO (o mapa `MOTION_BLOCKING` acima da cabeça do tipo; o vidro NÃO protege: a luz do céu passa); a luz do
+CÉU no lugar até 12 (pelo menos 3 blocos de corredor coberto até o céu aberto; a luz do céu crua não muda com a hora); a 16 ou mais de todo
+jogador que não é espectador; a 2 ou mais de outra reserva; fora dos lugares recusados; e só então o chão do jogo
+(`NaturalSpawner.isSpawnPositionOk` ON_GROUND e a caixa livre) e nada de fogo, lava nem fogueira acesa nos pés. A nota: a luz do céu
+primeiro, depois a distância; o piglin dentro do disco do povoado e a luz de bloco ≥ 8 valem 1 de céu cada. O piglin passa pela porta de
+1 × 2 (abre a de madeira); o hoglin (1,3965 de largura) e o wither (2,4 de altura) não: caverna, viaduto, garagem, metrô.
+
+### 11.4 O despawn da noite (`DespawnDaNoite`)
+
+Uma vez por segundo, na janela (12.000 a 23.459): o marcado fora do ALCANCE DE RASTREIO de todo jogador do mundo (o espectador incluído) sai.
+O alcance é a conta do `ChunkMap.TrackedEntity.updatePlayer`, no plano: `min(getScaledTrackingDistance(clientTrackingRange × 16),
+clamp(viewDistance, 2, 32) × 16)`: 128 o piglin, o hoglin e o wither, 160 o ghast, vezes a "distância das entidades"; 80 na distância de
+renderização 5. Sai com ou sem a persistência, MENOS o nomeado, o amarrado, o montado e o que carrega alguém. Antes, o
+`dropCustomDeathLoot` com o "pelo jogador" falso: cai só o equipamento de queda garantida (o que ele pegou do chão) e o inventário de 8 do
+piglin; sem a tabela de loot, sem XP. O parado fora da simulação NÃO sai (a pergunta 14).
+
+O despawn do JOGO segue, menos o sorteio: o `NoiteSemDespawnAoAcasoMixin` troca só o `this.random.nextInt(800)` do `Mob.checkDespawn`
+(l. 691, o único `nextInt` do método) por 1 no marcado em fuga (o despawn ao acaso esvaziava o bairro DENTRO da distância de renderização:
+a 11.7). O descarte do Pacífico (l. 677-678) e o dos 128 blocos (l. 685-687) ficam como no jogo (a revisão de 03/12/2026: antes, o método
+inteiro era cancelado no HEAD e os dois caíam junto).
+
+### 11.5 A presa (o criaturas)
+
+A cada 20 tiques, sem presa e sem jogador percebido (`alvoVisto` falso), na ESPREITA ou na PROCURA, a criatura que não é a encenada, a contida
+nem a do ENSINO (a CACADORA e a ESPREITADORA do diretor caçam; a posta à mão também), só no tipo do ermo: o mob da tag `do_nether` mais perto
+numa caixa de 24 que ela VÊ (`Percepcao.veMob`: o alcance pela luz nos olhos DELE, a linha visual, o faro a 3), fora do abrigo (pela
+posição), fora do raio de fogueira acesa (dele e dela) e, na ESPREITA, os dois fora da tela de todo jogador. A `MetaDaPresa` (a prioridade 3,
+o MOVE e o LOOK: tira o rondar e a busca) vai à presa na velocidade da caça e golpeia pela linha do golpe, a 2,2, a cada 20 a 30 tiques,
+sem aviso nem bote (a pergunta 13). A presa cai no tique em que ela percebe um jogador (o `canContinueToUse` relê a cada tique), quando a
+presa se abriga ou morre, em 15 s, e na ESPREITA quando ELA entra na tela de alguém; depois, 10 s sem presa. O `getTarget()` não muda.
+O mob do Nether não revida o pesadelo (as injeções); o pesadelo não morre: ele sempre vence.
+
+### 11.6 Os comandos e as provas
+
+- `/dd nether noite estado RAIO NOME` (o `noite.json`), `/dd nether noite relogio N|off`, `/dd nether noite despawn on|off`
+  ([[05-ferramentas-de-teste]]); o `lab/mede_noite_nether.py` junta a série ([[01-ambiente]]).
+- Os testes de unidade: `NoiteDoNetherTest` (terra, 6), `AbrigoDoNetherTest` (9; os 3 da revisão da busca: a chance de
+  achar o cômodo de 5 × 5, a grade e a pista), `DespawnDaNoiteTest` (3), `RegraDaHoraTest` (1) (as Ruínas),
+  `PresaTest` (3) e `AsDuasNoitesTest` (1) (o criaturas). Os 10 `GameTestsE4` (o dev; o 10º, da revisão de 03/12/2026: o revide do hoglin
+  passa dos 100 tiques e o acuado conta do abrigo) e os roteiros `topo-nether-e4-*`.
+- O `noite.json` traz o `uuid` de cada mob e os `removidos` (cada marcado que saiu do mundo na janela: o motivo do jogo, a causa da morte,
+  onde, a distância ao jogador); o `lab/mede_noite_nether.py` segue a COORTE pelo UUID (a revisão de 03/12/2026).
+
+### 11.7 O que o medido mostrou
+
+Medido em 03/12/2026 (o ramo `topo-e4`, a semente 20261003, os roteiros `topo-nether-e4-*`; as saídas em
+`C:/Users/pedro/.devilsden-build-topo-e4/run/saida/e4_*` e as cópias das rodadas em `rodada2-saida` a `rodada11-saida` ao lado).
+**NÃO aprovado: a régua do pânico não passou** (a trava de coerência: os números vão ao dono). A revisão de 03/12/2026 (os 3 críticos) está
+no fim desta seção; ela corrige números de cima (marcados com ⚑).
+
+- **Os testes de unidade** (a vaga leve): o terra 41 de 41 (o `NoiteDoNetherTest` 6), o criaturas 198 de 198 (o `PresaTest` 3, o
+  `AsDuasNoitesTest` 1), o nether das Ruínas 19 de 19 (o `AbrigoDoNetherTest` 6, o `DespawnDaNoiteTest` 3, o `RegraDaHoraTest` 1).
+- **Os GameTests no cliente** (o `topo-nether-e4-gametests`, 01:04 a 01:09): **9 de 9**. O piglin se abrigou em 167 tiques (o céu do lugar
+  12; nas rodadas de antes, 160 e 34 tiques); a presa escolhida no tique 60 (o piglin da rua, não o do túnel) e largada **4 tiques** depois
+  do jogador à vista; o ghast subiu 31,6 blocos em 300 tiques (antes 21,7 e 29,5), sem alvo. Consertos dos TESTES no caminho (o chão de
+  verdade do mundo: o piglin foi a um vão natural a 19 blocos; o piglin em fuga a mais de 16 blocos do jogador não revida, o alcance do jogo).
+- **⚑ O despawn do jogo esvaziava o bairro à noite** (a 2ª rodada do pânico): dos 8 marcados a até 96 blocos em 12.000, 1 em 13.000, e o
+  despawn da noite não tirou nenhum: o `Mob.checkDespawn` tira ao acaso (1 em 800 por tique) o mob a mais de 32 blocos parado há 30 s, DENTRO
+  da distância de renderização. O conserto: o `NoiteSemDespawnAoAcasoMixin` (na fuga, o sorteio do jogo não roda). ⚑ A frase "a população
+  a até 96 fica (22 a 23 de 12.300 a 13.000)" começava DEPOIS da perda (26 → 22 de 12.000 a 12.300, sem morte nem descarte contados): a
+  revisão segue a coorte pelo UUID (abaixo).
+- **O pânico** (a 5ª rodada, 01:14, na rotatória de uma metrópole; 20 piglins a mais postos a 16 a 64 blocos): dos **20** marcados a até 64
+  em 12.000, abrigados **8 (40%) em 12.600** e **11 de 20 (55%) em 13.000** (⚑ antes escrito "61%", com a contagem do momento, 11 de 18,
+  no denominador; a régua conta a coorte de 12.000) (a régua pedia 80%); a céu aberto fora os SEM_ABRIGO em 13.000: **2** pelo
+  `canSeeSky` dos olhos (⚑ pelo ESTADO, fora do abrigo e fora os SEM_ABRIGO, eram 5, 3 deles parados na rua com a luz do céu 14 e 15; a
+  régua pedia 0; 3 dos "abrigados" já estavam cobertos em 12.000 e não correram); a mediana até abrigar **9,3 s** (passa: ≤ 20), o p90 23,7 s; a luz do céu dos 14 abrigos: 0 (1), 9 (4), 10 (3),
+  11 (4), 12 (2); a velocidade dos que fugiam: a mediana **3,05 blocos/s**, o máximo 4,93 (17 amostras). Na 4ª rodada (antes de 2 consertos:
+  o piglin SEM_ABRIGO dentro da cidade andava ao centro, que era a própria praça aberta, e ficava; o preso no caminho esperava os 30 s),
+  32% em 12.600 e 47% em 13.000, 6 SEM_ABRIGO parados na praça. O que falta: a busca de 12 colunas num raio de 16 não acha teto na praça
+  aberta, e parte dos FUGINDO fica num caminho que não chega (o preso de 3 s os manda buscar de novo, a cada vez).
+- **O despawn** (a 3ª rodada, 00:48): com a distância 12, o jogador a 160 blocos: **11 piglins e 1 ghast** saíram pelo despawn da noite e
+  caiu **1 item** (o capacete de queda garantida do persistente); o **nomeado ficou**; de volta e com a distância 5 (o alcance 80): **0
+  marcados a mais de 80** fora o nomeado; nenhum marcado sem nome fora do alcance de todos em nenhuma foto.
+- **O amanhecer** (a 2ª rodada, 00:23): em 23.300, 10 de 13 abrigados; em 0 (24.000), **nenhum em estado da fuga** (10 DIA e 2 SAINDO); em
+  600, todos DIA; o diretor voltou a pôr depois de 23.460 (os postos de 21 a 24 piglins).
+- **Os pesadelos** (as criaturas do diretor no degrau 5, o jogador fechado no escuro): na 3ª rodada (os piglins a 8 a 20 do jogador, a
+  tocha do kit na mão), **1 presa** escolhida pela espreitadora a 14,6 blocos, que 8 s depois achou o jogador a 2,5 blocos (a tocha): **0
+  mortos**. Na 5ª (os piglins a 24 a 40, a mão vazia, 2 caçadas encenadas, depois dos consertos), **24 de 26 se abrigaram e 0 presas**: o
+  abrigo protegeu, e a caça à presa no jogo **não foi vista matar** (a escolha e o largar estão provados no GameTest 7). No chão no fim: 1
+  carneiro, 1 carvão, 2 gravetos.
+- **O desempenho** (a 3ª rodada, 00:56; 51 e 54 marcados postos a até 30 blocos, o tique por 60 s): a média ao meio-dia 4,93 e 4,89 ms, no
+  anoitecer (de 11.950 a 13.150) 4,11 e 4,57 ms, o p99 5,68 e 6,27 ms, o pior 8,6 e 51,4 ms (um tique, uma vez); o condutor: a média 0,022
+  a 0,049 ms. ⚑ Essa medida NÃO valia: os pesadelos desligados (0 criaturas) e, dos 51 e 54 postos, só 26 e 39 no pico (as brigas de dia);
+  "abaixo da base; passa" comparava cargas diferentes. ⚑ O pior do condutor nas rodadas de antes: 9,1 ms (o pânico), 8,1 ms (os pesadelos),
+  4,65 ms (o desempenho), sempre no 1º minuto da noite (o aquecimento: o 1º lote de buscas). A medida que vale é a da revisão, abaixo.
+- **O mundo de antes** (o `antigo_overworld_e4`, à noite): o relógio da noite não vale fora do tipo do ermo (nenhum estado da fuga,
+  nenhum descarte, 0 presas).
+
+**A revisão de 03/12/2026** (os 3 críticos; os consertos no código: o acuado do abrigo, a janela do revide, a geração das buscas, o preso
+que vira SEM_ABRIGO, o ghast com a linha livre, o despawn do jogo só sem o sorteio, a tag da caça; as rodadas 02:00 a 02:12):
+
+- **Os GameTests no cliente: 10 de 10** (01:46 a 01:51). O 10º novo: 150 tiques depois do golpe (o `getLastHurtByMob` já nulo) o hoglin
+  em fuga segue com o jogador no `ATTACK_TARGET`; o jogador a ~5,7 do piglin ABRIGADO mas a ~32 do lugar dele não é alvo, e a até 6 do
+  lugar é. O piglin se abrigou em 349 tiques; o ghast subiu 30,9 blocos; a presa caiu 4 tiques depois do jogador.
+- **Os GameTests no servidor de testes (o `:dev:runGametest`, 03/12/2026): 246 de 246, em 2 rodadas** (04:00 e 04:01, a vaga1; o
+  piglin abrigado em 805 e 28 tiques). No trem do 40º expresso (03:34) o `oPiglinAchaOAbrigo` falhou (245 de 246: SEM_ABRIGO, 17 buscas sem
+  lugar) e a falha se repetiu numa rodada do ramo (03:49). A causa, medida: o critério estava certo (as 25 colunas do miolo do cômodo davam
+  candidata, a luz do céu de 6 a 12, nenhum jogador, nenhuma reserva); o piglin errou as 3 primeiras buscas (12 colunas ao acaso num disco
+  de 16: a chance de nenhuma cair no miolo de 5 x 5 a 10 blocos é de ~35%, contada por sorteio) e, SEM_ABRIGO, andou de 16 em 16 blocos
+  para o povoado mais perto do mundo dos testes (a semente 0): a 18 blocos em 100 tiques, a 64 em 1.500. No cliente o mundo de verdade tem
+  teto por perto. O conserto é do TESTE: um cercado de paredes de 2 sem teto em volta do chão limpo (o piglin fica a até ~17 do cômodo;
+  cada busca de 5 em 5 s acha o miolo com 24% ou mais, do pior canto); o que ele prova não muda. ⚑ Fica para o dono: o piglin a 10 blocos
+  de um abrigo erra as 3 buscas em ~35% das vezes e desiste para o povoado (os 12 e os 3 do `ParametrosDoNether` são PROPOSTA; a régua
+  do pânico não passou).
+- **O pânico, a 7ª rodada** (o jogador no lugar de sempre; a coorte pelo UUID: os **21** piglins a até 64 em 12.000): abrigados **13 de
+  21 (61,9%) em 12.600** e **15 de 21 (71,4%) em 13.000** (a régua: 80%, **não passa**); fora do abrigo pelo ESTADO, fora os SEM_ABRIGO,
+  em 13.000: **3** (a régua: 0, **não passa**); SEM_ABRIGO 3; **0 ausentes**: nenhum da coorte saiu do mundo (os 2 removidos à noite
+  foram 1 piglin de fora da coorte descartado pelo sorteio do jogo em 12.000, ainda de DIA, a 60,7 blocos, e o ghast pelos 128 do jogo).
+  Os 15 abrigados em 13.000 CORRERAM (nenhum tinha o lugar a até 2 blocos de onde estava em 12.000). A mediana até abrigar **5,55 s**
+  (passa), o p90 22,3 s; a luz do céu dos 18 abrigos: 0 (2), 8 (3), 9 (4), 10 (1), 11 (3), 12 (5). Os parados 20 s ou mais fora do
+  abrigo: **2** (um no telhado a y 153 por 36 s, um na rua a y 69 por 52 s, SEM_ABRIGO no fim). O condutor: a média 0,056 ms, o pior
+  7,6 ms (o 1º minuto).
+- **A 6ª rodada não vale para a régua**: o jogador foi levado em 12.000 a um ponto a 71 blocos do lugar de sempre (para a câmera) e o
+  despawn do jogo dos 128 blocos (agora de volta) tirou 6 da coorte; 1 morreu de QUEDA (o piglin do telhado a y 121, `KILLED:fall`). Ela
+  serviu para provar o destino pelo UUID (os `removidos`). A perda da 5ª rodada (4 de 26 de 12.000 a 12.300) não tinha o UUID e fica sem
+  prova; o caminho visto na 7ª é o sorteio do jogo no mob ainda de DIA (a rampa de até 300 tiques: o mixin só vale num estado da fuga).
+- **O jogador vê os piglins entrando? NÃO PROVADO.** A câmera do ponto A (6ª) ficou atrás de um telhado; a do lugar de sempre olhando o
+  abrigo mais perto (7ª, a ~40 blocos) mostra a rua, mas o piglin fica com poucos pixels na foto de 960: não dá para contar quem entra.
+- **O ghast na metrópole** (o roteiro do desempenho, 6 ghasts postos a 8 a 30 blocos): todos subiram e se afastaram (de y 66 a 75 para 98
+  a 126, ~9 a 23 blocos em 5 s) até o despawn do jogo a 128 blocos; nenhum parado no ar (na 5ª rodada, antes do conserto, 1 ficou 900
+  tiques em y 115).
+- **O desempenho, a 4ª rodada** (os 59 postos 2 s antes de cada medida: 59 vivos na base e 59 em 11.880; o diretor pausado; o jogador em
+  sobrevivência numa caixa de pedra 30 acima da rua): a base (30 s ao meio-dia) 5,87 e 4,92 ms de média (p99 10,1 e 6,3); o pico do
+  anoitecer (60 s de 11.950) **5,85 e 5,36 ms** (p99 8,1 e 7,1; de 12.000 a 12.600, 6,15 e 5,41); o pior **20,6 e 61,0 ms**. ⚑ No
+  anoitecer do jogo NÃO há pesadelos (o plano da noite põe a 1ª caçadora em ~16.240; 0 criaturas no pico): por isso a TARDE (os 59 de
+  novo em 16.150, já em fuga, 60 s com as criaturas do diretor, a média 0,88 criatura): **5,98 e 6,26 ms** (p99 8,1 e 9,4), o pior **64,3** e
+  11,4 ms; 0 presas escolhidas (a busca da presa roda; nenhuma achou mob fora do abrigo à vista). A fila: 25 e 20 buscas de uma vez em
+  16.150 (44 a 47 BUSCANDO), vazia 30 s depois; no anoitecer, no máximo 7 BUSCANDO juntos (a rampa de 300 espalha). O condutor: a média
+  0,04 a 0,08 ms, o pior 7,5 ms (o 1º minuto) e depois 0,29 a 0,54 ms. A régua (a média ≤ a base + 3 ms, o p99 < 50): passa nas duas
+  rodadas. ⚑ Mas há 1 tique acima de 50 ms em 2 das 4 medidas da noite (61,0 no pico, 64,3 na tarde), e no mesmo minuto o pior do
+  condutor foi < 0,6 ms: o custo veio de fora dele (sem o perfil do servidor, a causa não foi achada; a hipótese é o caminho do cérebro, o
+  `MoveToTargetSink`, a partir dos `WALK_TARGET` repostos). Vai ao dono junto da régua.
+
+**A revisão da busca (03/12/2026, 04:00 a 05:00; o ramo `topo-e4`)**: o pedido "um piglin perto de um abrigo válido quase sempre o acha",
+sem mudar o critério do lugar (a 11.3). O código: a GRADE de passo 5, as PISTAS dos vizinhos, o SEM_ABRIGO que busca a cada 2 s e anda
+para a pista, e a conferência do CAMINHO na conclusão (a 11.2; os números novos são PROPOSTA no `ParametrosDoNether`). As rodadas: a 9ª
+(a grade e as pistas, sem a conferência), a 10ª e a 11ª (o código final); as cópias em `rodada9-saida` a `rodada11-saida`. O critério e a
+conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_nether.py`).
+
+- **A conta da busca** (o `AbrigoDoNetherTest.aBuscaAchaOComodo5x5`, 40.000 sorteios do rumo e da posição; as 25 colunas do miolo servem):
+  o cômodo de 5 × 5 com o centro a **10 blocos**: antes **29,3%** numa busca e 64,7% em 3 (erra as 3 em **35,3%**); agora **100%** numa
+  (a grade de passo 5 tem uma coluna em todo quadrado de 5 × 5). A **16 blocos** (metade do cômodo fora do disco: o caminho de 256 nós não
+  passa dos 16): antes **15,3%** numa e 38,7% em 3; agora **46,4%** numa e **83,7%** em 3 (o teto dessa densidade é ~12 colunas de 25).
+  A busca lê de 30 a 34 colunas da grade (antes 12), mais 9 por pista.
+- **A 9ª rodada mostrou o defeito seguinte**: dos **18** da coorte, abrigados **8 (44,4%) em 12.600** e **10 (55,6%) em 13.000**; fora do
+  abrigo pelo estado 4; SEM_ABRIGO 2; ausentes 2 (1 descartado, 1 morto de queda). Os SEM_ABRIGO por não achar caíram (antes 3 piglins
+  com 3 a 9 buscas sem lugar; agora só o do telhado a y 143, sem lugar a ±8 de altura), mas os FUGINDO que nunca chegavam subiram: 3
+  parados 50 s no mesmo bloco com o lugar a 6 a 14 blocos. Um deles, lido no save: o PEITORIL de uma janela quebrada (o reboco em y 65 e
+  as vidraças em y 66 e 67, em -2742 -4601): o piglin sobe no peitoril a caminho de um lugar do outro lado da parede e fica. No desempenho
+  da 9ª, os FUGINDO foram de 4 a 12 para 18 a 30 e o tique do servidor subiu (a tarde 7,92 e **8,35 ms** contra a base 6,66 e 5,20: a
+  2ª passa da régua de base + 3); o condutor ficou em 0,07 a 0,15 ms de média: o custo veio dos caminhos do cérebro.
+- **Por isso a conferência do caminho** (o `createPath` e o `canReach` das 3 melhores, 2 por tique): na 10ª e na 11ª, de 254 e 315
+  caminhos conferidos, **199 e 260 (78% e 83%) não chegavam**: o lugar com teto e céu ≤ 12 achado a até 16 blocos quase sempre fica do
+  outro lado de uma parede ou num andar sem escada.
+- **O pânico com o código final**, contra a 7ª rodada (antes: **21** da coorte, **61,9%** em 12.600, **71,4%** em 13.000, fora do abrigo
+  pelo estado 3, SEM_ABRIGO 3, 0 ausentes, a mediana 5,55 s, o p90 22,3 s):
+
+  | rodada | coorte | abrigados em 12.600 | em 13.000 | fora pelo estado (13.000) | SEM_ABRIGO | ausentes | mediana | p90 |
+  |---|---|---|---|---|---|---|---|---|
+  | 7ª (antes) | 21 | 13 (61,9%) | 15 (71,4%) | 3 | 3 | 0 | 5,55 s | 22,3 s |
+  | 10ª (agora) | 19 | 13 (68,4%) | 13 (68,4%) | **0** | 2 | 4 | 1,8 s | 7,3 s |
+  | 11ª (agora) | 23 | 13 (56,5%) | 14 (60,9%) | 1 | 5 | 3 | 1,68 s | 14,3 s |
+
+  **A régua (80%) NÃO passa** em nenhuma; a de 0 fora do abrigo passa na 10ª e não na 11ª. A mediana e o p90 caíram (o lugar conferido
+  chega). O que segura a régua agora não é a busca: (1) os **ausentes** (4 e 3): todos DESCARTADOS (o motivo do jogo), de 38 a 69 blocos do
+  jogador, com o relógio entre 12.010 e 12.210, vistos pela última vez em DIA (dentro da rampa de até 300 tiques: o sorteio do despawn do
+  jogo, 1 em 800 por tique, no mob parado antes de a fuga dele começar; o mixin só vale num estado da fuga; na 7ª foram 0); fora deles, 13 de 15 (86,7%) e 14 de 20 (70%); (2) os SEM_ABRIGO sem lugar que
+  chegue: os do telhado (y 106 e 153) e os da rua parados 20 s ou mais (5 na 10ª, 7 na 11ª). Vai ao dono: o despawn do mob de DIA no
+  crepúsculo e o telhado sem descida.
+- **O desempenho com o código final** (a 10ª, o mesmo roteiro da 4ª de cima): a base 5,99 e 5,21 ms; o pico do anoitecer **5,51 e 5,54**
+  (p99 7,8 e 7,6; o pior 25,4 e 50,3); a tarde **6,14 e 5,76** (p99 19,1 e 8,7; o pior 50,0 e 11,7). A régua (a média ≤ a base + 3, o p99
+  < 50) passa; 1 tique de 50,0 e 1 de 50,3 ms (antes 61,0 e 64,3). Os abrigados no minuto: 13, 18, 28 e 31 de 48 a 56 (antes 12, 12, 7 e
+  25 de 49 a 58). **O condutor ficou mais caro**: a média 0,12 a 0,33 ms (antes 0,04 a 0,08), o pior **5,8 ms** no 1º minuto (antes 7,5)
+  e **2,2 a 2,6 ms** depois (antes 0,29 a 0,54): as conferências de caminho, no máximo 2 por tique. No pânico, o pior do condutor no 1º
+  minuto: **9,6 e 10,8 ms** (antes 7,6), a média 0,14 e 0,16 ms.
+- **Os testes**: o nether das Ruínas 22 de 22 na vaga leve (o `AbrigoDoNetherTest` 9). O `:dev:runGametest` (a vaga1): na 1ª e na 2ª
+  rodada, 245 de 246: o `GameTestsE2.oPiglinQueVesteFicaPersistente` com o piglin nascido de peitoral de OURO (o equipamento sorteado do
+  jogo pelo random do mundo, que a busca nova também gasta; o de ferro ficou no chão); o conserto é do TESTE (o encaixe do peito vazio
+  antes, como o GameTest 5 da etapa 4; a medida não muda). Depois: **246 de 246 em 2 rodadas** (04:52 e 04:53; o piglin do
+  `oPiglinAchaOAbrigo` abrigado em 54 e 70 tiques). O tique lento do condutor no servidor de testes (63 a 79 ms, 2 vivos) já existia
+  antes da revisão (os logs das 03:39, 04:00 e 04:01). Na 1ª rodada do `topo-e5` com o `topo-e4` (03/12/2026 06:16, 260 de 262), o
+  `GameTestsE4.oDespawnSoltaOQuePegou` caiu no mesmo sorteio, na cabeça: o piglin nasceu de capacete de OURO (o log `[e4_despawn]`:
+  `1 golden_helmet`; o `Piglin.canReplaceCurrentItem` não troca o ouro pelo ferro); o conserto é do teste (o encaixe da cabeça vazio
+  antes). Na mesma rodada o `oGhastSobe` subiu 14,9 blocos em 300 tiques (pede 16); nas 2 seguintes, 28,9 e 28,6. A subida do ghast é
+  sorteada pelo UUID (24 a 40 acima do chão), e o teste ganhou a trilha no log `[e4_ghast]` (a posição e o ponto a cada 30 tiques) para
+  a próxima falha; a asserção não mudou.
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição

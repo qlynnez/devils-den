@@ -282,6 +282,23 @@ public final class ExecutorRoteiro {
 			case "histograma" -> this.histograma(passo);
 			case "ceu" -> this.ceu(mc, passo);
 			case "entidades" -> this.entidades(mc, passo);
+			case "usar" -> this.usar(mc, passo);
+			case "tela" -> {
+				// o Topo do Nether, etapa 5 (03/12/2026): a tela aberta agora (a da vitória), pela classe
+				this.registrar("tela " + passo.texto(0) + ": " + (mc.screen == null ? "nenhuma" : mc.screen.getClass().getName()));
+				this.avancar(passo);
+			}
+			case "fechar_tela" -> {
+				// o fechar pelo caminho da própria tela (o onClose: a da vitória pede o renascer ao servidor)
+				if (mc.screen == null) {
+					this.registrar("ERRO fechar_tela: nenhuma tela aberta");
+				} else {
+					String classe = mc.screen.getClass().getName();
+					mc.screen.onClose();
+					this.registrar("fechar_tela: " + classe + " fechada; agora " + (mc.screen == null ? "nenhuma" : mc.screen.getClass().getName()));
+				}
+				this.avancar(passo);
+			}
 			case "esperar" -> {
 				this.espera = passo.inteiro(0);
 				this.avancar(passo);
@@ -709,6 +726,44 @@ public final class ExecutorRoteiro {
 			this.registrar("ERRO: o jogador não passou ao modo sobrevivência em " + ESPERA_DO_MODO + " tiques");
 			this.sair(mc);
 		}
+	}
+
+	/**
+	 * O usar (o Topo do Nether, etapa 3, 02/12/2026): o clique direito de verdade, pelo cliente ({@code MultiPlayerGameMode.useItemOn}, o
+	 * pacote ao servidor), no centro da FACE do bloco X Y Z, com a mão principal (ou a secundária), olhando para o ponto; o balanço do braço
+	 * quando o jogo o pede. Sem agachar (agachado, o jogo pula o {@code use} do bloco). A linha no log: o resultado e o item antes e depois.
+	 * O alcance (a revisão da etapa 5, 03/12/2026): o servidor descarta EM SILÊNCIO o pacote quando a distância do olho ao CENTRO do bloco
+	 * passa de 6 ({@code ServerGamePacketListenerImpl.handleUseItemOn}, l. 1086 do 1.20.1: {@code MAX_INTERACTION_DISTANCE = 6²}), e o
+	 * {@code SUCCESS} do cliente é só a previsão dele; o passo então não usa e registra ERRO com a distância medida.
+	 */
+	private void usar(Minecraft mc, Passo passo) {
+		LocalPlayer j = mc.player;
+		net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(passo.coordenada(0).resolver(j.getX()), passo.coordenada(1)
+				.resolver(j.getY()), passo.coordenada(2).resolver(j.getZ()));
+		net.minecraft.core.Direction face = net.minecraft.core.Direction.byName(passo.texto(3));
+		net.minecraft.world.InteractionHand mao = passo.args().size() > 4 ? net.minecraft.world.InteractionHand.OFF_HAND
+				: net.minecraft.world.InteractionHand.MAIN_HAND;
+		Vec3 ponto = Vec3.atCenterOf(pos).add(face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
+		Vec3 olho = j.getEyePosition();
+		j.setYRot(Rumo.yawPara(ponto.x - olho.x, ponto.z - olho.z));
+		j.setXRot(Rumo.pitchValido(Rumo.pitchPara(ponto.x - olho.x, ponto.y - olho.y, ponto.z - olho.z)));
+		j.setShiftKeyDown(false);
+		String antes = j.getItemInHand(mao).toString();
+		double alcance = olho.distanceToSqr(Vec3.atCenterOf(pos));
+		if (alcance > 36.0) {
+			this.registrar(String.format(Locale.ROOT, "ERRO usar %d %d %d %s: fora do alcance do servidor (%.2f blocos do olho ao centro do bloco, "
+					+ "o limite é 6; o servidor descartaria o uso)", pos.getX(), pos.getY(), pos.getZ(), face.getName(), Math.sqrt(alcance)));
+			this.avancar(passo);
+			return;
+		}
+		net.minecraft.world.InteractionResult r = mc.gameMode.useItemOn(j, mao, new net.minecraft.world.phys.BlockHitResult(ponto, face, pos,
+				false));
+		if (r.shouldSwing()) {
+			j.swing(mao);
+		}
+		this.registrar(String.format(Locale.ROOT, "usar %d %d %d %s (%s): %s; na mão antes %s, depois %s", pos.getX(), pos.getY(), pos.getZ(),
+				face.getName(), mao == net.minecraft.world.InteractionHand.OFF_HAND ? "secundária" : "principal", r, antes, j.getItemInHand(mao)));
+		this.avancar(passo);
 	}
 
 	/** O andar e o correr (a E1): a tecla segurada numa direção, ou para um ponto (vira, pula o degrau de 1 bloco e para ao chegar). */

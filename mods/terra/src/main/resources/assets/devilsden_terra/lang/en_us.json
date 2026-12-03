@@ -19,5 +19,10 @@
 	"block.devilsden_terra.escoria_radioativa": "Radioactive Slag",
 	"block.devilsden_terra.respiradouro": "Volcanic Vent",
 	"block.devilsden_terra.bomba_de_lava": "Lava Bomb",
-	"block.devilsden_terra.lava_passageira": "Fleeting Lava"
+	"block.devilsden_terra.lava_passageira": "Fleeting Lava",
+	"block.devilsden_terra.obsidiana_dos_bosses": "Boss Obsidian",
+	"devilsden_terra.vitoria.titulo": "Victory",
+	"devilsden_terra.vitoria.subtitulo": "You crossed the portal to the real world.",
+	"devilsden_terra.vitoria.dia": "Day %s in Devils Den.",
+	"devilsden_terra.vitoria.continuar": "Continue"
 }

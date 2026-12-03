@@ -530,4 +530,30 @@ class RoteiroTest {
 		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades a/b")));
 		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "entidades")));
 	}
+
+	/** O passo "usar X Y Z FACE [secundaria]" (o Topo do Nether, etapa 3, 02/12/2026): depois do mundo; a face do jogo; a mão secundária. */
+	@Test
+	void oPassoUsar() {
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_e3 20261003", "usar 3 200 4 up", "usar ~1 ~-1 ~ north secundaria", "sair"));
+		assertEquals("usar", passos.get(1).acao());
+		assertEquals(5, passos.get(2).args().size());
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("usar 1 2 3 up", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 3 cima")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 up")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar 1 2 3 up esquerda")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "usar x 2 3 up")));
+	}
+
+	/** Os passos "tela NOME" e "fechar_tela" (o Topo do Nether, etapa 5, 03/12/2026): depois do mundo; o nome vira texto no log. */
+	@Test
+	void osPassosDaTela() {
+		List<Passo> passos = Roteiro.ler(List.of("mundo teste_e5 20261003", "tela e5_tela", "fechar_tela", "sair"));
+		assertEquals("tela", passos.get(1).acao());
+		assertEquals("fechar_tela", passos.get(2).acao());
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("tela e5", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("fechar_tela", "sair")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "tela")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "tela a/b")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("mundo t 1", "fechar_tela agora")));
+	}
 }

@@ -15,6 +15,8 @@ import org.junit.jupiter.api.Test;
 import com.devilsden.criaturas.goals.abrigo.Fogueiras;
 import com.devilsden.criaturas.goals.abrigo.LuzesQueApagam;
 import com.devilsden.criaturas.goals.abrigo.RelogiosDoChunk;
+import com.devilsden.criaturas.lampiao.Lampiao;
+import com.devilsden.criaturas.lampiao.TempoDoLampiao;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -132,5 +134,28 @@ class LuzesQueApagamTest {
 			assertEquals(e.baixa(), v.baixa(), "a janela");
 			assertEquals(e.postaEm(), v.postaEm(), "a hora em que foi posta");
 		}
+	}
+
+	/**
+	 * O LAMPIÃO (o Topo do Nether, etapa 3, 02/12/2026; o dono: "dura pelo menos 5 vezes a tocha comum"): a duração fixa é pelo menos 5 × a
+	 * tocha mais longa, e a janela da chama baixa fica de 60 a 120 s em 10.000 sorteios (cabe na duração, e a duração do tipo é a fixa).
+	 */
+	@Test
+	void oLampiaoDuraCincoVezesATochaEAJanelaFicaDentro() {
+		assertTrue(Lampiao.DURACAO >= 5 * LuzesQueApagam.TOCHA_MAX, "o lampião dura " + Lampiao.DURACAO + " tiques, menos que 5 × a tocha");
+		assertEquals(36_000, Lampiao.DURACAO, "o lampião cheio: 30 min");
+		assertEquals(Lampiao.DURACAO, LuzesQueApagam.duracao(LuzesQueApagam.Tipo.LAMPIAO, RandomSource.create(1L)), "a duração do tipo é a fixa");
+		RandomSource r = RandomSource.create(0x1A_3B1AL);
+		int min = Integer.MAX_VALUE, max = 0;
+		for (int i = 0; i < 10_000; i++) {
+			int j = TempoDoLampiao.janela(r);
+			min = Math.min(min, j);
+			max = Math.max(max, j);
+		}
+		assertTrue(min >= 1200 && max <= 2400 && min < 1200 + 20 && max > 2400 - 20, "a janela do lampião: " + min + " a " + max);
+		assertTrue(Lampiao.JANELA_MAX < Lampiao.DURACAO, "a janela cabe no lampião");
+		assertTrue(!LuzesQueApagam.Tipo.LAMPIAO.apagaNaChuva, "a chuva não apaga o lampião (a vela atrás do vidro)");
+		System.out.printf(Locale.ROOT, "[medida] o lampião %d tiques (%.1f × a tocha mais longa); a janela de %.0f a %.0f s%n", Lampiao.DURACAO,
+				Lampiao.DURACAO / (double) LuzesQueApagam.TOCHA_MAX, min / 20.0, max / 20.0);
 	}
 }

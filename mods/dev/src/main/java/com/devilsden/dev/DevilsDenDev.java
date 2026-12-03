@@ -151,6 +151,12 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosAguas.registrar(dispatcher));
 		// os mobs do Nether (o Topo do Nether, etapa 2, 02/12/2026): /dd nether contagem, encher, limpar, drops, mortes, pausar e ir_longe
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosNether.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosNoiteDoNether.registrar(dispatcher));
+		// o lampião (o Topo do Nether, etapa 3, 02/12/2026): /dd lampiao estado, luz, dar, quebrar, inventario e encher
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosLampiao.registrar(dispatcher));
+		// o portal dos bosses (o Topo do Nether, etapa 5, 03/12/2026): /dd portal dar, quadro, estado e forcar; o tique do Nether medido
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosPortal.registrar(dispatcher));
+		ComandosPortal.iniciar();
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);

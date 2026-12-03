@@ -1,4 +1,9 @@
 {
+	"block.devilsden_criaturas.lampiao": "Lampião",
+	"block.devilsden_criaturas.lampiao_apagado": "Lampião Apagado",
+	"item.devilsden_criaturas.lampiao.resta": "Resta %s min de chama",
+	"item.devilsden_criaturas.lampiao.parada": "A chama só corre com o lampião posto",
+	"item.devilsden_criaturas.lampiao_apagado.dica": "Ponha no chão e reacenda com uma tocha",
 	"block.devilsden_criaturas.tocha_baixa": "Tocha Baixa",
 	"block.devilsden_criaturas.tocha_baixa_almas": "Tocha das Almas Baixa",
 	"block.devilsden_criaturas.tocha_queimada": "Tocha Queimada",

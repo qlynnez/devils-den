@@ -1,11 +1,13 @@
 package com.devilsden.terra.client;
 
 import com.devilsden.terra.DevilsDenTerra;
+import com.devilsden.terra.VitoriaDoDevilsDen;
 import com.devilsden.terra.fluido.FluidosTerra;
 import com.devilsden.terra.vulcao.BlocosVulcao;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.minecraft.client.renderer.RenderType;
@@ -39,5 +41,11 @@ public class DevilsDenTerraClient implements ClientModInitializer {
 				new SimpleFluidRenderHandler(new ResourceLocation("minecraft", "block/lava_still"), new ResourceLocation("minecraft", "block/lava_flow")));
 		// O fogo verde tem partes transparentes, como o fogo do jogo.
 		BlockRenderLayerMap.INSTANCE.putBlock(BlocosVulcao.FOGO_RADIOATIVO, RenderType.cutout());
+		// a vitória (o Topo do Nether, etapa 5, 03/12/2026): o jogador entrou no portal dos bosses aceso; a nossa tela no lugar da do End
+		ClientPlayNetworking.registerGlobalReceiver(VitoriaDoDevilsDen.CANAL, (cliente, conexao, dados, resposta) -> {
+			long dia = dados.readVarLong();
+			int vitorias = dados.readVarInt();
+			cliente.execute(() -> cliente.setScreen(new TelaDaVitoria(dia, vitorias)));
+		});
 	}
 }

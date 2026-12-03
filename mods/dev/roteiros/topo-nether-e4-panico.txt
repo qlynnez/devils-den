@@ -1,0 +1,67 @@
+# O Topo do Nether, etapa 4 (02/12/2026; a especificacao 04-etapa4, 8.4): O PANICO. Um mundo novo no Normal; 200 blocos para fora do ponto
+# (a bolha do inicio desliga); o centro de uma metropole ao meio-dia; 1 min para a cidade encher; o jogador no CRIATIVO ~30 acima da rua (o
+# piglin nao mira o criativo); as criaturas desligadas (so a fuga). O relogio em 11.950 e o ciclo ligado: o noite.json de 96 blocos em 12.000
+# e a cada 100 tiques (5 s) ate 13.000; fotos olhando a rua em 12.100, 12.300 e 12.600; a gravacao de 50 s (5 quadros por segundo) no fundo.
+# Passa se (PROPOSTA): dos piglins a ate 64 em 12.000, >= 80% ABRIGADO ate 12.600 e 0 a ceu aberto em 13.000 fora os SEM_ABRIGO; a mediana
+# ate abrigar <= 20 s; a velocidade medida (o vel_bps) anotada.
+# A 2a rodada (03/12/2026, 00:43): so 5 marcados a ate 96 (1 a ate 64) em 12.000, pouco para a regua; desde entao mais 20 piglins postos
+# pelo caminho do diretor (o dd nether encher, com a marca) a 16 a 64 blocos, 15 s antes da noite.
+# A revisao de 03/12/2026: a coorte se segue pelo UUID (o noite.json tem o uuid e os removidos, com o motivo e a causa). A 6a rodada levou o
+# jogador ao ponto A (a 21 blocos do bairro dos abrigos) em 12.000: um telhado na frente tapou a rua, e o jogador a 71 blocos do lugar de
+# sempre tirou 6 da coorte pelo despawn do jogo dos 128 blocos (a medida nao vale para a regua). A 7a: o jogador fica no lugar de sempre e
+# so a camera gira para o abrigo mais perto da 5a rodada (-2686 66 -4560, ~40 blocos), ao meio-dia (a vista_d) e na gravacao da noite.
+limite 30
+distancia 12
+mundo teste_e4_panico 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether encher piglin 20 16 64
+esperar 100
+comando dd nether contagem 128 e4_pan_antes
+comando dd nether noite estado 96 e4_pan_dia
+olhar 0 -2686 66 -4560
+esperar 20
+foto e4_pan_vista_d
+olhar 1 0 55
+comando time set 11950
+comando gamerule doDaylightCycle true
+esperar 50
+comando dd nether noite estado 96 e4_pan_12000
+olhar 0 -2686 66 -4560
+gravar 50 e4_panico 5 fundo
+esperar 100
+comando dd nether noite estado 96 e4_pan_12100
+foto e4_pan_foto_12100
+esperar 100
+comando dd nether noite estado 96 e4_pan_12200
+esperar 100
+comando dd nether noite estado 96 e4_pan_12300
+foto e4_pan_foto_12300
+esperar 100
+comando dd nether noite estado 96 e4_pan_12400
+esperar 100
+comando dd nether noite estado 96 e4_pan_12500
+esperar 100
+comando dd nether noite estado 96 e4_pan_12600
+foto e4_pan_foto_12600
+esperar 100
+comando dd nether noite estado 96 e4_pan_12700
+esperar 100
+comando dd nether noite estado 96 e4_pan_12800
+esperar 100
+comando dd nether noite estado 96 e4_pan_12900
+esperar 100
+comando dd nether noite estado 96 e4_pan_13000
+comando gamerule doDaylightCycle false
+comando dd nether contagem 128 e4_pan_depois
+sair

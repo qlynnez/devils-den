@@ -11,10 +11,12 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
 /**
- * O Nether desligado, parte 2: o servidor de um mundo do Devils Den diz que o Nether está
- * desligado, como a opção allow-nether=false dos servidores. O jogo então não leva ninguém para
- * lá, nem por um portal colocado com comando. A parte 1 (portal que não acende) é o
- * NetherDesligadoMixin.
+ * O Nether desligado: o servidor de um mundo do Devils Den diz que o Nether está desligado, como a opção allow-nether=false dos servidores.
+ * O jogo então não leva ninguém para lá, nem por um portal colocado com comando.
+ * <p>
+ * A parte 1 era o NetherDesligadoMixin (nenhum portal acendia), que saiu na etapa 5 do Topo do Nether, 03/12/2026: o portal acende com a
+ * obsidiana dos bosses e a vitória não passa pelo Nether (o PortalDaVitoriaMixin: nenhuma entidade viaja). Esta é a SEGUNDA trava. No
+ * servidor dedicado o {@code isNetherEnabled} é outro ({@code DedicatedServer}, sem o super): o {@link DedicadoSemNetherMixin} faz o mesmo lá.
  */
 @Mixin(MinecraftServer.class)
 public class ServidorSemNetherMixin {
