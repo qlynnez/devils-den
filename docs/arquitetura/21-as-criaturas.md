@@ -3503,6 +3503,62 @@ Fim da 12.3.
 
 A frente do hoglin escreve abaixo desta linha.
 
+> O ramo `tex-hoglin` (do `tex-base` `e7031167`). A especificação: 4.3 (o hoglin), 2.3 (o desenho) e 7.4 (as fotos). Nada está no main.
+
+- **O desenho** (`client/nether/hoglin/`): o `RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin>>` (o
+  `HoglinRenderer` do jogo assa a camada do jogo fixa), com o `HoglinModel` do jogo sobre a NOSSA `CamadaDoHoglin` (128 × 128),
+  registrado pelo `RegistroDoHoglin` só para o `HOGLIN` (o `ZOGLIN` continua o do jogo). Ficam do jogo a animação (a cabeça baixa, o
+  golpe que a levanta, as orelhas, as pernas), o filhote, a sombra de 0,7 e o tremor da conversão (`isShaking || isConverting`). O tipo
+  do desenho é o do `AgeableListModel`, o `entityCutoutNoCull`. A malha nasce do ZERO com os nomes que o `HoglinModel` exige (`body`
+  com `mane`; `head` com `right_ear` e `left_ear`; as 4 pernas) nas medidas e nos pivôs do jogo; os chifres (`right_horn` e
+  `left_horn`, 2 × 11 × 2) são nossos (o modelo do jogo não os mexe).
+- **As partes novas** (`dd_*`, filhas das do jogo): a mandíbula com volume (12 × 3 × 14, pivô no fundo da boca, no y 3 e no z −4 da
+  cabeça), com os 2 planos de dentes (0 × 3 × 12, de 1 face, nos lados de dentro) e as presas de baixo (1 × 6 × 1, inclinadas para
+  fora) como filhas, que abrem com ela; os tocos dos chifres quebrados (2 × 4 × 2); o tumor (4 × 4 × 3, na testa, de um lado); as 3 costelas por fora
+  de um flanco (1 × 8 × 1, no x ±8,5: a caixa de 8 a 9, fora do corpo de 16 de largura) e os 3 espinhos do lombo (1 × 3 × 1, inclinados
+  para trás). As 3 costelas usam a MESMA área da textura nos dois flancos (a `COMPARTILHADAS` do gerador).
+- **O que o UUID decide** (`AparenciaDoHoglin`, PROPOSTA): a textura (8 = 4 pelagens × 2 padrões de ferida); cada chifre inteiro em
+  70% (senão o toco); as presas de baixo em 35%; as costelas (nenhuma 40%, 1 25%, 2 20%, 3 15%; o flanco 50/50); os espinhos (nenhum
+  45%, 1 25%, 2 18%, 3 12%); o tumor em 20% (o lado 50/50; o z ±2,5); a mandíbula em repouso (0,06 a 0,22 rad), torta (o `zRot`
+  ±0,10) em 25%. Medido em 100.000 UUIDs (o `AparenciaDoHoglinTest`): ≥ 4.000 combinações discretas e a mais comum ≤ 1%.
+- **As 8 texturas** (o `lab/texturas_nether/hoglin.py`): a variante i tem a pelagem i ÷ 2 e o padrão i mod 2. As pelagens: Preto-sarna
+  `#2B2321` (43, 35, 33), Pardo-cinza `#5C4B41` (92, 75, 65), Ferrugem-pelo `#6E3B25` (110, 59, 37) e Cinza-pálido `#8B827A` (139,
+  130, 122), com os fios mais escuros (× 0,75) e as falhas de sarna no Couro-doente `#9A6A62` (154, 106, 98). Os padrões: A, "a carne
+  aberta" (a ferida grande no flanco esquerdo; as garras no direito e na anca); B, "o lombo esfolado" (a ferida grande no flanco
+  direito, a faixa esfolada no lombo com as vértebras de Branco-osso `#D9D0B9` (217, 208, 185); as garras no esquerdo). As feridas em
+  Carne-viva `#B04A4F` (176, 74, 79), Vermelho-ferida `#8E1B1B` (142, 27, 27) e Vermelho-sangue-seco `#4E0E0E` (78, 14, 14), o miolo
+  a ≥ 30 de luma do pelo em volta; a boca e as narinas em Preto-fuligem `#1A1414` (26, 20, 20) e Gengiva-escura `#5E1A26` (94, 26, 38);
+  os dentes em Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de Dente-podre `#6F5E33` (111, 94, 51); os chifres e os ossos em
+  Branco-osso; as cicatrizes em Cinza-de-cinza `#6E6A66` (110, 106, 102). O olho leitoso nas variantes 0, 3, 5 e 6.
+- **A boca** (`ExpressaoDoHoglin`): o calmo (o repouso + 0,03 · sen(0,07 t)); o agressivo (o `isAggressive()`: 0,30 + 0,06 · sen(0,8
+  t)); o golpe (o `getAttackAnimationRemainingTicks()` do jogo, a mesma conta do `HoglinModel`: l = 1 − |10 − 2k| / 10) soma 0,60 · l,
+  com o teto de 0,85 rad. A troca se suaviza pelo tempo (o `ExpressaoDoPiglin.Suave`). Só para as fotos, o golpe FORÇADO (`/ddc tex
+  expressao hoglin golpe`) também levanta a cabeça (o `Modelo`, filho do `HoglinModel`, põe o `head.xRot` em −π/9 depois do
+  `setupAnim`); no jogo de verdade, quem levanta é o `setupAnim` do jogo.
+- **A conta dos vértices:** o hoglin do jogo, 11 cubos = 264; o nosso, de **296** (12 cubos e 2 planos) a **512** (21 cubos e 2 planos,
+  +94%). O teto: 512.
+- **O que mudou da especificação (o medido nas fotos):** o toco do chifre quebrado com o pivô no y −1 (no y 2 ficava inteiro dentro da
+  cabeça); as costelas no x ±8,5 (no ±8,0 sumiam rentes ao pelo); os planos dos dentes com 3 de altura (com 2, os dentes não passavam da
+  gengiva; a especificação dava 0 × 2 × 12); o `Modelo` do golpe forçado (sem ele, a foto do golpe era igual à do
+  calmo: a cabeça baixa esconde a boca).
+- **Os testes:** o `AparenciaDoHoglinTest` (6) e o `TexturasDoHoglinTest` (2), no `:criaturas:test`; o `lab/test_texturas_hoglin.py`
+  (16: o determinismo, o `--conferir`, os tamanhos e o alfa, a paleta, o pus ≤ 2%, o contraste das feridas e dos dentes, a UV contra o
+  Java, nada da Mojang).
+- **O medido no jogo:** (04/12/2026) as rodadas `tex-hoglin` (02:12 a 02:19, sem o shader) e `tex-hoglin-shader`
+  (03:54 a 03:57, com o Iris no degrau alto), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
+  **20 de 20** hoglins com o renderizador nosso, **0 texturas do jogo**, os vértices no máximo **512** (o teto); à noite, 20 de 20, o
+  mesmo; com a IA, 2 de 2 (o máximo 320); na cena do custo, 24 de 24 (o máximo 440). Com a IA e o jogador em sobrevivência, a mandíbula
+  abre no golpe do jogo (a língua, as 2 fileiras de dentes e a presa de baixo nas fotos `ia_6`, `ia_9` e `ia_10`). O custo (a máquina
+  NÃO estava sozinha: os builds das outras frentes rodavam; 854 × 480, sem o VSync e sem o teto, sem o shader): o `medir_fps` 20 s com
+  0 hoglins na tela, a mediana 0,79 ms e o p99 3,46 ms; com 24, a mediana 1,47 ms e o p99 3,82 ms. O `MedidorDoDesenho` (o `render`
+  inteiro do nosso, o do jogo dentro): 24 hoglins desenhados por quadro em **0,41 a 0,42 ms** (~17 µs por hoglin), 8.784 vértices por
+  quadro (366 por hoglin, na média). Com o Iris: o `medir_fps` com 0 hoglins, a mediana 5,82 ms e o p99 6,75 ms; com 24, 6,96 e
+  9,10 ms (a placa em 95 a 96% do quadro); o medidor, 48 desenhos por quadro (a passada da sombra desenha de novo) em 1,39 a 1,54 ms
+  (~30 µs por desenho), 17.568 vértices. ⚑ A régua da especificação (+1,0 ms na mediana com muitos mobs) foi medida para o piglin com a
+  máquina sozinha (12.1); a do hoglin, com a máquina dividida, é indicativa: falta a medida sozinha (a pendência). As pranchas, com as
+  cores pelo nome e pelo número: `tex-hoglin-prancha.jpg`, `-cabecas`, `-ia`, `-noite`, `-shader` e `-texturas`, na pasta
+  `docs/design/estudos/topo-do-nether/`.
+
 Fim da 12.4.
 
 ### 12.5 O wither skeleton
