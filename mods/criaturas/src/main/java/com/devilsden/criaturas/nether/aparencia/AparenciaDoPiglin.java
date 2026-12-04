@@ -12,12 +12,19 @@ import java.util.UUID;
  * o tumor 25% (o lado sorteado); a estaca atravessada 15%; a ombreira 30% (no braço de fora da arma, decidido no quadro pelo
  * {@code getMainArm()}); a tanga 40%; as mangas 70%. Os ângulos de cada um: a mandíbula em repouso de 0,05 a 0,20 rad, torta (o zRot
  * ±0,12) em 25%; as sobrancelhas de −0,15 a +0,25 rad, cada lado à parte.
+ * <p>
+ * O BRUTO ({@link #deBruto}, o ajuste da crítica de arte de 03/12/2026): as mesmas contas e, por cima, a textura dele (as 4 da couraça, uma
+ * por pele: a {@code 12 + textura / 3}), a mandíbula maior (a escala de 1,15 a 1,35, do indivíduo) e sempre uma peça que quebra a silhueta,
+ * a estaca OU o tumor (quem não sorteou nenhuma das duas ganha a estaca em 55% e o tumor em 45%, o lado sorteado).
  */
 public record AparenciaDoPiglin(int textura, Presas presas, boolean quebradaAEsquerda, boolean orelhaERasgada, boolean orelhaDRasgada,
 		int tumor, float tumorDy, float tumorDz, boolean estaca, boolean estacaAEsquerda, boolean ombreira, boolean tanga, boolean mangas,
-		float mandibulaRepouso, float mandibulaZ, float sobrancelhaE, float sobrancelhaD) {
+		float mandibulaRepouso, float mandibulaZ, float sobrancelhaE, float sobrancelhaD, boolean bruto, float escalaMandibula) {
 
 	public static final int TEXTURAS = 12;
+	/** As texturas do bruto (as 4 peles com a couraça): os arquivos {@code piglin_13} a {@code piglin_16}. */
+	public static final int TEXTURAS_BRUTO = 4;
+	public static final double P_BRUTO_ESTACA = 0.55;
 	public static final double P_DUAS = 0.55;
 	public static final double P_UMA_QUEBRADA = 0.30;
 	public static final double P_ORELHA = 0.30;
@@ -28,11 +35,11 @@ public record AparenciaDoPiglin(int textura, Presas presas, boolean quebradaAEsq
 	public static final double P_MANGAS = 0.70;
 	public static final double P_TORTA = 0.25;
 	/** Os cubos e os planos que todo piglin desenha (a cabeça, o focinho, as 2 orelhas, a mandíbula, as 2 sobrancelhas, o corpo, a jaqueta, os
-	 * 2 braços, as 2 pernas e as 2 calças; os 2 planos dos dentes). */
+	 * 2 braços, as 2 pernas e as 2 calças; os 3 planos: os 2 dos dentes e a goela, desde o ajuste da crítica de arte). */
 	public static final int CUBOS_FIXOS = 15;
-	public static final int PLANOS_FIXOS = 2;
-	/** O teto de vértices por piglin (a correção 1 dos críticos: 22 cubos e 3 planos). */
-	public static final int TETO_VERTICES = 540;
+	public static final int PLANOS_FIXOS = 3;
+	/** O teto de vértices por piglin (a correção 1 dos críticos: 22 cubos e 4 planos; era 540 antes da goela). */
+	public static final int TETO_VERTICES = 544;
 	/** O piglin do jogo: 16 cubos. */
 	public static final int VERTICES_DO_JOGO = 16 * 24;
 
@@ -40,7 +47,7 @@ public record AparenciaDoPiglin(int textura, Presas presas, boolean quebradaAEsq
 	public static final List<String> SAIS = List.of("piglin/textura", "piglin/presas", "piglin/presa_lado", "piglin/orelha_e",
 			"piglin/orelha_d", "piglin/tumor", "piglin/tumor_lado", "piglin/tumor_dy", "piglin/tumor_dz", "piglin/estaca",
 			"piglin/estaca_lado", "piglin/ombreira", "piglin/tanga", "piglin/mangas", "piglin/mandibula", "piglin/torta",
-			"piglin/torta_lado", "piglin/sobrancelha_e", "piglin/sobrancelha_d");
+			"piglin/torta_lado", "piglin/sobrancelha_e", "piglin/sobrancelha_d", "piglin/bruto_peca", "piglin/bruto_mandibula");
 
 	public enum Presas {
 		DUAS, UMA_QUEBRADA, NENHUMA
@@ -70,7 +77,30 @@ public record AparenciaDoPiglin(int textura, Presas presas, boolean quebradaAEsq
 				VariacaoDoNether.faixa(u, "piglin/mandibula", 0.05F, 0.20F),
 				mz,
 				VariacaoDoNether.faixa(u, "piglin/sobrancelha_e", -0.15F, 0.25F),
-				VariacaoDoNether.faixa(u, "piglin/sobrancelha_d", -0.15F, 0.25F));
+				VariacaoDoNether.faixa(u, "piglin/sobrancelha_d", -0.15F, 0.25F),
+				false, 1F);
+	}
+
+	/** O bruto: as contas do piglin e, por cima, a mandíbula maior e sempre a estaca ou o tumor (o lado e a posição sorteados). */
+	public static AparenciaDoPiglin deBruto(UUID u) {
+		AparenciaDoPiglin a = de(u);
+		boolean estaca = a.estaca;
+		int tumor = a.tumor;
+		if (!estaca && tumor == 0) {
+			if (VariacaoDoNether.chance(u, "piglin/bruto_peca", P_BRUTO_ESTACA)) {
+				estaca = true;
+			} else {
+				tumor = VariacaoDoNether.chance(u, "piglin/tumor_lado", 0.5) ? 1 : 2;
+			}
+		}
+		return new AparenciaDoPiglin(a.textura, a.presas, a.quebradaAEsquerda, a.orelhaERasgada, a.orelhaDRasgada, tumor, a.tumorDy, a.tumorDz,
+				estaca, a.estacaAEsquerda, a.ombreira, a.tanga, a.mangas, a.mandibulaRepouso, a.mandibulaZ, a.sobrancelhaE, a.sobrancelhaD, true,
+				VariacaoDoNether.faixa(u, "piglin/bruto_mandibula", 1.15F, 1.35F));
+	}
+
+	/** O índice do arquivo da textura (de 0): o piglin, a {@code textura}; o bruto, a couraça da mesma pele ({@code 12 + textura / 3}). */
+	public int arquivo() {
+		return bruto ? TEXTURAS + textura / 3 : textura;
 	}
 
 	/** Os cubos desenhados (sem os planos). */
@@ -119,6 +149,9 @@ public record AparenciaDoPiglin(int textura, Presas presas, boolean quebradaAEsq
 		}
 		if (mandibulaZ != 0F) {
 			l.add("mandibula_torta");
+		}
+		if (bruto) {
+			l.add(String.format(java.util.Locale.ROOT, "bruto:mandibula_x%.2f", escalaMandibula));
 		}
 		return l;
 	}

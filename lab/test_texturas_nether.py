@@ -39,7 +39,7 @@ def test_conferir_o_arquivo_do_mod():
 
 # 2. os tamanhos e o alfa
 def test_tamanhos_e_alfa(texturas):
-    assert len(texturas) == 12
+    assert len(texturas) == piglin.TEXTURAS + piglin.TEXTURAS_BRUTO == 16
     for t in texturas:
         assert (t.imagem.width, t.imagem.height) == (128, 64)
         a = t.tela.rgba[..., 3]
@@ -100,6 +100,30 @@ def test_contraste_dos_dentes(texturas):
                 assert float(lum[d["dentes"]].mean()) - g >= 70
             if d["podres"].any():
                 assert float(lum[d["podres"]].mean()) - g >= 40
+
+
+def test_dentes_finos_e_muitos(texturas):
+    """O ajuste da crítica (03/12/2026): cada fileira com >= 5 dentes de 1 pixel de largura (>= 10 por textura), alturas desiguais."""
+    for t in texturas:
+        assert len(t.tela.dentes) == 2, t.nome
+        for d in t.tela.dentes:
+            assert d["quantos"] >= 5, (t.nome, d["quantos"])
+            todos = d["dentes"] | d["podres"]
+            cols = np.nonzero(todos.any(axis=0))[0]
+            alturas = [int(todos[:, c].sum()) for c in cols]
+            assert len(set(alturas)) >= 2, (t.nome, alturas)
+
+
+def test_peles_longe_do_piglin_do_jogo():
+    """O ajuste da crítica: cada pele a >= 25 de CIEDE2000 da pele do piglin do jogo (a mediana da cabeça, lida do jar SÓ para medir) e
+    as 4 a >= 10 entre si. Sem o jar na máquina, só a parte entre si."""
+    r = piglin.delta_das_peles()
+    for e in r["entre"]:
+        assert e["dE"] >= 10, e
+    if r["jogo"] is None:
+        pytest.skip("o jar do cliente 1.20.1 não está no cache do Gradle")
+    for e in r["hoje"]:
+        assert e["dE_jogo"] >= 25, e
 
 
 # 5. a variedade

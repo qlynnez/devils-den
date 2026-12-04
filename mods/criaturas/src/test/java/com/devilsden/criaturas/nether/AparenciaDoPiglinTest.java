@@ -85,9 +85,40 @@ class AparenciaDoPiglinTest {
 			max = Math.max(max, a.vertices());
 			assertTrue(a.vertices() <= AparenciaDoPiglin.TETO_VERTICES);
 		}
-		assertEquals(368, min);
-		assertEquals(540, max);
+		assertEquals(372, min);
+		assertEquals(544, max);
 		assertEquals(384, AparenciaDoPiglin.VERTICES_DO_JOGO);
+	}
+
+	/** O bruto (o ajuste da crítica de arte, 03/12/2026): a couraça da mesma pele, a mandíbula de 1,15 a 1,35 e sempre a estaca ou o tumor,
+	 * com as duas peças entre 10% e 90% (nenhuma das duas em todos) e o resto igual ao do piglin do mesmo UUID. */
+	@Test
+	void oBruto() {
+		Random r = new Random(20261203);
+		int estaca = 0, tumor = 0;
+		float min = 9F, max = 0F;
+		for (int i = 0; i < N; i++) {
+			UUID u = new UUID(r.nextLong(), r.nextLong());
+			AparenciaDoPiglin p = AparenciaDoPiglin.de(u);
+			AparenciaDoPiglin b = AparenciaDoPiglin.deBruto(u);
+			assertTrue(b.bruto() && !p.bruto());
+			assertTrue(b.estaca() || b.tumor() != 0);
+			assertEquals(p.textura(), b.textura());
+			assertEquals(AparenciaDoPiglin.TEXTURAS + p.textura() / 3, b.arquivo());
+			assertEquals(p.textura(), p.arquivo());
+			assertEquals(p.presas(), b.presas());
+			assertEquals(1F, p.escalaMandibula());
+			assertTrue(b.vertices() <= AparenciaDoPiglin.TETO_VERTICES);
+			estaca += b.estaca() ? 1 : 0;
+			tumor += b.tumor() != 0 ? 1 : 0;
+			min = Math.min(min, b.escalaMandibula());
+			max = Math.max(max, b.escalaMandibula());
+		}
+		assertTrue(min >= 1.15F && max < 1.35F && max - min > 0.15F);
+		for (int c : new int[] {estaca, tumor}) {
+			double f = c / (double) N;
+			assertTrue(f >= 0.10 && f <= 0.90, "fora de 10% a 90%: " + f);
+		}
 	}
 
 	@Test
@@ -99,10 +130,10 @@ class AparenciaDoPiglinTest {
 			achouMax |= a.cumpre("maximo");
 			achouMin |= a.cumpre("minimo");
 			if (a.cumpre("maximo")) {
-				assertEquals(540, a.vertices());
+				assertEquals(544, a.vertices());
 			}
 			if (a.cumpre("minimo")) {
-				assertEquals(368, a.vertices());
+				assertEquals(372, a.vertices());
 			}
 		}
 		assertTrue(achouMax && achouMin);

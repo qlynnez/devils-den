@@ -25,6 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.PiglinRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
@@ -41,6 +42,9 @@ import org.jetbrains.annotations.Nullable;
  * A cada quadro, para cada piglin: (1) a aparência pelo UUID ({@link AparenciaDoPiglin}, guardada por entidade); (2) as partes nossas
  * zeradas e as dele ligadas ({@link PecasLigaveis}); (3) a expressão ({@link ExpressaoDoPiglin}, suavizada pelo tempo) põe o {@code xRot} da
  * mandíbula e o {@code zRot} das sobrancelhas; (4) o desenho do jogo, medido pelo {@code MedidorDoDesenho} quando ligado.
+ * <p>
+ * O bruto (o ajuste da crítica de arte, 03/12/2026) usa a {@link AparenciaDoPiglin#deBruto}: a couraça (as texturas 13 a 16), a mandíbula
+ * maior e sempre a estaca ou o tumor.
  */
 public class RenderizadorDoPiglin extends PiglinRenderer implements EstadoDoDesenho {
 	/** O que se guarda de cada piglin (morre junto com a entidade). */
@@ -63,6 +67,7 @@ public class RenderizadorDoPiglin extends PiglinRenderer implements EstadoDoDese
 		ModelPart cabeca = m.head;
 		ModelPart mandibula = cabeca.getChild("dd_mandibula");
 		this.pecas.registrar("focinho", cabeca.getChild("dd_focinho"), 24, false);
+		this.pecas.registrar("goela", cabeca.getChild("dd_goela"), 4, false);
 		this.pecas.registrar("dentes_sup", cabeca.getChild("dd_dentes_sup"), 4, false);
 		this.pecas.registrar("mandibula", mandibula, 24, false);
 		this.pecas.registrar("dentes_inf", mandibula.getChild("dd_dentes_inf"), 4, false);
@@ -90,15 +95,21 @@ public class RenderizadorDoPiglin extends PiglinRenderer implements EstadoDoDese
 		Info i = this.infos.get(mob);
 		if (i == null || i.aparencia == null) {
 			i = new Info();
-			i.aparencia = AparenciaDoPiglin.de(mob.getUUID());
+			i.aparencia = mob.getType() == EntityType.PIGLIN_BRUTE ? AparenciaDoPiglin.deBruto(mob.getUUID())
+					: AparenciaDoPiglin.de(mob.getUUID());
 			this.infos.put(mob, i);
 		}
 		return i;
 	}
 
+	/** O índice do arquivo: o do UUID, ou o forçado da foto (o bruto forçado em 0 a 11 vai à couraça da mesma pele; 12 a 15, direto). */
 	private static int variante(Mob mob, AparenciaDoPiglin a) {
 		Integer v = AparenciaForcada.variante(mob.getType());
-		return v != null ? Math.floorMod(v, AparenciaDoPiglin.TEXTURAS) : a.textura();
+		if (v == null) {
+			return a.arquivo();
+		}
+		int n = Math.floorMod(v, AparenciaDoPiglin.TEXTURAS + AparenciaDoPiglin.TEXTURAS_BRUTO);
+		return a.bruto() && n < AparenciaDoPiglin.TEXTURAS ? AparenciaDoPiglin.TEXTURAS + n / 3 : n;
 	}
 
 	@Override
@@ -163,20 +174,33 @@ public class RenderizadorDoPiglin extends PiglinRenderer implements EstadoDoDese
 		if (AparenciaForcada.expressao(mob.getType()) != null) {
 			info.suave.ultimoT = Float.NaN; // a foto: o alvo na hora, sem a suavização
 		}
-		info.suave.seguir(alvoM, alvoE, alvoD, t);
+		info.suave.seguir(alvoM, alvoE, alvoD, ExpressaoDoPiglin.alturaDaSobrancelha(estado), ExpressaoDoPiglin.torcao(estado, a.mandibulaZ()), t);
 		info.suave.estado = estado;
 		ModelPart mand = this.pecas.parte("mandibula");
 		mand.xRot = info.suave.mandibula;
-		mand.zRot = a.mandibulaZ();
-		this.pecas.parte("sobrancelha_e").zRot = -info.suave.sobrancelhaE;
-		this.pecas.parte("sobrancelha_d").zRot = info.suave.sobrancelhaD;
+		mand.zRot = a.mandibulaZ() + info.suave.torcao;
+		if (a.bruto()) {
+			// o bruto: a mandíbula maior (a escala do indivíduo, pelo pivô: os dentes e as presas crescem junto)
+			mand.xScale = a.escalaMandibula();
+			mand.yScale = a.escalaMandibula();
+			mand.zScale = a.escalaMandibula();
+		}
+		ModelPart se = this.pecas.parte("sobrancelha_e");
+		ModelPart sd = this.pecas.parte("sobrancelha_d");
+		se.zRot = -info.suave.sobrancelhaE;
+		sd.zRot = info.suave.sobrancelhaD;
+		se.y += info.suave.altura;
+		sd.y += info.suave.altura;
 
 		int vertices = VERTICES_DO_JOGO_SEMPRE + this.pecas.vertices() + (a.mangas() ? 48 : 0);
 		List<String> partes = new ArrayList<>(this.pecas.ligadas());
 		if (a.mangas()) {
 			partes.add("mangas");
 		}
-		int planos = 2 + (a.tanga() ? 1 : 0);
+		if (a.bruto()) {
+			partes.add(String.format(Locale.ROOT, "bruto:mandibula_x%.2f", a.escalaMandibula()));
+		}
+		int planos = AparenciaDoPiglin.PLANOS_FIXOS + (a.tanga() ? 1 : 0);
 		info.ultimo = new Ultimo(this.getTextureLocation(mob).toString(), variante(mob, a), partes,
 				estado.name().toLowerCase(Locale.ROOT), (vertices - planos * 4) / 24, vertices);
 

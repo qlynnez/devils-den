@@ -1,0 +1,49 @@
+# A retexturizacao dos mobs do Nether, o PIGLIN NA CIDADE DE NOITE (o ajuste da critica de arte, 03/12/2026; o doc 21, 12.2): onde o jogador
+# vai encontra'-los, SEM lanterna perto. O molde do tex-cidade (o topo-nether-e4-panico): um mundo novo no Normal, 200 blocos para fora do
+# ponto, o centro de uma metropole, o diretor LIGADO, mais 20 piglins pelo caminho dele; o jogador no CRIATIVO desce ao chao (o positioned
+# over: o alto do que esta' embaixo) e 6 piglins sem a IA sao postos a 5 e a 8 blocos na frente dele (a vitrine relativa, de frente para a
+# camera). Ao meio-dia (a referencia) e a' meia-noite (18.000: o rosto de PANICO pela conta do relogio, sem nada forcado), a camera na altura
+# dos olhos. O /ddc tex estado de dia e de noite. A copia -shader roda com -Pdevilsden.render=iris (as fotos texsc_*).
+limite 30
+distancia 12
+mundo teste_tex_pcidade 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether encher piglin 20 16 64
+esperar 100
+comando execute at @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 0
+sincronizar 1000
+esperar 40
+comando execute at @s run dd tex vitrine piglin ~ ~ ~5 180 3 equipado
+comando execute at @s run dd tex vitrine piglin ~ ~ ~8 180 3 equipado
+sincronizar 300
+esperar 40
+olhar 1 0 8
+esperar 20
+foto texc_dia
+comando ddc tex estado 64 texc_dia
+comando time set 18000
+sincronizar 200
+esperar 200
+olhar 1 0 8
+esperar 20
+foto texc_noite
+olhar 1 0 2
+esperar 20
+foto texc_noite_reto
+olhar 1 25 8
+esperar 20
+foto texc_noite_lado
+comando ddc tex estado 64 texc_noite
+esperar 20
+sair
