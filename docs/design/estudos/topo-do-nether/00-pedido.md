@@ -147,3 +147,16 @@ Os ajustes que o dono listou:
   frentes paralelas; nada no main até o dono aprovar as fotos.
 
 > Os sons: os prompts para o dono gerar no ElevenLabs estão em [[07-sons-das-criaturas-do-nether]] (04/12/2026).
+
+## A aprovação da retexturização e o pedido das criaturas novas (04/12/2026)
+
+> Fiel ao que o dono ditou. **"Sim, todas as fotos estão aprovadas"**: a retexturização foi ao main (o merge `0b81b1ed`, o 44º
+> expresso); as perguntas da seção 13 da [[06-retexturizacao-especificacao]] ficam nos padrões do agente até o dono responder. Antes
+> de gerar os sons no ElevenLabs, o dono quer as criaturas novas; depois delas, o agente atualiza o
+> [[07-sons-das-criaturas-do-nether]] e o dono gera todos os sons de uma vez. Ainda não começou: a estimativa vai ao dono primeiro.
+
+- **Um monstro voador novo**, um pouco mais raro que os ghasts: criaturas que se assemelhem a dragões deformados, ou algo do gênero.
+- **As gárgulas.**
+- **Os anjos adormecidos** (ditado "sleeping angels"): estátuas de anjo que, à noite, conseguem se mexer e só ficam paradas quando o
+  jogador olha para elas.
+- Com variações: que não seja sempre a mesma criatura com a mesma textura.
