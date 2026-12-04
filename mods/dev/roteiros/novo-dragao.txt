@@ -1,0 +1,195 @@
+# As criaturas novas, o DRAGAO DEFORMADO (a frente novo-dragao, 04/12/2026; docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, 9.4):
+# SEM o shader (a copia novo-dragao-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos nova_dragao_s_*).
+# A vitrine das 8 variantes NO AR, sem a IA, de frente para o NORTE (o yaw 180): o dragao tem ~7,5 blocos de asa a asa (desenhado 2 vezes
+# maior), entao um por chamada do /dd tex vitrine (N = 1 e o traco v=N), 10 blocos entre eles: a 1a fileira (v 0 a 3) no y 210, a 2a (v 4 a
+# 7) no y 218, o x de 0 a 30, o z 20. Ao lado: o MAXIMO (tudo ligado) no x 50 e o MINIMO (nada opcional, as 2 asas rasgadas) no x 60; as 2
+# CABECAS no x 70; as 3 ASAS (inteiras, rasgadas, furadas) no x 80, 90 e 100. As poses forcadas (ddc tex expressao dragao planar|mordida|
+# arranhao). Ao meio-dia e a meia-noite (com blocos de luz invisiveis). Depois, 1 LIVRE (com a IA) mergulhando no jogador (a camera em
+# sobrevivencia, com a resistencia): 6 fotos em sequencia. O /ddc tex estado (o renderizador nosso, as texturas nossas, os vertices).
+# Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
+limite 30
+mundo teste_novo_dragao 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 10
+comando gamemode spectator
+comando tp @s 15 226 -4 0 30
+sincronizar 2000
+esperar 100
+# ---------------------------------------------------------------- a laje e a vitrine
+comando fill -10 199 -24 110 199 40 minecraft:smooth_stone
+comando fill -10 200 -24 110 232 40 minecraft:air
+comando kill @e[type=!player,distance=..120]
+sincronizar 200
+comando dd tex vitrine dragao 0 210 20 180 1 v=0
+comando dd tex vitrine dragao 10 210 20 180 1 v=1
+comando dd tex vitrine dragao 20 210 20 180 1 v=2
+comando dd tex vitrine dragao 30 210 20 180 1 v=3
+comando dd tex vitrine dragao 0 218 20 180 1 v=4
+comando dd tex vitrine dragao 10 218 20 180 1 v=5
+comando dd tex vitrine dragao 20 218 20 180 1 v=6
+comando dd tex vitrine dragao 30 218 20 180 1 v=7
+comando dd tex vitrine dragao 50 210 20 180 1 maximo qualquer
+comando dd tex vitrine dragao 60 210 20 180 1 minimo qualquer
+comando dd tex vitrine dragao 70 210 20 180 1 v=2 duas_cabecas chifres=par
+comando dd tex vitrine dragao 80 210 20 180 1 v=4 asas_inteiras
+comando dd tex vitrine dragao 90 210 20 180 1 v=5 asas_rasgadas
+comando dd tex vitrine dragao 100 210 20 180 1 v=6 asas_furadas
+sincronizar 400
+esperar 60
+comando ddc tex expressao dragao planar
+# ---------------------------------------------------------------- de dia
+comando tp @s 15 216 6 0 30
+sincronizar 200
+olhar 0 15 209 20
+esperar 40
+foto nova_dragao_dia_vitrine_v0_a_v3
+comando tp @s 15 226 7 0 30
+sincronizar 200
+olhar 0 15 218 20
+esperar 30
+foto nova_dragao_dia_vitrine_v4_a_v7
+comando tp @s 15 203 9 0 -30
+sincronizar 200
+olhar 0 15 210 20
+esperar 30
+foto nova_dragao_dia_vitrine_de_baixo
+comando ddc tex estado 120 nova_dragao_dia
+esperar 10
+comando tp @s 55 219 9 0 35
+sincronizar 200
+olhar 0 55 210 20
+esperar 30
+foto nova_dragao_dia_maximo_minimo
+comando tp @s 70 212.5 14.5 0 15
+sincronizar 200
+olhar 0 70 210.6 19
+esperar 30
+foto nova_dragao_dia_duas_cabecas
+comando tp @s 76 211.5 14.5 -40 10
+sincronizar 200
+olhar 0 70 210.6 19
+esperar 20
+foto nova_dragao_dia_duas_cabecas_lado
+comando tp @s 90 224 12 0 55
+sincronizar 200
+olhar 0 90 210 20
+esperar 30
+foto nova_dragao_dia_tres_asas
+comando ddc tex expressao dragao mordida
+comando tp @s 0 211.2 14.8 0 8
+sincronizar 200
+olhar 0 0 210.5 19
+esperar 20
+foto nova_dragao_dia_mordida_v0
+comando tp @s -7 210.5 19 -90 5
+sincronizar 200
+olhar 0 0 210.3 20
+esperar 20
+foto nova_dragao_dia_mordida_v0_lado
+comando ddc tex expressao dragao arranhao
+comando tp @s -7 210.5 19 -90 5
+sincronizar 200
+olhar 0 0 210.3 20
+esperar 20
+foto nova_dragao_dia_arranhao_v0_lado
+comando ddc tex expressao dragao batendo
+comando tp @s 15 226 -4 0 30
+sincronizar 200
+olhar 0 15 213 20
+esperar 7
+foto nova_dragao_dia_batendo
+comando ddc tex expressao dragao planar
+comando tp @s 15 214 44 180 0
+sincronizar 200
+olhar 0 15 213 20
+esperar 30
+foto nova_dragao_dia_costas
+# ---------------------------------------------------------------- o livre (com a IA) mergulhando no jogador, de dia
+comando ddc tex expressao dragao livre
+comando gamemode survival
+sobrevivencia
+# as maos vazias: nada que acende na mao (o facho cortaria o mergulho)
+comando clear @s
+comando effect give @s minecraft:resistance 600 4 true
+comando effect give @s minecraft:regeneration 600 4 true
+comando tp @s 40 200 -12 0 -60
+sincronizar 200
+comando dd tex vitrine dragao 40 224 -6 0 1 ai qualquer
+sincronizar 100
+# a marca do livre: so ele e seguido pela camera e removido no fim (a vitrine fica)
+comando tag @e[type=devilsden_criaturas:dragao_deformado,x=40,y=224,z=-6,distance=..4] add livre
+sincronizar 50
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 20
+foto nova_dragao_livre_1
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 12
+foto nova_dragao_livre_2
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 12
+foto nova_dragao_livre_3
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 12
+foto nova_dragao_livre_4
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 12
+foto nova_dragao_livre_5
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 12
+foto nova_dragao_livre_6
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 20
+foto nova_dragao_livre_7
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 20
+foto nova_dragao_livre_8
+comando dd novas estado 120 nova_dragao_livre
+comando ddc tex estado 120 nova_dragao_livre
+esperar 10
+comando kill @e[tag=livre]
+comando gamemode spectator
+# ---------------------------------------------------------------- de noite: com a luz invisivel na vitrine
+comando time set 18000
+comando ddc tex expressao dragao planar
+comando setblock 0 213 17 minecraft:light[level=13]
+comando setblock 10 213 17 minecraft:light[level=13]
+comando setblock 20 213 17 minecraft:light[level=13]
+comando setblock 30 213 17 minecraft:light[level=13]
+comando setblock 0 221 17 minecraft:light[level=13]
+comando setblock 10 221 17 minecraft:light[level=13]
+comando setblock 20 221 17 minecraft:light[level=13]
+comando setblock 30 221 17 minecraft:light[level=13]
+comando setblock 70 213 17 minecraft:light[level=13]
+sincronizar 200
+esperar 120
+comando tp @s 15 216 6 0 30
+sincronizar 200
+olhar 0 15 209 20
+esperar 40
+foto nova_dragao_noite_vitrine_v0_a_v3
+comando tp @s 15 226 7 0 30
+sincronizar 200
+olhar 0 15 218 20
+esperar 30
+foto nova_dragao_noite_vitrine_v4_a_v7
+comando tp @s 70 212.5 14.5 0 15
+sincronizar 200
+olhar 0 70 210.6 19
+esperar 30
+foto nova_dragao_noite_duas_cabecas
+comando ddc tex expressao dragao mordida
+comando tp @s 0 211.2 14.8 0 8
+sincronizar 200
+olhar 0 0 210.5 19
+esperar 20
+foto nova_dragao_noite_mordida_v0
+comando ddc tex expressao dragao livre
+comando ddc tex estado 120 nova_dragao_noite
+esperar 20
+sair

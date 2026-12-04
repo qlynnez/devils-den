@@ -3975,6 +3975,91 @@ A preencher.
 
 A frente do dragão escreve abaixo desta linha.
 
+**O que é (a frente `novo-dragao`, 04/12/2026; a especificação 08, seções 2, 6.1 e 9).** O dragão deformado voa alto sobre as cidades,
+dá voltas, mergulha no jogador para morder (6 de dano, 60%) ou arranhar (4 de dano, 40%) e sobe de novo. Ele não tem fogo. Aparece em
+qualquer mundo, pelo diretor do Nether da base (a conta de ~1 dragão para cada 3 ghasts é da base, no `PopulacaoDoNether`). Os sons são
+os provisórios da base.
+
+**As classes (o servidor, `mods/criaturas/src/main/java/com/devilsden/criaturas/novas/dragao/`):**
+
+| classe | o que faz |
+|---|---|
+| `DragaoDeformado` | a entidade: a fase (`CIRCULO`, `MERGULHO`, `SUBIDA`), o golpe sorteado, a âncora, a fuga da luz (`fugaAte`, `pontoDaFuga`), as contagens (`cortesPelaLuz`, `ultimoFim`) e o texto do estado para o `/dd novas estado` |
+| `ParametrosDoDragao` | os números: o cruzeiro 0,6 e o mergulho 1,4 por tique; o raio do círculo de 18 a 36; o turno de 120 a 240 tiques entre os mergulhos (o primeiro de 20 a 60); o mergulho de no máximo 120 tiques; a subida de 20 a 32 blocos; a fuga da luz de 16 a 24 blocos por 200 a 400 tiques |
+| `AlturaDoCeu` | a altura do cruzeiro (a correção A3): o menor de (o telhado mais alto de 9 amostras + 20 a 32) e (o y do alvo + 72) |
+| `VooDoDragao` | o voo sem caminho: o giro limitado (4° no cruzeiro, 8° no mergulho), a inclinação até 75°, a subida de 4 blocos diante da parede |
+| `ContaDoMergulho` | o fim do mergulho, conta pura, nesta ordem: a luz, o toque (o golpe), a parede, o acerto, o tempo |
+| `MetasDoDragao`, `MetaDoAlvoDoDragao`, `MetaDaEstrategia`, `MetaDoCirculo`, `MetaDoMergulho` | as metas: o alvo (o jogador a até 64 blocos no plano; perde a 96), o turno, o círculo sobre o alvo, o mergulho e o golpe |
+
+**A luz.** O `LuzQueAfasta` da base: a luz de BLOCO nos olhos do alvo ≥ 8, ou o dragão no facho dele (a luz na mão, ±35°, até 8 blocos),
+corta o mergulho. O dragão foge para longe da luz (16 a 24 blocos) e só volta a mergulhar depois de 200 a 400 tiques.
+
+**O desenho (o cliente, `mods/criaturas/src/client/java/com/devilsden/criaturas/client/novas/dragao/`):** `CamadaDoDragao` (a textura de
+128 × 128 declarada, a tabela dos UV), `ModeloDoDragao` (as partes ligáveis pelo `PecasLigaveis`; as poses do círculo, do mergulho com a
+mordida ou o arranhão e da subida com as batidas) e `RenderizadorDoDragao` (o corpo inclina com o `xRot` do voo em volta do meio do corpo;
+as expressões forçadas das fotos `planar`, `mordida`, `arranhao` e `batendo`). O `RegistroDoDragao` troca o `NoopRenderer` da base.
+
+**As variações pelo UUID (o `AparenciaDoDragao`):** as asas inteiras, rasgadas ou furadas (cada uma por si); 1 ou 2 cabeças meio fundidas
+(a 2ª menor, ao lado); o pescoço torto; os chifres (o par, um quebrado ou nenhum); os espinhos do dorso; as costelas à mostra; a cauda
+inteira ou o cotoco; a perna atrofiada; a escala; e 8 texturas. Os vértices: o MÁXIMO é **732** e o MÍNIMO **392** (a régua é ≤ 800). A
+leitura do `/ddc tex estado` com os 15 dragões da vitrine (04/12/2026): a média de 597 vértices, o máximo 732, 100% com o renderizador
+nosso, 0 textura do jogo, as variantes 0 a 7 vistas.
+
+**As texturas (`lab/texturas_nether/dragao.py`, do zero, por código; nada da Mojang):** 8 arquivos `dragao_01.png` a `dragao_08.png`
+(256 × 256, a densidade 2), 4 couros, 2 texturas por couro:
+
+| couro | o nome e o número |
+|---|---|
+| v0 e v1 | Preto-escama #1F1B1D (31, 27, 29), luma 28 |
+| v2 e v3 | Vinho-podre #5C1E24 (92, 30, 36), luma 44 |
+| v4 e v5 | Pardo-queimado #6B4A36 (107, 74, 54), luma 80 |
+| v6 e v7 | Cinza-cadáver #8A817A (138, 129, 122), luma 130 |
+
+As veias das membranas escuras (a correção C1) são **Carne-viva #B04A4F (176, 74, 79), luma 96**, no Vinho-podre e no Preto-escama; no
+Pardo-queimado e no Cinza-cadáver, o Vermelho-ferida #8E1B1B (142, 27, 27). O padrão par (v0, v2, v4, v6) tem as escamas, as cicatrizes
+e as escamas soltas; o ímpar, as manchas e as feridas. A barriga é o couro × 1,2; a membrana, o couro × 1,25. A legenda completa, com o nome, o hex, o RGB e a luma de cada cor, sai do próprio `dragao.py`. O
+`lab/test_texturas_dragao.py` (21 testes) prova a cobertura de cada área, o contraste das veias, das marcas, dos buracos, dos chifres e
+dos dentes, as bordas recortadas das membranas, os UV iguais aos do Java e nada da Mojang.
+
+**Os testes (04/12/2026):**
+
+- JUnit: `AparenciaDoDragaoTest` (as chances, as combinações, os vértices 732 e 392, as asas, as batidas), `TexturasDoDragaoTest` (os 8
+  arquivos, o alfa só 0 ou 255) e `VooDoDragaoTest` (a altura sobre os telhados, as 9 amostras, a parede, o começo e o fim do mergulho).
+- Os GameTests (`GameTestsDragao`, no `mods/dev`): `oTipoRegistrado`, `dragao_mergulha` (o mergulho chega ao golpe), `dragao_luz` (a
+  pedra luminosa corta o mergulho), `dragao_facho` (a tocha na mão, olhando para ele, corta o mergulho), `dragao_teto` (a laje: o dragão
+  não passa por dentro) e `dragao_some` (a correção E3, no lugar do `oDragaoSemFogo`: o dragão longe, sobre a torre de 90, não some à vista
+  do jogador). A rodada de 04/12/2026: **"All 276 required tests passed"**.
+
+**A raridade medida (a 9.6; o roteiro `novo-dragao-raridade`, 04/12/2026, de 15:31 a 16:04).** Um mundo novo (a semente 20261003), de dia,
+o diretor ligado; 6 pontos, 30 leituras de 10 s em cada (o `/dd nether contagem 128`); a conta no `lab/mede_noite_nether.py --raridade`
+(a correção A2):
+
+| ponto | dragões (média) | ghasts (média) | a razão |
+|---|---|---|---|
+| a metrópole | 1,0 | 1,0 | 1,00 |
+| a vila | 0,0 | 1,0 | 0,00 |
+| o deserto queimado | 1,0 | 2,97 | 0,34 |
+| o vulcão (a borda) | 0,1 | 1,97 | 0,05 |
+| a floresta morta | 0,0 | 0,97 | 0,00 |
+| o leito seco | 0,0 | 1,0 | 0,00 |
+| **o total** | **0,35** | **1,48** | **0,236** |
+
+**A régua (PROPOSTA) de 0,25 a 0,45 NÃO passou por pouco: 0,236.** O número medido vale. O número pequeno de vivos (nunca mais de 1
+dragão por ponto) deixa a razão muito sensível: 1 dragão a mais em um ponto já a põe dentro. A conta da população é da base (o
+`PopulacaoDoNether`), que esta frente não pode mudar; a decisão (aceitar o 0,236 ou subir a chance na base) fica para o dono, na
+integração.
+
+**As fotos (os roteiros `novo-dragao` e `novo-dragao-shader`, tiradas no jogo, ao meio-dia e à meia-noite, sem e com o shader):** as
+pranchas `nova-dragao-vitrine`, `nova-dragao-variacoes`, `nova-dragao-poses` e `nova-dragao-mergulho` (e as `-shader`), em
+`docs/design/estudos/topo-do-nether/`. Na vitrine, a câmera olha para o sul: o x maior fica à ESQUERDA da foto (v3, v2, v1, v0).
+
+**O que se viu no mergulho livre das fotos (04/12/2026):** nas 3 primeiras rodadas, o dragão com a IA mergulhou na câmera ao meio-dia e
+terminou um mergulho em `CIRCULO+FUGA_DA_LUZ`, sem luz de bloco à vista. Com o `clear @s` antes do mergulho (as mãos vazias), a 4ª rodada
+terminou com os 15 em `CIRCULO`, sem fuga: era o facho de um item que acende na mão do jogador do mundo novo (o corte certo, pela regra
+da luz). O roteiro limpa as mãos agora; as fotos do mergulho com o shader são da rodada de antes (o mergulho é o mesmo, a fuga no fim).
+
+**O custo:** o desempenho do cliente é da integração (a correção E2, o `novo-cidade`). Aqui foram medidos só os vértices (acima).
+
 Fim da 13.2.
 
 ### 13.3 A gárgula

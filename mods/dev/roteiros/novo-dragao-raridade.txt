@@ -1,0 +1,403 @@
+# As criaturas novas, a RARIDADE DO DRAGAO (a frente novo-dragao, 04/12/2026; a especificacao 08, 2.6 e 9.6): um mundo novo, de dia, com o
+# diretor do Nether LIGADO. O jogador (o criativo, parado no chao) vai a 6 pontos, 5 min de jogo em cada: o miolo da metropole, uma vila, o
+# deserto queimado, a borda do vulcao, a floresta morta e o leito seco (o /dd ir_povoado e o /dd nether ir_longe, a 300 das cidades). Uma
+# leitura a cada 10 s (o /dd nether contagem 128 NOME: os vivos por tipo), 30 por ponto. A serie vai ao lab/mede_noite_nether.py --raridade.
+# A regua (PROPOSTA): a media de dragoes vivos / a de ghasts vivos entre 0,25 e 0,45 (o alvo da 2.6 e' ghasts / 3, sem arredondar).
+limite 60
+distancia 12
+mundo teste_novo_dragao_raridade 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd nether pausar off
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+# ---------------------------------------------------------------- metropole
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_metropole_30
+foto nova_dragao_rar_metropole
+# ---------------------------------------------------------------- vila
+comando dd ir_povoado vila 3 0 30
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vila_30
+foto nova_dragao_rar_vila
+# ---------------------------------------------------------------- deserto_queimado
+comando dd nether ir_longe deserto_queimado 300
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_deserto_queimado_30
+foto nova_dragao_rar_deserto_queimado
+# ---------------------------------------------------------------- vulcao
+comando dd nether ir_longe vulcao_borda 300
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_vulcao_30
+foto nova_dragao_rar_vulcao
+# ---------------------------------------------------------------- floresta_morta
+comando dd nether ir_longe floresta_morta 300
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_floresta_morta_30
+foto nova_dragao_rar_floresta_morta
+# ---------------------------------------------------------------- leito_seco
+comando dd nether ir_longe leito_seco 300
+sincronizar 6000
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_01
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_02
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_03
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_04
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_05
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_06
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_07
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_08
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_09
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_10
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_11
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_12
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_13
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_14
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_15
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_16
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_17
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_18
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_19
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_20
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_21
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_22
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_23
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_24
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_25
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_26
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_27
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_28
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_29
+esperar 200
+comando dd nether contagem 128 nova_dragao_rar_leito_seco_30
+foto nova_dragao_rar_leito_seco
+sair
