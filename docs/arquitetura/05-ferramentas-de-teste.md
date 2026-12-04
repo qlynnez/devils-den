@@ -2522,7 +2522,8 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `tex-desempenho` e `-shader` (só o `summon`, para rodar também no main: 0, 12, 24, 48 e 60 piglins e a "cidade cheia", cada uma com o
   `medir_fps 30`; com o arquivo `devilsden_medir_criaturas` na `run`, o `MedidorDoDesenho` escreve a linha `o desenho do Nether`) e
   `tex-cidade` e `-shader` (a metrópole com o diretor ligado na hora do pânico; roda na integração). As frentes acrescentam os
-  `tex-ghast*`, `tex-hoglin*` e `tex-wither*`. Os do shader têm o `comando ddc graficos degrau alto` e o `esperar 600`
+  `tex-ghast*`, `tex-hoglin*` e `tex-wither*`; o ghast também o `tex-desempenho-ghast` e `-shader` (04/12/2026, só o `summon`, para
+  rodar também no main: 0, 3, 7, 14 e 21 ghasts sem IA, cada uma com o `medir_fps 30`; o [[21-as-criaturas]], 12.3). Os do shader têm o `comando ddc graficos degrau alto` e o `esperar 600`
   ([[../aprendizados/a-rodada-de-shader-so-vale-com-o-shader-em-uso]]).
 
 ## Onde quebra, e como se percebe

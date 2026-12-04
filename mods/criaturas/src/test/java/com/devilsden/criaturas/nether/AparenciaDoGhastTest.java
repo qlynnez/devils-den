@@ -47,7 +47,7 @@ class AparenciaDoGhastTest {
 				osso[k] += a.osso(k) ? 1 : 0;
 			}
 			assertTrue(a.escala() >= 0.92F && a.escala() < 1.08F);
-			assertTrue(a.mandibulaRepouso() >= 0.03F && a.mandibulaRepouso() < 0.12F);
+			assertTrue(a.mandibulaRepouso() >= 0.28F && a.mandibulaRepouso() < 0.40F);
 		}
 		for (int c : tex) {
 			assertEquals(1 / 12.0, c / (double) N, 0.015);
@@ -96,13 +96,13 @@ class AparenciaDoGhastTest {
 			max = Math.max(max, a.vertices());
 			assertTrue(a.vertices() <= AparenciaDoGhast.TETO_VERTICES);
 		}
-		assertEquals(272, AparenciaDoGhast.MINIMO_VERTICES);
-		assertEquals(608, AparenciaDoGhast.TETO_VERTICES);
+		assertEquals(276, AparenciaDoGhast.MINIMO_VERTICES);
+		assertEquals(708, AparenciaDoGhast.TETO_VERTICES);
 		assertEquals(240, AparenciaDoGhast.VERTICES_DO_JOGO);
-		assertEquals(272, min);
-		assertTrue(max >= 500 && max <= 608, "o máximo visto: " + max);
+		assertEquals(276, min);
+		assertTrue(max >= 600 && max <= 708, "o máximo visto: " + max);
 		AparenciaDoGhast cheio = new AparenciaDoGhast(0, 1F, 0x1FF, 0.3F, 0b111, 1F, 1F, 1F, 0F, 0F, 0b11, 0.05F);
-		assertEquals(608, cheio.vertices());
+		assertEquals(708, cheio.vertices());
 	}
 
 	@Test
@@ -114,7 +114,7 @@ class AparenciaDoGhastTest {
 			cheio |= a.cumpre("cheio");
 			liso |= a.cumpre("liso");
 			if (a.cumpre("liso")) {
-				assertEquals(272, a.vertices());
+				assertEquals(276, a.vertices());
 			}
 		}
 		assertTrue(cheio && liso);
@@ -126,8 +126,8 @@ class AparenciaDoGhastTest {
 		for (float t = 0; t < 200; t += 0.37F) {
 			float f = a.mandibula(false, t);
 			float b = a.mandibula(true, t);
-			assertTrue(f >= 0F && f < 0.16F);
-			assertTrue(b >= 0.65F && b <= 0.75F);
+			assertTrue(f >= 0.25F && f < 0.43F);
+			assertTrue(b >= 0.75F && b <= 0.85F);
 		}
 	}
 

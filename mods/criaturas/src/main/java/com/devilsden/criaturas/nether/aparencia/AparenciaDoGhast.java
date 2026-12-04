@@ -12,8 +12,8 @@ import java.util.UUID;
  * As chances (PROPOSTA, a especificação 4.2; as perguntas 13.7 e 13.8 ao dono): a textura, 1 de 12 (6 famílias de cor × 2 padrões de
  * buracos: a variante i usa a família i ÷ 2 e o padrão i mod 2); a ponta rasgada, 25% em CADA um dos 9 tentáculos; os tumores, 0 a 3
  * (25/35/25/15%), em 3 lugares fixos do corpo (o flanco esquerdo, o alto, as costas), cada um com a escala dele de 0,6 a 1,0 e um
- * deslocamento de até ±1,5; os ossos espetados, 0 a 2 (50/35/15%); o tamanho do desenho de 0,92 a 1,08 (só o desenho: a caixa de colisão
- * é a do jogo); a mandíbula em repouso de 0,03 a 0,12 rad.
+ * deslocamento de até ±1,5; os feixes de ossos espetados (3 ossos cada), 0 a 2 (50/35/15%); o tamanho do desenho de 0,92 a 1,08 (só o desenho: a caixa de colisão
+ * é a do jogo); a mandíbula em repouso de 0,28 a 0,40 rad (sempre entreaberta; a revisão de 04/12/2026).
  */
 public record AparenciaDoGhast(int textura, float escala, int pontas, float pontaAngulo, int tumores, float tumor1, float tumor2,
 		float tumor3, float tumorDa, float tumorDb, int ossos, float mandibulaRepouso) {
@@ -30,12 +30,17 @@ public record AparenciaDoGhast(int textura, float escala, int pontas, float pont
 	/** O tamanho do ghast do jogo (o {@code GhastRenderer.scale}). */
 	public static final float ESCALA_DO_JOGO = 4.5F;
 	/** A mandíbula aberta no {@code isCharging()} (a especificação 4.2). */
-	public static final float MANDIBULA_ATIRANDO = 0.7F;
-	/** Os cubos e os planos que todo ghast desenha: o corpo, os 9 tentáculos e a mandíbula; os 2 planos dos dentes. */
+	public static final float MANDIBULA_ATIRANDO = 0.8F;
+	/** A mandíbula em repouso (a revisão de 04/12/2026, o crítico de arte: com 0,03 a 0,12 a boca não se via; agora sempre entreaberta). */
+	public static final float MANDIBULA_REPOUSO_MIN = 0.28F;
+	public static final float MANDIBULA_REPOUSO_MAX = 0.40F;
+	/** Cada osso é um feixe de 3 ossos (a revisão de 04/12/2026). */
+	public static final int OSSOS_POR_FEIXE = 3;
+	/** Os cubos e os planos que todo ghast desenha: o corpo, os 9 tentáculos e a mandíbula; os 3 planos dos dentes. */
 	public static final int CUBOS_FIXOS = 11;
-	public static final int PLANOS_FIXOS = 2;
-	/** O teto: os 9 tentáculos com a ponta, os 3 tumores e os 2 ossos (25 cubos e 2 planos). */
-	public static final int TETO_VERTICES = (CUBOS_FIXOS + TENTACULOS + 3 + 2) * 24 + PLANOS_FIXOS * 4;
+	public static final int PLANOS_FIXOS = 3;
+	/** O teto: os 9 tentáculos com a ponta, os 3 tumores e os 2 feixes de ossos (29 cubos e 3 planos). */
+	public static final int TETO_VERTICES = (CUBOS_FIXOS + TENTACULOS + 3 + 2 * OSSOS_POR_FEIXE) * 24 + PLANOS_FIXOS * 4;
 	/** O mínimo: nada opcional. */
 	public static final int MINIMO_VERTICES = CUBOS_FIXOS * 24 + PLANOS_FIXOS * 4;
 	/** O ghast do jogo: o corpo e os 9 tentáculos. */
@@ -80,7 +85,7 @@ public record AparenciaDoGhast(int textura, float escala, int pontas, float pont
 				VariacaoDoNether.faixa(u, "ghast/tumor_da", -1.5F, 1.5F),
 				VariacaoDoNether.faixa(u, "ghast/tumor_db", -1.5F, 1.5F),
 				ossos,
-				VariacaoDoNether.faixa(u, "ghast/mandibula", 0.03F, 0.12F));
+				VariacaoDoNether.faixa(u, "ghast/mandibula", MANDIBULA_REPOUSO_MIN, MANDIBULA_REPOUSO_MAX));
 	}
 
 	private static int sorteio(double x, double[] p) {
@@ -140,7 +145,7 @@ public record AparenciaDoGhast(int textura, float escala, int pontas, float pont
 	}
 
 	public int cubos() {
-		return CUBOS_FIXOS + quantasPontas() + quantosTumores() + quantosOssos();
+		return CUBOS_FIXOS + quantasPontas() + quantosTumores() + quantosOssos() * OSSOS_POR_FEIXE;
 	}
 
 	public int planos() {

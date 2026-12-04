@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>
  * A cada quadro, para cada ghast: (1) a aparência pelo UUID ({@link AparenciaDoGhast}, guardada por entidade); (2) as partes nossas
  * zeradas e as dele ligadas ({@link PecasLigaveis}): as pontas rasgadas, os tumores (a escala e o deslocamento dele) e os ossos; (3) a
- * mandíbula: o repouso com o respirar, ou aberta 0,7 rad no "atirando", suavizada pelo tempo (τ = 2 tiques, a conta do piglin); (4) o
+ * mandíbula: o repouso entreaberto (0,28 a 0,40 rad) com o respirar, ou aberta 0,8 rad no "atirando", suavizada pelo tempo (τ = 2 tiques, a conta do piglin); (4) o
  * desenho do jogo, medido pelo {@code MedidorDoDesenho} quando ligado. O tipo do desenho é o do {@code GhastModel} do jogo, o
  * {@code entityCutoutNoCull} (o alfa 0/255 recorta os dentes, e o plano aparece dos dois lados).
  */
@@ -56,12 +56,14 @@ public class RenderizadorDoGhast extends MobRenderer<Ghast, GhastModel<Ghast>> i
 		ModelPart mandibula = corpo.getChild("dd_mandibula");
 		this.pecas.registrar("mandibula", mandibula, 24, false);
 		this.pecas.registrar("dentes_inf", mandibula.getChild("dd_dentes_inf"), 4, false);
+		this.pecas.registrar("dentes_inf2", mandibula.getChild("dd_dentes_inf2"), 4, false);
 		this.pecas.registrar("dentes_sup", corpo.getChild("dd_dentes_sup"), 4, false);
 		for (int i = 1; i <= 3; i++) {
 			this.pecas.registrar("tumor_" + i, corpo.getChild("dd_tumor_" + i), 24, true);
 		}
 		for (int i = 1; i <= 2; i++) {
-			this.pecas.registrar("osso_" + i, corpo.getChild("dd_osso_" + i), 24, true);
+			// o feixe: 3 ossos (o pai e as 2 filhas, que ligam e desligam com ele)
+			this.pecas.registrar("osso_" + i, corpo.getChild("dd_osso_" + i), 24 * AparenciaDoGhast.OSSOS_POR_FEIXE, true);
 		}
 		for (int k = 0; k < AparenciaDoGhast.TENTACULOS; k++) {
 			this.pecas.registrar("ponta_" + k, raiz.getChild("tentacle" + k).getChild("dd_ponta_rasgada_" + k), 24, true);
@@ -165,7 +167,7 @@ public class RenderizadorDoGhast extends MobRenderer<Ghast, GhastModel<Ghast>> i
 			info.mandibula += (alvo - info.mandibula) * k;
 		}
 		info.ultimoT = t;
-		this.pecas.parte("mandibula").xRot = Math.max(0F, Math.min(0.8F, info.mandibula));
+		this.pecas.parte("mandibula").xRot = Math.max(0F, Math.min(0.95F, info.mandibula));
 
 		int vertices = AparenciaDoGhast.VERTICES_DO_JOGO + this.pecas.vertices();
 		info.ultimo = new Ultimo(this.getTextureLocation(g).toString(), variante(g, a), a.ligadas(), atira ? "atirando" : "calmo",

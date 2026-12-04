@@ -1,4 +1,4 @@
-# A retexturizacao dos mobs do Nether, o GHAST (03/12/2026; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4): [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris; as fotos texs_*]
+# A retexturizacao dos mobs do Nether, o GHAST (03/12/2026, revisto em 04/12/2026 com o perfil e o rosto em 2 alturas; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4): [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris; as fotos texs_*]
 # A copia com o shader do tex-ghast (o mesmo roteiro; o degrau ALTO liga o Iris).
 # A vitrine das 12 variantes NO AR, de frente para o NORTE (o yaw 180): o ghast tem 4,5 blocos de largura, entao um por chamada do
 # /dd tex vitrine (N = 1 e o traco v=N), 6 blocos entre eles: a 1a fileira (v 0 a 5) no y 206, a 2a (v 6 a 11) no y 216, o x de 0 a 30, o z 20
@@ -84,6 +84,24 @@ sincronizar 200
 olhar 0 24 217.6 20
 esperar 20
 foto texs_ghast_rosto_v10_calmo
+# (a revisao de 04/12/2026) a faixa horizontal das fotos com o shader: o mesmo rosto com a camera MAIS BAIXA e MAIS ALTA (se a faixa
+# acompanha a camera, e' o horizonte ou a neblina; se fica no mesmo lugar do ghast, e' a sombra da fileira de cima)
+comando tp @s 24 204.6 12.5 0 -12
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto texs_ghast_rosto_v4_calmo_baixo
+comando tp @s 24 209.8 12.5 0 18
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto texs_ghast_rosto_v4_calmo_alto
+# o perfil (a mandibula: o queixo para a frente e para baixo muda a silhueta)
+comando tp @s -14 207.0 17 -90 0
+sincronizar 200
+olhar 0 0 207.2 19
+esperar 20
+foto texs_ghast_perfil_v0_calmo
 comando ddc tex expressao ghast atirando
 comando tp @s 0 206.3 12.5 0 0
 sincronizar 200
@@ -105,6 +123,11 @@ sincronizar 200
 olhar 0 24 217.6 20
 esperar 20
 foto texs_ghast_rosto_v10_atirando
+comando tp @s -14 207.0 17 -90 0
+sincronizar 200
+olhar 0 0 207.2 19
+esperar 20
+foto texs_ghast_perfil_v0_atirando
 comando ddc tex expressao ghast atirando
 comando tp @s 15 212 -8 0 0
 sincronizar 200

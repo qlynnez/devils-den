@@ -23,10 +23,11 @@ import net.minecraft.resources.ResourceLocation;
  * 12), escritos aqui por extenso (o {@code AparenciaDoGhastTest} refaz a conta). O {@code GhastModel} do jogo só mexe no {@code xRot} dos
  * tentáculos; as partes novas ({@code dd_*}) ficam paradas onde o renderizador as põe.
  * <p>
- * As partes novas: a MANDÍBULA com volume (filha do corpo; a dobradiça dentro do corpo, 5 atrás da frente, para a beira da boca descer
- * quase 4 unidades quando abre 0,7 rad), os DENTES em planos de 1 face (os de cima presos no corpo, atrás da mandíbula fechada; os de baixo
- * presos na mandíbula, de pé na frente do rosto), os 3 TUMORES (o flanco esquerdo, o alto e as costas: a mesma caixa 5 × 5 × 3, metade
- * enterrada, a profundidade virada para fora), os 2 OSSOS espetados (o flanco direito e as costas, inclinados) e a PONTA RASGADA de cada
+ * As partes novas (refeitas em 04/12/2026 pelas correções do crítico de arte): a MANDÍBULA com volume (14 × 4 × 9, filha do corpo; a
+ * dobradiça dentro do corpo, 6 atrás da frente; sempre entreaberta, o queixo pesado para a frente e para baixo), os DENTES em 3 planos de
+ * 1 face (os de cima pendurados no rosto; os de baixo em 2 fileiras de pé na borda de cima da mandíbula), os 3 TUMORES (o flanco esquerdo,
+ * o alto e as costas: a mesma caixa 5 × 5 × 3, metade enterrada, a profundidade virada para fora), os 2 FEIXES DE OSSOS (3 ossos
+ * 2 × 2 × 5 cada, como costelas: o flanco direito e as costas) e a PONTA RASGADA de cada
  * tentáculo (a caixa 2 × 3 × 2 inflada em 0,2 sobre as 3 últimas unidades, torta; o tentáculo continua do tamanho do jogo).
  * <p>
  * ⚑ O formato das linhas {@code .texOffs(U, V).addBox(x, y, z, W, H, D} é lido pelo {@code lab/test_texturas_ghast.py}, que confere a UV
@@ -63,31 +64,50 @@ public final class CamadaDoGhast {
 		// ---- o corpo (a caixa do jogo, 16 × 16 × 16, o pivô do jogo) e as filhas nossas
 		PartDefinition corpo = raiz.addOrReplaceChild("body",
 				CubeListBuilder.create().texOffs(0, 0).addBox(-8.0F, -8.0F, -8.0F, 16.0F, 16.0F, 16.0F), PartPose.offset(0.0F, 17.6F, 0.0F));
-		// a mandíbula: a dobradiça dentro do corpo (y 6, z −3); fechada, ocupa y 6 a 9 e z −9 a −3 (1 para fora da frente e 1 abaixo)
+		// a mandíbula (a revisão de 04/12/2026, o crítico de arte): 14 × 4 × 9, a dobradiça dentro do corpo (y 5, z −2); fechada, ocuparia
+		// y 5 a 9 e z −11 a −2 (3 para fora da frente). Ela NUNCA fica fechada: o repouso é 0,28 a 0,40 rad, então o queixo pesado desce
+		// ~3 abaixo do corpo e sai ~2,6 para a frente, e a boca fica sempre entreaberta, com a garganta e os dentes à mostra
 		PartDefinition mandibula = corpo.addOrReplaceChild("dd_mandibula",
-				CubeListBuilder.create().texOffs(72, 32).addBox(-6.0F, 0.0F, -6.0F, 12.0F, 3.0F, 6.0F), PartPose.offset(0.0F, 6.0F, -3.0F));
-		// os dentes de baixo: de pé na beira da mandíbula, na frente do rosto (z −8,6), apontando para cima
+				CubeListBuilder.create().texOffs(72, 32).addBox(-7.0F, 0.0F, -9.0F, 14.0F, 4.0F, 9.0F), PartPose.offset(0.0F, 5.0F, -2.0F));
+		// os dentes de baixo, em 2 fileiras de pé na BORDA DE CIMA da mandíbula (acima dela: nenhum plano dentro de caixa): a da frente,
+		// 3 de altura, 0,6 atrás da frente do queixo; a de trás, 3 de altura, 1,8 atrás, deslocada 0,4 para o lado (a fileira torta)
 		mandibula.addOrReplaceChild("dd_dentes_inf",
-				CubeListBuilder.create().texOffs(64, 3).addBox(-6.0F, -3.0F, -5.6F, 12.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
-		// os dentes de cima: no rosto (z −8,1), atrás da mandíbula fechada; aparecem quando a boca abre
+				CubeListBuilder.create().texOffs(64, 4).addBox(-7.0F, -3.0F, -8.4F, 14.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
+		mandibula.addOrReplaceChild("dd_dentes_inf2",
+				CubeListBuilder.create().texOffs(96, 0).addBox(-6.5F, -3.0F, -7.2F, 13.0F, 3.0F, 0.0F, NORTE), PartPose.offset(0.4F, 0.0F, 0.0F));
+		// os dentes de cima: pendurados no rosto (z −8,15, a 0,15 da face: não coplanar), y 4,5 a 8,5 (4 de altura); a ponta entra atrás
+		// do queixo, então o que aparece na boca entreaberta são ~2 unidades de dente
 		corpo.addOrReplaceChild("dd_dentes_sup",
-				CubeListBuilder.create().texOffs(64, 0).addBox(-6.0F, 5.0F, -8.1F, 12.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(64, 0).addBox(-7.0F, 4.5F, -8.15F, 14.0F, 4.0F, 0.0F, NORTE), PartPose.ZERO);
 		// os tumores: a mesma caixa, a profundidade (o +z da caixa) virada para fora, metade enterrada
 		corpo.addOrReplaceChild("dd_tumor_1",
-				CubeListBuilder.create().texOffs(64, 6).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F),
+				CubeListBuilder.create().texOffs(64, 8).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F),
 				PartPose.offsetAndRotation(8.0F, -3.0F, 1.0F, 0.0F, RETO, 0.0F));
 		corpo.addOrReplaceChild("dd_tumor_2",
-				CubeListBuilder.create().texOffs(80, 6).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F),
+				CubeListBuilder.create().texOffs(80, 8).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F),
 				PartPose.offsetAndRotation(-2.0F, -8.0F, 2.0F, RETO, 0.0F, 0.0F));
 		corpo.addOrReplaceChild("dd_tumor_3",
-				CubeListBuilder.create().texOffs(96, 6).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F), PartPose.offset(3.0F, 1.0F, 8.0F));
-		// os ossos: 1 unidade enterrada, 3 para fora, inclinados
-		corpo.addOrReplaceChild("dd_osso_1",
-				CubeListBuilder.create().texOffs(64, 16).addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 4.0F),
+				CubeListBuilder.create().texOffs(96, 8).addBox(-2.5F, -2.5F, -1.5F, 5.0F, 5.0F, 3.0F), PartPose.offset(3.0F, 1.0F, 8.0F));
+		// os ossos (a revisão de 04/12/2026): cada um é um FEIXE de 3 ossos 2 × 2 × 5 saindo do mesmo ponto, como costelas (1 enterrado,
+		// 4 para fora; a ponta lascada pela textura); os 3 do feixe usam a MESMA área da textura
+		PartDefinition osso1 = corpo.addOrReplaceChild("dd_osso_1",
+				CubeListBuilder.create().texOffs(64, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
 				PartPose.offsetAndRotation(-8.0F, 2.0F, -2.0F, 0.35F, -RETO + 0.3F, 0.0F));
-		corpo.addOrReplaceChild("dd_osso_2",
-				CubeListBuilder.create().texOffs(74, 16).addBox(-0.5F, -0.5F, -1.0F, 1.0F, 1.0F, 4.0F),
+		osso1.addOrReplaceChild("dd_osso_1b",
+				CubeListBuilder.create().texOffs(64, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
+				PartPose.offsetAndRotation(0.0F, 2.6F, 0.4F, -0.30F, 0.10F, 0.0F));
+		osso1.addOrReplaceChild("dd_osso_1c",
+				CubeListBuilder.create().texOffs(64, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
+				PartPose.offsetAndRotation(0.3F, -2.6F, 0.2F, 0.35F, -0.15F, 0.0F));
+		PartDefinition osso2 = corpo.addOrReplaceChild("dd_osso_2",
+				CubeListBuilder.create().texOffs(80, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
 				PartPose.offsetAndRotation(-3.0F, 5.0F, 8.0F, -0.5F, 0.25F, 0.0F));
+		osso2.addOrReplaceChild("dd_osso_2b",
+				CubeListBuilder.create().texOffs(80, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
+				PartPose.offsetAndRotation(2.6F, 0.3F, 0.3F, 0.15F, 0.30F, 0.0F));
+		osso2.addOrReplaceChild("dd_osso_2c",
+				CubeListBuilder.create().texOffs(80, 16).addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 5.0F),
+				PartPose.offsetAndRotation(-2.6F, -0.2F, 0.2F, -0.10F, -0.30F, 0.0F));
 
 		// ---- os 9 tentáculos (as posições e os comprimentos do jogo; a UV nossa: um lugar para cada) e a ponta rasgada de cada um
 		PartDefinition t0 = raiz.addOrReplaceChild("tentacle0",

@@ -128,7 +128,7 @@ def test_contraste_das_feridas(todas):
 def test_contraste_dos_dentes(todas):
     for t in todas:
         lum = comum.luma(t.tela.rgba[..., :3].astype(np.float64))
-        assert len(t.tela.dentes) == 2
+        assert len(t.tela.dentes) == 3
         for d in t.tela.dentes:
             g = float(lum[d["gengiva"]].mean())
             assert d["dentes"].any()
