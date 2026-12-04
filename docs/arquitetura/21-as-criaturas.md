@@ -3567,6 +3567,10 @@ A frente do ghast escreve abaixo desta linha.
   arredondados. As pranchas, com as cores pelo nome e pelo número: `tex-ghast-prancha.jpg` (as 12 de dia e de noite), `-rostos` (o calmo
   e o atirando), `-shader`, `-partes` (os tumores, os ossos, as pontas, o livre) e `-texturas` (as 24 planificadas), na pasta
   `docs/design/estudos/topo-do-nether/`.
+- **O build** (03/12/2026, a vaga1, 21:57 a 23:28, 1 h 30 min, com as frentes do hoglin e do wither rodando fotos e builds): o
+  `gradlew.bat build` inteiro passou em tudo menos num teste de TEMPO das Ruínas, o `QuedaNaMetropoleTest.oCusto` (o plano no pior em
+  347 ms, o teto é 300; as Ruínas não mudaram nesta frente). Sozinho, na vaga leve (04/12/2026, 00:48 a 00:54), os 25 testes do
+  `QuedaNaMetropoleTest` passaram (o plano no pior em 139,8 ms). O build inteiro do trem fica para a integração.
 
 Fim da 12.3.
 
