@@ -3642,6 +3642,102 @@ Fim da 12.4.
 
 A frente do wither escreve abaixo desta linha.
 
+- **O desenho** (`client/nether/wither/`, o ramo `tex-wither`, 03/12/2026): o `RenderizadorDoWither extends SkeletonRenderer` (o
+  construtor de 4 argumentos) com a `CamadaDoWither` (64 × 64) e as camadas de armadura do wither do jogo, registrado para o
+  `WITHER_SKELETON`; repete a escala 1,2 do `WitherSkeletonRenderer`. O tipo do desenho fica o do `HumanoidModel` (o
+  `entityCutoutNoCull`: o plano de 1 face aparece dos 2 lados). A malha nasce do ZERO com os 7 nomes do `HumanoidModel` (a cabeça, o
+  corpo e as pernas nas medidas e nos pivôs do jogo); os BRAÇOS do jogo viram pivôs vazios (o `setupAnim` e o `translateToHand` os
+  usam: o item na mão cai no lugar) e, debaixo de cada um, o braço inteiro (2 × 12 × 2) e o partido no cotovelo (o de cima 2 × 6 × 2, o
+  antebraço pendurado 2 × 6 × 2 torto para trás e para fora, a lasca de osso 1 × 2 × 1 na quebra). O `hat` do jogo é o capuz de trapos
+  (+0,5).
+- **As partes novas** (a tabela na especificação, 4.4, com os desvios abaixo): a mandíbula com volume (6 × 2 × 4, a dobradiça atrás,
+  debaixo do crânio; desce 1 abaixo do queixo do jogo), os dentes de cima num plano 6 × 3 na frente do crânio e os de baixo num plano
+  6 × 3 filho da mandíbula (abrem com ela); as 2 costelas quebradas para fora do peito (1 × 1 × 3, num dos 4 lugares do peito pelo UUID,
+  a ponta de Branco-osso); a lasca do fêmur (1 × 3 × 1, numa perna).
+- **Os desvios medidos da especificação** (±1, a regra da seção 4): os planos dos dentes têm 3 de altura (não 2), em (20, 32) e (20, 35),
+  para caber a gengiva e os dentes de 2 texels; a mandíbula é (−3, 0, −4) a partir do pivô (0, −1, −0,5), a mesma caixa 6 × 2 × 4 da
+  tabela; o braço partido, o antebraço e a lasca do braço dividem a mesma área nos 2 lados ((0, 40), (8, 40), (16, 40)), como a lasca do
+  fêmur ((48, 32)). A mandíbula abria 0,40 rad no `isAggressive()` (desde 04/12/2026, 0,75 rad e desce 1,2: a rodada do crítico, abaixo) com o tremor 0,06 · sen(t · 1,1); em repouso, de 0,04 a 0,16 rad, a
+  respiração 0,02 · sen(t · 0,07); a troca suavizada pelo tempo (a fração do piglin, τ = 2 tiques).
+- **O que o UUID decide** (`AparenciaDoWither`, PROPOSTA): a textura (8 = 4 ossos × 2 padrões); o capuz (35%); o braço SEM a arma partido
+  (30%: o lado vem do `getMainArm()` no quadro, o canhoto troca; o braço da arma NUNCA parte); as costelas quebradas (0: 40%, 1: 35%, 2:
+  25%; o lugar de cada uma); a lasca do fêmur (25%; a perna); a mandíbula torta (o `zRot` ±0,10, 30%); os olhos de brasa (1 de cada 3);
+  os ângulos do antebraço partido (0,45 a 1,05 rad para trás, 0,15 a 0,45 para fora). Medido no `AparenciaDoWitherTest` em 100.000
+  UUIDs: cada chance a ± 1,5 ponto, nenhum traço fora de 10% a 90%, ≥ 3.000 combinações discretas, a mais comum ≤ 1%.
+- **As 8 texturas e a dos olhos** (o `lab/texturas_nether/wither.py`): a variante i tem o osso i ÷ 2 e o padrão i mod 2. Os ossos:
+  Osso-carvão `#2A2725` (42, 39, 37), Osso-fuligem `#3B3631` (59, 54, 49), Osso-queimado `#4D3F36` (77, 63, 54) e Cinza-cinza `#5D5954`
+  (93, 89, 84), manchados (× 0,88 e × 1,08). P1, as rachaduras finas; P2, o crânio partido (mais rachaduras e o PEDAÇO QUE FALTA no alto
+  ou num lado: o buraco de Preto-fuligem `#1A1414` (26, 20, 20) com a borda partida de Branco-osso `#D9D0B9` (217, 208, 185)). Toda
+  rachadura é a linha de Preto-fuligem com a borda de Branco-osso (lê-se pela clareza em qualquer osso). As órbitas de Preto-fuligem com
+  a borda do osso clareado × 2 e a "sobrancelha" de Branco-osso; as costelas recortadas pelo alfa (o vão entre as faixas: vê-se o osso de
+  dentro), 1 a 3 partidas com a ponta de Branco-osso; a espinha e as juntas (o osso × 0,7); a carne seca grudada (no osso escuro, o
+  miolo de Carne-viva `#B04A4F` (176, 74, 79); no claro, o de Preto-fuligem ou de Vermelho-ferida `#8E1B1B` (142, 27, 27) e
+  Vermelho-sangue-seco `#4E0E0E` (78, 14, 14)); os dentes de Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de Dente-podre
+  `#6F5E33` (111, 94, 51), a falha de 30 a 45%, a gengiva seca de Gengiva-escura `#5E1A26` (94, 26, 38) só nos de cima; os trapos de
+  Couro-podre `#3E2A1C` (62, 42, 28) na cintura e nas coxas em 4 das 8 (a 2, a 3, a 6 e a 7); o capuz de Couro-podre e Pano-cinza-sujo
+  `#55504A` (85, 80, 74), furado, desfiado e aberto na frente. O `wither_olhos.png` (desde 04/12/2026, um por variante: `wither_NN_olhos.png`, com a rachadura acesa): as órbitas de Brasa `#E2571E` (226, 87, 30), o nariz e
+  o fundo da boca de Brasa-fraca `#7A2A12` (122, 42, 18), o resto transparente.
+- **Os olhos de brasa** (`CamadaDosOlhosDoWither`): no indivíduo sorteado, uma passada a mais que desenha só o crânio e as filhas (a
+  mandíbula e os 2 planos dos dentes: 56 vértices) com o `RenderType.eyes` (a luz cheia, somada; brilha no escuro). A expressão forçada
+  `olhos`/`sem_olhos` (`/ddc tex expressao wither ...`) manda antes do UUID, só para as fotos.
+- **A conta dos vértices:** o wither do jogo, 7 cubos = 168; o nosso, de **176** (7 cubos e 2 planos) a **392** (16 cubos e 2 planos,
+  desde 04/12/2026: era 320 antes da ponta do capuz e dos farrapos), e **448** com os olhos. O teto: 392 no corpo.
+- **A vitrine** (`mods/dev`, `VitrineDoWither`): todos com a espada de pedra; o nº 5 de cada fileira é CANHOTO (`setLeftHanded`). Os
+  traços: `maximo`, `minimo`, `olhos`, `sem_olhos`, `partido`, `inteiro`, `capuz`, `sem_capuz`, `costelas=0..2`, `lasca`, `torta`.
+- **Os testes:** o `AparenciaDoWitherTest` (7) e o `TexturasDoWitherTest` (2), no `:criaturas:test`; o `lab/test_texturas_wither.py`
+  (16: o determinismo e o `--conferir`, os tamanhos e o alfa, as cores da paleta, a Brasa só nos olhos, o contraste da carne seca, das
+  rachaduras, das órbitas e dos dentes, os olhos nas órbitas, a variedade, metade com trapos e metade com o pedaço, a UV igual à do
+  `CamadaDoWither.java` e sem sobreposição, e nada da Mojang).
+- **O medido no jogo** (03/12/2026): as rodadas `tex-wither` (21:41 a 21:45; e 21:54 a 21:57, depois do conserto da boca) e
+  `tex-wither-shader` (04/12/2026, 01:55 a 01:58, o degrau alto do Iris: de dia 20 de 20 nossos e as 8 variantes, com a IA 7 de 7, à noite 26 de 26, 0 texturas do jogo, o máximo 376 vértices; o osso fica mais quente, puxado ao marrom, e os olhos de Brasa brilham no escuro), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
+  **20 de 20** withers com o renderizador nosso, as **8 variantes** vistas, **0 texturas do jogo**, os vértices na média 256 e no máximo
+  376 (o 320 do corpo com os 56 dos olhos); com a IA, 7 de 7 (2 agressivos, a mandíbula aberta) e os piglins atacando; à noite, 26 de 26,
+  11 com os olhos (os 6 da fileira `olhos` e 5 sorteados). Em todas as fases, o braço partido NUNCA no braço da arma (15 partidos à noite,
+  4 canhotos). ⚑ A 1ª rodada (21:44) mostrou a boca como uma faixa vermelha e amarela (as 3 linhas de gengiva e os dentes juntos) e as
+  órbitas apagadas no osso escuro: a falha dos dentes subiu para 30 a 45%, o plano de baixo ficou sem a gengiva, a boca do crânio sem a
+  linha de gengiva, e a borda da órbita passou de × 1,6 a × 2 com a sobrancelha de Branco-osso; a rodada das 21:57 mostrou os dentes
+  separados e as órbitas legíveis. As pranchas, com as cores pelo nome e pelo número: `tex-wither-prancha.jpg`, `-rostos`, `-noite`,
+  `-armados` e `-shader`, na pasta `docs/design/estudos/topo-do-nether/` (refeitas em 04/12/2026 com a rodada do crítico, abaixo).
+
+- **A rodada do crítico de arte** (04/12/2026, 02:00 a 04:30; o crítico não aprovou a 1ª versão: de longe e de dia, o wither do jogo com
+  manchas; de perto, o rosto quadrado com a faixa vermelha e amarela "mais engraçado que horrendo"; a mandíbula agressiva igual à calma; sem
+  a foto com armadura e sem o custo em ms). As 8 correções, o que se fez e o que ficou de fora:
+
+| a correção | o que se fez | recusado / parcial, e o porquê |
+|---|---|---|
+| 1. o rosto (as órbitas, a gengiva, os dentes) | as órbitas ASSIMÉTRICAS: uma grande (3 × 2 ou 3 × 3) e uma pequena (2 × 1 ou 2 × 2) em alturas diferentes, o lado e a altura de cada uma pela variante (`wither.rosto(i)`); a grande RACHADA pela testa até a borda de cima, e a rachadura passa para o alto do crânio; a faixa de Gengiva-escura saiu de tudo (o fundo da boca de Preto-fuligem `#1A1414` (26, 20, 20), de lado a lado, 8 de largura); os dentes de cima num plano 8 × 7 NA FRENTE da mandíbula, de 1 a 3 texels, com o vão escuro depois de cada um (75%) e 2 ou 3 PRESAS de 6 a 7 que passam do queixo; os de baixo num plano 8 × 3, de 1 a 2; a mandíbula 8 × 2 × 4 (a largura do crânio) logo abaixo dele | PARCIAL: a assimetria é por VARIANTE (8 rostos, sorteados pelo UUID), não por indivíduo: a textura dos olhos de brasa tem de cair nas órbitas, e um PNG por rosto já são 16; o crânio inteiro (o rosto, a cabeça caída, a mandíbula torta, o repouso) continua sem nenhum igual em mais de 1% (o `AparenciaDoWitherTest`) |
+| 2. a mandíbula agressiva | abre **0,75 rad** (era 0,40; o tremor 0,05) e DESCE até 1,2 com a abertura; o chão da boca virou a LÍNGUA SECA de Vermelho-ferida `#8E1B1B` (142, 27, 27) com manchas de Carne-viva `#B04A4F` (176, 74, 79): fechada, fica debaixo do crânio; aberta, vira para a frente. A 2ª rodada (04:00) mostrou que só o giro, com o chão escuro, ainda sumia no peito escuro; a 3ª (04:07) mostra a boca vermelha aberta de frente. As fotos de perto, de frente (os n 0, 1 e 3) e de lado (os n 0 e 5 da fileira do mínimo, sem capuz: o capuz tapa o perfil) | — |
+| 3. a silhueta de longe | todo wither tem PELO MENOS UM traço (`AparenciaDoWither`, PROPOSTA): a cabeça caída para um lado (o `zRot` de 0,30 a 0,50 rad, 50%), a coluna curvada (a pose agachada do `HumanoidModel` pelo `crouching`, 40%), os farrapos nos ombros (5 × 6 × 5 em volta do braço de cima, desfiados, 40%) e o capuz com a PONTA para trás (3 × 3 × 5, 35%); quem não tirou nenhum ganha um dos 3 primeiros. Medido: 20 de 20 de dia, 26 de 26 à noite com 1 traço ou mais; a 8 e a 16 blocos as cabeças tortas e os corpos curvados quebram a fileira | — |
+| 4. os pontos brancos | o Branco-osso `#D9D0B9` só onde ENCOSTA no escuro da rachadura (o teste `test_branco_so_encostado_no_escuro`) e nas pontas partidas; nos membros a rachadura corre AO LONGO do osso (era atravessada e virava ponto); a "sobrancelha" branca saiu; as costelas com a ponta de fora na sombra (× 0,7) e o meio claro (× 1,15); o vão atrás e nos lados ficou ESCURO (× 0,4) em vez de recortado: pela frente vê-se o fundo da caixa, não o céu | — |
+| 5. o capuz | os remendos de Pano-cinza-sujo `#55504A` sobre o Couro-podre `#3E2A1C` (ou o contrário), as dobras em pé (× 0,6), os furos de 1,2 a 2,0 (o osso aparece), a barra desfiada em PENTE (3 a 4 texels nas colunas alternadas), a SOMBRA (× 0,35) na aba, nas tiras da frente e nas 2 colunas da frente de cada lado (o lado de dentro, visto pela abertura); a ponta | — |
+| 6. a prova da armadura | a cena C do roteiro: 12 withers com o capacete e o peitoral de ferro e de ouro, 6 com o capuz e 6 sem, todos com os olhos forçados, de dia e de noite. Debaixo do capacete a PONTA do capuz some (furaria); debaixo do peitoral, as costelas para fora e os farrapos somem (o `/ddc tex estado`: 12 armados, 0 com costela, farrapo ou ponta). O capacete e o peitoral seguem a cabeça caída e a coluna curvada (o `copyPropertiesTo` do jogo). Nas fotos: o capuz (+0,5) fica dentro do capacete (+1,0) sem piscar; os olhos de brasa só aparecem pela abertura do capacete de ferro e do de ouro, nunca por cima dele | — |
+| 7. o custo em ms | o roteiro `tex-desempenho-wither` (e a cópia `-shader`), só com o `summon`: 0, 30 e 60 withers ao acaso na tela, a máquina sozinha, contra o main (o `wt-tex-ref`, `eb89fa61`), com o Sodium e com o Iris (o degrau alto): a tabela abaixo | — |
+| 8. P1 e P2 pela forma | P1: a CARNE SECA em manchas grandes (o lado do crânio, as costas, o peito, o flanco: 21 a 24 px de miolo); P2: o PEDAÇO QUE FALTA no canto de cima da testa, do lado da órbita pequena, VISÍVEL DE FRENTE (7 a 10 px na face da frente, que passa para o alto e o lado) e quase nenhuma carne (2 a 4 px, só na nuca) | — |
+
+- **O medido no jogo, a 3ª rodada** (04/12/2026, `tex-wither` 04:07 a 04:14 e `tex-wither-shader` 04:15 a 04:18, o degrau alto do Iris), 0
+  linhas de "Missing texture" ou "Failed to load", 0 texturas do jogo: de dia **20 de 20** com o renderizador nosso, as **8 variantes**, os
+  vértices na média 290 e no máximo 448 (392 do corpo com os 56 dos olhos); com a IA 19 de 19 (2 agressivos; 12 armados da cena C no
+  raio); à noite 26 de 26 (11 com os olhos); a armadura 12 de 12 (média 256, máximo 304). O braço partido NUNCA no braço da arma (32 de 32
+  partidos nas 4 fases). As texturas: 16 PNG (`wither_01` a `_08` e `wither_01_olhos` a `_08_olhos`); o `lab/test_texturas_wither.py` tem
+  20 testes (os novos: as órbitas assimétricas, sem gengiva e os dentes a ≥ 100 de luma do fundo da boca, as presas além do queixo, o
+  branco encostado no escuro, P1 e P2 pela forma, os olhos de cada variante nas órbitas dela).
+- **O desempenho** (a correção 7; o roteiro `tex-desempenho-wither`, a câmera parada, a distância 12, o `medir_fps 30` livre, a máquina
+  SOZINHA pelo `maquina_sozinha.sh`, 04/12/2026 04:18 a 04:36). O quadro em ms (a mediana / o p99):
+
+| withers | main, Sodium | tex-wither, Sodium | diferença | main, Iris (shader) | tex-wither, Iris | diferença |
+|---|---|---|---|---|---|---|
+| 0 | 0,344 / 1,012 | 0,333 / 0,888 | -0,011 / -0,124 | 5,394 / 8,527 | 5,395 / 6,318 | +0,001 / -2,209 |
+| 30 | 0,689 / 1,765 | 0,977 / 2,148 | +0,288 / +0,383 | 5,804 / 8,912 | 6,110 / 9,662 | +0,306 / +0,750 |
+| 60 | 0,961 / 2,119 | 1,586 / 2,767 | +0,625 / +0,648 | 6,109 / 9,605 | 6,350 / 12,257 | +0,241 / +2,652 |
+
+  A leitura: sem o shader, com 60 withers na tela, o wither novo custa +0,63 ms na mediana e +0,65 ms no p99, dentro da
+  régua (+1,0 / +2,0). Com o Iris, a mediana fica dentro (+0,24), mas o p99 com 60 passou da régua (+2,65 contra +2,0).
+  O p99 do Iris é ruidoso: com 0 withers (a mesma cena, sem criatura nenhuma) ele variou -2,2 ms entre as duas rodadas.
+  Por isso o ponto fica como pendência para medir de novo, e não como aprovado. 60 withers juntos não acontecem no
+  jogo normal (o wither skeleton aparece em grupos pequenos nas fortalezas). A placa: AMD Radeon(TM) Graphics, 854x480.
+  Os dados: `run/saida/tex_desw_*` e `texs_desw_*` das duas pastas (`.devilsden-build-tex-ref` = main,
+  `.devilsden-build-tex-wither`).
+
 Fim da 12.5.
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
