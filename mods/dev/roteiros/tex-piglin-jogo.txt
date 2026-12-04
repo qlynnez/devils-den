@@ -1,0 +1,47 @@
+# A retexturizacao dos mobs do Nether: o NOSSO PIGLIN CONTRA O DO JOGO (o ajuste da critica de arte, 03/12/2026; o doc 21, 12.2). SO' COMANDOS
+# QUE O MAIN eb89fa61 JA' TEM (o summon, o tp, o olhar): o MESMO arquivo roda no worktree do main (o desenho do jogo, wt-tex-ref) e no do
+# tex-base (o nosso), com a mesma camera e a mesma pose; a prancha poe as fotos lado a lado. 3 piglins (a espada de ouro, a besta, a mao
+# vazia) e 1 bruto (o machado de ouro), sem a IA, os UUIDs FIXOS (o nosso sorteia a cara pelo UUID: as mesmas caras nas duas rodadas), de
+# frente para o NORTE, na laje do y 199. As fotos: de frente a 3 e a 12 blocos, de 3/4 a 3 blocos, ao meio-dia. A copia -shader roda com
+# -Pdevilsden.render=iris e o degrau alto (as fotos texsj_*).
+limite 15
+mundo teste_tex_pjogo 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+comando fill -4 199 -14 24 199 16 minecraft:smooth_stone
+comando fill -4 200 -14 24 206 16 minecraft:air
+comando kill @e[type=!player,distance=..60]
+sincronizar 200
+comando summon minecraft:piglin 12.25 200 8.5 {UUID:[I;20261203,1,77,1001],NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 10.75 200 8.5 {UUID:[I;20261203,2,77,1002],NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 9.25 200 8.5 {UUID:[I;20261203,3,77,1003],NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+comando summon minecraft:piglin_brute 7.75 200 8.5 {UUID:[I;20261203,4,77,1004],NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_axe",Count:1b},{}]}
+sincronizar 300
+esperar 60
+comando tp @s 10 200 5.5 0 0
+olhar 0 10 201.3 8.5
+esperar 30
+foto texj_perto
+comando tp @s 13.2 200 6.0 0 0
+olhar 0 10.5 201.3 8.5
+esperar 30
+foto texj_tres_quartos
+comando tp @s 10 200 -3.5 0 0
+olhar 0 10 201.0 8.5
+esperar 30
+foto texj_longe
+comando tp @s 12.25 200.05 7.65 0 0
+olhar 0 12.25 201.62 8.5
+esperar 30
+foto texj_rosto
+esperar 20
+sair

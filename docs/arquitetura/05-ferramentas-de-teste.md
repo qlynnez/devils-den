@@ -2500,6 +2500,32 @@ O `ComandosNether` (registrado no `DevilsDenDev`), debaixo de `/dd nether` ([[21
   `semPiglinZumbiDoPortal` (4.000 `randomTick` no Difícil) com o controle `oControleDoPiglinZumbi`, que só roda no trem (o Superplano).
 
 
+### A retexturização das criaturas do Nether (03/12/2026): o /dd tex, o /ddc tex e os roteiros tex-*
+
+- **O `ComandosTexturas`** (registrado no `DevilsDenDev`), debaixo de `/dd tex` ([[21-as-criaturas]], 12.1): `vitrine TIPO X Y Z YAW N
+  [opções]`, com o TIPO `piglin`, `bruto`, `ghast`, `hoglin` ou `wither`: N mobs em fileiras de 6 (1,5 bloco entre eles, 2,5 entre as
+  fileiras), de frente para o YAW, sem IA e persistentes, imunes a virar zumbi; a variante na ordem 0..N−1, cada uma achada sorteando
+  UUIDs pela MESMA conta do cliente (a `Aparencia<Criatura>`, até 1.000.000 de tentativas). As opções: `equipado` (o `equipar` da
+  vitrine da criatura: no piglin, os pares de besta, os ímpares de espada de ouro, o nº 2 com a armadura de ouro inteira, o nº 5 só com o
+  capacete, o nº 7 de mão vazia), `ai` (com a IA) e os traços (`maximo`, `minimo`, `presas=0|1|2`, `tumor`, `estaca`, `ombreira`, `tanga`,
+  `sem_mangas`, `orelhas`, `torta`). Grava `saida/tex_vitrine.json`. A vitrine de cada criatura é uma classe `Vitrine<Criatura>` (as do
+  ghast, do hoglin e do wither nascem vazias; cada frente preenche a sua).
+- **O `ComandosTexturasCliente`** (registrado no `DevilsDenDevClient`), debaixo de `/ddc tex`: `estado RAIO NOME` grava
+  `saida/NOME/tex.json` (cada piglin, bruto, ghast, hoglin e wither a até RAIO da câmera: o tipo, o UUID, a classe do renderizador, a
+  textura, a variante, as partes ligadas, a expressão, os cubos e os vértices pela conta, o item na mão, a armadura, o agressivo; o resumo
+  por tipo: a fração com o renderizador nosso, as variantes vistas, a média e o máximo dos vértices, as texturas fora das nossas);
+  `expressao TIPO PALAVRA|livre` força a expressão (qualquer palavra; o piglin entende `calmo`, `agressivo` e `panico`); `variante TIPO
+  N|livre [2x]` força a textura N (o `2x` usa a cópia de densidade dobrada do mod dev, `devilsden_dev:textures/entity/nether/...`).
+- **Os roteiros** (`mods/dev/roteiros/`): `tex-piglin` e `-shader` (a vitrine das 12, a do máximo e a do mínimo; de dia e à meia-noite;
+  os rostos de perto com as 3 expressões; a armadura, o capacete, a besta e a espada; 4 piglins e 1 bruto com a IA contra 1 wither
+  skeleton sem IA; o `/ddc tex estado`), `tex-comparar-escala` e `-shader` (a textura 1× contra a 2×, de perto e a 6 blocos),
+  `tex-desempenho` e `-shader` (só o `summon`, para rodar também no main: 0, 12, 24, 48 e 60 piglins e a "cidade cheia", cada uma com o
+  `medir_fps 30`; com o arquivo `devilsden_medir_criaturas` na `run`, o `MedidorDoDesenho` escreve a linha `o desenho do Nether`) e
+  `tex-cidade` e `-shader` (a metrópole com o diretor ligado na hora do pânico; roda na integração). As frentes acrescentam os
+  `tex-ghast*`, `tex-hoglin*` e `tex-wither*`; o ghast também o `tex-desempenho-ghast` e `-shader` (04/12/2026, só o `summon`, para
+  rodar também no main: 0, 3, 7, 14 e 21 ghasts sem IA, cada uma com o `medir_fps 30`; o [[21-as-criaturas]], 12.3). Os do shader têm o `comando ddc graficos degrau alto` e o `esperar 600`
+  ([[../aprendizados/a-rodada-de-shader-so-vale-com-o-shader-em-uso]]).
+
 ## Onde quebra, e como se percebe
 
 - **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não

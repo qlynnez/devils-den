@@ -1,0 +1,120 @@
+# A retexturizacao dos mobs do Nether: o DESEMPENHO com muitos piglins (03/12/2026; a especificacao 06, secao 8, com as correcoes 11 e
+# 14 dos criticos). SO' COMANDOS QUE O MAIN eb89fa61 JA' TEM (o summon): o mesmo arquivo roda no worktree do main (o desenho do jogo) e no
+# tex (o nosso). A camera parada na laje (y 200, o x 10, o z 0, olhando para o SUL), a distancia 12; a grade de piglins com NoAI e
+# persistentes de 4 a 22 blocos a' frente, todos dentro da tela (os pares com a besta, os impares com a espada de ouro, 1 em 4 com o
+# capacete de ouro). As medidas com 0, 12, 24, 48 e 60 piglins, cada uma com o medir_fps 30 (e o MedidorDoDesenho, se o arquivo
+# devilsden_medir_criaturas estiver na run). Rodar com a maquina sozinha e o options.txt com enableVsync:false e maxFps:260.
+# A copia tex-desempenho-shader tem o mesmo com o shader.
+limite 30
+mundo teste_tex_desempenho 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 12
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+comando fill -6 199 -4 26 199 26 minecraft:smooth_stone
+comando fill -6 200 -4 26 210 26 minecraft:air
+comando kill @e[type=!player,distance=..80]
+sincronizar 200
+comando tp @s 10 200 0 0 12
+sincronizar 200
+esperar 200
+medir_fps 30 tex_des_00
+comando summon minecraft:piglin 5.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 6.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 7.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 8.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 9.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 10.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 12.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 13.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 14.5 200 5 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 5.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 6.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+sincronizar 300
+esperar 200
+medir_fps 30 tex_des_12
+comando summon minecraft:piglin 7.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 8.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 9.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 10.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 12.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 13.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 14.5 200 8 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 5.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 6.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 7.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 8.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+sincronizar 300
+esperar 200
+medir_fps 30 tex_des_24
+comando summon minecraft:piglin 9.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 10.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 12.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 13.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 14.5 200 11 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 5.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 6.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 7.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 8.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 9.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 10.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 12.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 13.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 14.5 200 14 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 5.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 6.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 7.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 8.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 9.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 10.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 12.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+sincronizar 300
+esperar 200
+medir_fps 30 tex_des_48
+comando summon minecraft:piglin 13.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 14.5 200 17 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 5.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 6.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 7.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 8.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 9.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 10.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 11.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:golden_helmet",Count:1b}]}
+comando summon minecraft:piglin 12.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+comando summon minecraft:piglin 13.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:crossbow",Count:1b},{}]}
+comando summon minecraft:piglin 14.5 200 20 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:golden_sword",Count:1b},{}]}
+sincronizar 300
+esperar 200
+medir_fps 30 tex_des_60
+# a cidade cheia: 48 piglins (sai a ultima fileira), 3 ghasts no alto la' atras, 4 hoglins e 4 wither skeletons (59: o teto global)
+comando kill @e[type=minecraft:piglin,z=19,dz=3,x=0,dx=20,y=199,dy=4]
+comando summon minecraft:ghast 2 214 40 {NoAI:1b,PersistenceRequired:1b}
+comando summon minecraft:ghast 10 216 44 {NoAI:1b,PersistenceRequired:1b}
+comando summon minecraft:ghast 18 214 40 {NoAI:1b,PersistenceRequired:1b}
+comando summon minecraft:hoglin 2 200 23 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+comando summon minecraft:hoglin 7 200 23 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+comando summon minecraft:hoglin 13 200 23 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+comando summon minecraft:hoglin 18 200 23 {NoAI:1b,PersistenceRequired:1b,IsImmuneToZombification:1b,Rotation:[180f,0f]}
+comando summon minecraft:wither_skeleton 3 200 3 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:wither_skeleton 17 200 3 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:wither_skeleton 3 200 21 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:wither_skeleton 17 200 21 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+sincronizar 300
+esperar 200
+medir_fps 30 tex_des_cidade
+foto tex_des_cidade
+comando ddc tex estado 64 tex_des_cidade
+esperar 20
+sair

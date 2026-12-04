@@ -39,11 +39,14 @@ public final class MedidorDoDesenho {
 	private static long somaNanos;
 	private static long somaVertices;
 	private static final long[] SOMA_NIVEIS = new long[3];
+	/** Os mobs do Nether desenhados pelos renderizadores NOSSOS, por tipo, na janela: {quantos, nanos, vértices}. */
+	private static final java.util.Map<net.minecraft.world.entity.EntityType<?>, long[]> NETHER = new java.util.LinkedHashMap<>();
 
 	private MedidorDoDesenho() {
 	}
 
-	static boolean ligado() {
+	/** Ligada? (pública desde a retexturização, 03/12/2026: os renderizadores do {@code client.nether} a leem.) */
+	public static boolean ligado() {
 		return ligado;
 	}
 
@@ -70,6 +73,17 @@ public final class MedidorDoDesenho {
 		nanos += nanosDoDesenho;
 		vertices += (long) arvore.vertices[nivel] * (nivel == 0 && arvore.pele.temUmida() ? 2 : 1);
 		NIVEIS[nivel]++;
+	}
+
+	/**
+	 * Um mob do Nether desenhado neste quadro por um renderizador NOSSO (a retexturização, 03/12/2026): o tempo do desenho dele (o
+	 * {@code super.render} inteiro: o corpo, a armadura e o item) e os vértices do corpo pela conta.
+	 */
+	public static void contarNether(net.minecraft.world.entity.EntityType<?> tipo, long nanosDoDesenho, int verticesDoCorpo) {
+		long[] v = NETHER.computeIfAbsent(tipo, t -> new long[3]);
+		v[0]++;
+		v[1] += nanosDoDesenho;
+		v[2] += verticesDoCorpo;
 	}
 
 	private static void fimDoQuadro() {
@@ -116,6 +130,18 @@ public final class MedidorDoDesenho {
 				DevilsDenCriaturas.MOD_ID, (agora - inicioDaJanela) / 1.0e9, nQuadros, medio, 1000.0 / medio, p95, criaturasPorQuadro,
 				SOMA_NIVEIS[0] / (double) nQuadros, SOMA_NIVEIS[1] / (double) nQuadros, SOMA_NIVEIS[2] / (double) nQuadros, desenhoMs,
 				100.0 * desenhoMs / medio, somaVertices / nQuadros, CacheDeArvores.guardadas()));
+		if (!NETHER.isEmpty() && nQuadros > 0) {
+			StringBuilder b = new StringBuilder();
+			long nanosTotal = 0L;
+			for (java.util.Map.Entry<net.minecraft.world.entity.EntityType<?>, long[]> e : NETHER.entrySet()) {
+				long[] v = e.getValue();
+				nanosTotal += v[1];
+				b.append(String.format(Locale.ROOT, "; %s %.1f por quadro, %.3f ms, %d vértices", net.minecraft.core.registries.BuiltInRegistries
+						.ENTITY_TYPE.getKey(e.getKey()).getPath(), v[0] / (double) nQuadros, v[1] / 1.0e6 / nQuadros, v[2] / nQuadros));
+			}
+			DevilsDenCriaturas.LOGGER.info(String.format(Locale.ROOT, "[%s] o desenho do Nether (%d quadros): %.3f ms por quadro%s",
+					DevilsDenCriaturas.MOD_ID, nQuadros, nanosTotal / 1.0e6 / nQuadros, b));
+		}
 		zerarJanela(agora);
 	}
 
@@ -126,5 +152,6 @@ public final class MedidorDoDesenho {
 		somaNanos = 0L;
 		somaVertices = 0L;
 		Arrays.fill(SOMA_NIVEIS, 0L);
+		NETHER.clear();
 	}
 }

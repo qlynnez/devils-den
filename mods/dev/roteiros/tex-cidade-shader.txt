@@ -1,0 +1,44 @@
+# A retexturizacao dos mobs do Nether: A CIDADE (03/12/2026; a especificacao 06, 7.4; RODA NA INTEGRACAO, o ramo tex, com as 4 criaturas). [A COPIA COM O SHADER: -Pdevilsden.render=iris; as fotos texs_*]
+# O molde do topo-nether-e4-panico: um mundo novo no Normal, 200 blocos para fora do ponto, o centro de uma metropole ao meio-dia, o diretor
+# LIGADO, a distancia 16 (a licao do doc 21, 10.6: na 12 o piglin nao se desenha do ponto), o jogador no CRIATIVO ~30 acima da rua. Mais 20
+# piglins pelo caminho do diretor. De 11.950 a 12.900: as fotos da rua na hora do panico (os piglins correndo para dentro com o rosto de
+# panico, a conta do servidor); o /ddc tex estado. A copia tex-cidade-shader tem o mesmo com o shader (as fotos texs_*).
+# Passa se: >= 10 piglins com o renderizador nosso no estado; >= 1 foto com o rosto de panico legivel.
+limite 30
+distancia 16
+# o shader so liga com um degrau escolhido (a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso)
+comando ddc graficos degrau alto
+esperar 600
+mundo teste_texs_cidade 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 1200
+comando dd nether encher piglin 20 16 64
+esperar 100
+olhar 1 0 55
+esperar 20
+foto texs_cidade_dia
+comando ddc tex estado 64 texs_cidade_dia
+comando time set 11950
+comando gamerule doDaylightCycle true
+esperar 150
+foto texs_cidade_12100
+esperar 200
+foto texs_cidade_12300
+comando ddc tex estado 64 texs_cidade_12300
+esperar 300
+foto texs_cidade_12600
+esperar 300
+foto texs_cidade_12900
+comando ddc tex estado 64 texs_cidade_12900
+esperar 20
+sair
