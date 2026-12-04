@@ -1,0 +1,159 @@
+# A retexturizacao dos mobs do Nether, o WITHER SKELETON (03/12/2026; a frente tex-wither; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4):
+# SEM o shader na copia tex-wither (a tex-wither-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos texs_*).
+# A cena A (a laje no y 199): a vitrine das 8 variantes (/dd tex vitrine wither), 6 + 2, de frente para o NORTE (o yaw 180), a 1a fileira
+# no z 8 e a 2a no z 10,5; o x de 13,75 (o n 0) a 6,25 (o n 5). Todos com a espada de pedra; o n 5 de cada fileira e' CANHOTO (a espada na
+# mao esquerda: o braco partido, se houver, passa para o direito). A fileira do MAXIMO (320 vertices: o capuz, o braco partido, 2 costelas,
+# a lasca) no z 16 e a do MINIMO (176) no z 19, a partir do x 13,75. De dia: de frente, de 3/4,
+# de lado, de costas, de cima; de perto o cranio dos n 0, 1 e 3 calmo e agressivo (a mandibula aberta); o canhoto partido de perto.
+# A cena B (o x 40): 2 withers COM a IA contra 3 piglins com a IA (o golpe, a mandibula aberta). A noite SEM LUZ: os olhos de brasa so' nos
+# sorteados, a 8 e a 16 blocos; a fileira dos 6 com os olhos (no x 45, de frente para o sul) e de perto. O /ddc tex estado em cada fase. Um mundo novo; a semente 20261003; as criaturas desligadas;
+# o diretor do Nether pausado.
+limite 30
+mundo teste_tex_wither 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+# ---------------------------------------------------------------- A: a laje e a vitrine
+comando fill -2 199 -10 24 199 28 minecraft:smooth_stone
+comando fill -2 200 -10 24 206 28 minecraft:air
+comando kill @e[type=!player,distance=..60]
+sincronizar 200
+comando dd tex vitrine wither 10 200 8 180 8 equipado
+comando dd tex vitrine wither 10 200 16 180 6 equipado maximo
+comando dd tex vitrine wither 10 200 19 180 6 equipado minimo
+sincronizar 300
+esperar 60
+# ---------------------------------------------------------------- de dia
+comando tp @s 10 201.5 0.5 0 10
+sincronizar 200
+esperar 40
+foto tex_wither_dia_frente
+comando tp @s 18 201.5 1.5 35 10
+sincronizar 200
+esperar 30
+foto tex_wither_dia_tres_quartos
+comando tp @s 20 200.5 9.25 90 5
+sincronizar 200
+esperar 30
+foto tex_wither_dia_lado
+comando tp @s 10 205 6 0 30
+sincronizar 200
+esperar 30
+foto tex_wither_dia_fileiras
+comando ddc tex estado 40 tex_wither_dia
+esperar 10
+# de perto: o cranio dos n 0, 1 e 3, calmo e agressivo (a expressao forcada)
+comando ddc tex expressao wither calmo
+comando tp @s 13.75 200.4 6.3 0 0
+olhar 0 13.75 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n0_calmo
+comando tp @s 12.25 200.4 6.3 0 0
+olhar 0 12.25 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n1_calmo
+comando tp @s 9.25 200.4 6.3 0 0
+olhar 0 9.25 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n3_calmo
+comando ddc tex expressao wither agressivo
+comando tp @s 13.75 200.4 6.3 0 0
+olhar 0 13.75 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n0_agressivo
+comando tp @s 12.25 200.4 6.3 0 0
+olhar 0 12.25 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n1_agressivo
+comando tp @s 9.25 200.4 6.3 0 0
+olhar 0 9.25 202.1 8.5
+esperar 20
+foto tex_wither_rosto_n3_agressivo
+comando ddc tex expressao wither livre
+# de corpo inteiro a ~2,5 blocos: os n 0 e 1 (a espada), o n 5 (o canhoto) e, na fileira do maximo, o canhoto com o braco partido do outro lado
+comando tp @s 13 200 4.8 0 0
+olhar 0 13 201.3 8.5
+esperar 20
+foto tex_wither_corpo_n0_n1
+comando tp @s 6.25 200 4.8 0 0
+olhar 0 6.25 201.3 8.5
+esperar 20
+foto tex_wither_corpo_n5_canhoto
+comando tp @s 10 200 30 180 0
+sincronizar 200
+comando tp @s 10 201.5 12.2 0 12
+sincronizar 200
+esperar 30
+foto tex_wither_max_frente
+comando tp @s 6.25 200 13.6 0 0
+olhar 0 6.25 201.3 16.5
+esperar 20
+foto tex_wither_max_canhoto_perto
+comando tp @s 13.75 200 13.6 0 0
+olhar 0 13.75 201.3 16.5
+esperar 20
+foto tex_wither_max_destro_perto
+# de costas (o capuz, a espinha, as costelas recortadas)
+comando tp @s 10 201.5 26 180 12
+sincronizar 200
+esperar 30
+foto tex_wither_dia_costas
+# ---------------------------------------------------------------- B: a IA (o golpe, a mandibula aberta no ataque)
+comando fill 34 199 -6 56 199 20 minecraft:smooth_stone
+comando fill 34 200 -6 56 206 20 minecraft:air
+comando dd tex vitrine wither 45 200 10 180 2 equipado ai
+comando dd tex vitrine piglin 45 200 4 0 3 equipado ai
+sincronizar 200
+comando tp @s 45 202.5 -2 0 20
+sincronizar 200
+esperar 40
+foto tex_wither_ia_1
+esperar 15
+foto tex_wither_ia_2
+comando tp @s 52 201.5 7 90 10
+sincronizar 200
+esperar 20
+foto tex_wither_ia_lado_1
+esperar 12
+foto tex_wither_ia_lado_2
+comando ddc tex estado 40 tex_wither_ia
+esperar 10
+# ---------------------------------------------------------------- de noite, SEM LUZ: os olhos de brasa so' nos sorteados
+comando kill @e[type=!player,x=30,y=190,z=-10,dx=30,dy=30,dz=40]
+comando time set 18000
+sincronizar 200
+esperar 200
+comando tp @s 10 201.6 0 0 8
+sincronizar 200
+esperar 40
+foto tex_wither_noite_8_blocos
+comando tp @s 10 201.6 -8 0 5
+sincronizar 200
+esperar 40
+foto tex_wither_noite_16_blocos
+# a fileira dos que tem os OLHOS (6, na laje da cena B, de frente para o SUL), de perto
+comando dd tex vitrine wither 45 200 4 0 6 equipado olhos
+sincronizar 200
+comando tp @s 45 201.6 9.5 180 8
+sincronizar 200
+esperar 40
+foto tex_wither_noite_olhos_fileira
+comando tp @s 41.25 200.4 6.5 180 0
+olhar 0 41.25 202.1 4
+esperar 20
+foto tex_wither_noite_rosto_olhos
+comando tp @s 18 201.5 1.5 35 10
+sincronizar 200
+esperar 30
+foto tex_wither_noite_tres_quartos
+comando ddc tex estado 40 tex_wither_noite
+esperar 20
+sair
