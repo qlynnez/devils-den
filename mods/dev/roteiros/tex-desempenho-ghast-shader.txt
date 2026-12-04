@@ -1,0 +1,68 @@
+# A retexturizacao dos mobs do Nether: o DESEMPENHO com muitos GHASTS (04/12/2026, a revisao do ghast; o molde do tex-desempenho). [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris]
+# SO' COMANDOS QUE O MAIN eb89fa61 JA' TEM (o summon): o mesmo arquivo roda no worktree do main (o desenho do jogo) e no tex-ghast (o
+# nosso). A camera parada (x 10, y 206, z -24, olhando para o SUL); os ghasts com NoAI e persistentes numa grade de 3 fileiras (z 8, 18
+# e 28) por 7 colunas (x -8 a 28, de 6 em 6), em 2 alturas, todos dentro da tela. As medidas com 0, 3 (o teto do diretor), 7, 14 e 21
+# ghasts, cada uma com o medir_fps 30 (e o MedidorDoDesenho, se o arquivo devilsden_medir_criaturas estiver na run). Rodar com a maquina
+# sozinha e o options.txt com enableVsync:false e maxFps:260. A copia tex-desempenho-ghast-shader tem o mesmo com o shader.
+limite 30
+mundo teste_tex_desempenho_ghast 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 12
+comando gamemode spectator
+comando tp @s 10 206 -24 0 5
+sincronizar 2000
+esperar 100
+# o shader so liga com um degrau escolhido (a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso): o ALTO, o padrao do pacote
+comando ddc graficos degrau alto
+esperar 600
+comando fill -14 199 -30 34 199 34 minecraft:smooth_stone
+comando fill -14 200 -30 34 226 34 minecraft:air
+comando kill @e[type=!player,distance=..90]
+sincronizar 200
+comando tp @s 10 206 -24 0 5
+sincronizar 200
+esperar 200
+medir_fps 30 texs_desg_00
+comando summon minecraft:ghast 10 213 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 10 203 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 10 213 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desg_03
+comando summon minecraft:ghast -8 203 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast -2 213 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 4 203 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 16 203 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desg_07
+comando summon minecraft:ghast 22 213 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 28 203 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast -8 213 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast -2 203 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 4 213 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 16 213 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 22 203 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desg_14
+comando summon minecraft:ghast 28 213 18 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast -8 203 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast -2 213 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 4 203 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 16 203 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 22 213 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+comando summon minecraft:ghast 28 203 28 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desg_21
+foto texs_desg_21
+comando ddc tex estado 90 texs_desg_21
+esperar 20
+sair
