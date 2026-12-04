@@ -1,0 +1,286 @@
+# A retexturizacao dos mobs do Nether, o HOGLIN (03/12/2026; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 4.3 e [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris; as fotos texs_*]
+# 7.4): SEM o shader (a copia tex-hoglin-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos texs_*).
+# A cena A (a laje no y 199): a vitrine das 8 variantes (/dd tex vitrine hoglin), de frente para o NORTE (o yaw 180): a 1a fileira no z 8
+# (os n 0 a 5, do x 13,75 ao 6,25) e a 2a no z 10,5 (os n 6 e 7, no x 13,75 e 12,25); imunes a' conversao. A fileira do MAXIMO (512
+# vertices: as presas de baixo, as 3 costelas, os 3 espinhos e o tumor) no z 16 e a do MINIMO (296) no z 21, do x 13,75 ao 6,25. Ao
+# meio-dia e a' meia-noite (com lanternas no chao); de frente, de 3/4, de lado e de cima; de perto (a ~2 blocos) a cabeca dos n 0, 1 e 3
+# com a boca forcada calmo, agressivo e golpe; o flanco das costelas na fileira do maximo.
+# A cena B (o x 45): 2 hoglins COM a IA (a textura forcada na 6, a pelagem clara, para a boca se ler na foto) e o jogador em
+# SOBREVIVENCIA em pe' na laje (a resistencia e a regeneracao; a resistencia ao empurrao 1, para o golpe nao jogar a camera longe):
+# a investida a 6-3 blocos e o golpe com a mandibula, em 2 rajadas de fotos. A cena C (o x 70): o custo do desenho, 0 e
+# 24 hoglins na tela com o medir_fps 20 (e o MedidorDoDesenho, se o arquivo devilsden_medir_criaturas estiver na run).
+# O /ddc tex estado em cada cena. Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
+limite 30
+mundo teste_texs_hoglin 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+# o shader so liga com um degrau escolhido (a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso): o ALTO, o padrao do pacote
+comando ddc graficos degrau alto
+esperar 600
+# ---------------------------------------------------------------- A: a laje e a vitrine
+comando fill -2 199 -6 24 199 28 minecraft:smooth_stone
+comando fill -2 200 -6 24 206 28 minecraft:air
+comando kill @e[type=!player,distance=..60]
+sincronizar 200
+comando dd tex vitrine hoglin 10 200 8 180 8 equipado
+comando dd tex vitrine hoglin 10 200 16 180 6 equipado maximo
+comando dd tex vitrine hoglin 10 200 21 180 6 equipado minimo
+sincronizar 300
+esperar 60
+# ---------------------------------------------------------------- de dia
+comando tp @s 10 202 0.5 0 14
+sincronizar 200
+esperar 40
+foto texs_hoglin_dia_frente
+comando tp @s 17 201.6 3.5 38 12
+sincronizar 200
+esperar 30
+foto texs_hoglin_dia_tres_quartos
+comando tp @s 19 201.2 9 90 6
+sincronizar 200
+esperar 30
+foto texs_hoglin_dia_lado
+# de cima: um bloco sob a camera (em criativo sem voo, o jogador cairia ate a laje)
+comando fill 9 205 2 10 205 3 minecraft:smooth_stone
+comando tp @s 10 206 3.0 0 52
+sincronizar 200
+esperar 30
+foto texs_hoglin_dia_de_cima
+comando fill 9 205 2 10 205 3 minecraft:air
+comando tp @s 10 203.5 11.5 0 22
+sincronizar 200
+esperar 30
+foto texs_hoglin_dia_max_min
+comando ddc tex estado 40 texs_hoglin_dia
+esperar 10
+# o flanco das costelas: a fileira do maximo, de um lado e do outro
+comando tp @s 17 201 16 90 12
+sincronizar 200
+esperar 30
+foto texs_hoglin_costelas_leste
+comando tp @s 3 201 16 -90 12
+sincronizar 200
+esperar 30
+foto texs_hoglin_costelas_oeste
+# as costelas de perto (a correcao 4 do critico, 04/12/2026): 1 hoglin sozinho com as 3 costelas forcadas (o traco costelas=3), a
+# variante 1 (o Preto-sarna: o osso claro contra o pelo escuro), de lado, dos 2 lados (o flanco das costelas e' sorteado), a ~3 blocos
+comando dd tex vitrine hoglin 20 200 22 180 1 equipado costelas=3
+sincronizar 200
+esperar 20
+comando tp @s 16.6 200 22 -90 14
+sincronizar 200
+esperar 30
+foto texs_hoglin_costelas3_oeste
+comando tp @s 23.4 200 22 90 14
+sincronizar 200
+esperar 30
+foto texs_hoglin_costelas3_leste
+comando tp @s 22.6 201 19.4 45 24
+sincronizar 200
+esperar 30
+foto texs_hoglin_costelas3_de_cima
+# de perto: a cabeca dos n 0, 1 e 3 com a boca forcada (calmo, agressivo, golpe: o golpe forcado tambem levanta a cabeca, como no
+# meio do golpe do jogo).
+# (04/12/2026, a correcao 1 do critico: com o olho no y 200,6, a camera via so' a testa da cabeca baixa e a boca ficava escondida
+# debaixo do focinho: o calmo e o agressivo saiam iguais). A vala agora tem 2 de fundo e 3 de largura (o z 4 a 6, o chao no y 197): o
+# olho no y ~199,6, abaixo do focinho, olhando para cima, para dentro da boca
+comando fill -2 197 4 24 197 6 minecraft:smooth_stone
+comando fill -2 198 4 24 199 6 minecraft:air
+sincronizar 100
+comando ddc tex expressao hoglin calmo
+comando tp @s 13.75 198 4.5 0 0
+olhar 0 13.75 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n0_calmo
+comando tp @s 12.25 198 4.5 0 0
+olhar 0 12.25 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n1_calmo
+comando tp @s 9.25 198 4.5 0 0
+olhar 0 9.25 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n3_calmo
+comando ddc tex expressao hoglin agressivo
+comando tp @s 13.75 198 4.5 0 0
+olhar 0 13.75 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n0_agressivo
+comando tp @s 12.25 198 4.5 0 0
+olhar 0 12.25 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n1_agressivo
+comando tp @s 9.25 198 4.5 0 0
+olhar 0 9.25 200.6 6.8
+esperar 20
+foto texs_hoglin_cabeca_n3_agressivo
+comando ddc tex expressao hoglin golpe
+comando tp @s 13.75 198 4.5 0 0
+olhar 0 13.75 200.9 6.8
+esperar 20
+foto texs_hoglin_cabeca_n0_golpe
+comando tp @s 12.25 198 4.5 0 0
+olhar 0 12.25 200.9 6.8
+esperar 20
+foto texs_hoglin_cabeca_n1_golpe
+comando tp @s 9.25 198 4.5 0 0
+olhar 0 9.25 200.9 6.8
+esperar 20
+foto texs_hoglin_cabeca_n3_golpe
+# o golpe de 3/4 e de lado (a boca escancarada vista de banda), no n 5 (o da ponta: o lado livre)
+comando tp @s 4.6 198 4.5 -40 0
+olhar 0 6.25 200.9 7.0
+esperar 20
+foto texs_hoglin_golpe_tres_quartos
+comando tp @s 4.2 200 7.2 -90 0
+olhar 0 6.25 200.9 7.2
+esperar 20
+foto texs_hoglin_golpe_de_lado
+comando ddc tex expressao hoglin calmo
+esperar 10
+foto texs_hoglin_calmo_de_lado
+comando tp @s 4.6 198 4.5 -40 0
+olhar 0 6.25 200.9 7.0
+esperar 20
+foto texs_hoglin_calmo_tres_quartos
+comando ddc tex expressao hoglin livre
+comando fill -2 197 4 24 199 6 minecraft:smooth_stone
+sincronizar 100
+# de costas (o lombo, os espinhos)
+comando tp @s 10 202.5 25 180 22
+sincronizar 200
+esperar 30
+foto texs_hoglin_dia_costas
+# ---------------------------------------------------------------- B: a IA, o jogador em sobrevivencia, a investida e o golpe
+# (a correcao 6 do critico, 04/12/2026). O jogador EM PE na laje (sem a cova, sem o degrau). Os 2 hoglins nascem a ~12 blocos (z 16):
+# a 1a rajada (ia_1 a ia_10, a cada 2 ticks) pega a INVESTIDA, a cara agressiva (a cabeca levantada e a boca aberta) chegando de 6 a 3
+# blocos; a 2a (ia_11 a ia_20, a cada 3 ticks) pega o golpe, que o jogo so deixa a ate' ~2,9 blocos de pe' a pe' (o
+# Mob.getMeleeAttackRangeSqr: (2 x 1,3965)^2 + 0,6)
+comando fill 34 199 -6 56 199 24 minecraft:smooth_stone
+comando fill 34 200 -6 56 206 24 minecraft:air
+comando tp @s 45.5 200 3.5 0 18
+sincronizar 200
+comando effect give @s minecraft:resistance 600 4 true
+comando effect give @s minecraft:regeneration 600 4 true
+comando effect give @s minecraft:saturation 600 4 true
+comando attribute @s minecraft:generic.knockback_resistance base set 1
+comando dd tex vitrine hoglin 45 200 16 180 2 equipado ai
+comando ddc tex variante hoglin 6
+sincronizar 100
+sobrevivencia
+esperar 10
+foto texs_hoglin_ia_1
+esperar 2
+foto texs_hoglin_ia_2
+esperar 2
+foto texs_hoglin_ia_3
+esperar 2
+foto texs_hoglin_ia_4
+esperar 2
+foto texs_hoglin_ia_5
+esperar 2
+foto texs_hoglin_ia_6
+esperar 2
+foto texs_hoglin_ia_7
+esperar 2
+foto texs_hoglin_ia_8
+esperar 2
+foto texs_hoglin_ia_9
+esperar 2
+foto texs_hoglin_ia_10
+esperar 2
+foto texs_hoglin_ia_11
+esperar 3
+foto texs_hoglin_ia_12
+esperar 3
+foto texs_hoglin_ia_13
+esperar 3
+foto texs_hoglin_ia_14
+esperar 3
+foto texs_hoglin_ia_15
+esperar 3
+foto texs_hoglin_ia_16
+esperar 3
+foto texs_hoglin_ia_17
+esperar 3
+foto texs_hoglin_ia_18
+esperar 3
+foto texs_hoglin_ia_19
+esperar 3
+foto texs_hoglin_ia_20
+esperar 3
+comando ddc tex estado 20 texs_hoglin_ia
+esperar 10
+comando ddc tex variante hoglin livre
+comando gamemode creative
+comando kill @e[type=minecraft:hoglin,x=34,y=195,z=-6,dx=22,dy=15,dz=30]
+sincronizar 200
+# ---------------------------------------------------------------- de noite (as lanternas no chao, na frente da vitrine)
+comando time set 18000
+comando setblock 6 200 5 minecraft:lantern
+comando setblock 10 200 5 minecraft:lantern
+comando setblock 14 200 5 minecraft:lantern
+comando setblock 8 200 13 minecraft:lantern
+comando setblock 12 200 13 minecraft:lantern
+sincronizar 200
+esperar 200
+comando tp @s 10 202 0.5 0 14
+sincronizar 200
+esperar 40
+foto texs_hoglin_noite_frente
+comando tp @s 17 201.6 3.5 38 12
+sincronizar 200
+esperar 30
+foto texs_hoglin_noite_tres_quartos
+comando tp @s 13.75 200 4.6 0 0
+olhar 0 13.75 200.8 6.9
+esperar 20
+foto texs_hoglin_noite_cabeca_n0
+comando tp @s 9.25 200 4.6 0 0
+olhar 0 9.25 200.8 6.9
+esperar 20
+foto texs_hoglin_noite_cabeca_n3
+# a meia-noite SEM as lanternas (a correcao 9, PROPOSTA: o olho leitoso que brilha; as variantes 1 e 4 o tem): de frente, a 3 blocos
+# dos n 0 a 3, e de perto o n 0 (o Preto-sarna, que sumia inteiro no escuro)
+comando fill 4 200 5 16 200 13 minecraft:air replace minecraft:lantern
+sincronizar 200
+esperar 60
+comando tp @s 16.6 200 5.8 50 14
+olhar 0 14.2 200.9 7.0
+esperar 30
+foto texs_hoglin_meianoite_n0
+# a fileira inteira com a textura 1 forcada (o Preto-sarna com o olho leitoso DIREITO, o lado +x do mundo): de 3/4, da direita, baixo
+comando ddc tex variante hoglin 0
+comando tp @s 18 200 3.5 55 8
+olhar 0 10 200.9 8
+esperar 30
+foto texs_hoglin_meianoite_olhos
+comando ddc tex variante hoglin livre
+esperar 10
+comando ddc tex estado 40 texs_hoglin_noite
+esperar 20
+# ---------------------------------------------------------------- C: o custo do desenho (0 e 24 hoglins na tela, de dia)
+comando time set noon
+comando fill 58 199 -6 82 199 30 minecraft:smooth_stone
+comando fill 58 200 -6 82 206 30 minecraft:air
+distancia 12
+comando tp @s 70 202 2 0 14
+sincronizar 200
+esperar 200
+medir_fps 20 texs_hoglin_fps_00
+comando dd tex vitrine hoglin 70 200 10 180 24 equipado
+sincronizar 300
+esperar 100
+medir_fps 20 texs_hoglin_fps_24
+foto texs_hoglin_fps_24
+comando ddc tex estado 40 texs_hoglin_fps
+esperar 20
+sair
