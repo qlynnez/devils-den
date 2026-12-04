@@ -1,0 +1,100 @@
+# [A COPIA COM O SHADER: -Pdevilsden.render=iris] A retexturizacao dos mobs do Nether: o DESEMPENHO com muitos WITHER SKELETONS (04/12/2026; a frente tex-wither, a correcao 7 do critico de arte:
+# o custo em ms, como o piglin no tex-desempenho). SO' COMANDOS QUE O MAIN eb89fa61 JA' TEM (o summon): o mesmo arquivo roda no worktree do main
+# (o wt-tex-ref, o desenho do jogo) e no tex-wither (o nosso). A camera parada na laje (y 200, o x 10, o z 0, olhando para o SUL), a distancia 12;
+# a grade de withers com NoAI e persistentes de 5 a 20 blocos a' frente, todos dentro da tela (os pares com a espada de pedra, 1 em 5 com o
+# capacete de ferro). Os UUIDs do summon sao ao acaso: a mistura natural das variantes (o capuz, os farrapos, os olhos...). As medidas com
+# 0, 30 e 60 withers, cada uma com o medir_fps 30. Rodar com a maquina sozinha (o maquina_sozinha.sh).
+limite 30
+mundo teste_texs_desempenho_wither 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 12
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+# o shader so liga com um degrau escolhido (a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso)
+comando ddc graficos degrau alto
+esperar 600
+comando fill -6 199 -4 26 199 26 minecraft:smooth_stone
+comando fill -6 200 -4 26 210 26 minecraft:air
+comando kill @e[type=!player,distance=..80]
+sincronizar 200
+comando tp @s 10 200 0 0 12
+sincronizar 200
+esperar 200
+medir_fps 30 texs_desw_00
+comando summon minecraft:wither_skeleton 5.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 5 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 5.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 8 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 5.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 11 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desw_30
+comando summon minecraft:wither_skeleton 5.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 14 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 5.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 17 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 5.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 6.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 7.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 8.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 9.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+comando summon minecraft:wither_skeleton 10.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 11.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 12.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}]}
+comando summon minecraft:wither_skeleton 13.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{id:"minecraft:stone_sword",Count:1b},{}]}
+comando summon minecraft:wither_skeleton 14.5 200 20 {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f],HandItems:[{},{}],ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",Count:1b}]}
+sincronizar 300
+esperar 200
+medir_fps 30 texs_desw_60
+foto texs_desw_60
+comando ddc tex estado 64 texs_desw_60
+esperar 20
+sair

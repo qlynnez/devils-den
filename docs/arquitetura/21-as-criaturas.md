@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
 atualizado: 03/12/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -3390,7 +3390,533 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
   sorteada pelo UUID (24 a 40 acima do chão), e o teste ganhou a trilha no log `[e4_ghast]` (a posição e o ponto a cada 30 tiques) para
   a próxima falha; a asserção não mudou.
 
+## 12. A retexturização dos mobs do Nether (o Topo do Nether, 03/12/2026)
+
+> O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md`, "O pedido da retexturização das criaturas" ("Pode começar pela versão
+> completa", 03/12/2026). A especificação, com as 20 correções dos críticos: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md`.
+> Os sons ficam fora. Esta seção descreve o ramo `tex-base` (a base e o piglin); o ghast, o hoglin e o wither skeleton escrevem as
+> suas (12.3 a 12.5) nas frentes paralelas. Nada está no main.
+
+### 12.1 A base
+
+- **Os renderizadores do jogo continuam, com modelos NOSSOS.** O `RegistroDoNether.registrar()` (chamado no
+  `DevilsDenCriaturasClient`, depois do `SustoNaTela`) chama o `registrarPiglin()`, o `registrarGhast()`, o `registrarHoglin()` e o
+  `registrarWither()`, cada um delegando ao `Registro<Criatura>` do pacote dele (`client/nether/<criatura>/`); os 3 últimos nascem
+  vazios. Cada renderizador nosso é posto pelo `EntityRendererRegistry` da Fabric no lugar do do jogo, herda do do jogo e assa a NOSSA
+  `LayerDefinition` (registrada pelo `EntityModelLayerRegistry`, que recusa a mesma camada duas vezes), com os nomes de partes que o
+  modelo do jogo exige; as partes novas (`dd_*`) são FILHAS das do jogo, então a animação, o item na mão, a armadura e o que vai na
+  cabeça continuam os do jogo.
+- **A variação pelo UUID** (`nether/aparencia/VariacaoDoNether`, no `main`, sem classe do cliente): `mistura(uuid, sal)` é o
+  finalizador do SplitMix64 sobre `msb ^ rotl(lsb, 29) ^ (sal.hashCode() × φ64)`, mais uma rodada; `unidade`, `indice`, `chance` e
+  `faixa` partem dela. Um sal fixo por traço (`"piglin/presas"`...). Nada vai à rede nem ao save: o mesmo mob tem a mesma cara em todo
+  cliente e no servidor (o `/dd tex vitrine` usa a mesma conta). Os valores de 5 UUIDs estão gravados no `VariacaoDoNetherTest`: mudar a
+  conta muda a cara dos mobs em todos os saves.
+- **As partes que ligam e desligam** (`client/nether/PecasLigaveis`): cada parte nossa é registrada com a pose do molde (`storePose`), os
+  vértices e se é opcional; o `zerar()`, a cada quadro, volta TODAS à pose, à escala 1 e ao visível padrão (a correção 5: o modelo é um
+  só para todos os mobs do tipo, e o que um indivíduo mexe não pode vazar para o próximo).
+- **O último desenho** (`client/nether/EstadoDoDesenho`, a interface que cada renderizador nosso implementa): a textura, a variante, as
+  partes, a expressão, os cubos e os vértices do último quadro de cada entidade; o `/ddc tex estado` lê daí.
+- **As texturas** (`client/nether/TexturasDoNether`): `devilsden_criaturas:textures/entity/nether/<criatura>/<criatura>_NN.png`, geradas
+  pelo `lab/gera_texturas_nether.py` ([[01-ambiente]]): do ZERO por código (o ruído de semente fixa, as formas, a paleta), na UV dos
+  NOSSOS modelos; nenhum PNG da Mojang é lido (o pytest prova). As cores estão pelo nome e pelo número na especificação, 3.2.
+- **Só para as fotos** (`client/nether/AparenciaForcada`): a variante, a expressão e a textura trocada, por tipo; vazia, não faz nada.
+  Os comandos que a mexem (`/ddc tex variante` e `/ddc tex expressao`) estão no mod dev ([[05-ferramentas-de-teste]]).
+- **O medidor** (`client/MedidorDoDesenho`, 2.11): o `ligado()` ficou público e ganhou o `contarNether(tipo, nanos, vértices)`; a cada
+  10 s, com o arquivo `devilsden_medir_criaturas` na `run`, a linha `[devilsden_criaturas] o desenho do Nether (N quadros): X ms por
+  quadro; piglin ...` (o tempo do `render` do nosso renderizador, as chamadas por quadro e os vértices pela conta).
+- **O medido** (03/12/2026): o `tex-desempenho` (a laje em y 200, a câmera parada, a distância 12, 854 × 480, sem
+  o VSync e sem o teto; a máquina SOZINHA pelo `maquina_sozinha.sh`, 20:45 a 21:11) no worktree do main `eb89fa61` (o desenho do jogo) e
+  no `tex-base` (o nosso), com o pacote (`-Pdevilsden.render=sodium` e `=iris` com o degrau alto). O quadro em ms (a mediana / o p99):
+
+| piglins na tela | main, Sodium | tex-base, Sodium | main, Iris | tex-base, Iris |
+|---|---|---|---|---|
+| 0 | 0,39 / 1,53 | 0,39 / 1,59 | 6,62 / 7,83 | 6,49 / 7,73 |
+| 12 | 0,79 / 2,19 | 0,82 / 2,13 | 6,91 / 9,93 | 6,61 / 10,59 |
+| 24 | 1,04 / 2,34 | 1,23 / 2,61 | 7,33 / 10,86 | 7,32 / 11,16 |
+| 48 | 1,65 / 2,93 | 1,97 / 3,38 | 8,07 / 13,93 | 7,86 / 14,20 |
+| 60 | 1,95 / 3,31 | 2,20 / 3,57 | 8,50 / 15,55 | 8,41 / 15,43 |
+| a cidade cheia (48 piglins, 3 ghasts, 4 hoglins, 4 withers) | 2,09 / 3,52 | 2,17 / 3,64 | 8,57 / 15,58 | 8,58 / 15,12 |
+
+  Com 60 piglins, o nosso custa **+0,25 ms na mediana e +0,26 ms no p99 com o Sodium** (494 → 439 FPS) e nada que se separe do ruído
+  com o Iris (−0,09 e −0,12 ms; a placa manda): **a régua da especificação (+1,0 ms na mediana, +2,0 ms no p99) passa nos dois.** O
+  `MedidorDoDesenho` (o `render` inteiro do nosso, o do jogo dentro): com o Sodium, 50 a 60 piglins desenhados por quadro em **1,04 a
+  1,25 ms** (~21 µs por piglin); com o Iris, 100 a 120 desenhos por quadro (a passada da sombra desenha de novo) em **3,4 a 4,1 ms**
+  (~34 µs por desenho). ⚑ Este número passa da régua "≤ 2,5 ms por quadro" da especificação, que não contava a passada da sombra; o
+  main não tem o medidor do Nether para comparar, e o quadro inteiro não mudou: a decisão fica com o dono (a pendência da 12.2).
+
+### 12.2 O piglin
+
+> O piglin foi feito em 03/12/2026 (o commit e7031167) e REFEITO no mesmo dia pelo ajuste do crítico de arte (as 10 correções; o
+> motivo dele: "à primeira vista a criatura ainda é o homem-porco rosa do jogo com manchas vermelhas"). O ajuste foi conferido nas
+> fotos e fechado em 04/12/2026. Esta seção descreve o estado depois do ajuste; o que mudou está em "O ajuste do crítico", abaixo.
+
+- **O desenho** (`client/nether/piglin/`): o `RenderizadorDoPiglin extends PiglinRenderer` com a `CamadaDoPiglin` (128 × 64), registrado
+  para o `PIGLIN` e o `PIGLIN_BRUTE` (cada um com as camadas de armadura dele); o `ZOMBIFIED_PIGLIN` continua o do jogo (não nasce no
+  ermo; a pergunta 13.2 ao dono). A malha nasce do ZERO com os 14 nomes que o `PiglinModel` e o `PlayerModel` exigem (`head` com
+  `left_ear` e `right_ear`; `hat`, `ear` e `cloak` vazios; o corpo, a jaqueta, os braços, as mangas, as pernas e as calças nas medidas
+  e nos pivôs do jogo), para nenhuma UV do jogo sobrar. As orelhas do jogo viram pivôs vazios e as nossas (a inteira e a rasgada) são
+  filhas deles: acompanham o balanço do `setupAnim`.
+- **As partes novas** (a tabela na especificação, 4.1, e o `UV` do `lab/texturas_nether/piglin.py`, que é o espelho da `CamadaDoPiglin`):
+  o focinho; a BOCA LARGA: a goela (um plano de 8 × 4 de Preto-fuligem, no fundo), a fileira de cima (um plano de 8 × 3 pendurado
+  debaixo do focinho) e a mandíbula (8 × 2 × 3, a dobradiça atrás), com a fileira de baixo (8 × 3), as presas e os tocos como filhos,
+  que abrem com ela; as 2 sobrancelhas como o OSSO DA TESTA (4 × 1 × 1, metade enterrada: sai 0,5); o tumor (3 × 4 × 4, sai 2,5 do
+  lado da cabeça); a estaca (2 × 2 × 16, atravessada no tronco: sai 6 de cada lado); a tanga (um plano); a ombreira no braço de fora
+  da arma (pelo `getMainArm()`). As presas do jogo saíram.
+- **O tipo do desenho:** o `PlayerModel` do jogo desenha o piglin com o `RenderType.entityTranslucent`; com o Iris, a cabeça contra o
+  céu SUMIA (as fotos de 03/12/2026, 20:28). O `getRenderType` do nosso devolve o `entityCutoutNoCull` (o do zumbi e do esqueleto do
+  jogo, também sem o descarte das faces de trás): o plano de 1 face aparece dos dois lados e o alfa 0/255 recorta. O invisível e o
+  contorno seguem os do jogo.
+- **O que o UUID decide** (`AparenciaDoPiglin`, PROPOSTA, a pergunta 13.6): a textura (12 = 4 peles × 3 roupas); as presas (as duas 55%,
+  uma quebrada 30% com o lado sorteado, nenhuma 15%); a orelha rasgada (30% de cada lado); o tumor (25%; o lado, e o deslocamento y ±1,5
+  e z ±2); a estaca (15%; o lado); a ombreira (30%); a tanga (40%); as mangas (70%); a mandíbula em repouso (0,05 a 0,20 rad), torta (o
+  `zRot` ±0,12) em 25%; as sobrancelhas (−0,15 a +0,25 rad, cada uma). Medido em 100.000 UUIDs: ≥ 4.000 combinações discretas e a mais
+  comum ≤ 1%.
+- **O bruto** (`AparenciaDoPiglin.deBruto`, desde o ajuste): as mesmas contas e, por cima, a textura dele (as 4 da couraça R4, uma por
+  pele: o arquivo `12 + textura ÷ 3`, os `piglin_13` a `piglin_16`), a mandíbula maior (a escala de 1,15 a 1,35 do indivíduo, pelo pivô:
+  os dentes e as presas crescem junto) e SEMPRE uma peça que quebra a silhueta (a estaca em 55%, senão o tumor). Na textura, 2 feridas
+  a mais, 3 a 4 costuras (o piglin 1 a 2) e 4 a 6 cicatrizes (o piglin 0 a 2).
+- **As 16 texturas** (o `lab/texturas_nether/piglin.py`): a variante i (de 0 a 11) tem a pele i ÷ 3 e a roupa i mod 3; as 4 do bruto
+  têm a pele e a R4. As peles e a distância de cor (ΔE CIEDE2000) de cada uma à pele do piglin do jogo, **#D59574 (213, 149, 116)**
+  (a mediana da cabeça dele, lida do jar do cliente SÓ para medir, na `delta_das_peles`; nenhum pixel do jogo entra na nossa):
+
+  | a pele | o hex | o RGB | a luma | o ΔE ao jogo | as variantes |
+  |---|---|---|---|---|---|
+  | Lívido-arroxeado | `#64586E` | (100, 88, 110) | 92,1 | **36,8** | 0 a 2 e o bruto `piglin_13` |
+  | Verde-pútrido | `#626C54` | (98, 108, 84) | 104,1 | **34,1** | 3 a 5 e o `piglin_14` |
+  | Cinza-azulado-morto | `#5C646C` | (92, 100, 108) | 98,9 | **35,3** | 6 a 8 e o `piglin_15` |
+  | Pardo-necrosado | `#604A42` | (96, 74, 66) | 78,1 | **35,6** | 9 a 11 e o `piglin_16` |
+
+  Entre elas, o ΔE vai de 13,4 (o Lívido-arroxeado e o Cinza-azulado-morto) a 29,8 (o Lívido-arroxeado e o Verde-pútrido). As de ANTES do
+  ajuste, medidas pela mesma conta: Rosa-cadáver `#A8706C` (168, 112, 108) **16,4**, Pardo-sujo `#86624E` (134, 98, 78) **21,8**,
+  Cinza-rosado `#8C7A77` (140, 122, 119) **19,4** e Vermelho-queimado `#7A3B31` (122, 59, 49) 35,2. A régua do pytest: cada pele a
+  ≥ 25 do jogo e ≥ 10 entre si. As roupas: R1, os trapos de Pano-cinza-sujo `#55504A` (85, 80, 74) com buracos e as mangas e as calças
+  cortadas; R2, o colete de Couro-podre `#3E2A1C` (62, 42, 28) aberto, com as tiras em X e a fivela de Ouro-sujo `#8A7330` (138, 115,
+  48); R3, a cota de faixas de Ferrugem `#6B3A1F` (107, 58, 31) e Couro-podre, com os rebites (`#7B4324`, (123, 67, 36)), o anel de
+  Ouro-sujo num braço e as joelheiras; R4 (o bruto), a couraça de couro escuro `#2B1D14` (43, 29, 20) com 2 placas de Ferrugem no
+  peito, a placa grande nas costas, o cinto com a fivela de Ouro-sujo, os braços NUS e as joelheiras.
+- **O rosto** (em cada textura, pela semente): os 2 olhos de **3 × 2** texels com a órbita funda de Preto-fuligem `#1A1414` (26, 20, 20)
+  em volta, cada um de um tipo: o olho de bode (Pus-sujo `#9C8A3A` (156, 138, 58) com a pupila em fenda de Preto-fuligem), o injetado
+  (Branco-osso `#D9D0B9` (217, 208, 185) riscado de Vermelho-ferida `#8E1B1B` (142, 27, 27)), o vazio (a órbita oca com a borda de
+  Carne-viva `#B04A4F` (176, 74, 79)) e o inchado (a pálpebra de Carne-viva com a fenda de Vermelho-sangue-seco `#4E0E0E` (78, 14,
+  14)); a gengiva de Gengiva-escura `#5E1A26` (94, 26, 38); os DENTES: as 2 fileiras serrilhadas de 8 colunas, cada dente de 1 texel, as
+  alturas desiguais (o vizinho nunca da mesma), as falhas (o alfa 0: a goela aparece) e os podres de Dente-podre `#6F5E33` (111, 94,
+  51) em ~25%; os sãos de Dente-amarelado `#CDBB8A` (205, 187, 138), e o dente ALTO com a raiz de Dente-podre (o conserto de 04/12/2026,
+  abaixo). De 11 a 16 dentes por textura (o `piglin_01`, 8 + 8 = 16; o `_02`, 7 + 7; o `_04`, 7 + 6); a 2× (só no mod dev) tem 16 por
+  fileira. As narinas (a rasgada em 1 de cada 3), o brinco de Ouro-sujo em metade.
+- **As feridas** (desde o ajuste): POUCAS e grandes, de forma lida, uma por face: 1 a 2 na cabeça e 3 a 4 no corpo (o bruto 5 a 6), cada
+  uma o corte (o talho de 3,5 a 7 texels com o miolo de 1 pixel e a borda de Carne-viva), o buraco (o miolo de Preto-fuligem de 2 a 3
+  texels com o anel de Carne-viva) ou o osso exposto (a carne aberta de Vermelho-ferida com 1 a 2 texels de Branco-osso no meio); o miolo a ≥ 36 de luma da pele (a régua é 30); metade escorre o Vermelho-sangue-seco para baixo, de 1 a 4
+  texels. Mais as costuras (a cicatriz reta com os pontos de Preto-fuligem a cada 2 texels), as cicatrizes finas e as pústulas de Pus-sujo.
+- **As expressões** (`ExpressaoDoPiglin`): o calmo (a mandíbula no repouso, respirando: + 0,03 · sen(t · 0,08)); o agressivo (o
+  `isAggressive()` ou a pose de golpe ou de besta: a mandíbula escancarada a **0,62** com o tremor 0,06, as sobrancelhas franzidas
+  +0,35 e BAIXADAS 0,6 sobre os olhos); o pânico (a MESMA conta do servidor, `NoiteDoNether.emPanico(uuid.hashCode(), dayTime)`, só no
+  mundo do ermo: os dentes batendo, 0,28 + 0,10 · sen(t · 2,6), 0,50 correndo; a boca TORCE para o lado, o `zRot` a mais de 0,16; as
+  sobrancelhas SOBEM 1,0, o ângulo −0,35). O agressivo vence. Os limites: a mandíbula de 0 a 0,70 e a sobrancelha ±0,50 (o
+  `ExpressaoDoPiglinTest` mede que a ponta de fora nunca passa do contorno da cabeça). A troca se suaviza pelo TEMPO (a fração
+  1 − e^(−Δt/2), em tiques: 95% em 6 tiques em qualquer FPS); o estado (a mandíbula, as sobrancelhas, a altura e a torção) fica num
+  `WeakHashMap` por entidade dentro do renderizador.
+- **A conta dos vértices:** o piglin do jogo, 16 cubos = 384; o nosso, de **372** (15 cubos e 3 planos) a **544** (22 cubos e 4 planos,
+  +42%); o teto é o `AparenciaDoPiglin.TETO_VERTICES` = 544 (era 540 antes da goela). O desempenho NÃO foi medido de novo: a goela é 1
+  plano (4 vértices), e a medida da 12.1 (+0,25 ms na mediana com 60 piglins) continua a referência.
+- **Os testes:** o `VariacaoDoNetherTest`, o `AparenciaDoPiglinTest`, o `ExpressaoDoPiglinTest` e o `TexturasDoPiglinTest` (17, no
+  `:criaturas:test`); o `lab/test_texturas_nether.py` (14: entre eles, o `test_dentes_finos_e_muitos`, ≥ 5 dentes de 1 pixel por fileira
+  com alturas desiguais, e o `test_peles_longe_do_piglin_do_jogo`, as réguas de ΔE acima).
+- **O medido no jogo** (04/12/2026, depois do ajuste): as rodadas `tex-piglin`, `tex-comparar-escala` e `tex-piglin-cidade` (05:55 a
+  06:02) e as cópias `-shader` com o Iris (06:02 a 06:11), e a `tex-piglin-jogo` no `wt-tex-ref` (o main eb89fa61, 05:42) e no
+  `tex-base` (05:53), sem nenhuma linha de "Missing texture" nem de "Failed to load" nos logs. O `/ddc tex estado` (05:36 e 05:37):
+  de dia, **27 de 27** piglins com o renderizador nosso, as **12 variantes**, **0 texturas do jogo**, os vértices na média 400 e no
+  máximo **544** (o teto); os brutos com as texturas 13 a 16 e no máximo 520; à noite, 31 de 31 piglins e 5 de 5 brutos; com a IA,
+  7 de 7 e 5 de 5 (o wither skeleton, a frente 12.5, ainda o do jogo). As pranchas, com as cores pelo nome e pelo número, na pasta
+  `docs/design/estudos/topo-do-nether/`: `tex-piglin-prancha.jpg` (as 12 de dia e o máximo), `-rostos` (os 3 estados de 3 variantes,
+  com a contagem dos dentes), `-shader`, `-armados`, `-noite` (a laje e a cidade sem lanterna), `-comparar-escala` (a 1× contra a 2×),
+  `-bruto`, `-jogo` (o do jogo ao lado do nosso) e `-texturas` (as 16 planificadas).
+
+#### O ajuste do crítico de arte (03/12/2026, conferido nas fotos em 04/12/2026)
+
+| # | a correção do crítico | o que se fez |
+|---|---|---|
+| 1 | a boca com 2 ou 3 placas chatas ("dentes de castor") | **feita**: a boca larga, a goela escura atrás, as 2 fileiras serrilhadas de 8 dentes de 1 texel; a contagem na legenda da prancha dos rostos |
+| 2 | os olhos de 2 × 2, "pontinhos" | **feita**: 3 × 2 com a órbita funda de Preto-fuligem e os 4 tipos de contraste forte. **Não feita** a camada de olhos que brilham no escuro: o crítico a pôs como PROPOSTA ao dono, e mexe na leitura do medo à noite (a mesma pergunta do olho leitoso do hoglin) |
+| 3 | a pele no rosa do jogo; com o Iris, pêssego | **feita**: as 4 peles lívidas e pútridas, todas a ΔE ≥ 34 do jogo (a tabela acima) |
+| 4 | as sobrancelhas de "emoji bravo" | **feita**: o osso da testa na cor da pele, saindo só 0,5; a ponta de fora nunca passa do contorno (medido no teste) |
+| 5 | as feridas viraram ruído | **feita a 1×**: poucas e grandes (o corte, o buraco, o osso, a costura). **Recusada** a troca para a 2×: a densidade é a pergunta 13.1 ao dono, com a prancha `tex-piglin-comparar-escala.jpg` como prova; o agente não escolhe por ele |
+| 6 | as 3 expressões quase iguais | **feita**: o agressivo a 0,62 com as sobrancelhas baixadas; o pânico com os dentes batendo, a boca torta e as sobrancelhas no alto |
+| 7 | o bruto igual ao piglin | **feita**: a couraça R4 (as texturas 13 a 16), a mandíbula de 1,15 a 1,35, sempre a estaca ou o tumor, mais feridas, costuras e cicatrizes; a prancha `tex-piglin-bruto.jpg` |
+| 8 | a estaca, o tumor e a orelha rasgada não se veem | **feita**: a estaca 2 × 2 × 16 (era 1 × 1 × 7) e o tumor 3 × 4 × 4 (era 2 × 3 × 3); as fotos do máximo de frente, de 3/4 e de lado |
+| 9 | falta o piglin do jogo ao lado; falta a cidade à noite | **feita** sem o shader: o roteiro `tex-piglin-jogo` rodou no worktree do main (`wt-tex-ref`, eb89fa61) e no `tex-base`, a prancha `tex-piglin-jogo.jpg`; o `tex-piglin-cidade` (e o `-shader`) na prancha da noite. **Não rodada** a cópia `tex-piglin-jogo-shader` (a economia de 04/12/2026) |
+| 10 | não mexer no desempenho, nas camadas e no `entityCutoutNoCull` | **cumprida**: nada disso mudou; os vértices remedidos pelo teste (o teto 544) e pelo `/ddc tex estado` |
+
+- **O conserto achado nas fotos (04/12/2026):** na rodada das 00:48, de perto, cada fileira de dentes lia como uma BARRA creme com 4
+  fendas, não como 8 dentes: com as alturas de 1 e 2 texels alternando, a linha de base dos 8 dentes vizinhos ficava toda de
+  Dente-amarelado. O `_fileira` passou a pintar a RAIZ do dente alto (o texel junto da gengiva) de Dente-podre: a base alterna claro e
+  escuro e a ponta, cheio e vazio, e cada dente aparece sozinho (a rodada das 05:34). Nenhum sorteio mudou (a raiz não gasta o gerador):
+  as mesmas caras, só os dentes mais legíveis.
+- **O conserto da pele com o shader (04/12/2026):** na rodada `tex-piglin-shader` das 05:44, o Lívido-arroxeado da 1ª versão do ajuste,
+  `#705C6C` (112, 92, 108), ΔE 32,8 do jogo, ainda lia ROSA-malva de perto com o Iris (o vermelho acima do azul; o shader aquece e
+  satura): a mesma queixa 3 do crítico. Passou a `#64586E` (100, 88, 110): o azul acima do vermelho, o violeta acinzentado; o ΔE ao
+  jogo subiu a 36,8 e o menor entre as peles ficou em 13,4 (a régua é 10). Mudou só a pele das variantes 0 a 2 e do `piglin_13`
+  (as feridas dessas 4 se sortearam de novo: o miolo depende da luma da pele); os dentes, a mesma contagem.
+  Na rodada das 06:02 com o Iris, a pele das variantes 0 a 2 lê LILÁS de perto (não mais o rosa-pêssego do jogo; ao lado do do jogo, a
+  prancha `tex-piglin-jogo.jpg`), mas ainda clareia sob o céu vermelho: as 2 voltas de conserto deste ajuste acabaram aqui; puxar mais
+  para o cinza fica para o dono julgar nas pranchas.
+
+### 12.3 O ghast
+
+A frente do ghast escreve abaixo desta linha.
+
+- **O desenho** (`client/nether/ghast/`): o `RenderizadorDoGhast extends MobRenderer<Ghast, GhastModel<Ghast>>` com a `CamadaDoGhast`
+  (128 × 64 declarado; o PNG tem 256 × 128, 2 pixels por unidade, porque o ghast é desenhado 4,5 vezes maior), registrado para o `GHAST`
+  pelo `RegistroDoGhast`. O `GhastRenderer` do jogo assa a camada do jogo fixa: por isso o nosso herda do `MobRenderer` e repete o que ele
+  faz (a sombra 1,5, o `scale` 4,5 e a textura do "atirando" no `isCharging()`). O `GhastModel` do jogo continua mexendo os tentáculos. A
+  malha nasce do ZERO com o `body` e os `tentacle0` a `tentacle8` (filhos da RAIZ, nas posições do jogo e com os comprimentos do jogo:
+  o `RandomSource.create(1660L).nextInt(7) + 8` dá 8, 13, 9, 11, 11, 10, 12, 9 e 12, escritos por extenso na camada e conferidos pelo
+  `AparenciaDoGhastTest` com o `java.util.Random`, o mesmo gerador). No jogo, os 9 tentáculos usavam a UV do corpo; os nossos têm um lugar
+  cada um na textura, em (8k, 32). O tipo do desenho é o do `GhastModel` do jogo, o `entityCutoutNoCull` (o problema do piglin com o Iris
+  não acontece aqui: as rodadas com o shader mostraram o ghast inteiro).
+- **As partes novas** (filhas do `body`, menos a ponta, que é filha do tentáculo; refeitas em 04/12/2026 pelas correções do crítico de
+  arte, a revisão no fim desta seção): a **mandíbula** 14 × 4 × 9 (a dobradiça DENTRO do corpo, em y 5 e z −2; fechada, ocuparia y 5 a 9
+  e z −11 a −2, 3 unidades para fora da frente). Ela NUNCA fica fechada: em repouso, de 0,28 a 0,40 rad, o queixo pesado sai ~2,6
+  unidades para a frente e desce ~3 abaixo do corpo (a silhueta de perfil muda contra a do ghast do jogo), e a boca fica sempre
+  entreaberta. Os **dentes** em 3 planos de 1 face: os **de cima** (14 × 4, pendurados no rosto em z −8,15, a 0,15 da face: não
+  coplanar), cuja ponta entra atrás do queixo; os **de baixo** em 2 fileiras DE PÉ na borda de cima da mandíbula (acima dela, nenhum
+  plano dentro de caixa): a da frente (14 × 3, 0,6 atrás da frente do queixo) e a de trás (13 × 3, 1,8 atrás, deslocada 0,4 para o lado:
+  a fileira torta). Os **3 tumores** (a mesma caixa 5 × 5 × 3, metade enterrada, a profundidade virada para fora: o 1 no flanco, o 2 no
+  alto, o 3 nas costas), com a escala da parte de 0,6 a 1,0 e o deslocamento de ±1,5 pela face. Os **2 feixes de ossos** (cada um com 3
+  ossos 2 × 2 × 5 saindo do mesmo ponto, como costelas, 4 unidades para fora: o flanco do outro lado e as costas; os 3 do feixe dividem
+  a área da textura). A **ponta rasgada** de cada tentáculo (a caixa 2 × 3 × 2 inflada em 0,2 sobre as 3 últimas unidades, torta para um
+  lado nos pares e para o outro nos ímpares; o tentáculo continua do tamanho do jogo). As 9 pontas usam a MESMA área da textura, (72, 48).
+- **O que o UUID decide** (`AparenciaDoGhast`, PROPOSTA, as perguntas 13.7 e 13.8): a textura (12 = 6 famílias × 2 padrões de buracos);
+  a ponta rasgada (25% em cada tentáculo, à parte); os tumores (0, 1, 2 ou 3: 25/35/25/15%; quais, pelo sal `ghast/tumores_quais`; cada um
+  presente em ~43%); os feixes de ossos (0, 1 ou 2: 50/35/15%; cada um em ~32,5%); o tamanho do desenho (de 0,92 a 1,08, só o desenho: a
+  caixa de colisão é a do jogo); o ângulo das pontas (0,20 a 0,55 rad); a mandíbula em repouso (0,28 a 0,40 rad; até 03/12/2026, 0,03 a
+  0,12, que não se percebia). Medido em 100.000 UUIDs: ≥ 4.000 combinações discretas e a mais comum ≤ 1%.
+- **A mandíbula** (`AparenciaDoGhast.mandibula`): o calmo, o repouso do indivíduo + 0,03 · sen(t · 0,07) (o respirar lento); o atirando
+  (o `isCharging()`, ou o `/ddc tex expressao ghast atirando`), 0,8 + 0,04 · sen(t · 0,9) (o renderizador limita a 0,95). A troca se
+  suaviza pelo TEMPO, com a conta do piglin (1 − e^(−Δt/2), em tiques), num `WeakHashMap` por entidade dentro do renderizador.
+- **As 24 texturas** (o `lab/texturas_nether/ghast.py`; o `ghast_NN.png` e o `ghast_NN_atirando.png`): a variante v tem a família v ÷ 2 e o
+  padrão v mod 2 (o par: 6 a 9 buracos grandes, de 3,5 a 6 texels; o ímpar: 10 a 14 pequenos, de 2 a 4). **As famílias** (o nome, o hex,
+  o RGB e a luma Rec. 709):
+
+| família | hex | RGB | luma | a borda dos buracos |
+|---|---|---|---|---|
+| Preto-carvão | `#1E1A1A` | (30, 26, 26) | 27 | Carne-viva `#B04A4F` e os tons claros dela (× 1,3 `#E56067`, × 1,45 `#FF6B73`) |
+| Roxo-hematoma | `#4F2840` | (79, 40, 64) | 50 | a Carne-viva e os tons claros dela |
+| Vermelho-escuro | `#9B2A26` | (155, 42, 38) | 66 | a Carne-viva clara (× 1,3 e × 1,45) |
+| Carne-viva-pálida | `#A4464C` | (164, 70, 76) | 90 | a Carne-viva clara (× 1,45, `#FF6B73`, luma 139) |
+| **Ocre-podre** (04/12/2026) | `#9C7533` | (156, 117, 51) | 121 | a Carne-viva escura (× 0,7, `#7B3437`, luma 67) |
+| **Verde-bile** (04/12/2026) | `#869148` | (134, 145, 72) | 137 | a Carne-viva escura (× 0,7) |
+
+  O Vermelho-escuro foi ajustado pela frente em 03/12/2026 (o `#7A1A1A` da especificação, luma 46, ficava a 2 do roxo; a régua é 15). O
+  **Ocre-podre** e o **Verde-bile** entraram em 04/12/2026 no lugar do Cinza-de-cinza-claro `#77726C` (119, 114, 108; luma 115) e do
+  Branco-osso-sujo `#D6CDB5` (214, 205, 181; luma 205), que de longe, e com a neblina do shader, voltavam a parecer o ghast branco do jogo
+  (o crítico de arte). Os **buracos**, em todas as faces do corpo (no rosto, só na faixa de cima): RASGADOS (a forma alongada num ângulo
+  sorteado, a beira deformada e de 1 a 3 rasgos estreitos), com o degradê de profundidade de fora para dentro: a borda FINA (1 pixel) e
+  QUEBRADA (os arcos sorteados viram carne), a carne funda de Gengiva-escura `#5E1A26` (94, 26, 38) com pintas de Vermelho-sangue-seco
+  `#4E0E0E` (78, 14, 14), e o fundo de Preto-fuligem `#1A1414` (26, 20, 20) deslocado (o poço); 1 ou 2 filamentos de carne (a Carne-viva
+  × 0,7) atravessando o fundo e, em ~45%, de 2 a 4 dentes apontando para dentro. Nunca dois buracos lado a lado na mesma altura da mesma
+  face. A borda fica a ≥ 44 de luma do corpo e do fundo (a régua é 40). O Branco-osso `#D9D0B9` e o Dente-amarelado `#CDBB8A` (os anéis
+  claros de 03/12/2026, que pareciam olhinhos de desenho) só entrariam se nenhum tom da carne servisse, e hoje não entram em família
+  nenhuma. ⚑ A **Vermelho-ferida** `#8E1B1B` (142, 27, 27; luma 51) saiu SÓ da borda dos buracos (ela fica a 30 de luma do fundo e nunca
+  passa na régua dos 40); ela continua nas veias dos corpos claros, no branco dos olhos injetados, na garganta do atirando e no rasgo da
+  língua. As **veias** (1 pixel, tortas, com galhos): a Carne-viva no corpo escuro, o Vermelho-sangue-seco no médio, a Vermelho-ferida no
+  claro. As feridas (3 a 6), as pústulas de Pus-sujo `#9C8A3A` (156, 138, 58; luma 136; nenhuma no Verde-bile, onde ela some pela
+  clareza). **O rosto CALMO** (o mais visto: o ghast passa quase o tempo todo assim): a sobrancelha FRANZIDA (a linha funda que desce para
+  o meio: a pele × 0,5, ou a Carne-viva × 0,7 no corpo escuro) e, por olho, sorteado: o olho ENTREABERTO encarando (a fenda de 5 × 2 sob a
+  pálpebra funda, o branco de Dente-amarelado cheio de veias de Vermelho-ferida, a íris de sangue seco e a pupila de 1 texel NO MEIO, a
+  beira de baixo em Carne-viva), o injetado (o branco todo de Vermelho-ferida e a pupila clara) ou a órbita COSTURADA (a carne repuxada de
+  Carne-viva × 0,7, a fenda fechada de Preto-fuligem e 3 pontos em X da linha preta); os dois olhos em alturas um pouco diferentes; a
+  lágrima de sangue é só um detalhe (1 em 3 olhos, curta). **O rosto ATIRANDO**: as órbitas ORGÂNICAS (a forma irregular, nenhum
+  quadrado): a borda de Carne-viva e o olho esbugalhado (o branco sujo com as veias, a íris de Vermelho-ferida, a pupila de 1 texel) ou a
+  órbita vazia com o fundo em DEGRADÊ AVERMELHADO (a Vermelho-ferida, o Vermelho-sangue-seco e só o miolo de Preto-fuligem, com as veias
+  de carne dentro; o fundo preto puro refletia o céu com o shader e parecia vidro), e de 2 a 3 lágrimas de sangue. **A boca**, sempre
+  entreaberta: o fundo Preto-fuligem com a gengiva no rosto e o céu da boca embaixo do corpo; no calmo, a garganta funda de
+  Vermelho-sangue-seco; no atirando, a garganta de Vermelho-ferida com o miolo de Carne-viva. A língua de Carne-viva na mandíbula. **Os
+  dentes** (as 3 fileiras): o Dente-amarelado `#CDBB8A` (205, 187, 138) e o podre Dente-podre `#6F5E33` (111, 94, 51) na gengiva de
+  0,5 texel, 1 texel de largura (às vezes 1,5), de 2 a 3,5 texels de altura em cima e de 1,5 a 2,5 embaixo, cada um com a ponta torta e
+  afinando, com poucas falhas. **Os tumores**: a cratera é UMA só, irregular e rasgada (o Pus-sujo com o miolo de sangue seco fora do
+  centro), ou de 3 a 5 bolinhas de pus de meio texel espalhadas, cada uma numa linha (as 2 crateras redondas lado a lado viravam um
+  focinho de porco). **Os ossos**: o Branco-osso manchado de Dente-podre, a raiz de sangue seco e a PONTA LASCADA (o último texel dos
+  lados recortado em dentes pelo alfa 0, a face da ponta de Dente-podre com o tutano). Os tentáculos com a ponta podre (a pele × 0,7, ou
+  × 1,4 no escuro), o fim em carne viva e, em metade, o corte. O "atirando" é a MESMA textura com só o rosto trocado (o pytest confere
+  pixel a pixel).
+- **A conta dos vértices:** o ghast do jogo, 10 cubos = 240; o nosso, de **276** (11 cubos e 3 planos) a **708** (29 cubos e 3 planos, o
+  teto teórico: as 9 pontas, os 3 tumores e os 2 feixes de 3 ossos, ~1 em 12 milhões). Até 03/12/2026, de 272 a 608.
+- **O mod dev:** a `VitrineDoGhast` (sem equipamento; os traços `cheio`, `liso`, `pontas`, `tumores=N`, `ossos=N`, `grande`, `pequeno` e
+  o `v=N`, só da vitrine, que escolhe a variante: o ghast tem 4,5 blocos de largura e a fileira do comando põe um a cada 1,5, então o
+  roteiro chama a vitrine com N = 1 e `v=N`, um ghast por chamada, 6 blocos entre eles). Os roteiros `tex-ghast` e `tex-ghast-shader`
+  (o mundo novo, a semente 20261003, a câmera no modo espectador): as 12 no ar em 2 fileiras (y 206 e 216), o cheio (v5) e o liso (v8);
+  de dia de frente, de 3/4, de lado e de costas; de perto o rosto dos v 0, 4, 7 e 10 com o calmo e o atirando forçados; o cheio por trás,
+  pelo outro lado e de baixo; 1 livre (com a IA) de longe; à meia-noite sem luz e com os blocos de luz invisíveis; o `/ddc tex estado`.
+  Desde 04/12/2026, também o PERFIL do v0 (o calmo e o atirando, de lado, para a mandíbula) e o rosto do v4 calmo com a câmera 1,7 bloco
+  mais baixa e 3,5 mais alta (a prova da faixa do shader). Os roteiros `tex-desempenho-ghast` e `tex-desempenho-ghast-shader` (só
+  comandos que o main já tem: rodam no worktree do main e no do ramo) medem o quadro com 0, 3, 7, 14 e 21 ghasts parados na tela.
+- **Os testes:** o `AparenciaDoGhastTest` (7: as chances, as combinações, os vértices (de 276 a 708 desde 04/12/2026), os traços da vitrine, a mandíbula, os sais e os
+  comprimentos do jogo) e o `TexturasDoGhastTest` (2: as 24 existem, 256 × 128, o alfa 0/255, nenhuma sobra), verdes no
+  `:criaturas:test --tests 'com.devilsden.criaturas.nether.*'` (24 com os da base); o `lab/test_texturas_ghast.py` (15: o determinismo e o
+  `--conferir`, os tamanhos e os nomes, as cores da paleta e dos derivados, as famílias a ≥ 15 de luma, o contraste dos buracos (a borda
+  ≥ 40 do corpo e do fundo) e das feridas (≥ 30) e das 3 fileiras de dentes (≥ 70 da gengiva; o podre ≥ 40), o tamanho dos buracos, a variedade, o
+  atirando só no rosto, a UV igual à do `CamadaDoGhast.java` e os comprimentos, sem sobreposição, e nada da Mojang aberto).
+  `python -m pytest lab/test_texturas_ghast.py -q -p no:cacheprovider`.
+- **O medido no jogo na 1ª versão** (03/12/2026; a revista, no fim da seção): as rodadas `tex-ghast` (21:37 a 21:41 e, com os olhos refeitos, 21:51 a 21:54) e `tex-ghast-shader`
+  (21:42 a 21:48), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia, **14 de 14** ghasts
+  com o renderizador nosso, **0 texturas do jogo**, o máximo de **464** vértices; com o livre, 15 de 15; à noite, 15 de 15 (com e sem o
+  shader). O atirando troca a textura e abre a boca. O `MedidorDoDesenho` (a rodada das 21:51, sem o shader, a máquina NÃO sozinha: as
+  frentes do hoglin e do wither rodavam; **INDICATIVA**): com 14 ghasts na tela, 0,366 ms por quadro no desenho do Nether (~26 µs por
+  ghast, 5.107 vértices); com 3 (o teto do diretor, 10.3), ~0,08 ms. ⚑ Com o Iris, a neblina do shader clareia os ghasts a mais de ~25
+  blocos (o chão clareia junto): é a neblina, não a textura. ⚑ A 1ª rodada (21:37) mostrou as pálpebras do Vermelho-escuro claras demais
+  (× 1,5) e os olhos escancarados quadrados: a pálpebra passou a escurecer (× 0,65) a partir da luma 60 e o olho ganhou os cantos
+  arredondados. As pranchas, com as cores pelo nome e pelo número: `tex-ghast-prancha.jpg` (as 12 de dia e de noite), `-rostos` (o calmo
+  e o atirando), `-shader`, `-partes` (os tumores, os ossos, as pontas, o livre) e `-texturas` (as 24 planificadas), na pasta
+  `docs/design/estudos/topo-do-nether/`.
+- **O build** (03/12/2026, a vaga1, 21:57 a 23:28, 1 h 30 min, com as frentes do hoglin e do wither rodando fotos e builds): o
+  `gradlew.bat build` inteiro passou em tudo menos num teste de TEMPO das Ruínas, o `QuedaNaMetropoleTest.oCusto` (o plano no pior em
+  347 ms, o teto é 300; as Ruínas não mudaram nesta frente). Sozinho, na vaga leve (04/12/2026, 00:48 a 00:54), os 25 testes do
+  `QuedaNaMetropoleTest` passaram (o plano no pior em 139,8 ms). O build inteiro do trem fica para a integração.
+
+Fim da 12.3.
+
+### 12.4 O hoglin
+
+A frente do hoglin escreve abaixo desta linha.
+
+> O ramo `tex-hoglin` (do `tex-base` `e7031167`). A especificação: 4.3 (o hoglin), 2.3 (o desenho) e 7.4 (as fotos). Nada está no main.
+
+- **O desenho** (`client/nether/hoglin/`): o `RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin>>` (o
+  `HoglinRenderer` do jogo assa a camada do jogo fixa), com o `HoglinModel` do jogo sobre a NOSSA `CamadaDoHoglin` (128 × 128),
+  registrado pelo `RegistroDoHoglin` só para o `HOGLIN` (o `ZOGLIN` continua o do jogo). Ficam do jogo a animação (a cabeça baixa, o
+  golpe que a levanta, as orelhas, as pernas), o filhote, a sombra de 0,7 e o tremor da conversão (`isShaking || isConverting`). O tipo
+  do desenho é o do `AgeableListModel`, o `entityCutoutNoCull`. A malha nasce do ZERO com os nomes que o `HoglinModel` exige (`body`
+  com `mane`; `head` com `right_ear` e `left_ear`; as 4 pernas) nas medidas e nos pivôs do jogo; os chifres (`right_horn` e
+  `left_horn`, 2 × 11 × 2) são nossos (o modelo do jogo não os mexe).
+- **As partes novas** (`dd_*`, filhas das do jogo): a mandíbula com volume (12 × 3 × 14, pivô no fundo da boca, no y 3 e no z −4 da
+  cabeça), com os 2 planos de dentes (0 × 3 × 12, de 1 face, nos lados de dentro) e as presas de baixo (1 × 6 × 1, inclinadas para
+  fora) como filhas, que abrem com ela; os tocos dos chifres quebrados (2 × 4 × 2); o tumor (4 × 4 × 3, na testa, de um lado); as 3 costelas por fora
+  de um flanco (1 × 8 × 1, no x ±8,5: a caixa de 8 a 9, fora do corpo de 16 de largura) e os 3 espinhos do lombo (1 × 3 × 1, inclinados
+  para trás). As 3 costelas usam a MESMA área da textura nos dois flancos (a `COMPARTILHADAS` do gerador).
+- **O que o UUID decide** (`AparenciaDoHoglin`, PROPOSTA): a textura (8 = 4 pelagens × 2 padrões de ferida); cada chifre inteiro em
+  70% (senão o toco); as presas de baixo em 35%; as costelas (nenhuma 40%, 1 25%, 2 20%, 3 15%; o flanco 50/50); os espinhos (nenhum
+  45%, 1 25%, 2 18%, 3 12%); o tumor em 20% (o lado 50/50; o z ±2,5); a mandíbula em repouso (0,06 a 0,22 rad), torta (o `zRot`
+  ±0,10) em 25%. Medido em 100.000 UUIDs (o `AparenciaDoHoglinTest`): ≥ 4.000 combinações discretas e a mais comum ≤ 1%.
+- **As 8 texturas** (o `lab/texturas_nether/hoglin.py`): a variante i tem a pelagem i ÷ 2 e o padrão i mod 2. As pelagens: Preto-sarna
+  `#2B2321` (43, 35, 33), Pardo-cinza `#5C4B41` (92, 75, 65), Ferrugem-pelo `#6E3B25` (110, 59, 37) e Cinza-pálido `#8B827A` (139,
+  130, 122), com os fios mais escuros (× 0,75) e as falhas de sarna no Couro-doente `#9A6A62` (154, 106, 98). Os padrões: A, "a carne
+  aberta" (a ferida grande no flanco esquerdo; as garras no direito e na anca); B, "o lombo esfolado" (a ferida grande no flanco
+  direito, a faixa esfolada no lombo com as vértebras de Branco-osso `#D9D0B9` (217, 208, 185); as garras no esquerdo). As feridas em
+  Carne-viva `#B04A4F` (176, 74, 79), Vermelho-ferida `#8E1B1B` (142, 27, 27) e Vermelho-sangue-seco `#4E0E0E` (78, 14, 14), o miolo
+  a ≥ 30 de luma do pelo em volta; a boca e as narinas em Preto-fuligem `#1A1414` (26, 20, 20) e Gengiva-escura `#5E1A26` (94, 26, 38);
+  os dentes em Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de Dente-podre `#6F5E33` (111, 94, 51); os chifres e os ossos em
+  Branco-osso; as cicatrizes em Cinza-de-cinza `#6E6A66` (110, 106, 102). O olho leitoso nas variantes 0, 3, 5 e 6.
+- **A boca** (`ExpressaoDoHoglin`): o calmo (o repouso + 0,03 · sen(0,07 t)); o agressivo (o `isAggressive()`: 0,30 + 0,06 · sen(0,8
+  t)); o golpe (o `getAttackAnimationRemainingTicks()` do jogo, a mesma conta do `HoglinModel`: l = 1 − |10 − 2k| / 10) soma 0,60 · l,
+  com o teto de 0,85 rad. A troca se suaviza pelo tempo (o `ExpressaoDoPiglin.Suave`). Só para as fotos, o golpe FORÇADO (`/ddc tex
+  expressao hoglin golpe`) também levanta a cabeça (o `Modelo`, filho do `HoglinModel`, põe o `head.xRot` em −π/9 depois do
+  `setupAnim`); no jogo de verdade, quem levanta é o `setupAnim` do jogo.
+- **A conta dos vértices:** o hoglin do jogo, 11 cubos = 264; o nosso, de **296** (12 cubos e 2 planos) a **512** (21 cubos e 2 planos,
+  +94%). O teto: 512.
+- **O que mudou da especificação (o medido nas fotos):** o toco do chifre quebrado com o pivô no y −1 (no y 2 ficava inteiro dentro da
+  cabeça); as costelas no x ±8,5 (no ±8,0 sumiam rentes ao pelo); os planos dos dentes com 3 de altura (com 2, os dentes não passavam da
+  gengiva; a especificação dava 0 × 2 × 12); o `Modelo` do golpe forçado (sem ele, a foto do golpe era igual à do
+  calmo: a cabeça baixa esconde a boca).
+- **Os testes:** o `AparenciaDoHoglinTest` (6) e o `TexturasDoHoglinTest` (2), no `:criaturas:test`; o `lab/test_texturas_hoglin.py`
+  (16: o determinismo, o `--conferir`, os tamanhos e o alfa, a paleta, o pus ≤ 2%, o contraste das feridas e dos dentes, a UV contra o
+  Java, nada da Mojang).
+- **O medido no jogo:** (04/12/2026) as rodadas `tex-hoglin` (02:12 a 02:19, sem o shader) e `tex-hoglin-shader`
+  (03:54 a 03:57, com o Iris no degrau alto), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
+  **20 de 20** hoglins com o renderizador nosso, **0 texturas do jogo**, os vértices no máximo **512** (o teto); à noite, 20 de 20, o
+  mesmo; com a IA, 2 de 2 (o máximo 320); na cena do custo, 24 de 24 (o máximo 440). Com a IA e o jogador em sobrevivência, a mandíbula
+  abre no golpe do jogo (a língua, as 2 fileiras de dentes e a presa de baixo nas fotos `ia_6`, `ia_9` e `ia_10`). O custo (a máquina
+  NÃO estava sozinha: os builds das outras frentes rodavam; 854 × 480, sem o VSync e sem o teto, sem o shader): o `medir_fps` 20 s com
+  0 hoglins na tela, a mediana 0,79 ms e o p99 3,46 ms; com 24, a mediana 1,47 ms e o p99 3,82 ms. O `MedidorDoDesenho` (o `render`
+  inteiro do nosso, o do jogo dentro): 24 hoglins desenhados por quadro em **0,41 a 0,42 ms** (~17 µs por hoglin), 8.784 vértices por
+  quadro (366 por hoglin, na média). Com o Iris: o `medir_fps` com 0 hoglins, a mediana 5,82 ms e o p99 6,75 ms; com 24, 6,96 e
+  9,10 ms (a placa em 95 a 96% do quadro); o medidor, 48 desenhos por quadro (a passada da sombra desenha de novo) em 1,39 a 1,54 ms
+  (~30 µs por desenho), 17.568 vértices. ⚑ A régua da especificação (+1,0 ms na mediana com muitos mobs) foi medida para o piglin com a
+  máquina sozinha (12.1); a do hoglin, com a máquina dividida, é indicativa: falta a medida sozinha (a pendência). As pranchas, com as
+  cores pelo nome e pelo número: `tex-hoglin-prancha.jpg`, `-cabecas`, `-ia`, `-noite`, `-shader` e `-texturas`, na pasta
+  `docs/design/estudos/topo-do-nether/`.
+
+#### 12.4.1 As correções do crítico de arte (04/12/2026)
+
+O crítico julgou as 6 pranchas do commit `56e74951` e achou que, à distância e no calmo ou no agressivo, o bicho ainda se lia como o
+hoglin do jogo com sarna. O que mudou, item por item (o que está acima nesta seção é o de antes; vale o daqui):
+
+1. **A boca agressiva** (`ExpressaoDoHoglin.MANDIBULA_AGRESSIVO`): de 0,30 para **0,52 rad** (+ 0,06 · sen(0,8 t)). O teste confere
+   que o agressivo abre no mínimo 0,19 rad a mais que o repouso mais aberto (0,22 + 0,03). ⚑ Só o ângulo não bastou (medido nas fotos
+   de 04/12/2026, 04:37 a 05:00, com a câmera baixa: o calmo e o agressivo saíram iguais, pixel a pixel, de frente): com a cabeça baixa
+   do jogo (0,87 rad, o focinho 50° para baixo), a mandíbula abre para trás, para o peito, e o focinho a esconde de quem está na frente.
+   Por isso, no agressivo a **cabeça sobe para 0,45 rad** (`ExpressaoDoHoglin.cabeca`, suavizada pelo tempo; o golpe do jogo continua
+   por cima, pela mesma conta do `HoglinModel`): a boca aberta fica de frente para o jogador. Do mesmo jeito, as fotos de perto saíam
+   com a câmera alta demais (o olho no y 200,6 via só a testa): a vala do roteiro agora tem 2 de fundo (o olho no y ~199,6).
+2. **Os dentes de cima com volume e o focinho:** a fileira da frente é uma caixa de 12 × 4 × 1 (`dd_dentes_frente`, os dentes
+   recortados pelo alfa e as faces concordando entre si: a frente, a de trás espelhada, as pontas de baixo só nos dentes de 3), pendurada
+   da borda de baixo do focinho, por FORA da boca: aparece com a boca fechada. As presas de canto (as colunas 1 e 10, às vezes 2 e 9) têm
+   3 de comprimento. Mais 2 planos de dentes de cima nos lados (`dd_dentes_cima_e/_d`, 0 × 3 × 11, x ±5,8), por fora da mandíbula. A
+   face da frente do focinho foi redesenhada: o couro pelado numa mancha torta (não o retângulo rosa), as ventas DESIGUAIS (uma grande,
+   rasgada até a borda, com a carne viva; a outra, uma fenda torta), a pele rasgada mostrando o osso do focinho em Branco-osso `#D9D0B9`
+   (217, 208, 185) com a borda de Vermelho-sangue-seco `#4E0E0E` (78, 14, 14), e a gengiva em Gengiva-escura `#5E1A26` (94, 26, 38) na
+   borda de baixo. O céu da boca ganhou os sulcos do palato em Carne-viva × 0,8 `#8D3B3F` (141, 59, 63) sobre a Gengiva-escura.
+3. **Os chifres nossos:** o chifre reto do jogo (2 × 11 × 2 no pivô ±7, 2, −12) saiu. Cada chifre tem **3 segmentos encadeados**
+   (`dd_chifre_e/_d_1..3`: a base 3 × 5 × 3, o meio 2 × 5 × 2, a ponta 1 × 4 × 1), abertos para fora e **curvados pelo indivíduo**: a
+   curva vai de −0,50 (para trás e para cima, em crescente) a +0,30 (para a frente, de chifrar), mais forte na ponta (× 0,4, × 1,0 e
+   × 1,2 por segmento); a abertura de 0,25 a 0,65 rad; o tamanho (a escala da base, que leva o chifre inteiro) de 0,85 a 1,20. Cada
+   lado: inteiro (3 segmentos) em 55%, partido no meio em 25%, só o toco em 20%. A textura: a casca de Dente-podre `#6F5E33` (111, 94,
+   51) com os anéis, a raiz e os anéis mais escuros (Dente-podre × 0,75, `#534626` (83, 70, 38)) e a rachadura em zigue-zague de Preto-fuligem
+   `#1A1414` (26, 20, 20); o meio em Dente-amarelado `#CDBB8A` (205, 187, 138); a ponta em Branco-osso, com o sangue seco em metade; a
+   ponta de cada segmento é a PARTIDA (o osso com o miolo escuro), que aparece no toco e no partido.
+4. **As costelas de fora:** o pivô no alto do flanco (o y −5 do corpo, rente ao pelo no x ±8,5), a ponta de baixo ARQUEADA para fora
+   (zRot ±0,30 a ±0,36: **2,5 px para fora** no pé) e abertas em leque (xRot ±0,14). O roteiro tira 1 hoglin sozinho com as 3 costelas
+   forçadas (o traço `costelas=3`) dos 2 lados e de cima.
+5. **Os padrões de ferida, agora distintos:** A, "a carne aberta": SÓ o flanco esquerdo aberto até as costelas (a oval grande com as 3
+   costelas pintadas); o direito de pelo, com o rasgo estreito no alto, de onde saem as costelas de verdade, e as garras. B, "o lombo
+   esfolado": nenhuma oval; a faixa larga de carne ao longo da espinha com as vértebras e as tiras de couro arrancadas descendo pelos 2
+   flancos. O pytest `test_padroes_de_ferida_distintos` mede: no A, o osso pintado só no flanco esquerdo; no B, nenhum osso nos flancos e
+   ≥ 30 pixels de carne no lombo.
+6. **As fotos com a IA:** o jogador em pé na laje (sem a cova), os 2 hoglins nascendo a ~12 blocos: a 1ª rajada (a cada 2 ticks) pega
+   a INVESTIDA, a cara agressiva chegando de ~6 a 3 blocos; a 2ª (a cada 3 ticks), o golpe. ⚑ Os 3 a 4 blocos pedidos não dão com o
+   golpe de verdade: o hoglin só golpeia a até **~2,9 blocos** de pé a pé (o `Mob.getMeleeAttackRangeSqr` do 1.20.1: (2 × 1,3965)² +
+   0,6 = 8,4), e a cara dele fica ~1,5 a 1,9 bloco à frente do próprio pé; a câmera fica no mais longe que o golpe deixa. As 2 coisas
+   que o crítico não reconheceu: o "cubinho cor de osso com o miolo escuro" era o **toco do chifre** do outro hoglin, visto de ponta (a
+   face partida, Branco-osso com o miolo de Preto-fuligem), no lugar; o "risco preto fino acima da cabeça" era a **crina** (o plano de
+   espessura 0 do jogo, 0 × 10 × 19) vista de frente, pelo fio. Nenhuma peça flutuando.
+7. **A mandíbula:** de 12 × 3 × 14 para **10 × 3 × 12**, mais estreita que a cabeça (14) e mais curta; o pivô no z −6 (a ponta no z
+   −18, atrás da fileira de dentes da frente). Aberta no golpe (0,85 rad), a ponta desce 9 px (antes, 10,5). Os dentes de baixo e as
+   presas de baixo acompanharam (os planos com 11, as presas no x ±5,5).
+8. **A pelagem das variantes 5 e 6:** a Ferrugem-pelo `#6E3B25` (110, 59, 37) saiu; entrou a **Vermelho-negro `#5A221C` (90, 34,
+   28)**, com mais sarna (2 a 3 manchas a mais em 4 faces) e 3 feridas a mais no corpo.
+9. **O olho leitoso que brilha (PROPOSTA, o dono decide):** a `CamadaDoOlhoLeitoso` desenha 2 planos sobre os olhos
+   (`dd_olho_brilho_e/_d`, desligados no desenho de sempre) no `RenderType.eyes` (o da aranha) com a textura da variante; só as
+   variantes com o olho leitoso (1, 4, 6 e 7) têm a área pintada, do lado dele, em Branco-osso × 0,75, `#A39C8B` (163,
+   156, 139), com a pupila em Cinza-de-cinza × 0,75, `#52504C` (82, 80, 76); nas outras, transparente. Na 1ª rodada, com × 0,55
+   (`#777266`), o olho mal se via à meia-noite; subiu para × 0,75. O filhote não brilha. Para desligar: `CamadaDoOlhoLeitoso.LIGADO = false`.
+
+**A conta nova dos vértices:** os fixos são 11 cubos (o corpo, a crina, a cabeça, as 2 orelhas, as 4 pernas, a mandíbula, a fileira dos
+dentes da frente) e 6 planos (os dentes de baixo, os de cima dos lados e os 2 do olho); os chifres, de 2 a 6 cubos. O mínimo, **336**
+(os 2 tocos e nada opcional); o máximo, **648** (+145% sobre os 264 do jogo; antes, 512). ⚑ A especificação 06 (4.3) diz o teto de 512:
+o teto subiu para 648 com os chifres e os dentes; a integração atualiza a 4.3 (o hoglin anda em grupos de até 4, o doc 21, 10.2).
+
+**O medido no jogo (04/12/2026, o build inteiro verde às 05:18, com os testes do hoglin: 6 + 2 no Java, 18 no pytest):**
+
+| a rodada | as cenas: nossos / vértices máx. / texturas do jogo | o quadro, 0 hoglin → 24 hoglins (mediana; p99) |
+|---|---|---|
+| sem o shader, 05:18 a 05:22 | dia 20/20, 648, 0; IA 2/2, 456, 0; noite 21/21, 648, 0; fps 24/24, 576, 0 | 0,60 → 1,36 ms; 1,98 → 2,82 ms |
+| com o shader (Iris, o degrau alto), 05:22 a 05:26 | dia 20/20, 648, 0; IA 2/2, 456, 0; noite 21/21, 648, 0; fps 24/24, 576, 0 | 5,45 → 6,54 ms; 6,13 → 9,14 ms |
+
+Nenhum "Missing texture" nem "Failed to load" nas 2. O `MedidorDoDesenho` (a rodada das 04:37, a cabeça ainda baixa): os 24 hoglins
+custam 0,590 a 0,601 ms por quadro, 11.208 vértices (antes do crítico, 0,41 a 0,42 ms e 8.784); com o shader, 1,978 ms e 22.416
+vértices (2 passadas). ⚑ A máquina não estava sozinha (o build do wither rodava junto): os tempos são indicativos.
+O que as fotos mostram: o calmo e o agressivo agora diferem de frente (a cabeça erguida, a boca aberta com o palato e as 2 fileiras de
+dentes); na investida, a ~4 blocos, a cabeça erguida e o focinho com os dentes (`tex_hoglin_ia_5`); colada, a boca aberta
+(`ia_6`). À meia-noite sem luz, o olho leitoso aparece como um ponto claro na fileira escura (sem o shader); com o shader (Iris) o
+brilho quase some na foto (o Iris desenha o tipo dos olhos pelo programa dele).
+
+**Recusado:** nada; todos os 9 itens procedem. Só o 6 saiu pela metade: os 3 a 4 blocos valem para a investida, não para o golpe
+(impossível com o golpe de verdade, pelo motivo acima).
+
+Fim da 12.4.
+
+### 12.5 O wither skeleton
+
+A frente do wither escreve abaixo desta linha.
+
+- **O desenho** (`client/nether/wither/`, o ramo `tex-wither`, 03/12/2026): o `RenderizadorDoWither extends SkeletonRenderer` (o
+  construtor de 4 argumentos) com a `CamadaDoWither` (64 × 64) e as camadas de armadura do wither do jogo, registrado para o
+  `WITHER_SKELETON`; repete a escala 1,2 do `WitherSkeletonRenderer`. O tipo do desenho fica o do `HumanoidModel` (o
+  `entityCutoutNoCull`: o plano de 1 face aparece dos 2 lados). A malha nasce do ZERO com os 7 nomes do `HumanoidModel` (a cabeça, o
+  corpo e as pernas nas medidas e nos pivôs do jogo); os BRAÇOS do jogo viram pivôs vazios (o `setupAnim` e o `translateToHand` os
+  usam: o item na mão cai no lugar) e, debaixo de cada um, o braço inteiro (2 × 12 × 2) e o partido no cotovelo (o de cima 2 × 6 × 2, o
+  antebraço pendurado 2 × 6 × 2 torto para trás e para fora, a lasca de osso 1 × 2 × 1 na quebra). O `hat` do jogo é o capuz de trapos
+  (+0,5).
+- **As partes novas** (a tabela na especificação, 4.4, com os desvios abaixo): a mandíbula com volume (6 × 2 × 4, a dobradiça atrás,
+  debaixo do crânio; desce 1 abaixo do queixo do jogo), os dentes de cima num plano 6 × 3 na frente do crânio e os de baixo num plano
+  6 × 3 filho da mandíbula (abrem com ela); as 2 costelas quebradas para fora do peito (1 × 1 × 3, num dos 4 lugares do peito pelo UUID,
+  a ponta de Branco-osso); a lasca do fêmur (1 × 3 × 1, numa perna).
+- **Os desvios medidos da especificação** (±1, a regra da seção 4): os planos dos dentes têm 3 de altura (não 2), em (20, 32) e (20, 35),
+  para caber a gengiva e os dentes de 2 texels; a mandíbula é (−3, 0, −4) a partir do pivô (0, −1, −0,5), a mesma caixa 6 × 2 × 4 da
+  tabela; o braço partido, o antebraço e a lasca do braço dividem a mesma área nos 2 lados ((0, 40), (8, 40), (16, 40)), como a lasca do
+  fêmur ((48, 32)). A mandíbula abria 0,40 rad no `isAggressive()` (desde 04/12/2026, 0,75 rad e desce 1,2: a rodada do crítico, abaixo) com o tremor 0,06 · sen(t · 1,1); em repouso, de 0,04 a 0,16 rad, a
+  respiração 0,02 · sen(t · 0,07); a troca suavizada pelo tempo (a fração do piglin, τ = 2 tiques).
+- **O que o UUID decide** (`AparenciaDoWither`, PROPOSTA): a textura (8 = 4 ossos × 2 padrões); o capuz (35%); o braço SEM a arma partido
+  (30%: o lado vem do `getMainArm()` no quadro, o canhoto troca; o braço da arma NUNCA parte); as costelas quebradas (0: 40%, 1: 35%, 2:
+  25%; o lugar de cada uma); a lasca do fêmur (25%; a perna); a mandíbula torta (o `zRot` ±0,10, 30%); os olhos de brasa (1 de cada 3);
+  os ângulos do antebraço partido (0,45 a 1,05 rad para trás, 0,15 a 0,45 para fora). Medido no `AparenciaDoWitherTest` em 100.000
+  UUIDs: cada chance a ± 1,5 ponto, nenhum traço fora de 10% a 90%, ≥ 3.000 combinações discretas, a mais comum ≤ 1%.
+- **As 8 texturas e a dos olhos** (o `lab/texturas_nether/wither.py`): a variante i tem o osso i ÷ 2 e o padrão i mod 2. Os ossos:
+  Osso-carvão `#2A2725` (42, 39, 37), Osso-fuligem `#3B3631` (59, 54, 49), Osso-queimado `#4D3F36` (77, 63, 54) e Cinza-cinza `#5D5954`
+  (93, 89, 84), manchados (× 0,88 e × 1,08). P1, as rachaduras finas; P2, o crânio partido (mais rachaduras e o PEDAÇO QUE FALTA no alto
+  ou num lado: o buraco de Preto-fuligem `#1A1414` (26, 20, 20) com a borda partida de Branco-osso `#D9D0B9` (217, 208, 185)). Toda
+  rachadura é a linha de Preto-fuligem com a borda de Branco-osso (lê-se pela clareza em qualquer osso). As órbitas de Preto-fuligem com
+  a borda do osso clareado × 2 e a "sobrancelha" de Branco-osso; as costelas recortadas pelo alfa (o vão entre as faixas: vê-se o osso de
+  dentro), 1 a 3 partidas com a ponta de Branco-osso; a espinha e as juntas (o osso × 0,7); a carne seca grudada (no osso escuro, o
+  miolo de Carne-viva `#B04A4F` (176, 74, 79); no claro, o de Preto-fuligem ou de Vermelho-ferida `#8E1B1B` (142, 27, 27) e
+  Vermelho-sangue-seco `#4E0E0E` (78, 14, 14)); os dentes de Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de Dente-podre
+  `#6F5E33` (111, 94, 51), a falha de 30 a 45%, a gengiva seca de Gengiva-escura `#5E1A26` (94, 26, 38) só nos de cima; os trapos de
+  Couro-podre `#3E2A1C` (62, 42, 28) na cintura e nas coxas em 4 das 8 (a 2, a 3, a 6 e a 7); o capuz de Couro-podre e Pano-cinza-sujo
+  `#55504A` (85, 80, 74), furado, desfiado e aberto na frente. O `wither_olhos.png` (desde 04/12/2026, um por variante: `wither_NN_olhos.png`, com a rachadura acesa): as órbitas de Brasa `#E2571E` (226, 87, 30), o nariz e
+  o fundo da boca de Brasa-fraca `#7A2A12` (122, 42, 18), o resto transparente.
+- **Os olhos de brasa** (`CamadaDosOlhosDoWither`): no indivíduo sorteado, uma passada a mais que desenha só o crânio e as filhas (a
+  mandíbula e os 2 planos dos dentes: 56 vértices) com o `RenderType.eyes` (a luz cheia, somada; brilha no escuro). A expressão forçada
+  `olhos`/`sem_olhos` (`/ddc tex expressao wither ...`) manda antes do UUID, só para as fotos.
+- **A conta dos vértices:** o wither do jogo, 7 cubos = 168; o nosso, de **176** (7 cubos e 2 planos) a **392** (16 cubos e 2 planos,
+  desde 04/12/2026: era 320 antes da ponta do capuz e dos farrapos), e **448** com os olhos. O teto: 392 no corpo.
+- **A vitrine** (`mods/dev`, `VitrineDoWither`): todos com a espada de pedra; o nº 5 de cada fileira é CANHOTO (`setLeftHanded`). Os
+  traços: `maximo`, `minimo`, `olhos`, `sem_olhos`, `partido`, `inteiro`, `capuz`, `sem_capuz`, `costelas=0..2`, `lasca`, `torta`.
+- **Os testes:** o `AparenciaDoWitherTest` (7) e o `TexturasDoWitherTest` (2), no `:criaturas:test`; o `lab/test_texturas_wither.py`
+  (16: o determinismo e o `--conferir`, os tamanhos e o alfa, as cores da paleta, a Brasa só nos olhos, o contraste da carne seca, das
+  rachaduras, das órbitas e dos dentes, os olhos nas órbitas, a variedade, metade com trapos e metade com o pedaço, a UV igual à do
+  `CamadaDoWither.java` e sem sobreposição, e nada da Mojang).
+- **O medido no jogo** (03/12/2026): as rodadas `tex-wither` (21:41 a 21:45; e 21:54 a 21:57, depois do conserto da boca) e
+  `tex-wither-shader` (04/12/2026, 01:55 a 01:58, o degrau alto do Iris: de dia 20 de 20 nossos e as 8 variantes, com a IA 7 de 7, à noite 26 de 26, 0 texturas do jogo, o máximo 376 vértices; o osso fica mais quente, puxado ao marrom, e os olhos de Brasa brilham no escuro), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
+  **20 de 20** withers com o renderizador nosso, as **8 variantes** vistas, **0 texturas do jogo**, os vértices na média 256 e no máximo
+  376 (o 320 do corpo com os 56 dos olhos); com a IA, 7 de 7 (2 agressivos, a mandíbula aberta) e os piglins atacando; à noite, 26 de 26,
+  11 com os olhos (os 6 da fileira `olhos` e 5 sorteados). Em todas as fases, o braço partido NUNCA no braço da arma (15 partidos à noite,
+  4 canhotos). ⚑ A 1ª rodada (21:44) mostrou a boca como uma faixa vermelha e amarela (as 3 linhas de gengiva e os dentes juntos) e as
+  órbitas apagadas no osso escuro: a falha dos dentes subiu para 30 a 45%, o plano de baixo ficou sem a gengiva, a boca do crânio sem a
+  linha de gengiva, e a borda da órbita passou de × 1,6 a × 2 com a sobrancelha de Branco-osso; a rodada das 21:57 mostrou os dentes
+  separados e as órbitas legíveis. As pranchas, com as cores pelo nome e pelo número: `tex-wither-prancha.jpg`, `-rostos`, `-noite`,
+  `-armados` e `-shader`, na pasta `docs/design/estudos/topo-do-nether/` (refeitas em 04/12/2026 com a rodada do crítico, abaixo).
+
+- **A rodada do crítico de arte** (04/12/2026, 02:00 a 04:30; o crítico não aprovou a 1ª versão: de longe e de dia, o wither do jogo com
+  manchas; de perto, o rosto quadrado com a faixa vermelha e amarela "mais engraçado que horrendo"; a mandíbula agressiva igual à calma; sem
+  a foto com armadura e sem o custo em ms). As 8 correções, o que se fez e o que ficou de fora:
+
+| a correção | o que se fez | recusado / parcial, e o porquê |
+|---|---|---|
+| 1. o rosto (as órbitas, a gengiva, os dentes) | as órbitas ASSIMÉTRICAS: uma grande (3 × 2 ou 3 × 3) e uma pequena (2 × 1 ou 2 × 2) em alturas diferentes, o lado e a altura de cada uma pela variante (`wither.rosto(i)`); a grande RACHADA pela testa até a borda de cima, e a rachadura passa para o alto do crânio; a faixa de Gengiva-escura saiu de tudo (o fundo da boca de Preto-fuligem `#1A1414` (26, 20, 20), de lado a lado, 8 de largura); os dentes de cima num plano 8 × 7 NA FRENTE da mandíbula, de 1 a 3 texels, com o vão escuro depois de cada um (75%) e 2 ou 3 PRESAS de 6 a 7 que passam do queixo; os de baixo num plano 8 × 3, de 1 a 2; a mandíbula 8 × 2 × 4 (a largura do crânio) logo abaixo dele | PARCIAL: a assimetria é por VARIANTE (8 rostos, sorteados pelo UUID), não por indivíduo: a textura dos olhos de brasa tem de cair nas órbitas, e um PNG por rosto já são 16; o crânio inteiro (o rosto, a cabeça caída, a mandíbula torta, o repouso) continua sem nenhum igual em mais de 1% (o `AparenciaDoWitherTest`) |
+| 2. a mandíbula agressiva | abre **0,75 rad** (era 0,40; o tremor 0,05) e DESCE até 1,2 com a abertura; o chão da boca virou a LÍNGUA SECA de Vermelho-ferida `#8E1B1B` (142, 27, 27) com manchas de Carne-viva `#B04A4F` (176, 74, 79): fechada, fica debaixo do crânio; aberta, vira para a frente. A 2ª rodada (04:00) mostrou que só o giro, com o chão escuro, ainda sumia no peito escuro; a 3ª (04:07) mostra a boca vermelha aberta de frente. As fotos de perto, de frente (os n 0, 1 e 3) e de lado (os n 0 e 5 da fileira do mínimo, sem capuz: o capuz tapa o perfil) | — |
+| 3. a silhueta de longe | todo wither tem PELO MENOS UM traço (`AparenciaDoWither`, PROPOSTA): a cabeça caída para um lado (o `zRot` de 0,30 a 0,50 rad, 50%), a coluna curvada (a pose agachada do `HumanoidModel` pelo `crouching`, 40%), os farrapos nos ombros (5 × 6 × 5 em volta do braço de cima, desfiados, 40%) e o capuz com a PONTA para trás (3 × 3 × 5, 35%); quem não tirou nenhum ganha um dos 3 primeiros. Medido: 20 de 20 de dia, 26 de 26 à noite com 1 traço ou mais; a 8 e a 16 blocos as cabeças tortas e os corpos curvados quebram a fileira | — |
+| 4. os pontos brancos | o Branco-osso `#D9D0B9` só onde ENCOSTA no escuro da rachadura (o teste `test_branco_so_encostado_no_escuro`) e nas pontas partidas; nos membros a rachadura corre AO LONGO do osso (era atravessada e virava ponto); a "sobrancelha" branca saiu; as costelas com a ponta de fora na sombra (× 0,7) e o meio claro (× 1,15); o vão atrás e nos lados ficou ESCURO (× 0,4) em vez de recortado: pela frente vê-se o fundo da caixa, não o céu | — |
+| 5. o capuz | os remendos de Pano-cinza-sujo `#55504A` sobre o Couro-podre `#3E2A1C` (ou o contrário), as dobras em pé (× 0,6), os furos de 1,2 a 2,0 (o osso aparece), a barra desfiada em PENTE (3 a 4 texels nas colunas alternadas), a SOMBRA (× 0,35) na aba, nas tiras da frente e nas 2 colunas da frente de cada lado (o lado de dentro, visto pela abertura); a ponta | — |
+| 6. a prova da armadura | a cena C do roteiro: 12 withers com o capacete e o peitoral de ferro e de ouro, 6 com o capuz e 6 sem, todos com os olhos forçados, de dia e de noite. Debaixo do capacete a PONTA do capuz some (furaria); debaixo do peitoral, as costelas para fora e os farrapos somem (o `/ddc tex estado`: 12 armados, 0 com costela, farrapo ou ponta). O capacete e o peitoral seguem a cabeça caída e a coluna curvada (o `copyPropertiesTo` do jogo). Nas fotos: o capuz (+0,5) fica dentro do capacete (+1,0) sem piscar; os olhos de brasa só aparecem pela abertura do capacete de ferro e do de ouro, nunca por cima dele | — |
+| 7. o custo em ms | o roteiro `tex-desempenho-wither` (e a cópia `-shader`), só com o `summon`: 0, 30 e 60 withers ao acaso na tela, a máquina sozinha, contra o main (o `wt-tex-ref`, `eb89fa61`), com o Sodium e com o Iris (o degrau alto): a tabela abaixo | — |
+| 8. P1 e P2 pela forma | P1: a CARNE SECA em manchas grandes (o lado do crânio, as costas, o peito, o flanco: 21 a 24 px de miolo); P2: o PEDAÇO QUE FALTA no canto de cima da testa, do lado da órbita pequena, VISÍVEL DE FRENTE (7 a 10 px na face da frente, que passa para o alto e o lado) e quase nenhuma carne (2 a 4 px, só na nuca) | — |
+
+- **O medido no jogo, a 3ª rodada** (04/12/2026, `tex-wither` 04:07 a 04:14 e `tex-wither-shader` 04:15 a 04:18, o degrau alto do Iris), 0
+  linhas de "Missing texture" ou "Failed to load", 0 texturas do jogo: de dia **20 de 20** com o renderizador nosso, as **8 variantes**, os
+  vértices na média 290 e no máximo 448 (392 do corpo com os 56 dos olhos); com a IA 19 de 19 (2 agressivos; 12 armados da cena C no
+  raio); à noite 26 de 26 (11 com os olhos); a armadura 12 de 12 (média 256, máximo 304). O braço partido NUNCA no braço da arma (32 de 32
+  partidos nas 4 fases). As texturas: 16 PNG (`wither_01` a `_08` e `wither_01_olhos` a `_08_olhos`); o `lab/test_texturas_wither.py` tem
+  20 testes (os novos: as órbitas assimétricas, sem gengiva e os dentes a ≥ 100 de luma do fundo da boca, as presas além do queixo, o
+  branco encostado no escuro, P1 e P2 pela forma, os olhos de cada variante nas órbitas dela).
+- **O desempenho** (a correção 7; o roteiro `tex-desempenho-wither`, a câmera parada, a distância 12, o `medir_fps 30` livre, a máquina
+  SOZINHA pelo `maquina_sozinha.sh`, 04/12/2026 04:18 a 04:36). O quadro em ms (a mediana / o p99):
+
+| withers | main, Sodium | tex-wither, Sodium | diferença | main, Iris (shader) | tex-wither, Iris | diferença |
+|---|---|---|---|---|---|---|
+| 0 | 0,344 / 1,012 | 0,333 / 0,888 | -0,011 / -0,124 | 5,394 / 8,527 | 5,395 / 6,318 | +0,001 / -2,209 |
+| 30 | 0,689 / 1,765 | 0,977 / 2,148 | +0,288 / +0,383 | 5,804 / 8,912 | 6,110 / 9,662 | +0,306 / +0,750 |
+| 60 | 0,961 / 2,119 | 1,586 / 2,767 | +0,625 / +0,648 | 6,109 / 9,605 | 6,350 / 12,257 | +0,241 / +2,652 |
+
+  A leitura: sem o shader, com 60 withers na tela, o wither novo custa +0,63 ms na mediana e +0,65 ms no p99, dentro da
+  régua (+1,0 / +2,0). Com o Iris, a mediana fica dentro (+0,24), mas o p99 com 60 passou da régua (+2,65 contra +2,0).
+  O p99 do Iris é ruidoso: com 0 withers (a mesma cena, sem criatura nenhuma) ele variou -2,2 ms entre as duas rodadas.
+  Por isso o ponto fica como pendência para medir de novo, e não como aprovado. 60 withers juntos não acontecem no
+  jogo normal (o wither skeleton aparece em grupos pequenos nas fortalezas). A placa: AMD Radeon(TM) Graphics, 854x480.
+  Os dados: `run/saida/tex_desw_*` e `texs_desw_*` das duas pastas (`.devilsden-build-tex-ref` = main,
+  `.devilsden-build-tex-wither`).
+
+Fim da 12.5.
+
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
-criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
+criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
 [[../aprendizados/a-base-nova-confere-todas-as-emendas]] (a emenda das ações com a base, nos dois lados)   Origem: [[pedido-alpha-jogavel]] ·
 [[virus-noturno-e-dia-z]] · [[sem-mobs-comuns]] · [[medido-no-jogo-vale]]
