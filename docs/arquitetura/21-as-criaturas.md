@@ -3556,7 +3556,7 @@ A frente do wither escreve abaixo desta linha.
   rachaduras, das órbitas e dos dentes, os olhos nas órbitas, a variedade, metade com trapos e metade com o pedaço, a UV igual à do
   `CamadaDoWither.java` e sem sobreposição, e nada da Mojang).
 - **O medido no jogo** (03/12/2026): as rodadas `tex-wither` (21:41 a 21:45; e 21:54 a 21:57, depois do conserto da boca) e
-  `tex-wither-shader` (MEDIDO_SHADER), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
+  `tex-wither-shader` (04/12/2026, 01:55 a 01:58, o degrau alto do Iris: de dia 20 de 20 nossos e as 8 variantes, com a IA 7 de 7, à noite 26 de 26, 0 texturas do jogo, o máximo 376 vértices; o osso fica mais quente, puxado ao marrom, e os olhos de Brasa brilham no escuro), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia,
   **20 de 20** withers com o renderizador nosso, as **8 variantes** vistas, **0 texturas do jogo**, os vértices na média 256 e no máximo
   376 (o 320 do corpo com os 56 dos olhos); com a IA, 7 de 7 (2 agressivos, a mandíbula aberta) e os piglins atacando; à noite, 26 de 26,
   11 com os olhos (os 6 da fileira `olhos` e 5 sorteados). Em todas as fases, o braço partido NUNCA no braço da arma (15 partidos à noite,
