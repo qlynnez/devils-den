@@ -210,6 +210,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		for (DepoisDasRuinas depois : DEPOIS) {
 			fez = depois.construir(level, x0, z0, rodovias) || fez;
 		}
+		// as estátuas (as criaturas novas, 04/12/2026; a especificação 08, 7.1 e a correção B2): a última coisa do chunk, depois de todo bloco
+		// e dos ganchos DEPOIS; só entidades, nenhum bloco muda; só no mundo nascido com a marca das estátuas
+		fez = com.devilsden.ruinas.estatuas.EstatuasNoChunk.construir(level, x0, z0, rodovias) || fez;
 		return fez;
 	}
 

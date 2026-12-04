@@ -13,8 +13,12 @@ import net.minecraft.world.entity.EntityType;
 @FunctionalInterface
 public interface RegraDaHora {
 	RegraDaHora SEMPRE = (level, tipo) -> true;
-	/** Fora da janela da noite do Nether ([12.000, 23.459]: o {@link NoiteDoNether#noite}, pelo relógio que vale no mundo). */
-	RegraDaHora FORA_DA_NOITE = (level, tipo) -> foraDaNoite(NoiteDoNether.relogioDe(level));
+	/**
+	 * Fora da janela da noite do Nether ([12.000, 23.459]: o {@link NoiteDoNether#noite}, pelo relógio que vale no mundo). O dragão deformado
+	 * nasce também de noite (as criaturas novas, 04/12/2026; a especificação 08, A3: ele caça de noite).
+	 */
+	RegraDaHora FORA_DA_NOITE = (level, tipo) -> DiretorDoNether.mobDe(tipo) == PopulacaoDoNether.Mob.DRAGAO
+			|| foraDaNoite(NoiteDoNether.relogioDe(level));
 
 	/** A conta pura do {@link #FORA_DA_NOITE} (o RegraDaHoraTest). */
 	static boolean foraDaNoite(long dayTime) {

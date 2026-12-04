@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 03/12/2026
+atualizado: 04/12/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
@@ -3916,7 +3916,84 @@ A frente do wither escreve abaixo desta linha.
 
 Fim da 12.5.
 
+## 13. As criaturas novas (o Topo do Nether, 04/12/2026): o dragão deformado, as gárgulas e os anjos adormecidos
+
+> O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md`, "A aprovação da retexturização e o pedido das criaturas novas" ("Pode
+> fazer as três juntas, do jeito que você propôs", 04/12/2026). A especificação, com o quadro das correções da crítica:
+> `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md`. Os sons ficam fora (os provisórios do jogo, por referência).
+> Esta seção descreve o ramo `novo-base` (a base comum, sem as criaturas em si); o dragão, a gárgula e o anjo escrevem as suas (13.2 a
+> 13.4) nas frentes paralelas. Nada está no main.
+
+### 13.1 A base
+
+- **Os 3 tipos** (`novas/RegistroDasNovas`, chamado no `onInitialize` do criaturas): `devilsden_criaturas:dragao_deformado` (2,2 × 1,3,
+  rastreio 10 chunks), `:gargula` (0,9 × 1,6, 8 chunks) e `:anjo_adormecido` (0,8 × 2,1, 8 chunks, a posição a cada tique: a correção
+  A5), pelo `FabricEntityTypeBuilder.createMob`, com os atributos pelo `defaultAttributes` (a gárgula com o `FLYING_SPEED`). Os números
+  todos (PROPOSTA) em `novas/comum/ParametrosDasNovas`. Nenhum tem `SpawnPlacements`: só o diretor, a geração e os comandos as põem.
+- **Os esqueletos** (um pacote por criatura: `novas/dragao/`, `novas/gargula/`, `novas/anjo/`; as metas `MetasDo<X>.registrar` vazias):
+  - o `DragaoDeformado` (`FlyingMob`, `Enemy`): a âncora no NBT, o corpo que segue o giro (a B6), some só fora dos 128
+    (`removeWhenFarAway`, nunca pelo sorteio: a A3), sai no Pacífico;
+  - a `Gargula` (`Monster`): o estado sincronizado PEDRA / ACORDANDO / ACORDADA / VOLTANDO / PETRIFICANDO, o poleiro no NBT (o 1º tique do servidor
+    grava a própria posição), o `FlyingMoveControl` e o `FlyingPathNavigation`; na pedra, `isImmobile`, imune, sólida, sem empurrão, sem
+    gravidade desligada e com o giro preso (a B4);
+  - o `AnjoAdormecido` (`Monster`): DORMENTE / ACORDADO e o CONGELADO sincronizado; a origem no NBT; o `comoPedra()` (o acordado fora do
+    pânico conta como dormente: a A6);
+  - as duas estátuas: persistentes, ficam no Pacífico, não impedem o sono, desenhadas até 128; o golpe na pedra toca a dor e solta as
+    partículas do bloco (`novas/comum/PedraDaEstatua`, a B5).
+- **As contas puras** (testadas sem o jogo): `EstadoDaEstatua` (o relógio do `NoiteDoNether`, a rampa do UUID, a bolha do início, o
+  Pacífico), `LuzQueAfasta` (a luz ≥ 8 no chão, a luz na mão só no facho, o freio de 30 a 50% pelo UUID).
+- **A aparência** (`novas/aparencia/AparenciaDo<X>`): os `SAIS` vazios; o `SaisDasNovasTest` junta os sais do Nether e das novas e falha
+  se algum repetir.
+- **O som, o nome e o drop:** 16 eventos (`dragao.*`, `gargula.*`, `anjo.*`) no `sounds.json`, cada um apontando para um som do jogo
+  (`"type": "event"`, sem arquivo novo), escritos pelo `lab/sons_da_criatura.py` a partir do `lab/criaturas/sons_das_novas.json`; os
+  nomes e as legendas no `lang`; as 3 tabelas de loot (sem obsidiana e sem a membrana de phantom: a B10).
+- **O cliente:** o `client/novas/RegistroDasNovas` delega a `RegistroDoDragao/DaGargula/DoAnjo`, que põem o `NoopRenderer` (a frente
+  troca o seu).
+- **O ouvido dos pesadelos:** a tag `#devilsden_terra:criaturas_novas` (no terra, `required: false`); o `OuvidoDaCriatura` descarta o
+  som que vem delas (ou de um projétil delas).
+- **O diretor do Nether (as Ruínas):** o `Mob.DRAGAO`, o alvo `floor(ghasts / 3 + u)` com o `u` de um SplitMix64 local sobre (o UUID do
+  jogador, a janela de 6.000 tiques), nenhum no Pacífico (a A2); o tipo pelo `getOptional` (a A1: sem o criaturas, o dragão fica
+  desligado, com uma linha no log); o lugar no anel de 24 a 128, em 70% das vezes num disco de cidade, a +24 a +40 do `MOTION_BLOCKING`;
+  à noite só o dragão nasce (a regra da hora o libera) e a fuga o pula (a A3).
+- **As estátuas na geração** (`ruinas/estatuas/`): o `EstatuasNoChunk.construir` é a última linha do `Estrada.place`, depois dos
+  `DEPOIS` (a B2). Só roda num mundo novo: a `MarcaDasEstatuas` (o `SavedData` `devilsden_estatuas`) liga quando o arquivo dela nasce
+  junto de um mundo ainda não inicializado (a B1). Pede os pontos ao `PoleirosDasGargulas` e ao `LugaresDosAnjos` (vazios na base), fica
+  com os da coluna deste chunk, confirma o apoio firme e o ar livre lendo o chunk, recusa o lugar com entidade a menos de 1,5, e cria a
+  entidade com o UUID determinístico (a semente e a posição), a tag `devilsden_estatua` e a persistência. **Nenhum bloco muda:** o passo
+  só fala com o chunk pelo `LeitorDoChunk` (só lê) e pelo `Criador` (só cria entidade). A porta `anjoEm` fica para os cemitérios.
+- **O dev:** `/dd novas estado|acordar|petrificar|olhar`, `/dd tex vitrine dragao|gargula|anjo` (vazias), `/ddc tex estado` com os 3,
+  o `/dd nether encher dragao N` ([[05-ferramentas-de-teste]]).
+- **As provas da base:** os JUnit (`PopulacaoDoNetherTest`, `EstatuasNoChunkTest`, `EstadoDaEstatuaTest`, `LuzQueAfastaTest`,
+  `SaisDasNovasTest`, `LootDasNovasTest`, o `SonsDaCriaturaTest`) e os GameTests `GameTestsNovasBase` (os 3 tipos, a persistência, o
+  Pacífico, o dragão fora da fuga, as estátuas sem mudar bloco, a criação fora da thread) e o 1º teste de cada criatura.
+- **O laboratório:** o `gera_texturas_nether.py --so dragao|gargula|anjo` (diz "nada ainda"), os módulos vazios, as cores da seção 6 da
+  especificação na `PALETA_DAS_NOVAS` do `comum.py` (a D1) e os `test_texturas_<x>.py` no molde.
+
+### 13.2 O dragão deformado
+
+A preencher.
+
+A frente do dragão escreve abaixo desta linha.
+
+Fim da 13.2.
+
+### 13.3 A gárgula
+
+A preencher.
+
+A frente da gárgula escreve abaixo desta linha.
+
+Fim da 13.3.
+
+### 13.4 O anjo adormecido
+
+A preencher.
+
+A frente do anjo escreve abaixo desta linha.
+
+Fim da 13.4.
+
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
-criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
+criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · as criaturas novas, 13: `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
 [[../aprendizados/a-base-nova-confere-todas-as-emendas]] (a emenda das ações com a base, nos dois lados)   Origem: [[pedido-alpha-jogavel]] ·
 [[virus-noturno-e-dia-z]] · [[sem-mobs-comuns]] · [[medido-no-jogo-vale]]

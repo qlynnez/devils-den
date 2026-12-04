@@ -75,7 +75,7 @@ import net.minecraft.world.phys.Vec3;
  * </pre>
  */
 final class ComandosNether {
-	static final List<String> TIPOS = List.of("piglin", "hoglin", "wither", "ghast");
+	static final List<String> TIPOS = List.of("piglin", "hoglin", "wither", "ghast", "dragao");
 
 	private ComandosNether() {
 	}
@@ -325,6 +325,7 @@ final class ComandosNether {
 			case "hoglin" -> Mob.HOGLIN;
 			case "wither", "wither_skeleton" -> Mob.WITHER;
 			case "ghast" -> Mob.GHAST;
+			case "dragao", "dragao_deformado" -> Mob.DRAGAO;
 			default -> null;
 		};
 	}
@@ -334,7 +335,7 @@ final class ComandosNether {
 		ServerLevel level = j.serverLevel();
 		Mob mob = mob(StringArgumentType.getString(ctx, "tipo"));
 		if (mob == null) {
-			ctx.getSource().sendFailure(Component.literal("[dd] nether encher: tipo desconhecido (piglin, hoglin, wither, ghast)"));
+			ctx.getSource().sendFailure(Component.literal("[dd] nether encher: tipo desconhecido (piglin, hoglin, wither, ghast, dragao)"));
 			return 0;
 		}
 		int n = IntegerArgumentType.getInteger(ctx, "n");
@@ -347,6 +348,10 @@ final class ComandosNether {
 			int x = (int) Math.floor(j.getX() + Math.cos(a) * d);
 			int z = (int) Math.floor(j.getZ() + Math.sin(a) * d);
 			int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+			if (mob == Mob.DRAGAO) {
+				// o dragão no ar, como o diretor o põe (a especificação 08, 2.6)
+				y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + com.devilsden.ruinas.nether.ParametrosDoNether.DRAGAO_ALTURA_MIN;
+			}
 			if (DiretorDoNether.criar(level, mob, new BlockPos(x, y, z), 0.0, 0.0, MobSpawnType.COMMAND) != null) {
 				postos++;
 			}

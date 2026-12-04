@@ -126,7 +126,7 @@ public final class OuvidoDaCriatura {
 			return;
 		}
 		Entity fonte = contexto.sourceEntity();
-		if (fonte instanceof CriaturaDoVirus || doNether(fonte) || !valido(evento, contexto)) {
+		if (fonte instanceof CriaturaDoVirus || doNether(fonte) || criaturaNova(fonte) || !valido(evento, contexto)) {
 			return;
 		}
 		Player quem = responsavel(fonte);
@@ -169,6 +169,18 @@ public final class OuvidoDaCriatura {
 			fonte = projetil.getOwner();
 		}
 		return fonte != null && RegrasDoNether.doNether(fonte);
+	}
+
+	/**
+	 * O barulho é de uma das criaturas novas (a tag {@code #devilsden_terra:criaturas_novas}: o dragão deformado, a gárgula e o anjo adormecido;
+	 * as criaturas novas, 04/12/2026, a especificação 08, seção 5)? Os pesadelos seguem o barulho do jogador, não o passo do anjo nem o golpe
+	 * da gárgula: o mesmo motivo do descarte dos 4 do Nether.
+	 */
+	public static boolean criaturaNova(@Nullable Entity fonte) {
+		if (fonte instanceof Projectile projetil && projetil.getOwner() != null) {
+			fonte = projetil.getOwner();
+		}
+		return fonte != null && RegrasDoNether.criaturaNova(fonte);
 	}
 
 	/** A regra do jogo para a vibração valer ({@code VibrationSystem.User.isValidVibration}, {@code :376-401}): agachado, o espectador, a lã. */

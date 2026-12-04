@@ -1,6 +1,6 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
-atualizado: 03/12/2026
+atualizado: 04/12/2026
 cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; as 5 etapas no main desde 03/12/2026 e na versão de teste 0.2.7 (a 1 entrou na 0.2.5 e a 2 na 0.2.6, em 02/12/2026; a 3, a 4 e a 5 na 0.2.7, o 42º expresso), a importação da 0.2.7 esperando o sim do dono; NENHUMA aprovada: a etapa 1 (o céu, o ciclo, a bedrock) com critérios da 7.3 esperando o dono; a 2 (os mobs do Nether, o início) com as decisões do agente que foram a ele; a 3 (o lampião), a 4 (a noite) e a 5 (o portal) com as perguntas das especificações 03, 04 e 05 esperando o dono
 ---
 
@@ -169,3 +169,7 @@ rostos e pedras diferentes); os anjos adormecidos como estátuas nas praças, ig
 quando ninguém olha, atacando ao chegar perto (asas quebradas, rosto rachado ou sem rosto, mãos nos olhos, pedra suja). A luz afasta
 as gárgulas e o dragão, não os anjos (só o olhar os para); o anjo ataca e machuca. As gárgulas e os anjos só num mundo novo. Estimado:
 16 a 22% da semanal, 20 a 30 h de máquina; uma versão só (a 0.2.8) no fim, depois o 07-sons atualizado.
+
+> A especificação das 3, com as correções da crítica no quadro do alto: [[08-criaturas-novas-especificacao]] (04/12/2026). A base
+> comum no ramo `novo-base` (o registro dos 3 tipos, os ganchos no diretor e na geração das Ruínas, os comandos, sem as criaturas em
+> si); o dragão, a gárgula e o anjo nas frentes paralelas; nada no main até o dono aprovar as fotos.

@@ -156,6 +156,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosLampiao.registrar(dispatcher));
 		// a retexturização dos mobs do Nether (03/12/2026): o /dd tex vitrine
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosTexturas.registrar(dispatcher));
+		// as criaturas novas (04/12/2026; a especificação 08, 8.1): o /dd novas
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosNovas.registrar(dispatcher));
 		// o portal dos bosses (o Topo do Nether, etapa 5, 03/12/2026): /dd portal dar, quadro, estado e forcar; o tique do Nether medido
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosPortal.registrar(dispatcher));
 		ComandosPortal.iniciar();

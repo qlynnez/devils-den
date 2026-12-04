@@ -32,6 +32,7 @@ import com.devilsden.criaturas.som.CatalogoDosSons;
 import com.devilsden.criaturas.som.CatalogoDosSons.Camada;
 import com.devilsden.criaturas.som.CatalogoDosSons.Som;
 import com.devilsden.criaturas.som.VozDaCriatura;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -177,7 +178,10 @@ class SonsDaCriaturaTest {
 	@Test
 	void oSoundsJsonEOCatalogoSaoOMesmo() throws IOException {
 		JsonObject sons = json(ASSETS.resolve("sounds.json"));
-		assertEquals(new TreeSet<>(CatalogoDosSons.eventos()), new TreeSet<>(sons.keySet()), "os eventos do sounds.json e os do Java");
+		// os eventos da criatura (o catálogo) mais os provisórios das criaturas novas (04/12/2026: o SonsDasNovas, por referência ao jogo)
+		Set<String> esperados = new TreeSet<>(CatalogoDosSons.eventos());
+		esperados.addAll(com.devilsden.criaturas.novas.comum.SonsDasNovas.EVENTOS);
+		assertEquals(esperados, new TreeSet<>(sons.keySet()), "os eventos do sounds.json e os do Java");
 		Set<String> usados = new HashSet<>();
 		for (Som s : Som.values()) {
 			List<String> antes = null;
@@ -222,6 +226,34 @@ class SonsDaCriaturaTest {
 			}
 		}
 		assertEquals(new TreeSet<>(CatalogoDosSons.eventos()), daLista, "os eventos da lista do lab e os do Java");
+	}
+
+	/**
+	 * Os sons provisórios das criaturas novas (04/12/2026; a especificação 08, seção 1): os ids do {@code SonsDasNovas}, os da lista do lab
+	 * ({@code lab/criaturas/sons_das_novas.json}) e os do {@code sounds.json} são os mesmos; cada um é UMA referência a um evento do jogo
+	 * ({@code "type": "event"}), sem arquivo novo, nunca o Warden nem o sculk; a legenda existe nas duas línguas.
+	 */
+	@Test
+	void osSonsDasNovasSaoReferenciasDoJogo() throws IOException {
+		JsonObject sons = json(ASSETS.resolve("sounds.json"));
+		JsonObject lista = json(LISTA.resolveSibling("sons_das_novas.json")).getAsJsonObject("eventos");
+		assertEquals(new TreeSet<>(com.devilsden.criaturas.novas.comum.SonsDasNovas.EVENTOS), new TreeSet<>(lista.keySet()), "o lab e o Java");
+		for (String nome : com.devilsden.criaturas.novas.comum.SonsDasNovas.EVENTOS) {
+			JsonObject ev = sons.getAsJsonObject(nome);
+			assertTrue(ev != null, "o sounds.json sem " + nome);
+			assertEquals("subtitles.devilsden_criaturas." + nome, ev.get("subtitle").getAsString(), nome);
+			JsonArray entradas = ev.getAsJsonArray("sounds");
+			assertEquals(1, entradas.size(), nome);
+			JsonObject e = entradas.get(0).getAsJsonObject();
+			assertEquals("event", e.get("type").getAsString(), nome + ": só a referência ao evento do jogo");
+			String alvo = e.get("name").getAsString();
+			assertTrue(alvo.startsWith("minecraft:") && !alvo.contains("warden") && !alvo.contains("sculk"), nome + " -> " + alvo);
+			assertEquals(lista.getAsJsonObject(nome).get("jogo").getAsString(), alvo, nome + ": o lab e o sounds.json");
+			for (String lingua : new String[] {"pt_br", "en_us"}) {
+				JsonObject lang = json(ASSETS.resolve("lang").resolve(lingua + ".json"));
+				assertTrue(lang.has("subtitles.devilsden_criaturas." + nome), lingua + ": falta a legenda de " + nome);
+			}
+		}
 	}
 
 	@Test

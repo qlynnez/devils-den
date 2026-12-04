@@ -35,7 +35,8 @@ import net.minecraft.world.phys.Vec3;
  * Põe N indivíduos em fileiras de 6 (1,5 bloco entre eles, 2,5 entre as fileiras), de frente para o YAW, com {@code NoAI} e persistentes.
  * A variante sai na ordem 0..N−1 (o resto pelo número de texturas): o comando sorteia UUIDs até a aparência (a MESMA conta pura do cliente,
  * a {@code Aparencia...} do criaturas) dar a variante e os traços pedidos, com um limite de 1.000.000 de tentativas. O TIPO: {@code piglin},
- * {@code bruto}, {@code ghast}, {@code hoglin}, {@code wither}. As OPÇÕES (separadas por espaço): {@code equipado} (o equipamento da
+ * {@code bruto}, {@code ghast}, {@code hoglin}, {@code wither} e as criaturas novas ({@code dragao}, {@code gargula}, {@code anjo}; 04/12/2026).
+ * As OPÇÕES (separadas por espaço): {@code equipado} (o equipamento da
  * vitrine de cada criatura), {@code ai} (sem o NoAI) e os traços ({@code maximo}, {@code minimo}, {@code presas=0}...). Os UUIDs vão para
  * {@code saida/tex_vitrine.json} (o último) e para o log.
  */
@@ -76,6 +77,10 @@ final class ComandosTexturas {
 			case "ghast" -> VitrineDoGhast.VITRINE;
 			case "hoglin" -> VitrineDoHoglin.VITRINE;
 			case "wither" -> VitrineDoWither.VITRINE;
+			// as criaturas novas (04/12/2026): vazias na base, as frentes preenchem
+			case "dragao" -> VitrineDoDragao.VITRINE;
+			case "gargula" -> VitrineDaGargula.VITRINE;
+			case "anjo" -> VitrineDoAnjo.VITRINE;
 			default -> null;
 		};
 	}

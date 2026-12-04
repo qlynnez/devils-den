@@ -49,6 +49,30 @@ PALETA_COMUM = {
 }
 
 
+# As cores das 3 criaturas novas (a especificação 08, seção 6; a correção D1 da crítica, 04/12/2026): todas aqui, na base, para as 3
+# frentes não editarem o mesmo dicionário. Ficam FORA da PALETA_COMUM para não mexer nas texturas de hoje. O nome, o RGB; a luma Rec. 709
+# no comentário (o dono é daltônico).
+PALETA_DAS_NOVAS = {
+    # o dragão: os couros (6.1)
+    "Preto-escama": (31, 27, 29),  # #1F1B1D, luma 28
+    "Vinho-podre": (92, 30, 36),  # #5C1E24, luma 44
+    "Pardo-queimado": (107, 74, 54),  # #6B4A36, luma 80
+    "Cinza-cadáver": (138, 129, 122),  # #8A817A, luma 130
+    # a gárgula: as pedras (6.2)
+    "Basalto-sujo": (58, 57, 59),  # #3A393B, luma 57
+    "Pedra-de-telhado": (91, 89, 85),  # #5B5955, luma 89
+    "Arenito-encardido": (142, 125, 98),  # #8E7D62, luma 127
+    "Calcário-claro": (167, 161, 150),  # #A7A196, luma 161
+    # o anjo: as pedras e os musgos (6.3)
+    "Mármore-encardido": (185, 180, 168),  # #B9B4A8, luma 180
+    "Calcário-cinza": (143, 139, 131),  # #8F8B83, luma 139
+    "Granito-rosado-sujo": (138, 111, 104),  # #8A6F68, luma 116
+    "Pedra-de-túmulo": (95, 93, 90),  # #5F5D5A, luma 93
+    "Musgo-seco": (107, 106, 60),  # #6B6A3C, luma 103
+    "Musgo-seco-escuro": (76, 75, 42),  # #4C4B2A, luma 73
+    "Musgo-seco-claro": (142, 140, 85),  # #8E8C55, luma 136
+}
+
 def derivar(rgb, fator):
     """O tom derivado: o RGB x o fator, canal a canal, até 255 (a correção 4 dos críticos: sem ambiguidade de 'luma x fator')."""
     return tuple(int(min(255, round(c * fator))) for c in rgb)

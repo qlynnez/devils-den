@@ -32,6 +32,8 @@ public class DevilsDenCriaturas implements ModInitializer {
 		SonsDaCriatura.registrar();
 		Sono.iniciar();
 		DiretorDaNoite.iniciar();
+		// as criaturas novas (04/12/2026): o dragão deformado, a gárgula e o anjo adormecido; os sons provisórios
+		com.devilsden.criaturas.novas.RegistroDasNovas.registrar();
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

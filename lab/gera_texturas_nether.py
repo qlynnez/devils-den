@@ -31,14 +31,14 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
-from texturas_nether import comum, ghast, hoglin, piglin, wither  # noqa: E402
+from texturas_nether import anjo, comum, dragao, gargula, ghast, hoglin, piglin, wither  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:  # noqa: BLE001
     pass
 
-MODULOS = {"piglin": piglin, "ghast": ghast, "hoglin": hoglin, "wither": wither}
+MODULOS = {"piglin": piglin, "ghast": ghast, "hoglin": hoglin, "wither": wither, "dragao": dragao, "gargula": gargula, "anjo": anjo}
 RAIZ = os.path.dirname(AQUI)
 PASTA_MOD = os.path.join(RAIZ, "mods", "criaturas", "src", "main", "resources", "assets", "devilsden_criaturas", "textures", "entity",
                          "nether")

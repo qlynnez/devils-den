@@ -1,0 +1,17 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "devilsden_criaturas:dragao_deformado",
+			"required": false
+		},
+		{
+			"id": "devilsden_criaturas:gargula",
+			"required": false
+		},
+		{
+			"id": "devilsden_criaturas:anjo_adormecido",
+			"required": false
+		}
+	]
+}

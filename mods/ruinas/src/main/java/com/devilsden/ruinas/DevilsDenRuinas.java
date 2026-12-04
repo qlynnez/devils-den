@@ -85,6 +85,9 @@ public class DevilsDenRuinas implements ModInitializer {
 		// o Rodovias, nas threads da geração, só lê o que ficou guardado (ChaveDaQuedaNaMetropole)
 		ServerWorldEvents.LOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.abrir(mundo));
 		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.fechar(mundo));
+		// a marca das estátuas (as criaturas novas, 04/12/2026): só o mundo NOVO ganha as gárgulas e os anjos; lida no LOAD, como a chave
+		ServerWorldEvents.LOAD.register((servidor, mundo) -> com.devilsden.ruinas.estatuas.MarcaDasEstatuas.abrir(mundo));
+		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> com.devilsden.ruinas.estatuas.MarcaDasEstatuas.fechar(mundo));
 		// o mundo de antes solto quando o servidor para (a B1 da rota nova, 28/11/2026): o Rodovias.POR_MUNDO é um mapa fraco cujo valor lê o
 		// próprio mundo; sem isto, cada "salvar e sair para o título" deixava o mundo de antes e o servidor integrado vivos até fechar o jogo
 		ServerLifecycleEvents.SERVER_STOPPED.register(servidor -> {
