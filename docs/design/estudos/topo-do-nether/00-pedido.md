@@ -141,3 +141,5 @@ Os ajustes que o dono listou:
 - **Os hoglins e os wither skeletons:** a mesma coisa.
 - O motivo, nas palavras do dono: os elementos de terror da retexturização ajudam a ambientação, junto dos outros itens já
   comentados.
+
+> Os sons: os prompts para o dono gerar no ElevenLabs estão em [[07-sons-das-criaturas-do-nether]] (04/12/2026).
