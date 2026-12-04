@@ -3559,6 +3559,83 @@ A frente do hoglin escreve abaixo desta linha.
   cores pelo nome e pelo número: `tex-hoglin-prancha.jpg`, `-cabecas`, `-ia`, `-noite`, `-shader` e `-texturas`, na pasta
   `docs/design/estudos/topo-do-nether/`.
 
+#### 12.4.1 As correções do crítico de arte (04/12/2026)
+
+O crítico julgou as 6 pranchas do commit `56e74951` e achou que, à distância e no calmo ou no agressivo, o bicho ainda se lia como o
+hoglin do jogo com sarna. O que mudou, item por item (o que está acima nesta seção é o de antes; vale o daqui):
+
+1. **A boca agressiva** (`ExpressaoDoHoglin.MANDIBULA_AGRESSIVO`): de 0,30 para **0,52 rad** (+ 0,06 · sen(0,8 t)). O teste confere
+   que o agressivo abre no mínimo 0,19 rad a mais que o repouso mais aberto (0,22 + 0,03). ⚑ Só o ângulo não bastou (medido nas fotos
+   de 04/12/2026, 04:37 a 05:00, com a câmera baixa: o calmo e o agressivo saíram iguais, pixel a pixel, de frente): com a cabeça baixa
+   do jogo (0,87 rad, o focinho 50° para baixo), a mandíbula abre para trás, para o peito, e o focinho a esconde de quem está na frente.
+   Por isso, no agressivo a **cabeça sobe para 0,45 rad** (`ExpressaoDoHoglin.cabeca`, suavizada pelo tempo; o golpe do jogo continua
+   por cima, pela mesma conta do `HoglinModel`): a boca aberta fica de frente para o jogador. Do mesmo jeito, as fotos de perto saíam
+   com a câmera alta demais (o olho no y 200,6 via só a testa): a vala do roteiro agora tem 2 de fundo (o olho no y ~199,6).
+2. **Os dentes de cima com volume e o focinho:** a fileira da frente é uma caixa de 12 × 4 × 1 (`dd_dentes_frente`, os dentes
+   recortados pelo alfa e as faces concordando entre si: a frente, a de trás espelhada, as pontas de baixo só nos dentes de 3), pendurada
+   da borda de baixo do focinho, por FORA da boca: aparece com a boca fechada. As presas de canto (as colunas 1 e 10, às vezes 2 e 9) têm
+   3 de comprimento. Mais 2 planos de dentes de cima nos lados (`dd_dentes_cima_e/_d`, 0 × 3 × 11, x ±5,8), por fora da mandíbula. A
+   face da frente do focinho foi redesenhada: o couro pelado numa mancha torta (não o retângulo rosa), as ventas DESIGUAIS (uma grande,
+   rasgada até a borda, com a carne viva; a outra, uma fenda torta), a pele rasgada mostrando o osso do focinho em Branco-osso `#D9D0B9`
+   (217, 208, 185) com a borda de Vermelho-sangue-seco `#4E0E0E` (78, 14, 14), e a gengiva em Gengiva-escura `#5E1A26` (94, 26, 38) na
+   borda de baixo. O céu da boca ganhou os sulcos do palato em Carne-viva × 0,8 `#8D3B3F` (141, 59, 63) sobre a Gengiva-escura.
+3. **Os chifres nossos:** o chifre reto do jogo (2 × 11 × 2 no pivô ±7, 2, −12) saiu. Cada chifre tem **3 segmentos encadeados**
+   (`dd_chifre_e/_d_1..3`: a base 3 × 5 × 3, o meio 2 × 5 × 2, a ponta 1 × 4 × 1), abertos para fora e **curvados pelo indivíduo**: a
+   curva vai de −0,50 (para trás e para cima, em crescente) a +0,30 (para a frente, de chifrar), mais forte na ponta (× 0,4, × 1,0 e
+   × 1,2 por segmento); a abertura de 0,25 a 0,65 rad; o tamanho (a escala da base, que leva o chifre inteiro) de 0,85 a 1,20. Cada
+   lado: inteiro (3 segmentos) em 55%, partido no meio em 25%, só o toco em 20%. A textura: a casca de Dente-podre `#6F5E33` (111, 94,
+   51) com os anéis, a raiz e os anéis mais escuros (Dente-podre × 0,75, `#534626` (83, 70, 38)) e a rachadura em zigue-zague de Preto-fuligem
+   `#1A1414` (26, 20, 20); o meio em Dente-amarelado `#CDBB8A` (205, 187, 138); a ponta em Branco-osso, com o sangue seco em metade; a
+   ponta de cada segmento é a PARTIDA (o osso com o miolo escuro), que aparece no toco e no partido.
+4. **As costelas de fora:** o pivô no alto do flanco (o y −5 do corpo, rente ao pelo no x ±8,5), a ponta de baixo ARQUEADA para fora
+   (zRot ±0,30 a ±0,36: **2,5 px para fora** no pé) e abertas em leque (xRot ±0,14). O roteiro tira 1 hoglin sozinho com as 3 costelas
+   forçadas (o traço `costelas=3`) dos 2 lados e de cima.
+5. **Os padrões de ferida, agora distintos:** A, "a carne aberta": SÓ o flanco esquerdo aberto até as costelas (a oval grande com as 3
+   costelas pintadas); o direito de pelo, com o rasgo estreito no alto, de onde saem as costelas de verdade, e as garras. B, "o lombo
+   esfolado": nenhuma oval; a faixa larga de carne ao longo da espinha com as vértebras e as tiras de couro arrancadas descendo pelos 2
+   flancos. O pytest `test_padroes_de_ferida_distintos` mede: no A, o osso pintado só no flanco esquerdo; no B, nenhum osso nos flancos e
+   ≥ 30 pixels de carne no lombo.
+6. **As fotos com a IA:** o jogador em pé na laje (sem a cova), os 2 hoglins nascendo a ~12 blocos: a 1ª rajada (a cada 2 ticks) pega
+   a INVESTIDA, a cara agressiva chegando de ~6 a 3 blocos; a 2ª (a cada 3 ticks), o golpe. ⚑ Os 3 a 4 blocos pedidos não dão com o
+   golpe de verdade: o hoglin só golpeia a até **~2,9 blocos** de pé a pé (o `Mob.getMeleeAttackRangeSqr` do 1.20.1: (2 × 1,3965)² +
+   0,6 = 8,4), e a cara dele fica ~1,5 a 1,9 bloco à frente do próprio pé; a câmera fica no mais longe que o golpe deixa. As 2 coisas
+   que o crítico não reconheceu: o "cubinho cor de osso com o miolo escuro" era o **toco do chifre** do outro hoglin, visto de ponta (a
+   face partida, Branco-osso com o miolo de Preto-fuligem), no lugar; o "risco preto fino acima da cabeça" era a **crina** (o plano de
+   espessura 0 do jogo, 0 × 10 × 19) vista de frente, pelo fio. Nenhuma peça flutuando.
+7. **A mandíbula:** de 12 × 3 × 14 para **10 × 3 × 12**, mais estreita que a cabeça (14) e mais curta; o pivô no z −6 (a ponta no z
+   −18, atrás da fileira de dentes da frente). Aberta no golpe (0,85 rad), a ponta desce 9 px (antes, 10,5). Os dentes de baixo e as
+   presas de baixo acompanharam (os planos com 11, as presas no x ±5,5).
+8. **A pelagem das variantes 5 e 6:** a Ferrugem-pelo `#6E3B25` (110, 59, 37) saiu; entrou a **Vermelho-negro `#5A221C` (90, 34,
+   28)**, com mais sarna (2 a 3 manchas a mais em 4 faces) e 3 feridas a mais no corpo.
+9. **O olho leitoso que brilha (PROPOSTA, o dono decide):** a `CamadaDoOlhoLeitoso` desenha 2 planos sobre os olhos
+   (`dd_olho_brilho_e/_d`, desligados no desenho de sempre) no `RenderType.eyes` (o da aranha) com a textura da variante; só as
+   variantes com o olho leitoso (1, 4, 6 e 7) têm a área pintada, do lado dele, em Branco-osso × 0,75, `#A39C8B` (163,
+   156, 139), com a pupila em Cinza-de-cinza × 0,75, `#52504C` (82, 80, 76); nas outras, transparente. Na 1ª rodada, com × 0,55
+   (`#777266`), o olho mal se via à meia-noite; subiu para × 0,75. O filhote não brilha. Para desligar: `CamadaDoOlhoLeitoso.LIGADO = false`.
+
+**A conta nova dos vértices:** os fixos são 11 cubos (o corpo, a crina, a cabeça, as 2 orelhas, as 4 pernas, a mandíbula, a fileira dos
+dentes da frente) e 6 planos (os dentes de baixo, os de cima dos lados e os 2 do olho); os chifres, de 2 a 6 cubos. O mínimo, **336**
+(os 2 tocos e nada opcional); o máximo, **648** (+145% sobre os 264 do jogo; antes, 512). ⚑ A especificação 06 (4.3) diz o teto de 512:
+o teto subiu para 648 com os chifres e os dentes; a integração atualiza a 4.3 (o hoglin anda em grupos de até 4, o doc 21, 10.2).
+
+**O medido no jogo (04/12/2026, o build inteiro verde às 05:18, com os testes do hoglin: 6 + 2 no Java, 18 no pytest):**
+
+| a rodada | as cenas: nossos / vértices máx. / texturas do jogo | o quadro, 0 hoglin → 24 hoglins (mediana; p99) |
+|---|---|---|
+| sem o shader, 05:18 a 05:22 | dia 20/20, 648, 0; IA 2/2, 456, 0; noite 21/21, 648, 0; fps 24/24, 576, 0 | 0,60 → 1,36 ms; 1,98 → 2,82 ms |
+| com o shader (Iris, o degrau alto), 05:22 a 05:26 | dia 20/20, 648, 0; IA 2/2, 456, 0; noite 21/21, 648, 0; fps 24/24, 576, 0 | 5,45 → 6,54 ms; 6,13 → 9,14 ms |
+
+Nenhum "Missing texture" nem "Failed to load" nas 2. O `MedidorDoDesenho` (a rodada das 04:37, a cabeça ainda baixa): os 24 hoglins
+custam 0,590 a 0,601 ms por quadro, 11.208 vértices (antes do crítico, 0,41 a 0,42 ms e 8.784); com o shader, 1,978 ms e 22.416
+vértices (2 passadas). ⚑ A máquina não estava sozinha (o build do wither rodava junto): os tempos são indicativos.
+O que as fotos mostram: o calmo e o agressivo agora diferem de frente (a cabeça erguida, a boca aberta com o palato e as 2 fileiras de
+dentes); na investida, a ~4 blocos, a cabeça erguida e o focinho com os dentes (`tex_hoglin_ia_5`); colada, a boca aberta
+(`ia_6`). À meia-noite sem luz, o olho leitoso aparece como um ponto claro na fileira escura (sem o shader); com o shader (Iris) o
+brilho quase some na foto (o Iris desenha o tipo dos olhos pelo programa dele).
+
+**Recusado:** nada; todos os 9 itens procedem. Só o 6 saiu pela metade: os 3 a 4 blocos valem para a investida, não para o golpe
+(impossível com o golpe de verdade, pelo motivo acima).
+
 Fim da 12.4.
 
 ### 12.5 O wither skeleton

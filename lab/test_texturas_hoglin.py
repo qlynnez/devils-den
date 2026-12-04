@@ -119,7 +119,8 @@ def test_contraste_da_carne_aberta(texturas):
 def test_contraste_dos_dentes(texturas):
     for t in texturas:
         lum = comum.luma(t.tela.rgba[..., :3].astype(np.float64))
-        assert len(t.tela.dentes) == 5  # os 2 lados da cabeça, a frente da mandíbula e os 2 planos
+        # os 2 lados da cabeça, a frente da mandíbula, os 2 planos de baixo, os 2 de cima dos lados e a fileira de cima da frente (a caixa)
+        assert len(t.tela.dentes) == 8
         for d in t.tela.dentes:
             g = float(lum[d["gengiva"]].mean())
             if d["dentes"].any():
@@ -133,6 +134,34 @@ def test_olho_leitoso_em_metade(texturas):
     assert len(com) == 4, com
     # e em cada pelagem, uma com e uma sem
     assert {int(n[-2:]) - 1 for n in com} == {0, 3, 5, 6}
+
+
+def test_padroes_de_ferida_distintos(texturas):
+    """A correção 5 do crítico: o padrão A abre SÓ o flanco esquerdo até as costelas (as costelas pintadas lá, nenhuma no direito); o B não
+    tem costela pintada em flanco nenhum e tem a carne no lombo (a faixa) e nos 2 flancos (as tiras)."""
+    co = hoglin._faces("body")
+    for i, t in enumerate(texturas):
+        osso = t.tela.rot == comum.OSSO
+        no_esq = (osso & t.tela.mascara_rect(co["esquerda"])).sum()
+        no_dir = (osso & t.tela.mascara_rect(co["direita"])).sum()
+        carne_cima = ((t.tela.rot == comum.FERIDA_BORDA) & t.tela.mascara_rect(co["cima"])).sum()
+        if i % 2 == 0:
+            assert no_esq >= 6 and no_dir == 0, (t.nome, no_esq, no_dir)
+        else:
+            assert no_esq == 0 and no_dir == 0, (t.nome, no_esq, no_dir)
+            assert carne_cima >= 30, (t.nome, carne_cima)
+
+
+def test_brilho_so_no_olho_leitoso(texturas):
+    """O plano do olho que brilha (PROPOSTA): pintado só do lado do olho leitoso; nas outras, transparente."""
+    ob = hoglin._faces("dd_olho_brilho")
+    for t in texturas:
+        a = t.tela.rgba[..., 3]
+        for k, lado in ((0, "direita"), (1, "esquerda")):
+            x, y, w, h = ob[lado]
+            aceso = (a[y:y + h, x:x + w] == 255).all()
+            apagado = (a[y:y + h, x:x + w] == 0).all()
+            assert aceso if t.legenda["olhos"][k] == "leitoso" else apagado, (t.nome, lado)
 
 
 # 5. a variedade
@@ -193,7 +222,7 @@ def test_as_faces_visiveis_pintadas(texturas):
     for t in texturas:
         a = t.tela.rgba[..., 3]
         for nome in ("body", "head", "right_front_leg", "left_front_leg", "right_hind_leg", "left_hind_leg", "dd_mandibula",
-                     "right_horn", "left_horn", "dd_tumor"):
+                     "dd_chifre_e_1", "dd_chifre_e_2", "dd_chifre_e_3", "dd_chifre_d_1", "dd_chifre_d_2", "dd_chifre_d_3", "dd_tumor"):
             for k, (x, y, w, h) in hoglin._faces(nome).items():
                 assert (a[y:y + h, x:x + w] == 255).all(), (t.nome, nome, k)
 

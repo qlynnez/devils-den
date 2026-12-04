@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 /**
  * A aparência do hoglin pelo UUID (a especificação 06, seções 4.3 e 7.1; o molde do {@code AparenciaDoPiglinTest}, com as correções 1, 10
  * e 20 dos críticos): as chances da tabela, nenhum traço opcional ligado/desligado fora de 10% a 90%, as combinações, a conta dos vértices
- * e o teto de 512, os sais únicos (também contra os do piglin) e a boca (o golpe pela conta do jogo).
+ * e o teto de 648 (os chifres em segmentos e os dentes de cima, 04/12/2026), os sais únicos (também contra os do piglin) e a boca (o golpe pela conta do jogo).
  */
 class AparenciaDoHoglinTest {
 	static final int N = 100_000;
@@ -30,14 +30,19 @@ class AparenciaDoHoglinTest {
 		int[] tex = new int[AparenciaDoHoglin.TEXTURAS];
 		int[] costelas = new int[4];
 		int[] espinhos = new int[4];
-		int ce = 0, cd = 0, presas = 0, tumor = 0, torta = 0, costelasE = 0, comCostelas = 0;
+		int[] segE = new int[4];
+		int[] segD = new int[4];
+		int presas = 0, tumor = 0, torta = 0, costelasE = 0, comCostelas = 0;
 		for (int i = 0; i < N; i++) {
 			AparenciaDoHoglin a = AparenciaDoHoglin.de(new UUID(r.nextLong(), r.nextLong()));
 			tex[a.textura()]++;
 			costelas[a.costelas()]++;
 			espinhos[a.espinhos()]++;
-			ce += a.chifreEInteiro() ? 1 : 0;
-			cd += a.chifreDInteiro() ? 1 : 0;
+			segE[a.chifreE()]++;
+			segD[a.chifreD()]++;
+			assertTrue(a.chifreCurva() >= AparenciaDoHoglin.CURVA_MIN && a.chifreCurva() < AparenciaDoHoglin.CURVA_MAX);
+			assertTrue(a.chifreAbertura() >= AparenciaDoHoglin.ABERTURA_MIN && a.chifreAbertura() < AparenciaDoHoglin.ABERTURA_MAX);
+			assertTrue(a.chifreEscala() >= AparenciaDoHoglin.ESCALA_MIN && a.chifreEscala() < AparenciaDoHoglin.ESCALA_MAX);
 			presas += a.presasBaixas() ? 1 : 0;
 			tumor += a.tumor() != 0 ? 1 : 0;
 			torta += a.mandibulaZ() != 0F ? 1 : 0;
@@ -56,7 +61,12 @@ class AparenciaDoHoglinTest {
 			assertEquals(AparenciaDoHoglin.P_ESPINHOS[k], espinhos[k] / (double) N, 0.015);
 		}
 		assertEquals(0.5, costelasE / (double) comCostelas, 0.015);
-		double[][] tabela = {{ce, 0.70}, {cd, 0.70}, {presas, 0.35}, {tumor, 0.20}, {torta, 0.25}, {N - costelas[0], 0.60},
+		assertEquals(0, segE[0] + segD[0]);
+		for (int k = 1; k <= 3; k++) {
+			assertEquals(AparenciaDoHoglin.P_CHIFRE_SEGMENTOS[k - 1], segE[k] / (double) N, 0.015);
+			assertEquals(AparenciaDoHoglin.P_CHIFRE_SEGMENTOS[k - 1], segD[k] / (double) N, 0.015);
+		}
+		double[][] tabela = {{segE[3], 0.55}, {segD[3], 0.55}, {segE[1], 0.20}, {segD[1], 0.20}, {presas, 0.35}, {tumor, 0.20}, {torta, 0.25}, {N - costelas[0], 0.60},
 				{N - espinhos[0], 0.55}};
 		for (double[] t : tabela) {
 			double f = t[0] / N;
@@ -94,8 +104,10 @@ class AparenciaDoHoglinTest {
 			max = Math.max(max, a.vertices());
 			assertTrue(a.vertices() <= AparenciaDoHoglin.TETO_VERTICES);
 		}
-		assertEquals(296, min);
-		assertEquals(512, max);
+		assertEquals(AparenciaDoHoglin.MINIMO_VERTICES, min);
+		assertEquals(AparenciaDoHoglin.TETO_VERTICES, max);
+		assertEquals(336, AparenciaDoHoglin.MINIMO_VERTICES);
+		assertEquals(648, AparenciaDoHoglin.TETO_VERTICES);
 		assertEquals(264, AparenciaDoHoglin.VERTICES_DO_JOGO);
 	}
 
@@ -108,10 +120,10 @@ class AparenciaDoHoglinTest {
 			achouMax |= a.cumpre("maximo");
 			achouMin |= a.cumpre("minimo");
 			if (a.cumpre("maximo")) {
-				assertEquals(512, a.vertices());
+				assertEquals(648, a.vertices());
 			}
 			if (a.cumpre("minimo")) {
-				assertEquals(296, a.vertices());
+				assertEquals(336, a.vertices());
 			}
 		}
 		assertTrue(achouMax && achouMin);
@@ -147,12 +159,19 @@ class AparenciaDoHoglinTest {
 			float calmo = ExpressaoDoHoglin.base(false, 0.22F, t);
 			float bravo = ExpressaoDoHoglin.base(true, 0.06F, t);
 			assertTrue(calmo >= 0.03F && calmo <= 0.26F, "calmo " + calmo);
-			assertTrue(bravo >= 0.23F && bravo <= 0.37F, "agressivo " + bravo);
+			assertTrue(bravo >= 0.45F && bravo <= 0.59F, "agressivo " + bravo);
+			// o agressivo se lê: no mínimo 0,23 rad a mais que o repouso mais aberto (a correção 1 do crítico)
+			assertTrue(bravo - calmo >= 0.19F, "agressivo contra o calmo " + (bravo - calmo));
 			for (int k = 0; k <= 10; k++) {
 				float m = ExpressaoDoHoglin.mandibula(bravo, ExpressaoDoHoglin.golpe(k));
 				assertTrue(m >= 0F && m <= ExpressaoDoHoglin.MANDIBULA_MAX);
 			}
 		}
+		// a cabeça: o repouso do jogo, a do agressivo e o golpe do jogo por cima, de qualquer um
+		assertEquals(ExpressaoDoHoglin.CABECA_REPOUSO, ExpressaoDoHoglin.cabeca(0F, 0F), 1e-6);
+		assertEquals(0.45F, ExpressaoDoHoglin.cabeca(1F, 0F), 1e-6);
+		assertEquals((float) (-Math.PI / 9), ExpressaoDoHoglin.cabeca(1F, 1F), 1e-6);
+		assertEquals((float) (-Math.PI / 9), ExpressaoDoHoglin.cabeca(0F, 1F), 1e-6);
 		// no meio do golpe a boca escancara (o calmo + 0,60)
 		assertEquals(0.15F + 0.60F, ExpressaoDoHoglin.mandibula(0.15F, 1F), 1e-6);
 	}

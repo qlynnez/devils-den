@@ -33,9 +33,10 @@ import org.jetbrains.annotations.Nullable;
  * {@code entityCutoutNoCull} (o alfa recorta e o plano dos dentes aparece dos dois lados).
  * <p>
  * A cada quadro, para cada hoglin: (1) a aparência pelo UUID ({@link AparenciaDoHoglin}, guardada por entidade); (2) as partes nossas
- * zeradas e as dele ligadas ({@link PecasLigaveis}): os chifres ou os tocos, as presas de baixo, as costelas num flanco, os espinhos, o
- * tumor; (3) a boca ({@link ExpressaoDoHoglin}): o repouso ou o rosnado, suavizados pelo tempo, mais o golpe pela conta do jogo; (4) o
- * desenho do jogo, medido pelo {@code MedidorDoDesenho} quando ligado.
+ * zeradas e as dele ligadas ({@link PecasLigaveis}): os segmentos dos chifres (com a curva, a abertura e o tamanho dele), as presas de
+ * baixo, as costelas num flanco, os espinhos, o tumor; (3) a boca ({@link ExpressaoDoHoglin}): o repouso ou o rosnado, suavizados pelo tempo, mais o golpe pela conta do jogo; (4) o
+ * desenho do jogo, medido pelo {@code MedidorDoDesenho} quando ligado, com a {@link CamadaDoOlhoLeitoso} por cima (o olho que brilha,
+ * PROPOSTA).
  */
 public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin>> implements EstadoDoDesenho {
 	/** O que se guarda de cada hoglin (morre junto com a entidade). */
@@ -54,13 +55,16 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 	private final PecasLigaveis pecas = new PecasLigaveis();
 
 	/**
-	 * O {@code HoglinModel} do jogo com um gancho só para as fotos: com o golpe FORÇADO ({@code /ddc tex expressao hoglin golpe}), a cabeça
+	 * O {@code HoglinModel} do jogo com 2 ganchos: no agressivo, a cabeça sobe (a {@code ExpressaoDoHoglin.cabeca}, com o golpe do jogo por
+	 * cima, pela mesma conta dele), para a boca aberta ficar de frente; e, só para as fotos, com o golpe FORÇADO ({@code /ddc tex expressao hoglin golpe}), a cabeça
 	 * sobe como no meio do golpe de verdade (o {@code ATTACK_HEAD_X_ROT_END} do jogo, −π/9), depois do {@code setupAnim} do jogo, que a
 	 * baixaria. No jogo de verdade, o golpe vem do próprio {@code setupAnim} (o {@code getAttackAnimationRemainingTicks()}).
 	 */
 	static final class Modelo extends HoglinModel<Hoglin> {
 		private final ModelPart cabeca;
 		boolean cabecaNoGolpe;
+		/** O quanto a cabeça sobe no agressivo (0 a 1, suavizado pelo renderizador). */
+		float levanta;
 
 		Modelo(ModelPart raiz) {
 			super(raiz);
@@ -70,6 +74,11 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 		@Override
 		public void setupAnim(Hoglin mob, float passo, float passada, float idade, float yawCabeca, float pitchCabeca) {
 			super.setupAnim(mob, passo, passada, idade, yawCabeca, pitchCabeca);
+			if (this.levanta > 0F) {
+				// a mesma conta do golpe do HoglinModel, agora a partir da cabeça do agressivo
+				int k = mob.getAttackAnimationRemainingTicks();
+				this.cabeca.xRot = ExpressaoDoHoglin.cabeca(this.levanta, 1.0F - Math.abs(10 - 2 * k) / 10.0F);
+			}
 			if (this.cabecaNoGolpe) {
 				this.cabeca.xRot = (float) (-Math.PI / 9);
 			}
@@ -77,6 +86,8 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 	}
 
 	private final Modelo modelo;
+	private final ModelPart olhoE;
+	private final ModelPart olhoD;
 
 	public RenderizadorDoHoglin(EntityRendererProvider.Context ctx) {
 		this(ctx, ctx.bakeLayer(CamadaDoHoglin.LOCAL));
@@ -88,10 +99,20 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 		ModelPart cabeca = raiz.getChild("head");
 		ModelPart corpo = raiz.getChild("body");
 		ModelPart mandibula = cabeca.getChild("dd_mandibula");
-		this.pecas.registrar("chifre_e", cabeca.getChild("left_horn"), 24, true);
-		this.pecas.registrar("chifre_d", cabeca.getChild("right_horn"), 24, true);
-		this.pecas.registrar("chifre_e_quebrado", cabeca.getChild("dd_presa_quebrada_e"), 24, true);
-		this.pecas.registrar("chifre_d_quebrado", cabeca.getChild("dd_presa_quebrada_d"), 24, true);
+		// os chifres: a base sempre (24 cada), o meio e a ponta opcionais (desligar o meio esconde a ponta, filha dele)
+		for (String lado : new String[] {"e", "d"}) {
+			ModelPart s1 = cabeca.getChild("dd_chifre_" + lado + "_1");
+			ModelPart s2 = s1.getChild("dd_chifre_" + lado + "_2");
+			this.pecas.registrar("chifre_" + lado + "_1", s1, 24, false);
+			this.pecas.registrar("chifre_" + lado + "_2", s2, 24, true);
+			this.pecas.registrar("chifre_" + lado + "_3", s2.getChild("dd_chifre_" + lado + "_3"), 24, true);
+		}
+		this.pecas.registrar("dentes_frente", cabeca.getChild("dd_dentes_frente"), 24, false);
+		this.pecas.registrar("dentes_cima_e", cabeca.getChild("dd_dentes_cima_e"), 4, false);
+		this.pecas.registrar("dentes_cima_d", cabeca.getChild("dd_dentes_cima_d"), 4, false);
+		// os olhos que brilham: desligados aqui, só a camada dos olhos os desenha (os 8 vértices somam à parte, na conta)
+		this.olhoE = this.pecas.registrar("olho_brilho_e", cabeca.getChild("dd_olho_brilho_e"), 4, true);
+		this.olhoD = this.pecas.registrar("olho_brilho_d", cabeca.getChild("dd_olho_brilho_d"), 4, true);
 		this.pecas.registrar("mandibula", mandibula, 24, false);
 		this.pecas.registrar("dentes_e", mandibula.getChild("dd_dentes_e"), 4, false);
 		this.pecas.registrar("dentes_d", mandibula.getChild("dd_dentes_d"), 4, false);
@@ -103,6 +124,22 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 			this.pecas.registrar("costela_d_" + i, corpo.getChild("dd_costela_d_" + i), 24, true);
 			this.pecas.registrar("espinho_" + i, corpo.getChild("dd_espinho_" + i), 24, true);
 		}
+		this.addLayer(new CamadaDoOlhoLeitoso(this, cabeca, this.olhoE, this.olhoD));
+	}
+
+	/** Os chifres de um lado: quantos segmentos, a curva, a abertura e o tamanho do indivíduo (depois do {@code zerar}). */
+	private void chifre(String lado, int segmentos, AparenciaDoHoglin a) {
+		this.pecas.ligar("chifre_" + lado + "_2", segmentos >= 2);
+		this.pecas.ligar("chifre_" + lado + "_3", segmentos >= 3);
+		float sinal = lado.equals("e") ? 1F : -1F;
+		ModelPart s1 = this.pecas.parte("chifre_" + lado + "_1");
+		s1.zRot = sinal * a.chifreAbertura();
+		s1.xRot = a.curvaDoSegmento(1);
+		s1.xScale = a.chifreEscala();
+		s1.yScale = a.chifreEscala();
+		s1.zScale = a.chifreEscala();
+		this.pecas.parte("chifre_" + lado + "_2").xRot = a.curvaDoSegmento(2);
+		this.pecas.parte("chifre_" + lado + "_3").xRot = a.curvaDoSegmento(3);
 	}
 
 	private Info info(Hoglin mob) {
@@ -141,8 +178,8 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 		AparenciaDoHoglin a = info.aparencia;
 		// (2) as partes: tudo ao padrão, e liga o deste indivíduo
 		this.pecas.zerar();
-		this.pecas.ligar(a.chifreEInteiro() ? "chifre_e" : "chifre_e_quebrado", true);
-		this.pecas.ligar(a.chifreDInteiro() ? "chifre_d" : "chifre_d_quebrado", true);
+		this.chifre("e", a.chifreE(), a);
+		this.chifre("d", a.chifreD(), a);
 		this.pecas.ligar("presa_baixa_e", a.presasBaixas());
 		this.pecas.ligar("presa_baixa_d", a.presasBaixas());
 		String flanco = a.costelasAEsquerda() ? "costela_e_" : "costela_d_";
@@ -174,12 +211,15 @@ public class RenderizadorDoHoglin extends MobRenderer<Hoglin, HoglinModel<Hoglin
 		this.modelo.cabecaNoGolpe = forcada != null && golpe > 0F;
 		ExpressaoDoHoglin.Estado estado = ExpressaoDoHoglin.estado(agressivo, golpe);
 		float base = ExpressaoDoHoglin.base(agressivo, a.mandibulaRepouso(), t);
-		info.suave.seguir(base, 0F, 0F, t);
+		// o 2º canal da suavização (no piglin, a sobrancelha) é aqui o quanto a cabeça sobe no agressivo
+		info.suave.seguir(base, agressivo ? 1F : 0F, 0F, t);
+		this.modelo.levanta = info.suave.sobrancelhaE;
 		ModelPart mand = this.pecas.parte("mandibula");
 		mand.xRot = ExpressaoDoHoglin.mandibula(info.suave.mandibula, golpe);
 		mand.zRot = a.mandibulaZ();
 
-		int vertices = VERTICES_DO_JOGO_SEMPRE + this.pecas.vertices();
+		// + os 2 planos do olho que brilha (8 vértices, na passada dos olhos)
+		int vertices = VERTICES_DO_JOGO_SEMPRE + this.pecas.vertices() + 8;
 		info.ultimo = new Ultimo(this.getTextureLocation(mob).toString(), variante(mob, a), this.pecas.ligadas(),
 				estado.name().toLowerCase(Locale.ROOT), (vertices - AparenciaDoHoglin.PLANOS_FIXOS * 4) / 24, vertices);
 
