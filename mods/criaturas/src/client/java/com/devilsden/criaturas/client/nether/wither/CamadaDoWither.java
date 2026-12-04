@@ -42,19 +42,24 @@ public final class CamadaDoWither {
 		MeshDefinition malha = new MeshDefinition();
 		PartDefinition raiz = malha.getRoot();
 
-		// ---- o crânio (a caixa do jogo, 8 × 8 × 8), os dentes de cima e a mandíbula com os de baixo
+		// ---- o crânio (a caixa do jogo, 8 × 8 × 8), os dentes de cima e a mandíbula com os de baixo (a rodada do crítico de arte, 04/12/2026:
+		// a boca de lado a lado, 8 de largura; os dentes de cima num plano 8 × 7 NA FRENTE da mandíbula, com as presas que passam do queixo;
+		// a mandíbula 8 × 2 × 4 DEBAIXO do crânio, a dobradiça atrás, que abre 0,75 rad no ataque)
 		PartDefinition cabeca = raiz.addOrReplaceChild("head",
 				CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.ZERO);
 		cabeca.addOrReplaceChild("dd_dentes_sup",
-				CubeListBuilder.create().texOffs(20, 32).addBox(-3.0F, -2.5F, -4.15F, 6.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
-		// a mandíbula: a dobradiça atrás, debaixo do crânio; o xRot + abre para baixo; desce 1 abaixo do queixo do jogo
+				CubeListBuilder.create().texOffs(24, 40).addBox(-4.0F, -3.0F, -4.75F, 8.0F, 7.0F, 0.0F, NORTE), PartPose.ZERO);
+		// a mandíbula: a dobradiça atrás, logo abaixo do crânio (0,1 de folga: a face de cima não briga com a de baixo do crânio); o xRot + abre
 		PartDefinition mandibula = cabeca.addOrReplaceChild("dd_mandibula",
-				CubeListBuilder.create().texOffs(0, 32).addBox(-3.0F, 0.0F, -4.0F, 6.0F, 2.0F, 4.0F), PartPose.offset(0.0F, -1.0F, -0.5F));
+				CubeListBuilder.create().texOffs(0, 32).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 2.0F, 4.0F), PartPose.offset(0.0F, 0.1F, -0.5F));
 		mandibula.addOrReplaceChild("dd_dentes_inf",
-				CubeListBuilder.create().texOffs(20, 35).addBox(-3.0F, -2.0F, -4.1F, 6.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
-		// o capuz de trapos (o chapéu do jogo, com a folga de 0,5)
-		raiz.addOrReplaceChild("hat",
+				CubeListBuilder.create().texOffs(24, 47).addBox(-4.0F, -3.0F, -4.15F, 8.0F, 3.0F, 0.0F, NORTE), PartPose.ZERO);
+		// o capuz de trapos (o chapéu do jogo, com a folga de 0,5) e a PONTA dele, para trás e para cima (some debaixo do capacete)
+		PartDefinition capuz = raiz.addOrReplaceChild("hat",
 				CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, CAPUZ), PartPose.ZERO);
+		capuz.addOrReplaceChild("dd_capuz_ponta",
+				CubeListBuilder.create().texOffs(40, 40).addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 5.0F),
+				PartPose.offsetAndRotation(0.5F, -8.0F, 2.0F, 0.75F, 0.0F, 0.2F));
 
 		// ---- o corpo (as costelas) e as 2 costelas quebradas para fora (o lugar de cada uma vem do UUID, no quadro)
 		PartDefinition corpo = raiz.addOrReplaceChild("body",
@@ -71,10 +76,15 @@ public final class CamadaDoWither {
 		bracoD.addOrReplaceChild("dd_braco_inteiro_d",
 				CubeListBuilder.create().texOffs(24, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.ZERO);
 		partido(bracoD, "d");
+		// os farrapos pendurados no ombro (o pano em volta do braço de cima: alarga os ombros e desfia embaixo)
+		bracoD.addOrReplaceChild("dd_farrapo_d",
+				CubeListBuilder.create().texOffs(0, 48).addBox(-2.5F, -2.5F, -2.5F, 5.0F, 6.0F, 5.0F), PartPose.ZERO);
 		PartDefinition bracoE = raiz.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0F, 2.0F, 0.0F));
 		bracoE.addOrReplaceChild("dd_braco_inteiro_e",
 				CubeListBuilder.create().texOffs(32, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.ZERO);
 		partido(bracoE, "e");
+		bracoE.addOrReplaceChild("dd_farrapo_e",
+				CubeListBuilder.create().texOffs(0, 48).addBox(-2.5F, -2.5F, -2.5F, 5.0F, 6.0F, 5.0F), PartPose.ZERO);
 
 		// ---- as pernas e a lasca do fêmur (a perna sorteada; as duas dividem a mesma área da textura)
 		PartDefinition pernaD = raiz.addOrReplaceChild("right_leg",

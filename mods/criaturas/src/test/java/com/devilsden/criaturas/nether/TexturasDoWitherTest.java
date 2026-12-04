@@ -16,7 +16,7 @@ import com.devilsden.criaturas.nether.aparencia.AparenciaDoWither;
 
 import org.junit.jupiter.api.Test;
 
-/** As texturas do wither no mod (a especificação 06, seção 7.1): as 8 e a dos olhos existem, 64 × 64, o alfa só 0 ou 255, nenhuma sobra. */
+/** As texturas do wither no mod (a especificação 06, seção 7.1): as 8 e as 8 dos olhos (uma por variante: as órbitas mudam, 04/12/2026) existem, 64 × 64, o alfa só 0 ou 255, nenhuma sobra. */
 class TexturasDoWitherTest {
 	static final String PASTA = "/assets/devilsden_criaturas/textures/entity/nether/wither/";
 
@@ -24,13 +24,13 @@ class TexturasDoWitherTest {
 		Set<String> e = new HashSet<>();
 		for (int i = 0; i < AparenciaDoWither.TEXTURAS; i++) {
 			e.add(String.format("wither_%02d.png", i + 1));
+			e.add(String.format("wither_%02d_olhos.png", i + 1));
 		}
-		e.add("wither_olhos.png");
 		return e;
 	}
 
 	@Test
-	void asNoveExistem() throws Exception {
+	void asDezesseisExistem() throws Exception {
 		for (String n : esperadas()) {
 			try (InputStream in = TexturasDoWitherTest.class.getResourceAsStream(PASTA + n)) {
 				assertNotNull(in, n);

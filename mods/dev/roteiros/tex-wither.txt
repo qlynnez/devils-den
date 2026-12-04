@@ -8,6 +8,10 @@
 # A cena B (o x 40): 2 withers COM a IA contra 3 piglins com a IA (o golpe, a mandibula aberta). A noite SEM LUZ: os olhos de brasa so' nos
 # sorteados, a 8 e a 16 blocos; a fileira dos 6 com os olhos (no x 45, de frente para o sul) e de perto. O /ddc tex estado em cada fase. Um mundo novo; a semente 20261003; as criaturas desligadas;
 # o diretor do Nether pausado.
+# A rodada do critico de arte (04/12/2026): a dupla calmo/agressivo DE PERTO, de frente e de LADO (de lado, os n 0 e 5 da fileira do
+# MINIMO, sem capuz: o capuz tapa o perfil); a fileira de dia a 8 e a 16
+# blocos (a silhueta); a cena C (o x 62 a 92): os withers com o CAPACETE e o PEITORAL de ferro e de ouro, com o capuz e sem, todos com os
+# olhos de brasa, de dia e de noite (o capuz nao fura o capacete, os olhos nao atravessam, o peitoral cobre as costelas quebradas).
 limite 30
 mundo teste_tex_wither 20261003
 comando gamerule doDaylightCycle false
@@ -48,6 +52,14 @@ comando tp @s 10 205 6 0 30
 sincronizar 200
 esperar 30
 foto tex_wither_dia_fileiras
+comando tp @s 10 201.6 0 0 8
+sincronizar 200
+esperar 30
+foto tex_wither_dia_8_blocos
+comando tp @s 10 201.6 -8 0 5
+sincronizar 200
+esperar 30
+foto tex_wither_dia_16_blocos
 comando ddc tex estado 40 tex_wither_dia
 esperar 10
 # de perto: o cranio dos n 0, 1 e 3, calmo e agressivo (a expressao forcada)
@@ -64,6 +76,14 @@ comando tp @s 9.25 200.4 6.3 0 0
 olhar 0 9.25 202.1 8.5
 esperar 20
 foto tex_wither_rosto_n3_calmo
+comando tp @s 16.1 200.4 19 90 0
+olhar 0 13.75 202.0 19
+esperar 20
+foto tex_wither_rosto_min_n0_calmo_lado
+comando tp @s 3.9 200.4 19 -90 0
+olhar 0 6.25 202.0 19
+esperar 20
+foto tex_wither_rosto_min_n5_calmo_lado
 comando ddc tex expressao wither agressivo
 comando tp @s 13.75 200.4 6.3 0 0
 olhar 0 13.75 202.1 8.5
@@ -77,6 +97,14 @@ comando tp @s 9.25 200.4 6.3 0 0
 olhar 0 9.25 202.1 8.5
 esperar 20
 foto tex_wither_rosto_n3_agressivo
+comando tp @s 16.1 200.4 19 90 0
+olhar 0 13.75 202.0 19
+esperar 20
+foto tex_wither_rosto_min_n0_agressivo_lado
+comando tp @s 3.9 200.4 19 -90 0
+olhar 0 6.25 202.0 19
+esperar 20
+foto tex_wither_rosto_min_n5_agressivo_lado
 comando ddc tex expressao wither livre
 # de corpo inteiro a ~2,5 blocos: os n 0 e 1 (a espada), o n 5 (o canhoto) e, na fileira do maximo, o canhoto com o braco partido do outro lado
 comando tp @s 13 200 4.8 0 0
@@ -106,6 +134,48 @@ comando tp @s 10 201.5 26 180 12
 sincronizar 200
 esperar 30
 foto tex_wither_dia_costas
+# ---------------------------------------------------------------- C: a ARMADURA (o capacete e o peitoral de ferro e de ouro)
+comando fill 60 199 0 94 199 20 minecraft:smooth_stone
+comando fill 60 200 0 94 206 20 minecraft:air
+comando dd tex vitrine wither 70 200 10 180 6 equipado capuz olhos
+comando dd tex vitrine wither 84 200 10 180 6 equipado sem_capuz olhos
+sincronizar 300
+comando item replace entity @e[type=minecraft:wither_skeleton,x=70,y=199,z=9,dx=5,dy=4,dz=2] armor.head with minecraft:iron_helmet
+comando item replace entity @e[type=minecraft:wither_skeleton,x=70,y=199,z=9,dx=5,dy=4,dz=2] armor.chest with minecraft:iron_chestplate
+comando item replace entity @e[type=minecraft:wither_skeleton,x=65,y=199,z=9,dx=4.9,dy=4,dz=2] armor.head with minecraft:golden_helmet
+comando item replace entity @e[type=minecraft:wither_skeleton,x=65,y=199,z=9,dx=4.9,dy=4,dz=2] armor.chest with minecraft:golden_chestplate
+comando item replace entity @e[type=minecraft:wither_skeleton,x=84,y=199,z=9,dx=5,dy=4,dz=2] armor.head with minecraft:iron_helmet
+comando item replace entity @e[type=minecraft:wither_skeleton,x=84,y=199,z=9,dx=5,dy=4,dz=2] armor.chest with minecraft:iron_chestplate
+comando item replace entity @e[type=minecraft:wither_skeleton,x=79,y=199,z=9,dx=4.9,dy=4,dz=2] armor.head with minecraft:golden_helmet
+comando item replace entity @e[type=minecraft:wither_skeleton,x=79,y=199,z=9,dx=4.9,dy=4,dz=2] armor.chest with minecraft:golden_chestplate
+comando ddc tex expressao wither olhos
+comando tp @s 70 201.5 5.5 0 10
+sincronizar 200
+esperar 40
+foto tex_wither_armadura_capuz_frente
+comando tp @s 84 201.5 5.5 0 10
+sincronizar 200
+esperar 20
+foto tex_wither_armadura_sem_capuz_frente
+comando tp @s 72.25 200.4 8.2 0 0
+olhar 0 72.25 202.2 10
+esperar 20
+foto tex_wither_armadura_ferro_capuz_perto
+comando tp @s 67.75 200.4 8.2 0 0
+olhar 0 67.75 202.2 10
+esperar 20
+foto tex_wither_armadura_ouro_capuz_perto
+comando tp @s 86.25 200.4 8.2 0 0
+olhar 0 86.25 202.2 10
+esperar 20
+foto tex_wither_armadura_ferro_perto
+comando tp @s 77.5 200.6 10 90 0
+olhar 0 73.75 201.6 10
+esperar 20
+foto tex_wither_armadura_lado
+comando ddc tex estado 40 tex_wither_armadura
+esperar 10
+comando ddc tex expressao wither livre
 # ---------------------------------------------------------------- B: a IA (o golpe, a mandibula aberta no ataque)
 comando fill 34 199 -6 56 199 20 minecraft:smooth_stone
 comando fill 34 200 -6 56 206 20 minecraft:air
@@ -155,5 +225,16 @@ sincronizar 200
 esperar 30
 foto tex_wither_noite_tres_quartos
 comando ddc tex estado 40 tex_wither_noite
+# a armadura de noite: os olhos de brasa debaixo do capacete
+comando ddc tex expressao wither olhos
+comando tp @s 70 201.5 5.5 0 10
+sincronizar 200
+esperar 30
+foto tex_wither_armadura_noite
+comando tp @s 72.25 200.4 8.2 0 0
+olhar 0 72.25 202.2 10
+esperar 20
+foto tex_wither_armadura_noite_perto
+comando ddc tex expressao wither livre
 esperar 20
 sair

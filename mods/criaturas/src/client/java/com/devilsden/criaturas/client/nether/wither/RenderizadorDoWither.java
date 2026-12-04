@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 
@@ -39,6 +40,12 @@ import org.jetbrains.annotations.Nullable;
  * zeradas e as dele ligadas ({@link PecasLigaveis}): o braço DA ARMA (o {@code getMainArm()} no quadro: o canhoto troca o lado) sempre
  * inteiro, o outro inteiro ou partido; (3) a mandíbula: o repouso dele, aberta 0,4 rad no {@code isAggressive()}, suavizada pelo tempo
  * (τ = 2 tiques, a mesma conta do piglin); (4) o desenho do jogo, medido pelo {@code MedidorDoDesenho} quando ligado.
+ * <p>
+ * A SILHUETA (a rodada do crítico de arte, 04/12/2026): a cabeça caída é o {@code zRot} do crânio (o {@code setupAnim} do jogo só mexe no
+ * {@code xRot} e no {@code yRot} dele; o capuz, o capacete e os olhos copiam a pose); a coluna curvada é o {@code crouching} do modelo (o
+ * renderizador do jogo nunca o liga num mob; o {@code setupAnim} faz a pose agachada e o {@code copyPropertiesTo} a passa para a armadura).
+ * Os dois se põem a cada quadro em TODO wither (o modelo é um só). A ARMADURA manda: com o capacete, a ponta do capuz some (furaria o
+ * capacete); com o peitoral, as costelas para fora e os farrapos somem (furariam o peitoral).
  */
 public class RenderizadorDoWither extends SkeletonRenderer implements EstadoDoDesenho {
 	/** O que se guarda de cada wither (morre junto com a entidade). */
@@ -62,6 +69,10 @@ public class RenderizadorDoWither extends SkeletonRenderer implements EstadoDoDe
 		this.pecas.registrar("mandibula", mandibula, 24, false);
 		this.pecas.registrar("dentes_inf", mandibula.getChild("dd_dentes_inf"), 4, false);
 		this.chapeu = this.pecas.registrar("capuz", m.hat, 24, true);
+		// a ponta é filha do capuz: liga com ele e só se desliga debaixo do capacete
+		this.pecas.registrar("capuz_ponta", m.hat.getChild("dd_capuz_ponta"), 24, false);
+		this.pecas.registrar("farrapo_d", m.rightArm.getChild("dd_farrapo_d"), 24, true);
+		this.pecas.registrar("farrapo_e", m.leftArm.getChild("dd_farrapo_e"), 24, true);
 		this.pecas.registrar("costela_1", m.body.getChild("dd_costela_quebrada_1"), 24, true);
 		this.pecas.registrar("costela_2", m.body.getChild("dd_costela_quebrada_2"), 24, true);
 		for (String lado : new String[] {"e", "d"}) {
@@ -91,6 +102,11 @@ public class RenderizadorDoWither extends SkeletonRenderer implements EstadoDoDe
 	private static int variante(AbstractSkeleton mob, AparenciaDoWither a) {
 		Integer v = AparenciaForcada.variante(mob.getType());
 		return v != null ? Math.floorMod(v, AparenciaDoWither.TEXTURAS) : a.textura();
+	}
+
+	/** A variante deste wither (a textura dos olhos acompanha a das órbitas). */
+	int varianteDe(AbstractSkeleton mob) {
+		return variante(mob, this.info(mob).aparencia);
 	}
 
 	/** Os olhos de brasa deste wither? (a {@link CamadaDosOlhosDoWither} pergunta; a expressão forçada {@code olhos}/{@code sem_olhos} das
@@ -138,13 +154,31 @@ public class RenderizadorDoWither extends SkeletonRenderer implements EstadoDoDe
 		} else {
 			this.pecas.ligar("braco_inteiro_" + outro, true);
 		}
+		// a armadura manda: o capacete esconde a ponta do capuz; o peitoral, as costelas para fora e os farrapos
+		boolean capacete = !mob.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
+		boolean peitoral = !mob.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
+		int escondidos = 0;
 		this.pecas.ligar("capuz", a.capuz());
-		if (a.costelas() >= 1) {
-			costela("costela_1", a.costela1());
+		if (a.capuz() && capacete) {
+			this.pecas.ligar("capuz_ponta", false);
+			escondidos += 24;
 		}
-		if (a.costelas() >= 2) {
-			costela("costela_2", a.costela2());
+		if (peitoral) {
+			escondidos += a.costelas() * 24 + (a.farrapos() ? 48 : 0);
+		} else {
+			if (a.costelas() >= 1) {
+				costela("costela_1", a.costela1());
+			}
+			if (a.costelas() >= 2) {
+				costela("costela_2", a.costela2());
+			}
+			this.pecas.ligar("farrapo_d", a.farrapos());
+			this.pecas.ligar("farrapo_e", a.farrapos());
 		}
+		// a silhueta: a cabeça caída e a coluna curvada (postos em todo wither: o modelo é um só)
+		SkeletonModel<AbstractSkeleton> modelo = this.getModel();
+		modelo.head.zRot = a.cabecaZ();
+		modelo.crouching = a.curvado();
 		if (a.lasca()) {
 			this.pecas.ligar(a.lascaAEsquerda() ? "lasca_do_femur_e" : "lasca_do_femur_d", true);
 		}
@@ -163,12 +197,31 @@ public class RenderizadorDoWither extends SkeletonRenderer implements EstadoDoDe
 		ModelPart mand = this.pecas.parte("mandibula");
 		mand.xRot = info.mandibula;
 		mand.zRot = a.mandibulaZ();
+		// a mandíbula DESCE junto quando abre (até 1,2 pixel do modelo no agressivo): de frente, os dentes de baixo saem de trás das presas
+		// e o queixo cai abaixo delas (a 1ª rodada de 04/12/2026, só com o giro de 0,75 rad, ainda saía parecida de frente)
+		float abertura = Math.max(0F, Math.min(1F, (info.mandibula - 0.16F) / (AparenciaDoWither.MANDIBULA_AGRESSIVO - 0.16F)));
+		mand.y = this.pecas.padrao("mandibula").y + AparenciaDoWither.QUEDA_DA_MANDIBULA * abertura;
 
 		boolean olhos = this.temOlhos(mob);
 		// a conta (a mesma do teste): o antebraço e a lasca do partido são filhos e somem com o de cima, por isso não se somam as peças
-		int vertices = a.vertices() + (olhos ? AparenciaDoWither.VERTICES_DOS_OLHOS : 0);
+		int vertices = a.vertices() - escondidos + (olhos ? AparenciaDoWither.VERTICES_DOS_OLHOS : 0);
 		List<String> partes = new ArrayList<>(this.pecas.ligadas());
-		partes.removeIf(n -> n.startsWith("braco_inteiro_"));
+		partes.removeIf(n -> n.startsWith("braco_inteiro_") || n.startsWith("farrapo_"));
+		if (this.pecas.parte("farrapo_d").visible) {
+			partes.add("farrapos");
+		}
+		if (a.capuz() && !capacete) {
+			partes.add("capuz_ponta");
+		}
+		if (a.caida()) {
+			partes.add("cabeca_caida");
+		}
+		if (a.curvado()) {
+			partes.add("curvado");
+		}
+		if (capacete || peitoral) {
+			partes.add("armadura:" + (capacete ? "capacete" : "") + (capacete && peitoral ? "+" : "") + (peitoral ? "peitoral" : ""));
+		}
 		partes.add("braco_da_arma_" + daArma);
 		if (a.mandibulaZ() != 0F) {
 			partes.add("mandibula_torta");

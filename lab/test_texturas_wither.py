@@ -30,12 +30,12 @@ def todas():
 
 @pytest.fixture(scope="module")
 def texturas(todas):
-    return [t for t in todas if t.nome != wither.OLHOS_NOME]
+    return [t for t in todas if not t.nome.endswith(wither.OLHOS_SUFIXO)]
 
 
 @pytest.fixture(scope="module")
 def olhos(todas):
-    return [t for t in todas if t.nome == wither.OLHOS_NOME][0]
+    return [t for t in todas if t.nome.endswith(wither.OLHOS_SUFIXO)]
 
 
 # 1. o determinismo
@@ -50,8 +50,8 @@ def test_conferir_o_arquivo_do_mod():
 
 # 2. os tamanhos e o alfa
 def test_tamanhos_e_alfa(todas):
-    assert len(todas) == 9
-    assert [t.nome for t in todas] == ["wither_%02d" % (i + 1) for i in range(8)] + ["wither_olhos"]
+    assert len(todas) == 16
+    assert [t.nome for t in todas] == ["wither_%02d" % (i + 1) for i in range(8)] + ["wither_%02d_olhos" % (i + 1) for i in range(8)]
     for t in todas:
         assert (t.imagem.width, t.imagem.height) == (64, 64)
         assert set(np.unique(t.tela.rgba[..., 3]).tolist()) <= {0, 255}
@@ -78,7 +78,8 @@ def test_cores_da_paleta(todas):
 def test_brasa_so_nos_olhos(texturas, olhos):
     for t in texturas:
         assert "Brasa" not in t.tela.cores and "Brasa-fraca" not in t.tela.cores, t.nome
-    assert set(olhos.tela.cores) == {"Brasa", "Brasa-fraca"}
+    for o in olhos:
+        assert set(o.tela.cores) == {"Brasa", "Brasa-fraca"}, o.nome
 
 
 # 4. o contraste pela luma (o dono é daltônico)
@@ -128,38 +129,85 @@ def test_contraste_das_rachaduras(texturas):
 
 
 def test_contraste_das_orbitas(texturas):
-    """As órbitas (Preto-fuligem) a >= 30 de luma da borda de osso clareado em volta, em todos os 4 ossos."""
-    for t in texturas:
+    """As órbitas (Preto-fuligem) de cada variante a >= 30 de luma da borda em volta (o osso clareado x2 ou o Branco-osso), nos 4 ossos."""
+    fr = wither._faces("head")["frente"]
+    for i, t in enumerate(texturas):
         lum = _lum(t)
-        fr = wither._faces("head")["frente"]
-        for (ox, oy, ow, oh) in wither.ORBITAS:
+        for (ox, oy, ow, oh) in wither.rosto(i)["orbitas"]:
             dentro = t.tela.mascara_rect(wither._rel(fr, ox, oy, ow, oh)) & (t.tela.rot == comum.OLHO)
             anel = t.tela.mascara_rect(wither._rel(fr, ox - 1, oy - 1, ow + 2, oh + 2)) & ~t.tela.mascara_rect(wither._rel(fr, ox, oy, ow, oh))
-            anel &= t.tela.rot == comum.OSSO
+            # o anel: o osso clareado ou, onde o pedaço que falta (P2) comeu a borda, a borda partida de Branco-osso
+            anel &= t.tela.mascara_rect(fr) & np.isin(t.tela.rot, (comum.OSSO, comum.CICATRIZ))
             assert dentro.sum() > 0 and anel.sum() > 0
             assert float(lum[anel].mean()) - float(lum[dentro].mean()) >= 30, t.nome
 
 
-def test_contraste_dos_dentes(texturas):
-    for t in texturas:
-        lum = _lum(t)
-        for d in t.tela.dentes:
-            if not d["gengiva"].any():
-                continue  # o plano de baixo, sem a gengiva (os dentes saem do osso da mandíbula)
-            g = float(lum[d["gengiva"]].mean())
-            if d["dentes"].any():
-                assert float(lum[d["dentes"]].mean()) - g >= 70
-            if d["podres"].any():
-                assert float(lum[d["podres"]].mean()) - g >= 40
+def test_orbitas_assimetricas():
+    """A correção 1 do crítico (04/12/2026): em cada variante, a órbita grande e a pequena têm tamanhos e alturas diferentes; a grande
+    tem a rachadura até a borda de cima (a linha 0) e passa para o alto; as 8 variantes têm pelo menos 4 rostos diferentes."""
+    rostos = set()
+    for i in range(8):
+        r = wither.rosto(i)
+        (gx, gy, gw, gh), (px, py, pw, ph) = r["orbitas"]
+        assert gw * gh > pw * ph and gy != py, i
+        assert any(y == 0 for _, y in r["rachadura_frente"]) and len(r["rachadura_alto"]) >= 2, i
+        rostos.add(tuple(map(tuple, r["orbitas"])))
+    assert len(rostos) >= 4
 
 
-def test_olhos_nas_orbitas(olhos):
-    """A brasa cai EXATAMENTE nas órbitas das 8 texturas (o mesmo lugar), e o resto da textura dos olhos é transparente."""
+def test_sem_gengiva_e_dentes_contra_a_boca(texturas):
+    """A correção 1 (b): nenhuma Gengiva-escura (a faixa contínua era o "sorriso de batom"); a boca de lado a lado no fundo de
+    Preto-fuligem; os dentes a >= 100 de luma do fundo escuro."""
     fr = wither._faces("head")["frente"]
-    for (ox, oy, ow, oh) in wither.ORBITAS:
-        m = olhos.tela.mascara_rect(wither._rel(fr, ox, oy, ow, oh))
-        assert (olhos.tela.rgba[m, 3] == 255).all()
-    assert int((olhos.tela.rgba[..., 3] == 255).sum()) <= 64
+    for t in texturas:
+        assert "Gengiva-escura" not in t.tela.cores, t.nome
+        lum = _lum(t)
+        bx, by, bw, bh = wither.BOCA
+        boca = t.tela.mascara_rect(wither._rel(fr, bx, by + 1, bw, bh - 1))
+        assert (t.tela.rot[boca] == comum.BOCA).all(), t.nome
+        fundo = float(lum[boca].mean())
+        for d in t.tela.dentes:
+            if d["dentes"].any():
+                assert float(lum[d["dentes"]].mean()) - fundo >= 100, t.nome
+
+
+def test_presas_passam_do_queixo(texturas):
+    """A correção 1 (c): 2 ou 3 presas no plano de cima, que descem além da linha do queixo (o plano vai de y -3 a +4)."""
+    for t in texturas:
+        sup = t.tela.dentes[0]
+        assert sup["para_baixo"] and 2 <= len(sup["presas"]) <= 3, t.nome
+        for c in sup["presas"]:
+            assert sup["comprimentos"][c] > wither.LINHA_DO_QUEIXO, (t.nome, c)
+        normais = [v for k, v in sup["comprimentos"].items() if k not in sup["presas"]]
+        assert normais and max(normais) <= 3, t.nome
+
+
+def test_branco_so_encostado_no_escuro(texturas):
+    """A correção 4: a borda de Branco-osso de toda rachadura encosta num pixel escuro dela (nada de ponto branco solto)."""
+    for t in texturas:
+        for f in t.tela.fraturas:
+            if f["claro"].any():
+                assert not (f["claro"] & ~wither._vizinhos4(f["escuro"])).any(), t.nome
+
+
+def test_p1_e_p2_diferem_pela_forma(texturas):
+    """A correção 8: o P2 tem o pedaço que falta VISÍVEL DE FRENTE (>= 6 pixels na face da frente); o P1, a carne seca em manchas
+    grandes (>= 4 vezes a área do P2 do mesmo osso)."""
+    for i in range(0, 8, 2):
+        p1, p2 = texturas[i], texturas[i + 1]
+        assert not p1.legenda["pedaco_que_falta"] and p2.legenda["pedaco_de_frente_px"] >= 6, p2.nome
+        assert p1.legenda["carne_seca_px"] >= 4 * max(1, p2.legenda["carne_seca_px"]), (p1.nome, p2.nome)
+
+
+def test_olhos_nas_orbitas(texturas, olhos):
+    """A brasa de cada variante cai EXATAMENTE nas órbitas dela, e o resto da textura dos olhos é quase todo transparente."""
+    fr = wither._faces("head")["frente"]
+    for i, o in enumerate(olhos):
+        for (ox, oy, ow, oh) in wither.rosto(i)["orbitas"]:
+            m = o.tela.mascara_rect(wither._rel(fr, ox, oy, ow, oh))
+            assert (o.tela.rgba[m, 3] == 255).all()
+            assert (texturas[i].tela.rot[m] == comum.OLHO).all()
+        assert int((o.tela.rgba[..., 3] == 255).sum()) <= 80
 
 
 # 5. a variedade
@@ -174,6 +222,7 @@ def test_nenhum_par_quase_igual(texturas):
 
 
 def test_metade_com_trapos_e_metade_com_o_pedaco(texturas):
+    assert len(texturas) == 8
     assert sum(1 for t in texturas if t.legenda["trapos"]) == 4
     assert sum(1 for t in texturas if t.legenda["pedaco_que_falta"]) == 4
 
