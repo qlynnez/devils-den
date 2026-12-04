@@ -1,0 +1,51 @@
+# A retexturizacao dos mobs do Nether: a DENSIDADE 1x CONTRA 2x do piglin (03/12/2026; a especificacao 06, decisao 6 e 7.4, com a correcao
+# 15 dos criticos). O mesmo piglin (a vitrine de 3, as variantes 0, 1 e 2, sem equipamento), primeiro com a textura 1x do mod (128 x 64) e
+# depois com a 2x (256 x 128, a do mod dev: devilsden_dev:textures/entity/nether/piglin/piglin_NN_2x.png, gerada pelo
+# lab/gera_texturas_nether.py --escala 2), na MESMA camera: de perto (~1,7 bloco, o rosto do do meio) e a 6 blocos. A prancha lado a lado
+# vai ao dono (a pergunta 13.1). A copia tex-comparar-escala-shader tem o mesmo com o shader (as fotos texs_*).
+limite 15
+mundo teste_tex_escala 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 8
+comando tp @s 10 200 0 0 10
+sincronizar 2000
+esperar 100
+comando fill 0 199 -6 20 199 16 minecraft:smooth_stone
+comando fill 0 200 -6 20 206 16 minecraft:air
+comando kill @e[type=!player,distance=..60]
+sincronizar 200
+comando dd tex vitrine piglin 10 200 8 180 3
+sincronizar 300
+esperar 40
+# 1x: as 3 com a textura 0
+comando ddc tex variante piglin 0
+comando ddc tex expressao piglin calmo
+comando tp @s 10 200 6.3 0 0
+olhar 0 10 201.65 8
+esperar 20
+foto tex_escala_1x_perto
+comando tp @s 10 200.5 2 0 5
+olhar 0 10 201.2 8
+esperar 20
+foto tex_escala_1x_longe
+# 2x
+comando ddc tex variante piglin 0 2x
+comando tp @s 10 200 6.3 0 0
+olhar 0 10 201.65 8
+esperar 20
+foto tex_escala_2x_perto
+comando tp @s 10 200.5 2 0 5
+olhar 0 10 201.2 8
+esperar 20
+foto tex_escala_2x_longe
+comando ddc tex estado 20 tex_escala
+comando ddc tex variante piglin livre
+comando ddc tex expressao piglin livre
+esperar 20
+sair

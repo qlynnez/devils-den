@@ -129,8 +129,8 @@ Os ajustes que o dono listou:
 
 > Fiel ao que o dono ditou. Ele aceitou as 3 propostas do agente para o medo (menos carvão no drop do piglin; a luz na mão que
 > gasta: o lampião gasta o tempo na mão e a tocha segurada queima e apaga; as criaturas que, perto, insistem em chegar e têm a chance
-> de apagar a luz da mão) e pediu para **começar pela retexturização das criaturas**, antes dos outros pontos. Ainda não começou: o
-> agente levou a estimativa ao dono primeiro ([[estimar-custo-antes]]).
+> de apagar a luz da mão) e pediu para **começar pela retexturização das criaturas**, antes dos outros pontos. O agente levou a
+> estimativa ao dono primeiro ([[estimar-custo-antes]]); começou em 03/12/2026, pela versão completa (abaixo).
 
 - Nada da textura padrão do jogo: texturas mais assustadoras.
 - **Os piglins:** mais dentes, diversas expressões faciais, machucados no rosto e pelo corpo; uma característica mais horrenda,
@@ -141,3 +141,7 @@ Os ajustes que o dono listou:
 - **Os hoglins e os wither skeletons:** a mesma coisa.
 - O motivo, nas palavras do dono: os elementos de terror da retexturização ajudam a ambientação, junto dos outros itens já
   comentados.
+- **A escolha do dono (03/12/2026):** "Pode começar pela versão completa": as texturas nossas, os modelos novos (os dentes, as presas,
+  a mandíbula com volume) e as variações por indivíduo; os sons ficam fora. A especificação, com as 20 correções dos críticos:
+  [[06-retexturizacao-especificacao]]. A base e o piglin no ramo `tex-base` (03/12/2026); o ghast, o hoglin e o wither skeleton nas
+  frentes paralelas; nada no main até o dono aprovar as fotos.

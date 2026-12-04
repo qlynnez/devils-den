@@ -23,5 +23,7 @@ public class DevilsDenCriaturasClient implements ClientModInitializer {
 		CamadaDasLuzes.registrar();
 		// a J3 (26/11/2026): a cena do susto que mata no escuro, só na tela da vítima (o pacote devilsden_criaturas:susto)
 		SustoNaTela.iniciar();
+		// a retexturização dos mobs do Nether (03/12/2026): os desenhos nossos do piglin (e, pelas frentes, do ghast, do hoglin e do wither)
+		com.devilsden.criaturas.client.nether.RegistroDoNether.registrar();
 	}
 }

@@ -1,7 +1,7 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
 atualizado: 03/12/2026
-cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido)
+cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
 # As criaturas da noite (o mod Criaturas)
@@ -3390,7 +3390,128 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
   sorteada pelo UUID (24 a 40 acima do chão), e o teste ganhou a trilha no log `[e4_ghast]` (a posição e o ponto a cada 30 tiques) para
   a próxima falha; a asserção não mudou.
 
+## 12. A retexturização dos mobs do Nether (o Topo do Nether, 03/12/2026)
+
+> O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md`, "O pedido da retexturização das criaturas" ("Pode começar pela versão
+> completa", 03/12/2026). A especificação, com as 20 correções dos críticos: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md`.
+> Os sons ficam fora. Esta seção descreve o ramo `tex-base` (a base e o piglin); o ghast, o hoglin e o wither skeleton escrevem as
+> suas (12.3 a 12.5) nas frentes paralelas. Nada está no main.
+
+### 12.1 A base
+
+- **Os renderizadores do jogo continuam, com modelos NOSSOS.** O `RegistroDoNether.registrar()` (chamado no
+  `DevilsDenCriaturasClient`, depois do `SustoNaTela`) chama o `registrarPiglin()`, o `registrarGhast()`, o `registrarHoglin()` e o
+  `registrarWither()`, cada um delegando ao `Registro<Criatura>` do pacote dele (`client/nether/<criatura>/`); os 3 últimos nascem
+  vazios. Cada renderizador nosso é posto pelo `EntityRendererRegistry` da Fabric no lugar do do jogo, herda do do jogo e assa a NOSSA
+  `LayerDefinition` (registrada pelo `EntityModelLayerRegistry`, que recusa a mesma camada duas vezes), com os nomes de partes que o
+  modelo do jogo exige; as partes novas (`dd_*`) são FILHAS das do jogo, então a animação, o item na mão, a armadura e o que vai na
+  cabeça continuam os do jogo.
+- **A variação pelo UUID** (`nether/aparencia/VariacaoDoNether`, no `main`, sem classe do cliente): `mistura(uuid, sal)` é o
+  finalizador do SplitMix64 sobre `msb ^ rotl(lsb, 29) ^ (sal.hashCode() × φ64)`, mais uma rodada; `unidade`, `indice`, `chance` e
+  `faixa` partem dela. Um sal fixo por traço (`"piglin/presas"`...). Nada vai à rede nem ao save: o mesmo mob tem a mesma cara em todo
+  cliente e no servidor (o `/dd tex vitrine` usa a mesma conta). Os valores de 5 UUIDs estão gravados no `VariacaoDoNetherTest`: mudar a
+  conta muda a cara dos mobs em todos os saves.
+- **As partes que ligam e desligam** (`client/nether/PecasLigaveis`): cada parte nossa é registrada com a pose do molde (`storePose`), os
+  vértices e se é opcional; o `zerar()`, a cada quadro, volta TODAS à pose, à escala 1 e ao visível padrão (a correção 5: o modelo é um
+  só para todos os mobs do tipo, e o que um indivíduo mexe não pode vazar para o próximo).
+- **O último desenho** (`client/nether/EstadoDoDesenho`, a interface que cada renderizador nosso implementa): a textura, a variante, as
+  partes, a expressão, os cubos e os vértices do último quadro de cada entidade; o `/ddc tex estado` lê daí.
+- **As texturas** (`client/nether/TexturasDoNether`): `devilsden_criaturas:textures/entity/nether/<criatura>/<criatura>_NN.png`, geradas
+  pelo `lab/gera_texturas_nether.py` ([[01-ambiente]]): do ZERO por código (o ruído de semente fixa, as formas, a paleta), na UV dos
+  NOSSOS modelos; nenhum PNG da Mojang é lido (o pytest prova). As cores estão pelo nome e pelo número na especificação, 3.2.
+- **Só para as fotos** (`client/nether/AparenciaForcada`): a variante, a expressão e a textura trocada, por tipo; vazia, não faz nada.
+  Os comandos que a mexem (`/ddc tex variante` e `/ddc tex expressao`) estão no mod dev ([[05-ferramentas-de-teste]]).
+- **O medidor** (`client/MedidorDoDesenho`, 2.11): o `ligado()` ficou público e ganhou o `contarNether(tipo, nanos, vértices)`; a cada
+  10 s, com o arquivo `devilsden_medir_criaturas` na `run`, a linha `[devilsden_criaturas] o desenho do Nether (N quadros): X ms por
+  quadro; piglin ...` (o tempo do `render` do nosso renderizador, as chamadas por quadro e os vértices pela conta).
+- **O medido** (03/12/2026): o `tex-desempenho` (a laje em y 200, a câmera parada, a distância 12, 854 × 480, sem
+  o VSync e sem o teto; a máquina SOZINHA pelo `maquina_sozinha.sh`, 20:45 a 21:11) no worktree do main `eb89fa61` (o desenho do jogo) e
+  no `tex-base` (o nosso), com o pacote (`-Pdevilsden.render=sodium` e `=iris` com o degrau alto). O quadro em ms (a mediana / o p99):
+
+| piglins na tela | main, Sodium | tex-base, Sodium | main, Iris | tex-base, Iris |
+|---|---|---|---|---|
+| 0 | 0,39 / 1,53 | 0,39 / 1,59 | 6,62 / 7,83 | 6,49 / 7,73 |
+| 12 | 0,79 / 2,19 | 0,82 / 2,13 | 6,91 / 9,93 | 6,61 / 10,59 |
+| 24 | 1,04 / 2,34 | 1,23 / 2,61 | 7,33 / 10,86 | 7,32 / 11,16 |
+| 48 | 1,65 / 2,93 | 1,97 / 3,38 | 8,07 / 13,93 | 7,86 / 14,20 |
+| 60 | 1,95 / 3,31 | 2,20 / 3,57 | 8,50 / 15,55 | 8,41 / 15,43 |
+| a cidade cheia (48 piglins, 3 ghasts, 4 hoglins, 4 withers) | 2,09 / 3,52 | 2,17 / 3,64 | 8,57 / 15,58 | 8,58 / 15,12 |
+
+  Com 60 piglins, o nosso custa **+0,25 ms na mediana e +0,26 ms no p99 com o Sodium** (494 → 439 FPS) e nada que se separe do ruído
+  com o Iris (−0,09 e −0,12 ms; a placa manda): **a régua da especificação (+1,0 ms na mediana, +2,0 ms no p99) passa nos dois.** O
+  `MedidorDoDesenho` (o `render` inteiro do nosso, o do jogo dentro): com o Sodium, 50 a 60 piglins desenhados por quadro em **1,04 a
+  1,25 ms** (~21 µs por piglin); com o Iris, 100 a 120 desenhos por quadro (a passada da sombra desenha de novo) em **3,4 a 4,1 ms**
+  (~34 µs por desenho). ⚑ Este número passa da régua "≤ 2,5 ms por quadro" da especificação, que não contava a passada da sombra; o
+  main não tem o medidor do Nether para comparar, e o quadro inteiro não mudou: a decisão fica com o dono (a pendência da 12.2).
+
+### 12.2 O piglin
+
+- **O desenho** (`client/nether/piglin/`): o `RenderizadorDoPiglin extends PiglinRenderer` com a `CamadaDoPiglin` (128 × 64), registrado
+  para o `PIGLIN` e o `PIGLIN_BRUTE` (cada um com as camadas de armadura dele); o `ZOMBIFIED_PIGLIN` continua o do jogo (não nasce no
+  ermo; a pergunta 13.2 ao dono). A malha nasce do ZERO com os 14 nomes que o `PiglinModel` e o `PlayerModel` exigem (`head` com
+  `left_ear` e `right_ear`; `hat`, `ear` e `cloak` vazios; o corpo, a jaqueta, os braços, as mangas, as pernas e as calças nas medidas
+  e nos pivôs do jogo), para nenhuma UV do jogo sobrar. As orelhas do jogo viram pivôs vazios e as nossas (a inteira e a rasgada) são
+  filhas deles: acompanham o balanço do `setupAnim`.
+- **As partes novas** (a tabela inteira na especificação, 4.1): o focinho; a mandíbula com volume (7 × 2 × 3, pivô no fundo da boca), com
+  as presas (ou o toco da quebrada) e os dentes de baixo como filhos, que abrem com ela; os dentes de cima num plano de 1 face; as 2
+  sobrancelhas (pivô na ponta de dentro); o tumor (de um lado); a estaca atravessada no corpo; a tanga (um plano); a ombreira no braço
+  de fora da arma (pelo `getMainArm()`). As presas do jogo saíram.
+- **O tipo do desenho:** o `PlayerModel` do jogo desenha o piglin com o `RenderType.entityTranslucent`; com o Iris, a cabeça contra o
+  céu SUMIA (as fotos de 03/12/2026, 20:28). O `getRenderType` do nosso devolve o `entityCutoutNoCull` (o do zumbi e do esqueleto do
+  jogo, também sem o descarte das faces de trás): o plano de 1 face aparece dos dois lados e o alfa 0/255 recorta. O invisível e o
+  contorno seguem os do jogo.
+- **O que o UUID decide** (`AparenciaDoPiglin`, PROPOSTA, a pergunta 13.6): a textura (12 = 4 peles × 3 roupas); as presas (as duas 55%,
+  uma quebrada 30% com o lado sorteado, nenhuma 15%); a orelha rasgada (30% de cada lado); o tumor (25%; o lado, e o deslocamento y ±1,5
+  e z ±2); a estaca (15%; o lado); a ombreira (30%); a tanga (40%); as mangas (70%); a mandíbula em repouso (0,05 a 0,20 rad), torta (o
+  `zRot` ±0,12) em 25%; as sobrancelhas (−0,15 a +0,25 rad, cada uma). Medido em 100.000 UUIDs: ≥ 4.000 combinações discretas e a mais
+  comum ≤ 1%.
+- **As 12 texturas** (o `lab/texturas_nether/piglin.py`): a variante i tem a pele i ÷ 3 e a roupa i mod 3. As peles: Rosa-cadáver
+  `#A8706C` (168, 112, 108), Pardo-sujo `#86624E` (134, 98, 78), Cinza-rosado `#8C7A77` (140, 122, 119) e Vermelho-queimado `#7A3B31`
+  (122, 59, 49). As roupas: R1, os trapos de Pano-cinza-sujo `#55504A` (85, 80, 74) com buracos e as mangas e as calças cortadas; R2, o
+  colete de Couro-podre `#3E2A1C` (62, 42, 28) aberto, com as tiras em X e a fivela de Ouro-sujo `#8A7330` (138, 115, 48); R3, a cota de
+  faixas de Ferrugem `#6B3A1F` (107, 58, 31) e Couro-podre, com os rebites, o anel de Ouro-sujo num braço e as joelheiras. Em cada uma,
+  pela semente: as feridas (2 a 5 na cabeça, 3 a 8 no corpo; o miolo a ≥ 36 de luma da pele, para cima ou para baixo), as cicatrizes, as
+  pústulas de Pus-sujo `#9C8A3A` (156, 138, 58), os 2 olhos (a íris, o injetado, a órbita vazia, o inchado), a boca de Preto-fuligem
+  `#1A1414` (26, 20, 20) e Gengiva-escura `#5E1A26` (94, 26, 38), os dentes de Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de
+  Dente-podre `#6F5E33` (111, 94, 51), as narinas (a rasgada em 1 de cada 3), o brinco de Ouro-sujo em metade.
+- **As expressões** (`ExpressaoDoPiglin`): o calmo (a mandíbula no repouso, respirando: + 0,03 · sen(t · 0,08)); o agressivo (o
+  `isAggressive()` ou a pose de golpe ou de besta: a mandíbula a 0,45 com o tremor 0,05 · sen(t · 0,9), as sobrancelhas franzidas +0,30);
+  o pânico (a MESMA conta do servidor, `NoiteDoNether.emPanico(uuid.hashCode(), dayTime)`, só no mundo do ermo: a mandíbula a 0,35 parado
+  e 0,45 correndo, as sobrancelhas levantadas −0,35). O agressivo vence. A troca se suaviza pelo TEMPO (a fração 1 − e^(−Δt/2), em
+  tiques: 95% em 6 tiques em qualquer FPS); o estado fica num `WeakHashMap` por entidade dentro do renderizador.
+- **A conta dos vértices:** o piglin do jogo, 16 cubos = 384; o nosso, de 368 (15 cubos e 2 planos) a 540 (22 cubos e 3 planos, +41%).
+  O teto: 540.
+- **Os testes:** o `VariacaoDoNetherTest`, o `AparenciaDoPiglinTest`, o `ExpressaoDoPiglinTest` e o `TexturasDoPiglinTest` (15, no
+  `:criaturas:test`); o `lab/test_texturas_nether.py` (12).
+- **O medido no jogo** (03/12/2026): as rodadas `tex-piglin` (20:38 a 20:40), `tex-piglin-shader` (20:34 a 20:37) e
+  `tex-comparar-escala` e `-shader` (20:40 a 20:44), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex
+  estado`: de dia, **24 de 24** piglins com o renderizador nosso, as **12 variantes** vistas, **0 texturas do jogo**, os vértices na média
+  446 e no máximo **540** (o teto); à noite, 28 de 28 piglins e 1 de 1 bruto, o mesmo; com a IA, 8 de 8 piglins e o bruto (o wither
+  skeleton, que é a frente 12.5, ainda o do jogo). A armadura de ouro, o capacete, a besta e a espada no lugar; os piglins com a IA
+  atacam o wither skeleton. ⚑ A 1ª rodada com o Iris (20:28) mostrou os piglins SEM a cabeça contra o céu: o tipo do desenho do jogo
+  (o `entityTranslucent`); o nosso passou ao `entityCutoutNoCull` e a rodada das 20:34 mostrou as cabeças inteiras. As pranchas, com as
+  cores pelo nome e pelo número: `tex-piglin-prancha.jpg`, `-rostos`, `-shader`, `-armados`, `-noite` e `-comparar-escala`, na pasta
+  `docs/design/estudos/topo-do-nether/`.
+
+### 12.3 O ghast
+
+A frente do ghast escreve abaixo desta linha.
+
+Fim da 12.3.
+
+### 12.4 O hoglin
+
+A frente do hoglin escreve abaixo desta linha.
+
+Fim da 12.4.
+
+### 12.5 O wither skeleton
+
+A frente do wither escreve abaixo desta linha.
+
+Fim da 12.5.
+
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
-criatura com o Sodium e o Iris) · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
+criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
 [[../aprendizados/a-base-nova-confere-todas-as-emendas]] (a emenda das ações com a base, nos dois lados)   Origem: [[pedido-alpha-jogavel]] ·
 [[virus-noturno-e-dia-z]] · [[sem-mobs-comuns]] · [[medido-no-jogo-vale]]
