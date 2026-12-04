@@ -160,3 +160,12 @@ Os ajustes que o dono listou:
 - **Os anjos adormecidos** (ditado "sleeping angels"): estátuas de anjo que, à noite, conseguem se mexer e só ficam paradas quando o
   jogador olha para elas.
 - Com variações: que não seja sempre a mesma criatura com a mesma textura.
+
+**A resposta do dono à estimativa (04/12/2026): "Pode fazer as três juntas, do jeito que você propôs".** A proposta do agente, que
+passa a valer: o dragão deformado ~1 para cada 3 ghasts, voando alto sobre as cidades, mergulha para morder e arranhar e sobe, sem
+fogo (asas rasgadas, uma ou duas cabeças meio fundidas, pescoço torto, couro da paleta do Nether); as gárgulas paradas como pedra no
+alto dos prédios de dia, acordam à noite, descem planando e atacam, voltam ao poleiro e petrificam ao amanhecer (chifres, asas,
+rostos e pedras diferentes); os anjos adormecidos como estátuas nas praças, igrejas e cemitérios, imóveis de dia, à noite andando só
+quando ninguém olha, atacando ao chegar perto (asas quebradas, rosto rachado ou sem rosto, mãos nos olhos, pedra suja). A luz afasta
+as gárgulas e o dragão, não os anjos (só o olhar os para); o anjo ataca e machuca. As gárgulas e os anjos só num mundo novo. Estimado:
+16 a 22% da semanal, 20 a 30 h de máquina; uma versão só (a 0.2.8) no fim, depois o 07-sons atualizado.
