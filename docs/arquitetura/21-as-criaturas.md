@@ -3446,16 +3446,22 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
 
 ### 12.2 O piglin
 
+> O piglin foi feito em 03/12/2026 (o commit e7031167) e REFEITO no mesmo dia pelo ajuste do crítico de arte (as 10 correções; o
+> motivo dele: "à primeira vista a criatura ainda é o homem-porco rosa do jogo com manchas vermelhas"). O ajuste foi conferido nas
+> fotos e fechado em 04/12/2026. Esta seção descreve o estado depois do ajuste; o que mudou está em "O ajuste do crítico", abaixo.
+
 - **O desenho** (`client/nether/piglin/`): o `RenderizadorDoPiglin extends PiglinRenderer` com a `CamadaDoPiglin` (128 × 64), registrado
   para o `PIGLIN` e o `PIGLIN_BRUTE` (cada um com as camadas de armadura dele); o `ZOMBIFIED_PIGLIN` continua o do jogo (não nasce no
   ermo; a pergunta 13.2 ao dono). A malha nasce do ZERO com os 14 nomes que o `PiglinModel` e o `PlayerModel` exigem (`head` com
   `left_ear` e `right_ear`; `hat`, `ear` e `cloak` vazios; o corpo, a jaqueta, os braços, as mangas, as pernas e as calças nas medidas
   e nos pivôs do jogo), para nenhuma UV do jogo sobrar. As orelhas do jogo viram pivôs vazios e as nossas (a inteira e a rasgada) são
   filhas deles: acompanham o balanço do `setupAnim`.
-- **As partes novas** (a tabela inteira na especificação, 4.1): o focinho; a mandíbula com volume (7 × 2 × 3, pivô no fundo da boca), com
-  as presas (ou o toco da quebrada) e os dentes de baixo como filhos, que abrem com ela; os dentes de cima num plano de 1 face; as 2
-  sobrancelhas (pivô na ponta de dentro); o tumor (de um lado); a estaca atravessada no corpo; a tanga (um plano); a ombreira no braço
-  de fora da arma (pelo `getMainArm()`). As presas do jogo saíram.
+- **As partes novas** (a tabela na especificação, 4.1, e o `UV` do `lab/texturas_nether/piglin.py`, que é o espelho da `CamadaDoPiglin`):
+  o focinho; a BOCA LARGA: a goela (um plano de 8 × 4 de Preto-fuligem, no fundo), a fileira de cima (um plano de 8 × 3 pendurado
+  debaixo do focinho) e a mandíbula (8 × 2 × 3, a dobradiça atrás), com a fileira de baixo (8 × 3), as presas e os tocos como filhos,
+  que abrem com ela; as 2 sobrancelhas como o OSSO DA TESTA (4 × 1 × 1, metade enterrada: sai 0,5); o tumor (3 × 4 × 4, sai 2,5 do
+  lado da cabeça); a estaca (2 × 2 × 16, atravessada no tronco: sai 6 de cada lado); a tanga (um plano); a ombreira no braço de fora
+  da arma (pelo `getMainArm()`). As presas do jogo saíram.
 - **O tipo do desenho:** o `PlayerModel` do jogo desenha o piglin com o `RenderType.entityTranslucent`; com o Iris, a cabeça contra o
   céu SUMIA (as fotos de 03/12/2026, 20:28). O `getRenderType` do nosso devolve o `entityCutoutNoCull` (o do zumbi e do esqueleto do
   jogo, também sem o descarte das faces de trás): o plano de 1 face aparece dos dois lados e o alfa 0/255 recorta. O invisível e o
@@ -3465,33 +3471,94 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
   e z ±2); a estaca (15%; o lado); a ombreira (30%); a tanga (40%); as mangas (70%); a mandíbula em repouso (0,05 a 0,20 rad), torta (o
   `zRot` ±0,12) em 25%; as sobrancelhas (−0,15 a +0,25 rad, cada uma). Medido em 100.000 UUIDs: ≥ 4.000 combinações discretas e a mais
   comum ≤ 1%.
-- **As 12 texturas** (o `lab/texturas_nether/piglin.py`): a variante i tem a pele i ÷ 3 e a roupa i mod 3. As peles: Rosa-cadáver
-  `#A8706C` (168, 112, 108), Pardo-sujo `#86624E` (134, 98, 78), Cinza-rosado `#8C7A77` (140, 122, 119) e Vermelho-queimado `#7A3B31`
-  (122, 59, 49). As roupas: R1, os trapos de Pano-cinza-sujo `#55504A` (85, 80, 74) com buracos e as mangas e as calças cortadas; R2, o
-  colete de Couro-podre `#3E2A1C` (62, 42, 28) aberto, com as tiras em X e a fivela de Ouro-sujo `#8A7330` (138, 115, 48); R3, a cota de
-  faixas de Ferrugem `#6B3A1F` (107, 58, 31) e Couro-podre, com os rebites, o anel de Ouro-sujo num braço e as joelheiras. Em cada uma,
-  pela semente: as feridas (2 a 5 na cabeça, 3 a 8 no corpo; o miolo a ≥ 36 de luma da pele, para cima ou para baixo), as cicatrizes, as
-  pústulas de Pus-sujo `#9C8A3A` (156, 138, 58), os 2 olhos (a íris, o injetado, a órbita vazia, o inchado), a boca de Preto-fuligem
-  `#1A1414` (26, 20, 20) e Gengiva-escura `#5E1A26` (94, 26, 38), os dentes de Dente-amarelado `#CDBB8A` (205, 187, 138) com os podres de
-  Dente-podre `#6F5E33` (111, 94, 51), as narinas (a rasgada em 1 de cada 3), o brinco de Ouro-sujo em metade.
+- **O bruto** (`AparenciaDoPiglin.deBruto`, desde o ajuste): as mesmas contas e, por cima, a textura dele (as 4 da couraça R4, uma por
+  pele: o arquivo `12 + textura ÷ 3`, os `piglin_13` a `piglin_16`), a mandíbula maior (a escala de 1,15 a 1,35 do indivíduo, pelo pivô:
+  os dentes e as presas crescem junto) e SEMPRE uma peça que quebra a silhueta (a estaca em 55%, senão o tumor). Na textura, 2 feridas
+  a mais, 3 a 4 costuras (o piglin 1 a 2) e 4 a 6 cicatrizes (o piglin 0 a 2).
+- **As 16 texturas** (o `lab/texturas_nether/piglin.py`): a variante i (de 0 a 11) tem a pele i ÷ 3 e a roupa i mod 3; as 4 do bruto
+  têm a pele e a R4. As peles e a distância de cor (ΔE CIEDE2000) de cada uma à pele do piglin do jogo, **#D59574 (213, 149, 116)**
+  (a mediana da cabeça dele, lida do jar do cliente SÓ para medir, na `delta_das_peles`; nenhum pixel do jogo entra na nossa):
+
+  | a pele | o hex | o RGB | a luma | o ΔE ao jogo | as variantes |
+  |---|---|---|---|---|---|
+  | Lívido-arroxeado | `#64586E` | (100, 88, 110) | 92,1 | **36,8** | 0 a 2 e o bruto `piglin_13` |
+  | Verde-pútrido | `#626C54` | (98, 108, 84) | 104,1 | **34,1** | 3 a 5 e o `piglin_14` |
+  | Cinza-azulado-morto | `#5C646C` | (92, 100, 108) | 98,9 | **35,3** | 6 a 8 e o `piglin_15` |
+  | Pardo-necrosado | `#604A42` | (96, 74, 66) | 78,1 | **35,6** | 9 a 11 e o `piglin_16` |
+
+  Entre elas, o ΔE vai de 13,4 (o Lívido-arroxeado e o Cinza-azulado-morto) a 29,8 (o Lívido-arroxeado e o Verde-pútrido). As de ANTES do
+  ajuste, medidas pela mesma conta: Rosa-cadáver `#A8706C` (168, 112, 108) **16,4**, Pardo-sujo `#86624E` (134, 98, 78) **21,8**,
+  Cinza-rosado `#8C7A77` (140, 122, 119) **19,4** e Vermelho-queimado `#7A3B31` (122, 59, 49) 35,2. A régua do pytest: cada pele a
+  ≥ 25 do jogo e ≥ 10 entre si. As roupas: R1, os trapos de Pano-cinza-sujo `#55504A` (85, 80, 74) com buracos e as mangas e as calças
+  cortadas; R2, o colete de Couro-podre `#3E2A1C` (62, 42, 28) aberto, com as tiras em X e a fivela de Ouro-sujo `#8A7330` (138, 115,
+  48); R3, a cota de faixas de Ferrugem `#6B3A1F` (107, 58, 31) e Couro-podre, com os rebites (`#7B4324`, (123, 67, 36)), o anel de
+  Ouro-sujo num braço e as joelheiras; R4 (o bruto), a couraça de couro escuro `#2B1D14` (43, 29, 20) com 2 placas de Ferrugem no
+  peito, a placa grande nas costas, o cinto com a fivela de Ouro-sujo, os braços NUS e as joelheiras.
+- **O rosto** (em cada textura, pela semente): os 2 olhos de **3 × 2** texels com a órbita funda de Preto-fuligem `#1A1414` (26, 20, 20)
+  em volta, cada um de um tipo: o olho de bode (Pus-sujo `#9C8A3A` (156, 138, 58) com a pupila em fenda de Preto-fuligem), o injetado
+  (Branco-osso `#D9D0B9` (217, 208, 185) riscado de Vermelho-ferida `#8E1B1B` (142, 27, 27)), o vazio (a órbita oca com a borda de
+  Carne-viva `#B04A4F` (176, 74, 79)) e o inchado (a pálpebra de Carne-viva com a fenda de Vermelho-sangue-seco `#4E0E0E` (78, 14,
+  14)); a gengiva de Gengiva-escura `#5E1A26` (94, 26, 38); os DENTES: as 2 fileiras serrilhadas de 8 colunas, cada dente de 1 texel, as
+  alturas desiguais (o vizinho nunca da mesma), as falhas (o alfa 0: a goela aparece) e os podres de Dente-podre `#6F5E33` (111, 94,
+  51) em ~25%; os sãos de Dente-amarelado `#CDBB8A` (205, 187, 138), e o dente ALTO com a raiz de Dente-podre (o conserto de 04/12/2026,
+  abaixo). De 11 a 16 dentes por textura (o `piglin_01`, 8 + 8 = 16; o `_02`, 7 + 7; o `_04`, 7 + 6); a 2× (só no mod dev) tem 16 por
+  fileira. As narinas (a rasgada em 1 de cada 3), o brinco de Ouro-sujo em metade.
+- **As feridas** (desde o ajuste): POUCAS e grandes, de forma lida, uma por face: 1 a 2 na cabeça e 3 a 4 no corpo (o bruto 5 a 6), cada
+  uma o corte (o talho de 3,5 a 7 texels com o miolo de 1 pixel e a borda de Carne-viva), o buraco (o miolo de Preto-fuligem de 2 a 3
+  texels com o anel de Carne-viva) ou o osso exposto (a carne aberta de Vermelho-ferida com 1 a 2 texels de Branco-osso no meio); o miolo a ≥ 36 de luma da pele (a régua é 30); metade escorre o Vermelho-sangue-seco para baixo, de 1 a 4
+  texels. Mais as costuras (a cicatriz reta com os pontos de Preto-fuligem a cada 2 texels), as cicatrizes finas e as pústulas de Pus-sujo.
 - **As expressões** (`ExpressaoDoPiglin`): o calmo (a mandíbula no repouso, respirando: + 0,03 · sen(t · 0,08)); o agressivo (o
-  `isAggressive()` ou a pose de golpe ou de besta: a mandíbula a 0,45 com o tremor 0,05 · sen(t · 0,9), as sobrancelhas franzidas +0,30);
-  o pânico (a MESMA conta do servidor, `NoiteDoNether.emPanico(uuid.hashCode(), dayTime)`, só no mundo do ermo: a mandíbula a 0,35 parado
-  e 0,45 correndo, as sobrancelhas levantadas −0,35). O agressivo vence. A troca se suaviza pelo TEMPO (a fração 1 − e^(−Δt/2), em
-  tiques: 95% em 6 tiques em qualquer FPS); o estado fica num `WeakHashMap` por entidade dentro do renderizador.
-- **A conta dos vértices:** o piglin do jogo, 16 cubos = 384; o nosso, de 368 (15 cubos e 2 planos) a 540 (22 cubos e 3 planos, +41%).
-  O teto: 540.
-- **Os testes:** o `VariacaoDoNetherTest`, o `AparenciaDoPiglinTest`, o `ExpressaoDoPiglinTest` e o `TexturasDoPiglinTest` (15, no
-  `:criaturas:test`); o `lab/test_texturas_nether.py` (12).
-- **O medido no jogo** (03/12/2026): as rodadas `tex-piglin` (20:38 a 20:40), `tex-piglin-shader` (20:34 a 20:37) e
-  `tex-comparar-escala` e `-shader` (20:40 a 20:44), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex
-  estado`: de dia, **24 de 24** piglins com o renderizador nosso, as **12 variantes** vistas, **0 texturas do jogo**, os vértices na média
-  446 e no máximo **540** (o teto); à noite, 28 de 28 piglins e 1 de 1 bruto, o mesmo; com a IA, 8 de 8 piglins e o bruto (o wither
-  skeleton, que é a frente 12.5, ainda o do jogo). A armadura de ouro, o capacete, a besta e a espada no lugar; os piglins com a IA
-  atacam o wither skeleton. ⚑ A 1ª rodada com o Iris (20:28) mostrou os piglins SEM a cabeça contra o céu: o tipo do desenho do jogo
-  (o `entityTranslucent`); o nosso passou ao `entityCutoutNoCull` e a rodada das 20:34 mostrou as cabeças inteiras. As pranchas, com as
-  cores pelo nome e pelo número: `tex-piglin-prancha.jpg`, `-rostos`, `-shader`, `-armados`, `-noite` e `-comparar-escala`, na pasta
-  `docs/design/estudos/topo-do-nether/`.
+  `isAggressive()` ou a pose de golpe ou de besta: a mandíbula escancarada a **0,62** com o tremor 0,06, as sobrancelhas franzidas
+  +0,35 e BAIXADAS 0,6 sobre os olhos); o pânico (a MESMA conta do servidor, `NoiteDoNether.emPanico(uuid.hashCode(), dayTime)`, só no
+  mundo do ermo: os dentes batendo, 0,28 + 0,10 · sen(t · 2,6), 0,50 correndo; a boca TORCE para o lado, o `zRot` a mais de 0,16; as
+  sobrancelhas SOBEM 1,0, o ângulo −0,35). O agressivo vence. Os limites: a mandíbula de 0 a 0,70 e a sobrancelha ±0,50 (o
+  `ExpressaoDoPiglinTest` mede que a ponta de fora nunca passa do contorno da cabeça). A troca se suaviza pelo TEMPO (a fração
+  1 − e^(−Δt/2), em tiques: 95% em 6 tiques em qualquer FPS); o estado (a mandíbula, as sobrancelhas, a altura e a torção) fica num
+  `WeakHashMap` por entidade dentro do renderizador.
+- **A conta dos vértices:** o piglin do jogo, 16 cubos = 384; o nosso, de **372** (15 cubos e 3 planos) a **544** (22 cubos e 4 planos,
+  +42%); o teto é o `AparenciaDoPiglin.TETO_VERTICES` = 544 (era 540 antes da goela). O desempenho NÃO foi medido de novo: a goela é 1
+  plano (4 vértices), e a medida da 12.1 (+0,25 ms na mediana com 60 piglins) continua a referência.
+- **Os testes:** o `VariacaoDoNetherTest`, o `AparenciaDoPiglinTest`, o `ExpressaoDoPiglinTest` e o `TexturasDoPiglinTest` (17, no
+  `:criaturas:test`); o `lab/test_texturas_nether.py` (14: entre eles, o `test_dentes_finos_e_muitos`, ≥ 5 dentes de 1 pixel por fileira
+  com alturas desiguais, e o `test_peles_longe_do_piglin_do_jogo`, as réguas de ΔE acima).
+- **O medido no jogo** (04/12/2026, depois do ajuste): as rodadas `tex-piglin`, `tex-comparar-escala` e `tex-piglin-cidade` (05:55 a
+  06:02) e as cópias `-shader` com o Iris (06:02 a 06:11), e a `tex-piglin-jogo` no `wt-tex-ref` (o main eb89fa61, 05:42) e no
+  `tex-base` (05:53), sem nenhuma linha de "Missing texture" nem de "Failed to load" nos logs. O `/ddc tex estado` (05:36 e 05:37):
+  de dia, **27 de 27** piglins com o renderizador nosso, as **12 variantes**, **0 texturas do jogo**, os vértices na média 400 e no
+  máximo **544** (o teto); os brutos com as texturas 13 a 16 e no máximo 520; à noite, 31 de 31 piglins e 5 de 5 brutos; com a IA,
+  7 de 7 e 5 de 5 (o wither skeleton, a frente 12.5, ainda o do jogo). As pranchas, com as cores pelo nome e pelo número, na pasta
+  `docs/design/estudos/topo-do-nether/`: `tex-piglin-prancha.jpg` (as 12 de dia e o máximo), `-rostos` (os 3 estados de 3 variantes,
+  com a contagem dos dentes), `-shader`, `-armados`, `-noite` (a laje e a cidade sem lanterna), `-comparar-escala` (a 1× contra a 2×),
+  `-bruto`, `-jogo` (o do jogo ao lado do nosso) e `-texturas` (as 16 planificadas).
+
+#### O ajuste do crítico de arte (03/12/2026, conferido nas fotos em 04/12/2026)
+
+| # | a correção do crítico | o que se fez |
+|---|---|---|
+| 1 | a boca com 2 ou 3 placas chatas ("dentes de castor") | **feita**: a boca larga, a goela escura atrás, as 2 fileiras serrilhadas de 8 dentes de 1 texel; a contagem na legenda da prancha dos rostos |
+| 2 | os olhos de 2 × 2, "pontinhos" | **feita**: 3 × 2 com a órbita funda de Preto-fuligem e os 4 tipos de contraste forte. **Não feita** a camada de olhos que brilham no escuro: o crítico a pôs como PROPOSTA ao dono, e mexe na leitura do medo à noite (a mesma pergunta do olho leitoso do hoglin) |
+| 3 | a pele no rosa do jogo; com o Iris, pêssego | **feita**: as 4 peles lívidas e pútridas, todas a ΔE ≥ 34 do jogo (a tabela acima) |
+| 4 | as sobrancelhas de "emoji bravo" | **feita**: o osso da testa na cor da pele, saindo só 0,5; a ponta de fora nunca passa do contorno (medido no teste) |
+| 5 | as feridas viraram ruído | **feita a 1×**: poucas e grandes (o corte, o buraco, o osso, a costura). **Recusada** a troca para a 2×: a densidade é a pergunta 13.1 ao dono, com a prancha `tex-piglin-comparar-escala.jpg` como prova; o agente não escolhe por ele |
+| 6 | as 3 expressões quase iguais | **feita**: o agressivo a 0,62 com as sobrancelhas baixadas; o pânico com os dentes batendo, a boca torta e as sobrancelhas no alto |
+| 7 | o bruto igual ao piglin | **feita**: a couraça R4 (as texturas 13 a 16), a mandíbula de 1,15 a 1,35, sempre a estaca ou o tumor, mais feridas, costuras e cicatrizes; a prancha `tex-piglin-bruto.jpg` |
+| 8 | a estaca, o tumor e a orelha rasgada não se veem | **feita**: a estaca 2 × 2 × 16 (era 1 × 1 × 7) e o tumor 3 × 4 × 4 (era 2 × 3 × 3); as fotos do máximo de frente, de 3/4 e de lado |
+| 9 | falta o piglin do jogo ao lado; falta a cidade à noite | **feita** sem o shader: o roteiro `tex-piglin-jogo` rodou no worktree do main (`wt-tex-ref`, eb89fa61) e no `tex-base`, a prancha `tex-piglin-jogo.jpg`; o `tex-piglin-cidade` (e o `-shader`) na prancha da noite. **Não rodada** a cópia `tex-piglin-jogo-shader` (a economia de 04/12/2026) |
+| 10 | não mexer no desempenho, nas camadas e no `entityCutoutNoCull` | **cumprida**: nada disso mudou; os vértices remedidos pelo teste (o teto 544) e pelo `/ddc tex estado` |
+
+- **O conserto achado nas fotos (04/12/2026):** na rodada das 00:48, de perto, cada fileira de dentes lia como uma BARRA creme com 4
+  fendas, não como 8 dentes: com as alturas de 1 e 2 texels alternando, a linha de base dos 8 dentes vizinhos ficava toda de
+  Dente-amarelado. O `_fileira` passou a pintar a RAIZ do dente alto (o texel junto da gengiva) de Dente-podre: a base alterna claro e
+  escuro e a ponta, cheio e vazio, e cada dente aparece sozinho (a rodada das 05:34). Nenhum sorteio mudou (a raiz não gasta o gerador):
+  as mesmas caras, só os dentes mais legíveis.
+- **O conserto da pele com o shader (04/12/2026):** na rodada `tex-piglin-shader` das 05:44, o Lívido-arroxeado da 1ª versão do ajuste,
+  `#705C6C` (112, 92, 108), ΔE 32,8 do jogo, ainda lia ROSA-malva de perto com o Iris (o vermelho acima do azul; o shader aquece e
+  satura): a mesma queixa 3 do crítico. Passou a `#64586E` (100, 88, 110): o azul acima do vermelho, o violeta acinzentado; o ΔE ao
+  jogo subiu a 36,8 e o menor entre as peles ficou em 13,4 (a régua é 10). Mudou só a pele das variantes 0 a 2 e do `piglin_13`
+  (as feridas dessas 4 se sortearam de novo: o miolo depende da luma da pele); os dentes, a mesma contagem.
+  Na rodada das 06:02 com o Iris, a pele das variantes 0 a 2 lê LILÁS de perto (não mais o rosa-pêssego do jogo; ao lado do do jogo, a
+  prancha `tex-piglin-jogo.jpg`), mas ainda clareia sob o céu vermelho: as 2 voltas de conserto deste ajuste acabaram aqui; puxar mais
+  para o cinza fica para o dono julgar nas pranchas.
 
 ### 12.3 O ghast
 

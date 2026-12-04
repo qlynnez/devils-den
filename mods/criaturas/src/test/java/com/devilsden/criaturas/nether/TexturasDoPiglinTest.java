@@ -16,13 +16,13 @@ import com.devilsden.criaturas.nether.aparencia.AparenciaDoPiglin;
 
 import org.junit.jupiter.api.Test;
 
-/** As texturas do piglin no mod (a especificação 06, seção 7.1): as 12 existem, 128 × 64, o alfa só 0 ou 255, nenhuma sobra. */
+/** As texturas do piglin no mod (a especificação 06, seção 7.1): as 12 e as 4 do bruto existem, 128 × 64, o alfa só 0 ou 255, nenhuma sobra. */
 class TexturasDoPiglinTest {
 	static final String PASTA = "/assets/devilsden_criaturas/textures/entity/nether/piglin/";
 
 	@Test
 	void asDozeExistem() throws Exception {
-		for (int i = 0; i < AparenciaDoPiglin.TEXTURAS; i++) {
+		for (int i = 0; i < AparenciaDoPiglin.TEXTURAS + AparenciaDoPiglin.TEXTURAS_BRUTO; i++) {
 			String n = String.format("%spiglin_%02d.png", PASTA, i + 1);
 			try (InputStream in = TexturasDoPiglinTest.class.getResourceAsStream(n)) {
 				assertNotNull(in, n);
@@ -44,7 +44,7 @@ class TexturasDoPiglinTest {
 		File pasta = new File("src/main/resources" + PASTA);
 		assertTrue(pasta.isDirectory(), pasta.getAbsolutePath());
 		Set<String> esperadas = new HashSet<>();
-		for (int i = 0; i < AparenciaDoPiglin.TEXTURAS; i++) {
+		for (int i = 0; i < AparenciaDoPiglin.TEXTURAS + AparenciaDoPiglin.TEXTURAS_BRUTO; i++) {
 			esperadas.add(String.format("piglin_%02d.png", i + 1));
 		}
 		for (String n : pasta.list()) {

@@ -1,12 +1,14 @@
-# A retexturizacao dos mobs do Nether, o PIGLIN (03/12/2026; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4):
-# SEM o shader (a copia tex-piglin-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos texs_*).
-# A cena A (a laje no y 199): a vitrine das 12 variantes (/dd tex vitrine), 2 fileiras de 6, de frente para o NORTE (o yaw 180), a 1a no z 8
-# e a 2a no z 10,5; o x de 13,75 (o n 0) a 6,25 (o n 5). Equipados: os pares com a besta, os impares com a espada de ouro; o n 2 com a
-# armadura de ouro inteira, o n 5 so' com o capacete, o n 7 com a mao vazia. A fileira do MAXIMO (540 vertices) no z 16 e a do MINIMO (368)
-# no z 19, a partir do x 13,75. Ao meio-dia e a' meia-noite (com lanternas no chao); de frente, de 3/4 e de lado; de perto (a ~1,7 bloco) o
-# rosto de 3 individuos (o n 0, o n 1 e o n 3) com a expressao forcada calmo, agressivo e panico; a armadura, o capacete, a besta e a espada
-# de perto. A cena B (o x 40): 4 piglins COM a IA e 1 wither skeleton sem a IA a 6 blocos (o piglin ataca o wither skeleton sozinho): o
-# golpe, a besta e o andar. O /ddc tex estado no fim.
+# A retexturizacao dos mobs do Nether, o PIGLIN (03/12/2026; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4; refeito
+# no ajuste da critica de arte, 03/12/2026, o doc 21, 12.2): SEM o shader (a copia tex-piglin-shader tem o mesmo, com -Pdevilsden.render=iris
+# e as fotos texs_*).
+# A cena A (a laje no y 199): a vitrine das 12 variantes (/dd tex vitrine), 2 fileiras de 6, de frente para o NORTE (o yaw 180), a 1a no
+# z 8,5 e a 2a no z 11 (o Vec3 centra o x e o z: o n 0 no x 14,25 ... o n 5 no 6,75). Equipados: os pares com a besta, os impares com a
+# espada de ouro; o n 2 com a armadura de ouro inteira, o n 5 so' com o capacete, o n 7 com a mao vazia. A fileira do MAXIMO (544 vertices)
+# no z 16,5 e a do MINIMO (372) no z 19,5. A vitrine dos 3 do MAXIMO sozinha (x 27 a 30, z 8,5) e a dos 4 BRUTOS (x 26,25 a 30,75, z 14,5,
+# o machado de ouro). Ao meio-dia e a' meia-noite (com lanternas); de frente, de 3/4 e de lado; de PERTO e de FRENTE (a ~0,9 bloco, a
+# camera na altura dos olhos) o rosto de 3 individuos (o n 0, o n 1 e o n 3) com a expressao forcada calmo, agressivo e panico, e o do bruto
+# n 0 agressivo; a armadura, o capacete, a besta e a espada de perto. A cena B (o x 40): 4 piglins COM a IA, 1 bruto com a IA e 1 wither
+# skeleton sem a IA a 6 blocos (o piglin ataca o wither skeleton sozinho): o golpe, a besta e o andar. O /ddc tex estado no fim.
 # Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
 limite 30
 mundo teste_tex_piglin 20261003
@@ -21,14 +23,16 @@ distancia 8
 comando tp @s 10 200 0 0 10
 sincronizar 2000
 esperar 100
-# ---------------------------------------------------------------- A: a laje e a vitrine
-comando fill -2 199 -6 24 199 24 minecraft:smooth_stone
-comando fill -2 200 -6 24 206 24 minecraft:air
+# ---------------------------------------------------------------- A: a laje e as vitrines
+comando fill -2 199 -6 36 199 24 minecraft:smooth_stone
+comando fill -2 200 -6 36 206 24 minecraft:air
 comando kill @e[type=!player,distance=..60]
 sincronizar 200
 comando dd tex vitrine piglin 10 200 8 180 12 equipado
 comando dd tex vitrine piglin 10 200 16 180 6 equipado maximo
 comando dd tex vitrine piglin 10 200 19 180 6 equipado minimo
+comando dd tex vitrine piglin 28 200 8 180 3 equipado maximo
+comando dd tex vitrine bruto 28 200 14 180 4 equipado
 sincronizar 300
 esperar 60
 # ---------------------------------------------------------------- de dia
@@ -50,46 +54,53 @@ esperar 30
 foto tex_piglin_dia_max_min
 comando ddc tex estado 40 tex_piglin_dia
 esperar 10
-# de perto: o rosto dos n 0, 1 e 3 com as 3 expressoes forcadas
+# de perto e de frente: o rosto dos n 0, 1 e 3 com as 3 expressoes forcadas (a camera a ~0,9 bloco da cara, na altura dos olhos)
 comando ddc tex expressao piglin calmo
-comando tp @s 14.25 200 7.0 0 0
-olhar 0 14.25 201.6 8.5
+comando tp @s 14.25 200.08 7.35 0 0
+olhar 0 14.25 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n0_calmo
-comando tp @s 12.75 200 7.0 0 0
-olhar 0 12.75 201.6 8.5
+comando tp @s 12.75 200.08 7.35 0 0
+olhar 0 12.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n1_calmo
-comando tp @s 9.75 200 7.0 0 0
-olhar 0 9.75 201.6 8.5
+comando tp @s 9.75 200.08 7.35 0 0
+olhar 0 9.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n3_calmo
 comando ddc tex expressao piglin agressivo
-comando tp @s 14.25 200 7.0 0 0
-olhar 0 14.25 201.6 8.5
+comando tp @s 14.25 200.08 7.35 0 0
+olhar 0 14.25 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n0_agressivo
-comando tp @s 12.75 200 7.0 0 0
-olhar 0 12.75 201.6 8.5
+comando tp @s 12.75 200.08 7.35 0 0
+olhar 0 12.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n1_agressivo
-comando tp @s 9.75 200 7.0 0 0
-olhar 0 9.75 201.6 8.5
+comando tp @s 9.75 200.08 7.35 0 0
+olhar 0 9.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n3_agressivo
 comando ddc tex expressao piglin panico
-comando tp @s 14.25 200 7.0 0 0
-olhar 0 14.25 201.6 8.5
+comando tp @s 14.25 200.08 7.35 0 0
+olhar 0 14.25 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n0_panico
-comando tp @s 12.75 200 7.0 0 0
-olhar 0 12.75 201.6 8.5
+comando tp @s 12.75 200.08 7.35 0 0
+olhar 0 12.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n1_panico
-comando tp @s 9.75 200 7.0 0 0
-olhar 0 9.75 201.6 8.5
+comando tp @s 9.75 200.08 7.35 0 0
+olhar 0 9.75 201.62 8.5
 esperar 20
 foto tex_piglin_rosto_n3_panico
+comando ddc tex expressao piglin livre
+# o rosto de 3/4 (o n 0, agressivo): a goela, os dentes e a mandibula caida vistos de lado
+comando ddc tex expressao piglin agressivo
+comando tp @s 15.2 200.08 7.45 30 0
+olhar 0 14.25 201.55 8.5
+esperar 20
+foto tex_piglin_rosto_n0_agressivo_34
 comando ddc tex expressao piglin livre
 # de perto: o n 2 (a armadura inteira), o n 5 (so' o capacete), o n 0 (a besta) e o n 1 (a espada), de corpo inteiro a ~2,5 blocos
 comando tp @s 11.25 200 5.8 0 0
@@ -109,14 +120,44 @@ comando tp @s 10 201.5 14 180 15
 sincronizar 200
 esperar 30
 foto tex_piglin_dia_costas
+# os 3 do MAXIMO sozinhos (a estaca, o tumor, as orelhas, a ombreira): de frente a 4 blocos, de 3/4 e de lado
+comando tp @s 28.5 200 4.5 0 0
+olhar 0 28.5 201.2 8.5
+esperar 20
+foto tex_piglin_maximo_frente
+comando tp @s 33 200 5 0 0
+olhar 0 28.5 201.2 8.5
+esperar 20
+foto tex_piglin_maximo_tres_quartos
+comando tp @s 34 200 8.5 0 0
+olhar 0 29 201.2 8.5
+esperar 20
+foto tex_piglin_maximo_lado
+# os 4 BRUTOS: de frente a 4 blocos e o rosto do n 0 agressivo de perto
+comando tp @s 28.5 200 10.5 0 0
+olhar 0 28.5 201.2 14.5
+esperar 20
+foto tex_piglin_bruto_frente
+comando tp @s 33.5 200 11 0 0
+olhar 0 28.5 201.2 14.5
+esperar 20
+foto tex_piglin_bruto_tres_quartos
+comando ddc tex expressao bruto agressivo
+comando tp @s 30.75 200.08 13.35 0 0
+olhar 0 30.75 201.6 14.5
+esperar 20
+foto tex_piglin_bruto_rosto_n0
+comando ddc tex expressao bruto livre
+comando ddc tex estado 40 tex_piglin_vitrines
+esperar 10
 # ---------------------------------------------------------------- B: a IA (o golpe, a besta, o andar)
-comando fill 34 199 -6 56 199 20 minecraft:smooth_stone
-comando fill 34 200 -6 56 206 20 minecraft:air
-comando dd tex vitrine piglin 45 200 4 0 4 equipado ai
-comando dd tex vitrine bruto 41 200 2 0 1 equipado ai
-comando summon minecraft:wither_skeleton 45 200 10 {NoAI:1b,PersistenceRequired:1b,Health:200f,Attributes:[{Name:"generic.max_health",Base:200d}]}
+comando fill 38 199 -6 60 199 20 minecraft:smooth_stone
+comando fill 38 200 -6 60 206 20 minecraft:air
+comando dd tex vitrine piglin 49 200 4 0 4 equipado ai
+comando dd tex vitrine bruto 45 200 2 0 1 equipado ai
+comando summon minecraft:wither_skeleton 49 200 10 {NoAI:1b,PersistenceRequired:1b,Health:200f,Attributes:[{Name:"generic.max_health",Base:200d}]}
 sincronizar 200
-comando tp @s 45 202.5 15 180 20
+comando tp @s 49 202.5 15 180 20
 sincronizar 200
 esperar 40
 foto tex_piglin_ia_1
@@ -124,7 +165,7 @@ esperar 15
 foto tex_piglin_ia_2
 esperar 15
 foto tex_piglin_ia_3
-comando tp @s 52 201.5 6 90 10
+comando tp @s 56 201.5 6 90 10
 sincronizar 200
 esperar 20
 foto tex_piglin_ia_lado_1
@@ -151,14 +192,19 @@ comando tp @s 18 201.5 2 35 10
 sincronizar 200
 esperar 30
 foto tex_piglin_noite_tres_quartos
-comando tp @s 14.25 200 7.0 0 0
-olhar 0 14.25 201.6 8.5
+comando tp @s 14.25 200.08 7.35 0 0
+olhar 0 14.25 201.62 8.5
 esperar 20
 foto tex_piglin_noite_rosto_n0
-comando tp @s 9.75 200 7.0 0 0
-olhar 0 9.75 201.6 8.5
+comando tp @s 9.75 200.08 7.35 0 0
+olhar 0 9.75 201.62 8.5
 esperar 20
 foto tex_piglin_noite_rosto_n3
+# os brutos SEM lanterna perto (a 4 blocos)
+comando tp @s 28.5 200 10.5 0 0
+olhar 0 28.5 201.2 14.5
+esperar 20
+foto tex_piglin_noite_bruto_escuro
 comando ddc tex estado 40 tex_piglin_noite
 esperar 20
 sair
