@@ -3497,6 +3497,77 @@ conta são os mesmos de cima (a coorte de 12.000 pelo UUID, o `lab/mede_noite_ne
 
 A frente do ghast escreve abaixo desta linha.
 
+- **O desenho** (`client/nether/ghast/`): o `RenderizadorDoGhast extends MobRenderer<Ghast, GhastModel<Ghast>>` com a `CamadaDoGhast`
+  (128 × 64 declarado; o PNG tem 256 × 128, 2 pixels por unidade, porque o ghast é desenhado 4,5 vezes maior), registrado para o `GHAST`
+  pelo `RegistroDoGhast`. O `GhastRenderer` do jogo assa a camada do jogo fixa: por isso o nosso herda do `MobRenderer` e repete o que ele
+  faz (a sombra 1,5, o `scale` 4,5 e a textura do "atirando" no `isCharging()`). O `GhastModel` do jogo continua mexendo os tentáculos. A
+  malha nasce do ZERO com o `body` e os `tentacle0` a `tentacle8` (filhos da RAIZ, nas posições do jogo e com os comprimentos do jogo:
+  o `RandomSource.create(1660L).nextInt(7) + 8` dá 8, 13, 9, 11, 11, 10, 12, 9 e 12, escritos por extenso na camada e conferidos pelo
+  `AparenciaDoGhastTest` com o `java.util.Random`, o mesmo gerador). No jogo, os 9 tentáculos usavam a UV do corpo; os nossos têm um lugar
+  cada um na textura, em (8k, 32). O tipo do desenho é o do `GhastModel` do jogo, o `entityCutoutNoCull` (o problema do piglin com o Iris
+  não acontece aqui: as rodadas com o shader mostraram o ghast inteiro).
+- **As partes novas** (filhas do `body`, menos a ponta, que é filha do tentáculo): a **mandíbula** 12 × 3 × 6 (a dobradiça DENTRO do corpo,
+  em y 6 e z −3, para a beira da boca descer ~3,9 unidades quando abre; a especificação punha a dobradiça na beira, e assim a boca mal
+  abria: o desvio de ±1 que a 4.2 permite); fechada, ocupa y 6 a 9 e z −9 a −3. Os **dentes de baixo** (o plano 12 × 3 de 1 face, filho da
+  mandíbula) ficam DE PÉ na frente do rosto (z −8,6), à mostra mesmo de boca fechada; os **de cima** (o plano no rosto, z −8,1) ficam atrás
+  da mandíbula fechada e aparecem quando a boca abre. Os **3 tumores** (a mesma caixa 5 × 5 × 3, metade enterrada, a profundidade virada
+  para fora: o 1 no flanco, o 2 no alto, o 3 nas costas), com a escala da parte de 0,6 a 1,0 e o deslocamento de ±1,5 pela face. Os **2
+  ossos** espetados (1 × 1 × 4, 3 unidades para fora, inclinados: o flanco do outro lado e as costas). A **ponta rasgada** de cada
+  tentáculo (a caixa 2 × 3 × 2 inflada em 0,2 sobre as 3 últimas unidades, torta para um lado nos pares e para o outro nos ímpares; o
+  tentáculo continua do tamanho do jogo). As 9 pontas usam a MESMA área da textura, (72, 48).
+- **O que o UUID decide** (`AparenciaDoGhast`, PROPOSTA, as perguntas 13.7 e 13.8): a textura (12 = 6 famílias × 2 padrões de buracos);
+  a ponta rasgada (25% em cada tentáculo, à parte); os tumores (0, 1, 2 ou 3: 25/35/25/15%; quais, pelo sal `ghast/tumores_quais`; cada um
+  presente em ~43%); os ossos (0, 1 ou 2: 50/35/15%; cada um em ~32,5%); o tamanho do desenho (de 0,92 a 1,08, só o desenho: a caixa de
+  colisão é a do jogo); o ângulo das pontas (0,20 a 0,55 rad); a mandíbula em repouso (0,03 a 0,12 rad). Medido em 100.000 UUIDs: ≥ 4.000
+  combinações discretas e a mais comum ≤ 1%.
+- **A mandíbula** (`AparenciaDoGhast.mandibula`): o calmo, o repouso do indivíduo + 0,03 · sen(t · 0,07) (o respirar lento); o atirando
+  (o `isCharging()`, ou o `/ddc tex expressao ghast atirando`), 0,7 + 0,04 · sen(t · 0,9). A troca se suaviza pelo TEMPO, com a conta do
+  piglin (1 − e^(−Δt/2), em tiques), num `WeakHashMap` por entidade dentro do renderizador.
+- **As 24 texturas** (o `lab/texturas_nether/ghast.py`; o `ghast_NN.png` e o `ghast_NN_atirando.png`): a variante v tem a família v ÷ 2 e o
+  padrão v mod 2 (o par: 6 a 9 buracos grandes, de 3,5 a 6 texels; o ímpar: 10 a 14 pequenos, de 2 a 4). As famílias: Preto-carvão
+  `#1E1A1A` (30, 26, 26; luma 27); Roxo-hematoma `#4F2840` (79, 40, 64; 48); **Vermelho-escuro `#9B2A26` (155, 42, 38; 66)**, ajustado
+  pela frente (o `#7A1A1A` da especificação, luma 46, ficava a 2 do roxo; a régua é 15); Carne-viva-pálida `#A4464C` (164, 70, 76; 90);
+  **Cinza-de-cinza-claro `#77726C` (119, 114, 108; 115)**, renomeado (o nome "Cinza-de-cinza" já é o da paleta comum, `#6E6A66`); e
+  Branco-osso-sujo `#D6CDB5` (214, 205, 181; 205). Os **buracos**, em todas as faces do corpo (no rosto, só na faixa de cima): o fundo
+  Preto-fuligem `#1A1414` (26, 20, 20) e a borda que se lê pela clareza (a ≥ 50 de luma do corpo e do fundo, a régua é 40): a Carne-viva
+  `#B04A4F` (176, 74, 79), os tons dela (× 0,7, × 1,3, × 1,45), o Branco-osso `#D9D0B9` (217, 208, 185) ou o Dente-amarelado `#CDBB8A`
+  (205, 187, 138); em 35% deles, 1 a 3 dentes na beira de cima. ⚑ A especificação dava também a borda de Vermelho-ferida `#8E1B1B`
+  (142, 27, 27; luma 51): ela fica a 30 do fundo e nunca passa na régua dos 40, então saiu. As **veias** (1 pixel, tortas, com galhos):
+  a Carne-viva no corpo escuro, o Vermelho-sangue-seco `#4E0E0E` (78, 14, 14) no médio, a Vermelho-ferida no claro. As feridas (3 a 6), as
+  pústulas de Pus-sujo `#9C8A3A` (156, 138, 58). Os **olhos**: as pálpebras pesadas (a pele × 0,65, ou × 1,5 no corpo mais escuro que 60
+  de luma) com a beira de Carne-viva ou de sangue seco e a fenda (a íris, o injetado ou a órbita vazia, sorteados por olho), as lágrimas de
+  1 pixel (o Vermelho-sangue-seco, ou a Carne-viva no corpo escuro: a ≥ 30 de luma); no atirando, escancarados (6 × 6, os cantos
+  arredondados, a borda de Carne-viva, o branco sujo de Dente-amarelado, a íris de 1 texel, as veias de Vermelho-ferida). A **boca**: o
+  fundo Preto-fuligem com a gengiva Gengiva-escura `#5E1A26` (94, 26, 38) no rosto, o céu da boca embaixo do corpo, a língua de
+  Carne-viva na mandíbula; no atirando, a garganta de Vermelho-ferida. Os tentáculos com a ponta podre (a pele × 0,7, ou × 1,4 no escuro),
+  o fim em carne viva e, em metade, o corte. O "atirando" é a MESMA textura com só o rosto trocado (o pytest confere pixel a pixel).
+- **A conta dos vértices:** o ghast do jogo, 10 cubos = 240; o nosso, de **272** (11 cubos e 2 planos) a **608** (25 cubos e 2 planos, o
+  teto teórico: as 9 pontas, os 3 tumores e os 2 ossos, ~1 em 12 milhões). No jogo, o máximo visto foi 464 (o "cheio" da vitrine).
+- **O mod dev:** a `VitrineDoGhast` (sem equipamento; os traços `cheio`, `liso`, `pontas`, `tumores=N`, `ossos=N`, `grande`, `pequeno` e
+  o `v=N`, só da vitrine, que escolhe a variante: o ghast tem 4,5 blocos de largura e a fileira do comando põe um a cada 1,5, então o
+  roteiro chama a vitrine com N = 1 e `v=N`, um ghast por chamada, 6 blocos entre eles). Os roteiros `tex-ghast` e `tex-ghast-shader`
+  (o mundo novo, a semente 20261003, a câmera no modo espectador): as 12 no ar em 2 fileiras (y 206 e 216), o cheio (v5) e o liso (v8);
+  de dia de frente, de 3/4, de lado e de costas; de perto o rosto dos v 0, 4, 7 e 10 com o calmo e o atirando forçados; o cheio por trás,
+  pelo outro lado e de baixo; 1 livre (com a IA) de longe; à meia-noite sem luz e com os blocos de luz invisíveis; o `/ddc tex estado`.
+- **Os testes:** o `AparenciaDoGhastTest` (7: as chances, as combinações, os vértices, os traços da vitrine, a mandíbula, os sais e os
+  comprimentos do jogo) e o `TexturasDoGhastTest` (2: as 24 existem, 256 × 128, o alfa 0/255, nenhuma sobra), verdes no
+  `:criaturas:test --tests 'com.devilsden.criaturas.nether.*'` (24 com os da base); o `lab/test_texturas_ghast.py` (15: o determinismo e o
+  `--conferir`, os tamanhos e os nomes, as cores da paleta e dos derivados, as famílias a ≥ 15 de luma, o contraste dos buracos (a borda
+  ≥ 40 do corpo e do fundo) e das feridas (≥ 30) e dos dentes (≥ 70 da gengiva; o podre ≥ 40), o tamanho dos buracos, a variedade, o
+  atirando só no rosto, a UV igual à do `CamadaDoGhast.java` e os comprimentos, sem sobreposição, e nada da Mojang aberto).
+  `python -m pytest lab/test_texturas_ghast.py -q -p no:cacheprovider`.
+- **O medido no jogo** (03/12/2026): as rodadas `tex-ghast` (21:37 a 21:41 e, com os olhos refeitos, 21:51 a 21:54) e `tex-ghast-shader`
+  (21:42 a 21:48), sem nenhuma linha de "Missing texture" nem de "Failed to load" no log. O `/ddc tex estado`: de dia, **14 de 14** ghasts
+  com o renderizador nosso, **0 texturas do jogo**, o máximo de **464** vértices; com o livre, 15 de 15; à noite, 15 de 15 (com e sem o
+  shader). O atirando troca a textura e abre a boca. O `MedidorDoDesenho` (a rodada das 21:51, sem o shader, a máquina NÃO sozinha: as
+  frentes do hoglin e do wither rodavam; **INDICATIVA**): com 14 ghasts na tela, 0,366 ms por quadro no desenho do Nether (~26 µs por
+  ghast, 5.107 vértices); com 3 (o teto do diretor, 10.3), ~0,08 ms. ⚑ Com o Iris, a neblina do shader clareia os ghasts a mais de ~25
+  blocos (o chão clareia junto): é a neblina, não a textura. ⚑ A 1ª rodada (21:37) mostrou as pálpebras do Vermelho-escuro claras demais
+  (× 1,5) e os olhos escancarados quadrados: a pálpebra passou a escurecer (× 0,65) a partir da luma 60 e o olho ganhou os cantos
+  arredondados. As pranchas, com as cores pelo nome e pelo número: `tex-ghast-prancha.jpg` (as 12 de dia e de noite), `-rostos` (o calmo
+  e o atirando), `-shader`, `-partes` (os tumores, os ossos, as pontas, o livre) e `-texturas` (as 24 planificadas), na pasta
+  `docs/design/estudos/topo-do-nether/`.
+
 Fim da 12.3.
 
 ### 12.4 O hoglin

@@ -1,0 +1,199 @@
+# A retexturizacao dos mobs do Nether, o GHAST (03/12/2026; docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md, 7.4):
+# SEM o shader (a copia tex-ghast-shader tem o mesmo, com -Pdevilsden.render=iris e as fotos texs_*).
+# A vitrine das 12 variantes NO AR, de frente para o NORTE (o yaw 180): o ghast tem 4,5 blocos de largura, entao um por chamada do
+# /dd tex vitrine (N = 1 e o traco v=N), 6 blocos entre eles: a 1a fileira (v 0 a 5) no y 206, a 2a (v 6 a 11) no y 216, o x de 0 a 30, o z 20
+# (o corpo vai de ~0,5 abaixo a ~4 acima do y da entidade; os tentaculos descem ~4). O CHEIO (3 tumores, 2 ossos, 3+ pontas) no x 42 e o
+# LISO (nada opcional) no x 50, no y 206. A camera no modo espectador (nao cai). De dia e de noite (com blocos de luz invisiveis e sem
+# luz nenhuma); de perto o rosto dos v 0, 4, 7 e 10 de boca fechada e com o "atirando" forcado (ddc tex expressao ghast atirando); o
+# cheio e o liso de 3/4 por tras (os tumores do flanco, do alto e das costas; os ossos); 1 ghast LIVRE (com a IA) de longe. O /ddc tex estado.
+# Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
+limite 30
+mundo teste_tex_ghast 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando gamerule doMobSpawning false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+distancia 10
+comando gamemode spectator
+comando tp @s 15 212 -6 0 0
+sincronizar 2000
+esperar 100
+# ---------------------------------------------------------------- a laje e a vitrine
+comando fill -8 199 -14 58 199 36 minecraft:smooth_stone
+comando fill -8 200 -14 58 228 36 minecraft:air
+comando kill @e[type=!player,distance=..90]
+sincronizar 200
+comando dd tex vitrine ghast 0 206 20 180 1 v=0
+comando dd tex vitrine ghast 6 206 20 180 1 v=1
+comando dd tex vitrine ghast 12 206 20 180 1 v=2
+comando dd tex vitrine ghast 18 206 20 180 1 v=3
+comando dd tex vitrine ghast 24 206 20 180 1 v=4
+comando dd tex vitrine ghast 30 206 20 180 1 v=5
+comando dd tex vitrine ghast 0 216 20 180 1 v=6
+comando dd tex vitrine ghast 6 216 20 180 1 v=7
+comando dd tex vitrine ghast 12 216 20 180 1 v=8
+comando dd tex vitrine ghast 18 216 20 180 1 v=9
+comando dd tex vitrine ghast 24 216 20 180 1 v=10
+comando dd tex vitrine ghast 30 216 20 180 1 v=11
+comando dd tex vitrine ghast 42 206 20 180 1 v=5 cheio
+comando dd tex vitrine ghast 50 206 20 180 1 v=8 liso
+sincronizar 400
+esperar 60
+# ---------------------------------------------------------------- de dia
+comando tp @s 15 212 -8 0 0
+sincronizar 200
+olhar 0 15 212 20
+esperar 40
+foto tex_ghast_dia_frente
+comando tp @s 40 214 0 35 5
+sincronizar 200
+olhar 0 15 211 20
+esperar 30
+foto tex_ghast_dia_tres_quartos
+comando tp @s 52 210 14 90 0
+sincronizar 200
+olhar 0 15 211 20
+esperar 30
+foto tex_ghast_dia_lado
+comando ddc tex estado 90 tex_ghast_dia
+esperar 10
+comando ddc tex expressao ghast calmo
+comando tp @s 0 206.3 12.5 0 0
+sincronizar 200
+olhar 0 0 207.6 20
+esperar 20
+foto tex_ghast_rosto_v0_calmo
+comando tp @s 24 206.3 12.5 0 0
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto tex_ghast_rosto_v4_calmo
+comando tp @s 6 216.3 12.5 0 0
+sincronizar 200
+olhar 0 6 217.6 20
+esperar 20
+foto tex_ghast_rosto_v7_calmo
+comando tp @s 24 216.3 12.5 0 0
+sincronizar 200
+olhar 0 24 217.6 20
+esperar 20
+foto tex_ghast_rosto_v10_calmo
+comando ddc tex expressao ghast atirando
+comando tp @s 0 206.3 12.5 0 0
+sincronizar 200
+olhar 0 0 207.6 20
+esperar 20
+foto tex_ghast_rosto_v0_atirando
+comando tp @s 24 206.3 12.5 0 0
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto tex_ghast_rosto_v4_atirando
+comando tp @s 6 216.3 12.5 0 0
+sincronizar 200
+olhar 0 6 217.6 20
+esperar 20
+foto tex_ghast_rosto_v7_atirando
+comando tp @s 24 216.3 12.5 0 0
+sincronizar 200
+olhar 0 24 217.6 20
+esperar 20
+foto tex_ghast_rosto_v10_atirando
+comando ddc tex expressao ghast atirando
+comando tp @s 15 212 -8 0 0
+sincronizar 200
+olhar 0 15 212 20
+esperar 20
+foto tex_ghast_dia_frente_atirando
+comando ddc tex expressao ghast livre
+# o cheio e o liso: de frente e de 3/4 por tras (os tumores e os ossos)
+comando tp @s 46 207.5 9 0 0
+sincronizar 200
+olhar 0 46 208 20
+esperar 20
+foto tex_ghast_cheio_liso_frente
+comando tp @s 48 211 31 150 15
+sincronizar 200
+olhar 0 42 208 20
+esperar 20
+foto tex_ghast_cheio_tras
+comando tp @s 33 211 30 -140 10
+sincronizar 200
+olhar 0 42 208 20
+esperar 20
+foto tex_ghast_cheio_tras_esquerda
+comando tp @s 42 202 13 0 -40
+sincronizar 200
+olhar 0 42 206 20
+esperar 20
+foto tex_ghast_cheio_baixo
+comando tp @s 15 214 44 180 0
+sincronizar 200
+olhar 0 15 211 20
+esperar 30
+foto tex_ghast_dia_costas
+# ---------------------------------------------------------------- o livre (com a IA), de longe
+comando dd tex vitrine ghast 30 214 -40 0 1 ai
+sincronizar 200
+comando tp @s 15 212 -8 180 0
+sincronizar 200
+olhar 0 30 215 -40
+esperar 40
+foto tex_ghast_livre_1
+esperar 30
+foto tex_ghast_livre_2
+esperar 30
+foto tex_ghast_livre_3
+comando ddc tex estado 120 tex_ghast_livre
+esperar 10
+# ---------------------------------------------------------------- de noite: primeiro sem luz nenhuma, depois com a luz invisivel
+comando time set 18000
+sincronizar 200
+esperar 100
+comando tp @s 15 212 -8 0 0
+sincronizar 200
+olhar 0 15 212 20
+esperar 40
+foto tex_ghast_noite_sem_luz
+comando setblock 0 208 14 minecraft:light[level=13]
+comando setblock 0 218 14 minecraft:light[level=13]
+comando setblock 6 208 14 minecraft:light[level=13]
+comando setblock 6 218 14 minecraft:light[level=13]
+comando setblock 12 208 14 minecraft:light[level=13]
+comando setblock 12 218 14 minecraft:light[level=13]
+comando setblock 18 208 14 minecraft:light[level=13]
+comando setblock 18 218 14 minecraft:light[level=13]
+comando setblock 24 208 14 minecraft:light[level=13]
+comando setblock 24 218 14 minecraft:light[level=13]
+comando setblock 30 208 14 minecraft:light[level=13]
+comando setblock 30 218 14 minecraft:light[level=13]
+sincronizar 200
+esperar 120
+comando tp @s 15 212 -8 0 0
+sincronizar 200
+olhar 0 15 212 20
+esperar 40
+foto tex_ghast_noite_frente
+comando tp @s 24 206.3 12.5 0 0
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto tex_ghast_noite_rosto_v4
+comando ddc tex expressao ghast atirando
+comando tp @s 24 206.3 12.5 0 0
+sincronizar 200
+olhar 0 24 207.6 20
+esperar 20
+foto tex_ghast_noite_rosto_v4_atirando
+comando tp @s 24 216.3 12.5 0 0
+sincronizar 200
+olhar 0 24 217.6 20
+esperar 20
+foto tex_ghast_noite_rosto_v10_atirando
+comando ddc tex expressao ghast livre
+comando ddc tex estado 90 tex_ghast_noite
+esperar 20
+sair
