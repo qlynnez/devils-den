@@ -145,3 +145,5 @@ Os ajustes que o dono listou:
   a mandíbula com volume) e as variações por indivíduo; os sons ficam fora. A especificação, com as 20 correções dos críticos:
   [[06-retexturizacao-especificacao]]. A base e o piglin no ramo `tex-base` (03/12/2026); o ghast, o hoglin e o wither skeleton nas
   frentes paralelas; nada no main até o dono aprovar as fotos.
+
+> Os sons: os prompts para o dono gerar no ElevenLabs estão em [[07-sons-das-criaturas-do-nether]] (04/12/2026).
