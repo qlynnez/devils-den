@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 04/12/2026
+atualizado: 05/12/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
@@ -3923,6 +3923,7 @@ Fim da 12.5.
 > `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md`. Os sons ficam fora (os provisórios do jogo, por referência).
 > Esta seção descreve o ramo `novo-base` (a base comum, sem as criaturas em si); o dragão, a gárgula e o anjo escrevem as suas (13.2 a
 > 13.4) nas frentes paralelas. Nada está no main.
+> Desde 05/12/2026 as 3 frentes estão juntas no ramo de integração `novo` (o merge `72aa0cc3`); o resultado do trem está em 13.5.
 
 ### 13.1 A base
 
@@ -3970,8 +3971,6 @@ Fim da 12.5.
   especificação na `PALETA_DAS_NOVAS` do `comum.py` (a D1) e os `test_texturas_<x>.py` no molde.
 
 ### 13.2 O dragão deformado
-
-A preencher.
 
 A frente do dragão escreve abaixo desta linha.
 
@@ -4132,8 +4131,6 @@ Fim da 13.2.
 
 ### 13.3 A gárgula
 
-A preencher.
-
 A frente da gárgula escreve abaixo desta linha.
 
 A frente `novo-gargula` (04/12/2026, saída do `novo-base`; o pedido do dono: "as três juntas, do jeito que você propôs"). Tudo PROPOSTA
@@ -4279,8 +4276,6 @@ Fim da 13.3.
 
 ### 13.4 O anjo adormecido
 
-A preencher.
-
 A frente do anjo escreve abaixo desta linha.
 
 A frente `novo-anjo` (04/12/2026; a especificação 08, 4.2 a 4.4, 6.3, 7.2 e 9; tudo PROPOSTA até o dono ver as fotos). Nada está no main.
@@ -4384,8 +4379,37 @@ O custo do olhar, de novo no jogo (05/12/2026, a 1ª rodada, 1.200 tiques): a m�
 digitais das cidades não mudam: o anjo é entidade, e a mudança do `LugaresDosAnjos` só mexe onde ele nasce. O build inteiro verde pela vaga (05/12/2026 02:53) e os GameTests:
 na 1ª rodada (02:55) 279 de 280, o `aParedeEscondeOVidroNao` falhou (o teste velho, sem mudança nesta revisão; o log não diz qual das
 2 conferências); na 2ª, sem mudar nada (02:56), "All 280 required tests passed". É um teste INSTÁVEL e fica anotado para conserto.
+O conserto (05/12/2026, na integração) está em 13.5: o defeito era do palco do teste, não do anjo.
 
 Fim da 13.4.
+
+### 13.5 A integração (o ramo `novo`, 05/12/2026)
+
+- **O ramo:** `novo`, saído do `novo-base`, com os merges do `novo-dragao` (`4116d6d2`), do `novo-gargula` (`c62baf13`) e do `novo-anjo`
+  (`72aa0cc3`). Nada está no main.
+- **O 45º expresso** (o trem `f32b8b5e`, o merge de `72aa0cc3`; o relatório `relatorio-expresso-45.md` na pasta do trem,
+  `C:\Users\pedro\.devilsden-build\wt-alpha-trem-build`): o build inteiro verde pela vaga1 (das 03:00 às 04:14 de 05/12/2026, 73 min
+  58 s), **1.972 testes, 0 falhas, 0 erros, 2 pulados** (atmosfera 65, carros 388, criaturas 288, decoração 217, dev 94, gráficos 34,
+  núcleo 10, ruínas 820, terra 56). As digitais: as 87 linhas `[medida]` (222 números de 64 bits) **idênticas às do `76cc34f0`, 0
+  sumidas e 0 novas** (conferido número a número em 05/12/2026; o relatório compara com a base mais velha `7b5bf2fb` e por isso lista 8
+  "novas", que já estavam no `76cc34f0`). Os gerados contra o main: lang ~2, loot_tables +3, sounds.json ~1, tags +1, textures +33.
+- **Os GameTests do expresso:** 299 de 300 (o anjo 10, o dragão 8, a gárgula 14 e a base das novas 6 entre eles); falhou o
+  `aParedeEscondeOVidroNao` ("congelou atrás da pedra"), o mesmo que já tinha falhado 1 vez em 2 rodadas sem mudança na frente do anjo
+  (13.4).
+- **A causa, MEDIDA (05/12/2026, 04:22):** 30 cópias do palco do teste, cada uma num lote, com a posição do anjo e o que cada jogador
+  do mundo via no tique 40. Em **10 das 30** o anjo congelou entre os tiques 35 e 40, e em TODAS ele estava no mesmo lugar: (−0,58; 0,00;
+  7,21) relativos, FORA do chão de pedra e AO LADO da ponta da parede. O chão e a parede tinham 5 de largura (x 0 a 4) e o mundo plano em
+  volta fica 2 abaixo do chão: o anjo descia e contornava a parede pela ponta, e o olho dele ficava à vista do jogador (o raio livre,
+  dentro do cone). Nas outras 20 ele ainda não tinha chegado lá (de −0,57 a 0,09 no x, de 5,9 a 7,0 no z). As outras hipóteses caíram pela
+  mesma medida: 1 jogador só no mundo em todas as 30 (nenhum jogador falso de outro teste por perto), o giro dele assentado (180,0 / 0,0)
+  e a luz fora da conta do olhar. O acaso é a hora em que o anjo pega o alvo (a cada 20 tiques, pelo `gameTime` e pelo id da entidade):
+  de 0 a 19 tiques de atraso decidem se ele chega à ponta da parede antes do tique 40. **O anjo estava certo** (fora da sombra da parede,
+  ele é visto e congela): o defeito era do palco.
+- **O conserto (o teste, não o anjo):** o 6 roda numa CAIXA de pedra (`GameTestsAnjo.caixa`: as paredes dos lados em x 0 e x 4 e as das
+  pontas em z 0 e z 13, y 2 a 5); o vão de dentro (x 1 a 3) é todo coberto pela parede de z 7, então o anjo só chega à parede, nunca ao
+  lado dela. O que o teste prova não afrouxou: além de não congelar atrás da pedra, o anjo agora tem de ter ANDADO pelo menos 1,5 bloco
+  no tique 40 ("a pedra esconde: ele anda"), e congela atrás do vidro no 60; as mensagens de falha dizem onde ele está. A prova: as 30
+  cópias com a caixa, 30 de 30 verdes (05/12/2026, 04:24 a 04:26, mais o próprio 6; na mesma rodada, com os 30 lotes a mais mudando o lugar de cada teste, o `GameTestsE4.oPiglinAchaOAbrigo` caiu, 329 de 330: SEM_ABRIGO com 39 buscas sem lugar, o sorteio das buscas já anotado em 11.7; fora desta mudança), e as 4 rodadas seguidas do `:dev:runGametest` pela vaga: **"All 300 required tests passed" nas 4** (05/12/2026 às 04:29, 04:30, 04:32 e 04:33; os logs `novo-base-gt-rodada1.log` a `-rodada4.log`, com os `junit.xml`, em `C:\Users\pedro\.devilsden-build`).
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
 criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · as criaturas novas, 13: `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
