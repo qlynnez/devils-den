@@ -17,7 +17,7 @@ import com.devilsden.criaturas.novas.dragao.ParametrosDoDragao;
  * <p>
  * As chances (PROPOSTA, a tabela da 6.1): a textura, 1 de 8 (4 couros × 2 padrões: a variante i usa o couro i ÷ 2 e o padrão i mod 2); as
  * cabeças, 1 (60%) ou 2 meio fundidas (40%: a 2ª no lado sorteado, escala 0,7, girada 25°); o pescoço torto (cada um dos 3 segmentos com o
- * giro e o tombo de −0,35 a 0,35 rad; em 30%, um segmento quebrado a 0,6 rad); cada asa, à parte: inteira (35%), rasgada (35%: o painel de
+ * giro e o tombo de −0,5 a 0,5 rad, desde a revisão de 04/12/2026; em 30%, um segmento quebrado a 0,6 rad); cada asa, à parte: inteira (35%), rasgada (35%: o painel de
  * fora desligado e o do meio furado) ou furada (30%: os 3 furados); os chifres: o par (45%), um quebrado (35%) ou nenhum (20%); os 6
  * espinhos do dorso, 55% cada; as costelas expostas, 30% (o lado sorteado); a cauda inteira (75%) ou o cotoco (25%); uma perna atrofiada,
  * 25% (escala 0,6, o lado sorteado); o tamanho do desenho de 0,90 a 1,12 (só o desenho: a caixa é a do registro).
@@ -56,7 +56,7 @@ public record AparenciaDoDragao(int textura, boolean duasCabecas, boolean cabeca
 	public static final int COUROS = 4;
 	public static final int ESPINHOS = 6;
 	public static final double P_DUAS_CABECAS = 0.40;
-	public static final float PESCOCO_TORTO = 0.35F;
+	public static final float PESCOCO_TORTO = 0.5F;
 	public static final double P_PESCOCO_QUEBRADO = 0.30;
 	public static final float PESCOCO_QUEBRADO = 0.6F;
 	/** Inteira, rasgada, furada. */
@@ -88,8 +88,10 @@ public record AparenciaDoDragao(int textura, boolean duasCabecas, boolean cabeca
 	public static final int CUBOS_DA_CABECA2 = 2;
 	public static final int PLANOS_DA_CABECA2 = 2;
 	public static final int PLANOS_DAS_COSTELAS = 3;
-	/** O teto: tudo ligado (28 cubos, 15 planos). */
-	public static final int TETO_VERTICES = (CUBOS_FIXOS + CUBOS_DA_CAUDA + 2 + ESPINHOS + CUBOS_DA_CABECA2) * 24
+	/** Os chifres curvos (a revisão de 04/12/2026, a crítica 4): cada um é a base e a ponta curvada (2 cubos); o quebrado perde a ponta. */
+	public static final int CUBOS_DOS_CHIFRES = 4;
+	/** O teto: tudo ligado (30 cubos, 15 planos). */
+	public static final int TETO_VERTICES = (CUBOS_FIXOS + CUBOS_DA_CAUDA + CUBOS_DOS_CHIFRES + ESPINHOS + CUBOS_DA_CABECA2) * 24
 			+ (PLANOS_FIXOS + 6 + PLANOS_DA_CABECA2 + PLANOS_DAS_COSTELAS) * 4;
 	/** O mínimo: nada opcional e as 2 asas rasgadas (15 cubos, 8 planos). */
 	public static final int MINIMO_VERTICES = CUBOS_FIXOS * 24 + (PLANOS_FIXOS + 4) * 4;
@@ -200,8 +202,10 @@ public record AparenciaDoDragao(int textura, boolean duasCabecas, boolean cabeca
 		if (!cotoco) {
 			c += CUBOS_DA_CAUDA;
 		}
-		if (chifres != Chifres.NENHUM) {
-			c += 2;
+		if (chifres == Chifres.PAR) {
+			c += CUBOS_DOS_CHIFRES;
+		} else if (chifres == Chifres.UM_QUEBRADO) {
+			c += CUBOS_DOS_CHIFRES - 1;
 		}
 		if (duasCabecas) {
 			c += CUBOS_DA_CABECA2;
@@ -223,6 +227,51 @@ public record AparenciaDoDragao(int textura, boolean duasCabecas, boolean cabeca
 	/** Os vértices montados por quadro (24 por cubo, 4 por plano): a conta, não a medida. */
 	public int vertices() {
 		return cubos() * 24 + planos() * 4;
+	}
+
+	// ---------------------------------------------------------------- a deformação contínua (a revisão de 04/12/2026, a crítica 4)
+	// Sem sal novo: tudo sai da semente do indivíduo (a mesma do planar), por sub-sementes fixas. Nada disso muda a conta dos vértices.
+
+	private float daSemente(long sub, float a, float b) {
+		long z = misturar(semente ^ (sub * 0xD1B54A32D192ED03L));
+		double u = (z >>> 11) * 0x1.0p-53;
+		return (float) (a + (b - a) * u);
+	}
+
+	/** A asa mais curta: {@code true} a da esquerda. */
+	public boolean asaCurtaAEsquerda() {
+		return daSemente(1, 0F, 1F) < 0.5F;
+	}
+
+	/** O tamanho da asa curta (a outra é 1): de 0,78 a 0,93. */
+	public float asaCurta() {
+		return daSemente(2, 0.78F, 0.93F);
+	}
+
+	/** O quanto a asa curta pende (rad): de 0,05 a 0,22. */
+	public float asaCaida() {
+		return daSemente(3, 0.05F, 0.22F);
+	}
+
+	/** A curva de lado da cauda, por segmento (rad): de 0,12 a 0,30, para um lado ou para o outro. */
+	public float caudaCurva() {
+		float c = daSemente(4, 0.12F, 0.30F);
+		return daSemente(5, 0F, 1F) < 0.5F ? c : -c;
+	}
+
+	/** A altura do espinho {@code k} (a escala): de 0,55 a 1,75 (os espinhos tortos e desiguais, nada da fileira regular). */
+	public float espinhoAltura(int k) {
+		return daSemente(10 + k, 0.55F, 1.75F);
+	}
+
+	/** O tombo de lado do espinho {@code k} (rad): de −0,45 a 0,45. */
+	public float espinhoTombo(int k) {
+		return daSemente(20 + k, -0.45F, 0.45F);
+	}
+
+	/** A mandíbula torta (rad, o {@code zRot}): de −0,18 a 0,18. */
+	public float mandibulaTorta() {
+		return daSemente(30, -0.18F, 0.18F);
 	}
 
 	// ---------------------------------------------------------------- as asas (o desenho e o som, a mesma conta)

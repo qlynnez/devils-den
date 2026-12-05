@@ -26,6 +26,8 @@ public class DevilsDenDev implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosDev.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaFerrovia.registrar(dispatcher));
+		// a raridade do dragão deformado (a revisão de 04/12/2026): /dd dragao pular N (o relógio do jogo, para medir muitas janelas)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDoDragao.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaFerrovia.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoMetro.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAeroporto.registrar(dispatcher));

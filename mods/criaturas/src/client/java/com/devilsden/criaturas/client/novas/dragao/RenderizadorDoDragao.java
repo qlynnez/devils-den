@@ -34,8 +34,10 @@ import org.jetbrains.annotations.Nullable;
 public class RenderizadorDoDragao extends MobRenderer<DragaoDeformado, ModeloDoDragao> implements EstadoDoDesenho {
 	/** A altura do meio do corpo, em blocos, no tamanho 1 (o corpo a 6 px do chão do modelo, vezes a escala 2 do desenho). */
 	static final float MEIO_DO_CORPO = 6F / 16F;
-	/** A inclinação das fotos do mergulho, em graus (o nariz para baixo). */
+	/** A inclinação das fotos do mergulho, em graus (o nariz para baixo): a mordida desce de cabeça; o arranhão vem mais deitado, as garras
+	 * à frente (a revisão de 04/12/2026, a crítica 5). */
 	static final float INCLINACAO_DA_FOTO = 35F;
+	static final float INCLINACAO_DO_ARRANHAO = 15F;
 
 	private static final class Info {
 		AparenciaDoDragao aparencia;
@@ -109,7 +111,8 @@ public class RenderizadorDoDragao extends MobRenderer<DragaoDeformado, ModeloDoD
 		float inclinacao;
 		String f = forcada(d);
 		if (f != null) {
-			inclinacao = fase(d) == DragaoDeformado.Fase.MERGULHO ? INCLINACAO_DA_FOTO : 0F;
+			inclinacao = fase(d) != DragaoDeformado.Fase.MERGULHO ? 0F
+					: golpe(d) == DragaoDeformado.Golpe.ARRANHAO ? INCLINACAO_DO_ARRANHAO : INCLINACAO_DA_FOTO;
 		} else {
 			inclinacao = Mth.lerp(partialTick, d.xRotO, d.getXRot());
 		}

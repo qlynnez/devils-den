@@ -106,7 +106,7 @@ class AparenciaDoDragaoTest {
 
 	@Test
 	void osVertices() {
-		assertEquals(732, AparenciaDoDragao.TETO_VERTICES);
+		assertEquals(780, AparenciaDoDragao.TETO_VERTICES);
 		assertEquals(392, AparenciaDoDragao.MINIMO_VERTICES);
 		assertTrue(AparenciaDoDragao.TETO_VERTICES <= 800, "a régua da especificação 6.1");
 		Random r = new Random(7);

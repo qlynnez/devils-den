@@ -3984,7 +3984,7 @@ os provisórios da base.
 
 | classe | o que faz |
 |---|---|
-| `DragaoDeformado` | a entidade: a fase (`CIRCULO`, `MERGULHO`, `SUBIDA`), o golpe sorteado, a âncora, a fuga da luz (`fugaAte`, `pontoDaFuga`), as contagens (`cortesPelaLuz`, `ultimoFim`) e o texto do estado para o `/dd novas estado` |
+| `DragaoDeformado` | a entidade: a fase (`CIRCULO`, `MERGULHO`, `SUBIDA`), o golpe sorteado, a âncora, a fuga da luz (`fugaAte`, `pontoDaFuga`, lidos pelo `fimDaFuga()` e pelo `pontoDaFuga()`), as contagens (`cortesPelaLuz`, `ultimoFim`), o `golpeForcado` (só os GameTests: o golpe de todo mergulho) e o texto do estado para o `/dd novas estado`. Ao carregar do disco, o mergulho vira `SUBIDA` (o alvo não se salva) |
 | `ParametrosDoDragao` | os números: o cruzeiro 0,6 e o mergulho 1,4 por tique; o raio do círculo de 18 a 36; o turno de 120 a 240 tiques entre os mergulhos (o primeiro de 20 a 60); o mergulho de no máximo 120 tiques; a subida de 20 a 32 blocos; a fuga da luz de 16 a 24 blocos por 200 a 400 tiques |
 | `AlturaDoCeu` | a altura do cruzeiro (a correção A3): o menor de (o telhado mais alto de 9 amostras + 20 a 32) e (o y do alvo + 72) |
 | `VooDoDragao` | o voo sem caminho: o giro limitado (4° no cruzeiro, 8° no mergulho), a inclinação até 75°, a subida de 4 blocos diante da parede |
@@ -3999,11 +3999,36 @@ corta o mergulho. O dragão foge para longe da luz (16 a 24 blocos) e só volta 
 mordida ou o arranhão e da subida com as batidas) e `RenderizadorDoDragao` (o corpo inclina com o `xRot` do voo em volta do meio do corpo;
 as expressões forçadas das fotos `planar`, `mordida`, `arranhao` e `batendo`). O `RegistroDoDragao` troca o `NoopRenderer` da base.
 
-**As variações pelo UUID (o `AparenciaDoDragao`):** as asas inteiras, rasgadas ou furadas (cada uma por si); 1 ou 2 cabeças meio fundidas
-(a 2ª menor, ao lado); o pescoço torto; os chifres (o par, um quebrado ou nenhum); os espinhos do dorso; as costelas à mostra; a cauda
-inteira ou o cotoco; a perna atrofiada; a escala; e 8 texturas. Os vértices: o MÁXIMO é **732** e o MÍNIMO **392** (a régua é ≤ 800). A
-leitura do `/ddc tex estado` com os 15 dragões da vitrine (04/12/2026): a média de 597 vértices, o máximo 732, 100% com o renderizador
-nosso, 0 textura do jogo, as variantes 0 a 7 vistas.
+**As variações pelo UUID (o `AparenciaDoDragao`):** as asas inteiras, rasgadas ou furadas (cada uma por si); 1 ou 2 cabeças meio fundidas;
+o pescoço torto (o giro e o tombo de −0,5 a 0,5 rad por segmento desde a revisão; antes ±0,35); os chifres (o par, um quebrado ou nenhum);
+os espinhos do dorso; as costelas à mostra; a cauda inteira ou o cotoco; a perna atrofiada; a escala; e 8 texturas.
+
+**A deformação contínua (a revisão de 04/12/2026, a crítica 4: o desenho pouco deformado, a silhueta de cruz e o preto com espinhos que
+lembrava o Ender Dragon, [[nada-com-cara-de-padrao]]).** Sem sal novo: as medidas saem da semente do indivíduo por sub-sementes fixas, e
+nada disso muda a conta das combinações discretas.
+- o pescoço em S de abutre no voo (sobe do peito, a cabeça pende para a frente e para baixo), com o torto INTEIRO também no mergulho (antes,
+  pela metade);
+- a mandíbula torta (−0,18 a 0,18 rad) e a cabeça tombada para o outro lado;
+- a 2ª cabeça FUNDIDA na 1ª: as duas se sobrepõem e dividem o crânio (a 2ª a 2 unidades do meio, girada 0,30 e tombada 0,45 rad; a 1ª cede
+  1,2 para o outro lado); antes, 2 cubos lado a lado, cada um com a sua cara;
+- os chifres curvos: a base sobe para trás e para fora, e a ponta (um cubo filho, a MESMA área da textura) dobra para baixo e mais para
+  fora, o arco do chifre de bode; o quebrado é um toco sem a ponta. Por isso o `COMPARTILHADAS` do `dragao.py` diz 4 chifres, e os PNG
+  não mudaram;
+- os espinhos desiguais e tortos (a altura de 0,55 a 1,75 e o tombo de −0,45 a 0,45 rad cada), nada da fileira regular;
+- a cauda que pende e faz a curva de lado (0,12 a 0,30 rad por segmento, o lado pela semente);
+- as asas desiguais: uma mais curta (0,78 a 0,93 do tamanho) e caída (0,05 a 0,22 rad); a RASGADA tem o painel do braço encurtado (0,72) e o
+  do meio em farrapo (0,55), além do painel de fora que já não aparecia (a crítica 3: de longe, a rasgada e a inteira pareciam iguais);
+- o mergulho de ave de rapina: as asas varridas para trás com as pontas para cima (o V), nada da pipa fechada.
+
+**As poses do golpe (a crítica 5).** A MORDIDA: a mandíbula a 1,15 rad (a da 2ª cabeça a 0,95), a cabeça para cima, as pernas recolhidas
+para trás e o corpo a 35° nas fotos. O ARRANHÃO: a boca fechada, as pernas para baixo e para a frente do peito (a coxa a −0,95 rad, a 55°
+da vertical, abertas 0,35 rad) com as garras à frente, e o corpo a 15° nas fotos (`INCLINACAO_DO_ARRANHAO`). Na 1ª tentativa da revisão, as
+pernas a −1,65 rad ficavam rentes à barriga e sumiam de lado na foto; a coxa a −0,95 as mostra.
+
+Os vértices: o MÁXIMO passou de 732 para **780** (os 2 cubos das pontas dos chifres) e o MÍNIMO continua **392** (a régua é ≤ 800). A
+leitura do `/ddc tex estado` na revisão (04/12/2026, 22:00): o máximo da vitrine com 780 vértices, o mínimo com 392, 100% com o
+renderizador nosso, 0 textura do jogo. O render é o padrão do `MobRenderer` com o `HierarchicalModel`: o `entityCutoutNoCull` (recorte,
+NÃO translúcido).
 
 **As texturas (`lab/texturas_nether/dragao.py`, do zero, por código; nada da Mojang):** 8 arquivos `dragao_01.png` a `dragao_08.png`
 (256 × 256, a densidade 2), 4 couros, 2 texturas por couro:
@@ -4023,42 +4048,85 @@ dos dentes, as bordas recortadas das membranas, os UV iguais aos do Java e nada 
 
 **Os testes (04/12/2026):**
 
-- JUnit: `AparenciaDoDragaoTest` (as chances, as combinações, os vértices 732 e 392, as asas, as batidas), `TexturasDoDragaoTest` (os 8
+- JUnit: `AparenciaDoDragaoTest` (as chances, as combinações, os vértices 780 e 392 desde a revisão, as asas, as batidas), `TexturasDoDragaoTest` (os 8
   arquivos, o alfa só 0 ou 255) e `VooDoDragaoTest` (a altura sobre os telhados, as 9 amostras, a parede, o começo e o fim do mergulho).
-- Os GameTests (`GameTestsDragao`, no `mods/dev`): `oTipoRegistrado`, `dragao_mergulha` (o mergulho chega ao golpe), `dragao_luz` (a
-  pedra luminosa corta o mergulho), `dragao_facho` (a tocha na mão, olhando para ele, corta o mergulho), `dragao_teto` (a laje: o dragão
-  não passa por dentro) e `dragao_some` (a correção E3, no lugar do `oDragaoSemFogo`: o dragão longe, sobre a torre de 90, não some à vista
-  do jogador). A rodada de 04/12/2026: **"All 276 required tests passed"**.
+- Os GameTests (`GameTestsDragao`, no `mods/dev`), cada um num lote só dele: `oTipoRegistrado`; `dragao_mergulha` e `dragao_arranha`
+  (a revisão, a crítica 7: o golpe forçado pelo `golpeForcado`; a vida do jogador cai EXATAMENTE o dano do golpe, a mordida 6 e o arranhão
+  4, na escala da dificuldade do `Player.hurt`, e em ≤ 100 tiques depois do golpe o dragão está ≥ 8 acima); `dragao_luz` (a pedra
+  luminosa: nenhum mergulho em 600 tiques); `dragao_facho` (a tocha na mão, olhando para ele, corta o mergulho; desde a revisão, A FUGA: o
+  ponto da fuga a 16 a 24 blocos do jogador no plano, a fuga de 200 a 400 tiques e, com a tocha guardada e o jogador no escuro de novo,
+  nenhum mergulho até a fuga acabar); `dragao_teto` (a laje); `dragao_beco` (a revisão: o jogador no fundo de um poço de 3 × 3 com paredes
+  de 16, a céu aberto, o dragão de lado: a linha bate na parede, nenhum mergulho em 600 tiques: o "beco fundo" da 2.4); e `dragao_some` (a
+  E3: o dragão longe, sobre a torre de 90, não some à vista do jogador).
+- A rodada da revisão: o build inteiro e os GameTests pela vaga1 ESPERAM a vaga (o build do anjo, às 22:15); o resultado entra no commit seguinte.
 
-**A raridade medida (a 9.6; o roteiro `novo-dragao-raridade`, 04/12/2026, de 15:31 a 16:04).** Um mundo novo (a semente 20261003), de dia,
-o diretor ligado; 6 pontos, 30 leituras de 10 s em cada (o `/dd nether contagem 128`); a conta no `lab/mede_noite_nether.py --raridade`
-(a correção A2):
+**A raridade medida, a REVISÃO (04/12/2026, 21:17 a 21:47; a crítica 2).** A 1ª rodada (15:31 a 16:04: 6 pontos, 30 leituras a cada 10 s,
+a razão 0,236) NÃO testou a régua: o `u` do dragão muda por janela de 6.000 tiques (o `ParametrosDoNether.DRAGAO_JANELA`), e os 30 × 200
+tiques de cada ponto cabiam em 1 janela (no máximo 2). Os 6 pontos eram 6 sorteios do `u`, e os zeros da vila, da floresta e do leito (1
+ghast: a chance de 1 dragão é 1/3 por janela) eram o acaso. O 0,236 era ruído, não a medida da regra; a média da conta
+`floor(g/3 + u)` é exatamente g/3, e o `PopulacaoDoNetherTest` já a prova. A sugestão de "subir a chance na base" saiu.
 
-| ponto | dragões (média) | ghasts (média) | a razão |
-|---|---|---|---|
-| a metrópole | 1,0 | 1,0 | 1,00 |
-| a vila | 0,0 | 1,0 | 0,00 |
-| o deserto queimado | 1,0 | 2,97 | 0,34 |
-| o vulcão (a borda) | 0,1 | 1,97 | 0,05 |
-| a floresta morta | 0,0 | 0,97 | 0,00 |
-| o leito seco | 0,0 | 1,0 | 0,00 |
-| **o total** | **0,35** | **1,48** | **0,236** |
+O roteiro novo (`novo-dragao-raridade`): em cada um dos 6 pontos, **12 janelas**. Em cada janela, o `/dd dragao pular 6000` (o comando
+novo do `mods/dev`, no `VitrineDoDragao`: avança o RELÓGIO do jogo, o `gameTime`, não a hora do dia), os dragões e os ghasts tirados
+(o `kill`: o diretor repõe os ALVOS da janela nova, sem a sobra da anterior) e, 20 s depois, o `/dd nether contagem 128`. A conta no
+`lab/mede_noite_nether.py --raridade`, o prefixo `nova_dragao_rar2_` (72 leituras):
 
-**A régua (PROPOSTA) de 0,25 a 0,45 NÃO passou por pouco: 0,236.** O número medido vale. O número pequeno de vivos (nunca mais de 1
-dragão por ponto) deixa a razão muito sensível: 1 dragão a mais em um ponto já a põe dentro. A conta da população é da base (o
-`PopulacaoDoNether`), que esta frente não pode mudar; a decisão (aceitar o 0,236 ou subir a chance na base) fica para o dono, na
-integração.
+| ponto | janelas | dragões (média) | ghasts (média) | a razão |
+|---|---|---|---|---|
+| a metrópole | 12 | 0,25 | 1,0 | 0,25 |
+| a vila | 12 | 0,583 | 1,0 | 0,583 |
+| o deserto queimado | 12 | 0,917 | 3,0 | 0,306 |
+| o vulcão (a borda) | 12 | 0,667 | 2,0 | 0,334 |
+| a floresta morta | 12 | 0,25 | 1,0 | 0,25 |
+| o leito seco | 12 | 0,417 | 0,917 | 0,455 |
+| **o total** | **72** | **0,514** | **1,486** | **0,346** |
 
-**As fotos (os roteiros `novo-dragao` e `novo-dragao-shader`, tiradas no jogo, ao meio-dia e à meia-noite, sem e com o shader):** as
-pranchas `nova-dragao-vitrine`, `nova-dragao-variacoes`, `nova-dragao-poses` e `nova-dragao-mergulho` (e as `-shader`), em
-`docs/design/estudos/topo-do-nether/`. Na vitrine, a câmera olha para o sul: o x maior fica à ESQUERDA da foto (v3, v2, v1, v0).
+**A régua (PROPOSTA) de 0,25 a 0,45 PASSOU: 0,346** (a conta pede 1/3 = 0,333). Por ponto, com 12 janelas, a razão ainda varia (0,25 a
+0,58), como deve: com 1 ghast, cada janela dá 0 ou 1 dragão com a chance 1/3. No deserto (3 ghasts, o alvo é sempre 1 dragão), 1 das 12
+leituras saiu com 0: o dragão ainda não tinha sido reposto nos 20 s.
 
-**O que se viu no mergulho livre das fotos (04/12/2026):** nas 3 primeiras rodadas, o dragão com a IA mergulhou na câmera ao meio-dia e
-terminou um mergulho em `CIRCULO+FUGA_DA_LUZ`, sem luz de bloco à vista. Com o `clear @s` antes do mergulho (as mãos vazias), a 4ª rodada
-terminou com os 15 em `CIRCULO`, sem fuga: era o facho de um item que acende na mão do jogador do mundo novo (o corte certo, pela regra
-da luz). O roteiro limpa as mãos agora; as fotos do mergulho com o shader são da rodada de antes (o mergulho é o mesmo, a fuga no fim).
+**A sobra (o mesmo roteiro, no fim; o prefixo `nova_dragao_acu_`):** na metrópole, 8 janelas SEM o kill, o que o jogador parado vê: os
+dragões 1, 0, 0, 0, 0, 0, 1, 1 (a média 0,375 para 1 ghast). O dragão de uma janela NÃO ficou acumulado nas seguintes, embora ele só suma
+a mais de 128: o medido vale; o porquê (o voo dele para longe sem alvo, o diretor ou o despawn) não foi investigado nesta revisão.
 
-**O custo:** o desempenho do cliente é da integração (a correção E2, o `novo-cidade`). Aqui foram medidos só os vértices (acima).
+**As fotos (a revisão de 04/12/2026, 21:55 a 22:15; os roteiros `novo-dragao` e `novo-dragao-shader`, tiradas no jogo, sem e com o
+shader).** As pranchas, em `docs/design/estudos/topo-do-nether/` (as `-shader` com o Iris no degrau alto):
+- `nova-dragao-mergulho` e `nova-dragao-mergulho-noite` (a crítica 1 e a 8): o dragão SOZINHO (nenhuma vitrine carregada, as mãos vazias
+  pelo `clear @s`), a câmera seguindo-o em 30 quadros a cada 6 tiques, cada um com a fase e a distância do `/dd novas estado`. Ao
+  meio-dia, sem o shader: o CÍRCULO a ~32 blocos, o MERGULHO, o quadro do golpe a 1,0 bloco do jogador e a SUBIDA até ~27 acima. Nas 4
+  sequências (sem e com o shader, de dia e de noite), 2 mergulhos em cada uma, sem FUGA_DA_LUZ; o quadro mais perto de cada mergulho a 1,0
+  a 4,8 blocos do jogador (um quadro a cada 6 tiques: a ~19 blocos/s, o golpe cai entre 2 quadros). O dano de cada golpe é provado pelos
+  GameTests, não pelas fotos. À MEIA-NOITE sem luz nenhuma (o que o
+  jogador vê): o dragão é uma sombra quase sem cor contra o céu escuro, e no golpe a cara dele enche a tela;
+- `nova-dragao-variacoes` e `nova-dragao-variacoes-2` (a crítica 3): uma peça por linha, de lado, de cima e de 3/4 pela frente, com o que o
+  `/ddc tex estado` disse que aquele dragão liga e os vértices: o MÁXIMO (780: as 2 cabeças, os 6 espinhos, as costelas, os chifres, a cauda
+  inteira, a asa furada), o MÍNIMO (392: uma cabeça, as 2 asas rasgadas, sem chifres, o cotoco), o pescoço quebrado, os chifres (o par, um
+  quebrado, nenhum), as costelas, o cotoco, a perna atrofiada, as 2 cabeças, as 3 asas (inteiras, rasgadas, furadas, a mesma textura v6),
+  o grande e o pequeno. O `/dd tex vitrine` acha o PRIMEIRO UUID que cumpre os traços: na 1ª tentativa, com a mesma textura, o máximo, o
+  pescoço quebrado e as costelas saíram o MESMO dragão; a 2ª usa texturas e traços que os separam;
+- `nova-dragao-poses` (a crítica 5): o voo, a mordida, o arranhão e as batidas, de lado de perto, de 3/4 e de baixo pela frente: na
+  mordida, a boca escancarada (o vermelho da boca de baixo); no arranhão, as pernas e as garras à frente;
+- `nova-dragao-vitrine`: as 8 texturas ao meio-dia, de baixo (a silhueta: o pescoço em S e as asas desiguais, nada da cruz), à
+  meia-noite SEM luz e à meia-noite com a luz invisível 13 (só para ler as cores);
+- `nova-dragao-distancia` (a crítica 6): o v6 e o v0 contra o céu a 8, 16, 32, 48, 64 e 96 blocos.
+
+**O shader e a distância (a crítica 6, medido nas fotos de 04/12/2026 pela luma Rec. 709 dos pixels do dragão menos a do céu do
+meio-dia, ~100).** O render é o recorte (`entityCutoutNoCull`), não o translúcido: o clarão é a NÉVOA do pacote de shader, que clareia
+do mesmo jeito a laje ao longe. Sem o shader, o v0 (Preto-escama) fica 65 a 79 abaixo do céu de 8 a 96 blocos, e o v6 (Cinza-cadáver) 13
+a 26 abaixo. Com o shader, o v0 fica 23 abaixo do céu a 8 e a 16 blocos e já 25 ACIMA a 32 (o v6: 14 e 15 acima a 8 e 16, 25 acima a
+32): **entre 16 e 32 blocos, o dragão troca o escuro pelo claro e vira a silhueta pálida**; a 48 ou mais, é um ponto pálido do tamanho
+de poucos pixels. Ele voa de 20 a 32 acima do telhado: com o shader, o jogador o vê quase sempre pálido no céu. Nada no dragão causa isso;
+a decisão (a névoa do pacote, ou aceitar) fica para o dono.
+
+**O custo da frente** (a crítica 9; [[plano-max-5x]], [[estimar-custo-antes]]): a revisão começou às 19:41 de 04/12/2026 com a semanal (todos os modelos) em
+19% pelo `get_usage` e estava em 23% às 22:20, antes do build inteiro (a conta é da semanal da conta inteira: as frentes da gárgula e do
+anjo rodaram ao mesmo tempo, então os 4 pontos são o teto do custo desta frente, não a medida dela). As horas de máquina desta frente: o
+jogo 47 min (as fotos sem o shader 2 vezes, ~5 min cada; a raridade 30 min; as fotos com o shader 7 min), os testes da vaga leve 31 s e o
+build inteiro com os GameTests (a medir); a espera na fila das vagas (os builds e as rodadas da gárgula e do anjo) somou ~1 h 20 min.
+
+**As recusas da crítica.** Nenhuma das 10 correções foi recusada. A observação de design do crítico fica para o dono, sem mudança: pela
+regra aceita (2.5), na luz posta o dragão não mergulha mas continua circulando sobre o jogador; e o facho do item que acende, na mão do
+jogador do mundo novo, corta o mergulho sempre que o jogador aponta para ele (foi a causa da FUGA_DA_LUZ das fotos da 1ª rodada).
 
 Fim da 13.2.
 

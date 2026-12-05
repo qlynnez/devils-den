@@ -68,8 +68,8 @@ final class MetaDaEstrategia extends Goal {
 		boolean luz = LuzQueAfasta.afasta(alvo, this.dragao);
 		if (ContaDoMergulho.podeMergulhar(true, ceu, linha, luz)) {
 			this.dragao.setFase(DragaoDeformado.Fase.MERGULHO);
-			this.dragao.setGolpe(this.dragao.getRandom().nextDouble() < CHANCE_DA_MORDIDA ? DragaoDeformado.Golpe.MORDIDA
-					: DragaoDeformado.Golpe.ARRANHAO);
+			this.dragao.setGolpe(this.dragao.golpeForcado != null ? this.dragao.golpeForcado
+					: this.dragao.getRandom().nextDouble() < CHANCE_DA_MORDIDA ? DragaoDeformado.Golpe.MORDIDA : DragaoDeformado.Golpe.ARRANHAO);
 			this.dragao.mergulhos++;
 			if (!this.dragao.isSilent()) {
 				this.dragao.playSound(SonsDasNovas.som("dragao.mergulho"), 4.0F, 0.9F + this.dragao.getRandom().nextFloat() * 0.15F);

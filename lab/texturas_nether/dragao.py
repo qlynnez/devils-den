@@ -68,7 +68,7 @@ UV = {
     "membrana_e_3_i": (81, 40, 7, 0, 11),
     "membrana_e_3_f": (109, 40, 7, 0, 11),
 }
-COMPARTILHADAS = {"pescoco": 3, "cabeca": 2, "mandibula": 2, "dentes_cima": 2, "dentes_baixo": 2, "chifre": 2, "espinho": 6, "braco": 2,
+COMPARTILHADAS = {"pescoco": 3, "cabeca": 2, "mandibula": 2, "dentes_cima": 2, "dentes_baixo": 2, "chifre": 4, "espinho": 6, "braco": 2,
                   "antebraco": 2, "coxa": 2, "canela": 2, "garras": 2, "costela": 6}
 
 COUROS = ["Preto-escama", "Vinho-podre", "Pardo-queimado", "Cinza-cadáver"]

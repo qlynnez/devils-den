@@ -6,7 +6,15 @@ import java.util.UUID;
 import com.devilsden.criaturas.novas.RegistroDasNovas;
 import com.devilsden.criaturas.novas.aparencia.AparenciaDoDragao;
 
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.entity.Mob;
 
 /**
@@ -56,5 +64,24 @@ final class VitrineDoDragao implements ComandosTexturas.Vitrine {
 
 	@Override
 	public void equipar(Mob mob, int i) {
+	}
+
+	/**
+	 * {@code /dd dragao pular N} (a revisão de 04/12/2026, a crítica 2): avança o RELÓGIO do jogo (o {@code gameTime}, não a hora do dia) em
+	 * N tiques no mundo de quem chama. O {@code u} do dragão muda por janela de 6.000 tiques (o {@code PopulacaoDoNether.unidadeDoDragao}):
+	 * sem isto, cada janela custa 5 min de jogo, e o roteiro {@code novo-dragao-raridade} da 1ª rodada viu 1 janela por ponto. Só para os
+	 * roteiros de medida.
+	 */
+	static void registrar(CommandDispatcher<CommandSourceStack> d) {
+		d.register(Commands.literal("dd").then(Commands.literal("dragao").then(Commands.literal("pular")
+				.then(Commands.argument("n", IntegerArgumentType.integer(1, 1_000_000)).executes(c -> {
+					ServerLevel l = c.getSource().getLevel();
+					int n = IntegerArgumentType.getInteger(c, "n");
+					ServerLevelData dados = (ServerLevelData) l.getLevelData();
+					long antes = l.getGameTime();
+					dados.setGameTime(antes + n);
+					c.getSource().sendSuccess(() -> Component.literal("[dragao] o relógio: " + antes + " -> " + l.getGameTime()), false);
+					return 1;
+				})))));
 	}
 }

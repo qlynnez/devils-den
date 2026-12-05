@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,13 +25,19 @@ import net.minecraft.world.level.block.Blocks;
  * OS GAMETESTS DO DRAGÃO DEFORMADO (as criaturas novas, 04/12/2026; a especificação 08, seção 9.2, com a correção E3). A base escreveu o 1º
  * (o tipo registrado); a frente {@code novo-dragao} acrescenta os 5 do comportamento, cada um num lote só dele:
  * <ol>
- * <li>{@link #oDragaoMergulhaEMorde}: o jogador no escuro, o dragão a +24; em ≤ 400 tiques a vida do jogador cai, e em ≤ 100 tiques depois
- * do golpe o dragão está ≥ 8 blocos acima dele;</li>
+ * <li>{@link #oDragaoMergulhaEMorde} e {@link #oDragaoMergulhaEArranha} (a revisão de 04/12/2026, a crítica 7: o golpe forçado pelo
+ * {@code golpeForcado}): o jogador no escuro, o dragão a +24; em ≤ 400 tiques a vida do jogador cai EXATAMENTE o dano do golpe (a mordida 6,
+ * o arranhão 4, com a escala da dificuldade do {@code Player.hurt}), e em ≤ 100 tiques depois do golpe o dragão está ≥ 8 blocos acima
+ * dele;</li>
  * <li>{@link #aLuzAfastaODragao}: a luz de bloco ≥ 8 nos olhos do jogador (a pedra luminosa ao lado); em 600 tiques nenhum golpe, nenhum
  * mergulho, e o dragão nunca abaixo do jogador + 8;</li>
  * <li>{@link #oFachoAbortaOMergulho}: o mergulho começa no escuro; o jogador pega a tocha e olha para o dragão; o mergulho é cortado pela
- * luz (a ≤ 8 blocos, o alcance do facho) e não há golpe;</li>
+ * luz (a ≤ 8 blocos, o alcance do facho) e não há golpe; desde a revisão de 04/12/2026 (a crítica 7), a FUGA: o ponto da fuga a 16 a 24
+ * blocos do jogador no plano, a fuga de 200 a 400 tiques e, com a tocha guardada (o jogador no escuro de novo), nenhum mergulho até a fuga
+ * acabar;</li>
  * <li>{@link #oDragaoNaoEntraNoTeto}: o jogador debaixo de uma laje; nenhum mergulho em 600 tiques;</li>
+ * <li>{@link #oDragaoNaoEntraNoBeco} (a crítica 7): o jogador no fundo de um poço de 3 × 3 com paredes de 16, a céu aberto (o beco fundo da
+ * 2.4: a linha do dragão até ele bate na parede); nenhum mergulho em 600 tiques;</li>
  * <li>{@link #oDragaoNaoSomeAVista} (a E3): o dragão a +30 sobre uma torre de 90, o jogador na rua a 20; em 1.200 tiques o dragão continua
  * no mundo.</li>
  * </ol>
@@ -80,23 +87,49 @@ public class GameTestsDragao implements FabricGameTest {
 		return GameTestsV0.soDoTeste(a, d);
 	}
 
-	// ---------------------------------------------------------------- 1. o mergulho e a mordida
+	// ---------------------------------------------------------------- 1. o mergulho, a mordida e o arranhão (com o dano)
+
+	/** O dano que o jogador sente de um golpe de {@code base} (o {@code Player.hurt} do jogo: a escala da dificuldade; sem armadura). */
+	static float danoNoJogador(GameTestHelper a, float base) {
+		Difficulty d = a.getLevel().getDifficulty();
+		return switch (d) {
+			case PEACEFUL -> 0.0F;
+			case EASY -> Math.min(base / 2.0F + 1.0F, base);
+			case HARD -> base * 3.0F / 2.0F;
+			default -> base;
+		};
+	}
 
 	@GameTest(template = EMPTY_STRUCTURE, batch = "dragao_mergulha", timeoutTicks = 560)
 	public void oDragaoMergulhaEMorde(GameTestHelper a) {
+		mergulhaEGolpeia(a, DragaoDeformado.Golpe.MORDIDA, ParametrosDasNovas.DRAGAO_MORDIDA);
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "dragao_arranha", timeoutTicks = 560)
+	public void oDragaoMergulhaEArranha(GameTestHelper a) {
+		mergulhaEGolpeia(a, DragaoDeformado.Golpe.ARRANHAO, ParametrosDasNovas.DRAGAO_ARRANHAO);
+	}
+
+	private static void mergulhaEGolpeia(GameTestHelper a, DragaoDeformado.Golpe qual, double base) {
 		piso(a, 2, 2);
 		ServerPlayer j = jogador(a, 2, 2);
 		DragaoDeformado d = dragao(a, j, 0.0, 24.0, 0.0);
+		d.golpeForcado = qual;
 		GameTestsV0.aoFim(a, 560, d, j);
 		int luz = a.getLevel().getBrightness(LightLayer.BLOCK, BlockPos.containing(j.getEyePosition()));
 		a.assertTrue(luz < 8, "o jogador não está no escuro: luz " + luz);
 		float vida = j.getHealth();
+		float esperado = danoNoJogador(a, (float) base);
 		long[] golpe = {-1};
 		a.onEachTick(() -> {
 			long t = a.getTick();
 			if (golpe[0] < 0) {
 				if (j.getHealth() < vida) {
 					golpe[0] = t;
+					float tirou = vida - j.getHealth();
+					a.assertTrue(d.golpe() == qual, "o golpe: " + d.golpe() + ", o pedido " + qual);
+					a.assertTrue(Math.abs(tirou - esperado) < 1e-3F, "o " + qual + " tirou " + tirou + " (o esperado " + esperado + " = " + base
+							+ " na dificuldade " + a.getLevel().getDifficulty() + ")");
 				} else if (t > 400) {
 					a.fail("nenhum golpe em 400 tiques: mergulhos " + d.mergulhos + ", fim " + d.ultimoFim + ", fase " + d.fase());
 				}
@@ -140,16 +173,18 @@ public class GameTestsDragao implements FabricGameTest {
 		});
 	}
 
-	// ---------------------------------------------------------------- 3. o facho corta o mergulho
+	// ---------------------------------------------------------------- 3. o facho corta o mergulho; a fuga
 
-	@GameTest(template = EMPTY_STRUCTURE, batch = "dragao_facho", timeoutTicks = 600)
+	@GameTest(template = EMPTY_STRUCTURE, batch = "dragao_facho", timeoutTicks = 1000)
 	public void oFachoAbortaOMergulho(GameTestHelper a) {
 		piso(a, 2, 2);
 		ServerPlayer j = jogador(a, 2, 2);
 		DragaoDeformado d = dragao(a, j, 0.0, 16.0, 0.0);
-		GameTestsV0.aoFim(a, 600, d, j);
+		GameTestsV0.aoFim(a, 1000, d, j);
 		float vida = j.getHealth();
 		long[] corte = {-1};
+		long[] fimDaFuga = {-1};
+		int[] mergulhosNoCorte = {-1};
 		boolean[] tocha = {false};
 		a.onEachTick(() -> {
 			long t = a.getTick();
@@ -163,19 +198,38 @@ public class GameTestsDragao implements FabricGameTest {
 				}
 				return;
 			}
-			j.lookAt(EntityAnchorArgument.Anchor.EYES, d.position().add(0.0, d.getBbHeight() * 0.5, 0.0));
-			a.assertTrue(j.getHealth() >= vida, "o golpe com o facho");
-			if (corte[0] < 0 && d.cortesPelaLuz > 0) {
-				corte[0] = t;
-				a.assertTrue(d.ultimoFim == ContaDoMergulho.Fim.LUZ, "o fim: " + d.ultimoFim);
-				a.assertTrue(d.golpes == 0, "golpes: " + d.golpes);
+			a.assertTrue(j.getHealth() >= vida, "o golpe com o facho ou na fuga (tique " + t + ")");
+			if (corte[0] < 0) {
+				j.lookAt(EntityAnchorArgument.Anchor.EYES, d.position().add(0.0, d.getBbHeight() * 0.5, 0.0));
+				if (d.cortesPelaLuz > 0) {
+					corte[0] = t;
+					a.assertTrue(d.ultimoFim == ContaDoMergulho.Fim.LUZ, "o fim: " + d.ultimoFim);
+					a.assertTrue(d.golpes == 0, "golpes: " + d.golpes);
+					// a fuga (a 2.5): o ponto a 16 a 24 do jogador no plano, por 200 a 400 tiques
+					a.assertTrue(d.fugindoDaLuz(), "não fugiu");
+					a.assertTrue(d.pontoDaFuga() != null, "sem o ponto da fuga");
+					double dx = d.pontoDaFuga().x - j.getX();
+					double dz = d.pontoDaFuga().z - j.getZ();
+					double longe = Math.sqrt(dx * dx + dz * dz);
+					a.assertTrue(longe >= 16.0 - 0.01 && longe <= 24.0 + 0.01, "o ponto da fuga a " + String.format("%.2f", longe));
+					long dura = d.fimDaFuga() - a.getLevel().getGameTime();
+					a.assertTrue(dura >= 200 - 2 && dura <= 400, "a fuga de " + dura + " tiques");
+					fimDaFuga[0] = d.fimDaFuga();
+					mergulhosNoCorte[0] = d.mergulhos;
+					// a tocha guardada: o jogador no escuro de novo; só a fuga segura o dragão agora
+					j.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				}
+				return;
 			}
-			if (corte[0] >= 0 && t - corte[0] >= 60) {
-				a.assertTrue(d.golpes == 0, "golpes depois do corte: " + d.golpes);
-				GameTestsV0.tirar(a, d, j);
-				limpar(a, -1, 1, -1, 5, 1, 5);
-				a.succeed();
+			long agora = a.getLevel().getGameTime();
+			if (agora < fimDaFuga[0]) {
+				a.assertTrue(d.mergulhos == mergulhosNoCorte[0], "mergulhou durante a fuga (faltavam " + (fimDaFuga[0] - agora) + " tiques)");
+				a.assertTrue(d.golpes == 0, "golpes durante a fuga: " + d.golpes);
+				return;
 			}
+			GameTestsV0.tirar(a, d, j);
+			limpar(a, -1, 1, -1, 5, 1, 5);
+			a.succeed();
 		});
 	}
 
@@ -201,6 +255,38 @@ public class GameTestsDragao implements FabricGameTest {
 				a.assertTrue(d.getTarget() == j, "o dragão perdeu o jogador (o teste não provaria nada)");
 				GameTestsV0.tirar(a, d, j);
 				limpar(a, -1, 1, -1, 5, 4, 5);
+				a.succeed();
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------- 4b. o beco fundo (o poço a céu aberto)
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "dragao_beco", timeoutTicks = 660)
+	public void oDragaoNaoEntraNoBeco(GameTestHelper a) {
+		piso(a, 2, 2);
+		// as paredes de 16 em volta do chão de 3 × 3 (de x 1 a 3, z 1 a 3): o céu aberto em cima, a linha de lado bate na parede
+		for (int y = 2; y <= 17; y++) {
+			for (int k = 0; k <= 4; k++) {
+				a.setBlock(new BlockPos(k, y, 0), Blocks.STONE);
+				a.setBlock(new BlockPos(k, y, 4), Blocks.STONE);
+				a.setBlock(new BlockPos(0, y, k), Blocks.STONE);
+				a.setBlock(new BlockPos(4, y, k), Blocks.STONE);
+			}
+		}
+		ServerPlayer j = jogador(a, 2, 2);
+		// o dragão de lado, fora da vertical do poço (direto em cima, a linha seria livre)
+		DragaoDeformado d = dragao(a, j, 24.0, 24.0, 0.0);
+		GameTestsV0.aoFim(a, 660, d, j);
+		float vida = j.getHealth();
+		a.onEachTick(() -> {
+			long t = a.getTick();
+			a.assertTrue(d.mergulhos == 0, "mergulhou no jogador no fundo do poço (tique " + t + ")");
+			a.assertTrue(j.getHealth() >= vida, "o golpe no fundo do poço");
+			if (t >= 600) {
+				a.assertTrue(d.getTarget() == j, "o dragão perdeu o jogador (o teste não provaria nada)");
+				GameTestsV0.tirar(a, d, j);
+				limpar(a, 0, 1, 0, 4, 17, 4);
 				a.succeed();
 			}
 		});

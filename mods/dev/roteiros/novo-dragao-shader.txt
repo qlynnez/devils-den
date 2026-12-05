@@ -1,13 +1,16 @@
-# As criaturas novas, o DRAGAO DEFORMADO (a frente novo-dragao, 04/12/2026; docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, 9.4): [A COPIA COM O SHADER: rodar com -Pdevilsden.render=iris; as fotos nova_dragao_s_*]
-# A copia com o shader do novo-dragao (o mesmo roteiro; o degrau ALTO liga o Iris).
-# A vitrine das 8 variantes NO AR, sem a IA, de frente para o NORTE (o yaw 180): o dragao tem ~7,5 blocos de asa a asa (desenhado 2 vezes
-# maior), entao um por chamada do /dd tex vitrine (N = 1 e o traco v=N), 10 blocos entre eles: a 1a fileira (v 0 a 3) no y 210, a 2a (v 4 a
-# 7) no y 218, o x de 0 a 30, o z 20. Ao lado: o MAXIMO (tudo ligado) no x 50 e o MINIMO (nada opcional, as 2 asas rasgadas) no x 60; as 2
-# CABECAS no x 70; as 3 ASAS (inteiras, rasgadas, furadas) no x 80, 90 e 100. As poses forcadas (ddc tex expressao dragao planar|mordida|
-# arranhao). Ao meio-dia e a meia-noite (com blocos de luz invisiveis). Depois, 1 LIVRE (com a IA) mergulhando no jogador (a camera em
-# sobrevivencia, com a resistencia): 6 fotos em sequencia. O /ddc tex estado (o renderizador nosso, as texturas nossas, os vertices).
+# As criaturas novas, o DRAGAO DEFORMADO, a REVISAO de 04/12/2026 (a critica da frente novo-dragao) [A COPIA COM O SHADER: rodar com
+# -Pdevilsden.render=iris; as fotos nova_dragao_s_*]. O mesmo do novo-dragao; o degrau ALTO liga o Iris.
+# 1. O MERGULHO, o dragao SOZINHO (nenhuma vitrine carregada), com a IA: o jogador em sobrevivencia, as maos vazias (o clear @s: o facho
+#    cortaria), SEM resistencia (o coracao cai no golpe); a camera segue o dragao (tp facing) em 30 quadros, cada um com o /dd novas estado
+#    (a fase, os golpes): a descida, o golpe e a subida. De dia e a MEIA-NOITE SEM luz nenhuma (o que o jogador ve: a critica 8).
+# 2. AS PECAS, uma por vez no mesmo ponto (0 210 20, de frente para o norte), de LADO, de CIMA e de 3/4 pela frente, com o /ddc tex estado
+#    a 8 blocos (o que este liga): o maximo, o minimo, o pescoco quebrado, os chifres (o par, um quebrado, nenhum), as costelas, o cotoco,
+#    a perna atrofiada, as 2 cabecas, as 3 asas, o grande e o pequeno (a critica 3).
+# 3. AS POSES de perto (o planar, a mordida, o arranhao, as batidas), de lado e de 3/4 (a critica 5).
+# 4. A DISTANCIA: o v6 (Cinza-cadaver) e o v0 (Preto-escama) contra o ceu, a 8, 16, 32, 48, 64 e 96 blocos (a critica 6).
+# 5. A VITRINE das 8 variantes (como antes), de dia, de baixo, e a meia-noite com e sem a luz invisivel.
 # Um mundo novo; a semente 20261003; as criaturas desligadas; o diretor do Nether pausado.
-limite 30
+limite 40
 mundo teste_novo_dragao_s 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -24,11 +27,746 @@ esperar 100
 # o shader so liga com um degrau escolhido (a licao a-rodada-de-shader-so-vale-com-o-shader-em-uso): o ALTO, o padrao do pacote
 comando ddc graficos degrau alto
 esperar 600
-# ---------------------------------------------------------------- a laje e a vitrine
+# ---------------------------------------------------------------- a laje (o ceu aberto em volta)
 comando fill -10 199 -24 110 199 40 minecraft:smooth_stone
 comando fill -10 200 -24 110 232 40 minecraft:air
-comando kill @e[type=!player,distance=..120]
+comando kill @e[type=!player,distance=..160]
 sincronizar 200
+# ---------------------------------------------------------------- 1. o mergulho sozinho, dia
+comando time set noon
+comando ddc tex expressao dragao livre
+comando gamemode survival
+sobrevivencia
+comando clear @s
+comando effect clear @s
+comando effect give @s minecraft:instant_health 1 10 true
+comando tp @s 40 200 8 0 -60
+sincronizar 200
+esperar 40
+comando dd tex vitrine dragao 64 226 8 90 1 ai v=6
+sincronizar 100
+comando tag @e[type=devilsden_criaturas:dragao_deformado,x=64,y=226,z=8,distance=..4] add livre
+sincronizar 50
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_01
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_01
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_02
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_02
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_03
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_03
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_04
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_04
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_05
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_05
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_06
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_06
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_07
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_07
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_08
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_08
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_09
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_09
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_10
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_10
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_11
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_11
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_12
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_12
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_13
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_13
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_14
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_14
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_15
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_15
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_16
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_16
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_17
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_17
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_18
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_18
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_19
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_19
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_20
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_20
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_21
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_21
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_22
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_22
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_23
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_23
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_24
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_24
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_25
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_25
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_26
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_26
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_27
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_27
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_28
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_28
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_29
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_29
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_dia_30
+comando dd novas estado 96 nova_dragao_s_mergulho_dia_30
+comando kill @e[tag=livre]
+comando gamemode spectator
+esperar 30
+# ---------------------------------------------------------------- 1. o mergulho sozinho, noite
+comando time set 18000
+comando ddc tex expressao dragao livre
+comando gamemode survival
+sobrevivencia
+comando clear @s
+comando effect clear @s
+comando effect give @s minecraft:instant_health 1 10 true
+comando tp @s 40 200 8 0 -60
+sincronizar 200
+esperar 40
+comando dd tex vitrine dragao 64 226 8 90 1 ai v=6
+sincronizar 100
+comando tag @e[type=devilsden_criaturas:dragao_deformado,x=64,y=226,z=8,distance=..4] add livre
+sincronizar 50
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_01
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_01
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_02
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_02
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_03
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_03
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_04
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_04
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_05
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_05
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_06
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_06
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_07
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_07
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_08
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_08
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_09
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_09
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_10
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_10
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_11
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_11
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_12
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_12
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_13
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_13
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_14
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_14
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_15
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_15
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_16
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_16
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_17
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_17
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_18
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_18
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_19
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_19
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_20
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_20
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_21
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_21
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_22
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_22
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_23
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_23
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_24
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_24
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_25
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_25
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_26
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_26
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_27
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_27
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_28
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_28
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_29
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_29
+comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
+esperar 6
+foto nova_dragao_s_mergulho_noite_30
+comando dd novas estado 96 nova_dragao_s_mergulho_noite_30
+comando kill @e[tag=livre]
+comando gamemode spectator
+esperar 30
+# ---------------------------------------------------------------- 2. as pecas, uma por vez, ao meio-dia
+comando time set noon
+comando ddc tex expressao dragao planar
+# a peca: maximo
+comando dd tex vitrine dragao 0 210 20 180 1 maximo qualquer
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_maximo_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_maximo_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_maximo_frente
+comando ddc tex estado 16 nova_dragao_s_peca_maximo
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: minimo
+comando dd tex vitrine dragao 0 210 20 180 1 minimo qualquer
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_minimo_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_minimo_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_minimo_frente
+comando ddc tex estado 16 nova_dragao_s_peca_minimo
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: pescoco_quebrado
+comando dd tex vitrine dragao 0 210 20 180 1 v=7 quebrado uma_cabeca chifres=nenhum
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_pescoco_quebrado_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_pescoco_quebrado_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_pescoco_quebrado_frente
+comando ddc tex estado 16 nova_dragao_s_peca_pescoco_quebrado
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: chifres_par
+comando dd tex vitrine dragao 0 210 20 180 1 v=5 chifres=par uma_cabeca
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_chifres_par_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_chifres_par_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_chifres_par_frente
+comando ddc tex estado 16 nova_dragao_s_peca_chifres_par
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: chifre_quebrado
+comando dd tex vitrine dragao 0 210 20 180 1 v=7 chifres=quebrado uma_cabeca
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_chifre_quebrado_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_chifre_quebrado_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_chifre_quebrado_frente
+comando ddc tex estado 16 nova_dragao_s_peca_chifre_quebrado
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: chifres_nenhum
+comando dd tex vitrine dragao 0 210 20 180 1 v=5 chifres=nenhum uma_cabeca
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_chifres_nenhum_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_chifres_nenhum_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_chifres_nenhum_frente
+comando ddc tex estado 16 nova_dragao_s_peca_chifres_nenhum
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: costelas
+comando dd tex vitrine dragao 0 210 20 180 1 v=3 costelas uma_cabeca
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_costelas_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_costelas_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_costelas_frente
+comando ddc tex estado 16 nova_dragao_s_peca_costelas
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: cotoco
+comando dd tex vitrine dragao 0 210 20 180 1 v=7 cotoco
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_cotoco_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_cotoco_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_cotoco_frente
+comando ddc tex estado 16 nova_dragao_s_peca_cotoco
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: atrofiada
+comando dd tex vitrine dragao 0 210 20 180 1 v=6 atrofiada chifres=nenhum
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_atrofiada_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_atrofiada_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_atrofiada_frente
+comando ddc tex estado 16 nova_dragao_s_peca_atrofiada
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: duas_cabecas
+comando dd tex vitrine dragao 0 210 20 180 1 v=2 duas_cabecas chifres=par
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_duas_cabecas_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_duas_cabecas_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_duas_cabecas_frente
+comando ddc tex estado 16 nova_dragao_s_peca_duas_cabecas
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: asas_inteiras
+comando dd tex vitrine dragao 0 210 20 180 1 v=6 asas_inteiras uma_cabeca chifres=nenhum
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_asas_inteiras_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_asas_inteiras_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_asas_inteiras_frente
+comando ddc tex estado 16 nova_dragao_s_peca_asas_inteiras
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: asas_rasgadas
+comando dd tex vitrine dragao 0 210 20 180 1 v=6 asas_rasgadas uma_cabeca chifres=nenhum
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_asas_rasgadas_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_asas_rasgadas_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_asas_rasgadas_frente
+comando ddc tex estado 16 nova_dragao_s_peca_asas_rasgadas
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: asas_furadas
+comando dd tex vitrine dragao 0 210 20 180 1 v=6 asas_furadas uma_cabeca chifres=nenhum
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_asas_furadas_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_asas_furadas_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_asas_furadas_frente
+comando ddc tex estado 16 nova_dragao_s_peca_asas_furadas
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: grande
+comando dd tex vitrine dragao 0 210 20 180 1 v=4 grande
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_grande_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_grande_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_grande_frente
+comando ddc tex estado 16 nova_dragao_s_peca_grande
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# a peca: pequeno
+comando dd tex vitrine dragao 0 210 20 180 1 v=4 pequeno
+sincronizar 100
+comando tp @s 6.5 210.8 20 90 0
+sincronizar 100
+olhar 0 0 210.8 19.5
+esperar 20
+foto nova_dragao_s_peca_pequeno_lado
+comando tp @s 0 219 20.5 180 90
+sincronizar 100
+esperar 15
+foto nova_dragao_s_peca_pequeno_cima
+comando tp @s 3.6 212.2 13.8 0 0
+sincronizar 100
+olhar 0 0 211.2 17
+esperar 15
+foto nova_dragao_s_peca_pequeno_frente
+comando ddc tex estado 16 nova_dragao_s_peca_pequeno
+esperar 5
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# ---------------------------------------------------------------- 3. as poses de perto
+comando dd tex vitrine dragao 0 210 20 180 1 v=6 uma_cabeca chifres=par
+sincronizar 100
+comando ddc tex expressao dragao planar
+comando tp @s 4.6 211.0 18.5 90 0
+sincronizar 100
+olhar 0 0 210.9 18.5
+esperar 20
+foto nova_dragao_s_pose_planar_lado
+comando tp @s 2.6 211.6 14.6 0 0
+sincronizar 100
+olhar 0 0 210.9 17.4
+esperar 20
+foto nova_dragao_s_pose_planar_frente
+comando tp @s 1.2 207.8 15.2 0 0
+sincronizar 100
+olhar 0 0 210.4 18.8
+esperar 20
+foto nova_dragao_s_pose_planar_baixo
+comando ddc tex expressao dragao mordida
+comando tp @s 4.6 211.0 18.5 90 0
+sincronizar 100
+olhar 0 0 210.9 18.5
+esperar 20
+foto nova_dragao_s_pose_mordida_lado
+comando tp @s 2.6 211.6 14.6 0 0
+sincronizar 100
+olhar 0 0 210.9 17.4
+esperar 20
+foto nova_dragao_s_pose_mordida_frente
+comando tp @s 1.2 207.8 15.2 0 0
+sincronizar 100
+olhar 0 0 210.4 18.8
+esperar 20
+foto nova_dragao_s_pose_mordida_baixo
+comando ddc tex expressao dragao arranhao
+comando tp @s 4.6 211.0 18.5 90 0
+sincronizar 100
+olhar 0 0 210.9 18.5
+esperar 20
+foto nova_dragao_s_pose_arranhao_lado
+comando tp @s 2.6 211.6 14.6 0 0
+sincronizar 100
+olhar 0 0 210.9 17.4
+esperar 20
+foto nova_dragao_s_pose_arranhao_frente
+comando tp @s 1.2 207.8 15.2 0 0
+sincronizar 100
+olhar 0 0 210.4 18.8
+esperar 20
+foto nova_dragao_s_pose_arranhao_baixo
+comando ddc tex expressao dragao batendo
+comando tp @s 4.6 211.0 18.5 90 0
+sincronizar 100
+olhar 0 0 210.9 18.5
+esperar 7
+foto nova_dragao_s_pose_batendo_lado
+comando tp @s 2.6 211.6 14.6 0 0
+sincronizar 100
+olhar 0 0 210.9 17.4
+esperar 7
+foto nova_dragao_s_pose_batendo_frente
+comando tp @s 1.2 207.8 15.2 0 0
+sincronizar 100
+olhar 0 0 210.4 18.8
+esperar 7
+foto nova_dragao_s_pose_batendo_baixo
+comando ddc tex estado 16 nova_dragao_s_pose
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# ---------------------------------------------------------------- 4. a distancia (contra o ceu, a camera na altura dele)
+comando ddc tex expressao dragao planar
+comando dd tex vitrine dragao 40 216 38 180 1 v=6
+sincronizar 100
+comando tp @s 40 216.8 30 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_008
+comando tp @s 40 216.8 22 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_016
+comando tp @s 40 216.8 6 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_032
+comando tp @s 40 216.8 -10 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_048
+comando tp @s 40 216.8 -26 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_064
+comando tp @s 40 216.8 -58 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v6_096
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+comando dd tex vitrine dragao 40 216 38 180 1 v=0
+sincronizar 100
+comando tp @s 40 216.8 30 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_008
+comando tp @s 40 216.8 22 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_016
+comando tp @s 40 216.8 6 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_032
+comando tp @s 40 216.8 -10 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_048
+comando tp @s 40 216.8 -26 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_064
+comando tp @s 40 216.8 -58 0 0
+sincronizar 100
+olhar 0 40 216.8 38
+esperar 15
+foto nova_dragao_s_distancia_v0_096
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+esperar 30
+# ---------------------------------------------------------------- 5. a vitrine das 8 variantes
 comando dd tex vitrine dragao 0 210 20 180 1 v=0
 comando dd tex vitrine dragao 10 210 20 180 1 v=1
 comando dd tex vitrine dragao 20 210 20 180 1 v=2
@@ -37,16 +775,9 @@ comando dd tex vitrine dragao 0 218 20 180 1 v=4
 comando dd tex vitrine dragao 10 218 20 180 1 v=5
 comando dd tex vitrine dragao 20 218 20 180 1 v=6
 comando dd tex vitrine dragao 30 218 20 180 1 v=7
-comando dd tex vitrine dragao 50 210 20 180 1 maximo qualquer
-comando dd tex vitrine dragao 60 210 20 180 1 minimo qualquer
-comando dd tex vitrine dragao 70 210 20 180 1 v=2 duas_cabecas chifres=par
-comando dd tex vitrine dragao 80 210 20 180 1 v=4 asas_inteiras
-comando dd tex vitrine dragao 90 210 20 180 1 v=5 asas_rasgadas
-comando dd tex vitrine dragao 100 210 20 180 1 v=6 asas_furadas
 sincronizar 400
 esperar 60
 comando ddc tex expressao dragao planar
-# ---------------------------------------------------------------- de dia
 comando tp @s 15 216 6 0 30
 sincronizar 200
 olhar 0 15 209 20
@@ -64,102 +795,26 @@ esperar 30
 foto nova_dragao_s_dia_vitrine_de_baixo
 comando ddc tex estado 120 nova_dragao_s_dia
 esperar 10
-comando tp @s 55 219 9 0 35
-sincronizar 200
-olhar 0 55 210 20
-esperar 30
-foto nova_dragao_s_dia_maximo_minimo
-comando tp @s 70 212.5 14.5 0 15
-sincronizar 200
-olhar 0 70 210.6 19
-esperar 30
-foto nova_dragao_s_dia_duas_cabecas
-comando tp @s 76 211.5 14.5 -40 10
-sincronizar 200
-olhar 0 70 210.6 19
-esperar 20
-foto nova_dragao_s_dia_duas_cabecas_lado
-comando tp @s 90 224 12 0 55
-sincronizar 200
-olhar 0 90 210 20
-esperar 30
-foto nova_dragao_s_dia_tres_asas
-comando ddc tex expressao dragao mordida
-comando tp @s 0 211.2 14.8 0 8
-sincronizar 200
-olhar 0 0 210.5 19
-esperar 20
-foto nova_dragao_s_dia_mordida_v0
-comando tp @s -7 210.5 19 -90 5
-sincronizar 200
-olhar 0 0 210.3 20
-esperar 20
-foto nova_dragao_s_dia_mordida_v0_lado
-comando ddc tex expressao dragao arranhao
-comando tp @s -7 210.5 19 -90 5
-sincronizar 200
-olhar 0 0 210.3 20
-esperar 20
-foto nova_dragao_s_dia_arranhao_v0_lado
-comando ddc tex expressao dragao batendo
-comando tp @s 15 226 -4 0 30
-sincronizar 200
-olhar 0 15 213 20
-esperar 7
-foto nova_dragao_s_dia_batendo
-comando ddc tex expressao dragao planar
-comando tp @s 15 214 44 180 0
-sincronizar 200
-olhar 0 15 213 20
-esperar 30
-foto nova_dragao_s_dia_costas
-# ---------------------------------------------------------------- o livre (com a IA) mergulhando no jogador, de dia
-comando ddc tex expressao dragao livre
-comando gamemode survival
-sobrevivencia
-# as maos vazias: nada que acende na mao (o facho cortaria o mergulho)
-comando clear @s
-comando effect give @s minecraft:resistance 600 4 true
-comando effect give @s minecraft:regeneration 600 4 true
-comando tp @s 40 200 -12 0 -60
-sincronizar 200
-comando dd tex vitrine dragao 40 224 -6 0 1 ai qualquer
-sincronizar 100
-# a marca do livre: so ele e seguido pela camera e removido no fim (a vitrine fica)
-comando tag @e[type=devilsden_criaturas:dragao_deformado,x=40,y=224,z=-6,distance=..4] add livre
-sincronizar 50
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 20
-foto nova_dragao_s_livre_1
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 12
-foto nova_dragao_s_livre_2
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 12
-foto nova_dragao_s_livre_3
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 12
-foto nova_dragao_s_livre_4
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 12
-foto nova_dragao_s_livre_5
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 12
-foto nova_dragao_s_livre_6
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 20
-foto nova_dragao_s_livre_7
-comando tp @s ~ ~ ~ facing entity @e[tag=livre,limit=1] feet
-esperar 20
-foto nova_dragao_s_livre_8
-comando dd novas estado 120 nova_dragao_s_livre
-comando ddc tex estado 120 nova_dragao_s_livre
-esperar 10
-comando kill @e[tag=livre]
-comando gamemode spectator
-# ---------------------------------------------------------------- de noite: com a luz invisivel na vitrine
+# a meia-noite SEM luz nenhuma (o que o jogador ve)
 comando time set 18000
-comando ddc tex expressao dragao planar
+sincronizar 200
+esperar 120
+comando tp @s 15 216 6 0 30
+sincronizar 200
+olhar 0 15 209 20
+esperar 40
+foto nova_dragao_s_noite_escuro_vitrine_v0_a_v3
+comando tp @s 15 226 7 0 30
+sincronizar 200
+olhar 0 15 218 20
+esperar 30
+foto nova_dragao_s_noite_escuro_vitrine_v4_a_v7
+comando tp @s 15 203 9 0 -30
+sincronizar 200
+olhar 0 15 210 20
+esperar 30
+foto nova_dragao_s_noite_escuro_de_baixo
+# a meia-noite com a luz invisivel (para ler as cores)
 comando setblock 0 213 17 minecraft:light[level=13]
 comando setblock 10 213 17 minecraft:light[level=13]
 comando setblock 20 213 17 minecraft:light[level=13]
@@ -168,30 +823,18 @@ comando setblock 0 221 17 minecraft:light[level=13]
 comando setblock 10 221 17 minecraft:light[level=13]
 comando setblock 20 221 17 minecraft:light[level=13]
 comando setblock 30 221 17 minecraft:light[level=13]
-comando setblock 70 213 17 minecraft:light[level=13]
 sincronizar 200
 esperar 120
 comando tp @s 15 216 6 0 30
 sincronizar 200
 olhar 0 15 209 20
 esperar 40
-foto nova_dragao_s_noite_vitrine_v0_a_v3
+foto nova_dragao_s_noite_luz_vitrine_v0_a_v3
 comando tp @s 15 226 7 0 30
 sincronizar 200
 olhar 0 15 218 20
 esperar 30
-foto nova_dragao_s_noite_vitrine_v4_a_v7
-comando tp @s 70 212.5 14.5 0 15
-sincronizar 200
-olhar 0 70 210.6 19
-esperar 30
-foto nova_dragao_s_noite_duas_cabecas
-comando ddc tex expressao dragao mordida
-comando tp @s 0 211.2 14.8 0 8
-sincronizar 200
-olhar 0 0 210.5 19
-esperar 20
-foto nova_dragao_s_noite_mordida_v0
+foto nova_dragao_s_noite_luz_vitrine_v4_a_v7
 comando ddc tex expressao dragao livre
 comando ddc tex estado 120 nova_dragao_s_noite
 esperar 20

@@ -86,6 +86,9 @@ public class DragaoDeformado extends FlyingMob implements Enemy, CriaturaNova {
 	public int cortesPelaLuz;
 	@Nullable
 	public ContaDoMergulho.Fim ultimoFim;
+	/** Só para os GameTests: o golpe de todo mergulho (null: o sorteio de 60% / 40%). Não se salva. */
+	@Nullable
+	public Golpe golpeForcado;
 
 	public DragaoDeformado(EntityType<? extends DragaoDeformado> tipo, Level level) {
 		super(tipo, level);
@@ -160,6 +163,17 @@ public class DragaoDeformado extends FlyingMob implements Enemy, CriaturaNova {
 	@Nullable
 	public Vec3 pontoDoVoo() {
 		return this.pontoDoVoo;
+	}
+
+	/** O ponto da fuga da luz (null antes do 1º corte). */
+	@Nullable
+	public Vec3 pontoDaFuga() {
+		return this.pontoDaFuga;
+	}
+
+	/** O tique do jogo em que a fuga da luz acaba. */
+	public long fimDaFuga() {
+		return this.fugaAte;
 	}
 
 	public boolean fugindoDaLuz() {
@@ -259,7 +273,7 @@ public class DragaoDeformado extends FlyingMob implements Enemy, CriaturaNova {
 		}
 		for (Fase f : Fase.values()) {
 			if (f.name().equals(tag.getString("Fase"))) {
-				// o mergulho não sobrevive ao salvar (o alvo não se salva): volta ao círculo
+				// o mergulho não sobrevive ao salvar (o alvo não se salva): vira SUBIDA (a subida leva à âncora e volta ao círculo)
 				this.setFase(f == Fase.MERGULHO ? Fase.SUBIDA : f);
 			}
 		}
