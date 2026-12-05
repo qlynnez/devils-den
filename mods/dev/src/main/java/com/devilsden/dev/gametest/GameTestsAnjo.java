@@ -32,7 +32,9 @@ import net.minecraft.world.level.block.Blocks;
  * <li>à noite, de costas para ele: acorda, pega o alvo e ANDA;</li>
  * <li>olhado, não anda (forçado acordado, o jogador de frente o tempo todo): congelado e no mesmo lugar;</li>
  * <li>congela NA HORA: andando, o jogador se vira; no tique seguinte está congelado, e não sai do lugar;</li>
- * <li>a parede de pedra esconde (ele anda); a de vidro não (o raio VISUAL atravessa o vidro: congelado);</li>
+ * <li>a parede de pedra esconde (ele anda); a de vidro não (o raio VISUAL atravessa o vidro: congelado). Desde 05/12/2026, dentro de uma
+ * CAIXA de pedra (o {@link #caixa}): a parede sozinha tinha 5 de largura sobre o chão de 5, e o anjo descia do chão e a contornava pela
+ * ponta, à vista do jogador (o 45º expresso e 10 de 30 cópias medidas: congelado com razão, fora da sombra da parede);</li>
  * <li>de 2 jogadores, um de costas e o outro olhando: congelado; quando o 2º se vira, a memória de 6 tiques passa e ele solta;</li>
  * <li>de costas, ele chega e golpeia: a vida do jogador cai;</li>
  * <li>(05/12/2026, a crítica, item 6a) ao AMANHECER, o anjo acordado só volta ao sono num tique em que ninguém olha: olhado na virada da
@@ -87,6 +89,31 @@ public class GameTestsAnjo implements FabricGameTest {
 				ajudante.setBlock(new BlockPos(x, y, 7), bloco);
 			}
 		}
+	}
+
+	/**
+	 * A caixa do 6 (05/12/2026): as paredes de pedra dos lados (x 0 e x 4) e das pontas (z 0 e z 13), y 2 a 5, em volta do chão. O vão de
+	 * dentro (x 1 a 3) é todo coberto pela parede de z 7: o anjo não tem por onde sair do chão nem contornar a parede. Sem a caixa, ele descia
+	 * do chão (o mundo plano fica 2 abaixo) e aparecia ao lado da ponta da parede, em (−0,58; 7,21) relativos, à vista: o olhar estava certo.
+	 */
+	private static void caixa(GameTestHelper ajudante) {
+		for (int y = 2; y <= 5; y++) {
+			for (int z = 0; z <= 13; z++) {
+				ajudante.setBlock(new BlockPos(0, y, z), Blocks.STONE);
+				ajudante.setBlock(new BlockPos(4, y, z), Blocks.STONE);
+			}
+			for (int x = 1; x <= 3; x++) {
+				ajudante.setBlock(new BlockPos(x, y, 0), Blocks.STONE);
+				ajudante.setBlock(new BlockPos(x, y, 13), Blocks.STONE);
+			}
+		}
+	}
+
+	/** Onde o anjo está, relativo ao teste (a mensagem das falhas). */
+	private static String onde(GameTestHelper ajudante, AnjoAdormecido a) {
+		BlockPos o = ajudante.absolutePos(BlockPos.ZERO);
+		return String.format(java.util.Locale.ROOT, "o anjo em (%.2f; %.2f; %.2f) relativos, %s", a.getX() - o.getX(), a.getY() - o.getY(),
+				a.getZ() - o.getZ(), a.estadoDoComando());
 	}
 
 	private static AnjoAdormecido anjo(GameTestHelper ajudante, long semente) {
@@ -248,21 +275,27 @@ public class GameTestsAnjo implements FabricGameTest {
 		semRelogio();
 	}
 
-	/** 6: a parede de pedra esconde o anjo do jogador; a de vidro, não. */
+	/**
+	 * 6: a parede de pedra esconde o anjo do jogador (ele anda até ela); a de vidro, não. Na caixa ({@link #caixa}): o anjo só chega à
+	 * parede de z 7, nunca ao lado dela.
+	 */
 	@GameTest(template = EMPTY_STRUCTURE, batch = "anjo_parede", timeoutTicks = 120)
 	public void aParedeEscondeOVidroNao(GameTestHelper ajudante) {
 		chao(ajudante);
+		caixa(ajudante);
 		parede(ajudante, Blocks.STONE);
 		AnjoAdormecido a = anjo(ajudante, 61L);
 		ServerPlayer j = jogador(ajudante, 11, DE_FRENTE);
 		a.forcarAcordada(true);
+		double z0 = a.getZ();
 		GameTestsV0.aoFim(ajudante, 120, a, j);
 		ajudante.runAfterDelay(40, () -> {
-			ajudante.assertTrue(!a.congelado(), "congelou atrás da pedra");
+			ajudante.assertTrue(!a.congelado(), "congelou atrás da pedra: " + onde(ajudante, a));
+			ajudante.assertTrue(a.getZ() - z0 >= 1.5, "não andou atrás da pedra: " + onde(ajudante, a));
 			parede(ajudante, Blocks.GLASS);
 		});
 		ajudante.runAfterDelay(60, () -> {
-			ajudante.assertTrue(a.congelado(), "não congelou atrás do vidro");
+			ajudante.assertTrue(a.congelado(), "não congelou atrás do vidro: " + onde(ajudante, a));
 			GameTestsV0.tirar(ajudante, a, j);
 			ajudante.succeed();
 		});
