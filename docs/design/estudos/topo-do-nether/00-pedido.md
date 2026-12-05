@@ -173,3 +173,11 @@ as gárgulas e o dragão, não os anjos (só o olhar os para); o anjo ataca e ma
 > A especificação das 3, com as correções da crítica no quadro do alto: [[08-criaturas-novas-especificacao]] (04/12/2026). A base
 > comum no ramo `novo-base` (o registro dos 3 tipos, os ganchos no diretor e na geração das Ruínas, os comandos, sem as criaturas em
 > si); o dragão, a gárgula e o anjo nas frentes paralelas; nada no main até o dono aprovar as fotos.
+
+## A aprovação das criaturas novas (05/12/2026)
+
+O dono, depois das 14 pranchas nova-* (o dragão, a gárgula, o anjo): "Fotos aprovadas". As 6 perguntas mandadas com as fotos ficaram
+sem resposta, então valem os padrões de hoje: o anjo fica onde parou de manhã; os anjos nas igrejas, praças e parques até os
+cemitérios existirem; a gárgula fica no chão entre os golpes; o dragão circula na luz sem mergulhar; a névoa do shader não muda;
+as estátuas não se quebram de dia. O merge no main foi o 58be72f3. Os prompts dos sons das 3 entraram no
+[[07-sons-das-criaturas-do-nether]] (16 a 31); depois, a versão de teste 0.2.8.
