@@ -57,7 +57,8 @@ public record AparenciaDoAnjo(int textura, Asas asas, boolean quebradaAEsquerda,
 
 	/**
 	 * Os cubos que todo anjo desenha: a cabeça, o torso, a túnica de cima e a de baixo, os 2 braços, os 2 antebraços (a mão na ponta) e os 2
-	 * pés. O antebraço quebrado troca o antebraço pelo toco (o mesmo número). Os planos de todo anjo: as 2 metades da face e a fenda.
+	 * pés. O antebraço quebrado troca o antebraço pelo toco (o mesmo número). Os planos de todo anjo: as 2 metades da face e a fenda (desde
+	 * 05/12/2026, a fenda só é desenhada com o rosto aberto, no golpe: a conta fica como o teto).
 	 */
 	public static final int CUBOS_FIXOS = 10;
 	public static final int PLANOS_FIXOS = 3;

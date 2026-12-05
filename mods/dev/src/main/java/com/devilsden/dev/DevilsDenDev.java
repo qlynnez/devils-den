@@ -77,6 +77,8 @@ public class DevilsDenDev implements ModInitializer {
 		// 1R), /dd veiculos (a 1C) e /dd decoracao_fora (a 1F); a 1D estende o /dd decoracao de hoje
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaMineradora.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaCidade.registrar(dispatcher));
+		// a câmera nos anjos gerados (05/12/2026, a frente do anjo)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAnjo.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaDecoracaoDeFora.registrar(dispatcher));
 		// a decoração parte 3, a onda 2, a frente 2B (30/10/2026): /dd campanha ir|contar (as bases por fora, os bloqueios, a queda do

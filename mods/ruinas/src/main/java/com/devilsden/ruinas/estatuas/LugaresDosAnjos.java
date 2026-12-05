@@ -119,14 +119,48 @@ public final class LugaresDosAnjos {
 		return a >= 0 && b >= 0 && a < q.largura && b < q.profundidade && !construido(v, q, a, b);
 	}
 
+	/**
+	 * O chão (a, b) tem construção dos 2 lados ao longo da fachada E dos 2 lados na profundidade (está dentro do prédio)? O muro do lote (a
+	 * 1ª e a última linha e coluna) não conta: ele cerca o pátio inteiro.
+	 */
+	static boolean cercado(Volume v, Quadro q, int a, int b) {
+		boolean menosA = false;
+		boolean maisA = false;
+		boolean menosB = false;
+		boolean maisB = false;
+		for (int k = 1; k < q.largura - 1; k++) {
+			if (k != a && construido(v, q, k, b)) {
+				menosA |= k < a;
+				maisA |= k > a;
+			}
+		}
+		for (int k = 1; k < q.profundidade - 1; k++) {
+			if (k != b && construido(v, q, a, k)) {
+				menosB |= k < b;
+				maisB |= k > b;
+			}
+		}
+		return menosA && maisA && menosB && maisB;
+	}
+
 	private static List<PontoDeEstatua> igreja(Predio p, Volume v, SplittableRandom r) {
 		Quadro q = Quadro.de(p, v);
 		int eixo = q.largura / 2;
-		// a fachada e os fundos no eixo; os lados no meio da profundidade
+		// a fachada e os fundos: a 1ª e a última linha com 3 ou mais construídos na FAIXA do eixo (eixo − 3 a eixo + 3, onde ficam os anjos
+		// da frente e de trás), fora do muro do lote (a 1ª e a última linha); os lados: o 1º e o último construído nas 3 linhas do meio, fora
+		// do muro. Antes (04/12/2026), só a coluna do eixo: a porta da igreja deixa o eixo vazio na fachada, a 1ª coisa achada era o pilar do
+		// portão ou a parede do altar, e o anjo "diante da fachada" podia cair DENTRO da nave, entre os bancos (a prova no mundo novo,
+		// 05/12/2026: o ponto (2554, 769) da semente 20261204, sem anjo, porque o banco de igreja ocupava a coluna)
 		int frente = -1;
 		int fundos = -1;
-		for (int b = 0; b < q.profundidade; b++) {
-			if (construido(v, q, eixo, b)) {
+		for (int b = 1; b < q.profundidade - 1; b++) {
+			int n = 0;
+			for (int a = eixo - 3; a <= eixo + 3; a++) {
+				if (a > 0 && a < q.largura - 1 && construido(v, q, a, b)) {
+					n++;
+				}
+			}
+			if (n >= 3) {
 				if (frente < 0) {
 					frente = b;
 				}
@@ -139,12 +173,15 @@ public final class LugaresDosAnjos {
 		int meio = (frente + fundos) / 2;
 		int esquerda = -1;
 		int direita = -1;
-		for (int a = 0; a < q.largura; a++) {
-			if (construido(v, q, a, meio)) {
-				if (esquerda < 0) {
-					esquerda = a;
+		for (int a = 1; a < q.largura - 1; a++) {
+			for (int b = meio - 1; b <= meio + 1; b++) {
+				if (construido(v, q, a, b)) {
+					if (esquerda < 0) {
+						esquerda = a;
+					}
+					direita = a;
+					break;
 				}
-				direita = a;
 			}
 		}
 		int quantos = r.nextDouble() < 0.6 ? 1 : 2;
@@ -180,6 +217,10 @@ public final class LugaresDosAnjos {
 				}
 				a = pa;
 				b = pb;
+			}
+			if (cercado(v, q, a, b)) {
+				// a trava: nunca dentro do prédio (parede dos 2 lados nas 2 direções)
+				continue;
 			}
 			adicionar(pontos, p, q.lx(a, b), q.lz(a, b), giro);
 		}

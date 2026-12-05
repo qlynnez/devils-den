@@ -85,7 +85,7 @@ public class RenderizadorDoAnjo extends MobRenderer<AnjoAdormecido, ModeloDoAnjo
 		this.pecas.registrar("torso", this.corpo.getChild("torso"), 24, false);
 		this.pecas.registrar("cabeca", this.cabeca, 24, false);
 		this.pecas.registrar("veu", this.cabeca.getChild("veu"), 24, true);
-		this.pecas.registrar("fenda", this.cabeca.getChild("fenda"), 4, false);
+		this.pecas.registrar("fenda", this.cabeca.getChild("fenda"), 4, true);
 		for (String r : CamadaDoAnjo.ROSTOS) {
 			this.pecas.registrar("face_" + r + "_e", this.cabeca.getChild("face_" + r + "_e"), 4, true);
 			this.pecas.registrar("face_" + r + "_d", this.cabeca.getChild("face_" + r + "_d"), 4, true);
@@ -184,6 +184,7 @@ public class RenderizadorDoAnjo extends MobRenderer<AnjoAdormecido, ModeloDoAnjo
 			this.poseDaNoite(a, info);
 		}
 		this.partes(a, info.fenda > 0.5F && !dormente);
+		this.tunicaInf.yScale = CamadaDoAnjo.BARRA_ATE_O_CHAO;
 
 		int vertices = this.pecas.vertices();
 		List<String> partes = new ArrayList<>(a.ligadas());
@@ -209,6 +210,8 @@ public class RenderizadorDoAnjo extends MobRenderer<AnjoAdormecido, ModeloDoAnjo
 		String rosto = CamadaDoAnjo.ROSTOS[a.rosto().ordinal()];
 		this.pecas.ligar("face_" + rosto + "_e", true);
 		this.pecas.ligar("face_" + rosto + "_d", true);
+		// a fenda só com o rosto aberto: fechado, o plano de dentro ficaria atrás das metades o tempo todo (o z-fighting de longe)
+		this.pecas.ligar("fenda", fendaAberta);
 		if (fendaAberta) {
 			this.pecas.parte("face_" + rosto + "_e").x += CamadaDoAnjo.FENDA;
 			this.pecas.parte("face_" + rosto + "_d").x -= CamadaDoAnjo.FENDA;

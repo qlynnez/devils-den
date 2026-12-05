@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import com.devilsden.criaturas.novas.RegistroDasNovas;
 import com.devilsden.criaturas.novas.anjo.AnjoAdormecido;
+import com.devilsden.criaturas.novas.anjo.ParametrosDoAnjo;
 import com.devilsden.criaturas.novas.comum.ParametrosDasNovas;
 import com.devilsden.ruinas.estatuas.EstatuasNoChunk;
 import com.devilsden.ruinas.nether.DespawnDaNoite;
@@ -33,8 +34,13 @@ import net.minecraft.world.level.block.Blocks;
  * <li>congela NA HORA: andando, o jogador se vira; no tique seguinte está congelado, e não sai do lugar;</li>
  * <li>a parede de pedra esconde (ele anda); a de vidro não (o raio VISUAL atravessa o vidro: congelado);</li>
  * <li>de 2 jogadores, um de costas e o outro olhando: congelado; quando o 2º se vira, a memória de 6 tiques passa e ele solta;</li>
- * <li>de costas, ele chega e golpeia: a vida do jogador cai.</li>
+ * <li>de costas, ele chega e golpeia: a vida do jogador cai;</li>
+ * <li>(05/12/2026, a crítica, item 6a) ao AMANHECER, o anjo acordado só volta ao sono num tique em que ninguém olha: olhado na virada da
+ * hora, segue ACORDADO e congelado; de costas, dorme;</li>
+ * <li>(05/12/2026, a crítica, item 6b) a LUZ NÃO AFASTA o anjo: o chão de pedra luminosa e as tochas no caminho, o jogador de costas, e ele
+ * acorda e anda como no escuro.</li>
  * </ol>
+ * O "na hora" do 5: o GameTest vira o jogador no tique 60 e confere no 62 (até 2 tiques: a ordem do tique do teste e o do anjo não é fixa).
  */
 public class GameTestsAnjo implements FabricGameTest {
 	private static final long NOITE = 18_000L;
@@ -317,6 +323,84 @@ public class GameTestsAnjo implements FabricGameTest {
 		GameTestsV0.aoFim(ajudante, 200, a, j);
 		ajudante.runAfterDelay(160, () -> {
 			ajudante.assertTrue(j.getHealth() < vida, "não golpeou: a vida " + j.getHealth() + ", o anjo a " + a.distanceTo(j));
+			GameTestsV0.tirar(ajudante, a, j);
+			ajudante.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- 9
+
+	@BeforeBatch(batch = "anjo_amanhecer")
+	public void antesAmanhecer(ServerLevel l) {
+		relogio(NOITE);
+	}
+
+	@AfterBatch(batch = "anjo_amanhecer")
+	public void depoisAmanhecer(ServerLevel l) {
+		semRelogio();
+	}
+
+	/** 9: ao amanhecer, olhado, ele segue acordado (e preso); só dorme quando ninguém olha. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "anjo_amanhecer", timeoutTicks = 140)
+	public void aoAmanhecerSoDormeSemOlhar(GameTestHelper ajudante) {
+		chao(ajudante);
+		AnjoAdormecido a = anjo(ajudante, 91L);
+		ServerPlayer j = jogador(ajudante, 13, DE_COSTAS);
+		GameTestsV0.aoFim(ajudante, 140, a, j);
+		ajudante.runAfterDelay(4, () -> {
+			ajudante.assertTrue(a.estado() == AnjoAdormecido.Estado.ACORDADO, "não acordou de noite: " + a.estadoDoComando());
+			virar(j, DE_FRENTE);
+		});
+		ajudante.runAfterDelay(14, () -> {
+			ajudante.assertTrue(a.congelado(), "olhado e não congelou: " + a.estadoDoComando());
+			// o amanhecer: a hora vira com o jogador olhando
+			NoiteDoNether.relogioDosTestes = DIA;
+		});
+		ajudante.runAfterDelay(60, () -> {
+			ajudante.assertTrue(a.estado() == AnjoAdormecido.Estado.ACORDADO && a.congelado(),
+					"mudou de pose olhado (o amanhecer): " + a.estadoDoComando());
+			virar(j, DE_COSTAS);
+		});
+		ajudante.runAfterDelay(60 + 2 * ParametrosDoAnjo.TROCA_A_CADA + 6, () -> {
+			ajudante.assertTrue(a.estado() == AnjoAdormecido.Estado.DORMENTE, "de costas ao amanhecer e não dormiu: " + a.estadoDoComando());
+			GameTestsV0.tirar(ajudante, a, j);
+			ajudante.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- 10
+
+	@BeforeBatch(batch = "anjo_luz")
+	public void antesLuz(ServerLevel l) {
+		relogio(NOITE);
+	}
+
+	@AfterBatch(batch = "anjo_luz")
+	public void depoisLuz(ServerLevel l) {
+		semRelogio();
+	}
+
+	/** 10: a luz não afasta o anjo: o caminho de pedra luminosa (a luz 15) com tochas dos 2 lados, o jogador de costas; ele anda igual ao 3. */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "anjo_luz", timeoutTicks = 140)
+	public void aLuzNaoAfastaOAnjo(GameTestHelper ajudante) {
+		chao(ajudante);
+		for (int z = 0; z <= 13; z++) {
+			ajudante.setBlock(new BlockPos(2, 1, z), Blocks.GLOWSTONE);
+			if (z % 3 == 1) {
+				ajudante.setBlock(new BlockPos(0, 2, z), Blocks.TORCH);
+				ajudante.setBlock(new BlockPos(4, 2, z), Blocks.TORCH);
+			}
+		}
+		AnjoAdormecido a = anjo(ajudante, 101L);
+		ServerPlayer j = jogador(ajudante, 11, DE_COSTAS);
+		double z = a.getZ();
+		GameTestsV0.aoFim(ajudante, 140, a, j);
+		ajudante.runAfterDelay(100, () -> {
+			int luz = ajudante.getLevel().getMaxLocalRawBrightness(a.blockPosition());
+			ajudante.assertTrue(luz >= 13, "o caminho não está claro: a luz " + luz);
+			ajudante.assertTrue(a.estado() == AnjoAdormecido.Estado.ACORDADO, "não acordou na luz: " + a.estadoDoComando());
+			ajudante.assertTrue(a.getTarget() == j, "sem o alvo na luz");
+			ajudante.assertTrue(a.getZ() - z >= 1.5, "a luz o afastou: andou " + (a.getZ() - z));
 			GameTestsV0.tirar(ajudante, a, j);
 			ajudante.succeed();
 		});

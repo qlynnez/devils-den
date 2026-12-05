@@ -99,6 +99,52 @@ class LugaresDosAnjosTest {
 		}
 	}
 
+	/**
+	 * Nenhum anjo da igreja DENTRO dela (05/12/2026, a prova no mundo novo: a porta alta deixava o eixo vazio na fachada e o anjo caía na
+	 * nave, entre os bancos): no Volume do mundo, a coluna e a linha do ponto não têm construção dos 2 lados ao mesmo tempo; e, nas 4 frentes,
+	 * ainda há anjo (a medida do aIgreja).
+	 */
+	@Test
+	void aIgrejaNuncaDentro() {
+		for (int i = 0; i < N; i++) {
+			Frente f = Frente.values()[i % 4];
+			for (int[] tam : new int[][] {{18, 24}, {14, 20}, {22, 28}}) {
+				Predio p = predio(Tipo.IGREJA, tam[0], tam[1], 2, f, 7919L * i + 13L + tam[0]);
+				Volume v = Arquiteto.projetar(p, List.of());
+				for (PontoDeEstatua pt : LugaresDosAnjos.pontos(p, v)) {
+					int lx = pt.x() - p.x0();
+					int lz = pt.z() - p.z0();
+					assertTrue(!dentro(v, lx, lz), "o anjo dentro da igreja: " + f + " " + tam[0] + "x" + tam[1] + " " + pt);
+				}
+			}
+		}
+	}
+
+	private static boolean solida(Volume v, int lx, int lz) {
+		for (int y = 1; y <= 3 && y < v.altura; y++) {
+			if (v.em(lx, y, lz).solida()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean dentro(Volume v, int lx, int lz) {
+		boolean[] lados = new boolean[4];
+		// o muro do lote (a borda) não conta: ele cerca o pátio inteiro
+		for (int x = 1; x < v.largura - 1; x++) {
+			if (x != lx && solida(v, x, lz)) {
+				lados[x < lx ? 0 : 1] = true;
+			}
+		}
+		for (int z = 1; z < v.profundidade - 1; z++) {
+			if (z != lz && solida(v, lx, z)) {
+				lados[z < lz ? 2 : 3] = true;
+			}
+		}
+		return lados[0] && lados[1] && lados[2] && lados[3];
+	}
+
 	@Test
 	void aPraca() {
 		Medida m = medir(Tipo.PRACA, 17, 17, 0, 0.01);

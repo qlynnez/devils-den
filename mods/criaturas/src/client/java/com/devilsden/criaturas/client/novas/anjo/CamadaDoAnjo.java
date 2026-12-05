@@ -42,6 +42,12 @@ public final class CamadaDoAnjo {
 	static final Set<Direction> NORTE = EnumSet.of(Direction.NORTH);
 	/** As faces, na ordem do {@code AparenciaDoAnjo.Rosto}. */
 	static final String[] ROSTOS = {"serena", "rachada", "lisa"};
+	/**
+	 * A barra da túnica esticada até o chão (o yScale no renderizador: os 8 px do cubo viram 10, do y 14 ao 24). Os pés ficam embaixo dela
+	 * e só a ponta (0,5 px) sai na frente; no passo, o pé sai mais. Antes, a barra parava no y 22 e os 2 pés apareciam inteiros embaixo
+	 * (a silhueta de boneco: a crítica de 05/12/2026, item 4).
+	 */
+	static final float BARRA_ATE_O_CHAO = 1.25F;
 	/** O afastamento de cada metade da face na pose do golpe (a fenda aberta: 1,5 unidade entre elas). */
 	static final float FENDA = 0.75F;
 
@@ -67,25 +73,27 @@ public final class CamadaDoAnjo {
 		corpo.addOrReplaceChild("torso",
 				CubeListBuilder.create().texOffs(0, 28).addBox(-4.0F, -18.0F, -2.0F, 8.0F, 12.0F, 4.0F), PartPose.ZERO);
 
-		// ---- a cabeça (o pivô no pescoço), o véu, as 3 faces em 2 metades e a fenda atrás delas
+		// ---- a cabeça (o pivô no pescoço), o véu, as 3 faces em 2 metades e a fenda atrás delas. Os planos a >= 0,12 px um do outro e da frente
+		// da cabeça (a fenda no z −4,12, as metades no −4,25; antes −4,02 e −4,06: o risco de z-fighting de longe, a crítica de 05/12/2026,
+		// item 2); a fenda só é desenhada com o rosto rachado ao meio (o renderizador)
 		PartDefinition cabeca = corpo.addOrReplaceChild("cabeca",
 				CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F), PartPose.offset(0.0F, -18.0F, 0.0F));
 		cabeca.addOrReplaceChild("veu",
 				CubeListBuilder.create().texOffs(32, 0).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 11.0F, 9.0F), PartPose.ZERO);
 		cabeca.addOrReplaceChild("fenda",
-				CubeListBuilder.create().texOffs(48, 20).addBox(-4.0F, -8.0F, -4.02F, 8.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(48, 20).addBox(-4.0F, -8.0F, -4.12F, 8.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_serena_d",
-				CubeListBuilder.create().texOffs(0, 20).addBox(-4.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(0, 20).addBox(-4.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_serena_e",
-				CubeListBuilder.create().texOffs(8, 20).addBox(0.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(8, 20).addBox(0.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_rachada_d",
-				CubeListBuilder.create().texOffs(16, 20).addBox(-4.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(16, 20).addBox(-4.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_rachada_e",
-				CubeListBuilder.create().texOffs(24, 20).addBox(0.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(24, 20).addBox(0.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_lisa_d",
-				CubeListBuilder.create().texOffs(32, 20).addBox(-4.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(32, 20).addBox(-4.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 		cabeca.addOrReplaceChild("face_lisa_e",
-				CubeListBuilder.create().texOffs(40, 20).addBox(0.0F, -8.0F, -4.06F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
+				CubeListBuilder.create().texOffs(40, 20).addBox(0.0F, -8.0F, -4.25F, 4.0F, 8.0F, 0.0F, NORTE), PartPose.ZERO);
 
 		// ---- os braços (o pivô no ombro, o y −3 do modelo), o antebraço com a mão na ponta e o toco do quebrado
 		for (String lado : new String[] {"e", "d"}) {

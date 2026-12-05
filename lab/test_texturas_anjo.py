@@ -190,3 +190,36 @@ def test_as_cores_das_novas_tem_a_luma_da_especificacao():
     for nome, esperada in lumas.items():
         assert abs(float(comum.luma(comum.PALETA_DAS_NOVAS[nome])) - esperada) <= 1, nome
     assert not set(comum.PALETA_DAS_NOVAS) & set(comum.PALETA_COMUM)
+
+
+# 8. a ponta partida dos tocos (a crítica de 05/12/2026, item 1): nada alternado texel a texel
+def _xadrez(rot_face):
+    """Há janela 2 x 2 alternada (as 2 diagonais iguais entre si e diferentes uma da outra) ou texel diferente de todos os vizinhos de lado?"""
+    h, w = rot_face.shape
+    for y in range(h - 1):
+        for x in range(w - 1):
+            a, b, c, d = rot_face[y, x], rot_face[y, x + 1], rot_face[y + 1, x], rot_face[y + 1, x + 1]
+            if a == d and b == c and a != b:
+                return True
+    for y in range(h):
+        for x in range(w):
+            viz = [rot_face[y + dy, x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + dx < w and 0 <= y + dy < h]
+            if viz and all(v != rot_face[y, x] for v in viz):
+                return True
+    return False
+
+
+def test_os_tocos_sem_xadrez(texturas):
+    for t in texturas:
+        for parte, face in (("toco_antebraco", "baixo"), ("toco_asa", "cima")):
+            fx, fy, fw, fh = anjo._faces(parte)[face]
+            rach = (t.tela.rot[fy:fy + fh, fx:fx + fw] == anjo.RACHADURA).astype(int)
+            assert rach.any(), (t.nome, parte)
+            assert not _xadrez(rach), (t.nome, parte, rach.tolist())
+
+
+def test_a_regra_do_xadrez_pega_o_defeito_antigo():
+    """A regra pega o xadrez da 1ª versão (os texels (122-124, 28-30) do anjo_01: o preto e o claro alternados)."""
+    antigo = np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]])
+    assert _xadrez(antigo)
+    assert not _xadrez(np.array([[0, 1, 0], [0, 1, 0], [0, 1, 1]]))

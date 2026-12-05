@@ -7,7 +7,12 @@
 # A cena B (o x 210): a PROVA DO OLHAR. Um anjo COM a IA as 18.000, o jogador em sobrevivencia: olhado, dorme e nao se mexe; de costas por
 # 2 s, ele acorda e anda; o jogador se vira: a foto o pega congelado no meio do passo; 3 s depois, olhado, no mesmo lugar. O /dd novas estado
 # grava o estado e a posicao em cada fase. Um mundo novo; a semente 20261204; as criaturas desligadas; o diretor do Nether pausado.
-limite 30
+# (05/12/2026, a revisao pela critica) DE LONGE (o item 2): os rostos a 48 e a 64 blocos, com a fenda aberta (o golpe) e fechada (a noite),
+# do alto (a linha passa por cima das outras fileiras): o recorte ampliado prova que a fenda e as metades nao piscam. A cena C (o item 3):
+# os anjos GERADOS no mundo novo (/dd novas ir_anjo): diante da igreja da vila de vocacao igreja, na praca dessa vila e no parque da
+# metropole mais perto; de dia (a estatua que parece decoracao) e de noite (o relogio do jogo nas 18.000, nao so o das criaturas); e a
+# PROVA DO OLHAR na igreja: olhado, dorme; de costas por 3 s; na volta, congelado e mais perto.
+limite 60
 mundo teste_novo_anjo 20261204
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -113,6 +118,26 @@ sincronizar 200
 esperar 30
 foto nova_anjo_pose_golpe_rostos
 comando ddc tex estado 40 nova_anjo_golpe
+# de longe (o item 2 da critica): a fenda aberta a 48 e a 64 blocos, do alto (de pe numa barreira: sem ela, o criativo cai)
+comando setblock 12 210 -26 minecraft:barrier
+comando setblock 12 214 -42 minecraft:barrier
+comando tp @s 12.01 211 -26 0 13
+sincronizar 200
+esperar 40
+foto nova_anjo_longe_48_golpe
+comando tp @s 12.01 215 -42 0 13
+sincronizar 200
+esperar 40
+foto nova_anjo_longe_64_golpe
+comando ddc tex expressao anjo noite
+comando tp @s 12.01 211 -26 0 13
+sincronizar 200
+esperar 40
+foto nova_anjo_longe_48_fechada
+comando tp @s 12.01 215 -42 0 13
+sincronizar 200
+esperar 40
+foto nova_anjo_longe_64_fechada
 comando ddc tex expressao anjo livre
 # ---------------------------------------------------------------- a noite sem luz (o sono) e com a visao noturna (o relevo)
 comando time set 18000
@@ -166,5 +191,70 @@ esperar 1300
 comando dd novas olhar
 comando dd nether noite relogio off
 comando gamemode creative
+# ---------------------------------------------------------------- C: os anjos GERADOS no mundo novo (o item 3 da critica)
+# a vila de vocacao igreja mais perto (a ida gera os chunks: as estatuas nascem com eles); o /dd novas ir_anjo chamado 2 vezes (a 1a
+# carrega, a 2a acerta pelos pes do anjo no mundo); a camera do lado de FORA do predio (do meio dele para o anjo), o predio atras
+comando time set noon
+comando dd nether noite relogio off
+comando dd cidade ir vocacao_igreja 0 cima 0 60
+sincronizar 12000
+esperar 500
+comando dd novas ir_anjo igreja 0 frente 14 4
+sincronizar 6000
+esperar 400
+comando dd novas ir_anjo igreja 0 frente 14 4
+sincronizar 2000
+esperar 60
+foto nova_anjo_mundo_igreja_dia
+comando dd novas ir_anjo igreja 0 lado 6 1
+sincronizar 2000
+esperar 40
+foto nova_anjo_mundo_igreja_dia_perto
+comando dd novas estado 64 nova_anjo_mundo_igreja
+# a NOITE DE VERDADE (o relogio do jogo nas 18.000) na MESMA igreja: o jogador em sobrevivencia a 10 blocos AO LADO (ao longo da
+# parede: a camera de fora do lote ficava atras do muro do patio e nao via o anjo), olhando; a noite cai com ele olhando (o anjo segue pedra); o escuro sem nada e com a visao noturna; a prova do olhar
+comando dd novas ir_anjo igreja 0 lado 10 0
+sincronizar 2000
+sobrevivencia
+esperar 40
+comando time set 18000
+esperar 60
+foto nova_anjo_mundo_igreja_noite_escuro
+comando effect give @s minecraft:night_vision 999999 0 true
+esperar 20
+foto nova_anjo_mundo_olhar_1_olhado_dorme
+comando dd novas estado 64 nova_anjo_mundo_olhar_1
+olhar 0 ~180 ~0
+esperar 60
+olhar 0 ~180 ~0
+esperar 2
+foto nova_anjo_mundo_olhar_2_congelado_mais_perto
+comando dd novas estado 64 nova_anjo_mundo_olhar_2
+olhar 0 ~180 ~0
+esperar 60
+olhar 0 ~180 ~0
+esperar 2
+foto nova_anjo_mundo_olhar_3_mais_perto_ainda
+comando dd novas estado 64 nova_anjo_mundo_olhar_3
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+comando time set noon
+comando dd novas ir_anjo praca 0 frente 8 2
+sincronizar 6000
+esperar 300
+comando dd novas ir_anjo praca 0 frente 8 2
+sincronizar 2000
+esperar 60
+foto nova_anjo_mundo_praca_dia
+comando dd novas estado 64 nova_anjo_mundo_praca
+# o parque: o das metropoles a ate 8.000 (pela conta)
+comando dd novas ir_anjo parque 0 frente 9 3
+sincronizar 12000
+esperar 500
+comando dd novas ir_anjo parque 0 frente 9 3
+sincronizar 2000
+esperar 60
+foto nova_anjo_mundo_parque_dia
+comando dd novas estado 64 nova_anjo_mundo_parque
 comando dd nether pausar off
 sair

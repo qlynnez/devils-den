@@ -23,7 +23,8 @@ O que cada textura tem (tudo gerado do zero, nada da Mojang):
   sem par que sirva, sem borda);
 - as PENAS de pedra (os planos recortados pelo alfa): a faixa de cima e as penas compridas que pendem, mais longas para fora, as pontas
   irregulares e os vãos entre elas; a pena QUEBRADA tem os furos, as penas que faltam e a ponta partida;
-- os TOCOS (o do antebraço e o da asa): a ponta partida com a pedra de dentro mais clara (x1,15) e as rachaduras.
+- os TOCOS (o do antebraço e o da asa): a ponta partida com a pedra de dentro mais clara (x1,15), as lascas (x1,05) e 1 rachadura torta
+  ligada pelos lados (nunca o xadrez: a crítica de 05/12/2026, item 1).
 """
 import numpy as np
 
@@ -242,19 +243,23 @@ def _rosto(t, indice, rosto, pedra_nome, pedra_rgb):
     nt, ct = _escuro_30(pedra_nome, pedra_rgb)
     ng, cg = _tom(pedra_nome, pedra_rgb, 1.12, "gasto")
     if rosto in ("serena", "rachada"):
-        # os olhos fechados (a pálpebra curva), o nariz gasto, a boca fechada
-        pinta([(1, 3), (2, 4), (3, 3), (5, 3), (6, 4), (7, 3)][:6], nt, ct, TRACO)
-        pinta([(1, 2), (2, 2), (5, 2), (6, 2)], ng, cg, GASTO)
+        # os olhos fechados (a pálpebra curva, a pedra -40 de luma), a sobrancelha gasta, o nariz gasto, a boca fechada
+        pinta([(1, 2), (2, 3), (3, 2), (5, 2), (6, 3), (7, 2)], nt, ct, TRACO)
+        pinta([(1, 1), (2, 1), (5, 1), (6, 1)], ng, cg, GASTO)
         pinta([(3, 4), (4, 4), (3, 5), (4, 5)], ng, cg, GASTO)
         pinta([(3, 6), (4, 6)], nt, ct, TRACO)
-        # as lágrimas sujas: de um olho ou dos dois
+        # as lágrimas sujas: de um olho ou dos dois, do canto da pálpebra até o queixo (4 texels), no tom de escorrido (a pedra -32 de
+        # luma), mais claro que a pálpebra: na 1ª versão eram curtas (3) e de Preto-fuligem, e de longe liam como 2 olhos pretos de
+        # fantasminha (a crítica, item 4)
+        nl, cl = _escuro_30(pedra_nome, pedra_rgb, 32)
+        nl = nl.replace("traço", "lágrima")
         lados = [2, 6] if rng.random() < 0.5 else [2 if rng.random() < 0.5 else 6]
         for x in lados:
-            pinta([(x, y) for y in range(5, 8)], "Preto-fuligem", P["Preto-fuligem"], SUJEIRA)
+            pinta([(x, y) for y in range(4, 8)], nl, cl, SUJEIRA)
     else:
         # a lisa: o gasto no meio e 2 covas fundas onde seriam os olhos (o escuro, sem pálpebra)
         pinta([(x, y) for x in range(2, 6) for y in range(1, 7)], ng, cg, GASTO)
-        pinta([(2, 3), (5, 3)], nt, ct, TRACO)
+        pinta([(2, 2), (5, 2)], nt, ct, TRACO)
     if rosto == "rachada":
         # a rachadura desce da testa, torta, passa por um olho e chega ao queixo
         x = int(rng.integers(2, 6))
@@ -339,12 +344,54 @@ def _penas(t, rect, pedra_nome, pedra_rgb, quebrada, espelho, rng_formas):
 
 
 def _toco(t, face_quebrada, pedra_nome, pedra_rgb):
-    """A ponta partida: a pedra de dentro mais clara (x1,15) com as rachaduras de Preto-fuligem."""
+    """A ponta partida: a pedra de dentro mais clara (x1,15), irregular (2 ou 3 lascas um pouco mais escuras, x1,05, juntas num canto) e 1
+    rachadura torta de Preto-fuligem que corta a face de uma borda à outra, sempre ligada pelos lados (nunca na diagonal) e sem deixar
+    texel de pedra cercado de rachadura. Nada alternado texel a texel: na 1ª versão (04/12/2026) os pontos sorteados por coluna e por
+    linha formavam um xadrez 3 x 3 de preto e claro que, nas fotos, lia como a textura faltando do jogo (a crítica, item 1)."""
+    rng = t.rng
     nc, cc = _tom(pedra_nome, pedra_rgb, 1.15, "de dentro")
+    nl, cl = _tom(pedra_nome, pedra_rgb, 1.05, "lasca")
     t.pintar_rect(face_quebrada, nc, cc, GASTO)
     fx, fy, fw, fh = face_quebrada
-    pts = [(x, int(t.rng.integers(0, fh))) for x in range(fw)] + [(int(t.rng.integers(0, fw)), y) for y in range(fh)]
-    _pixels(t, pts, face_quebrada, "Preto-fuligem", P["Preto-fuligem"], RACHADURA)
+    # as lascas: um canto sorteado e 1 ou 2 vizinhos dele pelos lados
+    cx = 0 if rng.random() < 0.5 else fw - 1
+    cy = 0 if rng.random() < 0.5 else fh - 1
+    lascas = [(cx, cy), (cx + (1 if cx == 0 else -1), cy)]
+    if rng.random() < 0.5:
+        lascas.append((cx, cy + (1 if cy == 0 else -1)))
+    _pixels(t, lascas, face_quebrada, nl, cl, GASTO)
+    _pixels(t, rachadura_do_toco(rng, fw, fh), face_quebrada, "Preto-fuligem", P["Preto-fuligem"], RACHADURA)
+
+
+def rachadura_do_toco(rng, fw, fh):
+    """A rachadura da ponta partida (os texels da face fw x fh): desce da borda de cima à de baixo, 1 texel por linha, com 1 desvio de lado
+    no máximo (o desvio pinta os 2 texels da linha: a linha fica ligada pelos lados). Refaz o sorteio se algum texel de pedra ficar cercado
+    de rachadura nos lados que tem dentro da face (o ponto solto que lê como xadrez)."""
+    for _ in range(20):
+        # começa no meio da borda (a rachadura colada na quina lia como a aresta do cubo)
+        x = fw // 2 if fw >= 3 else int(rng.integers(0, fw))
+        pts = []
+        desvio = int(rng.integers(1, fh)) if fh > 1 and rng.random() < 0.7 else -1
+        for y in range(fh):
+            if y == desvio:
+                nx = x + (1 if (x == 0 or (x < fw - 1 and rng.random() < 0.5)) else -1)
+                pts.append((x, y))
+                x = nx
+            pts.append((x, y))
+        if not texel_cercado(set(pts), fw, fh):
+            return sorted(set(pts))
+    return [(fw // 2, y) for y in range(fh)]
+
+
+def texel_cercado(rach, fw, fh):
+    """Algum texel de fora da rachadura tem todos os vizinhos de lado (dentro da face) na rachadura? Ou algum da rachadura tem todos fora?"""
+    for x in range(fw):
+        for y in range(fh):
+            viz = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + dx < fw and 0 <= y + dy < fh]
+            dentro = (x, y) in rach
+            if viz and all(((v in rach) != dentro) for v in viz):
+                return True
+    return False
 
 
 def _uma(indice, escala):
@@ -387,7 +434,13 @@ def _uma(indice, escala):
         fx, fy, fw, fh = ab[k]
         t.pintar_rect((fx, fy + 5, fw, 3), ng, cg, GASTO)
     _pixels(t, [(1, 6), (1, 7)], ab["frente"], nt, ct, TRACO)
+    # a ponta da mão (a face de baixo do antebraço, 3 x 3): as pontas dos 3 dedos no gasto, separadas pelos 2 vãos escuros que vêm da
+    # frente (o traço) e a palma de trás na pedra; antes, o quadrado liso do gasto (a crítica, item 8)
+    fx, fy, fw, fh = ab["baixo"]
     t.pintar_rect(ab["baixo"], ng, cg, GASTO)
+    _pixels(t, [(1, 0), (1, 1)], ab["baixo"], nt, ct, TRACO)
+    nd, cd = _tom(pedra_nome, pedra_rgb, 0.90, "dobra")
+    _pixels(t, [(x, fh - 1) for x in range(fw)], ab["baixo"], nd, cd, DOBRA)
     pe = _faces("pe")
     t.pintar_rect(_rel(pe["frente"], 0, 0, 3, 2), ng, cg, GASTO)
     _pixels(t, [(1, 0), (1, 1)], pe["frente"], nt, ct, TRACO)
