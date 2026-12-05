@@ -64,9 +64,9 @@ reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft
 | o jar único `devilsden-0.2.6+1.20.1.jar` (02/12/2026, o main `4a900bc0`, o trem `6502395d`: a versão de teste com a etapa 2 do topo do Nether) | 71,7 MB (71.650.700 bytes; sha256 `78ee8aea…`; MD5 `df67addba105ca3783a39b68f7b20cd2`); os zips `DevilsDen-teste-0.2.6.zip` (71.658.287 bytes; sha256 `6a3ff42d…`) e `-minimo.zip` (71.658.153 bytes; sha256 `dbe83d22…`) em `teste` |
 | o jar único `devilsden-0.2.7+1.20.1.jar` (03/12/2026, o main `5d626bc2`, o trem `afd3b9c6`: a versão de teste com as etapas 3, 4 e 5 do topo do Nether) | 71,7 MB (71.746.177 bytes; sha256 `2247edd9…`; MD5 `543724ab2a5c47633223117853858ae6`); os zips `DevilsDen-teste-0.2.7.zip` (71.753.764 bytes; sha256 `4e4377e0…`) e `-minimo.zip` (71.753.630 bytes; sha256 `e50f439c…`) em `teste` |
 | o jar único `devilsden-0.2.8+1.20.1.jar` (05/12/2026, o main `17dc6382`, o trem `9a0427ff`: a versão de teste com a retexturização dos 4 mobs do Nether e as 3 criaturas novas) | 73,3 MB (73.301.848 bytes; sha256 `fb96ed71…`; MD5 `4cb2a7f02ecea5571ecad7db91d424c2`); os zips `DevilsDen-teste-0.2.8.zip` (73.309.434 bytes; sha256 `c2e1fb79…`) e `-minimo.zip` (73.309.301 bytes; sha256 `e8237b1e…`) em `teste` |
-| dentro: o Carros | 45,0 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
-| dentro: a Atmosfera, as Ruínas, a decoração, as criaturas | 8,3 / 6,0 / 4,3 / 2,2 MB |
-| dentro: a terra, o núcleo, os gráficos | 134 / 17 / 2 KB |
+| dentro: o Carros (medido na 0.2.8, 05/12/2026) | 45,7 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
+| dentro: a Atmosfera, as Ruínas, a decoração, as criaturas, os gráficos (0.2.8) | 8,3 / 6,3 / 5,2 / 4,0 / 3,5 MB |
+| dentro: a terra, o núcleo (0.2.8) | 199 / 21 KB |
 
 ### Os zips de teste (a fumaça; SÓ para o teste local)
 
