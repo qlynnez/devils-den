@@ -20,7 +20,8 @@ A ordem: a textura i (0 a 7) é a pedra i // 2 e o padrão i % 2 (a mesma conta 
   Preto-fuligem, a borda de cima clara); fora deles, transparente (o rosto de baixo aparece; os olhos ficam livres para o brilho);
 - as asas: o osso da asa (x0,90 com os nós claros) e a MEMBRANA de pedra fina (x0,75), com as nervuras (x0,95), os FUROS e a borda de
   baixo rasgada pelo alfa; as orelhas pontudas, a barba em mechas e a língua de pedra recortadas pelo alfa; as garras escuras (x0,60).
-As ACORDADAS (`gargula_NN_acordada.png`): a MESMA pedra e as mesmas rachaduras (a mesma semente), ABERTAS: cada rachadura alarga 1 pixel e
+As ACORDADAS (`gargula_NN_acordada.png`): a MESMA pedra e as mesmas rachaduras (a mesma semente), ABERTAS: cada rachadura alarga para 2
+pixels (e 40% descem 1), mais as FENDAS DO DESPERTAR (o peito, a testa, as costas e as coxas; desde a crítica de 04/12/2026), e
 o miolo é a carne viva por baixo da pedra: no Basalto-sujo, Carne-viva #B04A4F (176, 74, 79; luma 96); nas outras 3, Vermelho-ferida
 #8E1B1B (142, 27, 27; luma 51); o contraste do miolo com a pedra >= 36 de luma em todas. A língua acordada é de Carne-viva.
 A dos OLHOS (`gargula_olhos.png`, uma só: o rosto é o mesmo em todas): a Brasa #E2571E (226, 87, 30; luma 112) nos 4 pixels dos olhos da
@@ -152,15 +153,49 @@ def _rachaduras(indice):
 
 
 def _alargar(r, rng):
-    """A rachadura aberta: cada pixel ganha, com 60%, o vizinho do lado (dentro da mesma face)."""
+    """A rachadura aberta: cada pixel ganha SEMPRE o vizinho do lado (a fenda de 2 pixels) e, com 40%, o de baixo (dentro da mesma face).
+    Desde a crítica de 04/12/2026 (a correção 4: o acordar quase não se via; antes, só 60% ganhavam o vizinho do lado)."""
     fx, fy, fw, fh = r["face"]
     out = list(r["pixels"])
+    livre = _fora_do_rosto()
     for (x, y) in r["pixels"]:
-        if rng.random() < 0.6:
-            nx = x + (1 if rng.random() < 0.5 else -1)
-            if fx <= nx < fx + fw and (nx, y) not in out:
-                out.append((nx, y))
+        nx = x + (1 if rng.random() < 0.5 else -1)
+        if not fx <= nx < fx + fw:
+            nx = x - (nx - x)
+        if fx <= nx < fx + fw and (nx, y) not in out and livre(nx, y):
+            out.append((nx, y))
+        if rng.random() < 0.4 and fy <= y + 1 < fy + fh and (x, y + 1) not in out and livre(x, y + 1):
+            out.append((x, y + 1))
     return out
+
+
+def _fora_do_rosto():
+    """O alargar não entra nas órbitas nem na boca da frente da cabeça (os olhos de pedra continuam buracos escuros)."""
+    cx, cy, _, _ = _faces("cabeca")["frente"]
+    rosto = {(cx + x, cy + y) for (x, y) in OLHOS_DA_FRENTE} | {(cx + x, cy + 5) for x in range(1, 6)} | {(cx + 1, cy + 6), (cx + 5, cy + 6)}
+    return lambda x, y: (x, y) not in rosto
+
+
+# AS FENDAS DO DESPERTAR (a correção 4 da crítica, 04/12/2026): só na acordada, as fendas grandes que se leem de longe pela ÁREA e pela
+# clareza (o dono é daltônico): no peito, o rasgo do esterno ao umbigo; na cabeça, a testa partida; nas costas, ao longo da espinha; nas
+# coxas, a frente. Os pontos são relativos à face; nenhum cai nas órbitas (OLHOS_DA_FRENTE) nem na boca (as linhas 5 e 6 da cabeça).
+FENDAS_DO_DESPERTAR = {
+    "corpo/frente": [(3, 0), (3, 1), (4, 1), (4, 2), (3, 2), (3, 4), (2, 4), (3, 5), (2, 5), (3, 6), (4, 6), (4, 7), (5, 7), (5, 8),
+                     (4, 8), (5, 9), (0, 5), (1, 5), (1, 6), (7, 4), (6, 4), (7, 5), (6, 6), (7, 6)],
+    "cabeca/frente": [(3, 0), (2, 0), (3, 1), (0, 3), (0, 4), (6, 3), (6, 4)],
+    "corpo/tras": [(2, 0), (2, 1), (5, 2), (5, 3), (2, 4), (2, 5), (5, 6), (5, 7), (2, 8), (2, 9)],
+    "coxa/frente": [(1, 0), (1, 1), (0, 2), (1, 2), (1, 3)],
+}
+
+
+def _fendas_do_despertar():
+    """As fendas grandes só da acordada (a mesma lista nas 8): cada uma, uma rachadura a mais, dentro de uma face."""
+    lista = []
+    for chave, pts in FENDAS_DO_DESPERTAR.items():
+        parte, face = chave.split("/")
+        fx, fy, fw, fh = _faces(parte)[face]
+        lista.append({"face": (fx, fy, fw, fh), "pixels": [(fx + x, fy + y) for (x, y) in pts]})
+    return lista
 
 
 def _pedra(t, nome, rgb):
@@ -358,7 +393,7 @@ def _uma(indice, escala, acordada):
     abre = np.random.default_rng(comum.semente("gargula/abertas/%02d" % (indice + 1)))
     miolo = MIOLO[nome_pedra]
     t.rachaduras = []
-    for r in rach:
+    for r in rach + (_fendas_do_despertar() if acordada else []):
         pts = _alargar(r, abre) if acordada else r["pixels"]
         for (x, y) in pts:
             if acordada:

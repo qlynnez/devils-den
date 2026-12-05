@@ -3,8 +3,12 @@
 # A: um prédio de verdade da metrópole ao meio-dia com as gárgulas da geração no telhado (o reconhecimento: novo-gargula-recon).
 # B: a laje no y 199: a vitrine das 8 (pedra e acordadas, pela expressão forçada), as 4 poses, os chifres, o máximo e o mínimo; à
 #    meia-noite, as 8 acordadas (os olhos de brasa só nos sorteados).
-# C: a noite no x 400 (fora da bolha do início): o poleiro de 12 de tijolo de pedra, a gárgula com a IA: a pedra ao anoitecer, o acordar
-#    (3 fotos), o planar no jogador (sobrevivência com a resistência), a volta e a pedra ao amanhecer.
+# C: a noite no x 400 (fora da bolha do início): o poleiro de 12 de tijolo de pedra, a gárgula com a IA (Calcário-claro, com os olhos de
+#    Brasa): a pedra ao anoitecer de perto, acordada às 15.000 (no escuro) de perto, o planar no jogador (sobrevivência com a resistência
+#    III), o GOLPE (o jogador vira para ela: no ar ao lado dele, a menos de 2 blocos; a vida dele no log pelo data get), a volta e a pedra ao
+#    amanhecer.
+# Desde a crítica de 04/12/2026: a foto de frente no parapeito (A); as costas das membranas e o par de perto pedra/acordada no mesmo ângulo
+# (B); as poses, os chifres e o máximo e o mínimo de Calcário-claro (textura=6), as câmeras mais altas e mais longe; a noite (C).
 limite 45
 distancia 10
 mundo teste_novo_gargula 20261003
@@ -57,6 +61,13 @@ esperar 20
 olhar 0 -2708.5 75.9 -4517.5
 esperar 20
 foto novo_gargula_predio_bem_de_perto
+# de FRENTE (a crítica de 04/12/2026): ela olha para fora do prédio (o noroeste, com ±15°); a câmera a ~4 blocos no ar, do lado de fora
+comando tp @s -2711.3 76.9 -4520.3 0 0
+sincronizar 300
+esperar 20
+olhar 0 -2708.5 76.2 -4517.5
+esperar 20
+foto novo_gargula_predio_de_frente
 comando tp @s -2420 172 -8212 0 0
 sincronizar 8000
 esperar 300
@@ -80,17 +91,18 @@ sincronizar 200
 # as 8 (as 4 pedras x 2 rachaduras), 6 + 2, de frente para o norte
 comando dd tex vitrine gargula 10 200 8 180 8
 # as 4 poses de pedra (z 16), os chifres (z 22: nenhum, curtos, curvos, bode, quebrado), o máximo e o mínimo (z 27)
-comando dd tex vitrine gargula 14 200 16 180 1 pose=0
-comando dd tex vitrine gargula 11 200 16 180 1 pose=1
-comando dd tex vitrine gargula 8 200 16 180 1 pose=2
-comando dd tex vitrine gargula 5 200 16 180 1 pose=3
-comando dd tex vitrine gargula 14 200 22 180 1 chifres=nenhum
-comando dd tex vitrine gargula 12 200 22 180 1 chifres=curtos
-comando dd tex vitrine gargula 10 200 22 180 1 chifres=curvos
-comando dd tex vitrine gargula 8 200 22 180 1 chifres=bode
-comando dd tex vitrine gargula 6 200 22 180 1 chifres=quebrado
-comando dd tex vitrine gargula 12 200 27 180 1 maximo
-comando dd tex vitrine gargula 8 200 27 180 1 minimo
+comando dd tex vitrine gargula 14 200 16 180 1 pose=0 textura=6
+comando dd tex vitrine gargula 11 200 16 180 1 pose=1 textura=6
+comando dd tex vitrine gargula 8 200 16 180 1 pose=2 textura=6
+comando dd tex vitrine gargula 5 200 16 180 1 pose=3 textura=6
+comando dd tex vitrine gargula 14 200 22 180 1 chifres=nenhum textura=6
+comando dd tex vitrine gargula 12 200 22 180 1 chifres=curtos textura=6
+comando dd tex vitrine gargula 10 200 22 180 1 chifres=curvos textura=6
+comando dd tex vitrine gargula 8 200 22 180 1 chifres=bode textura=6
+comando dd tex vitrine gargula 6 200 22 180 1 chifres=quebrado textura=6
+comando dd tex vitrine gargula 12 200 27 180 1 maximo textura=6
+comando dd tex vitrine gargula 8 200 27 180 1 minimo textura=6
+# o nome de cada traço vai na prancha, embaixo de cada uma (a crítica de 04/12/2026; o CustomName não aparece com o HUD escondido das fotos)
 sincronizar 300
 esperar 60
 comando tp @s 10 201.5 0.5 0 10
@@ -101,6 +113,15 @@ comando tp @s 17 201.8 2 40 12
 sincronizar 200
 esperar 30
 foto novo_gargula_vitrine_pedra_tres_quartos
+# as COSTAS (as membranas vistas por trás, com as costas dos planos) e o par de perto, a 3 blocos (a crítica de 04/12/2026)
+comando tp @s 10 202.4 13.6 180 20
+sincronizar 200
+esperar 30
+foto novo_gargula_vitrine_pedra_costas
+comando tp @s 12 201.4 5.2 0 12
+sincronizar 200
+esperar 30
+foto novo_gargula_par_de_perto_pedra
 comando ddc tex estado 40 novo_gargula_pedra
 esperar 10
 comando ddc tex expressao gargula acordada
@@ -113,6 +134,14 @@ comando tp @s 17 201.8 2 40 12
 sincronizar 200
 esperar 30
 foto novo_gargula_vitrine_acordada_tres_quartos
+comando tp @s 12 201.4 5.2 0 12
+sincronizar 200
+esperar 30
+foto novo_gargula_par_de_perto_acordada
+comando tp @s 10 202.4 13.6 180 20
+sincronizar 200
+esperar 30
+foto novo_gargula_vitrine_acordada_costas
 comando ddc tex estado 40 novo_gargula_acordada
 esperar 10
 comando ddc tex expressao gargula livre
@@ -129,11 +158,11 @@ comando tp @s 2 201.2 16 -90 5
 sincronizar 200
 esperar 30
 foto novo_gargula_poses_de_lado
-comando tp @s 10 201.4 19.2 0 5
+comando tp @s 10 200.6 17.0 0 12
 sincronizar 200
 esperar 30
 foto novo_gargula_chifres
-comando tp @s 10 201.6 23.6 0 10
+comando tp @s 10 200.6 23.3 0 14
 sincronizar 200
 esperar 30
 foto novo_gargula_maximo_minimo
@@ -164,7 +193,7 @@ comando fill 400 200 10 400 211 10 minecraft:stone_bricks
 sincronizar 200
 comando time set 11000
 esperar 20
-comando dd tex vitrine gargula 400.5 212 10.5 0 1 ai
+comando dd tex vitrine gargula 400.5 212 10.5 0 1 ai textura=6 olhos
 sincronizar 200
 esperar 60
 comando tp @s 400.5 211 19 180 5
@@ -172,27 +201,52 @@ sincronizar 200
 olhar 0 400.5 212.8 10.5
 esperar 30
 foto novo_gargula_noite_0_pedra_ao_anoitecer
-comando dd novas estado 64 novo_gargula_n0
-comando time set 12400
-esperar 4
-foto novo_gargula_noite_1_acordar_a
-esperar 9
-foto novo_gargula_noite_2_acordar_b
-esperar 14
-foto novo_gargula_noite_3_acordar_c
+# de perto (a 4 blocos, na altura dela): a pedra
+comando tp @s 400.5 212.9 14.5 180 0
+sincronizar 100
+olhar 0 400.5 212.7 10.5
 esperar 20
+foto novo_gargula_noite_1_pedra_de_perto
+comando dd novas estado 64 novo_gargula_n0
+# a noite de verdade (15.000: o escuro, a lua): ela acorda (o relógio a cada 10 tiques, o acordar 30)
+comando time set 15000
+esperar 70
+olhar 0 400.5 212.7 10.5
+esperar 5
+foto novo_gargula_noite_2_acordada_de_perto
 comando dd novas estado 64 novo_gargula_n1
-comando effect give @s minecraft:resistance 99999 4 true
+# sem nada na mão: o kit do mundo novo dá 4 tochas, e a tocha na mão com o olhar nela é o FACHO (3.7): na 1ª rodada (04/12/2026, 21:51) ela
+# recuou na hora em que a câmera virou para ela. O golpe pede o escuro de verdade.
+comando clear @s
+# uma luz fraca atrás do jogador (o bloco de luz invisível de nível 7, 1 bloco ao sul da cabeça): nos olhos dele fica 6, abaixo dos 8
+# que afastam (3.7); só para a foto mostrar o corpo dela de perto no escuro
+comando setblock 400 201 26 minecraft:light[level=7]
+comando effect give @s minecraft:resistance 99999 2 true
+comando data get entity @s Health
 comando tp @s 400.5 200 25 180 -25
 sincronizar 100
 comando gamemode survival
 esperar 32
-foto novo_gargula_noite_4_planar_a
-esperar 8
-foto novo_gargula_noite_5_planar_b
-esperar 8
-foto novo_gargula_noite_6_planar_c
-comando dd novas estado 64 novo_gargula_n2
+foto novo_gargula_noite_3_planar_a
+esperar 12
+foto novo_gargula_noite_4_planar_b
+# o golpe: ela chega e fica no ar ao lado dele, golpeando a cada segundo; o jogador vira para ela
+esperar 36
+comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
+esperar 3
+foto novo_gargula_noite_5_golpe_a
+comando data get entity @s Health
+comando data get entity @s Pos
+comando dd novas estado 8 novo_gargula_golpe_a
+esperar 17
+comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
+esperar 3
+foto novo_gargula_noite_6_golpe_b
+comando data get entity @s Health
+comando data get entity @s Pos
+comando dd novas estado 8 novo_gargula_golpe_b
+esperar 20
+comando data get entity @s Health
 comando gamemode spectator
 esperar 25
 comando tp @s 406 206 20 150 0

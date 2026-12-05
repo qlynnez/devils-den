@@ -29,7 +29,8 @@ import net.minecraft.resources.ResourceLocation;
  * (planos 3 × 4).</li>
  * </ul>
  * O lado direito ({@code _d}) é o espelho do esquerdo (o {@code mirror}: a mesma área da textura). Os planos têm só a face NORTE (o
- * {@code entityCutoutNoCull} desenha dos dois lados e recorta pelo alfa).
+ * {@code entityCutoutNoCull} desenha dos dois lados e recorta pelo alfa); desde a crítica de 04/12/2026, os que se veem por trás (as
+ * membranas, as orelhas, a barba, a língua e as garras) ganham as {@link #costas}: a cópia virada, com a luz certa do lado de trás.
  * <p>
  * ⚑ O formato das linhas {@code .texOffs(U, V).addBox(x, y, z, W, H, D} é lido pelo {@code lab/test_texturas_gargula.py}, que confere a UV
  * contra a tabela {@code UV} do {@code lab/texturas_nether/gargula.py}: mude os dois juntos.
@@ -54,11 +55,11 @@ public final class CamadaDaGargula {
 				CubeListBuilder.create().texOffs(28, 0).addBox(-3.5F, -7.0F, -4.5F, 7.0F, 7.0F, 7.0F), PartPose.offset(0.0F, -10.0F, -1.0F));
 		PartDefinition mandibula = cabeca.addOrReplaceChild("mandibula",
 				CubeListBuilder.create().texOffs(56, 0).addBox(-2.5F, 0.0F, -4.0F, 5.0F, 2.0F, 4.0F), PartPose.offset(0.0F, -1.0F, -4.0F));
-		mandibula.addOrReplaceChild("barba",
-				CubeListBuilder.create().texOffs(90, 16).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 4.0F, 0.0F, NORTE), PartPose.offset(0.0F, 2.0F, -3.2F));
-		mandibula.addOrReplaceChild("lingua",
+		costas(mandibula.addOrReplaceChild("barba",
+				CubeListBuilder.create().texOffs(90, 16).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 4.0F, 0.0F, NORTE), PartPose.offset(0.0F, 2.0F, -3.2F)), 90, 16, -1.5F, 0.0F, 3.0F, 4.0F, false);
+		costas(mandibula.addOrReplaceChild("lingua",
 				CubeListBuilder.create().texOffs(93, 16).addBox(-1.0F, 0.0F, 0.0F, 2.0F, 5.0F, 0.0F, NORTE),
-				PartPose.offsetAndRotation(0.0F, 0.3F, -3.6F, 0.25F, 0.0F, 0.0F));
+				PartPose.offsetAndRotation(0.0F, 0.3F, -3.6F, 0.25F, 0.0F, 0.0F)), 93, 16, -1.0F, 0.0F, 2.0F, 5.0F, false);
 		cabeca.addOrReplaceChild("focinho_comprido",
 				CubeListBuilder.create().texOffs(74, 0).addBox(-1.5F, -1.5F, -4.0F, 3.0F, 3.0F, 4.0F), PartPose.offset(0.0F, -2.5F, -4.5F));
 		cabeca.addOrReplaceChild("focinho_achatado",
@@ -84,28 +85,28 @@ public final class CamadaDaGargula {
 		chifreD2.addOrReplaceChild("chifre_d_3",
 				CubeListBuilder.create().mirror().texOffs(116, 0).addBox(-0.5F, -3.0F, -0.5F, 1.0F, 3.0F, 1.0F), PartPose.offset(0.0F, -3.0F, 0.0F));
 		// as orelhas de morcego (planos para fora, um pouco para trás)
-		cabeca.addOrReplaceChild("orelha_e",
+		costas(cabeca.addOrReplaceChild("orelha_e",
 				CubeListBuilder.create().texOffs(87, 16).addBox(0.0F, -2.0F, 0.0F, 3.0F, 4.0F, 0.0F, NORTE),
-				PartPose.offsetAndRotation(3.5F, -5.5F, -1.5F, 0.0F, -0.55F, -0.35F));
-		cabeca.addOrReplaceChild("orelha_d",
+				PartPose.offsetAndRotation(3.5F, -5.5F, -1.5F, 0.0F, -0.55F, -0.35F)), 87, 16, 0.0F, -2.0F, 3.0F, 4.0F, false);
+		costas(cabeca.addOrReplaceChild("orelha_d",
 				CubeListBuilder.create().mirror().texOffs(87, 16).addBox(-3.0F, -2.0F, 0.0F, 3.0F, 4.0F, 0.0F, NORTE),
-				PartPose.offsetAndRotation(-3.5F, -5.5F, -1.5F, 0.0F, 0.55F, 0.35F));
+				PartPose.offsetAndRotation(-3.5F, -5.5F, -1.5F, 0.0F, 0.55F, 0.35F)), 87, 16, -3.0F, -2.0F, 3.0F, 4.0F, true);
 
 		// ---- os braços (o braço, o antebraço e as garras em plano)
 		PartDefinition bracoE = corpo.addOrReplaceChild("braco_e",
 				CubeListBuilder.create().texOffs(0, 16).addBox(-1.0F, -1.0F, -1.5F, 3.0F, 7.0F, 3.0F), PartPose.offset(5.0F, -9.0F, 0.0F));
 		PartDefinition antebracoE = bracoE.addOrReplaceChild("antebraco_e",
 				CubeListBuilder.create().texOffs(12, 16).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(0.5F, 6.0F, 0.0F));
-		antebracoE.addOrReplaceChild("garra_e",
+		costas(antebracoE.addOrReplaceChild("garra_e",
 				CubeListBuilder.create().texOffs(120, 0).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 3.0F, 0.0F, NORTE),
-				PartPose.offsetAndRotation(0.0F, 8.0F, -1.2F, -0.35F, 0.0F, 0.0F));
+				PartPose.offsetAndRotation(0.0F, 8.0F, -1.2F, -0.35F, 0.0F, 0.0F)), 120, 0, -1.5F, 0.0F, 3.0F, 3.0F, false);
 		PartDefinition bracoD = corpo.addOrReplaceChild("braco_d",
 				CubeListBuilder.create().mirror().texOffs(0, 16).addBox(-2.0F, -1.0F, -1.5F, 3.0F, 7.0F, 3.0F), PartPose.offset(-5.0F, -9.0F, 0.0F));
 		PartDefinition antebracoD = bracoD.addOrReplaceChild("antebraco_d",
 				CubeListBuilder.create().mirror().texOffs(12, 16).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 8.0F, 3.0F), PartPose.offset(-0.5F, 6.0F, 0.0F));
-		antebracoD.addOrReplaceChild("garra_d",
+		costas(antebracoD.addOrReplaceChild("garra_d",
 				CubeListBuilder.create().mirror().texOffs(120, 0).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 3.0F, 0.0F, NORTE),
-				PartPose.offsetAndRotation(0.0F, 8.0F, -1.2F, -0.35F, 0.0F, 0.0F));
+				PartPose.offsetAndRotation(0.0F, 8.0F, -1.2F, -0.35F, 0.0F, 0.0F)), 120, 0, -1.5F, 0.0F, 3.0F, 3.0F, true);
 
 		// ---- as pernas (filhas da raiz: o quadril desce com a pose)
 		PartDefinition coxaE = raiz.addOrReplaceChild("coxa_e",
@@ -120,20 +121,20 @@ public final class CamadaDaGargula {
 		// ---- as asas (nas costas, no alto): o osso e a membrana pendurada nele, o osso da ponta e a membrana dele
 		PartDefinition asaE = corpo.addOrReplaceChild("asa_e",
 				CubeListBuilder.create().texOffs(50, 16).addBox(0.0F, -1.0F, -0.5F, 9.0F, 2.0F, 1.0F), PartPose.offset(2.0F, -8.0F, 3.0F));
-		asaE.addOrReplaceChild("membrana_e_1",
-				CubeListBuilder.create().texOffs(70, 16).addBox(0.0F, 0.0F, 0.0F, 9.0F, 10.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F));
+		costas(asaE.addOrReplaceChild("membrana_e_1",
+				CubeListBuilder.create().texOffs(70, 16).addBox(0.0F, 0.0F, 0.0F, 9.0F, 10.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F)), 70, 16, 0.0F, 0.0F, 9.0F, 10.0F, false);
 		PartDefinition asaE2 = asaE.addOrReplaceChild("asa_e_2",
 				CubeListBuilder.create().texOffs(50, 19).addBox(0.0F, -1.0F, -0.5F, 8.0F, 2.0F, 1.0F), PartPose.offset(9.0F, 0.0F, 0.0F));
-		asaE2.addOrReplaceChild("membrana_e_2",
-				CubeListBuilder.create().texOffs(79, 16).addBox(0.0F, 0.0F, 0.0F, 8.0F, 12.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F));
+		costas(asaE2.addOrReplaceChild("membrana_e_2",
+				CubeListBuilder.create().texOffs(79, 16).addBox(0.0F, 0.0F, 0.0F, 8.0F, 12.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F)), 79, 16, 0.0F, 0.0F, 8.0F, 12.0F, false);
 		PartDefinition asaD = corpo.addOrReplaceChild("asa_d",
 				CubeListBuilder.create().mirror().texOffs(50, 16).addBox(-9.0F, -1.0F, -0.5F, 9.0F, 2.0F, 1.0F), PartPose.offset(-2.0F, -8.0F, 3.0F));
-		asaD.addOrReplaceChild("membrana_d_1",
-				CubeListBuilder.create().mirror().texOffs(70, 16).addBox(-9.0F, 0.0F, 0.0F, 9.0F, 10.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F));
+		costas(asaD.addOrReplaceChild("membrana_d_1",
+				CubeListBuilder.create().mirror().texOffs(70, 16).addBox(-9.0F, 0.0F, 0.0F, 9.0F, 10.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F)), 70, 16, -9.0F, 0.0F, 9.0F, 10.0F, true);
 		PartDefinition asaD2 = asaD.addOrReplaceChild("asa_d_2",
 				CubeListBuilder.create().mirror().texOffs(50, 19).addBox(-8.0F, -1.0F, -0.5F, 8.0F, 2.0F, 1.0F), PartPose.offset(-9.0F, 0.0F, 0.0F));
-		asaD2.addOrReplaceChild("membrana_d_2",
-				CubeListBuilder.create().mirror().texOffs(79, 16).addBox(-8.0F, 0.0F, 0.0F, 8.0F, 12.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F));
+		costas(asaD2.addOrReplaceChild("membrana_d_2",
+				CubeListBuilder.create().mirror().texOffs(79, 16).addBox(-8.0F, 0.0F, 0.0F, 8.0F, 12.0F, 0.0F, NORTE), PartPose.offset(0.0F, 0.5F, 0.0F)), 79, 16, -8.0F, 0.0F, 8.0F, 12.0F, true);
 
 		// ---- a cauda (2 segmentos, para trás)
 		PartDefinition cauda1 = corpo.addOrReplaceChild("cauda_1",
@@ -141,5 +142,25 @@ public final class CamadaDaGargula {
 		cauda1.addOrReplaceChild("cauda_2",
 				CubeListBuilder.create().texOffs(16, 28).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 6.0F), PartPose.offset(0.0F, 0.0F, 6.0F));
 		return LayerDefinition.create(malha, LARGURA, ALTURA);
+	}
+
+	/** A distância da face de trás à da frente (em unidades do modelo: 0,1 = 0,006 bloco): sem ela, as duas faces brigam pela profundidade. */
+	static final float FOLGA_DAS_COSTAS = 0.1F;
+
+	/**
+	 * AS COSTAS DE UM PLANO (a correção 3 da crítica, 04/12/2026): o plano de uma face só (a {@code NORTE}) é desenhado dos dois lados pelo
+	 * {@code entityCutoutNoCull}, mas a luz do lado de trás usa a normal da frente: visto por trás, ou inclinado, o tom caía para ~0,4 e as
+	 * membranas das asas saíam quase pretas nas pedras claras. A cópia é a mesma área da textura, espelhada ({@code mirror} trocado) e girada
+	 * meia volta no Y, a {@link #FOLGA_DAS_COSTAS} atrás: o recorte pelo alfa coincide pixel a pixel e cada lado tem a normal dele. É filha
+	 * do plano: o liga e desliga das variações e os giros valem para as duas.
+	 */
+	private static PartDefinition costas(PartDefinition plano, int u, int v, float x, float y, float w, float h, boolean espelho) {
+		CubeListBuilder c = CubeListBuilder.create();
+		if (!espelho) {
+			c = c.mirror();
+		}
+		plano.addOrReplaceChild("costas", c.texOffs(u, v).addBox(-x - w, y, 0.0F, w, h, 0.0F, NORTE),
+				PartPose.offsetAndRotation(0.0F, 0.0F, FOLGA_DAS_COSTAS, 0.0F, (float) Math.PI, 0.0F));
+		return plano;
 	}
 }

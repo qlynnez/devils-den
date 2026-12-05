@@ -15,8 +15,8 @@ import org.junit.jupiter.api.Test;
 
 /**
  * A aparência da gárgula pelo UUID (a especificação 08, seções 6.2 e 9.1; a frente novo-gargula, 04/12/2026): em 100.000 UUIDs, cada chance
- * da tabela com ±1,5 ponto; os opcionais entre 10% e 90%; ≥ 4.000 combinações; a mais comum ≤ 1%; os vértices dentro do mínimo (380) e do
- * máximo (620), e os dois alcançados; os traços da vitrine; o mesmo UUID, a mesma cara.
+ * da tabela com ±1,5 ponto; os opcionais entre 10% e 90%; ≥ 4.000 combinações; a mais comum ≤ 1%; os vértices dentro do mínimo (396; eram 380 antes das costas dos planos) e do
+ * máximo (660; eram 620), e os dois alcançados; os traços da vitrine; o mesmo UUID, a mesma cara.
  */
 class AparenciaDaGargulaTest {
 	static final int N = 100_000;
@@ -90,8 +90,8 @@ class AparenciaDaGargulaTest {
 		int maisComum = c.values().stream().mapToInt(Integer::intValue).max().orElse(0);
 		assertTrue(c.size() >= 4000, "combinações: " + c.size());
 		assertTrue(maisComum <= N / 100, "a mais comum: " + maisComum);
-		assertEquals(620, AparenciaDaGargula.TETO_VERTICES);
-		assertEquals(380, AparenciaDaGargula.MINIMO_VERTICES);
+		assertEquals(660, AparenciaDaGargula.TETO_VERTICES);
+		assertEquals(396, AparenciaDaGargula.MINIMO_VERTICES);
 		assertEquals(AparenciaDaGargula.MINIMO_VERTICES, min);
 		assertEquals(AparenciaDaGargula.TETO_VERTICES, max);
 	}

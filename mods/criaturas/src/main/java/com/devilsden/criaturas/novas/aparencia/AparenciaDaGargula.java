@@ -29,7 +29,8 @@ import com.devilsden.criaturas.nether.aparencia.VariacaoDoNether;
  * <li>o tamanho do desenho, de 0,90 a 1,10 (só o desenho: a caixa de colisão é a do registro); o giro da cabeça na pedra, de −0,35 a 0,35
  * rad (as estátuas da mesma rua não olham todas para o mesmo lado).</li>
  * </ul>
- * Os vértices pela CONTA (24 por cubo, 4 por plano de 1 face): o máximo 24 cubos e 11 planos (620), o mínimo 15 cubos e 5 planos (380).
+ * Os vértices pela CONTA (24 por cubo; 4 pela face, o plano de 1 face; 8 pelos outros planos, que têm as costas desde a crítica de
+ * 04/12/2026): o máximo 24 cubos e 11 planos (660; eram 620), o mínimo 15 cubos e 5 planos (396; eram 380).
  */
 public record AparenciaDaGargula(int textura, int chifres, boolean chifreQuebradoAEsquerda, boolean focinhoComprido, boolean orelhas,
 		boolean barba, boolean lingua, int face, int asas, boolean asaQuebradaAEsquerda, int cauda, int pose, boolean olhos, float escala,
@@ -66,8 +67,8 @@ public record AparenciaDaGargula(int textura, int chifres, boolean chifreQuebrad
 	public static final int CUBOS_FIXOS = 12;
 	/** Os planos que toda gárgula desenha: a face e as 2 garras. */
 	public static final int PLANOS_FIXOS = 3;
-	public static final int TETO_VERTICES = 24 * 24 + 11 * 4;
-	public static final int MINIMO_VERTICES = 15 * 24 + 5 * 4;
+	public static final int TETO_VERTICES = 24 * 24 + 4 + 10 * 8;
+	public static final int MINIMO_VERTICES = 15 * 24 + 4 + 4 * 8;
 
 	/** Os sais (únicos: o {@code SaisDasNovasTest} confere com os do Nether e os das outras novas). */
 	public static final List<String> SAIS = List.of("gargula/textura", "gargula/chifres", "gargula/chifre_lado", "gargula/focinho",
@@ -146,9 +147,9 @@ public record AparenciaDaGargula(int textura, int chifres, boolean chifreQuebrad
 		return PLANOS_FIXOS + membranas + (orelhas ? 2 : 0) + (barba ? 1 : 0) + (lingua ? 1 : 0);
 	}
 
-	/** Os vértices montados por quadro (24 por cubo, 4 por plano): a conta, não a medida. */
+	/** Os vértices montados por quadro (24 por cubo, 4 pela face, 8 pelos planos com as costas): a conta, não a medida. */
 	public int vertices() {
-		return cubos() * 24 + planos() * 4;
+		return cubos() * 24 + 4 + (planos() - 1) * 8;
 	}
 
 	/** O que é discreto (para contar as combinações). */

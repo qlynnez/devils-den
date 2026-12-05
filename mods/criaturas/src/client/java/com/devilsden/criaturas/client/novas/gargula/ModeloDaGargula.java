@@ -58,8 +58,10 @@ public class ModeloDaGargula extends HierarchicalModel<Gargula> {
 				this.coxaE, this.canelaE, this.coxaD, this.canelaD}) {
 			this.pecas.registrar(nome(p), p, 24, false);
 		}
-		this.pecas.registrar("garra_e", this.antebracoE.getChild("garra_e"), 4, false);
-		this.pecas.registrar("garra_d", this.antebracoD.getChild("garra_d"), 4, false);
+		// os planos com as costas (a CamadaDaGargula.costas, 04/12/2026): 8 vértices, a frente e a cópia virada
+		// os planos com as costas (a CamadaDaGargula.costas, 04/12/2026): 8 vértices, a frente e a cópia virada
+		this.pecas.registrar("garra_e", this.antebracoE.getChild("garra_e"), 8, false);
+		this.pecas.registrar("garra_d", this.antebracoD.getChild("garra_d"), 8, false);
 		this.pecas.registrar("focinho_comprido", this.cabeca.getChild("focinho_comprido"), 24, true);
 		this.pecas.registrar("focinho_achatado", this.cabeca.getChild("focinho_achatado"), 24, true);
 		for (String f : AparenciaDaGargula.NOMES_DAS_FACES) {
@@ -69,18 +71,18 @@ public class ModeloDaGargula extends HierarchicalModel<Gargula> {
 			this.pecas.registrar("chifre_e_" + (i + 1), this.chifreE[i], 24, true);
 			this.pecas.registrar("chifre_d_" + (i + 1), this.chifreD[i], 24, true);
 		}
-		this.pecas.registrar("orelha_e", this.cabeca.getChild("orelha_e"), 4, true);
-		this.pecas.registrar("orelha_d", this.cabeca.getChild("orelha_d"), 4, true);
-		this.pecas.registrar("barba", this.mandibula.getChild("barba"), 4, true);
-		this.pecas.registrar("lingua", this.mandibula.getChild("lingua"), 4, true);
+		this.pecas.registrar("orelha_e", this.cabeca.getChild("orelha_e"), 8, true);
+		this.pecas.registrar("orelha_d", this.cabeca.getChild("orelha_d"), 8, true);
+		this.pecas.registrar("barba", this.mandibula.getChild("barba"), 8, true);
+		this.pecas.registrar("lingua", this.mandibula.getChild("lingua"), 8, true);
 		this.pecas.registrar("asa_e", this.asaE, 24, true);
-		this.pecas.registrar("membrana_e_1", this.asaE.getChild("membrana_e_1"), 4, true);
+		this.pecas.registrar("membrana_e_1", this.asaE.getChild("membrana_e_1"), 8, true);
 		this.pecas.registrar("asa_e_2", this.asaE2, 24, true);
-		this.pecas.registrar("membrana_e_2", this.asaE2.getChild("membrana_e_2"), 4, true);
+		this.pecas.registrar("membrana_e_2", this.asaE2.getChild("membrana_e_2"), 8, true);
 		this.pecas.registrar("asa_d", this.asaD, 24, true);
-		this.pecas.registrar("membrana_d_1", this.asaD.getChild("membrana_d_1"), 4, true);
+		this.pecas.registrar("membrana_d_1", this.asaD.getChild("membrana_d_1"), 8, true);
 		this.pecas.registrar("asa_d_2", this.asaD2, 24, true);
-		this.pecas.registrar("membrana_d_2", this.asaD2.getChild("membrana_d_2"), 4, true);
+		this.pecas.registrar("membrana_d_2", this.asaD2.getChild("membrana_d_2"), 8, true);
 		this.pecas.registrar("cauda_1", this.cauda1, 24, true);
 		this.pecas.registrar("cauda_2", this.cauda2, 24, true);
 	}
@@ -258,7 +260,7 @@ public class ModeloDaGargula extends HierarchicalModel<Gargula> {
 		ponta.zRot = p[b + 4];
 	}
 
-	/** Os vértices das partes ligadas agora (a conta: 24 por cubo, 4 por plano). */
+	/** Os vértices das partes ligadas agora (a conta: 24 por cubo, 4 por plano, 8 pelo plano com as costas). */
 	int vertices() {
 		return this.pecas.vertices();
 	}

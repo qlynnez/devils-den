@@ -8,6 +8,7 @@ import java.util.UUID;
 import com.devilsden.criaturas.novas.RegistroDasNovas;
 import com.devilsden.criaturas.novas.comum.ParametrosDasNovas;
 import com.devilsden.criaturas.novas.gargula.Gargula;
+import com.devilsden.criaturas.novas.gargula.ParametrosDaGargula;
 import com.devilsden.dev.DevilsDenDev;
 import com.devilsden.ruinas.estatuas.EstatuasNoChunk;
 import com.devilsden.terra.NoiteDoNether;
@@ -27,6 +28,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 
 /**
  * OS GAMETESTS DA GÁRGULA (as criaturas novas, 04/12/2026; a especificação 08, seção 9.2, com as correções A7 e B9). A base escreveu o 1º (o
@@ -43,6 +48,10 @@ import net.minecraft.world.level.block.Blocks;
  * <li>{@code oPoleiroQuebradoPetrificaNoChao}: o poleiro quebrado; no fim, de PEDRA, com o {@code onGround} e sem o {@code noGravity};</li>
  * <li>{@code aLuzAfastaAGargula}: a luz de bloco 15 nos olhos do jogador: nenhum golpe em 400 tiques;</li>
  * <li>{@code naBolhaElaNaoAcorda}: às 13.000 dentro da bolha: de PEDRA por 120 tiques;</li>
+ * <li>desde a crítica de 04/12/2026: {@code oFachoFazAGargulaRecuar} e {@code aLuzQueAcendeFazAGargulaRecuar} (a que já caça recua 3 ou mais
+ * no plano em 100 tiques e não golpeia mais), {@code aQuartaGargulaNaoEscolheOJogador} (o teto de 3 por jogador),
+ * {@code oPoleiroAcesoElaPousaNaBordaEscura} (3.6) e, no {@code aGargulaDesceEmEspiral}, o ângulo: a descida real a cada tique, acima do
+ * chão da espiral, a 70° ou menos;</li>
  * <li>{@code aMedidaDasEstatuasDePedra} (a seção 10): 40 de pedra de dia, o tique de todas medido 200 vezes; a régua: ≤ 0,5 ms por tique.</li>
  * </ol>
  */
@@ -214,6 +223,7 @@ public class GameTestsGargula implements FabricGameTest {
 
 	/** O poleiro (um pilar) a {@code altura}, o jogador no chão a {@code longe} no x: a vida dele cai antes do tempo. */
 	static void planaEAtaca(GameTestHelper ajudante, int altura, int longe, int tempo, UUID u) {
+		boolean conferirAngulo = altura > longe;
 		Obra o = new Obra(ajudante);
 		o.chao(1, 1, longe + 4, 4);
 		o.pilar(2, 2, altura);
@@ -222,14 +232,35 @@ public class GameTestsGargula implements FabricGameTest {
 		float vida = j.getHealth();
 		GameTestsV0.aoFim(ajudante, tempo, g, j);
 		long[] golpe = {-1};
+		// o ângulo da descida (a correção 6 da crítica, 04/12/2026): a cada tique do voo direto ACIMA do chão da espiral (o alvo + 0,4 +
+		// ESPIRAL_ACIMA), o passo real (a posição de um tique ao outro) desce a 70° ou menos
+		double[] antes = {Double.NaN, 0, 0};
+		double[] angulo = {0.0, 0};
 		ajudante.onEachTick(() -> {
+			if (golpe[0] < 0 && !Double.isNaN(antes[0]) && g.voandoDireto()
+					&& g.getY() > j.getY() + 0.4 + ParametrosDaGargula.ESPIRAL_ACIMA + 0.5) {
+				double dh = Math.hypot(g.getX() - antes[0], g.getZ() - antes[2]);
+				double dy = antes[1] - g.getY();
+				if (dy > 0.05) {
+					angulo[0] = Math.max(angulo[0], Math.toDegrees(Math.atan2(dy, dh)));
+					angulo[1]++;
+				}
+			}
+			antes[0] = g.getX();
+			antes[1] = g.getY();
+			antes[2] = g.getZ();
 			if (golpe[0] < 0 && j.getHealth() < vida) {
 				golpe[0] = ajudante.getTick();
 				DevilsDenDev.LOGGER.info("[medida] {}", String.format(Locale.ROOT,
-						"gárgula: o poleiro a %d, o jogador a %d: o 1º golpe no tique %d (o acordar leva %d)", altura, longe, golpe[0],
-						ParametrosDasNovas.TRANSICAO));
+						"gárgula: o poleiro a %d, o jogador a %d: o 1º golpe no tique %d (o acordar leva %d); a descida mais íngreme %.1f° em %d"
+								+ " tiques de voo descendo acima de alvo + 4", altura, longe, golpe[0], ParametrosDasNovas.TRANSICAO, angulo[0],
+						(int) angulo[1]));
 				GameTestsV0.tirar(ajudante, g, j);
 				o.tirar();
+				if (conferirAngulo) {
+					ajudante.assertTrue(angulo[1] >= 10, "poucos tiques de descida medidos: " + (int) angulo[1]);
+					ajudante.assertTrue(angulo[0] <= ParametrosDaGargula.DESCIDA_MAXIMA + 0.5, "desceu a " + angulo[0] + "°");
+				}
 				ajudante.succeed();
 			}
 		});
@@ -277,9 +308,23 @@ public class GameTestsGargula implements FabricGameTest {
 
 	/** O relógio de 22.700 a 24.100 (um por tique); a gárgula acordada solta longe do poleiro (o pilar de 6), com o poleiro quebrado ou não. */
 	static void volta(GameTestHelper ajudante, boolean quebrado, UUID u) {
+		volta(ajudante, quebrado, false, u);
+	}
+
+	/**
+	 * Com o {@code aceso}: o bloco de luz invisível de nível 9 NO poleiro (a luz de bloco 9 nele: aceso) e a saliência de pedra em (2, 6, 4),
+	 * cujo lugar de cima, (2, 7, 4), fica a 2 blocos da luz (a luz 7: escuro) e a 2 do poleiro: a borda escura mais perto (3.6).
+	 */
+	static void volta(GameTestHelper ajudante, boolean quebrado, boolean aceso, UUID u) {
 		Obra o = new Obra(ajudante);
 		o.chao(0, 0, 9, 9);
 		o.pilar(2, 2, 6);
+		if (aceso) {
+			o.por(2, 6, 4, Blocks.STONE);
+			BlockPos luz = ajudante.absolutePos(new BlockPos(2, 7, 2));
+			ajudante.getLevel().setBlockAndUpdate(luz, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 9));
+			o.postos.add(luz);
+		}
 		Gargula g = gargula(ajudante, 2, 7, 2, u);
 		GameTestsV0.aoFim(ajudante, 1460, g);
 		ajudante.onEachTick(() -> NoiteDoNether.relogioDosTestes = 22_700L + ajudante.getTick());
@@ -299,12 +344,20 @@ public class GameTestsGargula implements FabricGameTest {
 			String onde = String.format(Locale.ROOT, "%.2f %.2f %.2f %s chão=%s", g.getX(), g.getY(), g.getZ(), g.estado(), g.onGround());
 			ajudante.assertTrue(g.estado() == Gargula.Estado.PEDRA, "não petrificou: " + onde);
 			ajudante.assertTrue(g.onGround() && !g.isNoGravity(), "petrificou no ar: " + onde);
-			if (!quebrado) {
+			if (aceso) {
+				BlockPos borda = ajudante.absolutePos(new BlockPos(2, 7, 4));
+				int luzNoPoleiro = ajudante.getLevel().getBrightness(LightLayer.BLOCK, p);
+				int luzNaBorda = ajudante.getLevel().getBrightness(LightLayer.BLOCK, borda);
+				onde += String.format(Locale.ROOT, " (a luz no poleiro %d, na borda %d)", luzNoPoleiro, luzNaBorda);
+				ajudante.assertTrue(luzNoPoleiro >= 8 && luzNaBorda < 8, "a obra do teste: " + onde);
+				ajudante.assertTrue(Math.abs(g.getX() - (borda.getX() + 0.5)) <= 0.5 && Math.abs(g.getZ() - (borda.getZ() + 0.5)) <= 0.5
+						&& Math.abs(g.getY() - borda.getY()) <= 0.5, "fora da borda escura " + borda + ": " + onde);
+			} else if (!quebrado) {
 				ajudante.assertTrue(Math.abs(g.getX() - (p.getX() + 0.5)) <= 0.5 && Math.abs(g.getZ() - (p.getZ() + 0.5)) <= 0.5
 						&& Math.abs(g.getY() - p.getY()) <= 0.5, "fora do poleiro " + p + ": " + onde);
 				ajudante.assertTrue(Math.abs(net.minecraft.util.Mth.wrapDegrees(g.getYRot() - g.giroDoPoleiro())) <= 1.0F, "o giro de origem");
 			}
-			DevilsDenDev.LOGGER.info("[medida] gárgula: a volta {}: {}", quebrado ? "(o poleiro quebrado)" : "", onde);
+			DevilsDenDev.LOGGER.info("[medida] gárgula: a volta {}: {}", quebrado ? "(o poleiro quebrado)" : aceso ? "(o poleiro aceso)" : "", onde);
 			GameTestsV0.tirar(ajudante, g);
 			o.tirar();
 			ajudante.succeed();
@@ -346,6 +399,186 @@ public class GameTestsGargula implements FabricGameTest {
 			o.tirar();
 			ajudante.succeed();
 		});
+	}
+
+	// ---------------------------------------------------------------- 7b: o recuo de quem já caça (o facho e a luz que acende), a crítica de 04/12/2026
+
+	@BeforeBatch(batch = "gargula_facho")
+	public void antesFacho(ServerLevel l) {
+		relogio(13_000L);
+	}
+
+	@AfterBatch(batch = "gargula_facho")
+	public void depoisFacho(ServerLevel l) {
+		soltar();
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "gargula_facho", timeoutTicks = 520)
+	public void oFachoFazAGargulaRecuar(GameTestHelper ajudante) {
+		recuo(ajudante, true, new UUID(0x6ACL, 0x8000000000000109L));
+	}
+
+	@BeforeBatch(batch = "gargula_acende")
+	public void antesAcende(ServerLevel l) {
+		relogio(13_000L);
+	}
+
+	@AfterBatch(batch = "gargula_acende")
+	public void depoisAcende(ServerLevel l) {
+		soltar();
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "gargula_acende", timeoutTicks = 520)
+	public void aLuzQueAcendeFazAGargulaRecuar(GameTestHelper ajudante) {
+		recuo(ajudante, false, new UUID(0x6ADL, 0x800000000000010AL));
+	}
+
+	/** O jogador olha para o meio da gárgula (o facho pede o cone de ±35°). */
+	static void olharPara(ServerPlayer j, Gargula g) {
+		double dx = g.getX() - j.getX();
+		double dy = g.getY() + g.getBbHeight() * 0.5 - j.getEyeY();
+		double dz = g.getZ() - j.getZ();
+		float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
+		float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
+		j.setYRot(yaw);
+		j.setXRot(pitch);
+		j.setYHeadRot(yaw);
+	}
+
+	/**
+	 * A gárgula no escuro caça o jogador (o poleiro a 6, o jogador a 10); quando ela chega a 5 ou menos no plano, a luz: com o {@code facho},
+	 * a tocha na mão e o olhar nela (o {@code Percepcao.noFacho}); sem, a luz 15 posta ao lado da cabeça dele. A régua (3.7): em até 100
+	 * tiques ela se afasta no plano 3 ou mais além de onde estava (o recuo é de 4 a 6), e nenhum golpe depois da luz, por 200 tiques.
+	 */
+	static void recuo(GameTestHelper ajudante, boolean facho, UUID u) {
+		Obra o = new Obra(ajudante);
+		o.chao(1, 1, 30, 30);
+		o.pilar(2, 2, 6);
+		Gargula g = gargula(ajudante, 2, 7, 2, u);
+		ServerPlayer j = jogador(ajudante, 12.5, 2, 2.5);
+		GameTestsV0.aoFim(ajudante, 520, g, j);
+		long[] luz = {-1};
+		double[] longe = {0.0, 0.0};
+		float[] vida = {0.0F};
+		ajudante.onEachTick(() -> {
+			double d = Math.hypot(g.getX() - j.getX(), g.getZ() - j.getZ());
+			long t = ajudante.getTick();
+			if (luz[0] < 0) {
+				if (g.getTarget() == j && d <= 5.0) {
+					luz[0] = t;
+					longe[0] = d;
+					longe[1] = d;
+					vida[0] = j.getHealth();
+					if (facho) {
+						j.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.TORCH));
+						olharPara(j, g);
+					} else {
+						o.por(13, 3, 2, Blocks.GLOWSTONE);
+					}
+				}
+				return;
+			}
+			if (facho) {
+				olharPara(j, g);
+			}
+			longe[1] = Math.max(longe[1], d);
+			if (t > luz[0] + 2 && j.getHealth() < vida[0]) {
+				GameTestsV0.tirar(ajudante, g, j);
+				o.tirar();
+				ajudante.fail(String.format(Locale.ROOT, "golpeou depois da luz (%s), no tique %d", facho ? "o facho" : "a luz posta", t));
+			}
+			if (t == luz[0] + 100) {
+				DevilsDenDev.LOGGER.info("[medida] {}", String.format(Locale.ROOT,
+						"gárgula: %s no tique %d, com ela a %.2f no plano; em 100 tiques, a mais longe %.2f (o recuo %.2f)",
+						facho ? "o facho" : "a luz posta", luz[0], longe[0], longe[1], longe[1] - longe[0]));
+				if (longe[1] < longe[0] + 3.0) {
+					GameTestsV0.tirar(ajudante, g, j);
+					o.tirar();
+					ajudante.fail(String.format(Locale.ROOT, "não recuou: de %.2f a no máximo %.2f", longe[0], longe[1]));
+				}
+			}
+			if (t == luz[0] + 200) {
+				GameTestsV0.tirar(ajudante, g, j);
+				o.tirar();
+				ajudante.succeed();
+			}
+		});
+		ajudante.runAfterDelay(400, () -> {
+			if (luz[0] < 0) {
+				String onde = String.format(Locale.ROOT, "%.1f %.1f %.1f %s alvo=%s", g.getX(), g.getY(), g.getZ(), g.estado(), g.getTarget());
+				GameTestsV0.tirar(ajudante, g, j);
+				o.tirar();
+				ajudante.fail("a gárgula não chegou perto antes da luz (" + onde + ")");
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------- 7c: o teto de 3 por jogador (a crítica de 04/12/2026)
+
+	@BeforeBatch(batch = "gargula_teto")
+	public void antesTeto(ServerLevel l) {
+		relogio(13_000L);
+	}
+
+	@AfterBatch(batch = "gargula_teto")
+	public void depoisTeto(ServerLevel l) {
+		soltar();
+	}
+
+	/**
+	 * 4 gárgulas acordam ao mesmo tempo em 4 pilares de 4, a ~8,5 do jogador (com a resistência: não morre): em 300 tiques, nunca mais de 3
+	 * caçam o mesmo jogador ({@code POR_JOGADOR}), e as 3 chegam a caçar juntas (o teto é o que segura a 4ª).
+	 */
+	@GameTest(template = EMPTY_STRUCTURE, batch = "gargula_teto", timeoutTicks = 340)
+	public void aQuartaGargulaNaoEscolheOJogador(GameTestHelper ajudante) {
+		Obra o = new Obra(ajudante);
+		o.chao(1, 1, 15, 15);
+		int[][] pilares = {{2, 2}, {14, 2}, {2, 14}, {14, 14}};
+		List<Gargula> gs = new ArrayList<>();
+		for (int i = 0; i < 4; i++) {
+			o.pilar(pilares[i][0], pilares[i][1], 4);
+			gs.add(gargula(ajudante, pilares[i][0], 5, pilares[i][1], new UUID(0x6AEL + i, 0x800000000000010BL + i)));
+		}
+		ServerPlayer j = jogador(ajudante, 8.5, 2, 8.5);
+		j.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 4, false, false));
+		List<Entity> todos = new ArrayList<>(gs);
+		todos.add(j);
+		Entity[] lista = todos.toArray(new Entity[0]);
+		GameTestsV0.aoFim(ajudante, 340, lista);
+		int[] maximo = {0};
+		ajudante.onEachTick(() -> {
+			int n = (int) gs.stream().filter(g -> g.getTarget() == j).count();
+			maximo[0] = Math.max(maximo[0], n);
+			if (n > ParametrosDaGargula.POR_JOGADOR) {
+				GameTestsV0.tirar(ajudante, lista);
+				o.tirar();
+				ajudante.fail(n + " gárgulas caçam o mesmo jogador no tique " + ajudante.getTick());
+			}
+		});
+		ajudante.runAfterDelay(300, () -> {
+			DevilsDenDev.LOGGER.info("[medida] gárgula: 4 acordadas em volta de 1 jogador: no máximo {} caçando juntas em 300 tiques", maximo[0]);
+			GameTestsV0.tirar(ajudante, lista);
+			o.tirar();
+			ajudante.assertTrue(maximo[0] == ParametrosDaGargula.POR_JOGADOR, "o máximo caçando junto: " + maximo[0]);
+			ajudante.succeed();
+		});
+	}
+
+	// ---------------------------------------------------------------- 7d: o poleiro aceso (3.6; a crítica de 04/12/2026)
+
+	@BeforeBatch(batch = "gargula_aceso")
+	public void antesAceso(ServerLevel l) {
+		relogio(22_700L);
+	}
+
+	@AfterBatch(batch = "gargula_aceso")
+	public void depoisAceso(ServerLevel l) {
+		soltar();
+	}
+
+	@GameTest(template = EMPTY_STRUCTURE, batch = "gargula_aceso", timeoutTicks = 1460)
+	public void oPoleiroAcesoElaPousaNaBordaEscura(GameTestHelper ajudante) {
+		volta(ajudante, false, true, new UUID(0x6B2L, 0x8000000000000110L));
 	}
 
 	// ---------------------------------------------------------------- 8: a bolha
