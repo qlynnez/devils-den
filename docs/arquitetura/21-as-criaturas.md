@@ -4283,6 +4283,108 @@ A preencher.
 
 A frente do anjo escreve abaixo desta linha.
 
+A frente `novo-anjo` (04/12/2026; a especificação 08, 4.2 a 4.4, 6.3, 7.2 e 9; tudo PROPOSTA até o dono ver as fotos). Nada está no main.
+
+- **O comportamento** (`novas/anjo/`): o `AnjoAdormecido.passoDoServidor` (antes do `super.tick()`):
+  - a troca de pose pela hora (o `EstadoDaEstatua.acordada`, o mesmo relógio da gárgula), conferida no máximo 1 vez a cada 10 tiques
+    e SÓ num tique em que ninguém olha: o anjo nunca muda de pose na frente de ninguém; o `/dd novas acordar|petrificar` (o
+    `forcarAcordada`) desliga a troca pela hora;
+  - o alvo (`MetasDoAnjo.reverAlvo`, a cada 20 tiques, FORA das metas: o congelado fica sem IA pelo `isImmobile`): o jogador em
+    sobrevivência mais perto, a até 40 no plano e 64 na altura; perde a 64; ele não precisa ver o jogador;
+  - o OLHAR (`OlharSobreOAnjo`, a cada tique, com alvo ou com alguém a até 16): olhado se algum jogador não espectador e não cego (o
+    `BLINDNESS`, ou o `DARKNESS` no auge, ≥ 0,9) a até 128 tem algum dos 3 pontos (os olhos, o peito, os pés + 0,2) no cone de 80° (o
+    `LugarDeNascer.naTela`) do olhar de agora OU do previsto 2 tiques à frente (a variação do giro guardada por jogador, 1 vez por tique:
+    a A4), com o raio `VISUAL` livre (o vidro não esconde, a pedra esconde); a memória de 6 tiques; o orçamento de 64 raios por tique
+    (esgotado, conta como olhado: na dúvida, congela). No tique em que congela: a navegação para, o andar zera. A luz não entra;
+  - a `MetaDoAnjo` (descongelado): anda até o alvo a cada 10 tiques e golpeia a até 1,6 (a linha do golpe livre, a cada 25 tiques, o
+    som `anjo.golpe`); o passo (`anjo.passo`) só toca descongelado.
+- **A aparência** (`novas/aparencia/AparenciaDoAnjo`, pelo UUID, 11 sais `anjo/*`): a textura (8), as asas (inteiras 30%, 1 quebrada
+  35%, as 2 quebradas 20%, os tocos 15%), o rosto (o sereno 40%, o rachado 35%, o sem rosto 25%), o sono (as mãos nos olhos 20%, no
+  peito 30%, os braços caídos 30%, 1 braço estendido 20%), o antebraço quebrado (20%), o véu (35%), a cabeça inclinada (±0,30 rad;
+  reta abaixo de 0,10) e o tamanho (0,95 a 1,08). Medido no `AparenciaDoAnjoTest` (100.000 UUIDs): as chances a ±1,5 ponto, mais de 4.000
+  combinações e a mais comum em até 1%.
+- **O desenho** (`client/novas/anjo/`): a `CamadaDoAnjo` (128 × 64, a UV toda nossa: a túnica em 2 cubos, o torso, a cabeça com o véu,
+  as 3 faces em 2 metades de plano com a fenda atrás, os braços com o antebraço ou o toco, as asas com o osso, 2 penas em plano, a pena
+  rasgada e o toco), o `ModeloDoAnjo` e o `RenderizadorDoAnjo` (a escala 0,93 × o tamanho): o sono (as 4 poses), a noite (os pés, o
+  balanço da túnica, os braços que sobem de 16 a 3 blocos, as asas abertas, a cabeça que tomba e o rosto que RACHA AO MEIO a até 2,5:
+  as metades da face se afastam e a fenda aparece), o passo PRESO: congelado, o cliente não atualiza a fase do passo, os braços nem a
+  fenda (a pose fica no meio do movimento). O `/ddc tex expressao anjo sono|noite|passo|golpe|livre` força a pose nas fotos. Os
+  vértices MEDIDOS no jogo (`/ddc tex estado`, 04/12/2026, 17 anjos): de 300 a 340 por anjo; abaixo da régua de 430, por isso o corte de
+  longe da especificação não foi feito (o desvio: não havia o que cortar).
+- **As texturas** (`lab/texturas_nether/anjo.py`, `gera_texturas_nether.py --so anjo`; o `lab/test_texturas_anjo.py`, 18 casos): 8, a
+  pedra (o índice / 2: Mármore-encardido #B9B4A8 (185, 180, 168), luma 180; Calcário-cinza #8F8B83 (143, 139, 131), luma 139;
+  Granito-rosado-sujo #8A6F68 (138, 111, 104), luma 116; Pedra-de-túmulo #5F5D5A (95, 93, 90), luma 93) e o musgo seco (o índice % 2:
+  pouco ou muito; o tom a ≥ 30 de luma da pedra: Musgo-seco #6B6A3C (107, 106, 60), luma 103, no mármore e no calcário com pouco;
+  Musgo-seco-escuro #4C4B2A (76, 75, 42), luma 73, no calcário com muito e no granito; Musgo-seco-claro #8E8C55 (142, 140, 85), luma 136,
+  na pedra de túmulo); a sujeira escorrida e as rachaduras de Preto-fuligem #1A1414 (26, 20, 20), luma 21; a fenda: o miolo
+  Preto-fuligem e a borda Carne-viva #B04A4F (176, 74, 79), luma 96, ou, no granito e na pedra de túmulo (a Carne-viva fica a menos
+  de 30 deles), o Vermelho-ferida #8E1B1B (142, 27, 27), luma 51 (a C3; a fenda é pintada sem o grão, para a régua valer na cor
+  exata). Na 1ª rodada de fotos os riscos de sujeira compridos em todas as faces liam como buracos pretos: ficaram curtos (1 a 3) e
+  em 35 a 60% das faces, e as dobras da túnica mais claras (x0,90) e mais espaçadas.
+- **Onde aparece** (`ruinas/estatuas/LugaresDosAnjos`, pela semente do prédio com o sal `estatua/anjo`; o `LugaresDosAnjosTest`):
+  a IGREJA (75% sorteado; 1 ou 2; diante da fachada 40%, num lado 35% ou nos fundos 25%, a 2 blocos da parede, ou a 1 sem lugar a 2,
+  sempre a 1,5 ou mais do eixo da porta), a PRACA (50%; 1 ou 2 na calçada com 3 de ar) e o PARQUE (60%; 1 a 3 na calçada, fora do
+  chafariz). A fachada e os fundos da igreja são a 1ª e a última fileira (sem a borda do lote) com 3 ou mais blocos construídos na faixa
+  do eixo ±3, e um ponto CERCADO de construído nos 4 lados (sem contar a borda) é recusado: até 05/12/2026 a conta tomava a parede do
+  lote por fachada e punha o anjo DENTRO da nave, sobre os bancos (achado no mundo novo; o `aIgrejaNuncaDentro` prova nas 4 frentes e
+  3 tamanhos). MEDIDO sobre os prédios do `Arquiteto` (600 de cada, nas 4 frentes, 05/12/2026): a igreja (18 × 24) com anjo em 72,8%
+  (antes 62,8%; o resto não coube no lote), a praça (17 × 17) em 50,8%, o parque (24 × 24) em 59,7%.
+- **O custo do olhar** (MEDIDO no jogo, 04/12/2026, a rodada `novo-anjo`, `/dd novas olhar`): 1 anjo acordado, com alvo e olhado, numa
+  janela de 1.200 tiques: a média de 0,0233 ms por tique e o pior de 0,1251 ms (a 3ª rodada: 0,0239 e 0,1358); 1 raio por tique (o pior), longe do teto de 64. O
+  `OrcamentoDoOlhar` escreve a linha `[anjos] o olhar` no log a cada janela.
+- **As provas:** os JUnit `AparenciaDoAnjoTest`, `OlharSobreOAnjoTest` (o 79° vê e o 81° não, o previsto, a memória de 6, o cego, o
+  espectador, a parede, os 128, o orçamento esgotado), `TexturasDoAnjoTest` e `LugaresDosAnjosTest`; os GameTests `GameTestsAnjo` (um lote
+  cada: de dia é pedra; à noite, de costas, acorda e anda; olhado, não anda; congela em até 2 tiques depois do olhar (o teste vira o
+  jogador no tique 60 e confere no 62: a ordem entre o tique do teste e o do anjo não é fixa); a pedra esconde e o vidro não; basta 1
+  olhar e a memória solta; de costas, ele golpeia; desde 05/12/2026, ao amanhecer, olhado, segue acordado e só dorme de costas; a luz
+  não o afasta); a vitrine `/dd tex vitrine anjo` (as 8 texturas e os traços do
+  `AparenciaDoAnjo.cumpre`). O build inteiro verde e os GameTests verdes ("All 278 required tests passed", os 8 do anjo entre eles;
+  04/12/2026 23:32, pela vaga); com os 2 novos, 280 (05/12/2026 02:56).
+- **As fotos** (`mods/dev/roteiros/novo-anjo.txt` e `novo-anjo-shader.txt`; as pranchas `nova-anjo-*.jpg` em
+  `docs/design/estudos/topo-do-nether/`): as 8 texturas, as 4 poses do sono, os 3 rostos e o véu de perto, as asas, a noite, o passo, o
+  golpe (a fenda) e a PROVA DO OLHAR (a cena B: olhado, dorme; de costas por 3 s, acorda e anda; a foto o pega congelado; 3 s depois,
+  no mesmo lugar; o `/dd novas estado` grava DORMENTE e depois ACORDADO/CONGELADO). Desde 05/12/2026 também `nova-anjo-mundo.jpg`
+  (a igreja, a praça e o parque do mundo novo), `nova-anjo-longe.jpg` (48 e 64 blocos) e o olhar na igreja com a noite de verdade.
+
+**A revisão pela crítica (05/12/2026; os 9 itens da crítica independente do anjo).** Aplicados:
+
+1. **O xadrez nos tocos:** a ponta partida (o toco do antebraço e o da asa) é agora a pedra "de dentro" (x1,15), 1 lasca (x1,05) num
+   canto e 1 rachadura Preto-fuligem #1A1414 (26, 20, 20) ligada pelos lados (`rachadura_do_toco`, do meio para fora, com 1 dente); o
+   `test_os_tocos_sem_xadrez` proíbe a janela 2 × 2 alternada e o texel diferente de todos os vizinhos, e o
+   `test_a_regra_do_xadrez_pega_o_defeito_antigo` prova que a regra pega o desenho velho.
+2. **A fenda de longe:** a fenda é peça OPCIONAL (`registrar(..., true)`), ligada só com o rosto aberto (o golpe); os planos ficaram a
+   0,13 px um do outro (a fenda no z −4,12, as metades no −4,25; antes −4,02 e −4,06, a 0,04 px). As fotos de 48 e 64 blocos, sem e com o
+   Iris, não mostram o pontilhado (`nova-anjo-longe.jpg`, `nova-anjo-shader.jpg`). O limite: a janela do jogo de teste tem 854 × 480 e a
+   foto é parada; o tremor ao andar só se vê jogando (fica para a partida do dono).
+3. **A prova no mundo novo:** o `/dd novas ir_anjo igreja|praca|parque INDICE VISTA DIST ALT` (`mods/dev/.../IrNoAnjo.java`) leva a
+   câmera ao anjo gerado (a conta do `LugaresDosAnjos`, a até 8.000 blocos, nas vilas e nas metrópoles; se o anjo já está no mundo, pela
+   posição dele). Na 1ª rodada o anjo da igreja NÃO apareceu: a conta punha o ponto dentro da nave (o conserto está acima, em "Onde
+   aparece"). Na rodada de 05/12/2026 01:26 (sem o shader): o anjo da igreja (2539,5; 775,5) DORMENTE de dia e olhado à noite (o relógio
+   do jogo às 18.000, o jogador em sobrevivência); de costas 3 s: ACORDADO/CONGELADO em (2541,6; 782,4); de novo: em (2542,9; 783,9),
+   colado na câmera, com a fenda aberta. A praça (1053,5; 70; 2304,5) e o parque (−1979,5; 70; 8324,5): DORMENTE, gerados. Na rodada com
+   o Iris (01:33 a 01:40) o anjo chegou antes da 3ª foto e MATOU o jogador de teste ("slain by Sleeping Angel", às 01:38:59): o jogo com
+   o shader anda mais devagar entre os passos do roteiro. É a mecânica certa; a foto ficou na prancha.
+4. **Parado, dá medo:** as pálpebras subiram para as fileiras 2 e 3 do rosto, na pedra −40 de luma (o que já era: o Preto-fuligem só na
+   rachadura); as lágrimas ficaram com 4 texels (do canto do olho ao queixo) no tom de escorrido (a pedra −32); a barra da túnica desce
+   até o chão (`CamadaDoAnjo.BARRA_ATE_O_CHAO`, 1,25) e só a ponta dos pés (0,5 px) aparece. **Recusado em parte:** o pedestal rachado
+   não foi feito: a crítica deu as 2 saídas e a túnica até o chão resolve o mesmo defeito (os pés de boneco) sem mudar a altura do anjo
+   nem a caixa de colisão. O pedestal fica como proposta, se o dono quiser.
+5. **O custo da frente:** o `get_usage` da semanal (todos os modelos) marcava 26% no começo desta revisão (05/12/2026 ~01:00) e ainda 26% no fim
+   (05/12/2026 02:57: a leitura é em pontos inteiros, então a revisão custou menos de 1 ponto); as 3 frentes das criaturas correm juntas, então a parte só do anjo não se separa por essa leitura. A máquina: 4 rodadas de
+   fotos de 6 a 7 minutos cada (o anjo e o anjo com o Iris), 5 vagas leves de 1 a 3 minutos, o build inteiro (1 h 12 min 39 s, das 01:41 às 02:53) e 2 rodadas dos GameTests (1 a 2 min cada).
+6. **Os 2 GameTests novos:** `aoAmanhecerSoDormeSemOlhar` (acordado e olhado quando o relógio vira dia: segue acordado e congelado; de
+   costas, dorme na troca seguinte) e `aLuzNaoAfastaOAnjo` (um caminho de glowstone e tochas, a luz ≥ 13: acorda, tem alvo e anda).
+7. **A pergunta 2 da seção 14 da especificação 08** (o anjo volta ao lugar de origem?) agora traz o efeito escrito: hoje ele fica onde
+   parou, nunca some, e noite após noite os anjos se juntam na porta da base. É pergunta ao dono; nada mudou no código.
+8. **A face de baixo da mão** (a ponta do antebraço): os 3 dedos no gasto, os 2 vãos (−40) e a dobra da palma (x0,90) na última fileira.
+9. **"Congela no tique seguinte":** o texto dizia 1 tique e o teste confere no 62 depois de virar no 60; o texto agora diz "em até 2
+   tiques" e explica a ordem entre o tique do teste e o do anjo.
+
+O custo do olhar, de novo no jogo (05/12/2026, a 1ª rodada, 1.200 tiques): a média de 0,0219 ms e o pior de 0,1652 ms por tique. As
+digitais das cidades não mudam: o anjo é entidade, e a mudança do `LugaresDosAnjos` só mexe onde ele nasce. O build inteiro verde pela vaga (05/12/2026 02:53) e os GameTests:
+na 1ª rodada (02:55) 279 de 280, o `aParedeEscondeOVidroNao` falhou (o teste velho, sem mudança nesta revisão; o log não diz qual das
+2 conferências); na 2ª, sem mudar nada (02:56), "All 280 required tests passed". É um teste INSTÁVEL e fica anotado para conserto.
+
 Fim da 13.4.
 
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a

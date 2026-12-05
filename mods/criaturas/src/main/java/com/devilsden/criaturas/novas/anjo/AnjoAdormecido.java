@@ -17,6 +17,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -54,6 +55,12 @@ public class AnjoAdormecido extends Monster implements CriaturaNova {
 	/** O giro preso no congelar (o corpo, a cabeça); null fora dele. */
 	@Nullable
 	private float[] giroPreso;
+	/** O tique do último olhar (a memória de 6 tiques); o da última conta da troca de pose (no máximo 1 a cada 10 tiques, a A6). */
+	private long ultimoOlhado = Long.MIN_VALUE / 2;
+	private long ultimaTroca = Long.MIN_VALUE / 2;
+	/** Só as fotos ({@code /dd novas acordar|petrificar}): o estado forçado segura as trocas pela hora; null no jogo de verdade. */
+	@Nullable
+	private Boolean forcado;
 
 	public AnjoAdormecido(EntityType<? extends AnjoAdormecido> tipo, Level level) {
 		super(tipo, level);
@@ -122,11 +129,18 @@ public class AnjoAdormecido extends Monster implements CriaturaNova {
 		return this.estado() == Estado.DORMENTE || !this.level().isClientSide && !EstadoDaEstatua.acordada(this);
 	}
 
+	GoalSelector goalSelector() {
+		return this.goalSelector;
+	}
+
 	@Override
 	public void tick() {
-		if (!this.level().isClientSide && this.origem == null) {
-			this.origem = this.blockPosition();
-			this.giroDaOrigem = this.getYRot();
+		if (!this.level().isClientSide) {
+			if (this.origem == null) {
+				this.origem = this.blockPosition();
+				this.giroDaOrigem = this.getYRot();
+			}
+			this.passoDoServidor();
 		}
 		boolean pedra = this.comoPedra();
 		boolean preso = !pedra && this.congelado();
@@ -149,6 +163,58 @@ public class AnjoAdormecido extends Monster implements CriaturaNova {
 			this.yBodyRotO = this.giroPreso[0];
 			this.yHeadRotO = this.giroPreso[1];
 		}
+	}
+
+	/**
+	 * O TIQUE DO SERVIDOR (a frente do anjo; a especificação 08, 4.2 a 4.4), antes do {@code super.tick()} (o {@code aiStep} deste tique já
+	 * vê o congelado):
+	 * <ol>
+	 * <li>a troca de pose pela hora (dormente ↔ acordado, o mesmo relógio da gárgula): conferida no máximo 1 vez a cada 10 tiques, até
+	 * acontecer, e SÓ num tique em que ninguém olha. O anjo nunca muda de pose na frente de ninguém; fora da janela, o ainda acordado
+	 * conta como pedra (o {@link #comoPedra}, a A6);</li>
+	 * <li>o alvo, a cada 20 tiques (fora das metas: o congelado fica sem IA);</li>
+	 * <li>o olhar: acordado, com alvo ou com alguém a até 16 (os braços do cliente), a conta do {@link OlharSobreOAnjo} a cada tique; olhado
+	 * ou com a memória de 6 tiques, CONGELADO; no tique em que congela, a navegação para e o andar zera.</li>
+	 * </ol>
+	 */
+	private void passoDoServidor() {
+		long t = this.level().getGameTime();
+		boolean hora = EstadoDaEstatua.acordada(this);
+		boolean acordado = this.estado() == Estado.ACORDADO;
+		if (this.forcado == null && hora != acordado && t - this.ultimaTroca >= ParametrosDoAnjo.TROCA_A_CADA) {
+			this.ultimaTroca = t;
+			if (!OlharSobreOAnjo.olhado(this)) {
+				this.setEstado(hora ? Estado.ACORDADO : Estado.DORMENTE);
+				acordado = hora;
+			}
+		}
+		if (!acordado || this.comoPedra()) {
+			this.setTarget(null);
+			// o acordado fora da janela (esperando ninguém olhar para voltar ao sono) fica com a pose presa no cliente
+			this.setCongelado(acordado);
+			return;
+		}
+		if ((t + (this.getId() & 15)) % ParametrosDoAnjo.ALVO_A_CADA == 0 || this.getTarget() != null && !this.getTarget().isAlive()) {
+			MetasDoAnjo.reverAlvo(this);
+		}
+		boolean contar = this.getTarget() != null || OlharSobreOAnjo.alguemPerto(this, ParametrosDoAnjo.BRACOS_LONGE);
+		boolean congelado = false;
+		if (contar) {
+			long t0 = System.nanoTime();
+			if (OlharSobreOAnjo.olhado(this)) {
+				this.ultimoOlhado = t;
+			}
+			OrcamentoDoOlhar.somar(t, System.nanoTime() - t0);
+			congelado = OlharSobreOAnjo.congelado(t, this.ultimoOlhado);
+		}
+		if (congelado && !this.congelado()) {
+			this.getNavigation().stop();
+			this.setDeltaMovement(0.0, this.getDeltaMovement().y, 0.0);
+			this.xxa = 0.0F;
+			this.zza = 0.0F;
+			this.setSpeed(0.0F);
+		}
+		this.setCongelado(congelado);
 	}
 
 	// ---------------------------------------------------------------- a pedra e o congelado
@@ -255,9 +321,17 @@ public class AnjoAdormecido extends Monster implements CriaturaNova {
 		return SonsDasNovas.som("anjo.morte");
 	}
 
+	/** O passo de pedra (o provisório), só andando: o anjo olhado está congelado e não anda (o jogador só o ouve de costas). */
 	@Override
 	protected void playStepSound(BlockPos pos, BlockState bloco) {
-		// o passo é da frente (só quando ninguém olha); a base fica muda
+		if (!this.congelado() && !this.comoPedra()) {
+			this.playSound(SonsDasNovas.som("anjo.passo"), 0.6F, 0.7F + this.getRandom().nextFloat() * 0.15F);
+		}
+	}
+
+	@Override
+	protected float nextStep() {
+		return this.moveDist + (float) ParametrosDoAnjo.PASSO_A_CADA;
 	}
 
 	// ---------------------------------------------------------------- os comandos de teste
@@ -275,6 +349,7 @@ public class AnjoAdormecido extends Monster implements CriaturaNova {
 
 	@Override
 	public void forcarAcordada(boolean acordada) {
+		this.forcado = acordada;
 		this.setEstado(acordada ? Estado.ACORDADO : Estado.DORMENTE);
 	}
 }

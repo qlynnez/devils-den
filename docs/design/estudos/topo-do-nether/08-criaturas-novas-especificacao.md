@@ -886,7 +886,9 @@ As pranchas vão para esta pasta, como `novo-<criatura>-*.jpg`, com a legenda: a
 1. **Quebrar a estátua de dia:** de pedra, a gárgula e o anjo são imunes, e a picareta só faz faísca. Assim não dá para "limpar a cidade"
    de dia. Quer que a picareta quebre a estátua?
 2. **O anjo de manhã:** ele fica onde parou (a estátua amanhece no lugar novo, às vezes na sua porta) ou volta ao lugar dele (a igreja, a
-   praça)?
+   praça)? **O efeito de hoje (a frente do anjo, 05/12/2026):** ele FICA onde parou, e não some nunca (o anjo não é removido de longe; a
+   origem fica guardada, mas sem uso). Por isso, noite após noite, os anjos de perto vêm andando até a porta da base do senhor, amanhecem
+   ali e se juntam: em algumas semanas a porta pode ter vários. Se ele voltar ao lugar dele, a cidade fica como era e o susto é só à noite.
 3. **Os cemitérios:** ainda não existem no gerador. Os anjos ficam nas igrejas, nas praças das vilas e nos parques das metrópoles, e os
    cemitérios ganham anjos quando vierem. Está bom assim?
 4. **O que elas deixam cair:** o dragão, osso e couro; a gárgula, cascalho e pederneira; o anjo, pedregulho. Nunca
