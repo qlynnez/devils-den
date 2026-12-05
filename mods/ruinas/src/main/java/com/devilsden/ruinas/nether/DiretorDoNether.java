@@ -73,6 +73,12 @@ import org.jetbrains.annotations.Nullable;
  * {@link MetaDoAbrigoDoNether} no {@code ENTITY_LOAD}; o {@code ENTITY_UNLOAD} solta a reserva (todo motivo de remoção: a morte, o descarte,
  * o chunk descarregado) e o {@code SERVER_STOPPED} limpa tudo. Nos GameTests (a chave {@link RegrasDoNether#forcarNosTestes}, num mundo que
  * não é do tipo do ermo) só a noite roda, pelo relógio forçado ({@link NoiteDoNether#relogioDosTestes}).
+ * <p>
+ * O DRAGÃO DEFORMADO (as criaturas novas, 04/12/2026; a especificação 08, 2.6 e 5, com a correção A3 da crítica) é o 5º tipo: o alvo
+ * ({@code floor(ghasts / 3 + u)}), o lugar no céu sobre as cidades, a marca, o teto global, a bolha e o aquecer valem como para os 4. Ele
+ * caça de noite: na janela da noite o diretor põe SÓ o dragão (a fila guarda só os eventos dele e o passo do jogador só agenda o dele), o
+ * {@link FugaDoNether} o pula e o {@link DespawnDaNoite} vale para ele (o alcance de 160 do tipo). O tipo vem do registro pelo id (o
+ * {@link LugarDoNether#tipo}); sem o mod criaturas, o dragão fica desligado.
  */
 public final class DiretorDoNether {
 	/** A pausa do {@code /dd nether pausar} (o mod dev; a medida do desempenho). */
@@ -170,7 +176,8 @@ public final class DiretorDoNether {
 		long t0 = System.nanoTime();
 		BlockPos ponto = level.getSharedSpawnPos();
 		for (Mob mob : Mob.values()) {
-			net.minecraft.world.entity.Mob e = LugarDoNether.tipo(mob).create(level);
+			EntityType<? extends net.minecraft.world.entity.Mob> tipo = LugarDoNether.tipo(mob);
+			net.minecraft.world.entity.Mob e = tipo == null ? null : tipo.create(level);
 			if (e != null) {
 				e.moveTo(ponto.getX() + 0.5, ponto.getY(), ponto.getZ() + 0.5, 0.0F, 0.0F);
 				try {
@@ -186,7 +193,7 @@ public final class DiretorDoNether {
 		}
 		LugarDoNether.biomas(level).em(ponto.getX(), ponto.getZ());
 		LugarDoNether.biomas(level).em(ponto.getX() + 100_000, ponto.getZ() + 100_000);
-		LugarDoNether.log(String.format(Locale.ROOT, "o aquecimento dos 4 em %.1f ms", (System.nanoTime() - t0) / 1e6));
+		LugarDoNether.log(String.format(Locale.ROOT, "o aquecimento dos %d em %.1f ms", Mob.values().length, (System.nanoTime() - t0) / 1e6));
 	}
 
 	static DoMundo mundo(ServerLevel level) {
@@ -210,7 +217,7 @@ public final class DiretorDoNether {
 	public static Alvos alvosDe(ServerLevel level, ServerPlayer jogador) {
 		List<Povoado> discos = LugarDoNether.discosPerto(level, jogador.getBlockX(), jogador.getBlockZ());
 		return PopulacaoDoNether.alvos(jogador.getX(), jogador.getZ(), discos, LugarDoNether.biomas(level),
-				level.getDifficulty() == Difficulty.PEACEFUL);
+				level.getDifficulty() == Difficulty.PEACEFUL, jogador.getUUID(), level.getGameTime());
 	}
 
 	/** Quantos de cada tipo o diretor pôs desde que o servidor abriu. */
@@ -239,14 +246,15 @@ public final class DiretorDoNether {
 		}
 		boolean noite = NoiteDoNether.noite(NoiteDoNether.relogioDe(level));
 		if (noite) {
-			// à noite o diretor não põe (o padrão provisório; a pergunta 5): a fila se esvazia, nenhuma coluna gasta
-			m.fila.clear();
+			// à noite o diretor não põe os 4 (o padrão provisório; a pergunta 5): a fila fica só com o dragão (a especificação 08, A3: ele
+			// caça de noite também)
+			m.fila.removeIf(e -> e.mob != Mob.DRAGAO);
 		}
 		if (!pausado && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
-			for (ServerPlayer j : noite ? List.<ServerPlayer>of() : level.players()) {
+			for (ServerPlayer j : level.players()) {
 				if (!j.isSpectator() && j.isAlive() && Math.floorMod(level.getGameTime() + j.getUUID().hashCode(), (long) SEGUNDO) == 0) {
 					long a = System.nanoTime();
-					passoDoJogador(level, m, j);
+					passoDoJogador(level, m, j, noite);
 					lento(a, "o passo do jogador");
 				}
 			}
@@ -280,13 +288,17 @@ public final class DiretorDoNether {
 	}
 
 	/** A conta de um jogador, uma vez por segundo: os alvos, os vivos perto dele e os eventos. */
-	static void passoDoJogador(ServerLevel level, DoMundo m, ServerPlayer j) {
+	static void passoDoJogador(ServerLevel level, DoMundo m, ServerPlayer j, boolean soDragao) {
 		List<Povoado> discos = LugarDoNether.discosPerto(level, j.getBlockX(), j.getBlockZ());
 		Biomas biomas = LugarDoNether.biomas(level);
-		Alvos alvos = PopulacaoDoNether.alvos(j.getX(), j.getZ(), discos, biomas, level.getDifficulty() == Difficulty.PEACEFUL);
+		Alvos alvos = PopulacaoDoNether.alvos(j.getX(), j.getZ(), discos, biomas, level.getDifficulty() == Difficulty.PEACEFUL, j.getUUID(),
+				level.getGameTime());
 		m.alvos.put(j.getUUID(), alvos);
 		int[] perto = contarPerto(m, j.getX(), j.getZ());
 		for (Mob mob : Mob.values()) {
+			if (soDragao && mob != Mob.DRAGAO || LugarDoNether.tipo(mob) == null) {
+				continue;
+			}
 			if (perto[mob.ordinal()] >= alvos.de(mob) || m.vivos.size() + m.fila.size() >= TETO_GLOBAL || pendente(m, j.getUUID(), mob)) {
 				continue;
 			}
@@ -342,7 +354,10 @@ public final class DiretorDoNether {
 		if (tipo == EntityType.WITHER_SKELETON) {
 			return Mob.WITHER;
 		}
-		return tipo == EntityType.GHAST ? Mob.GHAST : null;
+		if (tipo == EntityType.GHAST) {
+			return Mob.GHAST;
+		}
+		return tipo != null && tipo == LugarDoNether.tipoDoDragao() ? Mob.DRAGAO : null;
 	}
 
 	static boolean pendente(DoMundo m, UUID jogador, Mob mob) {
@@ -392,7 +407,8 @@ public final class DiretorDoNether {
 	 */
 	@Nullable
 	public static net.minecraft.world.entity.Mob criar(ServerLevel level, Mob mob, BlockPos pes, double dx, double dz, MobSpawnType como) {
-		net.minecraft.world.entity.Mob e = LugarDoNether.tipo(mob).create(level);
+		EntityType<? extends net.minecraft.world.entity.Mob> tipo = LugarDoNether.tipo(mob);
+		net.minecraft.world.entity.Mob e = tipo == null ? null : tipo.create(level);
 		if (e == null) {
 			return null;
 		}

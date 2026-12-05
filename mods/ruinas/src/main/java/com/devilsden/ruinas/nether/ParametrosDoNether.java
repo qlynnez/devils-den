@@ -54,6 +54,17 @@ public final class ParametrosDoNether {
 	public static final int GHASTS_NO_DESERTO = 3;
 	public static final int GHASTS_FORA = 1;
 
+	// ---------------------------------------------------------------- o dragão deformado (as criaturas novas, 04/12/2026; a especificação 08, 2.6)
+	/** ~1 dragão para cada 3 ghasts (a proposta aceita pelo dono em 04/12/2026: "Pode fazer as três juntas, do jeito que você propôs"). */
+	public static final int GHASTS_POR_DRAGAO = 3;
+	/** A janela do sorteio do alvo dos dragões: 6.000 tiques de jogo (5 min; PROPOSTA). */
+	public static final int DRAGAO_JANELA = 6_000;
+	/** Os pés do dragão posto: de tanto a tanto acima do MOTION_BLOCKING da coluna (PROPOSTA). */
+	public static final int DRAGAO_ALTURA_MIN = 24;
+	public static final int DRAGAO_ALTURA_MAX = 40;
+	/** A parte das tentativas que sorteia a coluna dentro de um disco de cidade a até 128 do jogador, se houver (PROPOSTA). */
+	public static final double DRAGAO_NA_CIDADE = 0.7;
+
 	/** O teto de todos os 4 juntos, no mundo (o contador pelos eventos de carregar e descarregar, sem varrer o mundo). */
 	public static final int TETO_GLOBAL = 60;
 

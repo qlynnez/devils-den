@@ -26,6 +26,8 @@ public class DevilsDenDev implements ModInitializer {
 	public void onInitialize() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosDev.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDaFerrovia.registrar(dispatcher));
+		// a raridade do dragão deformado (a revisão de 04/12/2026): /dd dragao pular N (o relógio do jogo, para medir muitas janelas)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDoDragao.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaFerrovia.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoMetro.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAeroporto.registrar(dispatcher));
@@ -77,6 +79,8 @@ public class DevilsDenDev implements ModInitializer {
 		// 1R), /dd veiculos (a 1C) e /dd decoracao_fora (a 1F); a 1D estende o /dd decoracao de hoje
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaMineradora.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaCidade.registrar(dispatcher));
+		// a câmera nos anjos gerados (05/12/2026, a frente do anjo)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAnjo.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNosVeiculos.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaDecoracaoDeFora.registrar(dispatcher));
 		// a decoração parte 3, a onda 2, a frente 2B (30/10/2026): /dd campanha ir|contar (as bases por fora, os bloqueios, a queda do
@@ -156,6 +160,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosLampiao.registrar(dispatcher));
 		// a retexturização dos mobs do Nether (03/12/2026): o /dd tex vitrine
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosTexturas.registrar(dispatcher));
+		// as criaturas novas (04/12/2026; a especificação 08, 8.1): o /dd novas
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosNovas.registrar(dispatcher));
 		// o portal dos bosses (o Topo do Nether, etapa 5, 03/12/2026): /dd portal dar, quadro, estado e forcar; o tique do Nether medido
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosPortal.registrar(dispatcher));
 		ComandosPortal.iniciar();

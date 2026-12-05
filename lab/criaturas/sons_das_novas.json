@@ -1,0 +1,54 @@
+{
+  "leia": "Os sons PROVISÓRIOS das criaturas novas (o dragão deformado, a gárgula e o anjo adormecido; 04/12/2026; a especificação docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, seção 1): só a referência ao evento do jogo (\"type\": \"event\"), nenhum arquivo novo. O lab/sons_da_criatura.py junta estes eventos ao sounds.json do mod; o SonsDasNovas (Java) registra os mesmos ids e o SonsDaCriaturaTest confere os três. Quando o dono gerar os sons de verdade no ElevenLabs (o 07-sons atualizado), troca-se só isto.",
+  "atualizado": "04/12/2026",
+  "eventos": {
+    "dragao.ambiente": {
+      "jogo": "minecraft:entity.phantom.ambient"
+    },
+    "dragao.asa": {
+      "jogo": "minecraft:entity.phantom.flap"
+    },
+    "dragao.mergulho": {
+      "jogo": "minecraft:entity.phantom.swoop"
+    },
+    "dragao.mordida": {
+      "jogo": "minecraft:entity.phantom.bite"
+    },
+    "dragao.dor": {
+      "jogo": "minecraft:entity.phantom.hurt"
+    },
+    "dragao.morte": {
+      "jogo": "minecraft:entity.phantom.death"
+    },
+    "gargula.acordar": {
+      "jogo": "minecraft:block.basalt.break"
+    },
+    "gargula.asa": {
+      "jogo": "minecraft:entity.phantom.flap"
+    },
+    "gargula.golpe": {
+      "jogo": "minecraft:entity.ravager.attack"
+    },
+    "gargula.dor": {
+      "jogo": "minecraft:block.stone.hit"
+    },
+    "gargula.morte": {
+      "jogo": "minecraft:block.stone.break"
+    },
+    "gargula.petrificar": {
+      "jogo": "minecraft:block.deepslate.place"
+    },
+    "anjo.passo": {
+      "jogo": "minecraft:block.stone.step"
+    },
+    "anjo.golpe": {
+      "jogo": "minecraft:block.stone.hit"
+    },
+    "anjo.dor": {
+      "jogo": "minecraft:block.stone.hit"
+    },
+    "anjo.morte": {
+      "jogo": "minecraft:block.stone.break"
+    }
+  }
+}

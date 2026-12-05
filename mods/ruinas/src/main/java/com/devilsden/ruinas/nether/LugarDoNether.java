@@ -46,7 +46,12 @@ import org.jetbrains.annotations.Nullable;
  * do {@code nether_wart_block} (a regra do {@code Piglin.checkPiglinSpawnRules});</li>
  * <li><b>o hoglin</b>, fora dos discos mais 16, no topo da coluna e a céu aberto;</li>
  * <li><b>o wither skeleton</b>, no vulcão ou nos arredores, no topo (o líquido fica fora pelo ON_GROUND);</li>
- * <li><b>o ghast</b>, no topo, com a caixa 4 x 4 livre.</li>
+ * <li><b>o ghast</b>, no topo, com a caixa 4 x 4 livre;</li>
+ * <li><b>o dragão deformado</b> (as criaturas novas, 04/12/2026; a especificação 08, 2.6): em {@link ParametrosDoNether#DRAGAO_NA_CIDADE}
+ * das tentativas a coluna sai de dentro de um disco de cidade a até 128 (se houver), senão do anel; os pés a +24 a +40 do
+ * {@code MOTION_BLOCKING}, com a caixa livre (no ar: sem a regra do chão). O tipo sai do registro pelo id
+ * ({@code devilsden_criaturas:dragao_deformado}, o {@code getOptional}: o registro tem padrão e o {@code get} devolveria o porco); sem o
+ * mod criaturas, o dragão fica desligado.</li>
  * </ul>
  * E sempre: fora da vista de todos (a cópia pequena do {@code LugarDeNascer.foraDaVistaDeTodos} das criaturas, que as Ruínas não
  * enxergam), a 24 ou mais de todo jogador e do ponto de nascer do mundo, e fora da bolha do início ({@link ProtecaoDoInicio#bloqueia}).
@@ -111,14 +116,39 @@ public final class LugarDoNether {
 		return discos;
 	}
 
-	/** O tipo do jogo de cada mob. */
+	/** O id do dragão deformado (o tipo é do mod criaturas; as Ruínas não dependem dele). */
+	public static final ResourceLocation ID_DO_DRAGAO = new ResourceLocation("devilsden_criaturas", "dragao_deformado");
+	/** O tipo do dragão lido do registro (null: ainda não lido; vazio: sem o mod criaturas). */
+	@Nullable
+	private static volatile java.util.Optional<EntityType<?>> dragao;
+
+	/**
+	 * O tipo do jogo de cada mob; null se o tipo não existe (o dragão sem o mod criaturas: o {@code BuiltInRegistries.ENTITY_TYPE} tem o
+	 * porco como padrão, e por isso a leitura é pelo {@code getOptional}; a correção A1 da crítica).
+	 */
+	@Nullable
+	@SuppressWarnings("unchecked")
 	public static EntityType<? extends net.minecraft.world.entity.Mob> tipo(Mob mob) {
 		return switch (mob) {
 			case PIGLIN -> EntityType.PIGLIN;
 			case HOGLIN -> EntityType.HOGLIN;
 			case WITHER -> EntityType.WITHER_SKELETON;
 			case GHAST -> EntityType.GHAST;
+			case DRAGAO -> (EntityType<? extends net.minecraft.world.entity.Mob>) tipoDoDragao();
 		};
+	}
+
+	@Nullable
+	static EntityType<?> tipoDoDragao() {
+		java.util.Optional<EntityType<?>> d = dragao;
+		if (d == null) {
+			d = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getOptional(ID_DO_DRAGAO);
+			dragao = d;
+			if (d.isEmpty()) {
+				log("o dragão deformado não está no registro (sem o mod criaturas?): o tipo DRAGAO fica desligado");
+			}
+		}
+		return d.orElse(null);
 	}
 
 	/** Uma tentativa: os pés do mob, ou null se a coluna não serve. */
@@ -129,11 +159,28 @@ public final class LugarDoNether {
 		double d = Math.sqrt(NASCER_PERTO * NASCER_PERTO + r.nextDouble() * (NASCER_LONGE * NASCER_LONGE - NASCER_PERTO * NASCER_PERTO));
 		int x = Mth.floor(jogador.getX() + Math.cos(angulo) * d);
 		int z = Mth.floor(jogador.getZ() + Math.sin(angulo) * d);
+		if (mob == Mob.DRAGAO && r.nextDouble() < DRAGAO_NA_CIDADE) {
+			// o céu sobre as cidades: a coluna dentro de um disco de cidade a até 128, se houver (e ainda no anel)
+			Povoado cidade = cidadePerto(jogador.getX(), jogador.getZ(), discos, r);
+			if (cidade != null) {
+				double ac = r.nextDouble() * Math.PI * 2.0;
+				double dc = Math.sqrt(r.nextDouble()) * cidade.raio();
+				int cx = Mth.floor(cidade.x() + Math.cos(ac) * dc);
+				int cz = Mth.floor(cidade.z() + Math.sin(ac) * dc);
+				double ddx = cx + 0.5 - jogador.getX();
+				double ddz = cz + 0.5 - jogador.getZ();
+				double d2 = ddx * ddx + ddz * ddz;
+				if (d2 >= (double) NASCER_PERTO * NASCER_PERTO && d2 <= (double) NASCER_LONGE * NASCER_LONGE) {
+					x = cx;
+					z = cz;
+				}
+			}
+		}
 		boolean naZona = switch (mob) {
 			case PIGLIN -> PopulacaoDoNether.cidadeEm(x + 0.5, z + 0.5, discos) != null;
 			case HOGLIN -> PopulacaoDoNether.zonaDoHoglin(x + 0.5, z + 0.5, discos);
 			case WITHER -> PopulacaoDoNether.zonaDoWither(biomas, x, z);
-			case GHAST -> true;
+			case GHAST, DRAGAO -> true;
 		};
 		if (!naZona || ProtecaoDoInicio.bloqueia(level, x + 0.5, z + 0.5, FOLGA_DA_BOLHA)) {
 			return null;
@@ -143,9 +190,23 @@ public final class LugarDoNether {
 			return null;
 		}
 		EntityType<?> tipo = tipo(mob);
+		if (tipo == null) {
+			return null;
+		}
 		int topo = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
 		BlockPos pes;
-		if (mob == Mob.PIGLIN) {
+		if (mob == Mob.DRAGAO) {
+			// no ar: a +24 a +40 do MOTION_BLOCKING (o telhado da torre conta), a caixa livre
+			int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + DRAGAO_ALTURA_MIN + r.nextInt(DRAGAO_ALTURA_MAX - DRAGAO_ALTURA_MIN + 1);
+			if (y + tipo.getHeight() >= level.getMaxBuildHeight()) {
+				return null;
+			}
+			p.set(x, y, z);
+			if (!level.noCollision(tipo.getAABB(x + 0.5, y, z + 0.5))) {
+				return null;
+			}
+			pes = p.immutable();
+		} else if (mob == Mob.PIGLIN) {
 			List<BlockPos> lugares = new ArrayList<>();
 			for (int y = topo; y >= Math.max(level.getMinBuildHeight() + 1, topo - DESCIDA_DO_PIGLIN); y--) {
 				p.set(x, y, z);
@@ -173,6 +234,18 @@ public final class LugarDoNether {
 			return null;
 		}
 		return foraDaVistaDeTodos(level, centro, tipo.getHeight()) ? pes : null;
+	}
+
+	/** Um disco de cidade (o tipo com CHEIO) a até 128 do jogador, sorteado entre os que servem; null se nenhum. */
+	@Nullable
+	static Povoado cidadePerto(double px, double pz, List<Povoado> discos, RandomSource r) {
+		List<Povoado> perto = new ArrayList<>();
+		for (Povoado p : discos) {
+			if (PopulacaoDoNether.cheio(p.tipo()) > 0 && p.distancia(px, pz) - p.raio() <= NASCER_LONGE) {
+				perto.add(p);
+			}
+		}
+		return perto.isEmpty() ? null : perto.get(r.nextInt(perto.size()));
 	}
 
 	/** O lugar segura o mob: a regra do jogo (ON_GROUND: o chão firme, o bloco vazio e seco, sem perigo) e a caixa do tipo livre. */

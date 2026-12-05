@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import java.util.SplittableRandom;
 
 import com.devilsden.ruinas.nether.PopulacaoDoNether.Alvos;
 import com.devilsden.ruinas.nether.PopulacaoDoNether.Bioma;
@@ -157,19 +159,59 @@ class PopulacaoDoNetherTest {
 	void osBiomasDoWitherEDoGhast() {
 		// o vulcão de mentira: um disco de raio 200 em (0, 0); o deserto: x > 1000
 		PopulacaoDoNether.Biomas b = (x, z) -> (long) x * x + (long) z * z < 200L * 200 ? Bioma.VULCAO : x > 1000 ? Bioma.DESERTO : Bioma.OUTRO;
-		Alvos noVulcao = PopulacaoDoNether.alvos(0, 0, List.of(), b, false);
+		Alvos noVulcao = PopulacaoDoNether.alvos(0, 0, List.of(), b, false, null, 0L);
 		assertEquals(4, noVulcao.withers());
 		assertEquals(1, noVulcao.ghasts());
-		Alvos naBorda = PopulacaoDoNether.alvos(250, 0, List.of(), b, false);
+		Alvos naBorda = PopulacaoDoNether.alvos(250, 0, List.of(), b, false, null, 0L);
 		assertTrue(naBorda.withers() >= 1 && naBorda.withers() <= 4, "na borda: " + naBorda);
-		Alvos longe = PopulacaoDoNether.alvos(600, 0, List.of(), b, false);
+		Alvos longe = PopulacaoDoNether.alvos(600, 0, List.of(), b, false, null, 0L);
 		assertEquals(0, longe.withers(), "longe do vulcão");
-		Alvos noDeserto = PopulacaoDoNether.alvos(2000, 0, List.of(), b, false);
+		Alvos noDeserto = PopulacaoDoNether.alvos(2000, 0, List.of(), b, false, null, 0L);
 		assertEquals(3, noDeserto.ghasts());
 		assertEquals(0, noDeserto.withers());
-		Alvos pacifico = PopulacaoDoNether.alvos(0, 0, List.of(), b, true);
+		Alvos pacifico = PopulacaoDoNether.alvos(0, 0, List.of(), b, true, null, 0L);
 		assertEquals(0, pacifico.withers(), "o Pacífico apaga o wither");
 		assertEquals(0, pacifico.ghasts(), "e o ghast");
 		assertEquals(4, pacifico.hoglins(), "o hoglin fica no Pacífico");
+	}
+
+	/**
+	 * OS DRAGÕES (as criaturas novas, 04/12/2026; a especificação 08, 2.6 e 9.1, com a correção A2 da crítica): em 100.000 janelas (jogadores
+	 * e janelas sorteados), a média dos dragões é o alvo de ghasts ÷ 3, com ±2%, para cada alvo de ghasts de 0 a 3; com 3 ghasts (o deserto
+	 * inteiro) dá 1 sempre; o Pacífico dá 0; o alvo é estável dentro da janela de 5 min.
+	 */
+	@Test
+	void osDragoesSaoUmTercoDosGhasts() {
+		SplittableRandom r = new SplittableRandom(20261204L);
+		for (int ghasts = 0; ghasts <= 3; ghasts++) {
+			long soma = 0;
+			int n = 100_000;
+			for (int i = 0; i < n; i++) {
+				UUID u = new UUID(r.nextLong(), r.nextLong());
+				long t = r.nextLong(0, 10_000_000L);
+				soma += PopulacaoDoNether.dragoes(ghasts, PopulacaoDoNether.unidadeDoDragao(u, t));
+			}
+			double media = soma / (double) n;
+			assertEquals(ghasts / 3.0, media, Math.max(1e-9, 0.02 * ghasts / 3.0), "a média dos dragões com " + ghasts + " ghasts");
+			if (ghasts == 3) {
+				assertEquals(1.0, media, 1e-9, "no deserto inteiro, 1 sempre");
+			}
+		}
+		// o deserto (3 ghasts) e o Pacífico pelas contas inteiras
+		PopulacaoDoNether.Biomas deserto = (x, z) -> Bioma.DESERTO;
+		UUID j = new UUID(1L, 2L);
+		for (long t = 0; t < 200_000; t += 997) {
+			assertEquals(1, PopulacaoDoNether.alvos(0, 0, List.of(), deserto, false, j, t).dragoes());
+			assertEquals(0, PopulacaoDoNether.alvos(0, 0, List.of(), deserto, true, j, t).dragoes(), "o Pacífico");
+		}
+		// estável dentro da janela de 5 min
+		for (int k = 0; k < 1000; k++) {
+			UUID u = new UUID(r.nextLong(), r.nextLong());
+			long janela = r.nextLong(0, 1000) * ParametrosDoNether.DRAGAO_JANELA;
+			double u0 = PopulacaoDoNether.unidadeDoDragao(u, janela);
+			assertEquals(u0, PopulacaoDoNether.unidadeDoDragao(u, janela + ParametrosDoNether.DRAGAO_JANELA - 1), "dentro da janela");
+			assertTrue(u0 >= 0.0 && u0 < 1.0);
+		}
+		assertEquals(0.0, PopulacaoDoNether.unidadeDoDragao(null, 123L), "sem jogador");
 	}
 }

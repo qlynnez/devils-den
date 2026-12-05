@@ -25,5 +25,7 @@ public class DevilsDenCriaturasClient implements ClientModInitializer {
 		SustoNaTela.iniciar();
 		// a retexturização dos mobs do Nether (03/12/2026): os desenhos nossos do piglin (e, pelas frentes, do ghast, do hoglin e do wither)
 		com.devilsden.criaturas.client.nether.RegistroDoNether.registrar();
+		// as criaturas novas (04/12/2026): o dragão deformado, a gárgula e o anjo adormecido (na base, o NoopRenderer; as frentes trocam)
+		com.devilsden.criaturas.client.novas.RegistroDasNovas.registrar();
 	}
 }

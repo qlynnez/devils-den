@@ -3,6 +3,7 @@ package com.devilsden.ruinas.nether;
 import static com.devilsden.ruinas.nether.ParametrosDoNether.*;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -22,14 +23,18 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * arredores)}, no mínimo 1 se alguma amostra cair num dos dois, no máximo 4. Os arredores: fora do vulcão, com o vulcão numa das 4 amostras
  * a 32 blocos (N, S, L, O);</li>
  * <li><b>os ghasts</b>: {@code round(3 x fração no deserto + 1 x o resto)}; nenhum no Pacífico (o jogo os apaga lá, como o wither).</li>
+ * <li><b>os dragões deformados</b> (as criaturas novas, 04/12/2026; a especificação 08, seção 2.6, com a correção A2 da crítica):
+ * {@code floor(ghasts / 3 + u)}, com {@code u} em [0, 1) de um SplitMix64 local sobre o UUID do jogador e a janela de 5 min de jogo
+ * ({@link ParametrosDoNether#DRAGAO_JANELA}): a média é exatamente 1/3 do alvo de ghasts que vale, estável dentro da janela; no deserto
+ * inteiro (3 ghasts) dá 1 sempre; nenhum no Pacífico. As Ruínas não importam nada do criaturas: a conta é daqui.</li>
  * </ul>
  */
 public final class PopulacaoDoNether {
 	/** O bioma de uma amostra, como o diretor o lê. */
 	public enum Bioma { VULCAO, DESERTO, OUTRO }
 
-	/** Os 4 mobs do Nether. */
-	public enum Mob { PIGLIN, HOGLIN, WITHER, GHAST }
+	/** Os 4 mobs do Nether e o dragão deformado (o 5º tipo do diretor, as criaturas novas de 04/12/2026; o tipo é do mod criaturas). */
+	public enum Mob { PIGLIN, HOGLIN, WITHER, GHAST, DRAGAO }
 
 	/** O bioma em (x, z) (no jogo, o {@code getNoiseBiome}; nos testes, um mapa de mentira). */
 	@FunctionalInterface
@@ -38,13 +43,14 @@ public final class PopulacaoDoNether {
 	}
 
 	/** Os alvos de um jogador, na ordem do {@link Mob}. */
-	public record Alvos(int piglins, int hoglins, int withers, int ghasts) {
+	public record Alvos(int piglins, int hoglins, int withers, int ghasts, int dragoes) {
 		public int de(Mob m) {
 			return switch (m) {
 				case PIGLIN -> this.piglins;
 				case HOGLIN -> this.hoglins;
 				case WITHER -> this.withers;
 				case GHAST -> this.ghasts;
+				case DRAGAO -> this.dragoes;
 			};
 		}
 	}
@@ -131,8 +137,30 @@ public final class PopulacaoDoNether {
 				|| biomas.em(x + ARREDORES, z) == Bioma.VULCAO || biomas.em(x - ARREDORES, z) == Bioma.VULCAO);
 	}
 
-	/** Os alvos de um jogador em (px, pz). */
-	public static Alvos alvos(double px, double pz, List<Povoado> discos, Biomas biomas, boolean pacifico) {
+	/**
+	 * O {@code u} do dragão: um número em [0, 1) do SplitMix64 sobre o UUID do jogador e a janela de jogo ({@code gameTime / DRAGAO_JANELA}),
+	 * estável por 5 minutos (o alvo não pisca a cada segundo). Sem jogador (null), 0.
+	 */
+	public static double unidadeDoDragao(UUID jogador, long gameTime) {
+		if (jogador == null) {
+			return 0.0;
+		}
+		long janela = Math.floorDiv(gameTime, (long) DRAGAO_JANELA);
+		long z = jogador.getMostSignificantBits() ^ Long.rotateLeft(jogador.getLeastSignificantBits(), 29) ^ (janela * 0x9E3779B97F4A7C15L)
+				^ 0xD4A60L;
+		z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+		z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+		z ^= z >>> 31;
+		return (z >>> 11) * 0x1.0p-53;
+	}
+
+	/** Os dragões de um alvo de ghasts com o {@code u} da janela: {@code floor(ghasts / 3 + u)} (a média é ghasts / 3). */
+	public static int dragoes(int ghasts, double u) {
+		return (int) Math.floor(ghasts / (double) GHASTS_POR_DRAGAO + u);
+	}
+
+	/** Os alvos de um jogador em (px, pz) (o {@code jogador} e o {@code gameTime} só servem ao dragão: a janela de 5 min). */
+	public static Alvos alvos(double px, double pz, List<Povoado> discos, Biomas biomas, boolean pacifico, UUID jogador, long gameTime) {
 		int vulcao = 0;
 		int arredores = 0;
 		int deserto = 0;
@@ -165,7 +193,8 @@ public final class PopulacaoDoNether {
 			double fd = (double) deserto / AMOSTRAS;
 			ghasts = (int) Math.round(GHASTS_NO_DESERTO * fd + GHASTS_FORA * (1.0 - fd));
 		}
-		return new Alvos(piglins(px, pz, discos), hoglins(px, pz, discos), withers, ghasts);
+		int dragoes = pacifico ? 0 : dragoes(ghasts, unidadeDoDragao(jogador, gameTime));
+		return new Alvos(piglins(px, pz, discos), hoglins(px, pz, discos), withers, ghasts, dragoes);
 	}
 
 	static int xDaAmostra(double px, int i) {

@@ -1160,5 +1160,149 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "dragao.ambiente": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.ambiente",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "dragao.asa": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.asa",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event"
+      }
+    ]
+  },
+  "dragao.mergulho": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.mergulho",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.swoop",
+        "type": "event"
+      }
+    ]
+  },
+  "dragao.mordida": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.mordida",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.bite",
+        "type": "event"
+      }
+    ]
+  },
+  "dragao.dor": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.dor",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "dragao.morte": {
+    "subtitle": "subtitles.devilsden_criaturas.dragao.morte",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.acordar": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.acordar",
+    "sounds": [
+      {
+        "name": "minecraft:block.basalt.break",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.asa": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.asa",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.flap",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.golpe": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.golpe",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.dor": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.dor",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.morte": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.morte",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.break",
+        "type": "event"
+      }
+    ]
+  },
+  "gargula.petrificar": {
+    "subtitle": "subtitles.devilsden_criaturas.gargula.petrificar",
+    "sounds": [
+      {
+        "name": "minecraft:block.deepslate.place",
+        "type": "event"
+      }
+    ]
+  },
+  "anjo.passo": {
+    "subtitle": "subtitles.devilsden_criaturas.anjo.passo",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.step",
+        "type": "event"
+      }
+    ]
+  },
+  "anjo.golpe": {
+    "subtitle": "subtitles.devilsden_criaturas.anjo.golpe",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "anjo.dor": {
+    "subtitle": "subtitles.devilsden_criaturas.anjo.dor",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "anjo.morte": {
+    "subtitle": "subtitles.devilsden_criaturas.anjo.morte",
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.break",
+        "type": "event"
+      }
+    ]
   }
 }

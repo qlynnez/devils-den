@@ -50,6 +50,8 @@ except Exception:                                                      # noqa: B
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTA = os.path.join(RAIZ, "lab", "criaturas", "sons_da_criatura.json")
+# os sons provisórios das criaturas novas (04/12/2026): só referências a eventos do jogo, juntados ao sounds.json (a especificação 08, seção 1)
+LISTA_DAS_NOVAS = os.path.join(RAIZ, "lab", "criaturas", "sons_das_novas.json")
 ASSETS = os.path.join(RAIZ, "mods", "criaturas", "src", "main", "resources", "assets", "devilsden_criaturas")
 SONS = os.path.join(ASSETS, "sounds")
 PASTA_DOS_CORTES = os.path.join(SONS, "criatura")
@@ -323,7 +325,18 @@ def sounds_json(lista):
                     d["weight"] = e["peso"]
                 entradas.append(d)
             out[nome_do_evento(evento, camada)] = {"subtitle": f"subtitles.{NAMESPACE}.{evento}", "sounds": entradas}
+    out.update(sons_das_novas())
     return out
+
+
+def sons_das_novas():
+    """Os eventos provisórios das criaturas novas (o dragão, a gárgula, o anjo): o evento do jogo por referência, sem arquivo novo."""
+    if not os.path.isfile(LISTA_DAS_NOVAS):
+        return {}
+    with io.open(LISTA_DAS_NOVAS, encoding="utf-8") as f:
+        novas = json.load(f)
+    return {nome: {"subtitle": f"subtitles.{NAMESPACE}.{nome}", "sounds": [{"name": e["jogo"], "type": "event"}]}
+            for nome, e in novas["eventos"].items()}
 
 
 def linha_de_credito(lista, cid, camada):

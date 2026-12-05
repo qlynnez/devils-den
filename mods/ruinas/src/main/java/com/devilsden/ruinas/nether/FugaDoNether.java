@@ -196,6 +196,10 @@ public final class FugaDoNether {
 
 	/** Um mob, um tique. */
 	static void conduzir(ServerLevel level, DoMundo m, Mob mob, long t, long dia) {
+		if (DiretorDoNether.mobDe(mob.getType()) == PopulacaoDoNether.Mob.DRAGAO) {
+			// o dragão deformado fica fora da fuga (as criaturas novas, 04/12/2026; a especificação 08, 5): ele caça de noite
+			return;
+		}
 		int hash = mob.getUUID().hashCode();
 		boolean panico = NoiteDoNether.emPanico(hash, dia);
 		Info i = panico ? NoiteDoNether.info(mob) : NoiteDoNether.infoSeHouver(mob);

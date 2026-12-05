@@ -1,0 +1,26 @@
+# A GÁRGULA, o reconhecimento (as criaturas novas, 04/12/2026; a frente novo-gargula): onde a geração pôs as gárgulas na metrópole da
+# semente 20261003 (o /dd novas estado grava o novas.json com a casa de cada uma), para o novo-gargula fotografar um prédio de verdade.
+limite 20
+distancia 10
+mundo teste_novo_gargula_recon 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule doMobSpawning false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set noon
+comando dd nether pausar on
+comando gamemode spectator
+comando dd metropole ir rotatoria 0 cima 0 6
+sincronizar 8000
+esperar 300
+comando dd novas estado 256 gargula_recon_0
+esperar 40
+foto novo_gargula_recon_0
+comando dd metropole ir rotatoria 1 cima 0 6
+sincronizar 8000
+esperar 300
+comando dd novas estado 256 gargula_recon_1
+esperar 40
+foto novo_gargula_recon_1
+sair

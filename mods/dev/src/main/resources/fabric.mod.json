@@ -35,7 +35,11 @@
 			"com.devilsden.dev.gametest.GameTestsE2",
 			"com.devilsden.dev.gametest.GameTestsE3",
 			"com.devilsden.dev.gametest.GameTestsE4",
-			"com.devilsden.dev.gametest.GameTestsE5"
+			"com.devilsden.dev.gametest.GameTestsE5",
+			"com.devilsden.dev.gametest.GameTestsNovasBase",
+			"com.devilsden.dev.gametest.GameTestsDragao",
+			"com.devilsden.dev.gametest.GameTestsGargula",
+			"com.devilsden.dev.gametest.GameTestsAnjo"
 		]
 	},
 	"depends": {

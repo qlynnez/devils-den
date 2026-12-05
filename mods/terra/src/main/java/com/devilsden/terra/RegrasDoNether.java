@@ -27,6 +27,12 @@ public final class RegrasDoNether {
 	 */
 	public static final TagKey<EntityType<?>> PESADELOS = TagKey.create(Registries.ENTITY_TYPE, DevilsDenTerra.id("pesadelos"));
 
+	/**
+	 * A tag das criaturas novas (data/devilsden_terra/tags/entity_types/criaturas_novas.json, opcional: o dragão deformado, a gárgula e o anjo
+	 * adormecido do mod criaturas, 04/12/2026; a especificação 08, seção 5). O ouvido dos pesadelos a ignora, como a {@link #DO_NETHER}.
+	 */
+	public static final TagKey<EntityType<?>> CRIATURAS_NOVAS = TagKey.create(Registries.ENTITY_TYPE, DevilsDenTerra.id("criaturas_novas"));
+
 	/** A chave dos GameTests (o mod dev): liga as regras num mundo que não é do tipo do ermo. */
 	public static volatile boolean forcarNosTestes;
 
@@ -51,5 +57,10 @@ public final class RegrasDoNether {
 	/** A entidade é um dos 4 do Nether (pela tag)? */
 	public static boolean doNether(Entity entidade) {
 		return entidade != null && entidade.getType().is(DO_NETHER);
+	}
+
+	/** A entidade é uma das criaturas novas (pela tag)? */
+	public static boolean criaturaNova(Entity entidade) {
+		return entidade != null && entidade.getType().is(CRIATURAS_NOVAS);
 	}
 }

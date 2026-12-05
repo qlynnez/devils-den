@@ -50,7 +50,10 @@ final class ComandosTexturasCliente {
 	}
 
 	static final Map<String, EntityType<?>> TIPOS = Map.of("piglin", EntityType.PIGLIN, "bruto", EntityType.PIGLIN_BRUTE, "ghast",
-			EntityType.GHAST, "hoglin", EntityType.HOGLIN, "wither", EntityType.WITHER_SKELETON);
+			EntityType.GHAST, "hoglin", EntityType.HOGLIN, "wither", EntityType.WITHER_SKELETON,
+			// as criaturas novas (04/12/2026; a especificação 08, 9.3)
+			"dragao", com.devilsden.criaturas.novas.RegistroDasNovas.DRAGAO, "gargula", com.devilsden.criaturas.novas.RegistroDasNovas.GARGULA,
+			"anjo", com.devilsden.criaturas.novas.RegistroDasNovas.ANJO);
 
 	static void registrar(CommandDispatcher<FabricClientCommandSource> d) {
 		d.register(literal("ddc").then(literal("tex")
@@ -76,7 +79,7 @@ final class ComandosTexturasCliente {
 	private static int expressao(CommandContext<FabricClientCommandSource> ctx) {
 		EntityType<?> t = tipo(ctx);
 		if (t == null) {
-			return dizer(ctx, "[tex] tipo desconhecido; os 5: " + TIPOS.keySet());
+			return dizer(ctx, "[tex] tipo desconhecido; os tipos: " + TIPOS.keySet());
 		}
 		String p = StringArgumentType.getString(ctx, "palavra");
 		AparenciaForcada.expressao(t, p.equals("livre") ? null : p);
@@ -86,7 +89,7 @@ final class ComandosTexturasCliente {
 	private static int variante(CommandContext<FabricClientCommandSource> ctx, boolean dois) {
 		EntityType<?> t = tipo(ctx);
 		if (t == null) {
-			return dizer(ctx, "[tex] tipo desconhecido; os 5: " + TIPOS.keySet());
+			return dizer(ctx, "[tex] tipo desconhecido; os tipos: " + TIPOS.keySet());
 		}
 		String n = StringArgumentType.getString(ctx, "n");
 		if (n.equals("livre")) {

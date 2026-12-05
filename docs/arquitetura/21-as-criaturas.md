@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 03/12/2026
+atualizado: 05/12/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
@@ -3916,7 +3916,502 @@ A frente do wither escreve abaixo desta linha.
 
 Fim da 12.5.
 
+## 13. As criaturas novas (o Topo do Nether, 04/12/2026): o dragão deformado, as gárgulas e os anjos adormecidos
+
+> O pedido: `docs/design/estudos/topo-do-nether/00-pedido.md`, "A aprovação da retexturização e o pedido das criaturas novas" ("Pode
+> fazer as três juntas, do jeito que você propôs", 04/12/2026). A especificação, com o quadro das correções da crítica:
+> `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md`. Os sons ficam fora (os provisórios do jogo, por referência).
+> Esta seção descreve o ramo `novo-base` (a base comum, sem as criaturas em si); o dragão, a gárgula e o anjo escrevem as suas (13.2 a
+> 13.4) nas frentes paralelas. Nada está no main.
+> Desde 05/12/2026 as 3 frentes estão juntas no ramo de integração `novo` (o merge `72aa0cc3`); o resultado do trem está em 13.5.
+
+### 13.1 A base
+
+- **Os 3 tipos** (`novas/RegistroDasNovas`, chamado no `onInitialize` do criaturas): `devilsden_criaturas:dragao_deformado` (2,2 × 1,3,
+  rastreio 10 chunks), `:gargula` (0,9 × 1,6, 8 chunks) e `:anjo_adormecido` (0,8 × 2,1, 8 chunks, a posição a cada tique: a correção
+  A5), pelo `FabricEntityTypeBuilder.createMob`, com os atributos pelo `defaultAttributes` (a gárgula com o `FLYING_SPEED`). Os números
+  todos (PROPOSTA) em `novas/comum/ParametrosDasNovas`. Nenhum tem `SpawnPlacements`: só o diretor, a geração e os comandos as põem.
+- **Os esqueletos** (um pacote por criatura: `novas/dragao/`, `novas/gargula/`, `novas/anjo/`; as metas `MetasDo<X>.registrar` vazias):
+  - o `DragaoDeformado` (`FlyingMob`, `Enemy`): a âncora no NBT, o corpo que segue o giro (a B6), some só fora dos 128
+    (`removeWhenFarAway`, nunca pelo sorteio: a A3), sai no Pacífico;
+  - a `Gargula` (`Monster`): o estado sincronizado PEDRA / ACORDANDO / ACORDADA / VOLTANDO / PETRIFICANDO, o poleiro no NBT (o 1º tique do servidor
+    grava a própria posição), o `FlyingMoveControl` e o `FlyingPathNavigation`; na pedra, `isImmobile`, imune, sólida, sem empurrão, sem
+    gravidade desligada e com o giro preso (a B4);
+  - o `AnjoAdormecido` (`Monster`): DORMENTE / ACORDADO e o CONGELADO sincronizado; a origem no NBT; o `comoPedra()` (o acordado fora do
+    pânico conta como dormente: a A6);
+  - as duas estátuas: persistentes, ficam no Pacífico, não impedem o sono, desenhadas até 128; o golpe na pedra toca a dor e solta as
+    partículas do bloco (`novas/comum/PedraDaEstatua`, a B5).
+- **As contas puras** (testadas sem o jogo): `EstadoDaEstatua` (o relógio do `NoiteDoNether`, a rampa do UUID, a bolha do início, o
+  Pacífico), `LuzQueAfasta` (a luz ≥ 8 no chão, a luz na mão só no facho, o freio de 30 a 50% pelo UUID).
+- **A aparência** (`novas/aparencia/AparenciaDo<X>`): os `SAIS` vazios; o `SaisDasNovasTest` junta os sais do Nether e das novas e falha
+  se algum repetir.
+- **O som, o nome e o drop:** 16 eventos (`dragao.*`, `gargula.*`, `anjo.*`) no `sounds.json`, cada um apontando para um som do jogo
+  (`"type": "event"`, sem arquivo novo), escritos pelo `lab/sons_da_criatura.py` a partir do `lab/criaturas/sons_das_novas.json`; os
+  nomes e as legendas no `lang`; as 3 tabelas de loot (sem obsidiana e sem a membrana de phantom: a B10).
+- **O cliente:** o `client/novas/RegistroDasNovas` delega a `RegistroDoDragao/DaGargula/DoAnjo`, que põem o `NoopRenderer` (a frente
+  troca o seu).
+- **O ouvido dos pesadelos:** a tag `#devilsden_terra:criaturas_novas` (no terra, `required: false`); o `OuvidoDaCriatura` descarta o
+  som que vem delas (ou de um projétil delas).
+- **O diretor do Nether (as Ruínas):** o `Mob.DRAGAO`, o alvo `floor(ghasts / 3 + u)` com o `u` de um SplitMix64 local sobre (o UUID do
+  jogador, a janela de 6.000 tiques), nenhum no Pacífico (a A2); o tipo pelo `getOptional` (a A1: sem o criaturas, o dragão fica
+  desligado, com uma linha no log); o lugar no anel de 24 a 128, em 70% das vezes num disco de cidade, a +24 a +40 do `MOTION_BLOCKING`;
+  à noite só o dragão nasce (a regra da hora o libera) e a fuga o pula (a A3).
+- **As estátuas na geração** (`ruinas/estatuas/`): o `EstatuasNoChunk.construir` é a última linha do `Estrada.place`, depois dos
+  `DEPOIS` (a B2). Só roda num mundo novo: a `MarcaDasEstatuas` (o `SavedData` `devilsden_estatuas`) liga quando o arquivo dela nasce
+  junto de um mundo ainda não inicializado (a B1). Pede os pontos ao `PoleirosDasGargulas` e ao `LugaresDosAnjos` (vazios na base), fica
+  com os da coluna deste chunk, confirma o apoio firme e o ar livre lendo o chunk, recusa o lugar com entidade a menos de 1,5, e cria a
+  entidade com o UUID determinístico (a semente e a posição), a tag `devilsden_estatua` e a persistência. **Nenhum bloco muda:** o passo
+  só fala com o chunk pelo `LeitorDoChunk` (só lê) e pelo `Criador` (só cria entidade). A porta `anjoEm` fica para os cemitérios.
+- **O dev:** `/dd novas estado|acordar|petrificar|olhar`, `/dd tex vitrine dragao|gargula|anjo` (vazias), `/ddc tex estado` com os 3,
+  o `/dd nether encher dragao N` ([[05-ferramentas-de-teste]]).
+- **As provas da base:** os JUnit (`PopulacaoDoNetherTest`, `EstatuasNoChunkTest`, `EstadoDaEstatuaTest`, `LuzQueAfastaTest`,
+  `SaisDasNovasTest`, `LootDasNovasTest`, o `SonsDaCriaturaTest`) e os GameTests `GameTestsNovasBase` (os 3 tipos, a persistência, o
+  Pacífico, o dragão fora da fuga, as estátuas sem mudar bloco, a criação fora da thread) e o 1º teste de cada criatura.
+- **O laboratório:** o `gera_texturas_nether.py --so dragao|gargula|anjo` (diz "nada ainda"), os módulos vazios, as cores da seção 6 da
+  especificação na `PALETA_DAS_NOVAS` do `comum.py` (a D1) e os `test_texturas_<x>.py` no molde.
+
+### 13.2 O dragão deformado
+
+A frente do dragão escreve abaixo desta linha.
+
+**O que é (a frente `novo-dragao`, 04/12/2026; a especificação 08, seções 2, 6.1 e 9).** O dragão deformado voa alto sobre as cidades,
+dá voltas, mergulha no jogador para morder (6 de dano, 60%) ou arranhar (4 de dano, 40%) e sobe de novo. Ele não tem fogo. Aparece em
+qualquer mundo, pelo diretor do Nether da base (a conta de ~1 dragão para cada 3 ghasts é da base, no `PopulacaoDoNether`). Os sons são
+os provisórios da base.
+
+**As classes (o servidor, `mods/criaturas/src/main/java/com/devilsden/criaturas/novas/dragao/`):**
+
+| classe | o que faz |
+|---|---|
+| `DragaoDeformado` | a entidade: a fase (`CIRCULO`, `MERGULHO`, `SUBIDA`), o golpe sorteado, a âncora, a fuga da luz (`fugaAte`, `pontoDaFuga`, lidos pelo `fimDaFuga()` e pelo `pontoDaFuga()`), as contagens (`cortesPelaLuz`, `ultimoFim`), o `golpeForcado` (só os GameTests: o golpe de todo mergulho) e o texto do estado para o `/dd novas estado`. Ao carregar do disco, o mergulho vira `SUBIDA` (o alvo não se salva) |
+| `ParametrosDoDragao` | os números: o cruzeiro 0,6 e o mergulho 1,4 por tique; o raio do círculo de 18 a 36; o turno de 120 a 240 tiques entre os mergulhos (o primeiro de 20 a 60); o mergulho de no máximo 120 tiques; a subida de 20 a 32 blocos; a fuga da luz de 16 a 24 blocos por 200 a 400 tiques |
+| `AlturaDoCeu` | a altura do cruzeiro (a correção A3): o menor de (o telhado mais alto de 9 amostras + 20 a 32) e (o y do alvo + 72) |
+| `VooDoDragao` | o voo sem caminho: o giro limitado (4° no cruzeiro, 8° no mergulho), a inclinação até 75°, a subida de 4 blocos diante da parede |
+| `ContaDoMergulho` | o fim do mergulho, conta pura, nesta ordem: a luz, o toque (o golpe), a parede, o acerto, o tempo |
+| `MetasDoDragao`, `MetaDoAlvoDoDragao`, `MetaDaEstrategia`, `MetaDoCirculo`, `MetaDoMergulho` | as metas: o alvo (o jogador a até 64 blocos no plano; perde a 96), o turno, o círculo sobre o alvo, o mergulho e o golpe |
+
+**A luz.** O `LuzQueAfasta` da base: a luz de BLOCO nos olhos do alvo ≥ 8, ou o dragão no facho dele (a luz na mão, ±35°, até 8 blocos),
+corta o mergulho. O dragão foge para longe da luz (16 a 24 blocos) e só volta a mergulhar depois de 200 a 400 tiques.
+
+**O desenho (o cliente, `mods/criaturas/src/client/java/com/devilsden/criaturas/client/novas/dragao/`):** `CamadaDoDragao` (a textura de
+128 × 128 declarada, a tabela dos UV), `ModeloDoDragao` (as partes ligáveis pelo `PecasLigaveis`; as poses do círculo, do mergulho com a
+mordida ou o arranhão e da subida com as batidas) e `RenderizadorDoDragao` (o corpo inclina com o `xRot` do voo em volta do meio do corpo;
+as expressões forçadas das fotos `planar`, `mordida`, `arranhao` e `batendo`). O `RegistroDoDragao` troca o `NoopRenderer` da base.
+
+**As variações pelo UUID (o `AparenciaDoDragao`):** as asas inteiras, rasgadas ou furadas (cada uma por si); 1 ou 2 cabeças meio fundidas;
+o pescoço torto (o giro e o tombo de −0,5 a 0,5 rad por segmento desde a revisão; antes ±0,35); os chifres (o par, um quebrado ou nenhum);
+os espinhos do dorso; as costelas à mostra; a cauda inteira ou o cotoco; a perna atrofiada; a escala; e 8 texturas.
+
+**A deformação contínua (a revisão de 04/12/2026, a crítica 4: o desenho pouco deformado, a silhueta de cruz e o preto com espinhos que
+lembrava o Ender Dragon, [[nada-com-cara-de-padrao]]).** Sem sal novo: as medidas saem da semente do indivíduo por sub-sementes fixas, e
+nada disso muda a conta das combinações discretas.
+- o pescoço em S de abutre no voo (sobe do peito, a cabeça pende para a frente e para baixo), com o torto INTEIRO também no mergulho (antes,
+  pela metade);
+- a mandíbula torta (−0,18 a 0,18 rad) e a cabeça tombada para o outro lado;
+- a 2ª cabeça FUNDIDA na 1ª: as duas se sobrepõem e dividem o crânio (a 2ª a 2 unidades do meio, girada 0,30 e tombada 0,45 rad; a 1ª cede
+  1,2 para o outro lado); antes, 2 cubos lado a lado, cada um com a sua cara;
+- os chifres curvos: a base sobe para trás e para fora, e a ponta (um cubo filho, a MESMA área da textura) dobra para baixo e mais para
+  fora, o arco do chifre de bode; o quebrado é um toco sem a ponta. Por isso o `COMPARTILHADAS` do `dragao.py` diz 4 chifres, e os PNG
+  não mudaram;
+- os espinhos desiguais e tortos (a altura de 0,55 a 1,75 e o tombo de −0,45 a 0,45 rad cada), nada da fileira regular;
+- a cauda que pende e faz a curva de lado (0,12 a 0,30 rad por segmento, o lado pela semente);
+- as asas desiguais: uma mais curta (0,78 a 0,93 do tamanho) e caída (0,05 a 0,22 rad); a RASGADA tem o painel do braço encurtado (0,72) e o
+  do meio em farrapo (0,55), além do painel de fora que já não aparecia (a crítica 3: de longe, a rasgada e a inteira pareciam iguais);
+- o mergulho de ave de rapina: as asas varridas para trás com as pontas para cima (o V), nada da pipa fechada.
+
+**As poses do golpe (a crítica 5).** A MORDIDA: a mandíbula a 1,15 rad (a da 2ª cabeça a 0,95), a cabeça para cima, as pernas recolhidas
+para trás e o corpo a 35° nas fotos. O ARRANHÃO: a boca fechada, as pernas para baixo e para a frente do peito (a coxa a −0,95 rad, a 55°
+da vertical, abertas 0,35 rad) com as garras à frente, e o corpo a 15° nas fotos (`INCLINACAO_DO_ARRANHAO`). Na 1ª tentativa da revisão, as
+pernas a −1,65 rad ficavam rentes à barriga e sumiam de lado na foto; a coxa a −0,95 as mostra.
+
+Os vértices: o MÁXIMO passou de 732 para **780** (os 2 cubos das pontas dos chifres) e o MÍNIMO continua **392** (a régua é ≤ 800). A
+leitura do `/ddc tex estado` na revisão (04/12/2026, 22:00): o máximo da vitrine com 780 vértices, o mínimo com 392, 100% com o
+renderizador nosso, 0 textura do jogo. O render é o padrão do `MobRenderer` com o `HierarchicalModel`: o `entityCutoutNoCull` (recorte,
+NÃO translúcido).
+
+**As texturas (`lab/texturas_nether/dragao.py`, do zero, por código; nada da Mojang):** 8 arquivos `dragao_01.png` a `dragao_08.png`
+(256 × 256, a densidade 2), 4 couros, 2 texturas por couro:
+
+| couro | o nome e o número |
+|---|---|
+| v0 e v1 | Preto-escama #1F1B1D (31, 27, 29), luma 28 |
+| v2 e v3 | Vinho-podre #5C1E24 (92, 30, 36), luma 44 |
+| v4 e v5 | Pardo-queimado #6B4A36 (107, 74, 54), luma 80 |
+| v6 e v7 | Cinza-cadáver #8A817A (138, 129, 122), luma 130 |
+
+As veias das membranas escuras (a correção C1) são **Carne-viva #B04A4F (176, 74, 79), luma 96**, no Vinho-podre e no Preto-escama; no
+Pardo-queimado e no Cinza-cadáver, o Vermelho-ferida #8E1B1B (142, 27, 27). O padrão par (v0, v2, v4, v6) tem as escamas, as cicatrizes
+e as escamas soltas; o ímpar, as manchas e as feridas. A barriga é o couro × 1,2; a membrana, o couro × 1,25. A legenda completa, com o nome, o hex, o RGB e a luma de cada cor, sai do próprio `dragao.py`. O
+`lab/test_texturas_dragao.py` (21 testes) prova a cobertura de cada área, o contraste das veias, das marcas, dos buracos, dos chifres e
+dos dentes, as bordas recortadas das membranas, os UV iguais aos do Java e nada da Mojang.
+
+**Os testes (04/12/2026):**
+
+- JUnit: `AparenciaDoDragaoTest` (as chances, as combinações, os vértices 780 e 392 desde a revisão, as asas, as batidas), `TexturasDoDragaoTest` (os 8
+  arquivos, o alfa só 0 ou 255) e `VooDoDragaoTest` (a altura sobre os telhados, as 9 amostras, a parede, o começo e o fim do mergulho).
+- Os GameTests (`GameTestsDragao`, no `mods/dev`), cada um num lote só dele: `oTipoRegistrado`; `dragao_mergulha` e `dragao_arranha`
+  (a revisão, a crítica 7: o golpe forçado pelo `golpeForcado`; a vida do jogador cai EXATAMENTE o dano do golpe, a mordida 6 e o arranhão
+  4, na escala da dificuldade do `Player.hurt`, e em ≤ 100 tiques depois do golpe o dragão está ≥ 8 acima); `dragao_luz` (a pedra
+  luminosa: nenhum mergulho em 600 tiques); `dragao_facho` (a tocha na mão, olhando para ele, corta o mergulho; desde a revisão, A FUGA: o
+  ponto da fuga a 16 a 24 blocos do jogador no plano, a fuga de 200 a 400 tiques e, com a tocha guardada e o jogador no escuro de novo,
+  nenhum mergulho até a fuga acabar); `dragao_teto` (a laje); `dragao_beco` (a revisão: o jogador no fundo de um poço de 3 × 3 com paredes
+  de 16, a céu aberto, o dragão de lado: a linha bate na parede, nenhum mergulho em 600 tiques: o "beco fundo" da 2.4); e `dragao_some` (a
+  E3: o dragão longe, sobre a torre de 90, não some à vista do jogador).
+- A rodada da revisão: o build inteiro e os GameTests pela vaga1, SOZINHOS na máquina (nenhuma outra frente rodando o ruinas: a vaga1 é exclusiva), de 23:37 de 04/12 a 00:41 de 05/12/2026 (`build :dev:runGametest`): **"All 278 required tests passed"** (os 276 de antes, mais o `dragao_arranha` e o `dragao_beco`) e **BUILD SUCCESSFUL em 1 h 3 min 50 s**, nenhum teste falhou (o `QuedaNaMetropoleTest.oCusto` da 1ª rodada, que falhou com outra frente rodando o ruinas junto, passou). Os 21 testes Python das texturas passam.
+
+**A raridade medida, a REVISÃO (04/12/2026, 21:17 a 21:47; a crítica 2).** A 1ª rodada (15:31 a 16:04: 6 pontos, 30 leituras a cada 10 s,
+a razão 0,236) NÃO testou a régua: o `u` do dragão muda por janela de 6.000 tiques (o `ParametrosDoNether.DRAGAO_JANELA`), e os 30 × 200
+tiques de cada ponto cabiam em 1 janela (no máximo 2). Os 6 pontos eram 6 sorteios do `u`, e os zeros da vila, da floresta e do leito (1
+ghast: a chance de 1 dragão é 1/3 por janela) eram o acaso. O 0,236 era ruído, não a medida da regra; a média da conta
+`floor(g/3 + u)` é exatamente g/3, e o `PopulacaoDoNetherTest` já a prova. A sugestão de "subir a chance na base" saiu.
+
+O roteiro novo (`novo-dragao-raridade`): em cada um dos 6 pontos, **12 janelas**. Em cada janela, o `/dd dragao pular 6000` (o comando
+novo do `mods/dev`, no `VitrineDoDragao`: avança o RELÓGIO do jogo, o `gameTime`, não a hora do dia), os dragões e os ghasts tirados
+(o `kill`: o diretor repõe os ALVOS da janela nova, sem a sobra da anterior) e, 20 s depois, o `/dd nether contagem 128`. A conta no
+`lab/mede_noite_nether.py --raridade`, o prefixo `nova_dragao_rar2_` (72 leituras):
+
+| ponto | janelas | dragões (média) | ghasts (média) | a razão |
+|---|---|---|---|---|
+| a metrópole | 12 | 0,25 | 1,0 | 0,25 |
+| a vila | 12 | 0,583 | 1,0 | 0,583 |
+| o deserto queimado | 12 | 0,917 | 3,0 | 0,306 |
+| o vulcão (a borda) | 12 | 0,667 | 2,0 | 0,334 |
+| a floresta morta | 12 | 0,25 | 1,0 | 0,25 |
+| o leito seco | 12 | 0,417 | 0,917 | 0,455 |
+| **o total** | **72** | **0,514** | **1,486** | **0,346** |
+
+**A régua (PROPOSTA) de 0,25 a 0,45 PASSOU: 0,346** (a conta pede 1/3 = 0,333). Por ponto, com 12 janelas, a razão ainda varia (0,25 a
+0,58), como deve: com 1 ghast, cada janela dá 0 ou 1 dragão com a chance 1/3. No deserto (3 ghasts, o alvo é sempre 1 dragão), 1 das 12
+leituras saiu com 0: o dragão ainda não tinha sido reposto nos 20 s.
+
+**A sobra (o mesmo roteiro, no fim; o prefixo `nova_dragao_acu_`):** na metrópole, 8 janelas SEM o kill, o que o jogador parado vê: os
+dragões 1, 0, 0, 0, 0, 0, 1, 1 (a média 0,375 para 1 ghast). O dragão de uma janela NÃO ficou acumulado nas seguintes, embora ele só suma
+a mais de 128: o medido vale; o porquê (o voo dele para longe sem alvo, o diretor ou o despawn) não foi investigado nesta revisão.
+
+**As fotos (a revisão de 04/12/2026, 21:55 a 22:15; os roteiros `novo-dragao` e `novo-dragao-shader`, tiradas no jogo, sem e com o
+shader).** As pranchas, em `docs/design/estudos/topo-do-nether/` (as `-shader` com o Iris no degrau alto):
+- `nova-dragao-mergulho` e `nova-dragao-mergulho-noite` (a crítica 1 e a 8): o dragão SOZINHO (nenhuma vitrine carregada, as mãos vazias
+  pelo `clear @s`), a câmera seguindo-o em 30 quadros a cada 6 tiques, cada um com a fase e a distância do `/dd novas estado`. Ao
+  meio-dia, sem o shader: o CÍRCULO a ~32 blocos, o MERGULHO, o quadro do golpe a 1,0 bloco do jogador e a SUBIDA até ~27 acima. Nas 4
+  sequências (sem e com o shader, de dia e de noite), 2 mergulhos em cada uma, sem FUGA_DA_LUZ; o quadro mais perto de cada mergulho a 1,0
+  a 4,8 blocos do jogador (um quadro a cada 6 tiques: a ~19 blocos/s, o golpe cai entre 2 quadros). O dano de cada golpe é provado pelos
+  GameTests, não pelas fotos. À MEIA-NOITE sem luz nenhuma (o que o
+  jogador vê): o dragão é uma sombra quase sem cor contra o céu escuro, e no golpe a cara dele enche a tela;
+- `nova-dragao-variacoes` e `nova-dragao-variacoes-2` (a crítica 3): uma peça por linha, de lado, de cima e de 3/4 pela frente, com o que o
+  `/ddc tex estado` disse que aquele dragão liga e os vértices: o MÁXIMO (780: as 2 cabeças, os 6 espinhos, as costelas, os chifres, a cauda
+  inteira, a asa furada), o MÍNIMO (392: uma cabeça, as 2 asas rasgadas, sem chifres, o cotoco), o pescoço quebrado, os chifres (o par, um
+  quebrado, nenhum), as costelas, o cotoco, a perna atrofiada, as 2 cabeças, as 3 asas (inteiras, rasgadas, furadas, a mesma textura v6),
+  o grande e o pequeno. O `/dd tex vitrine` acha o PRIMEIRO UUID que cumpre os traços: na 1ª tentativa, com a mesma textura, o máximo, o
+  pescoço quebrado e as costelas saíram o MESMO dragão; a 2ª usa texturas e traços que os separam;
+- `nova-dragao-poses` (a crítica 5): o voo, a mordida, o arranhão e as batidas, de lado de perto, de 3/4 e de baixo pela frente: na
+  mordida, a boca escancarada (o vermelho da boca de baixo); no arranhão, as pernas e as garras à frente;
+- `nova-dragao-vitrine`: as 8 texturas ao meio-dia, de baixo (a silhueta: o pescoço em S e as asas desiguais, nada da cruz), à
+  meia-noite SEM luz e à meia-noite com a luz invisível 13 (só para ler as cores);
+- `nova-dragao-distancia` (a crítica 6): o v6 e o v0 contra o céu a 8, 16, 32, 48, 64 e 96 blocos.
+
+**O shader e a distância (a crítica 6, medido nas fotos de 04/12/2026 pela luma Rec. 709 dos pixels do dragão menos a do céu do
+meio-dia, ~100).** O render é o recorte (`entityCutoutNoCull`), não o translúcido: o clarão é a NÉVOA do pacote de shader, que clareia
+do mesmo jeito a laje ao longe. Sem o shader, o v0 (Preto-escama) fica 65 a 79 abaixo do céu de 8 a 96 blocos, e o v6 (Cinza-cadáver) 13
+a 26 abaixo. Com o shader, o v0 fica 23 abaixo do céu a 8 e a 16 blocos e já 25 ACIMA a 32 (o v6: 14 e 15 acima a 8 e 16, 25 acima a
+32): **entre 16 e 32 blocos, o dragão troca o escuro pelo claro e vira a silhueta pálida**; a 48 ou mais, é um ponto pálido do tamanho
+de poucos pixels. Ele voa de 20 a 32 acima do telhado: com o shader, o jogador o vê quase sempre pálido no céu. Nada no dragão causa isso;
+a decisão (a névoa do pacote, ou aceitar) fica para o dono.
+
+**O custo da frente** (a crítica 9; [[plano-max-5x]], [[estimar-custo-antes]]): a revisão começou às 19:41 de 04/12/2026 com a semanal (todos os modelos) em
+19% pelo `get_usage` e estava em 23% às 22:20, antes do build inteiro, e em 25% às 00:45 de 05/12, no fim (a conta é da semanal da conta inteira: as frentes da gárgula e do
+anjo rodaram ao mesmo tempo, então os 6 pontos são o teto do custo desta frente, não a medida dela). As horas de máquina desta frente: o
+jogo 47 min (as fotos sem o shader 2 vezes, ~5 min cada; a raridade 30 min; as fotos com o shader 7 min), os testes da vaga leve 31 s e o
+build inteiro com os GameTests 1 h 4 min; a espera na fila das vagas (os builds e as rodadas da gárgula e do anjo) somou ~1 h 20 min.
+
+**As recusas da crítica.** Nenhuma das 10 correções foi recusada. A observação de design do crítico fica para o dono, sem mudança: pela
+regra aceita (2.5), na luz posta o dragão não mergulha mas continua circulando sobre o jogador; e o facho do item que acende, na mão do
+jogador do mundo novo, corta o mergulho sempre que o jogador aponta para ele (foi a causa da FUGA_DA_LUZ das fotos da 1ª rodada).
+
+Fim da 13.2.
+
+### 13.3 A gárgula
+
+A frente da gárgula escreve abaixo desta linha.
+
+A frente `novo-gargula` (04/12/2026, saída do `novo-base`; o pedido do dono: "as três juntas, do jeito que você propôs"). Tudo PROPOSTA
+até o dono jogar; as cores pelo nome e pelo número (o dono é daltônico).
+
+- **O comportamento** (`novas/gargula/Gargula`, a máquina de estados no `tick` do servidor; os números em `ParametrosDaGargula`):
+  - PEDRA → ACORDANDO pelo `EstadoDaEstatua` (a janela do `NoiteDoNether.emPanico`, a bolha do início, o Pacífico), conferido a cada 10
+    tiques escalonados pelo UUID (o acordar atrasa no máximo 0,5 s); 30 tiques de transição e o `gargula.acordar`; ACORDADA pousada no
+    poleiro, vigiando (a cabeça segue o jogador a até 16).
+  - O alvo, a cada 20 tiques: o jogador em sobrevivência a até 40 no plano, com a linha VISUAL livre do olho DEBRUÇADO dela (o olho 0,6
+    para o lado dele: do meio do bloco do poleiro, a linha para quem está no pé do prédio passaria pelo próprio bloco) aos olhos dele, fora
+    da luz, num chunk com as entidades rodando, e no máximo 3 gárgulas no mesmo jogador.
+  - O planar pela velocidade direta, 0,5 bloco por tique, pela conta pura `ContaDoPlanar` (a A7: a reta até 70° de descida; mais íngreme, a
+    espiral de raio 3 a 5 pelo UUID em volta do eixo do alvo, a 70°, até a descida caber, nunca abaixo do alvo + 4). O controle do voo é o
+    `ControleDoVooDaGargula` (o `FlyingMoveControl` do jogo, que fica quieto no voo direto: o dele, parado, desliga o `noGravity`). Sem a
+    linha COLLIDER livre, a `FlyingPathNavigation` (sem abrir porta).
+  - O golpe: o dano 4 a cada 20 tiques, a até 2 no plano e 2,2 na altura, com a `Percepcao.linhaDoGolpe`, o `gargula.golpe`. **Ela fica no
+    ar ao lado do jogador, à altura do peito dele, e golpeia a cada segundo** (a 3.4 da especificação: o ataque "no chão", corpo a corpo,
+    voando baixo); NÃO sobe depois do golpe: o "mergulha, golpeia e sobe" é o do dragão (2.4). Cada golpe que acerta zera a conta dos 30 s,
+    e ela só larga o jogador pela volta do relógio (22.500 + a rampa), pelo alvo que deixa de valer (o espectador, o criativo, a morte, mais
+    de 60 no plano) ou por 30 s sem acertar; aí larga (5 s sem procurar) e volta a vigiar no poleiro; o alvo num chunk sem as entidades
+    rodando (a B9): larga e volta. (A legenda da 1ª prancha da noite e o resumo da frente diziam "golpeia, sobe e volta": estava errado, e
+    foi corrigido na crítica de 04/12/2026; veja abaixo.)
+  - A luz (3.7): o alvo com a luz ≥ 8 nos olhos não é escolhido; já no alvo, a luz nos olhos dele ou o FACHO dela: o recuo de 4 a 6 blocos
+    (UUID) para longe dele e a espera de 3 a 5 s (UUID); os pés na luz: o freio de 30 a 50% (`LuzQueAfasta`).
+  - A volta (3.5): de 22.500 + a rampa (ou 60 s sem alvo): sobe reto 0,3/tique até o poleiro + 2, segue em linha reta acima dele (a batida
+    na parede sobe mais 4, até +16), desce 0,2/tique e encaixa no centro do bloco com o giro de origem; com 40 s sem chegar, a navegação do
+    voo. O poleiro quebrado: a borda firme mais perto a até 6 (o apoio firme e 2 de ar); aceso: a escura a até 8; nenhuma: o chão onde ela
+    está.
+  - A pedra (3.6): a janela fechada, pousada → PETRIFICANDO (30 tiques, o `gargula.petrificar`) → PEDRA; fora do pouso, a gravidade de volta,
+    cai a prumo e só petrifica com o `onGround` (nada flutuando).
+  - **Desvio da especificação (3.1), registrado:** o alvo, o planar, o golpe, a volta, a vigia e o recuo NÃO são metas separadas: rodam na
+    máquina de estados do `tick`, porque na pedra e nas transições o `isImmobile` desliga as metas (e o acordar precisa rodar ali) e porque
+    o planar é tique a tique pela velocidade, como o `VooDoDragao`. O golpe não usa o `MeleeAttackGoal`: a mesma cadência (20 tiques) e a
+    mesma linha. O `MetasDaGargula` registra só o boiar na água.
+  - **O tique da pedra parada** (a seção 10): no servidor, a estátua de pedra com o apoio embaixo roda o tique inteiro 1 vez em 20 (o fogo, o
+    vazio, a física); nos outros, nada (o apoio é conferido a cada tique: sem ele, o tique inteiro, e ela cai).
+  - O gancho dos testes: `Gargula.bolhaDosTestes` (nulo no jogo; o mundo dos GameTests não é do tipo do ermo).
+- **Onde aparece** (`ruinas/estatuas/PoleirosDasGargulas`, a conta pura, o sorteio próprio pela semente do prédio e o sal
+  `estatua/gargula`, um `SplittableRandom` novo: o da planta não é tocado): o estado ≥ 0,4; as chances da 7.2 (a IGREJA 70%, a TORRE 30%,
+  o EDIFICIO 25%, o HOSPITAL, a ESCOLA, o BANCO, a DELEGACIA, a ESTACAO e o SHOPPING 20%, o SOBRADO 10%); de 1 a 2 (a igreja até 3); o canto
+  (50%: no quadrante do canto, a coluna mais alta do `Volume`, no empate a mais para o canto), o meio de uma borda (30%: a 1ª coluna do
+  telhado de fora para dentro na linha do meio) ou o degrau da torre escalonada (20%: a beira do telhado de baixo com a parede da torre, 3
+  ou mais acima, a até 4 colunas; sem degrau, um canto); nunca o canto do lote; a faixa do topo do `Volume` + 1 ao piso + 4; o giro para
+  fora (do centro à coluna) com ±15°. **Nenhum bloco muda** (só entidades): as digitais não mudam por esta frente.
+- **O desenho** (o cliente, `client/novas/gargula/`): a `CamadaDaGargula` (128 × 64, 1 pixel por unidade; o lado direito é o espelho; os
+  planos que se veem por trás, as 4 membranas, as orelhas, a barba, a língua e as garras, têm as COSTAS: a cópia virada meia volta, com a
+  mesma área da textura espelhada, 0,1 unidade atrás, para a luz do lado de trás usar a normal certa), o
+  `ModeloDaGargula` (`HierarchicalModel`, as peças ligáveis pelo `PecasLigaveis`), a `PoseDaGargula` (a conta pura no main: as 4 poses de
+  pedra com os pés SEMPRE no bloco, o `apoiar` desce o quadril até a sola mais baixa tocar o chão e centra os apoios, nada além da
+  beirada; a pose viva agachada, andando, voando, o golpe), o `RenderizadorDaGargula` (a textura de pedra ou a `_acordada`, trocada na
+  metade dos 30 tiques do acordar e do petrificar; a pose suavizada τ = 4 tiques; o corte de longe a 48: a face, as garras, a língua e a
+  barba) e a `CamadaDosOlhosDaGargula` (o `RenderType.eyes` do `gargula_olhos.png`, só nos sorteados, 1 de 3, e só acordada).
+- **A aparência** (`AparenciaDaGargula`, pelo UUID): a textura 1 de 8 (4 pedras × 2 rachaduras); os chifres (nenhum 15%, curtos 25%, curvos
+  25%, de bode 20%, um quebrado 15%); o focinho comprido 40%; as orelhas 35%; a barba 20%; a língua 25%; a face (a careta, a boca, os olhos
+  vazios); as asas (abertas 40%, a capa 35%, uma quebrada 25%); a cauda (inteira 60%, o cotoco 25%, sem 15%); a pose 1 de 4; os olhos 1 de
+  3; a escala 0,90 a 1,10; o giro da cabeça ±0,35 rad. Os vértices pela conta: de **396 a 660** (eram 380 a 620 antes das costas dos
+  planos, a crítica de 04/12/2026: 24 por cubo, 4 pela face, 8 pelos outros planos).
+- **As texturas** (`lab/texturas_nether/gargula.py`, tudo gerado do zero, nada da Mojang): as 4 pedras Basalto-sujo #3A393B (58, 57, 59;
+  luma 57), Pedra-de-telhado #5B5955 (91, 89, 85; luma 89), Arenito-encardido #8E7D62 (142, 125, 98; luma 127) e Calcário-claro #A7A196
+  (167, 161, 150; luma 161), manchadas em 3 tons, com o encardido e as arestas gastas; P1 as rachaduras finas, P2 a pedra lascada; a
+  rachadura é a pedra x0,45 (≥ 30 de luma abaixo); o olho é o buraco de Preto-fuligem #1A1414 (26, 20, 20; luma 21). As 8 `_acordada`: as
+  mesmas rachaduras ABERTAS (desde a crítica de 04/12/2026, sempre 2 pixels de largura e 40% descendo 1; antes, 60% ganhavam 1 pixel) mais
+  as FENDAS DO DESPERTAR (iguais nas 8: o rasgo do peito, a testa partida, as costas ao longo da espinha e a frente das coxas; nunca nas
+  órbitas nem na boca): o miolo passou de 38 a 46 pixels para 98 a 141 por textura (medido nos PNG), o Carne-viva #B04A4F (176, 74, 79; luma 96) no Basalto-sujo e Vermelho-ferida #8E1B1B
+  (142, 27, 27; luma 51) nas outras (≥ 36 de luma da pedra), a língua de Carne-viva. O `gargula_olhos.png`: a Brasa #E2571E (226, 87, 30;
+  luma 112) e a Brasa-fraca #7A2A12.
+- **O dev:** a `VitrineDaGargula` (as 8 variantes e os traços `pose=`, `chifres=`, `asas=`, `cauda=`, `face=`, `olhos`, `maximo`, `minimo`
+  e os outros da `cumpre`; desde a crítica de 04/12/2026, `textura=K`, a textura K no lugar da da ordem); os roteiros `novo-gargula`, `novo-gargula-shader` e `novo-gargula-recon` (as linhas no 05 vão com a
+  integração, a D2).
+- **As provas:** os JUnit `AparenciaDaGargulaTest`, `PoseDaGargulaTest` (os pés no chão do modelo nas 4 poses em 20.000 UUIDs),
+  `ContaDoPlanarTest`, `TexturasDaGargulaTest` (criaturas) e `PoleirosDasGargulasTest` (ruinas); o pytest `lab/test_texturas_gargula.py`
+  (15 casos, a UV igual à do Java); os GameTests do `GameTestsGargula`: 10 verdes em 04/12/2026 às 15:24 e, com o ajuste da crítica, 14
+  verdes às 20:56.
+- **As medidas (04/12/2026, o GameTest no worktree `wt-novo-gargula`):**
+  - o planar e o golpe: o poleiro a 10 e o jogador a 12, o 1º golpe no tique 67 (o acordar leva 30); o poleiro a 40 e o jogador a 8 (a
+    espiral), no tique 127;
+  - a volta (de 22.700 a 24.100) e o poleiro quebrado: de PEDRA, no chão, no poleiro (±0,5) ou na borda;
+  - **o custo da pedra:** 40 gárgulas de pedra de dia, **0,111 ms por tique** (a régua: ≤ 0,5). A 1ª medida, com o tique inteiro a cada
+    tique, deu 1,330 ms (a régua furada): daí o tique da pedra parada;
+  - **a raridade, no mundo** (a semente 20261003, o `/dd novas estado 256` nas 2 rotatórias mais perto, só os chunks carregados): 2 gárgulas
+    num prédio (as 2 no telhado, em y 75) a até 256 da 1ª e 3 a até 256 da 2ª (2 numa torre, em y 163). O custo do passo da geração no log
+    (`[estatuas] o passo`, a cada 1.000 chunks com plantas) não saiu nas rodadas curtas: fica para a integração, no `novo-cidade`.
+- **As fotos** (04/12/2026, os roteiros `novo-gargula` e `novo-gargula-shader`, a semente 20261003; as legendas com as cores por nome e
+  número): `docs/design/estudos/topo-do-nether/nova-gargula-1-predio.jpg` (o prédio de verdade ao meio-dia, de longe e a 4 blocos, e a
+  torre), `nova-gargula-2-vitrine.jpg` (as 8 de pedra e acordadas, a meia-noite com os olhos de Brasa), `nova-gargula-3-poses.jpg` (as 4
+  poses, os chifres, a mais completa e a mais simples), `nova-gargula-4-noite.jpg` (o acordar, o planar, a volta, a pedra ao amanhecer) e
+  `nova-gargula-5-texturas.jpg` (as 17 texturas). Sem e com o shader.
+
+**A crítica de 04/12/2026 e o ajuste (o ramo `novo-gargula`, depois do f2a0197b).** As 8 correções, uma a uma:
+
+1. **"Golpeia, sobe e volta" não era o que o código faz** (a trava de coerência). O código segue a 3.4 da especificação aprovada pelo
+   dono ("do jeito que você propôs"): o ataque corpo a corpo, no ar ao lado do jogador, a cada segundo. O errado era o texto (a legenda 6
+   da prancha da noite e o resumo da frente). **Corrigido o texto, não o código** (o caminho b da crítica): o "mergulha, golpeia e sobe" é
+   o do dragão (2.4), e o pedido do dono para a gárgula é "descem planando e atacam". Se o dono quiser a gárgula também subindo entre os
+   golpes, é uma mudança pequena no `Gargula.cacar` (depois do golpe, subir 4 a 6 e mergulhar de novo), com o GameTest da subida.
+2. **A foto do golpe no escuro:** o roteiro da noite agora acorda a gárgula às 15.000 (o escuro, não o fim da tarde) e, com o jogador em
+   sobrevivência (a resistência III, para a vida cair sem matar), vira a câmera para ela (`tp ... facing entity`) e fotografa o golpe 2
+   vezes, com o `data get entity @s Health` e o `Pos` no log e o `/dd novas estado 8` (a posição dela) a cada foto; o inventário limpo
+   (`clear @s`) e, só para a foto, o bloco de luz invisível de nível 7 um bloco atrás da cabeça do jogador (nos olhos dele, 6: abaixo dos 8
+   que afastam). A gárgula da noite é de
+   Calcário-claro e com os olhos de Brasa (`textura=6 olhos`). A câmera é o próprio jogador (o roteiro não tem a 3ª pessoa): a foto mostra
+   a gárgula a menos de 2 blocos, do ponto de vista de quem apanha. **O facho, visto no jogo:** na 1ª rodada (04/12/2026, 21:51) o
+   jogador tinha o kit do mundo novo (4 tochas, a tocha na mão); quando a câmera virou para ela, a 7,3 blocos, ela recuou para mais de 8
+   e não golpeou (o `/dd novas estado 8` vazio, a vida em 20,0): é a regra 3.7 funcionando. O roteiro passou a limpar o inventário
+   (`clear @s`) antes do golpe. **O golpe, medido e sem foto (05/12/2026, 00:50):** com a luz 7 e o `brilho 1.0`, ela golpeou a ~1,04
+   bloco (ela em 400,09 200,0 27,5; o jogador em 400,5 200,0 28,46) e a vida caiu de 20 para 17,8; mas a foto, tirada com a câmera
+   colada nela, saiu escura e sem forma, e o passo para trás (`tp @s ^ ^ ^-1.6`, que segue a inclinação do olhar) levou o jogador para
+   fora da plataforma: ele caiu e as fotos seguintes da rodada sem shader viraram a tela da morte. Na prancha da noite, o 5º quadro
+   (ela descendo sobre o jogador, as asas abertas) leva o golpe medido na legenda, e a volta, o poleiro e a pedra ao amanhecer vêm da
+   rodada com o shader (a das 22:04, antes do passo). O roteiro passou a dar o passo na horizontal (`execute rotated ~ 0 run tp @s
+   ^ ^ ^-1.6`); a rodada não foi refeita (a fila da vaga, ~1 h).
+3. **As membranas pretas:** a causa era a da crítica (o plano de uma face só, a luz do lado de trás pela normal da frente). As costas dos
+   planos (acima, "O desenho"); a vitrine ganhou a foto das COSTAS das 8 (as membranas vistas por trás).
+4. **O acordar que não se via:** as rachaduras abertas em 2 pixels e as fendas do despertar (acima, "As texturas"); o miolo de ~3 vezes a
+   área. As 3 fotos do acordar de longe saíram; no lugar, o par de perto (a 3 blocos, pedra e acordada no mesmo ângulo, a vitrine) e, na
+   noite, a pedra de perto ao anoitecer e a acordada de perto às 15.000 (a 4 blocos).
+5. **As poses e os chifres** agora de Calcário-claro (167, 161, 150) (o `textura=6` da vitrine), com o nome de cada traço escrito na
+   prancha embaixo de cada uma (o `CustomName` não aparece: as fotos escondem o HUD) e as câmeras dos chifres e do máximo e do mínimo mais
+   altas e mais longe (o olho do espectador fica 1,62 acima do `tp`: a 2,8 blocos e com 5° para baixo, as do meio ficavam fora da foto).
+6. **Os GameTests que faltavam** (o `GameTestsGargula`, agora 14): `oFachoFazAGargulaRecuar` (a tocha na mão, o olhar nela),
+   `aLuzQueAcendeFazAGargulaRecuar` (o glowstone posto ao lado da cabeça com ela já caçando), `aQuartaGargulaNaoEscolheOJogador` (o teto de 3),
+   `oPoleiroAcesoElaPousaNaBordaEscura` (o bloco de luz 9 no poleiro e a saliência escura a 2) e, no `aGargulaDesceEmEspiral`, o ângulo da
+   descida real a cada tique acima do chão da espiral (≤ 70,5°).
+7. **A foto de frente no parapeito** ao meio-dia (a câmera no ar, do lado de fora da quina, a ~4 blocos).
+8. **O custo:** a cota semanal medida pelo `get_usage` no começo deste ajuste: 19% (Weekly, todos os modelos; o reinício em 10/12/2026);
+   no fim (05/12/2026, 00:55), 25% (os 6 pontos incluem as frentes do dragão e do anjo, que rodaram ao mesmo tempo). A cota da frente de antes (o f2a0197b) não foi medida e não se reconstrói. **Recusado, com o porquê:** o custo do
+   passo da geração (`[estatuas] o passo`) continua para a integração: o log só o escreve a cada 1.000 chunks com plantas, e os roteiros
+   curtos da frente não chegam lá; medir pede o roteiro longo da cidade (o `novo-cidade`).
+
+**As medidas do ajuste (04/12/2026; o build e o `:dev:runGametest` pela vaga às 20:53, BUILD SUCCESSFUL em 13 min 57 s; os 284 GameTests
+do dev verdes, os 14 da gárgula entre eles):**
+- o facho e a luz que acende: com ela a 4,85 no plano, no tique 51, a luz; em 100 tiques ela foi a 9,05 (o recuo de 4,20) e não golpeou
+  mais (os 2 testes deram os mesmos números: o mesmo cenário, e o recuo pelo UUID dos 2 caiu perto);
+- o teto: 4 acordadas em volta de 1 jogador, no máximo 3 caçando juntas em 300 tiques;
+- o poleiro aceso (a luz 9 no poleiro, 7 na saliência): de PEDRA, no chão, na saliência escura a 2 blocos;
+- a espiral (o poleiro a 40, o jogador a 8): a descida real mais íngreme 70,0° em 72 tiques de voo descendo acima do alvo + 4; o 1º golpe
+  no tique 127 (o mesmo de antes); o poleiro a 10: 41,7° em 12 tiques, o golpe no tique 67;
+- o custo da pedra: 40 de pedra de dia, 0,0684 ms por tique nesta rodada (a régua ≤ 0,5; antes, 0,111: a mesma conta, a máquina com
+  outra carga).
+
+Fim da 13.3.
+
+### 13.4 O anjo adormecido
+
+A frente do anjo escreve abaixo desta linha.
+
+A frente `novo-anjo` (04/12/2026; a especificação 08, 4.2 a 4.4, 6.3, 7.2 e 9; tudo PROPOSTA até o dono ver as fotos). Nada está no main.
+
+- **O comportamento** (`novas/anjo/`): o `AnjoAdormecido.passoDoServidor` (antes do `super.tick()`):
+  - a troca de pose pela hora (o `EstadoDaEstatua.acordada`, o mesmo relógio da gárgula), conferida no máximo 1 vez a cada 10 tiques
+    e SÓ num tique em que ninguém olha: o anjo nunca muda de pose na frente de ninguém; o `/dd novas acordar|petrificar` (o
+    `forcarAcordada`) desliga a troca pela hora;
+  - o alvo (`MetasDoAnjo.reverAlvo`, a cada 20 tiques, FORA das metas: o congelado fica sem IA pelo `isImmobile`): o jogador em
+    sobrevivência mais perto, a até 40 no plano e 64 na altura; perde a 64; ele não precisa ver o jogador;
+  - o OLHAR (`OlharSobreOAnjo`, a cada tique, com alvo ou com alguém a até 16): olhado se algum jogador não espectador e não cego (o
+    `BLINDNESS`, ou o `DARKNESS` no auge, ≥ 0,9) a até 128 tem algum dos 3 pontos (os olhos, o peito, os pés + 0,2) no cone de 80° (o
+    `LugarDeNascer.naTela`) do olhar de agora OU do previsto 2 tiques à frente (a variação do giro guardada por jogador, 1 vez por tique:
+    a A4), com o raio `VISUAL` livre (o vidro não esconde, a pedra esconde); a memória de 6 tiques; o orçamento de 64 raios por tique
+    (esgotado, conta como olhado: na dúvida, congela). No tique em que congela: a navegação para, o andar zera. A luz não entra;
+  - a `MetaDoAnjo` (descongelado): anda até o alvo a cada 10 tiques e golpeia a até 1,6 (a linha do golpe livre, a cada 25 tiques, o
+    som `anjo.golpe`); o passo (`anjo.passo`) só toca descongelado.
+- **A aparência** (`novas/aparencia/AparenciaDoAnjo`, pelo UUID, 11 sais `anjo/*`): a textura (8), as asas (inteiras 30%, 1 quebrada
+  35%, as 2 quebradas 20%, os tocos 15%), o rosto (o sereno 40%, o rachado 35%, o sem rosto 25%), o sono (as mãos nos olhos 20%, no
+  peito 30%, os braços caídos 30%, 1 braço estendido 20%), o antebraço quebrado (20%), o véu (35%), a cabeça inclinada (±0,30 rad;
+  reta abaixo de 0,10) e o tamanho (0,95 a 1,08). Medido no `AparenciaDoAnjoTest` (100.000 UUIDs): as chances a ±1,5 ponto, mais de 4.000
+  combinações e a mais comum em até 1%.
+- **O desenho** (`client/novas/anjo/`): a `CamadaDoAnjo` (128 × 64, a UV toda nossa: a túnica em 2 cubos, o torso, a cabeça com o véu,
+  as 3 faces em 2 metades de plano com a fenda atrás, os braços com o antebraço ou o toco, as asas com o osso, 2 penas em plano, a pena
+  rasgada e o toco), o `ModeloDoAnjo` e o `RenderizadorDoAnjo` (a escala 0,93 × o tamanho): o sono (as 4 poses), a noite (os pés, o
+  balanço da túnica, os braços que sobem de 16 a 3 blocos, as asas abertas, a cabeça que tomba e o rosto que RACHA AO MEIO a até 2,5:
+  as metades da face se afastam e a fenda aparece), o passo PRESO: congelado, o cliente não atualiza a fase do passo, os braços nem a
+  fenda (a pose fica no meio do movimento). O `/ddc tex expressao anjo sono|noite|passo|golpe|livre` força a pose nas fotos. Os
+  vértices MEDIDOS no jogo (`/ddc tex estado`, 04/12/2026, 17 anjos): de 300 a 340 por anjo; abaixo da régua de 430, por isso o corte de
+  longe da especificação não foi feito (o desvio: não havia o que cortar).
+- **As texturas** (`lab/texturas_nether/anjo.py`, `gera_texturas_nether.py --so anjo`; o `lab/test_texturas_anjo.py`, 18 casos): 8, a
+  pedra (o índice / 2: Mármore-encardido #B9B4A8 (185, 180, 168), luma 180; Calcário-cinza #8F8B83 (143, 139, 131), luma 139;
+  Granito-rosado-sujo #8A6F68 (138, 111, 104), luma 116; Pedra-de-túmulo #5F5D5A (95, 93, 90), luma 93) e o musgo seco (o índice % 2:
+  pouco ou muito; o tom a ≥ 30 de luma da pedra: Musgo-seco #6B6A3C (107, 106, 60), luma 103, no mármore e no calcário com pouco;
+  Musgo-seco-escuro #4C4B2A (76, 75, 42), luma 73, no calcário com muito e no granito; Musgo-seco-claro #8E8C55 (142, 140, 85), luma 136,
+  na pedra de túmulo); a sujeira escorrida e as rachaduras de Preto-fuligem #1A1414 (26, 20, 20), luma 21; a fenda: o miolo
+  Preto-fuligem e a borda Carne-viva #B04A4F (176, 74, 79), luma 96, ou, no granito e na pedra de túmulo (a Carne-viva fica a menos
+  de 30 deles), o Vermelho-ferida #8E1B1B (142, 27, 27), luma 51 (a C3; a fenda é pintada sem o grão, para a régua valer na cor
+  exata). Na 1ª rodada de fotos os riscos de sujeira compridos em todas as faces liam como buracos pretos: ficaram curtos (1 a 3) e
+  em 35 a 60% das faces, e as dobras da túnica mais claras (x0,90) e mais espaçadas.
+- **Onde aparece** (`ruinas/estatuas/LugaresDosAnjos`, pela semente do prédio com o sal `estatua/anjo`; o `LugaresDosAnjosTest`):
+  a IGREJA (75% sorteado; 1 ou 2; diante da fachada 40%, num lado 35% ou nos fundos 25%, a 2 blocos da parede, ou a 1 sem lugar a 2,
+  sempre a 1,5 ou mais do eixo da porta), a PRACA (50%; 1 ou 2 na calçada com 3 de ar) e o PARQUE (60%; 1 a 3 na calçada, fora do
+  chafariz). A fachada e os fundos da igreja são a 1ª e a última fileira (sem a borda do lote) com 3 ou mais blocos construídos na faixa
+  do eixo ±3, e um ponto CERCADO de construído nos 4 lados (sem contar a borda) é recusado: até 05/12/2026 a conta tomava a parede do
+  lote por fachada e punha o anjo DENTRO da nave, sobre os bancos (achado no mundo novo; o `aIgrejaNuncaDentro` prova nas 4 frentes e
+  3 tamanhos). MEDIDO sobre os prédios do `Arquiteto` (600 de cada, nas 4 frentes, 05/12/2026): a igreja (18 × 24) com anjo em 72,8%
+  (antes 62,8%; o resto não coube no lote), a praça (17 × 17) em 50,8%, o parque (24 × 24) em 59,7%.
+- **O custo do olhar** (MEDIDO no jogo, 04/12/2026, a rodada `novo-anjo`, `/dd novas olhar`): 1 anjo acordado, com alvo e olhado, numa
+  janela de 1.200 tiques: a média de 0,0233 ms por tique e o pior de 0,1251 ms (a 3ª rodada: 0,0239 e 0,1358); 1 raio por tique (o pior), longe do teto de 64. O
+  `OrcamentoDoOlhar` escreve a linha `[anjos] o olhar` no log a cada janela.
+- **As provas:** os JUnit `AparenciaDoAnjoTest`, `OlharSobreOAnjoTest` (o 79° vê e o 81° não, o previsto, a memória de 6, o cego, o
+  espectador, a parede, os 128, o orçamento esgotado), `TexturasDoAnjoTest` e `LugaresDosAnjosTest`; os GameTests `GameTestsAnjo` (um lote
+  cada: de dia é pedra; à noite, de costas, acorda e anda; olhado, não anda; congela em até 2 tiques depois do olhar (o teste vira o
+  jogador no tique 60 e confere no 62: a ordem entre o tique do teste e o do anjo não é fixa); a pedra esconde e o vidro não; basta 1
+  olhar e a memória solta; de costas, ele golpeia; desde 05/12/2026, ao amanhecer, olhado, segue acordado e só dorme de costas; a luz
+  não o afasta); a vitrine `/dd tex vitrine anjo` (as 8 texturas e os traços do
+  `AparenciaDoAnjo.cumpre`). O build inteiro verde e os GameTests verdes ("All 278 required tests passed", os 8 do anjo entre eles;
+  04/12/2026 23:32, pela vaga); com os 2 novos, 280 (05/12/2026 02:56).
+- **As fotos** (`mods/dev/roteiros/novo-anjo.txt` e `novo-anjo-shader.txt`; as pranchas `nova-anjo-*.jpg` em
+  `docs/design/estudos/topo-do-nether/`): as 8 texturas, as 4 poses do sono, os 3 rostos e o véu de perto, as asas, a noite, o passo, o
+  golpe (a fenda) e a PROVA DO OLHAR (a cena B: olhado, dorme; de costas por 3 s, acorda e anda; a foto o pega congelado; 3 s depois,
+  no mesmo lugar; o `/dd novas estado` grava DORMENTE e depois ACORDADO/CONGELADO). Desde 05/12/2026 também `nova-anjo-mundo.jpg`
+  (a igreja, a praça e o parque do mundo novo), `nova-anjo-longe.jpg` (48 e 64 blocos) e o olhar na igreja com a noite de verdade.
+
+**A revisão pela crítica (05/12/2026; os 9 itens da crítica independente do anjo).** Aplicados:
+
+1. **O xadrez nos tocos:** a ponta partida (o toco do antebraço e o da asa) é agora a pedra "de dentro" (x1,15), 1 lasca (x1,05) num
+   canto e 1 rachadura Preto-fuligem #1A1414 (26, 20, 20) ligada pelos lados (`rachadura_do_toco`, do meio para fora, com 1 dente); o
+   `test_os_tocos_sem_xadrez` proíbe a janela 2 × 2 alternada e o texel diferente de todos os vizinhos, e o
+   `test_a_regra_do_xadrez_pega_o_defeito_antigo` prova que a regra pega o desenho velho.
+2. **A fenda de longe:** a fenda é peça OPCIONAL (`registrar(..., true)`), ligada só com o rosto aberto (o golpe); os planos ficaram a
+   0,13 px um do outro (a fenda no z −4,12, as metades no −4,25; antes −4,02 e −4,06, a 0,04 px). As fotos de 48 e 64 blocos, sem e com o
+   Iris, não mostram o pontilhado (`nova-anjo-longe.jpg`, `nova-anjo-shader.jpg`). O limite: a janela do jogo de teste tem 854 × 480 e a
+   foto é parada; o tremor ao andar só se vê jogando (fica para a partida do dono).
+3. **A prova no mundo novo:** o `/dd novas ir_anjo igreja|praca|parque INDICE VISTA DIST ALT` (`mods/dev/.../IrNoAnjo.java`) leva a
+   câmera ao anjo gerado (a conta do `LugaresDosAnjos`, a até 8.000 blocos, nas vilas e nas metrópoles; se o anjo já está no mundo, pela
+   posição dele). Na 1ª rodada o anjo da igreja NÃO apareceu: a conta punha o ponto dentro da nave (o conserto está acima, em "Onde
+   aparece"). Na rodada de 05/12/2026 01:26 (sem o shader): o anjo da igreja (2539,5; 775,5) DORMENTE de dia e olhado à noite (o relógio
+   do jogo às 18.000, o jogador em sobrevivência); de costas 3 s: ACORDADO/CONGELADO em (2541,6; 782,4); de novo: em (2542,9; 783,9),
+   colado na câmera, com a fenda aberta. A praça (1053,5; 70; 2304,5) e o parque (−1979,5; 70; 8324,5): DORMENTE, gerados. Na rodada com
+   o Iris (01:33 a 01:40) o anjo chegou antes da 3ª foto e MATOU o jogador de teste ("slain by Sleeping Angel", às 01:38:59): o jogo com
+   o shader anda mais devagar entre os passos do roteiro. É a mecânica certa; a foto ficou na prancha.
+4. **Parado, dá medo:** as pálpebras subiram para as fileiras 2 e 3 do rosto, na pedra −40 de luma (o que já era: o Preto-fuligem só na
+   rachadura); as lágrimas ficaram com 4 texels (do canto do olho ao queixo) no tom de escorrido (a pedra −32); a barra da túnica desce
+   até o chão (`CamadaDoAnjo.BARRA_ATE_O_CHAO`, 1,25) e só a ponta dos pés (0,5 px) aparece. **Recusado em parte:** o pedestal rachado
+   não foi feito: a crítica deu as 2 saídas e a túnica até o chão resolve o mesmo defeito (os pés de boneco) sem mudar a altura do anjo
+   nem a caixa de colisão. O pedestal fica como proposta, se o dono quiser.
+5. **O custo da frente:** o `get_usage` da semanal (todos os modelos) marcava 26% no começo desta revisão (05/12/2026 ~01:00) e ainda 26% no fim
+   (05/12/2026 02:57: a leitura é em pontos inteiros, então a revisão custou menos de 1 ponto); as 3 frentes das criaturas correm juntas, então a parte só do anjo não se separa por essa leitura. A máquina: 4 rodadas de
+   fotos de 6 a 7 minutos cada (o anjo e o anjo com o Iris), 5 vagas leves de 1 a 3 minutos, o build inteiro (1 h 12 min 39 s, das 01:41 às 02:53) e 2 rodadas dos GameTests (1 a 2 min cada).
+6. **Os 2 GameTests novos:** `aoAmanhecerSoDormeSemOlhar` (acordado e olhado quando o relógio vira dia: segue acordado e congelado; de
+   costas, dorme na troca seguinte) e `aLuzNaoAfastaOAnjo` (um caminho de glowstone e tochas, a luz ≥ 13: acorda, tem alvo e anda).
+7. **A pergunta 2 da seção 14 da especificação 08** (o anjo volta ao lugar de origem?) agora traz o efeito escrito: hoje ele fica onde
+   parou, nunca some, e noite após noite os anjos se juntam na porta da base. É pergunta ao dono; nada mudou no código.
+8. **A face de baixo da mão** (a ponta do antebraço): os 3 dedos no gasto, os 2 vãos (−40) e a dobra da palma (x0,90) na última fileira.
+9. **"Congela no tique seguinte":** o texto dizia 1 tique e o teste confere no 62 depois de virar no 60; o texto agora diz "em até 2
+   tiques" e explica a ordem entre o tique do teste e o do anjo.
+
+O custo do olhar, de novo no jogo (05/12/2026, a 1ª rodada, 1.200 tiques): a média de 0,0219 ms e o pior de 0,1652 ms por tique. As
+digitais das cidades não mudam: o anjo é entidade, e a mudança do `LugaresDosAnjos` só mexe onde ele nasce. O build inteiro verde pela vaga (05/12/2026 02:53) e os GameTests:
+na 1ª rodada (02:55) 279 de 280, o `aParedeEscondeOVidroNao` falhou (o teste velho, sem mudança nesta revisão; o log não diz qual das
+2 conferências); na 2ª, sem mudar nada (02:56), "All 280 required tests passed". É um teste INSTÁVEL e fica anotado para conserto.
+O conserto (05/12/2026, na integração) está em 13.5: o defeito era do palco do teste, não do anjo.
+
+Fim da 13.4.
+
+### 13.5 A integração (o ramo `novo`, 05/12/2026)
+
+- **O ramo:** `novo`, saído do `novo-base`, com os merges do `novo-dragao` (`4116d6d2`), do `novo-gargula` (`c62baf13`) e do `novo-anjo`
+  (`72aa0cc3`). Nada está no main.
+- **O 45º expresso** (o trem `f32b8b5e`, o merge de `72aa0cc3`; o relatório `relatorio-expresso-45.md` na pasta do trem,
+  `C:\Users\pedro\.devilsden-build\wt-alpha-trem-build`): o build inteiro verde pela vaga1 (das 03:00 às 04:14 de 05/12/2026, 73 min
+  58 s), **1.972 testes, 0 falhas, 0 erros, 2 pulados** (atmosfera 65, carros 388, criaturas 288, decoração 217, dev 94, gráficos 34,
+  núcleo 10, ruínas 820, terra 56). As digitais: as 87 linhas `[medida]` (222 números de 64 bits) **idênticas às do `76cc34f0`, 0
+  sumidas e 0 novas** (conferido número a número em 05/12/2026; o relatório compara com a base mais velha `7b5bf2fb` e por isso lista 8
+  "novas", que já estavam no `76cc34f0`). Os gerados contra o main: lang ~2, loot_tables +3, sounds.json ~1, tags +1, textures +33.
+- **Os GameTests do expresso:** 299 de 300 (o anjo 10, o dragão 8, a gárgula 14 e a base das novas 6 entre eles); falhou o
+  `aParedeEscondeOVidroNao` ("congelou atrás da pedra"), o mesmo que já tinha falhado 1 vez em 2 rodadas sem mudança na frente do anjo
+  (13.4).
+- **A causa, MEDIDA (05/12/2026, 04:22):** 30 cópias do palco do teste, cada uma num lote, com a posição do anjo e o que cada jogador
+  do mundo via no tique 40. Em **10 das 30** o anjo congelou entre os tiques 35 e 40, e em TODAS ele estava no mesmo lugar: (−0,58; 0,00;
+  7,21) relativos, FORA do chão de pedra e AO LADO da ponta da parede. O chão e a parede tinham 5 de largura (x 0 a 4) e o mundo plano em
+  volta fica 2 abaixo do chão: o anjo descia e contornava a parede pela ponta, e o olho dele ficava à vista do jogador (o raio livre,
+  dentro do cone). Nas outras 20 ele ainda não tinha chegado lá (de −0,57 a 0,09 no x, de 5,9 a 7,0 no z). As outras hipóteses caíram pela
+  mesma medida: 1 jogador só no mundo em todas as 30 (nenhum jogador falso de outro teste por perto), o giro dele assentado (180,0 / 0,0)
+  e a luz fora da conta do olhar. O acaso é a hora em que o anjo pega o alvo (a cada 20 tiques, pelo `gameTime` e pelo id da entidade):
+  de 0 a 19 tiques de atraso decidem se ele chega à ponta da parede antes do tique 40. **O anjo estava certo** (fora da sombra da parede,
+  ele é visto e congela): o defeito era do palco.
+- **O conserto (o teste, não o anjo):** o 6 roda numa CAIXA de pedra (`GameTestsAnjo.caixa`: as paredes dos lados em x 0 e x 4 e as das
+  pontas em z 0 e z 13, y 2 a 5); o vão de dentro (x 1 a 3) é todo coberto pela parede de z 7, então o anjo só chega à parede, nunca ao
+  lado dela. O que o teste prova não afrouxou: além de não congelar atrás da pedra, o anjo agora tem de ter ANDADO pelo menos 1,5 bloco
+  no tique 40 ("a pedra esconde: ele anda"), e congela atrás do vidro no 60; as mensagens de falha dizem onde ele está. A prova: as 30
+  cópias com a caixa, 30 de 30 verdes (05/12/2026, 04:24 a 04:26, mais o próprio 6; na mesma rodada, com os 30 lotes a mais mudando o lugar de cada teste, o `GameTestsE4.oPiglinAchaOAbrigo` caiu, 329 de 330: SEM_ABRIGO com 39 buscas sem lugar, o sorteio das buscas já anotado em 11.7; fora desta mudança), e as 4 rodadas seguidas do `:dev:runGametest` pela vaga: **"All 300 required tests passed" nas 4** (05/12/2026 às 04:29, 04:30, 04:32 e 04:33; os logs `novo-base-gt-rodada1.log` a `-rodada4.log`, com os `junit.xml`, em `C:\Users\pedro\.devilsden-build`).
+
 Vizinhos: [[00-mapa]] · [[23-o-som]] (os sons da criatura, a V6) · [[07-a-atmosfera]] (o Medo e o vento, a S2) · [[24-os-graficos]] (a
-criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
+criatura com o Sodium e o Iris) · a retexturização dos mobs do Nether, 12: `docs/design/estudos/topo-do-nether/06-retexturizacao-especificacao.md` · as criaturas novas, 13: `docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md` · [[05-ferramentas-de-teste]] (o dev e os roteiros) · [[04-os-mods-do-pack]] · a lição
 [[../aprendizados/a-base-nova-confere-todas-as-emendas]] (a emenda das ações com a base, nos dois lados)   Origem: [[pedido-alpha-jogavel]] ·
 [[virus-noturno-e-dia-z]] · [[sem-mobs-comuns]] · [[medido-no-jogo-vale]]
