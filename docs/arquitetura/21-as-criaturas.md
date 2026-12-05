@@ -4136,6 +4136,145 @@ A preencher.
 
 A frente da gárgula escreve abaixo desta linha.
 
+A frente `novo-gargula` (04/12/2026, saída do `novo-base`; o pedido do dono: "as três juntas, do jeito que você propôs"). Tudo PROPOSTA
+até o dono jogar; as cores pelo nome e pelo número (o dono é daltônico).
+
+- **O comportamento** (`novas/gargula/Gargula`, a máquina de estados no `tick` do servidor; os números em `ParametrosDaGargula`):
+  - PEDRA → ACORDANDO pelo `EstadoDaEstatua` (a janela do `NoiteDoNether.emPanico`, a bolha do início, o Pacífico), conferido a cada 10
+    tiques escalonados pelo UUID (o acordar atrasa no máximo 0,5 s); 30 tiques de transição e o `gargula.acordar`; ACORDADA pousada no
+    poleiro, vigiando (a cabeça segue o jogador a até 16).
+  - O alvo, a cada 20 tiques: o jogador em sobrevivência a até 40 no plano, com a linha VISUAL livre do olho DEBRUÇADO dela (o olho 0,6
+    para o lado dele: do meio do bloco do poleiro, a linha para quem está no pé do prédio passaria pelo próprio bloco) aos olhos dele, fora
+    da luz, num chunk com as entidades rodando, e no máximo 3 gárgulas no mesmo jogador.
+  - O planar pela velocidade direta, 0,5 bloco por tique, pela conta pura `ContaDoPlanar` (a A7: a reta até 70° de descida; mais íngreme, a
+    espiral de raio 3 a 5 pelo UUID em volta do eixo do alvo, a 70°, até a descida caber, nunca abaixo do alvo + 4). O controle do voo é o
+    `ControleDoVooDaGargula` (o `FlyingMoveControl` do jogo, que fica quieto no voo direto: o dele, parado, desliga o `noGravity`). Sem a
+    linha COLLIDER livre, a `FlyingPathNavigation` (sem abrir porta).
+  - O golpe: o dano 4 a cada 20 tiques, a até 2 no plano e 2,2 na altura, com a `Percepcao.linhaDoGolpe`, o `gargula.golpe`. **Ela fica no
+    ar ao lado do jogador, à altura do peito dele, e golpeia a cada segundo** (a 3.4 da especificação: o ataque "no chão", corpo a corpo,
+    voando baixo); NÃO sobe depois do golpe: o "mergulha, golpeia e sobe" é o do dragão (2.4). Cada golpe que acerta zera a conta dos 30 s,
+    e ela só larga o jogador pela volta do relógio (22.500 + a rampa), pelo alvo que deixa de valer (o espectador, o criativo, a morte, mais
+    de 60 no plano) ou por 30 s sem acertar; aí larga (5 s sem procurar) e volta a vigiar no poleiro; o alvo num chunk sem as entidades
+    rodando (a B9): larga e volta. (A legenda da 1ª prancha da noite e o resumo da frente diziam "golpeia, sobe e volta": estava errado, e
+    foi corrigido na crítica de 04/12/2026; veja abaixo.)
+  - A luz (3.7): o alvo com a luz ≥ 8 nos olhos não é escolhido; já no alvo, a luz nos olhos dele ou o FACHO dela: o recuo de 4 a 6 blocos
+    (UUID) para longe dele e a espera de 3 a 5 s (UUID); os pés na luz: o freio de 30 a 50% (`LuzQueAfasta`).
+  - A volta (3.5): de 22.500 + a rampa (ou 60 s sem alvo): sobe reto 0,3/tique até o poleiro + 2, segue em linha reta acima dele (a batida
+    na parede sobe mais 4, até +16), desce 0,2/tique e encaixa no centro do bloco com o giro de origem; com 40 s sem chegar, a navegação do
+    voo. O poleiro quebrado: a borda firme mais perto a até 6 (o apoio firme e 2 de ar); aceso: a escura a até 8; nenhuma: o chão onde ela
+    está.
+  - A pedra (3.6): a janela fechada, pousada → PETRIFICANDO (30 tiques, o `gargula.petrificar`) → PEDRA; fora do pouso, a gravidade de volta,
+    cai a prumo e só petrifica com o `onGround` (nada flutuando).
+  - **Desvio da especificação (3.1), registrado:** o alvo, o planar, o golpe, a volta, a vigia e o recuo NÃO são metas separadas: rodam na
+    máquina de estados do `tick`, porque na pedra e nas transições o `isImmobile` desliga as metas (e o acordar precisa rodar ali) e porque
+    o planar é tique a tique pela velocidade, como o `VooDoDragao`. O golpe não usa o `MeleeAttackGoal`: a mesma cadência (20 tiques) e a
+    mesma linha. O `MetasDaGargula` registra só o boiar na água.
+  - **O tique da pedra parada** (a seção 10): no servidor, a estátua de pedra com o apoio embaixo roda o tique inteiro 1 vez em 20 (o fogo, o
+    vazio, a física); nos outros, nada (o apoio é conferido a cada tique: sem ele, o tique inteiro, e ela cai).
+  - O gancho dos testes: `Gargula.bolhaDosTestes` (nulo no jogo; o mundo dos GameTests não é do tipo do ermo).
+- **Onde aparece** (`ruinas/estatuas/PoleirosDasGargulas`, a conta pura, o sorteio próprio pela semente do prédio e o sal
+  `estatua/gargula`, um `SplittableRandom` novo: o da planta não é tocado): o estado ≥ 0,4; as chances da 7.2 (a IGREJA 70%, a TORRE 30%,
+  o EDIFICIO 25%, o HOSPITAL, a ESCOLA, o BANCO, a DELEGACIA, a ESTACAO e o SHOPPING 20%, o SOBRADO 10%); de 1 a 2 (a igreja até 3); o canto
+  (50%: no quadrante do canto, a coluna mais alta do `Volume`, no empate a mais para o canto), o meio de uma borda (30%: a 1ª coluna do
+  telhado de fora para dentro na linha do meio) ou o degrau da torre escalonada (20%: a beira do telhado de baixo com a parede da torre, 3
+  ou mais acima, a até 4 colunas; sem degrau, um canto); nunca o canto do lote; a faixa do topo do `Volume` + 1 ao piso + 4; o giro para
+  fora (do centro à coluna) com ±15°. **Nenhum bloco muda** (só entidades): as digitais não mudam por esta frente.
+- **O desenho** (o cliente, `client/novas/gargula/`): a `CamadaDaGargula` (128 × 64, 1 pixel por unidade; o lado direito é o espelho; os
+  planos que se veem por trás, as 4 membranas, as orelhas, a barba, a língua e as garras, têm as COSTAS: a cópia virada meia volta, com a
+  mesma área da textura espelhada, 0,1 unidade atrás, para a luz do lado de trás usar a normal certa), o
+  `ModeloDaGargula` (`HierarchicalModel`, as peças ligáveis pelo `PecasLigaveis`), a `PoseDaGargula` (a conta pura no main: as 4 poses de
+  pedra com os pés SEMPRE no bloco, o `apoiar` desce o quadril até a sola mais baixa tocar o chão e centra os apoios, nada além da
+  beirada; a pose viva agachada, andando, voando, o golpe), o `RenderizadorDaGargula` (a textura de pedra ou a `_acordada`, trocada na
+  metade dos 30 tiques do acordar e do petrificar; a pose suavizada τ = 4 tiques; o corte de longe a 48: a face, as garras, a língua e a
+  barba) e a `CamadaDosOlhosDaGargula` (o `RenderType.eyes` do `gargula_olhos.png`, só nos sorteados, 1 de 3, e só acordada).
+- **A aparência** (`AparenciaDaGargula`, pelo UUID): a textura 1 de 8 (4 pedras × 2 rachaduras); os chifres (nenhum 15%, curtos 25%, curvos
+  25%, de bode 20%, um quebrado 15%); o focinho comprido 40%; as orelhas 35%; a barba 20%; a língua 25%; a face (a careta, a boca, os olhos
+  vazios); as asas (abertas 40%, a capa 35%, uma quebrada 25%); a cauda (inteira 60%, o cotoco 25%, sem 15%); a pose 1 de 4; os olhos 1 de
+  3; a escala 0,90 a 1,10; o giro da cabeça ±0,35 rad. Os vértices pela conta: de **396 a 660** (eram 380 a 620 antes das costas dos
+  planos, a crítica de 04/12/2026: 24 por cubo, 4 pela face, 8 pelos outros planos).
+- **As texturas** (`lab/texturas_nether/gargula.py`, tudo gerado do zero, nada da Mojang): as 4 pedras Basalto-sujo #3A393B (58, 57, 59;
+  luma 57), Pedra-de-telhado #5B5955 (91, 89, 85; luma 89), Arenito-encardido #8E7D62 (142, 125, 98; luma 127) e Calcário-claro #A7A196
+  (167, 161, 150; luma 161), manchadas em 3 tons, com o encardido e as arestas gastas; P1 as rachaduras finas, P2 a pedra lascada; a
+  rachadura é a pedra x0,45 (≥ 30 de luma abaixo); o olho é o buraco de Preto-fuligem #1A1414 (26, 20, 20; luma 21). As 8 `_acordada`: as
+  mesmas rachaduras ABERTAS (desde a crítica de 04/12/2026, sempre 2 pixels de largura e 40% descendo 1; antes, 60% ganhavam 1 pixel) mais
+  as FENDAS DO DESPERTAR (iguais nas 8: o rasgo do peito, a testa partida, as costas ao longo da espinha e a frente das coxas; nunca nas
+  órbitas nem na boca): o miolo passou de 38 a 46 pixels para 98 a 141 por textura (medido nos PNG), o Carne-viva #B04A4F (176, 74, 79; luma 96) no Basalto-sujo e Vermelho-ferida #8E1B1B
+  (142, 27, 27; luma 51) nas outras (≥ 36 de luma da pedra), a língua de Carne-viva. O `gargula_olhos.png`: a Brasa #E2571E (226, 87, 30;
+  luma 112) e a Brasa-fraca #7A2A12.
+- **O dev:** a `VitrineDaGargula` (as 8 variantes e os traços `pose=`, `chifres=`, `asas=`, `cauda=`, `face=`, `olhos`, `maximo`, `minimo`
+  e os outros da `cumpre`; desde a crítica de 04/12/2026, `textura=K`, a textura K no lugar da da ordem); os roteiros `novo-gargula`, `novo-gargula-shader` e `novo-gargula-recon` (as linhas no 05 vão com a
+  integração, a D2).
+- **As provas:** os JUnit `AparenciaDaGargulaTest`, `PoseDaGargulaTest` (os pés no chão do modelo nas 4 poses em 20.000 UUIDs),
+  `ContaDoPlanarTest`, `TexturasDaGargulaTest` (criaturas) e `PoleirosDasGargulasTest` (ruinas); o pytest `lab/test_texturas_gargula.py`
+  (15 casos, a UV igual à do Java); os GameTests do `GameTestsGargula`: 10 verdes em 04/12/2026 às 15:24 e, com o ajuste da crítica, 14
+  verdes às 20:56.
+- **As medidas (04/12/2026, o GameTest no worktree `wt-novo-gargula`):**
+  - o planar e o golpe: o poleiro a 10 e o jogador a 12, o 1º golpe no tique 67 (o acordar leva 30); o poleiro a 40 e o jogador a 8 (a
+    espiral), no tique 127;
+  - a volta (de 22.700 a 24.100) e o poleiro quebrado: de PEDRA, no chão, no poleiro (±0,5) ou na borda;
+  - **o custo da pedra:** 40 gárgulas de pedra de dia, **0,111 ms por tique** (a régua: ≤ 0,5). A 1ª medida, com o tique inteiro a cada
+    tique, deu 1,330 ms (a régua furada): daí o tique da pedra parada;
+  - **a raridade, no mundo** (a semente 20261003, o `/dd novas estado 256` nas 2 rotatórias mais perto, só os chunks carregados): 2 gárgulas
+    num prédio (as 2 no telhado, em y 75) a até 256 da 1ª e 3 a até 256 da 2ª (2 numa torre, em y 163). O custo do passo da geração no log
+    (`[estatuas] o passo`, a cada 1.000 chunks com plantas) não saiu nas rodadas curtas: fica para a integração, no `novo-cidade`.
+- **As fotos** (04/12/2026, os roteiros `novo-gargula` e `novo-gargula-shader`, a semente 20261003; as legendas com as cores por nome e
+  número): `docs/design/estudos/topo-do-nether/nova-gargula-1-predio.jpg` (o prédio de verdade ao meio-dia, de longe e a 4 blocos, e a
+  torre), `nova-gargula-2-vitrine.jpg` (as 8 de pedra e acordadas, a meia-noite com os olhos de Brasa), `nova-gargula-3-poses.jpg` (as 4
+  poses, os chifres, a mais completa e a mais simples), `nova-gargula-4-noite.jpg` (o acordar, o planar, a volta, a pedra ao amanhecer) e
+  `nova-gargula-5-texturas.jpg` (as 17 texturas). Sem e com o shader.
+
+**A crítica de 04/12/2026 e o ajuste (o ramo `novo-gargula`, depois do f2a0197b).** As 8 correções, uma a uma:
+
+1. **"Golpeia, sobe e volta" não era o que o código faz** (a trava de coerência). O código segue a 3.4 da especificação aprovada pelo
+   dono ("do jeito que você propôs"): o ataque corpo a corpo, no ar ao lado do jogador, a cada segundo. O errado era o texto (a legenda 6
+   da prancha da noite e o resumo da frente). **Corrigido o texto, não o código** (o caminho b da crítica): o "mergulha, golpeia e sobe" é
+   o do dragão (2.4), e o pedido do dono para a gárgula é "descem planando e atacam". Se o dono quiser a gárgula também subindo entre os
+   golpes, é uma mudança pequena no `Gargula.cacar` (depois do golpe, subir 4 a 6 e mergulhar de novo), com o GameTest da subida.
+2. **A foto do golpe no escuro:** o roteiro da noite agora acorda a gárgula às 15.000 (o escuro, não o fim da tarde) e, com o jogador em
+   sobrevivência (a resistência III, para a vida cair sem matar), vira a câmera para ela (`tp ... facing entity`) e fotografa o golpe 2
+   vezes, com o `data get entity @s Health` e o `Pos` no log e o `/dd novas estado 8` (a posição dela) a cada foto; o inventário limpo
+   (`clear @s`) e, só para a foto, o bloco de luz invisível de nível 7 um bloco atrás da cabeça do jogador (nos olhos dele, 6: abaixo dos 8
+   que afastam). A gárgula da noite é de
+   Calcário-claro e com os olhos de Brasa (`textura=6 olhos`). A câmera é o próprio jogador (o roteiro não tem a 3ª pessoa): a foto mostra
+   a gárgula a menos de 2 blocos, do ponto de vista de quem apanha. **O facho, visto no jogo:** na 1ª rodada (04/12/2026, 21:51) o
+   jogador tinha o kit do mundo novo (4 tochas, a tocha na mão); quando a câmera virou para ela, a 7,3 blocos, ela recuou para mais de 8
+   e não golpeou (o `/dd novas estado 8` vazio, a vida em 20,0): é a regra 3.7 funcionando. O roteiro passou a limpar o inventário
+   (`clear @s`) antes do golpe. **O golpe, medido e sem foto (05/12/2026, 00:50):** com a luz 7 e o `brilho 1.0`, ela golpeou a ~1,04
+   bloco (ela em 400,09 200,0 27,5; o jogador em 400,5 200,0 28,46) e a vida caiu de 20 para 17,8; mas a foto, tirada com a câmera
+   colada nela, saiu escura e sem forma, e o passo para trás (`tp @s ^ ^ ^-1.6`, que segue a inclinação do olhar) levou o jogador para
+   fora da plataforma: ele caiu e as fotos seguintes da rodada sem shader viraram a tela da morte. Na prancha da noite, o 5º quadro
+   (ela descendo sobre o jogador, as asas abertas) leva o golpe medido na legenda, e a volta, o poleiro e a pedra ao amanhecer vêm da
+   rodada com o shader (a das 22:04, antes do passo). O roteiro passou a dar o passo na horizontal (`execute rotated ~ 0 run tp @s
+   ^ ^ ^-1.6`); a rodada não foi refeita (a fila da vaga, ~1 h).
+3. **As membranas pretas:** a causa era a da crítica (o plano de uma face só, a luz do lado de trás pela normal da frente). As costas dos
+   planos (acima, "O desenho"); a vitrine ganhou a foto das COSTAS das 8 (as membranas vistas por trás).
+4. **O acordar que não se via:** as rachaduras abertas em 2 pixels e as fendas do despertar (acima, "As texturas"); o miolo de ~3 vezes a
+   área. As 3 fotos do acordar de longe saíram; no lugar, o par de perto (a 3 blocos, pedra e acordada no mesmo ângulo, a vitrine) e, na
+   noite, a pedra de perto ao anoitecer e a acordada de perto às 15.000 (a 4 blocos).
+5. **As poses e os chifres** agora de Calcário-claro (167, 161, 150) (o `textura=6` da vitrine), com o nome de cada traço escrito na
+   prancha embaixo de cada uma (o `CustomName` não aparece: as fotos escondem o HUD) e as câmeras dos chifres e do máximo e do mínimo mais
+   altas e mais longe (o olho do espectador fica 1,62 acima do `tp`: a 2,8 blocos e com 5° para baixo, as do meio ficavam fora da foto).
+6. **Os GameTests que faltavam** (o `GameTestsGargula`, agora 14): `oFachoFazAGargulaRecuar` (a tocha na mão, o olhar nela),
+   `aLuzQueAcendeFazAGargulaRecuar` (o glowstone posto ao lado da cabeça com ela já caçando), `aQuartaGargulaNaoEscolheOJogador` (o teto de 3),
+   `oPoleiroAcesoElaPousaNaBordaEscura` (o bloco de luz 9 no poleiro e a saliência escura a 2) e, no `aGargulaDesceEmEspiral`, o ângulo da
+   descida real a cada tique acima do chão da espiral (≤ 70,5°).
+7. **A foto de frente no parapeito** ao meio-dia (a câmera no ar, do lado de fora da quina, a ~4 blocos).
+8. **O custo:** a cota semanal medida pelo `get_usage` no começo deste ajuste: 19% (Weekly, todos os modelos; o reinício em 10/12/2026);
+   no fim (05/12/2026, 00:55), 25% (os 6 pontos incluem as frentes do dragão e do anjo, que rodaram ao mesmo tempo). A cota da frente de antes (o f2a0197b) não foi medida e não se reconstrói. **Recusado, com o porquê:** o custo do
+   passo da geração (`[estatuas] o passo`) continua para a integração: o log só o escreve a cada 1.000 chunks com plantas, e os roteiros
+   curtos da frente não chegam lá; medir pede o roteiro longo da cidade (o `novo-cidade`).
+
+**As medidas do ajuste (04/12/2026; o build e o `:dev:runGametest` pela vaga às 20:53, BUILD SUCCESSFUL em 13 min 57 s; os 284 GameTests
+do dev verdes, os 14 da gárgula entre eles):**
+- o facho e a luz que acende: com ela a 4,85 no plano, no tique 51, a luz; em 100 tiques ela foi a 9,05 (o recuo de 4,20) e não golpeou
+  mais (os 2 testes deram os mesmos números: o mesmo cenário, e o recuo pelo UUID dos 2 caiu perto);
+- o teto: 4 acordadas em volta de 1 jogador, no máximo 3 caçando juntas em 300 tiques;
+- o poleiro aceso (a luz 9 no poleiro, 7 na saliência): de PEDRA, no chão, na saliência escura a 2 blocos;
+- a espiral (o poleiro a 40, o jogador a 8): a descida real mais íngreme 70,0° em 72 tiques de voo descendo acima do alvo + 4; o 1º golpe
+  no tique 127 (o mesmo de antes); o poleiro a 10: 41,7° em 12 tiques, o golpe no tique 67;
+- o custo da pedra: 40 de pedra de dia, 0,0684 ms por tique nesta rodada (a régua ≤ 0,5; antes, 0,111: a mesma conta, a máquina com
+  outra carga).
+
 Fim da 13.3.
 
 ### 13.4 O anjo adormecido
