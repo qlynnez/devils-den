@@ -15,6 +15,15 @@ ate 64 blocos no 1o arquivo com o relogio em 12.000 ou mais sao a coorte, e cada
 os abrigados, os fora do abrigo pelo ESTADO (nem ABRIGADO nem SEM_ABRIGO), os SEM_ABRIGO, os ausentes (com o destino: o motivo e a causa
 dos removidos, ou "fora do raio"). Os que ja estavam cobertos no crepusculo (o abrigo a ate 2 blocos de onde estavam em 12.000) se separam
 dos que correram. Os parados: o mesmo lugar (a ate 0,5 bloco) por 20 s ou mais fora do ABRIGADO. O ghast: a altura de cada arquivo.
+
+A RARIDADE DO DRAGAO (a frente novo-dragao, 04/12/2026; a especificacao 08, 9.6): com `--raridade`, le a serie de nether.json que o
+`/dd nether contagem RAIO NOME` grava (o roteiro novo-dragao-raridade: NOME = <prefixo><ponto>_<NN>) e conta, por ponto e no total, os
+vivos de cada tipo (o por_tipo: o dragao e' o devilsden_criaturas:dragao_deformado) e a razao media de dragoes / media de ghasts. A regua
+(PROPOSTA) e' de 0,25 a 0,45.
+
+    python lab/mede_noite_nether.py --raridade <pasta saida> <prefixo>   ex.: ... C:/Users/pedro/.devilsden-build-novo-dragao/run/saida nova_dragao_rar_
+
+Escreve <pasta saida>/<prefixo>raridade.json.
 """
 import glob
 import json
@@ -28,7 +37,63 @@ except Exception:  # noqa: BLE001
     pass
 
 
+DRAGAO = "devilsden_criaturas:dragao_deformado"
+GHAST = "minecraft:ghast"
+REGUA_DA_RARIDADE = (0.25, 0.45)
+
+
+def raridade(pasta, prefixo):
+    """A raridade do dragao: a media dos vivos por tipo, por ponto e no total, e a razao dragoes / ghasts."""
+    leituras = []
+    for d in sorted(glob.glob(os.path.join(pasta, prefixo + "*"))):
+        f = os.path.join(d, "nether.json")
+        if os.path.isfile(f):
+            with open(f, encoding="utf-8") as h:
+                o = json.load(h)
+            nome = os.path.basename(d)[len(prefixo):]
+            ponto = nome.rsplit("_", 1)[0] if "_" in nome else nome
+            leituras.append((ponto, o.get("por_tipo", {}), o.get("marcados_por_tipo", {})))
+    if not leituras:
+        print("nenhum nether.json em", pasta, "com o prefixo", prefixo)
+        return None
+    pontos = {}
+    for ponto, por_tipo, marcados in leituras:
+        p = pontos.setdefault(ponto, {"leituras": 0, "dragoes": [], "ghasts": [], "dragoes_marcados": []})
+        p["leituras"] += 1
+        p["dragoes"].append(por_tipo.get(DRAGAO, 0))
+        p["ghasts"].append(por_tipo.get(GHAST, 0))
+        p["dragoes_marcados"].append(marcados.get(DRAGAO, 0))
+
+    def media(v):
+        return round(sum(v) / len(v), 3) if v else 0.0
+
+    def razao(d, g):
+        return round(d / g, 3) if g else None
+
+    por_ponto = {}
+    td, tg = [], []
+    for ponto, p in pontos.items():
+        md, mg = media(p["dragoes"]), media(p["ghasts"])
+        por_ponto[ponto] = {"leituras": p["leituras"], "media_dragoes": md, "media_ghasts": mg, "razao": razao(md, mg),
+                            "max_dragoes": max(p["dragoes"]), "media_dragoes_marcados": media(p["dragoes_marcados"])}
+        td += p["dragoes"]
+        tg += p["ghasts"]
+    md, mg = media(td), media(tg)
+    r = razao(md, mg)
+    resumo = {"prefixo": prefixo, "leituras": len(leituras), "por_ponto": por_ponto, "media_dragoes": md, "media_ghasts": mg, "razao": r,
+              "regua_proposta": list(REGUA_DA_RARIDADE),
+              "passa": r is not None and REGUA_DA_RARIDADE[0] <= r <= REGUA_DA_RARIDADE[1]}
+    saida = os.path.join(pasta, prefixo + "raridade.json")
+    with open(saida, "w", encoding="utf-8") as h:
+        json.dump(resumo, h, ensure_ascii=False, indent=1)
+    print(json.dumps(resumo, ensure_ascii=False, indent=1))
+    print("gravado:", saida)
+    return resumo
+
+
 def main():
+    if len(sys.argv) >= 4 and sys.argv[1] == "--raridade":
+        return 0 if raridade(sys.argv[2], sys.argv[3]) is not None else 1
     if len(sys.argv) < 3:
         print(__doc__)
         return 2

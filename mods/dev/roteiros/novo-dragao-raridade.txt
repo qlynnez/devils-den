@@ -1,0 +1,434 @@
+# As criaturas novas, a RARIDADE DO DRAGAO, a REVISAO de 04/12/2026 (a critica 2 da frente novo-dragao; a especificacao 08, 2.6 e 9.6).
+# A 1a rodada leu 30 vezes a cada 10 s (6.000 tiques por ponto = 1 janela do u do dragao, o DRAGAO_JANELA): 1 sorteio por ponto, nao a
+# regra. Agora, em cada um dos 6 pontos, 12 JANELAS: o /dd dragao pular 6000 (o relogio do jogo, a janela seguinte), os dragoes e os
+# ghasts tirados (o kill: o diretor repoe os ALVOS da janela nova, sem a sobra da anterior) e, 20 s depois, o /dd nether contagem 128.
+# A serie vai ao lab/mede_noite_nether.py --raridade (o prefixo nova_dragao_rar2_). No fim, na metropole, 8 janelas SEM o kill (o
+# prefixo nova_dragao_acu_): o que o jogador parado ve, com a sobra (o dragao so some a mais de 128).
+# A regua (PROPOSTA): a media de dragoes vivos / a de ghasts vivos entre 0,25 e 0,45 (o alvo da 2.6 e' ghasts / 3, sem arredondar).
+limite 75
+distancia 12
+mundo teste_novo_dragao_raridade2 20261003 normal
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando gamerule criaturasDaNoite false
+comando weather clear
+comando time set 6000
+comando gamemode creative
+comando dd nether pausar off
+comando execute at @s run tp @s ~200 ~40 ~
+sincronizar 6000
+esperar 60
+esperar 60
+# ---------------------------------------------------------------- metropole
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_metropole_12
+# ---------------------------------------------------------------- vila
+comando dd ir_povoado vila 3 0 30
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vila_12
+# ---------------------------------------------------------------- deserto_queimado
+comando dd nether ir_longe deserto_queimado 300
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_deserto_queimado_12
+# ---------------------------------------------------------------- vulcao
+comando dd nether ir_longe vulcao_borda 300
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_vulcao_12
+# ---------------------------------------------------------------- floresta_morta
+comando dd nether ir_longe floresta_morta 300
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_floresta_morta_12
+# ---------------------------------------------------------------- leito_seco
+comando dd nether ir_longe leito_seco 300
+sincronizar 6000
+esperar 200
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_01
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_02
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_03
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_04
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_05
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_06
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_07
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_08
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_09
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_10
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_11
+comando kill @e[type=devilsden_criaturas:dragao_deformado]
+comando kill @e[type=minecraft:ghast]
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_rar2_leito_seco_12
+# ---------------------------------------------------------------- a sobra: a metropole, 8 janelas sem o kill
+comando dd ir_povoado metropole 3 0 30
+sincronizar 6000
+esperar 200
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_01
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_02
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_03
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_04
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_05
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_06
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_07
+comando dd dragao pular 6000
+esperar 400
+comando dd nether contagem 128 nova_dragao_acu_metropole_08
+sair
