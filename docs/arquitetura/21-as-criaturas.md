@@ -4058,7 +4058,7 @@ dos dentes, as bordas recortadas das membranas, os UV iguais aos do Java e nada 
   nenhum mergulho até a fuga acabar); `dragao_teto` (a laje); `dragao_beco` (a revisão: o jogador no fundo de um poço de 3 × 3 com paredes
   de 16, a céu aberto, o dragão de lado: a linha bate na parede, nenhum mergulho em 600 tiques: o "beco fundo" da 2.4); e `dragao_some` (a
   E3: o dragão longe, sobre a torre de 90, não some à vista do jogador).
-- A rodada da revisão: o build inteiro e os GameTests pela vaga1 ESPERAM a vaga (o build do anjo, às 22:15); o resultado entra no commit seguinte.
+- A rodada da revisão: o build inteiro e os GameTests pela vaga1, SOZINHOS na máquina (nenhuma outra frente rodando o ruinas: a vaga1 é exclusiva), de 23:37 de 04/12 a 00:41 de 05/12/2026 (`build :dev:runGametest`): **"All 278 required tests passed"** (os 276 de antes, mais o `dragao_arranha` e o `dragao_beco`) e **BUILD SUCCESSFUL em 1 h 3 min 50 s**, nenhum teste falhou (o `QuedaNaMetropoleTest.oCusto` da 1ª rodada, que falhou com outra frente rodando o ruinas junto, passou). Os 21 testes Python das texturas passam.
 
 **A raridade medida, a REVISÃO (04/12/2026, 21:17 a 21:47; a crítica 2).** A 1ª rodada (15:31 a 16:04: 6 pontos, 30 leituras a cada 10 s,
 a razão 0,236) NÃO testou a régua: o `u` do dragão muda por janela de 6.000 tiques (o `ParametrosDoNether.DRAGAO_JANELA`), e os 30 × 200
@@ -4119,10 +4119,10 @@ de poucos pixels. Ele voa de 20 a 32 acima do telhado: com o shader, o jogador o
 a decisão (a névoa do pacote, ou aceitar) fica para o dono.
 
 **O custo da frente** (a crítica 9; [[plano-max-5x]], [[estimar-custo-antes]]): a revisão começou às 19:41 de 04/12/2026 com a semanal (todos os modelos) em
-19% pelo `get_usage` e estava em 23% às 22:20, antes do build inteiro (a conta é da semanal da conta inteira: as frentes da gárgula e do
-anjo rodaram ao mesmo tempo, então os 4 pontos são o teto do custo desta frente, não a medida dela). As horas de máquina desta frente: o
+19% pelo `get_usage` e estava em 23% às 22:20, antes do build inteiro, e em 25% às 00:45 de 05/12, no fim (a conta é da semanal da conta inteira: as frentes da gárgula e do
+anjo rodaram ao mesmo tempo, então os 6 pontos são o teto do custo desta frente, não a medida dela). As horas de máquina desta frente: o
 jogo 47 min (as fotos sem o shader 2 vezes, ~5 min cada; a raridade 30 min; as fotos com o shader 7 min), os testes da vaga leve 31 s e o
-build inteiro com os GameTests (a medir); a espera na fila das vagas (os builds e as rodadas da gárgula e do anjo) somou ~1 h 20 min.
+build inteiro com os GameTests 1 h 4 min; a espera na fila das vagas (os builds e as rodadas da gárgula e do anjo) somou ~1 h 20 min.
 
 **As recusas da crítica.** Nenhuma das 10 correções foi recusada. A observação de design do crítico fica para o dono, sem mudança: pela
 regra aceita (2.5), na luz posta o dragão não mergulha mas continua circulando sobre o jogador; e o facho do item que acende, na mão do
