@@ -4035,13 +4035,14 @@ A frente `novo-anjo` (04/12/2026; a especificação 08, 4.2 a 4.4, 6.3, 7.2 e 9;
   chafariz). MEDIDO sobre os prédios do `Arquiteto` (600 de cada, nas 4 frentes, 04/12/2026): a igreja (18 × 24) com anjo em 62,8%
   (o resto não coube no lote), a praça (17 × 17) em 50,8%, o parque (24 × 24) em 59,7%.
 - **O custo do olhar** (MEDIDO no jogo, 04/12/2026, a rodada `novo-anjo`, `/dd novas olhar`): 1 anjo acordado, com alvo e olhado, numa
-  janela de 1.200 tiques: a média de 0,0233 ms por tique e o pior de 0,1251 ms; 1 raio por tique (o pior), longe do teto de 64. O
+  janela de 1.200 tiques: a média de 0,0233 ms por tique e o pior de 0,1251 ms (a 3ª rodada: 0,0239 e 0,1358); 1 raio por tique (o pior), longe do teto de 64. O
   `OrcamentoDoOlhar` escreve a linha `[anjos] o olhar` no log a cada janela.
 - **As provas:** os JUnit `AparenciaDoAnjoTest`, `OlharSobreOAnjoTest` (o 79° vê e o 81° não, o previsto, a memória de 6, o cego, o
   espectador, a parede, os 128, o orçamento esgotado), `TexturasDoAnjoTest` e `LugaresDosAnjosTest`; os GameTests `GameTestsAnjo` (um lote
   cada: de dia é pedra; à noite, de costas, acorda e anda; olhado, não anda; congela no tique seguinte ao olhar; a pedra esconde e o vidro
   não; basta 1 olhar e a memória solta; de costas, ele golpeia); a vitrine `/dd tex vitrine anjo` (as 8 texturas e os traços do
-  `AparenciaDoAnjo.cumpre`).
+  `AparenciaDoAnjo.cumpre`). O build inteiro verde e os GameTests verdes ("All 278 required tests passed", os 8 do anjo entre eles;
+  04/12/2026 23:32, pela vaga).
 - **As fotos** (`mods/dev/roteiros/novo-anjo.txt` e `novo-anjo-shader.txt`; as pranchas `nova-anjo-*.jpg` em
   `docs/design/estudos/topo-do-nether/`): as 8 texturas, as 4 poses do sono, os 3 rostos e o véu de perto, as asas, a noite, o passo, o
   golpe (a fenda) e a PROVA DO OLHAR (a cena B: olhado, dorme; de costas por 3 s, acorda e anda; a foto o pega congelado; 3 s depois,
