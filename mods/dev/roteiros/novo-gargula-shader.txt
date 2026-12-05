@@ -86,13 +86,15 @@ comando dd tex vitrine gargula 14 200 16 180 1 pose=0 textura=6
 comando dd tex vitrine gargula 11 200 16 180 1 pose=1 textura=6
 comando dd tex vitrine gargula 8 200 16 180 1 pose=2 textura=6
 comando dd tex vitrine gargula 5 200 16 180 1 pose=3 textura=6
-comando dd tex vitrine gargula 14 200 22 180 1 chifres=nenhum textura=6
-comando dd tex vitrine gargula 12 200 22 180 1 chifres=curtos textura=6
-comando dd tex vitrine gargula 10 200 22 180 1 chifres=curvos textura=6
-comando dd tex vitrine gargula 8 200 22 180 1 chifres=bode textura=6
-comando dd tex vitrine gargula 6 200 22 180 1 chifres=quebrado textura=6
-comando dd tex vitrine gargula 12 200 27 180 1 maximo textura=6
-comando dd tex vitrine gargula 8 200 27 180 1 minimo textura=6
+# o giro de cada uma um pouco diferente (179,6 a 180,3): a semente da vitrine só lê os 48 bits de baixo (o x não entra), e com o mesmo
+# giro 3 chifres repetiam o UUID das poses e não entravam no mundo ("UUID of added entity already exists", 04/12/2026, 23:35)
+comando dd tex vitrine gargula 14 200 22 179.6 1 chifres=nenhum textura=6
+comando dd tex vitrine gargula 12 200 22 179.7 1 chifres=curtos textura=6
+comando dd tex vitrine gargula 10 200 22 179.8 1 chifres=curvos textura=6
+comando dd tex vitrine gargula 8 200 22 179.9 1 chifres=bode textura=6
+comando dd tex vitrine gargula 6 200 22 180.1 1 chifres=quebrado textura=6
+comando dd tex vitrine gargula 12 200 27 180.2 1 maximo textura=6
+comando dd tex vitrine gargula 8 200 27 180.3 1 minimo textura=6
 # o nome de cada traço vai na prancha, embaixo de cada uma (a crítica de 04/12/2026; o CustomName não aparece com o HUD escondido das fotos)
 sincronizar 300
 esperar 60
@@ -221,23 +223,32 @@ esperar 32
 foto novo_gargula_shader_noite_3_planar_a
 esperar 12
 foto novo_gargula_shader_noite_4_planar_b
-# o golpe: ela chega e fica no ar ao lado dele, golpeando a cada segundo; o jogador vira para ela
+# o golpe: ela chega e fica no ar ao lado dele, golpeando a cada segundo; o jogador vira para ela, dá 1,6 passo para trás (a 1,2 bloco
+# ela enchia a foto, preta; a posição dele antes do passo vai ao log) e olha para ela de novo; o brilho no máximo só nestas 2 fotos (o escuro das 15.000 apagava o corpo)
+brilho 1.0
 esperar 36
 comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
-esperar 3
+comando data get entity @s Pos
+comando execute as @s at @s rotated ~ 0 run tp @s ^ ^ ^-1.6
+comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
+esperar 2
 foto novo_gargula_shader_noite_5_golpe_a
 comando data get entity @s Health
 comando data get entity @s Pos
 comando dd novas estado 8 novo_gargula_shader_golpe_a
 esperar 17
 comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
-esperar 3
+comando data get entity @s Pos
+comando execute as @s at @s rotated ~ 0 run tp @s ^ ^ ^-1.6
+comando execute as @s at @s run tp @s ~ ~ ~ facing entity @e[type=devilsden_criaturas:gargula,sort=nearest,limit=1] eyes
+esperar 2
 foto novo_gargula_shader_noite_6_golpe_b
 comando data get entity @s Health
 comando data get entity @s Pos
 comando dd novas estado 8 novo_gargula_shader_golpe_b
 esperar 20
 comando data get entity @s Health
+brilho 0.5
 comando gamemode spectator
 esperar 25
 comando tp @s 406 206 20 150 0

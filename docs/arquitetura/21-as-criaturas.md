@@ -4086,7 +4086,13 @@ até o dono jogar; as cores pelo nome e pelo número (o dono é daltônico).
    a gárgula a menos de 2 blocos, do ponto de vista de quem apanha. **O facho, visto no jogo:** na 1ª rodada (04/12/2026, 21:51) o
    jogador tinha o kit do mundo novo (4 tochas, a tocha na mão); quando a câmera virou para ela, a 7,3 blocos, ela recuou para mais de 8
    e não golpeou (o `/dd novas estado 8` vazio, a vida em 20,0): é a regra 3.7 funcionando. O roteiro passou a limpar o inventário
-   (`clear @s`) antes do golpe.
+   (`clear @s`) antes do golpe. **O golpe, medido e sem foto (05/12/2026, 00:50):** com a luz 7 e o `brilho 1.0`, ela golpeou a ~1,04
+   bloco (ela em 400,09 200,0 27,5; o jogador em 400,5 200,0 28,46) e a vida caiu de 20 para 17,8; mas a foto, tirada com a câmera
+   colada nela, saiu escura e sem forma, e o passo para trás (`tp @s ^ ^ ^-1.6`, que segue a inclinação do olhar) levou o jogador para
+   fora da plataforma: ele caiu e as fotos seguintes da rodada sem shader viraram a tela da morte. Na prancha da noite, o 5º quadro
+   (ela descendo sobre o jogador, as asas abertas) leva o golpe medido na legenda, e a volta, o poleiro e a pedra ao amanhecer vêm da
+   rodada com o shader (a das 22:04, antes do passo). O roteiro passou a dar o passo na horizontal (`execute rotated ~ 0 run tp @s
+   ^ ^ ^-1.6`); a rodada não foi refeita (a fila da vaga, ~1 h).
 3. **As membranas pretas:** a causa era a da crítica (o plano de uma face só, a luz do lado de trás pela normal da frente). As costas dos
    planos (acima, "O desenho"); a vitrine ganhou a foto das COSTAS das 8 (as membranas vistas por trás).
 4. **O acordar que não se via:** as rachaduras abertas em 2 pixels e as fendas do despertar (acima, "As texturas"); o miolo de ~3 vezes a
@@ -4101,7 +4107,7 @@ até o dono jogar; as cores pelo nome e pelo número (o dono é daltônico).
    descida real a cada tique acima do chão da espiral (≤ 70,5°).
 7. **A foto de frente no parapeito** ao meio-dia (a câmera no ar, do lado de fora da quina, a ~4 blocos).
 8. **O custo:** a cota semanal medida pelo `get_usage` no começo deste ajuste: 19% (Weekly, todos os modelos; o reinício em 10/12/2026);
-   no fim, MEDIDA_DO_FIM. A cota da frente de antes (o f2a0197b) não foi medida e não se reconstrói. **Recusado, com o porquê:** o custo do
+   no fim (05/12/2026, 00:55), 25% (os 6 pontos incluem as frentes do dragão e do anjo, que rodaram ao mesmo tempo). A cota da frente de antes (o f2a0197b) não foi medida e não se reconstrói. **Recusado, com o porquê:** o custo do
    passo da geração (`[estatuas] o passo`) continua para a integração: o log só o escreve a cada 1.000 chunks com plantas, e os roteiros
    curtos da frente não chegam lá; medir pede o roteiro longo da cidade (o `novo-cidade`).
 
