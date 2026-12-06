@@ -13,8 +13,8 @@ import net.minecraft.sounds.SoundEvent;
 /**
  * OS SONS DAS CRIATURAS NOVAS (04/12/2026; a especificação 08, seção 1). Os ids nossos ({@code devilsden_criaturas:dragao.mordida}...)
  * apontam, no {@code sounds.json}, desde 05/12/2026 para os sons que o dono gerou no ElevenLabs (os pedidos 16 a 30 do 07-sons: as 4
- * variações de cada um em {@code sounds/dragao/}, {@code sounds/gargula/} e {@code sounds/anjo/}); o {@code anjo.morte} (o pedido 31 não
- * veio) segue PROVISÓRIO, por referência a um evento do jogo ({@code "type": "event"}). A lista é o {@code lab/criaturas/sons_das_novas.json},
+ * variações de cada um em {@code sounds/dragao/}, {@code sounds/gargula/} e {@code sounds/anjo/}); o {@code anjo.morte}, o último
+ * provisório, ganhou o pedido 31 em 06/12/2026 (nenhum segue por referência a um evento do jogo). A lista é o {@code lab/criaturas/sons_das_novas.json},
  * que o {@code lab/sons_da_criatura.py} junta ao {@code sounds.json}: trocar um som é trocar o json, nenhuma linha daqui muda. O
  * {@code SonsDaCriaturaTest} confere que os três (este, o json do lab e o {@code sounds.json}) têm os mesmos eventos.
  */

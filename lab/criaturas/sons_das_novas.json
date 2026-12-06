@@ -1,6 +1,6 @@
 {
-  "leia": "Os sons das criaturas novas (o dragão deformado, a gárgula e o anjo adormecido; a especificação docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, seção 1). Desde 05/12/2026, os sons de verdade que o dono gerou no ElevenLabs (os pedidos 16 a 30 do 07-sons): cada evento com o \"pedido\" aponta as variações dele (o lab/criaturas/sons_eleven.json diz de onde vêm e para onde vão), com o \"volume\" do evento do jogo que ele substituiu (o \"antes\", o maior volume das entradas do jogo), para o equilíbrio da mistura ficar o mesmo. O evento com o \"jogo\" segue PROVISÓRIO, por referência ao evento do jogo (\"type\": \"event\"), sem arquivo novo: só o anjo.morte (o pedido 31 não veio no zip). O lab/sons_da_criatura.py junta estes eventos ao sounds.json do mod; o SonsDasNovas (Java) registra os mesmos ids; o SonsDaCriaturaTest e o SonsElevenTest conferem.",
-  "atualizado": "05/12/2026",
+  "leia": "Os sons das criaturas novas (o dragão deformado, a gárgula e o anjo adormecido; a especificação docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, seção 1). Desde 05/12/2026, os sons de verdade que o dono gerou no ElevenLabs (os pedidos 16 a 30 do 07-sons; o 31, o anjo.morte, em 06/12/2026): cada evento com o \"pedido\" aponta as variações dele (o lab/criaturas/sons_eleven.json diz de onde vêm e para onde vão), com o \"volume\" do evento do jogo que ele substituiu (o \"antes\", o maior volume das entradas do jogo), para o equilíbrio da mistura ficar o mesmo. O evento com o \"jogo\" seria PROVISÓRIO, por referência ao evento do jogo (\"type\": \"event\"), sem arquivo novo: desde 06/12/2026 nenhum (o anjo.morte, o último, ganhou o pedido 31). O lab/sons_da_criatura.py junta estes eventos ao sounds.json do mod; o SonsDasNovas (Java) registra os mesmos ids; o SonsDaCriaturaTest e o SonsElevenTest conferem.",
+  "atualizado": "06/12/2026",
   "eventos": {
     "dragao.ambiente": {
       "pedido": 16,
@@ -68,7 +68,8 @@
       "antes": "minecraft:block.stone.hit"
     },
     "anjo.morte": {
-      "jogo": "minecraft:block.stone.break"
+      "pedido": 31,
+      "antes": "minecraft:block.stone.break"
     }
   }
 }

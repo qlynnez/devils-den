@@ -423,7 +423,7 @@ def linha_de_credito_eleven(lista, arquivo, c):
     if o.get("credito"):
         partes.append(f"crédito: {o['credito']}")
     partes += [f"autor: {o['autor']}", f"licença: {o['licenca']}",
-               f"data: {eleven['data']} (gerado no ElevenLabs Sound Effects), {c['cortado']} (cortado)",
+               f"data: {c.get('gerado', eleven['data'])} (gerado no ElevenLabs Sound Effects), {c['cortado']} (cortado)",
                f"fonte: {c['fonte']}, {trecho}, o pedido {c['pedido']} do 07-sons"]
     return " | ".join(partes)
 
@@ -554,7 +554,7 @@ def main():
         return
     if "--so-json" in args:
         escrever_json(lista)
-        print(f"os sounds.json e o creditos.txt reescritos ({len(cortes_eleven())} .ogg do ElevenLabs de 05/12/2026 nos créditos)")
+        print(f"os sounds.json e o creditos.txt reescritos ({len(cortes_eleven())} .ogg do ElevenLabs nos créditos)")
         return
     fontes, caminho_zip = carregar_fontes(lista, valor("--zip"), valor("--fontes"))
     print(f"as fontes: {len(fontes)} (o zip: {caminho_zip})")

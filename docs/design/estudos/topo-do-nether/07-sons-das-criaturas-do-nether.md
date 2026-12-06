@@ -1,7 +1,7 @@
 ---
 title: Topo do Nether — os prompts dos sons novos dos mobs do Nether (para o dono gerar no ElevenLabs)
-atualizado: 05/12/2026
-cobre: os prompts do ElevenLabs (Sound Effects) para as vozes novas dos piglins, dos ghasts, dos hoglins e dos wither skeletons, pedidas pelo dono em 03/12/2026 junto da retexturização ("sons diversos da criatura"), e as das 3 criaturas novas (o dragão deformado, a gárgula, o anjo adormecido), aprovadas pelo dono em 05/12/2026; como gerar e mandar; os sons gerados pelo dono em 05/12/2026 (os pedidos 1 a 30) e onde cada um tocou no jogo; o 31 pendente
+atualizado: 06/12/2026
+cobre: os prompts do ElevenLabs (Sound Effects) para as vozes novas dos piglins, dos ghasts, dos hoglins e dos wither skeletons, pedidas pelo dono em 03/12/2026 junto da retexturização ("sons diversos da criatura"), e as das 3 criaturas novas (o dragão deformado, a gárgula, o anjo adormecido), aprovadas pelo dono em 05/12/2026; como gerar e mandar; os sons gerados pelo dono em 05/12/2026 (os pedidos 1 a 30) e em 06/12/2026 (o 31, a morte do anjo) e onde cada um tocou no jogo
 ---
 
 # Os sons novos dos mobs do Nether: os prompts
@@ -9,7 +9,8 @@ cobre: os prompts do ElevenLabs (Sound Effects) para as vozes novas dos piglins,
 > O pedido é o da retexturização ([[00-pedido]], a seção "O pedido da retexturização das criaturas"): "sons diversos da criatura".
 > A arte está na [[06-retexturizacao-especificacao]]; os sons ficaram fora dela porque, como os da criatura da noite, quem gera é o
 > dono ([[narracao-pelo-elevenlabs]]; o molde é o V6.11 do [[../../../arquitetura/23-o-som]]). Até chegarem, os mobs usam os sons do jogo.
-> Desde 05/12/2026, os pedidos 1 a 30 chegaram e estão ligados (o ramo `sons-eleven`): a seção "Os sons gerados" no fim.
+> Desde 05/12/2026, os pedidos 1 a 30 chegaram e estão ligados (o ramo `sons-eleven`); o 31 chegou em 06/12/2026 (o ramo `som-31`): a
+> seção "Os sons gerados" no fim. Nenhum pedido está pendente.
 
 ## Como gerar
 
@@ -49,7 +50,8 @@ gratuito: só uso não comercial, o crédito "elevenlabs.io"; no zip publicado, 
 
 > O dono pediu em 04/12/2026: "depois que você terminar a edição desses novos mobs, você atualiza o arquivo de pedidos de áudio pro
 > Eleven Labs, e aí eu crio todos eles de uma vez" ([[00-pedido]]). As criaturas estão na [[08-criaturas-novas-especificacao]] e na
-> seção 13 do [[../../../arquitetura/21-as-criaturas]]. Até os sons chegarem, elas usam sons provisórios do jogo. O número entre
+> seção 13 do [[../../../arquitetura/21-as-criaturas]]. Até os sons chegarem, elas usavam sons provisórios do jogo (desde 06/12/2026,
+> nenhum: os pedidos 16 a 31 estão ligados). O número entre
 > parênteses no fim de cada título é o nome do som no jogo, para o agente ligar cada pedaço ao lugar certo.
 
 ## Dragão deformado (dragao.ambiente, dragao.asa, dragao.mergulho, dragao.mordida, dragao.dor, dragao.morte)
@@ -102,7 +104,9 @@ pedido (cada uma em direção à mediana delas, no máximo ±6 dB, o pico nunca 
 -30 dBFS sobe inteiro, com o mesmo ganho, até -30 dBFS ou até o pico de uma variação chegar a -1 dBFS (o golpe do anjo veio a -48 dBFS de
 nível eficaz e subiu +17 a +21 dB; o parado do ghast, o do wither, o ambiente e a asa do dragão, o petrificar e o acordar da gárgula e a
 dor do anjo também subiram; o acordar da gárgula parou em -34 dBFS pelo pico); o OGG Vorbis q4, bit a bit igual a cada rodada. Os 124
-.ogg: de 0,47 a 4,47 s (as fontes somam 285,1 s; os cortes, 236,2 s), 2.440.203 bytes.
+.ogg do zip: de 0,47 a 4,47 s (as fontes somam 285,1 s; os cortes, 236,2 s), 2.440.203 bytes. Com os 4 do pedido 31 (06/12/2026), 128
+.ogg: as fontes somam 297,2 s; os cortes, 242,6 s; 2.513.043 bytes (MEDIDO em 06/12/2026; os 124 de antes saíram bit a bit iguais na
+rodada nova, conferidos pelo SHA-256).
 
 **Onde cada um toca.** Os 4 mobs do Nether: o `assets/minecraft/sounds.json` do mod Criaturas troca os eventos do jogo com o
 `"replace": true` (a legenda do jogo e o volume do jogo, o maior das entradas dele, ficam). O piglin bruto leva os mesmos sons do piglin
@@ -142,13 +146,16 @@ zoglin NÃO mudam (o desenho deles é o do jogo). As 3 criaturas novas: os event
 | 28 | Anjo/`Heavy_stone_statue_m` | `anjo/passo1.ogg` a `passo4.ogg` (4) | 0,97 a 1,01 | `devilsden_criaturas:anjo.passo` (antes `block.stone.step`) |
 | 29 | Anjo/`Stone_statue_strikin` | `anjo/golpe1.ogg` a `golpe4.ogg` (4) | 1,01 a 1,01 | `devilsden_criaturas:anjo.golpe` (antes `block.stone.hit`) |
 | 30 | Anjo/`Old_stone_statue_hit` | `anjo/dor1.ogg` a `dor4.ogg` (4) | 0,86 a 1,01 | `devilsden_criaturas:anjo.dor` (antes `block.stone.hit`) |
-| 31 | não veio | — | — | `devilsden_criaturas:anjo.morte` segue PROVISÓRIO (`block.stone.break` do jogo, por referência) |
+| 31 (gerado em 06/12/2026) | Anjo/`Old_stone_angel_stat` | `anjo/morte1.ogg` a `morte4.ogg` (4) | 1,44 a 1,72 | `devilsden_criaturas:anjo.morte` (antes `block.stone.break`) |
 
 **Os sons do jogo que ficam (nenhum pedido os cobre):** do piglin, o andar, o admirar o ouro, o comemorar, o ciúme e o virar zumbi; do
 bruto, o andar e o virar zumbi; do ghast, o tiro (`entity.ghast.shoot`) e o grito sem uso; do hoglin, o golpe (`entity.hoglin.attack`),
 o ferido (`entity.hoglin.hurt`), o recuo, o andar e o virar zoglin (o título do hoglin acima cita "o golpe, o ferido", mas nenhum prompt
 foi escrito para eles); do wither skeleton, o andar.
 
-**Pendente (para o dono):** o pedido 31, a estátua do anjo quebrando (o `anjo.morte`), NÃO veio no zip. Até ele vir, o anjo morre com o
-som provisório do jogo (`block.stone.break`). Para gerar, o prompt 31 acima; o agente corta e liga como os outros (uma linha no
-`sons_eleven.json` e no `sons_das_novas.json`).
+**O pedido 31 (06/12/2026).** A estátua do anjo quebrando (o `anjo.morte`) não veio no zip de 05/12/2026; o dono a gerou em 06/12/2026
+(4 MP3 avulsos, `Old_stone_angel_stat_#1` a `#4`, 73.197 bytes cada, 3,00 s, 4 gravações distintas pelo hash). Cortada com os mesmos
+critérios dos outros (o corte, o nivelamento, o piso; nenhum subiu pelo piso: o nível eficaz de -25,2 a -21,0 dBFS, o pico -1,0 dBFS; o
+silêncio e a poeira do fim, abaixo dos 40 dB do corte, ficaram de fora: de 3,00 s para 1,44 a 1,72 s). Na lista, o pedido tem a
+`"data"` própria (a do corte e a dos créditos). O `anjo.morte` aponta os 4 .ogg com o volume 1,0 do `block.stone.break` que substituiu
+(a legenda é a mesma); o `creditos.txt` ganhou as 4 linhas e o portão segue aberto. Nenhum evento das criaturas novas segue provisório.

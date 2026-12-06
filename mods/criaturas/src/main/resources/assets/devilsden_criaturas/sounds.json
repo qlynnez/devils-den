@@ -1440,8 +1440,16 @@
     "subtitle": "subtitles.devilsden_criaturas.anjo.morte",
     "sounds": [
       {
-        "name": "minecraft:block.stone.break",
-        "type": "event"
+        "name": "devilsden_criaturas:anjo/morte1"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/morte2"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/morte3"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/morte4"
       }
     ]
   }

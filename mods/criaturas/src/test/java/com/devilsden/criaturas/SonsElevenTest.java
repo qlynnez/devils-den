@@ -26,7 +26,8 @@ import org.junit.jupiter.api.Test;
  * {@code lab/criaturas/sons_eleven.json}, os cortes {@code sons_eleven_cortes.json}, o script {@code lab/sons_eleven.py}): os sons do jogo
  * que os 4 mobs do Nether retexturizados trocam (o {@code assets/minecraft/sounds.json} do mod, com o {@code "replace": true}, a legenda
  * do jogo e as variações de cada pedido) apontam .ogg que existem; todo .ogg fora da {@code criatura/} é de um pedido, mono, 44,1 kHz,
- * de 0,10 a 5,0 s, com a linha de crédito do ElevenLabs; o piglin zumbificado e o zoglin não mudam; o pedido 31 segue pendente.
+ * de 0,10 a 5,0 s, com a linha de crédito do ElevenLabs (a data do pedido: a da lista, ou a própria do pedido gerado depois, o 31 de
+ * 06/12/2026); o piglin zumbificado e o zoglin não mudam; nenhum pedido pendente (o 31, a morte do anjo, veio em 06/12/2026).
  */
 class SonsElevenTest {
 	static final Path ASSETS_DO_JOGO = SonsDaCriaturaTest.ASSETS.resolveSibling("minecraft");
@@ -106,6 +107,7 @@ class SonsElevenTest {
 		JsonObject cortes = SonsDaCriaturaTest.json(CORTES).getAsJsonObject("arquivos");
 		assertEquals(new TreeSet<>(donos.keySet()), new TreeSet<>(cortes.keySet()), "os cortes do lab e os pedidos");
 		Map<String, String> creditos = SonsDaCriaturaTest.creditos();
+		JsonObject lista = SonsDaCriaturaTest.json(ELEVEN);
 		Set<String> achados = new HashSet<>();
 		Set<String> fontes = new HashSet<>();
 		for (Path p : SonsDaCriaturaTest.oggs()) {
@@ -122,17 +124,22 @@ class SonsElevenTest {
 					String.format(Locale.ROOT, "%s: %.2f s", r, o.duracao()));
 			String linha = creditos.get(r);
 			assertNotNull(linha, r + ": sem a linha de crédito");
-			assertTrue(linha.contains("crédito: elevenlabs.io") && linha.contains("data: 05/12/2026"), r + ": a linha de crédito: " + linha);
+			JsonObject doPedido = lista.getAsJsonObject("pedidos").getAsJsonObject(donos.get(r));
+			String data = doPedido.has("data") ? doPedido.get("data").getAsString() : lista.get("data").getAsString();
+			assertTrue(linha.contains("crédito: elevenlabs.io") && linha.contains("data: " + data + " (gerado"), r + ": a linha de crédito: " + linha);
 			JsonObject c = cortes.getAsJsonObject(r);
 			assertTrue(linha.contains(c.get("fonte").getAsString()), r + ": o crédito cita a fonte");
 			assertEquals(donos.get(r), c.get("pedido").getAsString(), r);
 			assertTrue(fontes.add(c.get("sha256_da_fonte").getAsString()), r + ": a mesma gravação em dois arquivos");
 		}
 		assertEquals(donos.keySet(), achados, "os arquivos dos pedidos e os da pasta");
-		// 30 pedidos de 4 variações, o 9 (a morte do ghast) com 8: 124 .ogg
-		assertEquals(30, pedidos.size(), "os pedidos que vieram");
-		assertEquals(124, achados.size(), "os .ogg do ElevenLabs de 05/12/2026");
-		JsonObject p31 = SonsDaCriaturaTest.json(ELEVEN).getAsJsonObject("pedidos").getAsJsonObject("31");
-		assertTrue(p31.has("pendente"), "o pedido 31 (o anjo.morte) não veio: segue pendente");
+		// 31 pedidos de 4 variações, o 9 (a morte do ghast) com 8: 128 .ogg (os 124 do zip de 05/12/2026 e os 4 do pedido 31, de 06/12/2026)
+		assertEquals(31, pedidos.size(), "os pedidos que vieram");
+		assertEquals(31, lista.getAsJsonObject("pedidos").size(), "os pedidos da lista: nenhum pendente");
+		assertEquals(128, achados.size(), "os .ogg do ElevenLabs");
+		JsonObject p31 = lista.getAsJsonObject("pedidos").getAsJsonObject("31");
+		assertFalse(p31.has("pendente"), "o pedido 31 (o anjo.morte) veio em 06/12/2026");
+		assertEquals("anjo/morte", p31.get("destino").getAsString(), "o pedido 31 é a morte do anjo");
+		assertEquals("06/12/2026", p31.get("data").getAsString(), "o pedido 31: a data própria (gerado depois do zip)");
 	}
 }
