@@ -1,0 +1,321 @@
+{
+  "leia": "OS SONS DO ELEVENLABS DE 05/12/2026 (os pedidos 1 a 31 do docs/design/estudos/topo-do-nether/07-sons-das-criaturas-do-nether.md, gerados pelo dono no ElevenLabs Sound Effects e mandados num zip). É DADO, não código: cada pedido diz de onde vêm as variações (a pasta do zip, o começo do nome, o tamanho em bytes ou o carimbo de tempo quando o mesmo começo serve a dois pedidos) e para onde vão (o destino, dentro de assets/devilsden_criaturas/sounds/, com o número da variação: destino1.ogg, destino2.ogg...). Os 'eventos' são os sons do JOGO que os 4 mobs do Nether retexturizados trocam (o assets/minecraft/sounds.json do mod Criaturas, com o replace: true; a legenda e o volume são os do jogo, o volume o maior das entradas do jogo); os eventos das 3 criaturas novas apontam os pedidos pelo lab/criaturas/sons_das_novas.json. O lab/sons_eleven.py corta, nivela e codifica (python lab/sons_eleven.py --fontes PASTA, a pasta do zip extraído, só lida); o lab/sons_da_criatura.py junta tudo ao sounds.json e ao creditos.txt e confere o portão (a origem é a elevenlabs da lista da V6).",
+  "atualizado": "05/12/2026",
+  "origem": "elevenlabs",
+  "data": "05/12/2026",
+  "zip": "o zip dos sons do 07-sons, mandado pelo dono em 05/12/2026 (só lido; nada da fonte vai para o repositório)",
+  "pedidos": {
+    "1": {
+      "prompt": "Deformed pig-like humanoid grunting to itself: wet snorts through a broken snout, rotten teeth clicking, low and sick, close, no music, 3 seconds",
+      "pasta": "Piglin",
+      "prefixo": "Deformed_pig-like_hu",
+      "variacoes": 4,
+      "destino": "nether/piglin/parado"
+    },
+    "2": {
+      "prompt": "Enraged mutated pig creature: a ragged squealing roar through a mouth full of broken teeth, wet and furious, close, no music, 2 seconds",
+      "pasta": "Piglin",
+      "prefixo": "Enraged_mutated_pig_",
+      "variacoes": 4,
+      "destino": "nether/piglin/bravo"
+    },
+    "3": {
+      "prompt": "Mutated pig creature hurt: a short choking squeal with a wet gurgle, close, no music, 1 second",
+      "pasta": "Piglin",
+      "prefixo": "Mutated_pig_creature",
+      "bytes": 25389,
+      "variacoes": 4,
+      "destino": "nether/piglin/ferido"
+    },
+    "4": {
+      "prompt": "Mutated pig creature dying: a long gurgling squeal that collapses into rattling breaths and silence, close, no music, 3 seconds",
+      "pasta": "Piglin",
+      "prefixo": "Mutated_pig_creature",
+      "bytes": 73197,
+      "variacoes": 4,
+      "destino": "nether/piglin/morte"
+    },
+    "5": {
+      "prompt": "Terrified mutated pig creature fleeing in panic: fast high whimpering squeals and ragged panting, close, no music, 2 seconds",
+      "pasta": "Piglin",
+      "prefixo": "Terrified_mutated_pi",
+      "variacoes": 4,
+      "destino": "nether/piglin/panico"
+    },
+    "6": {
+      "prompt": "Huge floating flesh creature moaning far above: a hollow, wet, sobbing wail that echoes, with teeth grinding, distant, no music, 5 seconds",
+      "pasta": "Ghast",
+      "prefixo": "Huge_floating_flesh_",
+      "variacoes": 4,
+      "destino": "nether/ghast/parado"
+    },
+    "7": {
+      "prompt": "Giant floating horror noticing its prey: a sudden shrill wet shriek that cracks at the end, echoing, no music, 2 seconds",
+      "pasta": "Ghast",
+      "prefixo": "Giant_floating_horro",
+      "variacoes": 4,
+      "destino": "nether/ghast/aviso"
+    },
+    "8": {
+      "prompt": "Giant floating flesh creature hurt: a short torn howl with a gurgle, echoing, no music, 1 second",
+      "pasta": "Ghast",
+      "prefixo": "Giant_floating_flesh",
+      "bytes": 25389,
+      "variacoes": 4,
+      "destino": "nether/ghast/ferido"
+    },
+    "9": {
+      "prompt": "Giant floating flesh creature dying: a long collapsing wail that turns into wet bubbling and a deflating hiss, echoing, no music, 4 seconds",
+      "pasta": "Ghast",
+      "prefixo": "Giant_floating_flesh",
+      "bytes": 97389,
+      "variacoes": 8,
+      "destino": "nether/ghast/morte"
+    },
+    "10": {
+      "prompt": "Massive diseased boar breathing heavily: deep wet grunts, tusks scraping, slobbering, close, no music, 3 seconds",
+      "pasta": "Hoglin",
+      "prefixo": "Massive_diseased_boa",
+      "carimbo": "1796514859",
+      "variacoes": 4,
+      "destino": "nether/hoglin/parado"
+    },
+    "11": {
+      "prompt": "Massive diseased boar charging in rage: a deep guttural roar with snapping tusks and stomping, close, no music, 2 seconds",
+      "pasta": "Hoglin",
+      "prefixo": "Massive_diseased_boa",
+      "carimbo": "1796514866",
+      "variacoes": 4,
+      "destino": "nether/hoglin/bravo"
+    },
+    "12": {
+      "prompt": "Massive diseased boar dying: a heavy choking bellow fading into wheezing and a final thud, close, no music, 3 seconds",
+      "pasta": "Hoglin",
+      "prefixo": "Massive_diseased_boa",
+      "carimbo": "1796514868",
+      "variacoes": 4,
+      "destino": "nether/hoglin/morte"
+    },
+    "13": {
+      "prompt": "Burnt black skeleton warrior: dry bones creaking and a broken jaw rattling, a faint raspy hiss, close, no music, 3 seconds",
+      "pasta": "Wither Skeleton",
+      "prefixo": "Burnt_black_skeleton",
+      "variacoes": 4,
+      "destino": "nether/wither/parado"
+    },
+    "14": {
+      "prompt": "Burnt skeleton hit hard: bones cracking and splintering with a dry rasp, close, no music, 1 second",
+      "pasta": "Wither Skeleton",
+      "prefixo": "Burnt_skeleton_hit_h",
+      "variacoes": 4,
+      "destino": "nether/wither/ferido"
+    },
+    "15": {
+      "prompt": "Burnt skeleton collapsing: a pile of charred bones clattering to the floor and a last rattling breath, close, no music, 2 seconds",
+      "pasta": "Wither Skeleton",
+      "prefixo": "Burnt_skeleton_colla",
+      "variacoes": 4,
+      "destino": "nether/wither/morte"
+    },
+    "16": {
+      "prompt": "Deformed flying dragon circling high overhead: a distant rasping croak from two half-fused throats, wet and broken, echoing in an empty sky, no fire, no music, 4 seconds",
+      "pasta": "Dragão",
+      "prefixo": "Deformed_flying_drag",
+      "bytes": 97389,
+      "variacoes": 4,
+      "destino": "dragao/ambiente"
+    },
+    "17": {
+      "prompt": "Huge torn leathery wings beating slowly: heavy ragged flaps with the membrane fluttering through holes, close, no music, 2 seconds",
+      "pasta": "Dragão",
+      "prefixo": "Huge_torn_leathery_w",
+      "variacoes": 4,
+      "destino": "dragao/asa"
+    },
+    "18": {
+      "prompt": "Deformed dragon diving at high speed: a rising shriek tearing through the wind, getting louder and closer, no fire, no music, 2 seconds",
+      "pasta": "Dragão",
+      "prefixo": "Deformed_dragon_divi",
+      "variacoes": 4,
+      "destino": "dragao/mergulho"
+    },
+    "19": {
+      "prompt": "Deformed dragon biting: a crooked jaw snapping shut with cracking teeth and a wet snarl, close, no music, 1 second",
+      "pasta": "Dragão",
+      "prefixo": "Deformed_dragon_biti",
+      "variacoes": 4,
+      "destino": "dragao/mordida"
+    },
+    "20": {
+      "prompt": "Deformed flying dragon hurt: a short torn screech from two throats at once, close, no music, 1 second",
+      "pasta": "Dragão",
+      "prefixo": "Deformed_flying_drag",
+      "bytes": 25389,
+      "variacoes": 4,
+      "destino": "dragao/dor"
+    },
+    "21": {
+      "prompt": "Deformed dragon dying: a long choking screech that breaks into gurgling, then the thud of a heavy body hitting stone, no music, 4 seconds",
+      "pasta": "Dragão",
+      "prefixo": "Deformed_dragon_dyin",
+      "variacoes": 4,
+      "destino": "dragao/morte"
+    },
+    "22": {
+      "prompt": "Stone statue waking up: cracking stone skin splitting open, gravel falling, then a low wet growl from inside the rock, close, no music, 3 seconds",
+      "pasta": "Gárgula",
+      "prefixo": "Stone_statue_waking_",
+      "variacoes": 4,
+      "destino": "gargula/acordar"
+    },
+    "23": {
+      "prompt": "Stone-winged creature gliding down: heavy stiff wings flapping with a grinding of stone joints, close, no music, 2 seconds",
+      "pasta": "Gárgula",
+      "prefixo": "Stone-winged_creatur",
+      "variacoes": 4,
+      "destino": "gargula/asa"
+    },
+    "24": {
+      "prompt": "Stone creature striking: a heavy stone claw slamming down with a crunch and a short snarl, close, no music, 1 second",
+      "pasta": "Gárgula",
+      "prefixo": "Stone_creature_strik",
+      "variacoes": 4,
+      "destino": "gargula/golpe"
+    },
+    "25": {
+      "prompt": "Stone creature hurt: chips of rock breaking off with a pained rasp, close, no music, 1 second",
+      "pasta": "Gárgula",
+      "prefixo": "Stone_creature_hurt_",
+      "variacoes": 4,
+      "destino": "gargula/dor"
+    },
+    "26": {
+      "prompt": "Stone creature destroyed: a body of rock shattering into pieces and rubble tumbling to the floor, a last hiss, no music, 3 seconds",
+      "pasta": "Gárgula",
+      "prefixo": "Stone_creature_destr",
+      "variacoes": 4,
+      "destino": "gargula/morte"
+    },
+    "27": {
+      "prompt": "Living creature turning back into stone at dawn: a slow grinding crackle as the skin hardens, ending in total silence, close, no music, 3 seconds",
+      "pasta": "Gárgula",
+      "prefixo": "Living_creature_turn",
+      "variacoes": 4,
+      "destino": "gargula/petrificar"
+    },
+    "28": {
+      "prompt": "Heavy stone statue moving by itself in the dark: a single short grinding scrape of stone on stone, quiet and close, no voice, no music, 1 second",
+      "pasta": "Anjo",
+      "prefixo": "Heavy_stone_statue_m",
+      "variacoes": 4,
+      "destino": "anjo/passo"
+    },
+    "29": {
+      "prompt": "Stone statue striking a person: a sudden hard stone impact with a dull crack, no voice, no music, 1 second",
+      "pasta": "Anjo",
+      "prefixo": "Stone_statue_strikin",
+      "variacoes": 4,
+      "destino": "anjo/golpe"
+    },
+    "30": {
+      "prompt": "Old stone statue hit: dry stone cracking and dust falling, no voice, no music, 1 second",
+      "pasta": "Anjo",
+      "prefixo": "Old_stone_statue_hit",
+      "variacoes": 4,
+      "destino": "anjo/dor"
+    },
+    "31": {
+      "prompt": "Old stone angel statue breaking apart: cracking stone, wings snapping off and heavy pieces crashing to the floor, then dust settling, no voice, no music, 3 seconds",
+      "pendente": "não veio no zip de 05/12/2026 (nenhum arquivo com o começo Old_stone_angel_stat): o anjo.morte segue com o som provisório do jogo (o sons_das_novas.json) até o dono gerar"
+    }
+  },
+  "eventos": {
+    "minecraft:entity.piglin.ambient": {
+      "pedido": 1,
+      "legenda": "subtitles.entity.piglin.ambient",
+      "volume": 0.66
+    },
+    "minecraft:entity.piglin.angry": {
+      "pedido": 2,
+      "legenda": "subtitles.entity.piglin.angry",
+      "volume": 0.7
+    },
+    "minecraft:entity.piglin.hurt": {
+      "pedido": 3,
+      "legenda": "subtitles.entity.piglin.hurt",
+      "volume": 0.7
+    },
+    "minecraft:entity.piglin.death": {
+      "pedido": 4,
+      "legenda": "subtitles.entity.piglin.death",
+      "volume": 0.8
+    },
+    "minecraft:entity.piglin.retreat": {
+      "pedido": 5,
+      "legenda": "subtitles.entity.piglin.retreat",
+      "volume": 0.65
+    },
+    "minecraft:entity.piglin_brute.ambient": {
+      "pedido": 1,
+      "legenda": "subtitles.entity.piglin_brute.ambient",
+      "volume": 0.9
+    },
+    "minecraft:entity.piglin_brute.angry": {
+      "pedido": 2,
+      "legenda": "subtitles.entity.piglin_brute.angry",
+      "volume": 0.9
+    },
+    "minecraft:entity.piglin_brute.hurt": {
+      "pedido": 3,
+      "legenda": "subtitles.entity.piglin_brute.hurt",
+      "volume": 0.65
+    },
+    "minecraft:entity.piglin_brute.death": {
+      "pedido": 4,
+      "legenda": "subtitles.entity.piglin_brute.death",
+      "volume": 0.8
+    },
+    "minecraft:entity.ghast.ambient": {
+      "pedido": 6,
+      "legenda": "subtitles.entity.ghast.ambient"
+    },
+    "minecraft:entity.ghast.warn": {
+      "pedido": 7,
+      "legenda": "subtitles.entity.ghast.shoot"
+    },
+    "minecraft:entity.ghast.hurt": {
+      "pedido": 8,
+      "legenda": "subtitles.entity.ghast.hurt"
+    },
+    "minecraft:entity.ghast.death": {
+      "pedido": 9,
+      "legenda": "subtitles.entity.ghast.death"
+    },
+    "minecraft:entity.hoglin.ambient": {
+      "pedido": 10,
+      "legenda": "subtitles.entity.hoglin.ambient",
+      "volume": 0.9
+    },
+    "minecraft:entity.hoglin.angry": {
+      "pedido": 11,
+      "legenda": "subtitles.entity.hoglin.angry"
+    },
+    "minecraft:entity.hoglin.death": {
+      "pedido": 12,
+      "legenda": "subtitles.entity.hoglin.death",
+      "volume": 0.9
+    },
+    "minecraft:entity.wither_skeleton.ambient": {
+      "pedido": 13,
+      "legenda": "subtitles.entity.wither_skeleton.ambient"
+    },
+    "minecraft:entity.wither_skeleton.hurt": {
+      "pedido": 14,
+      "legenda": "subtitles.entity.wither_skeleton.hurt"
+    },
+    "minecraft:entity.wither_skeleton.death": {
+      "pedido": 15,
+      "legenda": "subtitles.entity.wither_skeleton.death"
+    }
+  }
+}

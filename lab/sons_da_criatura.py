@@ -27,6 +27,14 @@ lição permite: o ruído e o baque, nunca a voz, a respiração ou o rangido. M
     python lab/sons_da_criatura.py --kit PASTA         e o kit de escuta do dono (fora do Git): as faixas, as camadas, os alarmes
     python lab/sons_da_criatura.py --portao            NÃO gera: sai com 1 se algum .ogg do mod vem de origem sem o sim do dono (a Q15)
     python lab/sons_da_criatura.py --fontes PASTA      as fontes que não estão no zip (a reserva CC0: o campo "arquivo" dentro da PASTA)
+    python lab/sons_da_criatura.py --so-json           NÃO corta nada: reescreve só os dois sounds.json e o creditos.txt a partir das listas
+
+*** OS SONS DO ELEVENLABS DE 05/12/2026 (os pedidos 1 a 31 do 07-sons) ***
+
+Os .ogg deles (os 4 mobs do Nether e as 3 criaturas novas) são feitos pelo lab/sons_eleven.py (a lista lab/criaturas/sons_eleven.json;
+o que saiu de cada corte fica no lab/criaturas/sons_eleven_cortes.json). Este script os junta: os eventos das criaturas novas no
+sounds.json do mod (o sons_das_novas.json com o "pedido"), os sons do JOGO trocados no assets/minecraft/sounds.json do mod (com o
+"replace": true), as linhas deles no creditos.txt e no portão.
 
 Trocar um som é editar a LISTA e rodar de novo: nenhuma linha de Java muda (o portão da licença: docs/arquitetura/23-o-som.md).
 """
@@ -52,6 +60,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LISTA = os.path.join(RAIZ, "lab", "criaturas", "sons_da_criatura.json")
 # os sons provisórios das criaturas novas (04/12/2026): só referências a eventos do jogo, juntados ao sounds.json (a especificação 08, seção 1)
 LISTA_DAS_NOVAS = os.path.join(RAIZ, "lab", "criaturas", "sons_das_novas.json")
+# os sons do ElevenLabs de 05/12/2026 (os pedidos do 07-sons): a lista e o que saiu de cada corte (o lab/sons_eleven.py escreve)
+LISTA_ELEVEN = os.path.join(RAIZ, "lab", "criaturas", "sons_eleven.json")
+CORTES_ELEVEN = os.path.join(RAIZ, "lab", "criaturas", "sons_eleven_cortes.json")
+# os sons do jogo trocados (os 4 mobs do Nether): o sounds.json do namespace minecraft, dentro do mod Criaturas
+ASSETS_DO_JOGO = os.path.join(RAIZ, "mods", "criaturas", "src", "main", "resources", "assets", "minecraft")
 ASSETS = os.path.join(RAIZ, "mods", "criaturas", "src", "main", "resources", "assets", "devilsden_criaturas")
 SONS = os.path.join(ASSETS, "sounds")
 PASTA_DOS_CORTES = os.path.join(SONS, "criatura")
@@ -329,14 +342,61 @@ def sounds_json(lista):
     return out
 
 
+def ler_json(caminho):
+    with io.open(caminho, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def cortes_eleven():
+    """O que o lab/sons_eleven.py fez: {arquivo relativo à pasta sounds: o corte} (vazio sem a lista ou sem os cortes)."""
+    if not (os.path.isfile(LISTA_ELEVEN) and os.path.isfile(CORTES_ELEVEN)):
+        return {}
+    return ler_json(CORTES_ELEVEN)["arquivos"]
+
+
+def variacoes_eleven(pedido, volume=1.0):
+    """As entradas de um pedido do ElevenLabs no sounds.json: uma por variação, na ordem (destino1, destino2...), o volume do evento."""
+    eleven = ler_json(LISTA_ELEVEN)
+    p = eleven["pedidos"][str(pedido)]
+    if "pendente" in p:
+        sys.exit(f"o pedido {pedido} está pendente ({p['pendente']}): nenhum evento pode apontá-lo")
+    saida = []
+    for k in range(1, p["variacoes"] + 1):
+        d = {"name": f"{NAMESPACE}:{p['destino']}{k}"}
+        if abs(volume - 1.0) > 1e-6:
+            d["volume"] = volume
+        saida.append(d)
+    return saida
+
+
 def sons_das_novas():
-    """Os eventos provisórios das criaturas novas (o dragão, a gárgula, o anjo): o evento do jogo por referência, sem arquivo novo."""
+    """Os eventos das criaturas novas (o dragão, a gárgula, o anjo): os sons do ElevenLabs de 05/12/2026 (o "pedido"), ou o PROVISÓRIO,
+    o evento do jogo por referência, sem arquivo novo (o "jogo")."""
     if not os.path.isfile(LISTA_DAS_NOVAS):
         return {}
-    with io.open(LISTA_DAS_NOVAS, encoding="utf-8") as f:
-        novas = json.load(f)
-    return {nome: {"subtitle": f"subtitles.{NAMESPACE}.{nome}", "sounds": [{"name": e["jogo"], "type": "event"}]}
-            for nome, e in novas["eventos"].items()}
+    novas = ler_json(LISTA_DAS_NOVAS)
+    out = {}
+    for nome, e in novas["eventos"].items():
+        if "pedido" in e:
+            sons = variacoes_eleven(e["pedido"], e.get("volume", 1.0))
+        else:
+            sons = [{"name": e["jogo"], "type": "event"}]
+        out[nome] = {"subtitle": f"subtitles.{NAMESPACE}.{nome}", "sounds": sons}
+    return out
+
+
+def sons_do_jogo_trocados():
+    """O assets/minecraft/sounds.json do mod: os eventos do jogo que os 4 mobs do Nether retexturizados trocam pelos do ElevenLabs
+    ("replace": true; a legenda do jogo, porque o replace troca também a legenda; o volume das entradas do jogo)."""
+    if not os.path.isfile(LISTA_ELEVEN):
+        return {}
+    out = {}
+    for evento, e in ler_json(LISTA_ELEVEN)["eventos"].items():
+        if not evento.startswith("minecraft:"):
+            sys.exit(f"o evento {evento}: só os do jogo (minecraft:) vão no sounds.json do jogo")
+        out[evento.split(":", 1)[1]] = {"replace": True, "subtitle": e["legenda"],
+                                        "sounds": variacoes_eleven(e["pedido"], e.get("volume", 1.0))}
+    return out
 
 
 def linha_de_credito(lista, cid, camada):
@@ -355,15 +415,30 @@ def linha_de_credito(lista, cid, camada):
     return " | ".join(partes)
 
 
+def linha_de_credito_eleven(lista, arquivo, c):
+    eleven = ler_json(LISTA_ELEVEN)
+    o = lista["origens"][eleven["origem"]]
+    trecho = f"{c['de']:.2f} a {c['ate']:.2f} s".replace(".", ",")
+    partes = [arquivo, f"origem: {o['nome']}"]
+    if o.get("credito"):
+        partes.append(f"crédito: {o['credito']}")
+    partes += [f"autor: {o['autor']}", f"licença: {o['licenca']}",
+               f"data: {eleven['data']} (gerado no ElevenLabs Sound Effects), {c['cortado']} (cortado)",
+               f"fonte: {c['fonte']}, {trecho}, o pedido {c['pedido']} do 07-sons"]
+    return " | ".join(partes)
+
+
 def creditos(lista, feitos):
     cab = [
-        "# Os créditos dos sons da criatura do Devils Den (o mod devilsden_criaturas). Uma linha por arquivo .ogg desta pasta.",
-        "# Gerado por lab/sons_da_criatura.py a partir da lista lab/criaturas/sons_da_criatura.json: não edite à mão.",
+        "# Os créditos dos sons do Devils Den no mod devilsden_criaturas (a criatura da noite, as 3 criaturas novas e os 4 mobs do Nether).",
+        "# Uma linha por arquivo .ogg desta pasta.",
+        "# Gerado por lab/sons_da_criatura.py a partir das listas lab/criaturas/sons_da_criatura.json e sons_eleven.json: não edite à mão.",
         "# Os sons do ElevenLabs saíram do plano gratuito: crédito \"elevenlabs.io\"; uso não comercial; no zip publicado, só com o sim do",
         "# dono (a Q15). Os sons do jogo usados por referência ao evento (a terra, o fogo, o passo do material do chão) não têm arquivo aqui.",
         "# arquivo | origem | crédito | autor | licença | data | fonte",
     ]
     linhas = [linha_de_credito(lista, cid, camada) for cid, camada in sorted(feitos)]
+    linhas += [linha_de_credito_eleven(lista, a, c) for a, c in sorted(cortes_eleven().items())]
     return "\n".join(cab + linhas) + "\n"
 
 
@@ -374,7 +449,27 @@ def portao(lista):
         o = lista["fontes"][lista["cortes"][cid]["fonte"]]["origem"]
         if not lista["origens"][o].get("publica"):
             ruins.append((f"criatura/{camada}/{cid}.ogg", o))
+    eleven = cortes_eleven()
+    if eleven:
+        o = ler_json(LISTA_ELEVEN)["origem"]
+        if not lista["origens"][o].get("publica"):
+            ruins += [(a, o) for a in sorted(eleven)]
     return ruins
+
+
+def escrever_json(lista):
+    """Os dois sounds.json (o do mod e o dos sons do jogo trocados) e o creditos.txt, a partir das listas (nenhum áudio)."""
+    with io.open(os.path.join(ASSETS, "sounds.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(sounds_json(lista), f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    trocados = sons_do_jogo_trocados()
+    if trocados:
+        os.makedirs(ASSETS_DO_JOGO, exist_ok=True)
+        with io.open(os.path.join(ASSETS_DO_JOGO, "sounds.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(trocados, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    with io.open(os.path.join(SONS, "creditos.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(creditos(lista, sorted(usos(lista))))
 
 
 def prancha(lista, fontes, destino):
@@ -457,6 +552,10 @@ def main():
             sys.exit(1)
         print("portão aberto: todo .ogg do mod tem origem publicável")
         return
+    if "--so-json" in args:
+        escrever_json(lista)
+        print(f"os sounds.json e o creditos.txt reescritos ({len(cortes_eleven())} .ogg do ElevenLabs de 05/12/2026 nos créditos)")
+        return
     fontes, caminho_zip = carregar_fontes(lista, valor("--zip"), valor("--fontes"))
     print(f"as fontes: {len(fontes)} (o zip: {caminho_zip})")
     feitos = sorted(usos(lista))
@@ -472,11 +571,7 @@ def main():
             sys.exit(f"o corte {cid} ({camada}) tem {dur:.2f} s, fora de {cls['min']} a {cls['max']} s da classe {corte['classe']}")
         codificar(y, os.path.join(PASTA_DOS_CORTES, camada, f"{cid}.ogg"))
         tabela.append((cid, camada, dur, rms_ativo(y), 20 * np.log10(np.max(np.abs(y)) + 1e-12)))
-    with io.open(os.path.join(ASSETS, "sounds.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(sounds_json(lista), f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    with io.open(os.path.join(SONS, "creditos.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(creditos(lista, feitos))
+    escrever_json(lista)
     durs = [t[2] for t in tabela]
     print(f"{len(tabela)} .ogg em {len({t[0] for t in tabela})} cortes e {len(lista['eventos'])} eventos; de {min(durs):.2f} a "
           f"{max(durs):.2f} s; o nível eficaz de {min(t[3] for t in tabela):.1f} a {max(t[3] for t in tabela):.1f} dBFS; o pico máximo "

@@ -1,6 +1,6 @@
 ---
 title: O som da Alpha — o material de cada bloco (a S0), o vento que não se repete (a S2), os sons da criatura (a V6) e o eco (a S1)
-atualizado: 28/11/2026
+atualizado: 05/12/2026
 cobre: o som de cada material (a S0, os pacotes 1 e 2, 20/11/2026): o núcleo (som/Material, som/SonsDosMateriais: o SoundType, o abrir e o fechar de cada material, as tags devilsden_nucleo:som/*, o material de um estado; som/SomDoEstado), a decoração (o MateriaisDaMobilia gerado), as Ruínas e o Carros (o .sound(...) pelo material, o SomDoEstado no tapume, na escada prolongável, na tabela de basquete, no pilarete, no fardo, na tampa de bueiro e no calço de roda), as tags som/* e a do passo das camadas finas; lab/materiais_da_decoracao.py (a estimativa, a tabela lab/materiais_da_decoracao.tsv, o --grava e o --conferir) e lab/som_dos_materiais.py (o som de cada material medido nos arquivos do jogo), com os testes; e o vento que não se repete (a S2, o pacote 1, 20/11/2026): o gerador lab/gera_sons.py com lab/vento/, as 4 camadas em sounds/vento/ da Atmosfera, o manifesto.json, os 88 eventos e a prova dos 10 min; e os SONS DA CRIATURA (a V6, 20/11/2026: o cliente de quem ouve decide a camada pela distância, o volume pela curva, a silenciosa muda a 8 blocos, o tom e o pedaço pelo genoma, os passos com o material do chão; o lab/sons_da_criatura.py e a lista lab/criaturas/sons_da_criatura.json; os 159 .ogg das tomadas do ElevenLabs; o portão da licença da Q15; o prompt de mais tomadas; a costura com o abrigo e o diretor; a medida no WAV do jogo); e o ECO (a S1, 20/11/2026: o Sound Physics Remastered 1.5.1 pela chave -Pdevilsden.som do jogo de teste, o preset do pack com as 15 linhas por tag, o que o mod pula, o ensaio, o RT60 com e sem o mod nos 7 lugares, os 3 presets e o kit de escuta, o custo no FPS, o Presence Footsteps, os contratos e como rodar)
 ---
 
@@ -702,6 +702,11 @@ O pedido: `docs/design/estudos/alpha-jogavel/pedidos/V6.md`; a lista: `docs/desi
 | quem toca, no cliente (o relógio da voz, as fases, os passos, os eventos) | `mods/criaturas/src/client/java/com/devilsden/criaturas/client/som/TocadorDaCriatura.java`, `SomDaCriatura.java` (o som que anda com ela e a entrada escolhida), `SonsDaCriaturaClient.java` (a 2ª entrada "client" do `fabric.mod.json`) |
 | as legendas | os `lang/pt_br.json` e `lang/en_us.json` do mod (as chaves `subtitles.devilsden_criaturas.*`, no fim) |
 | o teste | `mods/criaturas/src/test/java/com/devilsden/criaturas/SonsDaCriaturaTest.java` |
+
+> Desde 05/12/2026 (o ramo `sons-eleven`), a mesma pasta dos sons tem também os 124 .ogg do ElevenLabs dos 4 mobs do Nether e das 3
+> criaturas novas (`sounds/nether/`, `dragao/`, `gargula/`, `anjo/`), feitos pelo `lab/sons_eleven.py`; o `lab/sons_da_criatura.py` os junta
+> ao `sounds.json`, ao `assets/minecraft/sounds.json` (os sons do jogo trocados, com o `"replace": true`), ao `creditos.txt` (291 linhas) e ao
+> `--portao`. Onde mora cada peça: a seção 14 do [[21-as-criaturas]]; a tabela pedido a pedido: o 07-sons do topo do Nether.
 
 Os sais: a faixa da V6, `0xA1FA_0600L` a `0xA1FA_0604L` (o `SaisTest`).
 

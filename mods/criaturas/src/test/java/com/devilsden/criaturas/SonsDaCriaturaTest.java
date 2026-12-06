@@ -54,6 +54,8 @@ class SonsDaCriaturaTest {
 	static final double CURTO_MAXIMO = 2.0;
 	static final double LONGO_MAXIMO = 4.0;
 	static final double MINIMO = 0.10;
+	/** Os sons do ElevenLabs de 05/12/2026 (fora da pasta criatura/: os mobs do Nether e as criaturas novas): até 5,0 s (o SonsElevenTest). */
+	static final double ELEVEN_MAXIMO = 5.0;
 
 	record Ogg(int canais, int taxa, double duracao) {
 	}
@@ -138,7 +140,7 @@ class SonsDaCriaturaTest {
 			String r = relativo(p);
 			assertEquals(1, o.canais(), r + ": o som com posição é MONO");
 			assertEquals(44100, o.taxa(), r);
-			double teto = longas.contains(r) ? LONGO_MAXIMO : CURTO_MAXIMO;
+			double teto = !r.startsWith("criatura/") ? ELEVEN_MAXIMO : longas.contains(r) ? LONGO_MAXIMO : CURTO_MAXIMO;
 			assertTrue(o.duracao() >= MINIMO && o.duracao() <= teto, String.format(Locale.ROOT, "%s: %.2f s (de %.2f a %.1f)", r, o.duracao(), MINIMO, teto));
 			String linha = creditos.get(r);
 			assertNotNull(linha, r + ": sem a linha de crédito");
@@ -216,7 +218,10 @@ class SonsDaCriaturaTest {
 			}
 		}
 		for (Path p : oggs()) {
-			assertTrue(usados.contains(relativo(p)), relativo(p) + ": nenhum evento o usa");
+			// os da criatura da noite; os do ElevenLabs de 05/12/2026 (fora da criatura/) o SonsElevenTest confere
+			if (relativo(p).startsWith("criatura/")) {
+				assertTrue(usados.contains(relativo(p)), relativo(p) + ": nenhum evento o usa");
+			}
 		}
 		// a lista do lab tem os mesmos eventos (o dado que gera o sounds.json)
 		Set<String> daLista = new TreeSet<>();
@@ -229,31 +234,53 @@ class SonsDaCriaturaTest {
 	}
 
 	/**
-	 * Os sons provisórios das criaturas novas (04/12/2026; a especificação 08, seção 1): os ids do {@code SonsDasNovas}, os da lista do lab
-	 * ({@code lab/criaturas/sons_das_novas.json}) e os do {@code sounds.json} são os mesmos; cada um é UMA referência a um evento do jogo
-	 * ({@code "type": "event"}), sem arquivo novo, nunca o Warden nem o sculk; a legenda existe nas duas línguas.
+	 * Os sons das criaturas novas (04/12/2026; a especificação 08, seção 1; desde 05/12/2026, os do ElevenLabs): os ids do
+	 * {@code SonsDasNovas}, os da lista do lab ({@code lab/criaturas/sons_das_novas.json}) e os do {@code sounds.json} são os mesmos; o
+	 * evento com o "pedido" tem as variações do pedido (as pastas {@code dragao/}, {@code gargula/} e {@code anjo/}), .ogg que
+	 * existem, com o volume da lista; o PROVISÓRIO (o "jogo") é UMA referência a um evento do jogo ({@code "type": "event"}), nunca o
+	 * Warden nem o sculk; a legenda existe nas duas línguas.
 	 */
 	@Test
-	void osSonsDasNovasSaoReferenciasDoJogo() throws IOException {
+	void osSonsDasNovasSaoOsDoElevenOuReferenciasDoJogo() throws IOException {
 		JsonObject sons = json(ASSETS.resolve("sounds.json"));
 		JsonObject lista = json(LISTA.resolveSibling("sons_das_novas.json")).getAsJsonObject("eventos");
+		JsonObject pedidos = json(LISTA.resolveSibling("sons_eleven.json")).getAsJsonObject("pedidos");
 		assertEquals(new TreeSet<>(com.devilsden.criaturas.novas.comum.SonsDasNovas.EVENTOS), new TreeSet<>(lista.keySet()), "o lab e o Java");
+		int provisorios = 0;
 		for (String nome : com.devilsden.criaturas.novas.comum.SonsDasNovas.EVENTOS) {
 			JsonObject ev = sons.getAsJsonObject(nome);
 			assertTrue(ev != null, "o sounds.json sem " + nome);
 			assertEquals("subtitles.devilsden_criaturas." + nome, ev.get("subtitle").getAsString(), nome);
 			JsonArray entradas = ev.getAsJsonArray("sounds");
-			assertEquals(1, entradas.size(), nome);
-			JsonObject e = entradas.get(0).getAsJsonObject();
-			assertEquals("event", e.get("type").getAsString(), nome + ": só a referência ao evento do jogo");
-			String alvo = e.get("name").getAsString();
-			assertTrue(alvo.startsWith("minecraft:") && !alvo.contains("warden") && !alvo.contains("sculk"), nome + " -> " + alvo);
-			assertEquals(lista.getAsJsonObject(nome).get("jogo").getAsString(), alvo, nome + ": o lab e o sounds.json");
+			JsonObject doLab = lista.getAsJsonObject(nome);
+			if (doLab.has("pedido")) {
+				JsonObject p = pedidos.getAsJsonObject(doLab.get("pedido").getAsString());
+				assertFalse(p.has("pendente"), nome + ": aponta um pedido pendente");
+				assertEquals(p.get("variacoes").getAsInt(), entradas.size(), nome + ": as variações do pedido");
+				float volume = doLab.has("volume") ? doLab.get("volume").getAsFloat() : 1.0F;
+				for (int k = 0; k < entradas.size(); k++) {
+					JsonObject e = entradas.get(k).getAsJsonObject();
+					assertFalse(e.has("type"), nome + ": o som do ElevenLabs é arquivo, não referência");
+					assertEquals("devilsden_criaturas:" + p.get("destino").getAsString() + (k + 1), e.get("name").getAsString(), nome);
+					assertTrue(Files.isRegularFile(SONS.resolve(p.get("destino").getAsString() + (k + 1) + ".ogg")), nome + ": falta o .ogg " + k);
+					assertEquals(volume, e.has("volume") ? e.get("volume").getAsFloat() : 1.0F, 1e-6, nome + ": o volume");
+				}
+			} else {
+				provisorios++;
+				assertEquals(1, entradas.size(), nome);
+				JsonObject e = entradas.get(0).getAsJsonObject();
+				assertEquals("event", e.get("type").getAsString(), nome + ": o provisório é só a referência ao evento do jogo");
+				String alvo = e.get("name").getAsString();
+				assertTrue(alvo.startsWith("minecraft:") && !alvo.contains("warden") && !alvo.contains("sculk"), nome + " -> " + alvo);
+				assertEquals(doLab.get("jogo").getAsString(), alvo, nome + ": o lab e o sounds.json");
+			}
 			for (String lingua : new String[] {"pt_br", "en_us"}) {
 				JsonObject lang = json(ASSETS.resolve("lang").resolve(lingua + ".json"));
 				assertTrue(lang.has("subtitles.devilsden_criaturas." + nome), lingua + ": falta a legenda de " + nome);
 			}
 		}
+		// 05/12/2026: o pedido 31 (o anjo.morte) não veio no zip; só ele segue provisório
+		assertEquals(1, provisorios, "os eventos ainda provisórios");
 	}
 
 	@Test
