@@ -12,9 +12,8 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.10.zip`, com o jar `devilsden-0.2.10+1.20.1.jar`
   (MD5 `1e1c9452d04d6faa650405535f9c8489`), provado no servidor em 06/12/2026 (os 300 GameTests passaram). Ela traz tudo da 0.2.9 (abaixo)
   e o som da morte do anjo que o senhor gerou hoje no ElevenLabs.
-- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Ela será feita no perfil
-  **Devils Den teste 20261206** (o nome que vem dentro do zip), que ainda não existe; até lá, o perfil de jogo segue o
-  **Devils Den teste 20261205** (a 0.2.9).
+- **A importação:** feita pelo agente em 06/12/2026, às 18:10, com o seu sim ("Pode importar, estou no computador"), no perfil
+  **Devils Den teste 20261206**: os 6 mods, o MD5 do jar confere. É este o perfil de jogo agora.
 - **O que muda na 0.2.10:** **a morte do anjo** (o pedido 31): a estátua quebra com o som de pedra rachando e as asas caindo, 4
   variações; antes era o som de pedra quebrando do jogo. Nenhum som das criaturas novas é mais do jogo.
 
@@ -104,10 +103,9 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
     memória, e os modelos dos aviões passaram de ~409 MB para ~38 MB. Nada muda no que se vê.
 - **Para ver tudo, crie um mundo novo.** Num mundo já jogado, o que foi gerado antes fica como estava, as tochas postas antes não apagam
   e o céu continua com o sol e a lua, sem os mobs do Nether.
-- **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261203** (a 0.2.7), o **Devils Den teste 20261129** (a 0.2.4), o **Devils Den teste 20261126** (a 0.2.1,
-  importada pelo agente em 27/11/2026, às 23:04, com os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a
-  0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.10 (o **Devils Den teste 20261206**), quando ele existir (até lá, o da 0.2.9, o **Devils Den teste 20261205**).
+- **Os perfis de antes:** em 06/12/2026, às 18:10, o app tinha só o **Devils Den teste 20261205** (a 0.2.9), que fica como está, e o novo
+  **Devils Den teste 20261206** (a 0.2.10). Os perfis 20261203, 20261129, 20261126 e 20261122 já não estavam na pasta `Instances`.
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo da 0.2.10, o **Devils Den teste 20261206**.
 
 ## Onde estão os mods
 
