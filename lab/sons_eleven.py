@@ -17,6 +17,9 @@ uma vai em direção à mediana do nível eficaz delas, no máximo 6 dB para cim
 distorce); o piso: o pedido cuja mediana fica abaixo de -30 dBFS sobe inteiro, com o mesmo ganho em todas as variações, até -30 dBFS ou
 até o pico de uma delas chegar a -1 dBFS (algumas tomadas vieram baixas demais para o jogo: o golpe do anjo a -48 dBFS); o OGG Vorbis q4, bit a bit igual a cada rodada. Cópias idênticas (o mesmo hash) entram uma vez só.
 
+O pedido 31 (a morte do anjo) não veio no zip: o dono o gerou em 06/12/2026, e a lista o marca com a "data" própria (a do corte e a
+dos créditos); as fontes dele vão na pasta Anjo, junto das do zip (a PASTA de --fontes tem as duas).
+
 *** COMO RODAR ***
 
     python -I lab/sons_eleven.py --fontes PASTA     PASTA: o zip do dono extraído (só lida; nada da fonte vai para o repositório)
@@ -143,7 +146,10 @@ def main():
             arquivos[rel] = {"pedido": int(num), "fonte": f"{p['pasta']}/{nome}", "sha256_da_fonte": h,
                              "duracao_da_fonte": round(dur_fonte, 3), "de": round(de, 3), "ate": round(ate, 3),
                              "duracao": round(dur, 3), "ganho_db": round(ganho, 2), "piso_db": round(piso, 2), "nivel_db": round(sdc.rms_ativo(z), 1),
-                             "pico_db": round(pico_db(z), 1), "cortado": hoje}
+                             "pico_db": round(pico_db(z), 1), "cortado": p.get("data", hoje)}
+            if "data" in p:
+                # o pedido gerado depois do zip (o 31, a morte do anjo, em 06/12/2026): a data própria, nos créditos
+                arquivos[rel]["gerado"] = p["data"]
             tabela.append((num, rel, dur_fonte, dur, sdc.rms_ativo(z), pico_db(z), ganho))
         if copias:
             print(f"  pedido {num:>2}: as cópias idênticas descartadas: {', '.join(copias)}")

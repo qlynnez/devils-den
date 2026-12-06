@@ -279,8 +279,8 @@ class SonsDaCriaturaTest {
 				assertTrue(lang.has("subtitles.devilsden_criaturas." + nome), lingua + ": falta a legenda de " + nome);
 			}
 		}
-		// 05/12/2026: o pedido 31 (o anjo.morte) não veio no zip; só ele segue provisório
-		assertEquals(1, provisorios, "os eventos ainda provisórios");
+		// 06/12/2026: o pedido 31 (o anjo.morte) veio; nenhum evento segue provisório
+		assertEquals(0, provisorios, "os eventos ainda provisórios");
 	}
 
 	@Test

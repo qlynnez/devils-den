@@ -1,5 +1,5 @@
 {
-  "leia": "OS SONS DO ELEVENLABS DE 05/12/2026 (os pedidos 1 a 31 do docs/design/estudos/topo-do-nether/07-sons-das-criaturas-do-nether.md, gerados pelo dono no ElevenLabs Sound Effects e mandados num zip). É DADO, não código: cada pedido diz de onde vêm as variações (a pasta do zip, o começo do nome, o tamanho em bytes ou o carimbo de tempo quando o mesmo começo serve a dois pedidos) e para onde vão (o destino, dentro de assets/devilsden_criaturas/sounds/, com o número da variação: destino1.ogg, destino2.ogg...). Os 'eventos' são os sons do JOGO que os 4 mobs do Nether retexturizados trocam (o assets/minecraft/sounds.json do mod Criaturas, com o replace: true; a legenda e o volume são os do jogo, o volume o maior das entradas do jogo); os eventos das 3 criaturas novas apontam os pedidos pelo lab/criaturas/sons_das_novas.json. O lab/sons_eleven.py corta, nivela e codifica (python lab/sons_eleven.py --fontes PASTA, a pasta do zip extraído, só lida); o lab/sons_da_criatura.py junta tudo ao sounds.json e ao creditos.txt e confere o portão (a origem é a elevenlabs da lista da V6).",
+  "leia": "OS SONS DO ELEVENLABS DE 05/12/2026 (os pedidos 1 a 31 do docs/design/estudos/topo-do-nether/07-sons-das-criaturas-do-nether.md, gerados pelo dono no ElevenLabs Sound Effects e mandados num zip; o 31, a morte do anjo, gerado depois, em 06/12/2026, com a \"data\" própria). É DADO, não código: cada pedido diz de onde vêm as variações (a pasta do zip, o começo do nome, o tamanho em bytes ou o carimbo de tempo quando o mesmo começo serve a dois pedidos) e para onde vão (o destino, dentro de assets/devilsden_criaturas/sounds/, com o número da variação: destino1.ogg, destino2.ogg...). Os 'eventos' são os sons do JOGO que os 4 mobs do Nether retexturizados trocam (o assets/minecraft/sounds.json do mod Criaturas, com o replace: true; a legenda e o volume são os do jogo, o volume o maior das entradas do jogo); os eventos das 3 criaturas novas apontam os pedidos pelo lab/criaturas/sons_das_novas.json. O lab/sons_eleven.py corta, nivela e codifica (python lab/sons_eleven.py --fontes PASTA, a pasta do zip extraído, só lida); o lab/sons_da_criatura.py junta tudo ao sounds.json e ao creditos.txt e confere o portão (a origem é a elevenlabs da lista da V6).",
   "atualizado": "05/12/2026",
   "origem": "elevenlabs",
   "data": "05/12/2026",
@@ -226,7 +226,12 @@
     },
     "31": {
       "prompt": "Old stone angel statue breaking apart: cracking stone, wings snapping off and heavy pieces crashing to the floor, then dust settling, no voice, no music, 3 seconds",
-      "pendente": "não veio no zip de 05/12/2026 (nenhum arquivo com o começo Old_stone_angel_stat): o anjo.morte segue com o som provisório do jogo (o sons_das_novas.json) até o dono gerar"
+      "pasta": "Anjo",
+      "prefixo": "Old_stone_angel_stat",
+      "variacoes": 4,
+      "destino": "anjo/morte",
+      "data": "06/12/2026",
+      "zip": "o pedido 31 veio depois do zip, gerado pelo dono em 06/12/2026 (4 MP3 avulsos, só lidos; a pasta Anjo junto das do zip de 05/12/2026)"
     }
   },
   "eventos": {

@@ -1,6 +1,6 @@
 ---
 title: As criaturas da noite — o mod Criaturas (nesta versão, o tronco da V0, o corpo da V1 — a biblioteca de peças, a árvore por indivíduo, a pele e o desenho —, a variedade da V2, o abrigo e a caça da V4, o diretor da V5 e o susto que mata no escuro da J3)
-atualizado: 05/12/2026
+atualizado: 06/12/2026
 cobre: o mod devilsden_criaturas da Alpha jogável (o pedido do dono de 19/11/2026); nesta versão, a seção 1, da frente V0 (20/11/2026): o TRONCO (a entidade que nunca vai para o disco, o genoma aplicado depois do construtor, o "não morre" e a máquina de estados, o desenho a 96 blocos fixos e o "viu", a noite por faixa do relógio, o diretor mínimo e o EstadoDaNoite, o sono, o tipo de dano, o /dd criatura, o GameTest e o jogador de teste em sobrevivência, os contratos e os encaixes da V1 à V6, o desenho provisório); e a seção 2, da frente V1, pacote 1 (19/11/2026): o corpo do Trailer 3 convertido para o jogo (lab/criaturas/corpo.py, lab/gera_criatura.py, lab/previa_criaturas.py, os testes lab/criaturas/test_corpo.py e o assado lab/criaturas/corpo_assado.json) e o FORMATO 1 DA BIBLIOTECA DE PEÇAS (o .bbmodel lido em tempo de jogo: os eixos, as partes e os nomes, os caroços, as formas e as poses como animações de um quadro, o que o leitor do jogo faz, como a V2 escreve as famílias e como a V3 anima os mesmos ossos); e a seção 3, da frente V2, pacote 1 (20/11/2026): a VARIEDADE (o genoma da Alpha com os 27 eixos e os 12 encaixes dos braços, a assinatura grossa e a conta do aniversário, a memória por jogador e a escolha da semente com o crescer pelas noites, os 5 temperamentos, o timbre da família, a volta mudada no formato 2 e as regras do atordoar e do levantar, o fenótipo e o contrato com o pacote 2, as perguntas Q14 a Q31 numa linha cada); e a seção 5, da frente V4, pacote 1 (20/11/2026): a CAÇA (a visão pela luz no jogador e o ouvido dos eventos do jogo, a investida com o facho, o flanco, o aviso e o bote que desarma o escudo, a busca pelo som, rondar fora da vista, os degraus do atordoado com a imunidade e o golpe sem efeito, a volta mudada pelas regras da V2, o golpe com a armadura × 3, a escalada, o sol, os temperamentos no comportamento, os contratos com o abrigo, a V5, a V2, a V3 e a V6); as outras frentes (o pacote 2 da V1, o modelo, a pele e o desenhista; a V3, a V5, a V6; o abrigo da V4) escrevem as seções delas; e a seção 6, da frente V5, pacote 1 (20/11/2026): o DIRETOR e a noite como jogo (a mente pura e o plano por semente, a escalada da N1 à N8, a noite pesada, a caçada que não para e a pista dosada, a graça, a revelação e os vultos que saem da vista andando, os sinais do mundo, o Medo e a Escuridão no auge, a contagem e os títulos, as 8 conquistas, o kit, o que cai de noite, o registro CSV e os comandos do diretor, os contratos com a V2, a V4, a V6 e a S2, o medido sem o jogo e no jogo); e as 3.11 a 3.17, da frente V2, pacote 2 (20/11/2026): as PEÇAS DAS 10 FAMÍLIAS no lab (lab/criaturas/partes_*.py: 63 peças em 24 bases, no formato 1), a ÁRVORE DO FENÓTIPO (a MontagemDoFenotipo: os braços da família, as partes, o estilo da espinha e o esticão), o ORÇAMENTO do desenho de perto (200 caixas), a POSE DE PARTIDA do fenótipo (o desconto da quebra e do giro do trailer, os jeitos dos braços, o corpo no chão; o AplicaFenotipo) e as PRANCHAS (as silhuetas fora do jogo com a conta da semelhança, as condições reais e a vitrine de 48); e a seção 7, da frente V3 (20/11/2026): as AÇÕES (o rastejar procedural da Passada: o pé que não escorrega, o passo pelo gene, a casa ao alcance; o IK de 2 ossos do Esqueleto puro, pelo plano de dobra e com o giro limitado; as 16 ações como DADO em JSON, assadas no Blender pelo lab/criaturas/acoes.py, cortadas pela CATMULLROM e lidas no recarregar; o formato 1 das ações; o AnimadorDaCriatura: a ação pela fase, pelo evento e pela marca, a mistura, a cabeça que segue o jogador, a vitrine dd_acao; o contrato com a V2-p2: o posaAPartida(false) e a postura dela reaproveitada; o medido: os testes, o assado e as 3 rodadas no jogo); seção 4, da V4, pacote 2 (20/11/2026): o ABRIGO (a navegação que enxerga o calor e a luz, a fogueira que queima lenha, a marca do posto, o roer pela dureza, as portas e o vidro por noite, as trapaças, a saída de emergência e a nota da madeira morta); e a seção 8, da frente V5, pacote 2 (20/11/2026): a CALIBRAÇÃO da noite (o modo de medida com o golpe virtual, o jogador sintético nas arenas do GameTest com as 5 políticas, as noites medidas, o tempo presa, o custo do tique, os degraus como dado, o medido contra as metas); e a seção 9, da frente J3 (26 a 28/11/2026): o SUSTO QUE MATA NO ESCURO (a meta da caça no escuro com o aviso, o bote ao rosto, o susto e o recobrar, a regra de jogo sustoNoEscuro, o tipo de dano e a graça, o modo de medida, a rede só à vítima, a cena no cliente com a câmera, o emissivo, a vinheta e o som, os GameTests e as rodadas no cliente); e a seção 10, o Topo do Nether, etapa 2 (02/12/2026): OS MOBS DO NETHER (o DiretorDoNether das Ruínas e os alvos por cidade e por bioma, o PiglinSemTrocaMixin, o GhastSemFogoMixin, o piglin_safe, a bolha dos 100 blocos, a espada do kit, os pesadelos surdos ao barulho dos 4, o drop do piglin, os comandos, os GameTests e o medido); e a seção 14 (05/12/2026): OS SONS DO ELEVENLABS dos 4 mobs do Nether (o assets/minecraft/sounds.json com o replace) e das criaturas novas; e a seção 12, o Topo do Nether (03/12/2026): a RETEXTURIZAÇÃO dos mobs do Nether (a base: os renderizadores do jogo com os modelos nossos, a variação pelo UUID, as partes que ligam, o medidor; o piglin: a malha, as 12 texturas geradas, as partes pelo UUID, as expressões, o tipo do desenho com o Iris, o medido; as 12.3 a 12.5 das frentes do ghast, do hoglin e do wither skeleton)
 ---
 
@@ -3947,8 +3947,8 @@ Fim da 12.5.
 - **A aparência** (`novas/aparencia/AparenciaDo<X>`): os `SAIS` vazios; o `SaisDasNovasTest` junta os sais do Nether e das novas e falha
   se algum repetir.
 - **O som, o nome e o drop:** 16 eventos (`dragao.*`, `gargula.*`, `anjo.*`) no `sounds.json`, cada um apontando para um som do jogo
-  (`"type": "event"`, sem arquivo novo; desde 05/12/2026, 15 deles apontam os .ogg do ElevenLabs e só o `anjo.morte` segue assim: a
-  seção 14), escritos pelo `lab/sons_da_criatura.py` a partir do `lab/criaturas/sons_das_novas.json`; os
+  (`"type": "event"`, sem arquivo novo; desde 05/12/2026, 15 deles apontam os .ogg do ElevenLabs, e desde 06/12/2026 o `anjo.morte`
+  também, com o pedido 31: nenhum segue provisório; a seção 14), escritos pelo `lab/sons_da_criatura.py` a partir do `lab/criaturas/sons_das_novas.json`; os
   nomes e as legendas no `lang`; as 3 tabelas de loot (sem obsidiana e sem a membrana de phantom: a B10).
 - **O cliente:** o `client/novas/RegistroDasNovas` delega a `RegistroDoDragao/DaGargula/DoAnjo`, que põem o `NoopRenderer` (a frente
   troca o seu).
@@ -4417,21 +4417,22 @@ Fim da 13.4.
 
 > O pedido: os prompts 1 a 31 do `docs/design/estudos/topo-do-nether/07-sons-das-criaturas-do-nether.md`, que o dono gerou no
 > ElevenLabs Sound Effects e mandou num zip em 05/12/2026. A tabela pedido a pedido (as fontes, os .ogg, as durações e o evento do jogo)
-> está na seção "Os sons gerados (05/12/2026)" do 07-sons. Fora do main até a etapa da versão (o expresso).
+> está na seção "Os sons gerados (05/12/2026)" do 07-sons. Fora do main até a etapa da versão (o expresso). O pedido 31 (a morte do
+> anjo) não veio no zip: o dono o gerou em 06/12/2026 e ele entrou pelo ramo `som-31`, com os mesmos critérios.
 
 **Onde mora cada peça:**
 
 | a peça | o arquivo |
 |---|---|
-| a LISTA (dado): de onde vêm as variações de cada pedido e para onde vão; os eventos do jogo trocados, com a legenda e o volume do jogo; o 31 pendente | `lab/criaturas/sons_eleven.json` |
+| a LISTA (dado): de onde vêm as variações de cada pedido e para onde vão; os eventos do jogo trocados, com a legenda e o volume do jogo; o 31 com a `"data"` própria (06/12/2026) | `lab/criaturas/sons_eleven.json` |
 | o que saiu de cada corte (gerado: a fonte, o hash dela, o trecho, o ganho, a duração, o nível, o pico) | `lab/criaturas/sons_eleven_cortes.json` |
 | o script que escolhe, corta, nivela e codifica (`python -I lab/sons_eleven.py --fontes PASTA`, a pasta do zip extraído, só lida) | `lab/sons_eleven.py` |
 | quem escreve os dois sounds.json e o creditos.txt e confere o portão (o `--so-json` reescreve só eles, sem áudio) | `lab/sons_da_criatura.py` |
-| os 124 .ogg (mono, 44,1 kHz, Vorbis q4, bit a bit iguais a cada rodada; 2.440.203 bytes) | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/nether/<mob>/<som>N.ogg`, `.../sounds/dragao/`, `.../sounds/gargula/`, `.../sounds/anjo/` |
+| os 128 .ogg (mono, 44,1 kHz, Vorbis q4, bit a bit iguais a cada rodada; 2.513.043 bytes: os 124 do zip, 2.440.203, e os 4 do pedido 31) | `mods/criaturas/src/main/resources/assets/devilsden_criaturas/sounds/nether/<mob>/<som>N.ogg`, `.../sounds/dragao/`, `.../sounds/gargula/`, `.../sounds/anjo/` |
 | os sons do JOGO trocados (os 4 mobs do Nether e o bruto) | `mods/criaturas/src/main/resources/assets/minecraft/sounds.json` (19 eventos, todos com o `"replace": true`) |
-| os eventos das criaturas novas | o `sounds.json` do mod, pelo `lab/criaturas/sons_das_novas.json` (o `"pedido"` e o `"volume"`; o `anjo.morte` com o `"jogo"`) |
-| os créditos (uma linha por .ogg, com o crédito "elevenlabs.io" e a data 05/12/2026) | `.../assets/devilsden_criaturas/sounds/creditos.txt` (291 linhas: as 167 da V6 e as 124 novas) |
-| os testes | `SonsElevenTest` (novo) e `SonsDaCriaturaTest` (o das criaturas novas aceita o arquivo ou a referência; o .ogg fora da `criatura/` vai até 5,0 s) |
+| os eventos das criaturas novas | o `sounds.json` do mod, pelo `lab/criaturas/sons_das_novas.json` (o `"pedido"` e o `"volume"`; desde 06/12/2026, nenhum com o `"jogo"`) |
+| os créditos (uma linha por .ogg, com o crédito "elevenlabs.io" e a data 05/12/2026; a do pedido 31, 06/12/2026) | `.../assets/devilsden_criaturas/sounds/creditos.txt` (295 linhas: as 167 da V6, as 124 de 05/12/2026 e as 4 do pedido 31) |
+| os testes | `SonsElevenTest` (novo; desde 06/12/2026, 31 pedidos, nenhum pendente, 128 .ogg, a data de cada pedido no crédito) e `SonsDaCriaturaTest` (o das criaturas novas aceita o arquivo ou a referência, e desde 06/12/2026 conta 0 provisórios; o .ogg fora da `criatura/` vai até 5,0 s) |
 
 **Como o jogo troca o som de um mob dele.** O `assets/minecraft/sounds.json` de um mod é um pacote de recursos acima do do jogo: o
 evento com o `"replace": true` troca as entradas do jogo pelas nossas (sem ele, o jogo SOMA as nossas às dele). O `replace` troca também
@@ -4447,14 +4448,16 @@ pânico no recuo e na conversão; o aviso do ghast pelo evento de nível 1015, n
 jogo: os passos, o tiro do ghast, o golpe, o ferido e o recuo do hoglin (nenhum prompt), o admirar, o comemorar e o ciúme do piglin e
 todo som do piglin zumbificado e do zoglin (o desenho deles é o do jogo).
 
-**As criaturas novas:** 15 dos 16 eventos apontam as 4 variações do pedido, com o volume do som do jogo que substituíram (o dragão: o
-ambiente 0,8, a asa 0,9, o mergulho 0,7, a dor 0,75); o `anjo.morte` segue provisório (`block.stone.break`), porque o pedido 31 não veio.
+**As criaturas novas:** os 16 eventos apontam as 4 variações do pedido, com o volume do som do jogo que substituíram (o dragão: o
+ambiente 0,8, a asa 0,9, o mergulho 0,7, a dor 0,75); o `anjo.morte` foi o último provisório (`block.stone.break`) até 06/12/2026, quando
+o pedido 31 chegou (o volume 1,0 do `block.stone.break`; a legenda a mesma).
 
 **O corte** (a regra inteira no 07-sons): o silêncio das pontas a 40 dB do pico, as rampas, o nivelamento leve dentro de cada pedido
 (±6 dB em direção à mediana, o pico ≤ -1 dBFS) e o piso de -30 dBFS por pedido (o golpe do anjo veio a -48 dBFS e subiu +17 a +21 dB).
-Os 124 .ogg: de 0,47 a 4,47 s. As cópias idênticas (o hash) entram uma vez só: a do pedido 9 (o lote duplo) ficou de fora.
+Os 124 .ogg do zip: de 0,47 a 4,47 s; os 4 do pedido 31, de 1,44 a 1,72 s (os 124 saíram bit a bit iguais na rodada de
+06/12/2026, conferidos pelo SHA-256). As cópias idênticas (o hash) entram uma vez só: a do pedido 9 (o lote duplo) ficou de fora.
 
-**As travas:** o `python lab/sons_da_criatura.py --portao` cobre também os 124 (a origem é a `elevenlabs` da lista da V6, com o
+**As travas:** o `python lab/sons_da_criatura.py --portao` cobre também os 128 (a origem é a `elevenlabs` da lista da V6, com o
 `"publica": true`); a trava 4 do `lab/monta_modpack.py` (o `confere_creditos`) conta os 291 .ogg da pasta dos sons e acha a linha de
 cada um (05/12/2026, rodada sobre a pasta: "cobre os 291 .ogg (283 do ElevenLabs)").
 
