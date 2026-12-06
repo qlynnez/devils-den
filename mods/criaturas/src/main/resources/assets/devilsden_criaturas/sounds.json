@@ -1165,8 +1165,20 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.ambiente",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.ambient",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/ambiente1",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:dragao/ambiente2",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:dragao/ambiente3",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:dragao/ambiente4",
+        "volume": 0.8
       }
     ]
   },
@@ -1174,8 +1186,20 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.asa",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.flap",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/asa1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:dragao/asa2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:dragao/asa3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:dragao/asa4",
+        "volume": 0.9
       }
     ]
   },
@@ -1183,8 +1207,20 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.mergulho",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/mergulho1",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mergulho2",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mergulho3",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mergulho4",
+        "volume": 0.7
       }
     ]
   },
@@ -1192,8 +1228,16 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.mordida",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.bite",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/mordida1"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mordida2"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mordida3"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/mordida4"
       }
     ]
   },
@@ -1201,8 +1245,20 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.dor",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.hurt",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/dor1",
+        "volume": 0.75
+      },
+      {
+        "name": "devilsden_criaturas:dragao/dor2",
+        "volume": 0.75
+      },
+      {
+        "name": "devilsden_criaturas:dragao/dor3",
+        "volume": 0.75
+      },
+      {
+        "name": "devilsden_criaturas:dragao/dor4",
+        "volume": 0.75
       }
     ]
   },
@@ -1210,8 +1266,16 @@
     "subtitle": "subtitles.devilsden_criaturas.dragao.morte",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.death",
-        "type": "event"
+        "name": "devilsden_criaturas:dragao/morte1"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/morte2"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/morte3"
+      },
+      {
+        "name": "devilsden_criaturas:dragao/morte4"
       }
     ]
   },
@@ -1219,8 +1283,16 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.acordar",
     "sounds": [
       {
-        "name": "minecraft:block.basalt.break",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/acordar1"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/acordar2"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/acordar3"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/acordar4"
       }
     ]
   },
@@ -1228,8 +1300,20 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.asa",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.flap",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/asa1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:gargula/asa2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:gargula/asa3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:gargula/asa4",
+        "volume": 0.9
       }
     ]
   },
@@ -1237,8 +1321,16 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.golpe",
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.attack",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/golpe1"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/golpe2"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/golpe3"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/golpe4"
       }
     ]
   },
@@ -1246,8 +1338,16 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.dor",
     "sounds": [
       {
-        "name": "minecraft:block.stone.hit",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/dor1"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/dor2"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/dor3"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/dor4"
       }
     ]
   },
@@ -1255,8 +1355,16 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.morte",
     "sounds": [
       {
-        "name": "minecraft:block.stone.break",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/morte1"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/morte2"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/morte3"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/morte4"
       }
     ]
   },
@@ -1264,8 +1372,16 @@
     "subtitle": "subtitles.devilsden_criaturas.gargula.petrificar",
     "sounds": [
       {
-        "name": "minecraft:block.deepslate.place",
-        "type": "event"
+        "name": "devilsden_criaturas:gargula/petrificar1"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/petrificar2"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/petrificar3"
+      },
+      {
+        "name": "devilsden_criaturas:gargula/petrificar4"
       }
     ]
   },
@@ -1273,8 +1389,16 @@
     "subtitle": "subtitles.devilsden_criaturas.anjo.passo",
     "sounds": [
       {
-        "name": "minecraft:block.stone.step",
-        "type": "event"
+        "name": "devilsden_criaturas:anjo/passo1"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/passo2"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/passo3"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/passo4"
       }
     ]
   },
@@ -1282,8 +1406,16 @@
     "subtitle": "subtitles.devilsden_criaturas.anjo.golpe",
     "sounds": [
       {
-        "name": "minecraft:block.stone.hit",
-        "type": "event"
+        "name": "devilsden_criaturas:anjo/golpe1"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/golpe2"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/golpe3"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/golpe4"
       }
     ]
   },
@@ -1291,8 +1423,16 @@
     "subtitle": "subtitles.devilsden_criaturas.anjo.dor",
     "sounds": [
       {
-        "name": "minecraft:block.stone.hit",
-        "type": "event"
+        "name": "devilsden_criaturas:anjo/dor1"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/dor2"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/dor3"
+      },
+      {
+        "name": "devilsden_criaturas:anjo/dor4"
       }
     ]
   },

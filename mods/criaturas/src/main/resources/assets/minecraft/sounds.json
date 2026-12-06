@@ -1,0 +1,400 @@
+{
+  "entity.piglin.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.ambient",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado1",
+        "volume": 0.66
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado2",
+        "volume": 0.66
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado3",
+        "volume": 0.66
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado4",
+        "volume": 0.66
+      }
+    ]
+  },
+  "entity.piglin.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.angry",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo1",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo2",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo3",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.piglin.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.hurt",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido1",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido2",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido3",
+        "volume": 0.7
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.piglin.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.death",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte1",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte2",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte3",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.piglin.retreat": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin.retreat",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/panico1",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/panico2",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/panico3",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/panico4",
+        "volume": 0.65
+      }
+    ]
+  },
+  "entity.piglin_brute.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin_brute.ambient",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/parado4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.piglin_brute.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin_brute.angry",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/bravo4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.piglin_brute.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin_brute.hurt",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido1",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido2",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido3",
+        "volume": 0.65
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/ferido4",
+        "volume": 0.65
+      }
+    ]
+  },
+  "entity.piglin_brute.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.piglin_brute.death",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte1",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte2",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte3",
+        "volume": 0.8
+      },
+      {
+        "name": "devilsden_criaturas:nether/piglin/morte4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.ghast.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.ambient",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/ghast/parado1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/parado2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/parado3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/parado4"
+      }
+    ]
+  },
+  "entity.ghast.warn": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.shoot",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/ghast/aviso1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/aviso2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/aviso3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/aviso4"
+      }
+    ]
+  },
+  "entity.ghast.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.hurt",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/ghast/ferido1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/ferido2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/ferido3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/ferido4"
+      }
+    ]
+  },
+  "entity.ghast.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.ghast.death",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte4"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte5"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte6"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte7"
+      },
+      {
+        "name": "devilsden_criaturas:nether/ghast/morte8"
+      }
+    ]
+  },
+  "entity.hoglin.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.ambient",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/hoglin/parado1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/parado2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/parado3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/parado4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.hoglin.angry": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.angry",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/hoglin/bravo1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/bravo2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/bravo3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/bravo4"
+      }
+    ]
+  },
+  "entity.hoglin.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.hoglin.death",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/hoglin/morte1",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/morte2",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/morte3",
+        "volume": 0.9
+      },
+      {
+        "name": "devilsden_criaturas:nether/hoglin/morte4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.wither_skeleton.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.ambient",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/wither/parado1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/parado2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/parado3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/parado4"
+      }
+    ]
+  },
+  "entity.wither_skeleton.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.hurt",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/wither/ferido1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/ferido2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/ferido3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/ferido4"
+      }
+    ]
+  },
+  "entity.wither_skeleton.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither_skeleton.death",
+    "sounds": [
+      {
+        "name": "devilsden_criaturas:nether/wither/morte1"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/morte2"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/morte3"
+      },
+      {
+        "name": "devilsden_criaturas:nether/wither/morte4"
+      }
+    ]
+  }
+}

@@ -1,51 +1,71 @@
 {
-  "leia": "Os sons PROVISÓRIOS das criaturas novas (o dragão deformado, a gárgula e o anjo adormecido; 04/12/2026; a especificação docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, seção 1): só a referência ao evento do jogo (\"type\": \"event\"), nenhum arquivo novo. O lab/sons_da_criatura.py junta estes eventos ao sounds.json do mod; o SonsDasNovas (Java) registra os mesmos ids e o SonsDaCriaturaTest confere os três. Quando o dono gerar os sons de verdade no ElevenLabs (o 07-sons atualizado), troca-se só isto.",
-  "atualizado": "04/12/2026",
+  "leia": "Os sons das criaturas novas (o dragão deformado, a gárgula e o anjo adormecido; a especificação docs/design/estudos/topo-do-nether/08-criaturas-novas-especificacao.md, seção 1). Desde 05/12/2026, os sons de verdade que o dono gerou no ElevenLabs (os pedidos 16 a 30 do 07-sons): cada evento com o \"pedido\" aponta as variações dele (o lab/criaturas/sons_eleven.json diz de onde vêm e para onde vão), com o \"volume\" do evento do jogo que ele substituiu (o \"antes\", o maior volume das entradas do jogo), para o equilíbrio da mistura ficar o mesmo. O evento com o \"jogo\" segue PROVISÓRIO, por referência ao evento do jogo (\"type\": \"event\"), sem arquivo novo: só o anjo.morte (o pedido 31 não veio no zip). O lab/sons_da_criatura.py junta estes eventos ao sounds.json do mod; o SonsDasNovas (Java) registra os mesmos ids; o SonsDaCriaturaTest e o SonsElevenTest conferem.",
+  "atualizado": "05/12/2026",
   "eventos": {
     "dragao.ambiente": {
-      "jogo": "minecraft:entity.phantom.ambient"
+      "pedido": 16,
+      "volume": 0.8,
+      "antes": "minecraft:entity.phantom.ambient"
     },
     "dragao.asa": {
-      "jogo": "minecraft:entity.phantom.flap"
+      "pedido": 17,
+      "volume": 0.9,
+      "antes": "minecraft:entity.phantom.flap"
     },
     "dragao.mergulho": {
-      "jogo": "minecraft:entity.phantom.swoop"
+      "pedido": 18,
+      "volume": 0.7,
+      "antes": "minecraft:entity.phantom.swoop"
     },
     "dragao.mordida": {
-      "jogo": "minecraft:entity.phantom.bite"
+      "pedido": 19,
+      "antes": "minecraft:entity.phantom.bite"
     },
     "dragao.dor": {
-      "jogo": "minecraft:entity.phantom.hurt"
+      "pedido": 20,
+      "volume": 0.75,
+      "antes": "minecraft:entity.phantom.hurt"
     },
     "dragao.morte": {
-      "jogo": "minecraft:entity.phantom.death"
+      "pedido": 21,
+      "antes": "minecraft:entity.phantom.death"
     },
     "gargula.acordar": {
-      "jogo": "minecraft:block.basalt.break"
+      "pedido": 22,
+      "antes": "minecraft:block.basalt.break"
     },
     "gargula.asa": {
-      "jogo": "minecraft:entity.phantom.flap"
+      "pedido": 23,
+      "volume": 0.9,
+      "antes": "minecraft:entity.phantom.flap"
     },
     "gargula.golpe": {
-      "jogo": "minecraft:entity.ravager.attack"
+      "pedido": 24,
+      "antes": "minecraft:entity.ravager.attack"
     },
     "gargula.dor": {
-      "jogo": "minecraft:block.stone.hit"
+      "pedido": 25,
+      "antes": "minecraft:block.stone.hit"
     },
     "gargula.morte": {
-      "jogo": "minecraft:block.stone.break"
+      "pedido": 26,
+      "antes": "minecraft:block.stone.break"
     },
     "gargula.petrificar": {
-      "jogo": "minecraft:block.deepslate.place"
+      "pedido": 27,
+      "antes": "minecraft:block.deepslate.place"
     },
     "anjo.passo": {
-      "jogo": "minecraft:block.stone.step"
+      "pedido": 28,
+      "antes": "minecraft:block.stone.step"
     },
     "anjo.golpe": {
-      "jogo": "minecraft:block.stone.hit"
+      "pedido": 29,
+      "antes": "minecraft:block.stone.hit"
     },
     "anjo.dor": {
-      "jogo": "minecraft:block.stone.hit"
+      "pedido": 30,
+      "antes": "minecraft:block.stone.hit"
     },
     "anjo.morte": {
       "jogo": "minecraft:block.stone.break"
