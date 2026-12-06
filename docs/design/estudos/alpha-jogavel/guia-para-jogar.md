@@ -7,14 +7,21 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 > mods para eu jogar, na pasta mods da pasta .minecraft?" Este guia junta a instalação limpa (a seção 1 da [[lista-p1]]) com a 2ª noite
 > do dono (a seção 8 da [[aa-1b]]): o perfil da CurseForge é o jogo do jeito que o jogador vai ter.
 
-## ⚑ A versão mais recente: a 0.2.8 (pronta em 05/12/2026)
+## ⚑ A versão mais recente: a 0.2.9 (pronta em 05/12/2026)
 
-- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.8.zip`, com o jar `devilsden-0.2.8+1.20.1.jar`
-  (MD5 `4cb2a7f02ecea5571ecad7db91d424c2`), provado no servidor em 05/12/2026 (os 300 GameTests passaram). Ela já traz tudo da 0.2.7,
-  mais as texturas novas dos mobs do Nether e as 3 criaturas novas que o senhor aprovou pelas fotos.
-- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. O perfil novo ainda não existe;
-  até lá, o perfil de jogo segue o **Devils Den teste 20261203** (a 0.2.7).
-- **O que muda na 0.2.8:**
+- **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.9.zip`, com o jar `devilsden-0.2.9+1.20.1.jar`
+  (MD5 `2c8f6e4b3bde757f6c403f3d9a90b9b1`), provado no servidor em 05/12/2026 (os 300 GameTests passaram). Ela traz tudo da 0.2.8 (abaixo)
+  e os sons que o senhor gerou no ElevenLabs.
+- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Ela será feita no perfil
+  **Devils Den teste 20261205** (o nome que vem dentro do zip), que ainda não existe; até lá, o perfil de jogo segue o
+  **Devils Den teste 20261203** (a 0.2.7). **A 0.2.8 não foi importada:** a 0.2.9 a substitui, com os sons.
+- **O que muda na 0.2.9 (os sons):**
+  - **Os mobs do Nether com voz nova:** o piglin e o bruto (parado, bravo, ferido, morte; o piglin também no pânico), o ghast (parado,
+    o aviso, ferido, morte), o hoglin (parado, bravo, morte) e o wither skeleton (parado, ferido, morte), 4 variações de cada.
+  - **As 3 criaturas novas com os sons de verdade:** o dragão (o ambiente, a asa, o mergulho, a mordida, a dor, a morte), a gárgula
+    (acordar, a asa, o golpe, a dor, a morte, o petrificar) e o anjo (o passo, o golpe, a dor). **A morte do anjo** (o pedido 31) não
+    veio: segue com o som de pedra quebrando do jogo.
+- **O que muda na 0.2.8 (que vem junto na 0.2.9):**
   - **As caras novas dos mobs do Nether (aprovadas em 04/12/2026):** o piglin e o bruto com a pele lívida, os dentes serrilhados, olhos
     diferentes e expressões; o ghast em 12 variantes de 6 cores, com 3 fileiras de dentes e buracos; o hoglin com os chifres curvos, as
     costelas e a carne exposta; o wither skeleton com o osso queimado e rachado. Cada um sai diferente do outro.
@@ -29,8 +36,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
     para.
   - **Só num mundo novo:** as gárgulas e os anjos só aparecem num mundo novo; num mundo de antes, nenhuma estátua. O dragão e as caras
     novas valem também nos mundos do topo do Nether já criados na 0.2.7.
-  - **Os sons:** as 3 criaturas novas ainda usam sons provisórios do jogo; os de verdade saem dos prompts que o senhor vai gerar no
-    ElevenLabs.
+  - **Os sons:** na 0.2.8 as 3 criaturas novas usavam sons provisórios do jogo; na 0.2.9, os do ElevenLabs (acima).
 - **O perfil da 0.2.7: Devils Den teste 20261203.** O agente o importou em 03/12/2026, às 08:45, com o seu sim ("pode parar essa frente de trabalho e importar essa nova versão"), pelo controle do computador: All Files com a caixa marcada; os 6 mods; o jar com o MD5 `543724ab…` do pacote provado; a memória do perfil em 6.144 MB (Custom RAM Allocation). O lampião fica como a tocha: na mão, só ilumina com os gráficos realistas (o dono, 03/12/2026). Para jogar: **Minecraft → My Modpacks**, o perfil **Devils Den teste 20261203**, **Play**, e crie um **mundo novo**.
 - **O que muda na 0.2.7 (as 5 etapas do topo do Nether):**
   - **O céu vermelho:** o céu fica vermelho, com o tom do bioma: amarelado nos desertos e roxo nos vulcões.
@@ -60,7 +66,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
   controle do computador. O app avisou do arquivo de fora da CurseForge (o nosso jar), e a escolha foi **All Files**. O perfil saiu com
   os 6 mods, o jar tem o MD5 do pacote, e a memória do perfil foi para 6.144 MB pelas **Profile Options**. Para jogar a 0.2.4:
   **Minecraft → My Modpacks**, o perfil **Devils Den teste 20261129** e **Play**.
-- **Para importar a 0.2.8 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
+- **Para importar a 0.2.9 sozinho:** no app da CurseForge, **Minecraft → My Modpacks → Import** (ao lado de **Create**), escolha o zip
   acima (se o app avisar do arquivo de fora da CurseForge, marque a caixa "I understand..." e escolha **All Files**: é o nosso jar) e,
   no perfil novo, **Profile Options → Custom RAM Allocation: 6.144 MB**.
 - **O que mudou da 0.2.1 (o seu perfil de 26/11) até a 0.2.4:**
@@ -91,7 +97,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261203** (a 0.2.7), o **Devils Den teste 20261129** (a 0.2.4), o **Devils Den teste 20261126** (a 0.2.1,
   importada pelo agente em 27/11/2026, às 23:04, com os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a
   0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.8, quando ele existir (até
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.9 (o **Devils Den teste 20261205**), quando ele existir (até
   lá, o **Devils Den teste 20261203**).
 
 ## Onde estão os mods
