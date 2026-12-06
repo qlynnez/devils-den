@@ -12,9 +12,8 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **O pacote:** `C:\Users\pedro\.devilsden-build\curseforge\teste\DevilsDen-teste-0.2.9.zip`, com o jar `devilsden-0.2.9+1.20.1.jar`
   (MD5 `2c8f6e4b3bde757f6c403f3d9a90b9b1`), provado no servidor em 05/12/2026 (os 300 GameTests passaram). Ela traz tudo da 0.2.8 (abaixo)
   e os sons que o senhor gerou no ElevenLabs.
-- **A importação:** espera o seu sim, porque o agente usa o mouse e o teclado do PC por uns 3 minutos. Ela será feita no perfil
-  **Devils Den teste 20261205** (o nome que vem dentro do zip), que ainda não existe; até lá, o perfil de jogo segue o
-  **Devils Den teste 20261203** (a 0.2.7). **A 0.2.8 não foi importada:** a 0.2.9 a substitui, com os sons.
+- **A importação:** feita em 06/12/2026, às 10:21, com o seu sim: o perfil de jogo agora é o **Devils Den teste 20261205**
+  (os 6 mods, o jar com o MD5 acima). O **Devils Den teste 20261203** (a 0.2.7) e os mundos dele ficaram como estavam. **A 0.2.8 não foi importada:** a 0.2.9 a substitui, com os sons.
 - **O que muda na 0.2.9 (os sons):**
   - **Os mobs do Nether com voz nova:** o piglin e o bruto (parado, bravo, ferido, morte; o piglin também no pânico), o ghast (parado,
     o aviso, ferido, morte), o hoglin (parado, bravo, morte) e o wither skeleton (parado, ferido, morte), 4 variações de cada.
@@ -97,8 +96,7 @@ cobre: o passo a passo para o dono jogar a Alpha pelo perfil da CurseForge (onde
 - **Os perfis de antes ficam como estavam:** o **Devils Den teste 20261203** (a 0.2.7), o **Devils Den teste 20261129** (a 0.2.4), o **Devils Den teste 20261126** (a 0.2.1,
   importada pelo agente em 27/11/2026, às 23:04, com os 5 defeitos dos seus prints consertados) e o **Devils Den teste 20261122** (a
   0.2.0 e o seu "New World").
-- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.9 (o **Devils Den teste 20261205**), quando ele existir (até
-  lá, o **Devils Den teste 20261203**).
+- Os passos de abrir e jogar são os mesmos de baixo; troque só o nome do perfil pelo do perfil novo da 0.2.9 (o **Devils Den teste 20261205**).
 
 ## Onde estão os mods
 
