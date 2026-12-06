@@ -1,6 +1,6 @@
 ---
 title: O pacote — o jar único do projeto de mod, os zips de teste e as travas
-atualizado: 05/12/2026
+atualizado: 06/12/2026
 cobre: o script lab/monta_modpack.py (os modos teste, envio, confere, servidor e confere-export), de onde vêm os jars (o build verde do trem), a trava do commit, o jar único (jar-in-jar), os zips de teste com o manifest e os IDs da CurseForge conferidos, o portão dos sons, o servidor de fumaça de produção e como lançar uma versão nova
 ---
 
@@ -65,9 +65,10 @@ reduzido a 128 x 128), e as dependências fabricloader 0.19.5 ou mais, minecraft
 | o jar único `devilsden-0.2.7+1.20.1.jar` (03/12/2026, o main `5d626bc2`, o trem `afd3b9c6`: a versão de teste com as etapas 3, 4 e 5 do topo do Nether) | 71,7 MB (71.746.177 bytes; sha256 `2247edd9…`; MD5 `543724ab2a5c47633223117853858ae6`); os zips `DevilsDen-teste-0.2.7.zip` (71.753.764 bytes; sha256 `4e4377e0…`) e `-minimo.zip` (71.753.630 bytes; sha256 `e50f439c…`) em `teste` |
 | o jar único `devilsden-0.2.8+1.20.1.jar` (05/12/2026, o main `17dc6382`, o trem `9a0427ff`: a versão de teste com a retexturização dos 4 mobs do Nether e as 3 criaturas novas) | 73,3 MB (73.301.848 bytes; sha256 `fb96ed71…`; MD5 `4cb2a7f02ecea5571ecad7db91d424c2`); os zips `DevilsDen-teste-0.2.8.zip` (73.309.434 bytes; sha256 `c2e1fb79…`) e `-minimo.zip` (73.309.301 bytes; sha256 `e8237b1e…`) em `teste` |
 | o jar único `devilsden-0.2.9+1.20.1.jar` (05/12/2026, o main `05a83e1f`, o trem `71d3076f`: a versão de teste com os sons do ElevenLabs dos mobs do Nether e das criaturas novas) | 75,7 MB (75.678.918 bytes; sha256 `c8a86825…`; MD5 `2c8f6e4b3bde757f6c403f3d9a90b9b1`); os zips `DevilsDen-teste-0.2.9.zip` (75.686.504 bytes; sha256 `1b75241e…`) e `-minimo.zip` (75.686.371 bytes; sha256 `518a3f64…`) em `teste`; o `creditos.txt` das criaturas cobre os 291 `.ogg` (283 do ElevenLabs) |
-| dentro: o Carros (medido na 0.2.9, 05/12/2026) | 45,7 MB (era 31,7 MB em 30/10/2026: os veículos novos) |
-| dentro: a Atmosfera, as Ruínas, a decoração, as criaturas, os gráficos (0.2.9) | 8,3 / 6,3 / 5,2 / 6,4 / 3,5 MB (as criaturas eram 4,0 MB na 0.2.8: os 124 `.ogg` do ElevenLabs) |
-| dentro: a terra, o núcleo (0.2.9) | 199 / 21 KB |
+| o jar único `devilsden-0.2.10+1.20.1.jar` (06/12/2026, o main `b8d86f44`, o trem `93f961a4`: a versão de teste com o som da morte do anjo, o pedido 31) | 75,7 MB (75.749.584 bytes; sha256 `e23847bc…`; MD5 `1e1c9452d04d6faa650405535f9c8489`); os zips `DevilsDen-teste-0.2.10.zip` (75.757.173 bytes; sha256 `97c10155…`) e `-minimo.zip` (75.757.040 bytes; sha256 `22bf22eb…`) em `teste`; o `creditos.txt` das criaturas cobre os 295 `.ogg` (287 do ElevenLabs) |
+| dentro: o Carros (medido na 0.2.10, 06/12/2026) | 45,7 MB (45.657.318 bytes; era 31,7 MB em 30/10/2026: os veículos novos) |
+| dentro: a Atmosfera, as Ruínas, a decoração, as criaturas, os gráficos (0.2.10, 06/12/2026) | 8,3 / 6,3 / 5,2 / 6,5 / 3,5 MB (8.304.001 / 6.333.175 / 5.237.106 / 6.456.679 / 3.526.412 bytes; as criaturas eram 6,4 MB na 0.2.9 e 4,0 MB na 0.2.8: os `.ogg` do ElevenLabs, 4 a mais na 0.2.10) |
+| dentro: a terra, o núcleo (0.2.10, 06/12/2026) | 199 / 21 KB (198.504 / 21.486 bytes) |
 
 ### Os zips de teste (a fumaça; SÓ para o teste local)
 
@@ -122,6 +123,7 @@ jars de um build guardado, `--build <pasta> --commit-do-build <commit>`.
 | 03/12/2026, 07:39 a 07:40 | o de teste da 0.2.7, MD5 `543724ab2a5c47633223117853858ae6` (o main `5d626bc2`, o trem `afd3b9c6`); o de envio da 0.2.7 não existe | PASSOU: os 7 módulos de servidor disseram "carregado", 0 erros no log; parou no EULA, sem aceite | PASSOU: os 262 GameTests (39 a mais que na 0.2.6), 0 falhas e 0 erros |
 | 05/12/2026, 11:01 a 11:03 | o de teste da 0.2.8, MD5 `4cb2a7f02ecea5571ecad7db91d424c2` (o main `17dc6382`, o trem `9a0427ff`); o de envio da 0.2.8 não existe | PASSOU: os 7 módulos de servidor disseram "carregado", 0 erros no log; parou no EULA, sem aceite | PASSOU: os 300 GameTests (38 a mais que na 0.2.7), 0 falhas e 0 erros |
 | 05/12/2026, 22:44 a 22:46 | o de teste da 0.2.9, MD5 `2c8f6e4b3bde757f6c403f3d9a90b9b1` (o main `05a83e1f`, o trem `71d3076f`); o de envio da 0.2.9 não existe | PASSOU: os 7 módulos de servidor disseram "carregado", 0 erros no log; parou no EULA, sem aceite | PASSOU: os 300 GameTests, 0 falhas e 0 erros |
+| 06/12/2026, 17:47 a 17:49 | o de teste da 0.2.10, MD5 `1e1c9452d04d6faa650405535f9c8489` (o main `b8d86f44`, o trem `93f961a4`); o de envio da 0.2.10 não existe | PASSOU: os 7 módulos de servidor disseram "carregado", 0 erros no log; parou no EULA, sem aceite | PASSOU: os 300 GameTests, 0 falhas e 0 erros (a saída em `C:\Users\pedro\.devilsden-build\curseforge\fumaca-0210.out`) |
 
 O log da última fumaça: `C:\Users\pedro\.devilsden-build\curseforge\fumaca-servidor.log`; as pastas de cada rodada em
 `C:\Users\pedro\.devilsden-build\fumaca-servidor\`.

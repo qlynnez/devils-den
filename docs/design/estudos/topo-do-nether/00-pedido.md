@@ -1,14 +1,14 @@
 ---
 title: Topo do Nether — o pedido do dono (a mudança de rota)
-atualizado: 05/12/2026
-cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; as 5 etapas no main desde 03/12/2026 e na versão de teste 0.2.7 (a 1 entrou na 0.2.5 e a 2 na 0.2.6, em 02/12/2026; a 3, a 4 e a 5 na 0.2.7, o 42º expresso), a 0.2.7 importada em 03/12/2026 no perfil "Devils Den teste 20261203"; a retexturização dos 4 mobs do Nether (04/12/2026) e as 3 criaturas novas (05/12/2026), aprovadas pelas fotos, no main e na versão de teste 0.2.8 (05/12/2026, o 46º expresso, não importada); os sons do ElevenLabs (os pedidos 1 a 30 do 07-sons) na versão de teste 0.2.9 (05/12/2026, o 47º expresso), que substitui a 0.2.8 e importada em 06/12/2026, às 10:21, no perfil "Devils Den teste 20261205"; NENHUMA etapa aprovada: a etapa 1 (o céu, o ciclo, a bedrock) com critérios da 7.3 esperando o dono; a 2 (os mobs do Nether, o início) com as decisões do agente que foram a ele; a 3 (o lampião), a 4 (a noite) e a 5 (o portal) com as perguntas das especificações 03, 04 e 05 esperando o dono
+atualizado: 06/12/2026
+cobre: o que o dono pediu em 02/12/2026 para a dimensão se parecer com o Nether — o céu, o ciclo, a bedrock, o portal, os mobs do Nether, o lampião, a noite, o início do jogo — e as respostas dele; as 5 etapas no main desde 03/12/2026 e na versão de teste 0.2.7 (a 1 entrou na 0.2.5 e a 2 na 0.2.6, em 02/12/2026; a 3, a 4 e a 5 na 0.2.7, o 42º expresso), a 0.2.7 importada em 03/12/2026 no perfil "Devils Den teste 20261203"; a retexturização dos 4 mobs do Nether (04/12/2026) e as 3 criaturas novas (05/12/2026), aprovadas pelas fotos, no main e na versão de teste 0.2.8 (05/12/2026, o 46º expresso, não importada); os sons do ElevenLabs (os pedidos 1 a 30 do 07-sons) na versão de teste 0.2.9 (05/12/2026, o 47º expresso), que substitui a 0.2.8 e importada em 06/12/2026, às 10:21, no perfil "Devils Den teste 20261205"; a morte do anjo (o pedido 31, gerado em 06/12/2026) na versão de teste 0.2.10 (06/12/2026, o 49º expresso), cuja importação no perfil "Devils Den teste 20261206" espera o sim do dono; NENHUMA etapa aprovada: a etapa 1 (o céu, o ciclo, a bedrock) com critérios da 7.3 esperando o dono; a 2 (os mobs do Nether, o início) com as decisões do agente que foram a ele; a 3 (o lampião), a 4 (a noite) e a 5 (o portal) com as perguntas das especificações 03, 04 e 05 esperando o dono
 ---
 
 # Topo do Nether: o pedido
 
 > Fiel ao que o dono mandou em 02/12/2026. A lore está em `docs/lore/03-o-teto-do-nether.md`; a memória é a
 > [[mudanca-de-rumo-topo-do-nether]]. **Nada daqui está no jogo publicado** (o perfil de jogo de hoje é o "Devils Den teste 20261203", a 0.2.7, importada em 03/12/2026). **As 5 etapas estão no main desde 03/12/2026** (o merge
-> `5d626bc2`, o 42º expresso) e na versão de teste 0.2.7 ([[../alpha-jogavel/guia-para-jogar]]); a retexturização e as 3 criaturas novas, na 0.2.8 (05/12/2026, não importada); os sons do ElevenLabs, na 0.2.9 (05/12/2026), que a substitui e importada em 06/12/2026, às 10:21, no perfil "Devils Den teste 20261205". A
+> `5d626bc2`, o 42º expresso) e na versão de teste 0.2.7 ([[../alpha-jogavel/guia-para-jogar]]); a retexturização e as 3 criaturas novas, na 0.2.8 (05/12/2026, não importada); os sons do ElevenLabs, na 0.2.9 (05/12/2026), que a substitui e importada em 06/12/2026, às 10:21, no perfil "Devils Den teste 20261205"; a morte do anjo, na 0.2.10 (06/12/2026), cuja importação no perfil "Devils Den teste 20261206" espera o sim do dono. A
 > etapa 1 entrou na 0.2.5 e a 2 na 0.2.6 (02/12/2026), a 3, a 4 e a 5 na 0.2.7 (03/12/2026). **Nenhuma está aprovada.** A etapa 1 (o
 > céu, o ciclo 50/50, sem sol nem lua, a bedrock), medida no jogo no ramo `topo-e1` em 02/12/2026, **não foi aprovada**: 5 critérios da seção 7.3 não passaram (o Superplano não rodou, a
 > neblina às 23.000, o deserto à meia-noite com o shader, o horizonte com o shader, a régua do Mínimo ao meio-dia) e a revisão de 02/12/2026
@@ -193,3 +193,12 @@ verdes, as digitais idênticas às de `76cc34f0`) e o merge `17dc6382` no main; 
 o `devilsden-0.2.9+1.20.1.jar` (75.678.918 bytes, MD5 `2c8f6e4b3bde757f6c403f3d9a90b9b1`), provado no servidor de produção (05/12/2026,
 22:44 a 22:46: os 7 módulos sem erro, os 300 GameTests, 0 falhas). **A importação rodou em 06/12/2026, às 10:21, com o sim do dono**, no perfil "Devils Den teste
 20261205" ([[../alpha-jogavel/guia-para-jogar]]).
+
+**A versão de teste 0.2.10 (06/12/2026):** tudo da 0.2.9 e o som da morte do anjo (o pedido 31 do [[07-sons-das-criaturas-do-nether]],
+gerado pelo dono em 06/12/2026: o `anjo.morte` deixa o `block.stone.break` do jogo; nenhum som das criaturas novas segue provisório). O
+49º expresso (o trem `93f961a4`: o build verde com 1974 testes, os 300 GameTests verdes, as digitais idênticas às de `76cc34f0`; o 48º, o
+trem `4e078099`, ficou vermelho só pelo teste de tempo `QuedasNaMetropoleTest.oCusto` do Carros, 312,5 ms de CPU contra a trava de 300,
+com as digitais idênticas, e foi rodado de novo) e o merge `b8d86f44` no main; o `devilsden-0.2.10+1.20.1.jar` (75.749.584 bytes, MD5
+`1e1c9452d04d6faa650405535f9c8489`), provado no servidor de produção (06/12/2026, 17:47 a 17:49: os 7 módulos sem erro, os 300
+GameTests, 0 falhas). **A importação espera o sim do dono**, no perfil "Devils Den teste 20261206" (o nome do manifest do zip; o
+"Devils Den teste 20261205", da 0.2.9, segue como está) ([[../alpha-jogavel/guia-para-jogar]]).
