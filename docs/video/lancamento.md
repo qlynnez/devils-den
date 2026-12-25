@@ -62,6 +62,49 @@ estava em 5% e a semanal em 1%.
   com o som em -8,8 dB de média e 0,0 dB de pico. Ficaram os mp4 com e sem música em `reels/lancamento/` e a prévia de
   540 x 960, enviada ao dono. O sincronismo não foi ouvido daqui: os cortes caem na grade medida.
 - **25/12/2026:** aprovado pelo dono ("Aprovado, commitar").
-- **Em aberto:** a legenda do post, quando o dono pedir.
+- **25/12/2026:** a legenda do post, pedida pelo dono (a seção 6).
+
+## 6. A legenda do Instagram (25/12/2026)
+
+**O pedido do dono:** "Sim, fazer a legenda", no formato das anteriores ([[02-nomes-e-legendas]]). A legenda tem **1.138
+caracteres**; o limite é 2.200, e o título mais o gancho cabem nos ~125 que o Instagram mostra antes do "mais".
+
+**As propostas do agente, para o dono conferir:**
+- **O título.** Este post não é um trailer. A proposta é `☢️ DEVILS DEN · LANÇAMENTO | Alpha`, sem número de versão, porque o
+  arquivo que vai para o link ainda não foi escolhido.
+- **O diário.** A seção "Como jogar" troca as de conteúdo, porque o vídeo só repete os trailers. Os passos são os da importação
+  dos perfis de teste no app da CurseForge.
+- **O rodapé.** "Em breve na CurseForge" vira "Download pelo link na bio · em breve na CurseForge". O crédito do ElevenLabs vale
+  para os sons do jogo, porque o vídeo não tem narração.
+- **O que ficou de fora.** Nada do teto do Nether entra: o vídeo não mostra essa versão.
+
+```
+☢️ DEVILS DEN · LANÇAMENTO | Alpha
+
+Chegou o dia: o Devils Den está disponível. Baixe agora, de graça, pelo link na bio. 🔗
+
+Foram meses construindo este mundo bloco a bloco: as cidades por dentro, os lugares que ficaram fora delas e o que espreita quando a luz apaga. Agora é a sua vez de entrar.
+
+Você aguenta a primeira noite? 👁️
+
+📓 DIÁRIO DE DESENVOLVIMENTO · Alpha
+
+📥 Como jogar
+1. Baixe o arquivo .zip pelo link na bio
+2. Abra o app da CurseForge e vá em Criar perfil → Importar
+3. Escolha o .zip e dê Play
+
+🔜 Próximos passos
+A publicação na CurseForge está em avaliação; quando sair, o link muda para lá. E o desenvolvimento segue: este é só o começo.
+
+🎬 As cenas vêm dos Trailers 1, 2 e 3, gravadas em mundos gerados pelo próprio modpack. O soldado, a criatura e as animações são cinematográficos.
+🧱 Minecraft Java 1.20.1 · Fabric
+📦 Download pelo link na bio · em breve na CurseForge
+🎵 Ghostemane: Bonesaw
+🎙️ Sons do jogo gerados no ElevenLabs (elevenlabs.io)
+Não é um produto oficial do Minecraft. Não é aprovado pela Mojang nem pela Microsoft, nem associado a elas.
+
+#DevilsDen #Minecraft #Modpack #MinecraftMods #PosApocaliptico
+```
 
 Vizinhos: [[00-videos]] · [[trailer-03-fora-das-cidades]] · [[montagem-decoracao-3]] · [[../curseforge/00-curseforge]]   Origem: [[pedido-dos-videos]]
