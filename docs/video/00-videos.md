@@ -1,6 +1,6 @@
 ---
 title: Vídeos — a porta de entrada
-atualizado: 01/11/2026
+atualizado: 25/12/2026
 cobre: os vídeos do Devils Den para as redes (Reels do Instagram; uma versão horizontal pode vir depois): o que já foi feito, onde fica cada arquivo e o fluxo de todo pedido novo
 ---
 
@@ -34,6 +34,7 @@ tentamos esse efeito?" ou "como começo um vídeo novo?".
 | Demonstrações do Alpha 1.0 (o transporte, os locais internos, a cena urbana) — o gostinho do Trailer 2 | vertical 1080 x 1920, 30 quadros/s, 36 a 40 s cada, da gravação de tela do dono, com a noite, a lanterna e o VHS | entregues em 19/10/2026 para o dono assistir (os mp4 em `reels/demo-alpha-1-0/`) | [[demo-alpha-1-0]] |
 | Trailers 2, 3 e 4 — as decorações (de dia), fora das cidades (de noite), os biomas e as catástrofes (o dia inteiro) | vertical 1080 x 1920, 24 quadros/s, 50 a 60 s | roteiros escritos em 20/10/2026 (o plano, o inventário do jogo, o custo e as dúvidas do dono no primeiro); o Trailer 2 MODELADO no test drive de 21/10/2026 (as locações no jogo, os props, o braço, as cenas e a conferência; o custo de cada etapa está no documento dele); o Trailer 2 RENDERIZADO em 21/10/2026 (1.104 quadros em 4 h) e com a pós em 22/10/2026 (a música do dono, os mp4 com e sem ela em `reels/trailer-02-decoracoes/`) ; o roteiro do Trailer 3 REESCRITO em 22/10/2026 com o pedido do dono (a criatura do vírus noturno, a fogueira, a fuga, a música "Bonesaw" medida, a voz do ElevenLabs), APROVADO pelo dono no mesmo dia (a fogueira em silêncio, o plano C do render, ~80 s); a produção no Blender começou na noite de 22/10/2026 e ficou PRONTA PARA O RENDER em 24/10/2026 (36 planos conferidos em resolução cheia; o render medido em 73,5 h, ~3,1 dias, à espera do pedido do dono) | [[trailers-2-3-4]] · [[trailer-02-decoracoes]] · [[trailer-03-fora-das-cidades]] · [[trailer-04-biomas]] |
 | Montagem da decoração parte 3 — as fotos das ondas 2 e 3 na batida de "I Believe You, But My Tommy Gun Don't" (Ghostemane), por tema | vertical 1080 x 1920, 24 quadros/s, 2 min 31,8 s | pedida pelo dono em 01/11/2026 (o zip das fotos e a música dele; o teto de 75% da cota liberado só para ela); o mp4 com e sem a música em `reels/montagem-decoracao-3/`, **aprovada** pelo dono no mesmo dia; o nome do post ainda em aberto | [[montagem-decoracao-3]] |
+| O vídeo do lançamento: cortes do Reel 01 e dos Trailers 2 e 3 na batida de "Bonesaw", terminando em "Já disponível · Baixe agora · link na bio" | vertical 1080 x 1920, 24 quadros/s, 30,3 s | pedido pelo dono em 25/12/2026 (a CurseForge ainda avalia; o download pelo Mediafire ou outro site, com o link na bio); só os cortes dos trailers, mesmo com a lore antiga (escolha do dono); o mp4 com e sem a música em `reels/lancamento/`, a prévia enviada, **aprovado** pelo dono no mesmo dia | [[lancamento]] |
 
 ## Onde ficam as coisas
 
